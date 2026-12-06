@@ -1,0 +1,422 @@
+/* Expanded result and evidence panes */
+
+.source-browser,
+.evidence-browser {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.source-reading .reader-layer > .deck-body[hidden],
+.evidence-reading .reader-layer > .deck-body[hidden] {
+    display: none;
+}
+
+.reader-layer-heading .reader-expand {
+    width: auto;
+    height: auto;
+    min-height: 28px;
+    gap: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.reader-expand-label {
+    font-weight: 400;
+}
+
+@media (max-width: 750px) {
+    .evidence-browser,
+    .source-browser {
+        grid-template-columns: minmax(125px, 1fr) minmax(0, 2fr);
+    }
+
+    .reader-layer-heading h3 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .evidence-browser,
+    .source-browser {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(90px, 27%) minmax(0, 1fr);
+    }
+}
+
+@media (max-height: 450px) and (max-width: 600px) {
+    .evidence-browser,
+    .source-browser {
+        grid-template-rows: minmax(52px, 24%) minmax(0, 1fr);
+    }
+}
+
+/* Result and experiment indexes */
+
+.evidence-index,
+.source-index {
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--panel-inset) var(--control-gap);
+    background: #f8faf8;
+    border-right: 1px solid #dbe5de;
+}
+
+.evidence-index > h3,
+.source-index > h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0 var(--control-gap) var(--control-gap);
+}
+
+.evidence-index-list,
+.source-index-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--control-gap);
+}
+
+.source-index-list button,
+.evidence-index-list button {
+    display: block;
+    width: 100%;
+    padding: 0.625rem var(--control-gap);
+    text-align: left;
+    white-space: normal;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #314f3c;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.source-index-list button > span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.source-index-list button > strong {
+    font-weight: 500;
+    display: block;
+}
+
+.source-index-list button:hover,
+.evidence-index-list button:hover {
+    background: #edf3ee;
+}
+
+.source-index-list button[aria-current='true'],
+.evidence-index-list button[aria-current='true'] {
+    background: #e5efe8;
+    border-color: #b6cfbf;
+    box-shadow: inset 3px 0 #5c866a;
+    color: #1e422b;
+}
+
+.evidence-index-list button > small,
+.evidence-index-list button > span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.evidence-index-list button > strong {
+    font-weight: 500;
+    display: block;
+    margin: 3px 0 5px;
+}
+
+.evidence-check-notes {
+    margin: var(--control-gap) var(--control-gap) var(--panel-inset);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.evidence-check-notes summary {
+    cursor: pointer;
+    color: #52705c;
+}
+
+.evidence-check-notes h4 {
+    font-size: 13px;
+    margin: 16px 0 5px;
+}
+
+.evidence-check-notes ul {
+    padding-left: 18px;
+}
+
+.evidence-check-notes .math-display {
+    max-width: 100%;
+    overflow: auto;
+}
+
+@media (max-width: 750px) {
+    .evidence-index-list button,
+    .source-index-list button {
+        font-size: 14px;
+    }
+
+    .evidence-check-notes,
+    .source-index-list button > span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .evidence-index,
+    .source-index {
+        padding-block: var(--control-gap);
+        border-right: 0;
+        border-bottom: 1px solid #dbe5de;
+    }
+}
+
+/* Selected result and source text */
+
+.evidence-detail,
+.source-detail {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    padding: var(--section-gap) clamp(1rem, 2.5vw, 1.875rem) clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.8;
+    font-size: 16px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.source-detail:focus-visible,
+.evidence-detail:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -3px;
+}
+
+.evidence-result-heading,
+.source-result-heading {
+    padding-bottom: var(--panel-inset);
+    margin-bottom: var(--section-gap);
+    border-bottom: 1px solid #e0e8e2;
+}
+
+.source-result-heading > .result-number {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.source-result-heading > h3,
+.evidence-result-heading > h3 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 7px 0 8px;
+    font-weight: 500;
+    color: #244330;
+}
+
+.source-result-heading > small,
+.evidence-result-heading > small,
+.evidence-result-heading > .result-number {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reading-window.single-layer .source-detail .theorem-body {
+    padding: 0;
+    max-width: 100ch;
+}
+
+.source-detail .source-location {
+    margin: 0 0 var(--section-gap);
+    padding: 0;
+    border-top: 0;
+    line-height: 1.65;
+}
+
+.source-detail .source-location > details {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.source-detail .theorem-body > h4 {
+    font-size: 17px;
+    margin: 24px 0 10px;
+}
+
+.source-detail .theorem-body > ul,
+.source-detail .theorem-body > p {
+    margin-top: 10px;
+    margin-bottom: 16px;
+}
+
+.source-detail details {
+    margin: 12px 0;
+    padding: 10px 0;
+    border-top: 1px solid #e5ece7;
+}
+
+.source-detail details > summary {
+    cursor: pointer;
+    font-size: 15px;
+    color: #4b7159;
+}
+
+.source-detail .math-display {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.source-detail pre,
+.source-detail code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.evidence-detail .evidence-result {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+@media (max-width: 750px) {
+    .evidence-result-heading > h3,
+    .source-result-heading > h3 {
+        font-size: 20px;
+    }
+}
+
+/* Review records and formalization status */
+
+.formalization-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.formalization-heading h4 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.evidence-status {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #f0f2ee;
+    color: var(--muted);
+}
+
+.formalization-placeholder {
+    padding: var(--panel-inset);
+    border: 1px dashed #c5d3c9;
+    border-radius: 8px;
+    background: #fafcfb;
+}
+
+.formalization-placeholder strong {
+    font:
+        15px ui-monospace,
+        monospace;
+    color: #536b5b;
+}
+
+.formalization-placeholder p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: var(--control-gap) 0 0;
+}
+
+.evidence-record,
+.evidence-binding {
+    margin-top: var(--section-gap);
+    font-size: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e4ebe6;
+    overflow-wrap: anywhere;
+}
+
+.evidence-record summary,
+.evidence-binding summary {
+    cursor: pointer;
+    color: #52705c;
+}
+
+@media (max-width: 600px) {
+    .formalization-heading {
+        flex-wrap: wrap;
+    }
+}
+
+/* Archived experiment and controls */
+
+.evidence-detail .experiment {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+}
+
+.evidence-detail .experiment > h3 {
+    display: none;
+}
+
+.evidence-detail .experiment > p:first-of-type {
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.evidence-detail .experiment label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    margin: 0 16px 8px 0;
+}
+
+.evidence-detail .experiment select {
+    margin: 0 0 0 8px;
+    padding: 5px 8px;
+}
+
+.evidence-detail .experiment table {
+    margin: 10px 0;
+}
+
+.evidence-detail .experiment td,
+.evidence-detail .experiment th {
+    padding: 6px;
+}
+
+.evidence-detail .experiment .deck-limit {
+    font-size: 13px;
+}
+
+.evidence-detail .exp-table {
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+    .evidence-detail .experiment label {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 3px 6px;
+        margin-right: 8px;
+    }
+
+    .evidence-detail .experiment select {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}

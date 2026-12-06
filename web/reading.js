@@ -1,0 +1,335 @@
+import { texToMathML } from './vendor/mathjax/tex-mml.mjs';
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export function escapeText( value ) {
+    return String( value ?? '' ).replace( /[&<>"']/g, ( character ) => entities[ character ] );
+}
+
+function updateFormulaFocus( entries ) {
+    for ( const { target } of entries ) {
+        const canScroll = target.clientWidth > 0 && target.scrollWidth > target.clientWidth;
+        if ( canScroll && !target.closest( 'button, a, summary' ) ) target.tabIndex = 0;
+        else target.removeAttribute( 'tabindex' );
+    }
+}
+
+// A formula becomes a keyboard stop only when the available width requires scrolling.
+if ( globalThis.customElements && !customElements.get( 'atlas-formula' ) ) {
+    const observer = new ResizeObserver( updateFormulaFocus );
+    customElements.define(
+        'atlas-formula',
+        class extends HTMLElement {
+            connectedCallback() {
+                observer.observe( this );
+            }
+            disconnectedCallback() {
+                observer.unobserve( this );
+            }
+        },
+    );
+}
+
+const renderedFormulas = new Map();
+const mathDelimiters = /\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$([^$\n]+)\$/g;
+
+function renderFormula( [ source, dollars, brackets, parentheses, inline ] ) {
+    if ( renderedFormulas.has( source ) ) return renderedFormulas.get( source );
+
+    const tex = dollars ?? brackets ?? parentheses ?? inline;
+    const display = dollars !== undefined || brackets !== undefined;
+    let markup;
+    try {
+        const math = texToMathML( tex, display );
+        markup = `<atlas-formula class="math-${display ? 'display' : 'inline'}">${math}</atlas-formula>`;
+    } catch {
+        markup = `<code class="formula-fallback">${escapeText( tex )}</code>`;
+    }
+    renderedFormulas.set( source, markup );
+    return markup;
+}
+
+export function rich( value ) {
+    const text = String( value ?? '' );
+    const prose = ( segment ) => escapeText( segment ).replaceAll( '\n', '<br>' );
+    const fragments = [];
+    let start = 0;
+    for ( const match of text.matchAll( mathDelimiters ) ) {
+        fragments.push( prose( text.slice( start, match.index ) ), renderFormula( match ) );
+        start = match.index + match[ 0 ].length;
+    }
+    fragments.push( prose( text.slice( start ) ) );
+    return fragments.join( '' );
+}
+
+export function richList( items = [] ) {
+    return `<ul>${items.map( ( item ) => `<li>${rich( item )}</li>` ).join( '' )}</ul>`;
+}
+
+export function safeExternalUrl( value ) {
+    try {
+        const url = new URL( value );
+        return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+    } catch {
+        return '';
+    }
+}
+
+export function externalLink( url, label, accessibleLabel = '' ) {
+    const href = safeExternalUrl( url );
+    if ( !href ) return '';
+    const name = accessibleLabel ? ` aria-label="${escapeText( accessibleLabel )}"` : '';
+    return `<a href="${escapeText( href )}" target="_blank" rel="noopener"${name}>${escapeText( label )}</a>`;
+}
+
+export function sourceReference( claim ) {
+    return externalLink( claim.sourceUrl, 'Open original paper' );
+}
+
+export function isInteriorExperiment( evidence ) {
+    return evidence.id === 'evidence-N3-interior' && evidence.claimId === 'N3-interior-demo@1';
+}
+
+export function evidenceLink( url ) {
+    if ( url === './data/experiment.json' ) {
+        return '<a href="./data/experiment.json" target="_blank" rel="noopener">Experiment results (JSON)</a>';
+    }
+    return externalLink( url, 'Code and records' );
+}
+
+const status = {
+    full_text_statement: 'Statement from full text',
+    abstract_contribution: 'Contribution from abstract',
+    derived_example: 'Atlas example',
+    source_extracted: 'Statement from full text',
+};
+
+function claimNumber( claim ) {
+    return escapeText( claim.number || claim.claimKind || 'Result' );
+}
+
+function sourceStatus( claim ) {
+    return escapeText( status[ claim.extractionStatus ] || claim.extractionStatus || 'Source result' );
+}
+
+function claimHeading( claim ) {
+    const label = [ 'abstract_contribution', 'derived_example' ].includes( claim.extractionStatus )
+        ? 'abstract-label'
+        : '';
+    return `<span class="result-number">${claimNumber( claim )}</span>
+    <strong>${rich( claim.title )}</strong>
+    <small class="${label}">${sourceStatus( claim )}</small>`;
+}
+
+function claimBody( claim, inlineReview ) {
+    const notes = claim.reviewNotes?.length
+        ? claim.reviewNotes
+        : [ 'The statement has been extracted. Independent review of the full proof is pending.' ];
+    const review = inlineReview
+        ? `<details class="claim-check"><summary>Review notes and open questions</summary>${richList( notes )}</details>`
+        : `<button type="button" data-result-review="${escapeText( claim.id )}">View review and evidence</button>`;
+    const notation = claim.notation?.length
+        ? `<details><summary>Notation</summary>${richList( claim.notation )}</details>`
+        : '';
+    return `<div class="theorem-body">
+        <div class="source-location">
+            <span>${escapeText( claim.locator )}</span>
+            ${sourceReference( claim )}
+            <details><summary>Version used</summary><small>${escapeText( claim.sourceVersion )}</small></details>
+        </div>
+        <p class="why">${rich( claim.importance || claim.scope )}</p>
+        <h4>Statement</h4>
+        <p>${rich( claim.statement )}</p>
+        <h4>Assumptions and scope</h4>
+        ${richList( claim.assumptions )}
+        <p class="scope-limit">${rich( claim.scope )}</p>
+        ${notation}
+        ${review}
+    </div>`;
+}
+
+export function claimCard( claim, open = false, prefix = '', { inlineReview = false } = {} ) {
+    return `<details class="theorem-card" id="${escapeText( prefix )}result-${escapeText( claim.id )}"${open ? ' open' : ''}>
+        <summary>${claimHeading( claim )}</summary>
+        ${claimBody( claim, inlineReview )}
+    </details>`;
+}
+
+export const orderedClaims = ( data, paperId ) =>
+    data.claims
+        .filter( ( claim ) => claim.paperId === paperId )
+        .sort( ( a, b ) => ( b.priority === 'core' ) - ( a.priority === 'core' ) );
+
+export function sourceResult( claim ) {
+    return `<article class="source-result" id="reader-focus-result-${escapeText( claim.id )}">
+        <header class="source-result-heading">
+            <span class="result-number">${claimNumber( claim )}</span>
+            <h3>${rich( claim.title )}</h3>
+            <small>${sourceStatus( claim )}</small>
+        </header>
+        ${claimBody( claim, true )}
+    </article>`;
+}
+
+export function sourceIndex( data, paper, selectedId ) {
+    const buttons = orderedClaims( data, paper.id ).map( ( claim ) => {
+        const current = claim.id === selectedId ? ' aria-current="true"' : '';
+        return `<button type="button" data-source-claim="${escapeText( claim.id )}" aria-controls="reader-source-content"${current}>
+            <span>${claimNumber( claim )}</span><strong>${rich( claim.title )}</strong>
+        </button>`;
+    } );
+    return `<nav class="source-index" aria-label="Theorem and result index">
+        <h3>Theorems and results</h3>
+        <div class="source-index-list">${buttons.join( '' )}</div>
+    </nav>`;
+}
+
+export const readingLayerNames = [ 'Paper overview', 'Source results', 'Review and evidence' ];
+
+function paperLinks( paper ) {
+    return `<div class="deck-links">
+        ${externalLink( paper.url, 'DOI' )} ${externalLink( paper.versionUrl || paper.source, 'Selected version' )}
+    </div><p class="deck-version">${escapeText( paper.versionLabel || paper.versionYear )}</p>`;
+}
+
+function countLabel( count, noun ) {
+    return `${count} ${noun}${count === 1 ? '' : 's'}`;
+}
+
+function paperOverview( paper, claims ) {
+    const counts = [ countLabel( claims.length, 'record' ) ];
+    if ( paper.theoremIndex?.length ) counts.push( countLabel( paper.theoremIndex.length, 'theorem' ) );
+    return `<div class="deck-cover">
+        <h2>${escapeText( paper.shortTitle )}</h2><p>${rich( paper.summary )}</p>
+        <span class="deck-count">${counts.join( ' · ' )}</span>
+        <h3>Why read this paper?</h3>${richList( paper.priorities )}
+        ${paperLinks( paper )}
+        <p class="deck-limit">The proofs in this paper still require review.</p>
+    </div>`;
+}
+
+function paperSources( paper, claims, prefix ) {
+    const citations = Number.isInteger( paper.citationCount )
+        ? `Cumulative Crossref citations at retrieval: ${paper.citationCount}.`
+        : 'Crossref citation count unavailable.';
+    const note =
+        paper.extractionNote ||
+        'Extraction status reflects the available source. Proof review is recorded separately.';
+    return `<details class="paper-reference">
+        <summary>Paper, version, and source links</summary>
+        <p>${escapeText( paper.title )}</p><p>${escapeText( paper.authors.join( ' · ' ) )}</p>
+        ${paperLinks( paper )}<p>${citations}</p>
+    </details>
+    <p class="deck-intro">${rich( note )}</p>
+    <details class="reading-priorities"><summary>Suggested starting points</summary>${richList( paper.priorities )}</details>
+    ${claims.map( ( claim ) => claimCard( claim, false, prefix, { inlineReview: true } ) ).join( '' )}`;
+}
+
+function evidenceSummary( evidence ) {
+    const command = evidence.command
+        ? `<pre>${escapeText( evidence.command )}</pre><small>${escapeText( evidence.environment )}</small>`
+        : '';
+    const hash = evidence.artifactSha256
+        ? `<details><summary>Result SHA-256</summary><code>${escapeText( evidence.artifactSha256 )}</code></details>`
+        : '';
+    return `<div class="deck-evidence">
+        <b>${escapeText( evidence.summary )}</b><p>${rich( evidence.scope )}</p>
+        ${evidenceLink( evidence.url )}${command}${hash}
+    </div>`;
+}
+
+function evidenceGap( claims ) {
+    let description =
+        'The preceding view lists the results and assumptions extracted from the source.';
+    if ( !claims.length ) description = 'No claims have been recorded for this paper.';
+    else if ( claims.every( ( claim ) => claim.extractionStatus === 'abstract_contribution' ) ) {
+        description =
+            'The abstract supports the contributions in the preceding view. The complete theorems and assumptions still need to be checked against the full text.';
+    }
+    return `<p>${description} No completed Lean or numerical verification is available.</p>`;
+}
+
+function paperEvidence( claims, records ) {
+    const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
+    const evidence = records.filter( ( item ) => claimIds.has( item.claimId ) );
+    const targets = claims
+        .slice( 0, 4 )
+        .map( ( claim ) => `${claim.number || claim.title}: ${claim.scope}` );
+    return `<h3>Available evidence</h3>
+        ${evidence.length ? evidence.map( evidenceSummary ).join( '' ) : evidenceGap( claims )}
+        ${evidence.some( isInteriorExperiment ) ? '<div class="experiment"></div>' : ''}
+        <h3>Specific review targets</h3>${richList( targets )}
+        <p class="deck-limit">The numerical results cover the stated model and parameters. A Lean proof and a review of the whole paper are pending.</p>`;
+}
+
+function deckNavigation( paper, layer ) {
+    if ( layer === 0 )
+        return '<span>1 / 3 · Paper overview</span><small>Proof review pending</small>';
+    const id = escapeText( paper.id );
+    return `<button type="button" data-deck-prev="${id}">Previous view</button>
+        <span><b>${layer + 1} / 3</b> ${readingLayerNames[ layer ]}</span>
+        <button type="button" data-deck-next="${id}"${layer === 2 ? ' disabled' : ''}>Next view</button>`;
+}
+
+export function deckCard( data, paper, layer = 0, options = {} ) {
+    const claims = data.claims.filter( ( claim ) => claim.paperId === paper.id );
+    let body = '';
+    switch ( layer ) {
+        case 0:
+            body = paperOverview( paper, claims );
+            break;
+        case 1:
+            body = paperSources( paper, orderedClaims( data, paper.id ), options.prefix );
+            break;
+        case 2:
+            body = paperEvidence( claims, data.evidence );
+            break;
+    }
+
+    const title = escapeText( paper.shortTitle );
+    if ( options.readingWindow ) {
+        return `<div class="deck-body" tabindex="0" aria-label="${title} · ${readingLayerNames[ layer ]}">${body}</div>`;
+    }
+    return `<header class="deck-header">
+        <span><b>${escapeText( paper.id )}</b>${layer ? ' ' + title : ''}</span>
+        <small>${escapeText( paper.year )} · ${paper.tier === 'core' ? 'Core' : 'Related'}</small>
+    </header>
+    <div class="deck-body ${layer === 0 ? 'cover-body' : ''}" tabindex="-1" aria-label="${title} content">${body}</div>
+    <footer class="deck-footer">${deckNavigation( paper, layer )}</footer>`;
+}
+
+export function deckPage( data, layers = {}, query = '', showSecondary = true ) {
+    const term = query.trim().toLowerCase();
+    const matches = data.papers.filter( ( paper ) =>
+        [ paper.id, paper.title, paper.shortTitle, paper.doi, ...paper.authors ]
+            .join( ' ' )
+            .toLowerCase()
+            .includes( term ),
+    );
+    const related = matches.filter( ( paper ) => paper.tier === 'secondary' );
+    const core = matches.filter( ( paper ) => paper.tier === 'core' );
+    const count = showSecondary ? matches.length : core.length;
+    let message = `Found ${countLabel( count, 'paper' )}`;
+    if ( !count )
+        message =
+            related.length && !showSecondary
+                ? 'No matching paper in this scope. Include related papers using the Paper map menu.'
+                : 'No papers found. Try a title, author, or DOI.';
+
+    const grid = ( papers ) =>
+        `<div class="deck-grid">${papers
+            .map(
+                ( paper ) =>
+                    `<article class="paper-deck" id="deck-${escapeText( paper.id )}">${deckCard( data, paper, layers[ paper.id ] || 0 )}</article>`,
+            )
+            .join( '' )}</div>`;
+    return `<div class="deck-introduction">
+        <div><span class="eyebrow">Nonlocal Atlas</span><h1>Papers on nonlocal diffusion</h1>
+        <p>Select a paper to see source statements, assumptions, and evidence.</p></div>
+        <label><span class="sr-only">Find a paper</span><input id="deck-search" type="search" value="${escapeText( query )}" placeholder="Search by paper or author"></label>
+    </div>
+    ${term ? `<p class="search-result-status" role="status">${message}</p>` : ''}
+    <div class="deck-section-title"><h2>Five core papers</h2><span>Selected papers and versions through 2021</span></div>
+    ${grid( core )}
+    ${showSecondary ? `<div class="deck-section-title" id="secondary-section"><h2>Closely related papers</h2></div>${grid( related )}` : ''}
+    <p class="deck-endnote">Connections are documented in the sources. Citation counts are cumulative and measure bibliographic activity.</p>`;
+}

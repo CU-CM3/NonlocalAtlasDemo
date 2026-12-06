@@ -1,0 +1,117 @@
+{
+  "experiment": "N3 interior constant-kernel operator",
+  "source": "https://www.columbia.edu/~qd2125/Res/ttd17amc.pdf",
+  "locator": "Equations (24), (27); interior x=1/2 only",
+  "implementation": "Demo midpoint quadrature with optional exact second-moment normalization; not paper scheme (36)",
+  "environment": "Node.js v24.22.3",
+  "parameters": {
+    "function": "sin(pi*x)",
+    "x": 0.5,
+    "m": 8
+  },
+  "corrected": [
+    {
+      "delta": 0.25,
+      "m": 8,
+      "value": 9.572305684999982,
+      "continuum": 9.569633648917819,
+      "error": 0.29729871608937586,
+      "rate": null
+    },
+    {
+      "delta": 0.125,
+      "m": 8,
+      "value": 9.79446952059894,
+      "continuum": 9.793782372697848,
+      "error": 0.07513488049041861,
+      "rate": 1.9843585101738066
+    },
+    {
+      "delta": 0.0625,
+      "m": 8,
+      "value": 9.850769643229517,
+      "continuum": 9.850596642499966,
+      "error": 0.01883475785984068,
+      "rate": 1.9960853314894442
+    },
+    {
+      "delta": 0.03125,
+      "m": 8,
+      "value": 9.86489251547986,
+      "continuum": 9.864849189160623,
+      "error": 0.004711885609497202,
+      "rate": 1.9990210656963048
+    },
+    {
+      "delta": 0.015625,
+      "m": 8,
+      "value": 9.868426229829407,
+      "continuum": 9.86841539348643,
+      "error": 0.0011781712599514549,
+      "rate": 1.9997552495095083
+    },
+    {
+      "delta": 0.0078125,
+      "m": 8,
+      "value": 9.869309845780405,
+      "continuum": 9.869307136399584,
+      "error": 0.00029455530895283744,
+      "rate": 1.9999388048252786
+    }
+  ],
+  "uncorrected": [
+    {
+      "delta": 0.25,
+      "m": 8,
+      "value": 9.53491386591795,
+      "continuum": 9.569633648917819,
+      "error": 0.3346905351714078,
+      "rate": null
+    },
+    {
+      "delta": 0.125,
+      "m": 8,
+      "value": 9.7562098740341,
+      "continuum": 9.793782372697848,
+      "error": 0.11339452705525765,
+      "rate": 1.5614767423127542
+    },
+    {
+      "delta": 0.0625,
+      "m": 8,
+      "value": 9.812290074310653,
+      "continuum": 9.850596642499966,
+      "error": 0.05731432677870529,
+      "rate": 0.9843832932687602
+    },
+    {
+      "delta": 0.03125,
+      "m": 8,
+      "value": 9.826357779091268,
+      "continuum": 9.864849189160623,
+      "error": 0.04324662199809026,
+      "rate": 0.4063083644737651
+    },
+    {
+      "delta": 0.015625,
+      "m": 8,
+      "value": 9.829877689869136,
+      "continuum": 9.86841539348643,
+      "error": 0.0397267112202222,
+      "rate": 0.12247808324927836
+    },
+    {
+      "delta": 0.0078125,
+      "m": 8,
+      "value": 9.830757854195326,
+      "continuum": 9.869307136399584,
+      "error": 0.038846546894031775,
+      "rate": 0.03232300289768702
+    }
+  ],
+  "limits": [
+    "No boundary-value equation is solved.",
+    "No verification of Theorem 3.10 or 3.11.",
+    "Finite runs do not establish asymptotic compatibility for general data."
+  ]
+}

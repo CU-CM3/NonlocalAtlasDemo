@@ -304,11 +304,9 @@ TSWLatexianTemp*
 
 *.pyc
 
-# Local test suite
-/tests/
-
 # Temporary files and local-only tooling
 /feed/
+/.preview/
 /tmp/
 /temp/
 /scratch/
@@ -319,5 +317,18 @@ TSWLatexianTemp*
 # Development dependencies
 node_modules/
 
+# Local documentation and scripts outside the Pages build and preview
+/docs/
+/scripts/*
+!/scripts/build.mjs
+!/scripts/model.mjs
+!/scripts/serve.mjs
+
+# Local tests
+tests/
+*.test.*
+*.spec.*
+
 # Generated build output
+/.atlas-build-*/
 /dist/
