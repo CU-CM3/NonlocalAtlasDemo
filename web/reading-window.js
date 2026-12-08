@@ -316,7 +316,7 @@ export function createReadingWindow( data ) {
         dialog.close();
         document.body.classList.remove( 'reading-window-open' );
         history.replaceState( null, '', location.pathname + location.search );
-        focusControl( opener?.isConnected ? opener : document.getElementById( 'paper-menu-trigger' ) );
+        focusControl( opener?.isConnected ? opener : document.querySelector( '.network-viewport' ) );
     }
 
     function requestedItem( layer, { claimId, evidenceId } ) {
@@ -353,12 +353,7 @@ export function createReadingWindow( data ) {
                 layers: new Map(),
             } );
         memory = historyByPaper.get( id );
-        opener =
-            trigger ||
-            Array.from( document.querySelectorAll( '[data-expand-paper]' ) ).find(
-                ( button ) => button.dataset.expandPaper === id,
-            ) ||
-            document.activeElement;
+        opener = trigger || document.getElementById( 'map-paper-' + id ) || document.activeElement;
         expanded = null;
         sourceBrowser = null;
         evidenceBrowser = null;

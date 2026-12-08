@@ -15,10 +15,11 @@
         <link rel="stylesheet" href="./reading.css" />
         <link rel="stylesheet" href="./network.css" />
         <link rel="stylesheet" href="./reader-detail.css" />
+        <link rel="modulepreload" href="./app.js" />
 
         <script defer src="./vendor/autoform/project-map-layout.js"></script>
         <script defer src="./vendor/autoform/project-map-local.js"></script>
-        <script type="module" src="./app.js"></script>
+        <script defer src="./start.js"></script>
     </head>
 
     <body>
@@ -32,87 +33,72 @@
 
         <a class="skip-link" href="#main-content">Skip to workspace</a>
 
-        <header class="masthead">
-            <a class="brand" href="./">
-                <span class="monogram" aria-hidden="true">NA</span>
-                <strong>Nonlocal Atlas</strong>
-            </a>
-            <nav class="navigation" aria-label="Workspace">
-                <div class="nav-tabs">
-                    <div class="paper-nav" id="paper-nav">
-                        <button
-                            type="button"
-                            id="paper-menu-trigger"
-                            class="active"
-                            data-mode="reading"
-                            aria-pressed="true"
-                            aria-haspopup="menu"
-                            aria-controls="paper-layer-menu"
-                            aria-expanded="false"
-                        >
-                            Paper map
-                        </button>
-                        <div class="paper-menu-wrap" id="paper-menu-wrap" hidden>
-                            <div
-                                class="paper-layer-menu"
-                                id="paper-layer-menu"
-                                role="menu"
-                                aria-labelledby="paper-menu-heading"
-                            >
-                                <p
-                                    class="paper-menu-title"
-                                    id="paper-menu-heading"
-                                    role="presentation"
-                                >
-                                    Paper scope
-                                </p>
-                                <button
-                                    type="button"
-                                    role="menuitemradio"
-                                    tabindex="-1"
-                                    aria-checked="false"
-                                    data-paper-depth="1"
-                                >
-                                    <span class="menu-check" aria-hidden="true">✓</span>
-                                    <span>Core papers</span>
-                                    <small>5 papers</small>
-                                </button>
-                                <button
-                                    type="button"
-                                    role="menuitemradio"
-                                    tabindex="-1"
-                                    aria-checked="true"
-                                    data-paper-depth="2"
-                                >
-                                    <span class="menu-check" aria-hidden="true">✓</span>
-                                    <span>Core and related papers</span>
-                                    <small>15 papers</small>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <button
-                        type="button"
-                        data-mode="workflow"
-                        aria-controls="workflow-panel"
-                        aria-pressed="false"
-                    >
-                        Workflow
-                    </button>
-                    <button
-                        type="button"
-                        data-mode="discovery"
-                        aria-controls="discovery-panel"
-                        aria-pressed="false"
-                    >
-                        Paper search
-                    </button>
-                </div>
-            </nav>
-            <a class="credits-link" href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">
-                Credits ↗
-            </a>
+        <header class="masthead on-canvas">
+            <button type="button" id="back-to-map" data-mode="reading" hidden>← Paper map</button>
+            <button
+                type="button"
+                id="help-trigger"
+                aria-label="Help"
+                aria-haspopup="dialog"
+                aria-controls="atlas-help"
+                title="Help (?)"
+            >
+                ?
+            </button>
         </header>
+
+        <dialog id="atlas-help" aria-labelledby="atlas-help-title">
+            <header class="help-heading">
+                <h2 id="atlas-help-title">Atlas guide</h2>
+                <form method="dialog">
+                    <button type="submit" aria-label="Close help" autofocus>Close</button>
+                </form>
+            </header>
+            <div class="help-body">
+                <div id="map-search-tools">
+                    <label for="deck-search">Find papers on the map</label>
+                    <input
+                        id="deck-search"
+                        type="search"
+                        placeholder="Title, author, DOI, or keyword"
+                        autocomplete="off"
+                    />
+                    <small id="map-search-status" role="status"></small>
+                </div>
+                <div id="network-guide" hidden></div>
+                <section id="workflow-guide" hidden>
+                    <h3>Research workflow</h3>
+                    <p>
+                        Select a step to inspect the paper selection, citation records, or review
+                        evidence.
+                    </p>
+                </section>
+                <section id="discovery-guide" hidden>
+                    <h3>Paper search</h3>
+                    <p>
+                        Search sends your keywords and publication cutoff to Crossref. Duplicate
+                        records appear only once.
+                    </p>
+                    <p>
+                        Check citations compares atlas DOIs with reference lists in Crossref. The
+                        paper can contain citations that Crossref omits.
+                    </p>
+                    <p>
+                        Export search results saves the bibliographic records and their sources as a
+                        JSON file.
+                    </p>
+                </section>
+            </div>
+            <nav class="help-links" aria-label="Explore the atlas">
+                <button type="button" data-mode="workflow" aria-controls="workflow-panel">
+                    Workflow
+                </button>
+                <button type="button" data-mode="discovery" aria-controls="discovery-panel">
+                    Paper search
+                </button>
+                <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Credits ↗</a>
+            </nav>
+        </dialog>
 
         <main id="main-content" tabindex="-1" class="workspace simple-mode reading-mode">
             <aside class="outline" aria-labelledby="topic">
@@ -154,7 +140,6 @@
                 <section aria-label="Paper map" id="reading-panel" class="reading-panel">
                     <p class="atlas-loading" role="status">Loading the paper map…</p>
                 </section>
-                <p class="sr-only" id="map-search-status" role="status"></p>
 
                 <section aria-label="Research map" id="map-panel" class="map-panel" hidden>
                     <header class="map-heading">
@@ -274,26 +259,6 @@
                     hidden
                 >
                     <header class="workflow-intro"><h1 id="search-title">Paper search</h1></header>
-                    <details class="discovery-help">
-                        <summary>How do these tools work?</summary>
-                        <div class="discovery-help-panel">
-                            <p>
-                                <b>Search.</b>
-                                Send your keywords and publication cutoff to Crossref to find
-                                candidate papers. Duplicate records are filtered from the results.
-                            </p>
-                            <p>
-                                <b>Check citations.</b>
-                                Look up atlas DOIs in Crossref to compare reference lists. An
-                                unmatched citation can still appear in the original paper.
-                            </p>
-                            <p>
-                                <b>Export.</b>
-                                Save the current results and sources as JSON. The export contains
-                                bibliographic records.
-                            </p>
-                        </div>
-                    </details>
                     <section class="citation-audit" aria-labelledby="audit-heading">
                         <div>
                             <h2 id="audit-heading">Atlas citations</h2>

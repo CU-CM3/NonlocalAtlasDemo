@@ -3,6 +3,7 @@ import { createDiscoveryView } from './discovery-view.js';
 import { publicDiscovery } from './discovery.js';
 import { rich, escapeText as esc, externalLink as link } from './reading.js';
 import { networkPage, mountNetwork } from './paper-network.js';
+import { paperGroupName } from './paper-groups.js';
 import { createReadingWindow, createConnectionWindow } from './reading-window.js';
 
 import { auditCards, itemInspector, workflowLabels, verdictLabels } from './item-inspector.js';
@@ -600,8 +601,14 @@ function render() {
         unmountNetwork = null;
         byId( 'reading-panel' ).replaceChildren();
     }
+    const reading = state.mode === 'reading';
+    document.querySelector( '.masthead' ).classList.toggle( 'on-canvas', reading );
+    byId( 'back-to-map' ).hidden = reading;
+    byId( 'map-search-tools' ).hidden = !reading;
+    byId( 'workflow-guide' ).hidden = state.mode !== 'workflow';
+    byId( 'discovery-guide' ).hidden = state.mode !== 'discovery';
     document.querySelector( '.workspace' ).classList.toggle( 'simple-mode', state.mode !== 'map' );
-    document.querySelector( '.workspace' ).classList.toggle( 'reading-mode', state.mode === 'reading' );
+    document.querySelector( '.workspace' ).classList.toggle( 'reading-mode', reading );
     for ( const mode of [ 'reading', 'map', 'workflow', 'discovery' ] ) {
         byId( mode + '-panel' ).hidden = state.mode !== mode;
     }
@@ -609,7 +616,6 @@ function render() {
         b.classList.toggle( 'active', b.dataset.mode === state.mode );
         b.setAttribute( 'aria-pressed', b.dataset.mode === state.mode );
     } );
-    syncPaperMenu();
     if ( state.mode === 'reading' ) renderReading();
     else if ( state.mode === 'map' ) {
         renderTree();
@@ -628,49 +634,28 @@ function renderReading() {
     unmountNetwork = mountNetwork( panel, state.data, state.network, {
         openPaper: ( id, layer, trigger ) => readingWindow.open( id, layer, trigger ),
         openConnection: connectionWindow,
-        setScope: ( secondary ) => setPaperScope( secondary, '.paper-scope' ),
+        guideHost: byId( 'network-guide' ),
+        setScope: setPaperScope,
     } );
     const count = panel.querySelectorAll( '.network-card' ).length;
     byId( 'map-search-status' ).textContent =
-        count + ( count === 1 ? ' paper' : ' papers' ) + ' shown.';
+        count + ( count === 1 ? ' paper' : ' papers' ) + ' in this view.';
 
-    const search = byId( 'deck-search' );
-    const applySearch = ( e ) => {
-        if ( e.isComposing ) return;
-        const pos = e.target.selectionStart;
-        state.readingQuery = e.target.value;
-        renderReading();
-        const input = byId( 'deck-search' );
-        input.focus( { preventScroll: true } );
-        if ( pos !== null ) input.setSelectionRange( pos, pos );
-    };
-
-    search.oninput = applySearch;
-    search.oncompositionend = applySearch;
+    byId( 'deck-search' ).value = state.readingQuery;
 }
 
-function syncPaperMenu() {
-    const papers = state.data.papers;
-    for ( const b of document.querySelectorAll( '[data-paper-depth]' ) ) {
-        const all = b.dataset.paperDepth === '2';
-        b.setAttribute( 'aria-checked', all === !!state.showSecondary );
-        b.querySelector( 'small' ).textContent =
-            ( all ? papers.length : papers.filter( ( p ) => p.tier === 'core' ).length ) + ' papers';
-    }
-}
-
-function setPaperScope( secondary, returnTo ) {
+function setPaperScope( secondary ) {
     state.network ??= {};
     if ( secondary && !state.showSecondary ) state.network.revealScope = true;
     if ( !secondary && state.showSecondary ) {
-        state.network.pose = state.network.overview ? state.network.savedPose : null;
+        state.network.pose = null;
         state.network.overview = false;
     }
     state.showSecondary = secondary;
     state.mode = 'reading';
     render();
     history.replaceState( null, '', location.pathname + location.search );
-    document.querySelector( returnTo )?.focus( { preventScroll: true } );
+    document.querySelector( '.paper-scope' )?.focus( { preventScroll: true } );
 }
 
 function nextControlIndex( key, current, length ) {
@@ -680,89 +665,6 @@ function nextControlIndex( key, current, length ) {
     return ( current + step + length ) % length;
 }
 
-function bindPaperMenu() {
-    const nav = byId( 'paper-nav' );
-    const trigger = byId( 'paper-menu-trigger' );
-    const menu = byId( 'paper-menu-wrap' );
-    const options = [ ...menu.querySelectorAll( '[data-paper-depth]' ) ];
-    let openByClick = false;
-
-    const open = () => {
-        menu.hidden = false;
-        trigger.setAttribute( 'aria-expanded', 'true' );
-    };
-
-    const close = () => {
-        openByClick = false;
-        menu.hidden = true;
-        trigger.setAttribute( 'aria-expanded', 'false' );
-    };
-
-    nav.onpointerenter = ( e ) => {
-        if ( e.pointerType === 'mouse' ) open();
-    };
-    nav.onpointerleave = () => {
-        if ( !menu.contains( document.activeElement ) ) close();
-    };
-    nav.onfocusout = ( e ) => {
-        if ( !nav.contains( e.relatedTarget ) ) close();
-    };
-    trigger.onclick = ( e ) => {
-        if ( openByClick && state.mode === 'reading' ) {
-            close();
-            return;
-        }
-        if ( state.mode !== 'reading' ) {
-            state.mode = 'reading';
-            render();
-        }
-        open();
-        openByClick = true;
-        if ( e.detail === 0 )
-            ( options.find( ( b ) => b.getAttribute( 'aria-checked' ) === 'true' ) || options[ 0 ] ).focus();
-    };
-    trigger.onkeydown = ( e ) => {
-        if ( e.key === 'ArrowDown' || e.key === 'ArrowUp' ) {
-            e.preventDefault();
-            e.stopPropagation();
-            open();
-            options[ e.key === 'ArrowUp' ? options.length - 1 : 0 ].focus();
-        }
-    };
-    nav.onkeydown = ( e ) => {
-        if ( e.key === 'Escape' ) {
-            e.preventDefault();
-            close();
-            trigger.focus( { preventScroll: true } );
-        }
-        if (
-            options.includes( document.activeElement ) &&
-            [ 'ArrowDown', 'ArrowUp', 'Home', 'End' ].includes( e.key )
-        ) {
-            e.preventDefault();
-            const current = options.indexOf( document.activeElement );
-            const next = nextControlIndex( e.key, current, options.length );
-            options[ next ].focus();
-        }
-    };
-    for ( const option of options )
-        option.onclick = () => {
-            setPaperScope( option.dataset.paperDepth === '2', '#paper-menu-trigger' );
-            close();
-        };
-    document.addEventListener( 'pointerdown', ( e ) => {
-        if ( !nav.contains( e.target ) ) close();
-    } );
-    window.addEventListener( 'resize', close );
-    document.addEventListener(
-        'scroll',
-        ( e ) => {
-            if ( !menu.contains( e.target ) ) close();
-        },
-        true,
-    );
-}
-
 function openPaper( id, layer = 1, options = {} ) {
     const item = items.get( id );
     if ( !item ) return;
@@ -770,15 +672,11 @@ function openPaper( id, layer = 1, options = {} ) {
     state.mode = 'reading';
     state.readingQuery = '';
     if ( p.tier === 'secondary' ) state.showSecondary = true;
+    state.network?.foldedGroups?.delete( paperGroupName( p ) );
     state.selected = id;
     render();
     const readerOptions = item.kind === 'claim' ? { ...options, claimId: item.id } : options;
-    readingWindow.open(
-        p.id,
-        layer,
-        document.querySelector( '[data-expand-paper="' + CSS.escape( p.id ) + '"]' ),
-        readerOptions,
-    );
+    readingWindow.open( p.id, layer, byId( 'map-paper-' + p.id ), readerOptions );
 }
 
 function zoom( factor ) {
@@ -852,14 +750,50 @@ function bindDiscoveryControls() {
 }
 
 function bindNavigation() {
-    document.querySelectorAll( '[data-mode]' ).forEach(
-        ( b ) =>
-            ( b.onclick = () => {
-                state.mode = b.dataset.mode;
-                render();
-            } ),
-    );
-    bindPaperMenu();
+    const help = byId( 'atlas-help' );
+    const trigger = byId( 'help-trigger' );
+    const openHelp = () => {
+        trigger.focus( { preventScroll: true } );
+        help.showModal();
+    };
+    trigger.onclick = openHelp;
+    document.addEventListener( 'keydown', ( event ) => {
+        if (
+            event.key === '?' &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey &&
+            !event.target.closest( 'input, textarea, select, [contenteditable="true"]' ) &&
+            !document.querySelector( 'dialog[open]' )
+        ) {
+            event.preventDefault();
+            openHelp();
+        }
+    } );
+
+    const search = byId( 'deck-search' );
+    search.onkeydown = ( event ) => {
+        if ( event.key !== 'Escape' || event.isComposing ) return;
+        event.preventDefault();
+        help.close();
+    };
+    const applySearch = ( event ) => {
+        if ( event.isComposing || search.value === state.readingQuery ) return;
+        state.readingQuery = search.value;
+        renderReading();
+    };
+    search.oninput = applySearch;
+    search.oncompositionend = applySearch;
+
+    document.querySelectorAll( '[data-mode]' ).forEach( ( button ) => {
+        button.onclick = () => {
+            if ( help.open ) help.close();
+            state.mode = button.dataset.mode;
+            render();
+            byId( 'main-content' ).focus( { preventScroll: true } );
+            window.scrollTo( 0, 0 );
+        };
+    } );
     document.querySelectorAll( '[data-tab]' ).forEach( ( b ) => {
         b.onclick = () => {
             state.tab = b.dataset.tab;
@@ -977,7 +911,7 @@ function restoreLocation() {
     );
 }
 
-async function start() {
+export async function start() {
     const response = await fetch( './data/public.json' );
     if ( !response.ok ) throw new Error( 'Could not load atlas data. Rebuild the site and reload.' );
     state.data = await response.json();
@@ -1029,10 +963,3 @@ async function start() {
     }
     if ( state.mode === 'discovery' && !state.busy ) renderRun();
 }
-
-start().catch( ( error ) => {
-    byId( 'reading-panel' ).replaceChildren();
-    byId( 'error' ).hidden = false;
-    byId( 'error' ).textContent = 'Could not open the atlas. Reload the page to try again.';
-    console.error( error );
-} );

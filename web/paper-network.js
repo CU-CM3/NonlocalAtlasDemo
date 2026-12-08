@@ -10,7 +10,8 @@ import {
     connectionName,
 } from './paper-relations.js';
 
-import { connectionGeometry } from './map-geometry.js';
+import { paperGroupLayout, paperGroupName, groupHeaderHeight, groupInset } from './paper-groups.js';
+import { groupedConnectionGeometry } from './paper-group-connections.js';
 
 export {
     connectionGeometry,
@@ -24,35 +25,8 @@ export const expandIcon =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
 export const connectionWidth = relationWidth;
 
-// Keep card sizes readable while giving connectors about 15% more center spacing.
-const cardPositions = {
-    C2: [ 1135, 698 ],
-    N2: [ 641, 733 ],
-    S02: [ 1630, 733 ],
-    N3: [ 888, 1066 ],
-    S12: [ 1382, 1066 ],
-    S01: [ 871, 227 ],
-    S03: [ 1365, 227 ],
-    S04: [ 100, 595 ],
-    S05: [ 100, 986 ],
-    S08: [ 434, 1469 ],
-    S09: [ 905, 1515 ],
-    S10: [ 1388, 1515 ],
-    S06: [ 1871, 1469 ],
-    S13: [ 2170, 595 ],
-    S14: [ 2170, 986 ],
-};
-
 export function paperPositions( papers ) {
-    return new Map(
-        papers.map( ( p, i ) => {
-            const [ x, y ] = cardPositions[ p.id ] || [
-                100 + ( i % 4 ) * 495,
-                227 + Math.floor( i / 4 ) * 391,
-            ];
-            return [ p.id, { x, y, w: 370, h: 260 } ];
-        } ),
-    );
+    return paperGroupLayout( papers ).positions;
 }
 
 export function boundsOf( boxes ) {
@@ -105,38 +79,22 @@ function legendLine( label, width, dash = '' ) {
 }
 
 function lineKey() {
-    const colors = Object.values( relationTypes )
-        .map( ( { color, label } ) => `<span><i style="background: ${color}"></i>${esc( label )}</span>` )
+    const types = Object.values( relationTypes )
+        .map( ( { label, description } ) => `<dt>${esc( label )}</dt><dd>${esc( description )}</dd>` )
         .join( '' );
     const strengths = Object.entries( importanceLabels )
         .map( ( [ importance, label ] ) => legendLine( label, relationWidth( { importance } ) ) )
         .join( '' );
-
     return `<details class="line-key">
-        <summary>Legend</summary>
-        <div class="line-key-panel" tabindex="0" role="region" aria-label="Connection legend">
-            <section>
-                <h3>Color · relation type</h3>
-                <div class="line-key-colors">${colors}</div>
-            </section>
-            <section>
-                <h3>Width · connection strength</h3>
-                ${strengths}
-                <p class="line-key-note">Within each relation type, thicker lines mark closer connections.</p>
-            </section>
-            <section>
-                <h3>Line style · source</h3>
-                ${legendLine( 'Solid: explicitly stated in the source', 2.5 )}
-                ${legendLine( 'Dashed: comparison of the two papers', 2.5, relationTypes.problem.dash )}
-                <p class="line-key-note">The spacing of dashes has no additional meaning.</p>
-            </section>
-            <section>
-                <h3>Arrows · direction</h3>
-                <p>A → B means that A cites B or builds on its framework.</p>
-                <p class="line-key-note">Shared problems and method comparisons have no direction.</p>
-            </section>
-            <p class="line-key-footer">Select a line to inspect the rationale and the supporting sources.</p>
-        </div>
+        <summary>Connection legend</summary>
+        <dl>${types}</dl>
+        <h3>Line width</h3>
+        <p>Within each type, thicker lines mark closer connections.</p>
+        ${strengths}
+        <h3>Line style</h3>
+        ${legendLine( 'A solid line marks a connection stated in the source.', 2.5 )}
+        ${legendLine( 'A dashed line marks a comparison between papers.', 2.5, relationTypes.problem.dash )}
+        <p>Read all dash spacings the same way.</p>
     </details>`;
 }
 
@@ -153,20 +111,21 @@ function connectionPaths( connection ) {
     </g>`;
 }
 
-function paperCard( paper, box ) {
+function paperCard( paper ) {
     const id = esc( paper.id );
-    const style = `left: ${box.x}px; top: ${box.y}px; width: ${box.w}px; height: ${box.h}px`;
     const keywords = ( paper.keywords || [] ).map( ( word ) => `<li>${esc( word )}</li>` ).join( '' );
     return `<article class="network-card ${esc( paper.tier )}" aria-labelledby="map-paper-${id}"
-        id="deck-${id}" data-paper="${id}" style="${style}">
+        id="deck-${id}" data-paper="${id}">
         <header>
             <span><b>${id}</b><span>${esc( paper.year )}</span></span>
             <button class="expand-button" data-expand-paper="${id}" title="Open the three reading views"
                 aria-label="Open ${id} in three reading views">${expandIcon}</button>
         </header>
-        <h2 class="network-card-heading">
-            <button id="map-paper-${id}" class="network-title" data-read-paper="${id}">${esc( paper.title )}</button>
-        </h2>
+        <h3 class="network-card-heading">
+            <button id="map-paper-${id}" class="network-title" data-read-paper="${id}" title="${esc( paper.title )}">
+                ${esc( paper.title )}
+            </button>
+        </h3>
         <p class="network-authors">${paper.authors.map( esc ).join( ' · ' )}</p>
         <ul class="network-keywords">${keywords}</ul>
         <footer>
@@ -178,11 +137,8 @@ function paperCard( paper, box ) {
 
 function relationFilter( [ type, { color, label, description } ] ) {
     const id = esc( type );
-    return `<span class="legend-item">
-        <button data-relation-type="${id}" aria-pressed="true" aria-describedby="relation-help-${id}"
-            style="--relation-color: ${color}"><i></i>${esc( label )}</button>
-        <span class="legend-help" role="tooltip" id="relation-help-${id}">${esc( description )}</span>
-    </span>`;
+    return `<button type="button" data-relation-type="${id}" aria-pressed="true" title="${esc( description )}"
+        style="--relation-color: ${color}"><i aria-hidden="true"></i>${esc( label )}</button>`;
 }
 
 export function networkPage( data, query = '', secondary = true ) {
@@ -193,19 +149,36 @@ export function networkPage( data, query = '', secondary = true ) {
             paper.id,
             paper.title,
             paper.shortTitle,
+            paperGroupName( paper ),
             paper.doi,
             ...paper.authors,
             ...( paper.keywords || [] ),
         ];
         return !search || fields.join( ' ' ).toLowerCase().includes( search );
     } );
-    const positions = paperPositions( data.papers );
-    const ids = new Set( papers.map( ( paper ) => paper.id ) );
+    const byId = new Map( papers.map( ( paper ) => [ paper.id, paper ] ) );
+    const ids = new Set( byId.keys() );
     const lines = paperConnections( data )
         .filter( ( { from, to } ) => ids.has( from ) && ids.has( to ) )
         .map( connectionPaths )
         .join( '' );
-    const cards = papers.map( ( paper ) => paperCard( paper, positions.get( paper.id ) ) ).join( '' );
+    const groups = paperGroupLayout( data.papers )
+        .groups.map( ( group, index ) => {
+            const members = group.paperIds.filter( ( id ) => ids.has( id ) );
+            if ( !members.length ) return '';
+            return `<section class="paper-group" data-group="${esc( group.name )}" aria-labelledby="group-title-${index}">
+            <h2 class="paper-group-heading">
+                <button type="button" aria-expanded="true" aria-controls="group-papers-${index}">
+                    <span id="group-title-${index}">${esc( group.name )}</span>
+                    <span class="group-count">${members.length} ${members.length === 1 ? 'paper' : 'papers'}</span>
+                </button>
+            </h2>
+            <div class="group-papers" id="group-papers-${index}">
+                ${members.map( ( id ) => paperCard( byId.get( id ) ) ).join( '' )}
+            </div>
+        </section>`;
+        } )
+        .join( '' );
     const options = papers
         .map( ( paper ) => {
             const tier = paper.tier === 'secondary' ? 'Related' : 'Core';
@@ -219,51 +192,54 @@ export function networkPage( data, query = '', secondary = true ) {
         ? ''
         : `<p class="network-empty">No papers match. ${secondary ? 'Try another keyword.' : 'Try another keyword or include related papers.'}</p>`;
 
-    return `<header class="atlas-heading">
-        <div>
-            <h1>Nonlocal diffusion literature</h1>
-            <p>Select a paper to read its results and evidence. Select a line to inspect the connection.</p>
-        </div>
-        <dl class="atlas-totals">
-            <div><dt>Papers</dt><dd>${data.papers.length}</dd></div>
-            <div><dt>Citations</dt><dd>${citationCount}</dd></div>
-        </dl>
-    </header>
-    <section class="network-shell" aria-label="Paper network">
-        <div class="network-toolbar">
-            <div class="network-search">
-                <select class="paper-scope" aria-label="Paper scope">
-                    <option value="core" ${secondary ? '' : 'selected'}>Core (${coreCount})</option>
-                    <option value="all" ${secondary ? 'selected' : ''}>All (${data.papers.length})</option>
-                </select>
-                <label>
-                    <span class="sr-only">Search papers, authors, or keywords</span>
-                    <input id="deck-search" type="search" value="${esc( query )}" placeholder="Search papers">
+    return `<section class="network-shell" aria-labelledby="network-heading">
+        <h1 id="network-heading" class="sr-only">Nonlocal diffusion literature</h1>
+        <div class="network-guide-content" hidden>
+            <div class="network-selects">
+                <label>Paper scope
+                    <select class="paper-scope">
+                        <option value="core" ${secondary ? '' : 'selected'}>Core (${coreCount})</option>
+                        <option value="all" ${secondary ? 'selected' : ''}>All (${data.papers.length})</option>
+                    </select>
                 </label>
-                <select class="paper-locator" aria-label="Locate a paper on the map">
-                    <option value="">Locate paper</option>
-                    ${options}
-                </select>
+                <label>Locate a paper
+                    <select class="paper-locator">
+                        <option value="">Choose a paper</option>
+                        ${options}
+                    </select>
+                </label>
             </div>
-            <div class="network-legend" role="group" aria-label="Filter connection types">
-                ${lineKey()}
-                ${filters}
-            </div>
-            <div class="network-controls" role="group" aria-label="Map controls">
-                <button data-net-action="out" aria-label="Zoom out">−</button>
-                <output class="network-scale" aria-label="Zoom level"></output>
-                <button data-net-action="in" aria-label="Zoom in">+</button>
-                <button data-net-action="fit">Fit all</button>
-                <button data-net-action="clear" hidden>Clear focus</button>
-            </div>
+            <h3>Explore the map</h3>
+            <p>The atlas includes ${data.papers.length} papers and ${citationCount} citations.
+                Each group contains papers from one research area. Green cards mark core papers in the overview.</p>
+            <ul>
+                <li>Select a group title to fold or expand its papers.</li>
+                <li>Select a paper title to read its results and evidence.</li>
+                <li>Select Connections on a paper to see its links.</li>
+                <li>Select a line to inspect its sources.</li>
+                <li>Drag the canvas to move it. Use + or − to zoom.</li>
+                <li>With keyboard focus on the canvas, use the arrow keys to move.
+                    Press Home to fit the visible papers.</li>
+            </ul>
+            <h3>Connection types</h3>
+            <p>Select a type to hide or show its lines.</p>
+            <div class="network-legend" role="group" aria-label="Filter connection types">${filters}</div>
+            ${lineKey()}
+        </div>
+        <div class="network-controls" role="group" aria-label="Map controls">
+            <button data-net-action="out" aria-label="Zoom out" title="Zoom out">−</button>
+            <output class="network-scale" aria-label="Zoom level"></output>
+            <button data-net-action="in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button data-net-action="fit">Fit all</button>
+            <button data-net-action="clear" hidden>Clear focus</button>
         </div>
         <div class="network-viewport" data-query="${esc( query )}" tabindex="0" role="region"
             aria-label="Paper canvas. Use the arrow keys to pan and plus or minus to zoom.">
-            <div class="network-world" style="width: 2700px; height: 1900px">
-                <svg class="network-lines" width="2700" height="1900" role="group" aria-label="Connections between papers">
+            <div class="network-world">
+                <svg class="network-lines" width="100%" height="100%" role="group" aria-label="Connections between papers">
                     ${lines}
                 </svg>
-                ${cards}
+                ${groups}
             </div>
         </div>
         ${empty}
@@ -271,43 +247,122 @@ export function networkPage( data, query = '', secondary = true ) {
     </section>`;
 }
 
-export function mountNetwork( root, data, memory, { openPaper, openConnection, setScope } ) {
+function setBox( element, { x, y, w, h } ) {
+    element.style.left = x + 'px';
+    element.style.top = y + 'px';
+    element.style.width = w + 'px';
+    element.style.height = h + 'px';
+}
+
+export function mountNetwork(
+    root,
+    data,
+    memory,
+    { openPaper, openConnection, setScope, guideHost },
+) {
     const viewport = root.querySelector( '.network-viewport' );
-    const allPapers = root.querySelector( '.paper-scope' ).value === 'all';
     const world = root.querySelector( '.network-world' );
     const tip = root.querySelector( '.network-tooltip' );
     const cards = [ ...root.querySelectorAll( '.network-card' ) ];
-    const positions = paperPositions( data.papers );
-    const ids = new Set( cards.map( ( c ) => c.dataset.paper ) );
+    const cardsById = new Map( cards.map( ( card ) => [ card.dataset.paper, card ] ) );
+    const groupElements = new Map(
+        [ ...root.querySelectorAll( '.paper-group' ) ].map( ( element ) => [
+            element.dataset.group,
+            element,
+        ] ),
+    );
     const query = viewport.dataset.query;
+    // Search results open their groups without changing the folds on the unfiltered map.
+    const folded = query ? new Set() : ( memory.foldedGroups ??= new Set() );
+    const landscape = paperGroupLayout( data.papers );
+    const ids = new Set( cardsById.keys() );
+    let layout;
+    let portrait;
+    let frameBoxes;
+    let drawnPositions;
+    let representatives;
+    let geometryZoom;
+
+    function placeGroups() {
+        frameBoxes = [];
+        drawnPositions = new Map();
+        representatives = new Map();
+        for ( const group of layout.groups ) {
+            const members = group.paperIds.filter( ( id ) => ids.has( id ) );
+            if ( !members.length ) continue;
+            const bounds = boundsOf( members.map( ( id ) => layout.positions.get( id ) ) );
+            const closed = folded.has( group.name );
+            const frame = {
+                x: bounds.x - groupInset,
+                y: bounds.y - groupHeaderHeight,
+                w: closed ? Math.min( 720, bounds.w + 2 * groupInset ) : bounds.w + 2 * groupInset,
+                h: groupHeaderHeight + groupInset + ( closed ? 0 : bounds.h ),
+            };
+            frameBoxes.push( frame );
+
+            const element = groupElements.get( group.name );
+            if ( element ) {
+                setBox( element, frame );
+                element.classList.toggle( 'folded', closed );
+                element.querySelector( 'button' ).setAttribute( 'aria-expanded', String( !closed ) );
+                element.querySelector( '.group-papers' ).hidden = closed;
+            }
+            // Group objects and paper IDs are distinct keys, even when their names coincide.
+            if ( closed ) drawnPositions.set( group, frame );
+            for ( const id of members ) {
+                representatives.set( id, closed ? group : id );
+                if ( closed ) continue;
+                const box = layout.positions.get( id );
+                drawnPositions.set( id, box );
+                setBox( cardsById.get( id ), { ...box, x: box.x - frame.x, y: box.y - frame.y } );
+            }
+        }
+        geometryZoom = null;
+    }
+
+    function placeCards( w, h ) {
+        const usePortrait = w < 700 && w < h;
+        if ( portrait === usePortrait ) return false;
+        portrait = usePortrait;
+        layout = portrait ? paperGroupLayout( data.papers, true ) : landscape;
+        const bounds = boundsOf( layout.groups );
+        world.style.width = bounds.x + bounds.w + groupInset + 'px';
+        world.style.height = bounds.y + bounds.h + groupInset + 'px';
+        placeGroups();
+        return true;
+    }
+    placeCards( viewport.clientWidth, viewport.clientHeight );
     const paperKey = [ ...ids ].sort().join( '|' );
     const changedScope = memory.paperKey !== paperKey;
     const connections = paperConnections( data ).filter( ( r ) => ids.has( r.from ) && ids.has( r.to ) );
     const nodes = new Map(
         [ ...root.querySelectorAll( '.network-edge' ) ].map( ( g ) => [ g.dataset.edge, g ] ),
     );
-    const primary = primaryConnections( data, positions );
+    const primary = primaryConnections( data, landscape.positions );
     const enabled = new Set( memory.enabled || Object.keys( relationTypes ) );
-    let pose = memory.query === query ? memory.pose : null;
-    let focus = ids.has( memory.focus ) ? memory.focus : null;
+    let pose = memory.query === query && memory.portrait === portrait ? memory.pose : null;
+    let focus = drawnPositions.has( memory.focus ) ? memory.focus : null;
     let drag = null;
-    let overview = memory.query === query && !!memory.overview;
+    let overview = !!pose && !!memory.overview;
     let savedPose = memory.savedPose;
     let hover = null;
     memory.focus = focus;
-    const visiblePositions = new Map( [ ...positions ].filter( ( [ id ] ) => ids.has( id ) ) );
-    let geometryZoom = null;
     // Routing depends on zoom and the visible papers. Hover and focus only change presentation.
     function updateGeometry() {
         if ( geometryZoom === pose.z ) return;
-        const geometry = connectionGeometry( connections, visiblePositions, pose.z );
+        const geometry = groupedConnectionGeometry(
+            connections,
+            drawnPositions,
+            representatives,
+            pose.z,
+        );
         geometryZoom = pose.z;
         for ( const { id } of connections ) {
             const group = nodes.get( id );
-            const { d, arrowD } = geometry.get( id );
-            group.querySelector( '.network-wire' ).setAttribute( 'd', d );
-            group.querySelector( '.network-hit' ).setAttribute( 'd', d );
-            group.querySelector( '.network-arrow' ).setAttribute( 'd', arrowD );
+            const path = geometry.get( id );
+            group.querySelector( '.network-wire' ).setAttribute( 'd', path?.d || '' );
+            group.querySelector( '.network-hit' ).setAttribute( 'd', path?.d || '' );
+            group.querySelector( '.network-arrow' ).setAttribute( 'd', path?.arrowD || '' );
         }
     }
 
@@ -321,8 +376,9 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
             const g = nodes.get( r.id );
             const hit = g.querySelector( '.network-hit' );
             const related = active && ( r.from === active || r.to === active );
-            const inactive = !!focus && !related;
-            g.style.display = visible.has( r.id ) ? '' : 'none';
+            const internal = representatives.get( r.from ) === representatives.get( r.to );
+            const inactive = ( !!focus && !related ) || internal;
+            g.style.display = visible.has( r.id ) && !internal ? '' : 'none';
             g.classList.toggle( 'highlighted', !!related );
             g.classList.toggle( 'faded', !!active && !related );
             g.classList.toggle( 'inactive', inactive );
@@ -339,6 +395,8 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
     function applyCamera() {
         paintTransform();
         root.querySelector( '.network-scale' ).value = Math.round( pose.z * 100 ) + '%';
+        world.classList.toggle( 'overview-cards', pose.z < 0.8 );
+        memory.portrait = portrait;
         memory.pose = { ...pose };
         memory.query = query;
         memory.paperKey = paperKey;
@@ -351,18 +409,10 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
         updateEdges();
     }
 
-    function fitCamera( all = allPapers, w = viewport.clientWidth, h = viewport.clientHeight ) {
-        let targets =
-            all || query
-                ? cards
-                : cards.filter(
-                      ( c ) => data.papers.find( ( p ) => p.id === c.dataset.paper )?.tier === 'core',
-                  );
-        if ( !targets.length ) targets = cards;
-        // On a phone, center a readable paper first. The overview still fits the full network.
-        if ( !all && w < 650 ) targets = targets.slice( 0, 1 );
-        const bounds = boundsOf( targets.map( ( c ) => positions.get( c.dataset.paper ) ) );
-        const z = Math.min( 1, Math.max( 1, w - 32 ) / bounds.w, Math.max( 1, h - 32 ) / bounds.h );
+    function fitCamera( w = viewport.clientWidth, h = viewport.clientHeight ) {
+        const bounds = boundsOf( frameBoxes );
+        // Allow space beside the frames for parallel lines and above and below for canvas controls.
+        const z = Math.min( 1, Math.max( 1, w - 64 ) / bounds.w, Math.max( 1, h - 120 ) / bounds.h );
         return {
             x: ( w - bounds.w * z ) / 2 - bounds.x * z,
             y: ( h - bounds.h * z ) / 2 - bounds.y * z,
@@ -373,7 +423,7 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
     function toggleOverview() {
         if ( !overview ) {
             savedPose = { ...pose };
-            pose = fitCamera( true );
+            pose = fitCamera();
             overview = true;
         } else {
             pose = savedPose || fitCamera();
@@ -500,13 +550,24 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
         };
     }
 
+    for ( const [ name, element ] of groupElements ) {
+        element.querySelector( 'button' ).onclick = () => {
+            if ( folded.has( name ) ) folded.delete( name );
+            else folded.add( name );
+            placeGroups();
+            if ( focus && !drawnPositions.has( focus ) ) {
+                focus = memory.focus = null;
+                syncFocus();
+            }
+            hover = null;
+            tip.hidden = true;
+            updateEdges();
+        };
+    }
     bindPaperCards();
     for ( const connection of connections ) bindConnection( connection );
 
     for ( const b of root.querySelectorAll( '[data-relation-type]' ) ) {
-        const item = b.parentElement;
-        item.onpointerenter = () => item.classList.remove( 'help-dismissed' );
-        b.onfocus = () => item.classList.remove( 'help-dismissed' );
         b.setAttribute( 'aria-pressed', enabled.has( b.dataset.relationType ) );
         b.onclick = () => {
             const type = b.dataset.relationType;
@@ -519,32 +580,13 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
         };
     }
 
-    const key = root.querySelector( '.line-key' );
-    const closeKey = ( e ) => {
-        if ( !key.contains( e.target ) ) key.open = false;
-    };
-    document.addEventListener( 'pointerdown', closeKey );
-
-    const dismissHelp = ( e ) => {
-        if ( e.key === 'Escape' ) {
-            if ( key.open ) {
-                const within = key.contains( document.activeElement );
-                key.open = false;
-                if ( within ) key.querySelector( 'summary' ).focus( { preventScroll: true } );
-            }
-            root.querySelectorAll( '.legend-item' ).forEach( ( item ) =>
-                item.classList.add( 'help-dismissed' ),
-            );
-            tip.hidden = true;
-        }
-    };
-
-    document.addEventListener( 'keydown', dismissHelp );
-
     root.querySelector( '.paper-scope' ).onchange = ( e ) => setScope( e.target.value === 'all' );
     root.querySelector( '.paper-locator' ).onchange = ( e ) => {
-        const b = positions.get( e.target.value );
+        const id = e.target.value;
+        const b = layout.positions.get( id );
         if ( !b ) return;
+        const group = layout.groups.find( ( entry ) => entry.paperIds.includes( id ) );
+        if ( folded.delete( group.name ) ) placeGroups();
         overview = false;
         const z = Math.max( 0.9, pose.z );
         pose = {
@@ -553,7 +595,9 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
             z,
         };
         applyCamera();
-        root.querySelector( '[data-expand-paper="' + CSS.escape( e.target.value ) + '"]' )?.focus( {
+        e.target.value = '';
+        guideHost?.closest( 'dialog' )?.close();
+        root.querySelector( '[data-read-paper="' + CSS.escape( id ) + '"]' )?.focus( {
             preventScroll: true,
         } );
     };
@@ -567,7 +611,21 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
             } ),
     );
 
+    if ( guideHost ) {
+        const guide = root.querySelector( '.network-guide-content' );
+        guideHost.replaceChildren( guide );
+        guide.hidden = false;
+        guideHost.hidden = false;
+    }
+
     const canvasListeners = new AbortController();
+    document.addEventListener(
+        'keydown',
+        ( e ) => {
+            if ( e.key === 'Escape' ) tip.hidden = true;
+        },
+        { signal: canvasListeners.signal },
+    );
     function bindCanvasGestures() {
         viewport.onpointerdown = ( e ) => {
             if (
@@ -674,11 +732,10 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
 
     if ( memory.revealScope ) {
         if ( !overview ) savedPose = pose || fitCamera();
-        pose = fitCamera( true );
+        pose = fitCamera();
         overview = true;
         memory.revealScope = false;
-    } else if ( overview && changedScope ) pose = fitCamera( true );
-    else if ( !pose ) pose = fitCamera();
+    } else if ( changedScope || !pose ) pose = fitCamera();
     applyCamera();
     syncFocus();
 
@@ -689,15 +746,16 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
         const h = viewport.clientHeight;
         if ( !w || !h || ( w === previousWidth && h === previousHeight ) ) return;
         // Keep an untouched full-map view fitted when the viewport changes size.
-        const previousFit = fitCamera( true, previousWidth, previousHeight );
-        if (
+        const previousFit = fitCamera( previousWidth, previousHeight );
+        if ( placeCards( w, h ) ) {
+            pose = fitCamera();
+            overview = false;
+            savedPose = null;
+        } else if (
             overview ||
-            ( allPapers &&
-                pose.x === previousFit.x &&
-                pose.y === previousFit.y &&
-                pose.z === previousFit.z )
+            ( pose.x === previousFit.x && pose.y === previousFit.y && pose.z === previousFit.z )
         )
-            pose = fitCamera( true );
+            pose = fitCamera();
         else
             pose = {
                 ...pose,
@@ -712,7 +770,9 @@ export function mountNetwork( root, data, memory, { openPaper, openConnection, s
     return () => {
         observer.disconnect();
         canvasListeners.abort();
-        document.removeEventListener( 'keydown', dismissHelp );
-        document.removeEventListener( 'pointerdown', closeKey );
+        if ( guideHost ) {
+            guideHost.hidden = true;
+            guideHost.replaceChildren();
+        }
     };
 }

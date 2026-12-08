@@ -147,7 +147,8 @@ button:focus-visible {
 }
 
 .atlas-loading {
-    margin: 1.5rem 0;
+    margin: auto;
+    padding: 1rem;
     color: var(--muted);
 }
 
@@ -165,216 +166,135 @@ button:focus-visible {
     }
 }
 
-/* Site header and workspace navigation */
+/* Canvas controls and atlas guide */
 
 .masthead {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 72px;
-    padding: 0 var(--page-inset);
-    gap: clamp(16px, 3vw, 48px);
-    border-bottom: 1px solid #ced9d0;
-    background: #fff;
-}
-
-.brand {
-    display: flex;
-    flex: none;
     align-items: center;
     gap: 12px;
-    color: var(--atlas-ink);
-    text-decoration: none;
+    padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--line);
+    background: white;
 }
 
-.monogram {
+.masthead.on-canvas {
+    position: absolute;
+    z-index: 4;
+    inset: max(4px, env(safe-area-inset-top)) 0 auto;
+    border: none;
+    background: transparent;
+    pointer-events: none;
+}
+
+.masthead > * {
+    pointer-events: auto;
+}
+
+#help-trigger {
     display: grid;
     place-items: center;
-    width: 41px;
-    height: 42px;
-    padding-right: 2px;
-    border-radius: 8px 2px 8px 2px;
-    background: #1c4b38;
-    color: white;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #aebfb3;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #1533220d;
     font:
-        italic 22px/1 Georgia,
-        'Times New Roman',
+        600 22px/1 Georgia,
         serif;
-    letter-spacing: -2px;
-}
-
-.brand strong {
-    display: block;
-    font:
-        normal 25px/1 Georgia,
-        'Times New Roman',
-        serif;
-    letter-spacing: -0.5px;
-}
-
-.navigation {
-    display: flex;
-    align-self: stretch;
-    align-items: stretch;
-    min-height: 0;
-    margin-right: auto;
-    gap: 22px;
-}
-
-.nav-tabs {
-    display: flex;
-    gap: clamp(10px, 2vw, 25px);
-}
-
-.nav-tabs > button,
-.paper-nav > button {
-    height: 100%;
-    min-height: 44px;
-    padding: 0 2px;
-    border: 0;
-    border-radius: 0;
-    border-bottom: 3px solid transparent;
-    color: var(--atlas-muted);
-    background: transparent;
-    font-size: 14px;
-}
-
-.nav-tabs > button.active,
-.paper-nav > button.active {
-    border-bottom-color: #356c50;
     color: var(--atlas-ink);
-    background: transparent;
-    font-weight: 650;
 }
 
-.credits-link {
-    color: var(--atlas-muted);
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-@media (max-width: 1250px) {
-    .navigation {
-        gap: 15px;
-    }
-}
-
-@media (max-width: 720px) {
-    .navigation {
-        flex-wrap: wrap;
-        gap: 0 16px;
-    }
-}
-
-@media (max-width: 680px) {
-    .masthead {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 0 8px;
-        padding-top: 12px;
-    }
-
-    .monogram {
-        width: 34px;
-        height: 36px;
-        font-size: 19px;
-    }
-    .brand strong {
-        font-size: 22px;
-    }
-
-    .navigation {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        width: 100%;
-        margin-top: 5px;
-    }
-
-    .nav-tabs {
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .credits-link {
-        grid-column: 2;
-        grid-row: 1;
-    }
-}
-
-/* Paper scope menu */
-
-.paper-nav {
-    position: relative;
-    display: flex;
-    height: 100%;
-    align-items: stretch;
-}
-
-.paper-menu-wrap {
-    position: absolute;
-    left: -12px;
-    top: 100%;
-    width: 310px;
-    max-width: calc(100vw - 32px);
-    padding-top: 6px;
-    z-index: 50;
-}
-
-.paper-layer-menu {
-    padding: 6px;
+#atlas-help {
+    width: min(31rem, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+    color: var(--atlas-ink);
     background: #fff;
-    border: 1px solid #e0e5e1;
-    border-radius: 12px;
-    box-shadow: 0 10px 32px #203b3026;
+    border: 1px solid #bdcec3;
+    border-radius: 14px;
+    box-shadow: 0 16px 60px #102c2333;
 }
 
-.paper-menu-title {
-    display: block;
-    padding: 10px 13px 12px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
-    border-bottom: 1px solid #edf0ed;
+#atlas-help[open] {
+    display: flex;
+    flex-direction: column;
 }
 
-.paper-layer-menu button {
-    display: grid;
-    grid-template-columns: 18px 1fr auto;
+#atlas-help::backdrop {
+    background: #18362852;
+}
+
+.help-heading,
+.help-links {
+    flex: none;
+    display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    padding: 14px 12px;
-    margin-top: 3px;
-    border: 0;
-    border-radius: 7px;
-    color: #283a2e;
+    padding: 14px 20px;
+}
+
+.help-heading {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.help-heading h2 {
+    margin: 0;
+    font:
+        500 25px/1.2 Georgia,
+        serif;
+}
+
+.help-links {
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+
+.help-links a {
+    margin-left: auto;
+}
+
+.help-links,
+.help-heading button,
+#back-to-map {
     font-size: 14px;
-    text-align: left;
-    background: #fff;
 }
 
-.paper-layer-menu button:focus-visible,
-.paper-layer-menu button:hover {
-    background: #f0f5f1;
+.help-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-.paper-layer-menu small {
-    font-size: 12px;
-    color: var(--muted);
+#map-search-tools {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 12px;
 }
 
-.menu-check {
-    visibility: hidden;
-    color: #3e6652;
-}
-
-.paper-layer-menu [aria-checked='true'] .menu-check {
-    visibility: visible;
-}
-
-.paper-layer-menu [aria-checked='true'] {
+#map-search-tools label {
+    font-size: 14px;
     font-weight: 600;
+}
+
+#deck-search {
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #b9cbbf;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#map-search-status {
+    color: var(--atlas-muted);
+}
+
+#discovery-guide p {
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 /* Workspace layout and reading modes */

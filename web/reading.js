@@ -312,7 +312,7 @@ export function deckPage( data, layers = {}, query = '', showSecondary = true ) 
     if ( !count )
         message =
             related.length && !showSecondary
-                ? 'No matching paper in this scope. Include related papers using the Paper map menu.'
+                ? 'No papers match this scope. Open Help to include related papers.'
                 : 'No papers found. Try a title, author, or DOI.';
 
     const grid = ( papers ) =>
