@@ -58,7 +58,7 @@ export function auditCards( records ) {
             const matched = audit.result === 'matched';
             return `<article class="audit-card">
             <div><strong>${primary ? 'Primary bibliography check' : 'Automated metadata check'}</strong>
-                <span class="badge ${matched ? 'ok' : 'pending'}">${matched ? 'Matched' : 'Evidence pending'}</span></div>
+                <span class="badge ${matched ? 'ok' : 'pending'}">${matched ? 'Matched' : 'Unresolved'}</span></div>
             <p>${rich( audit.notes )}</p>
             <small>${esc( audit.reviewer )} · ${reviewDate( audit.checkedAt )}</small>
             <p>${externalLink( audit.source, audit.locator )}</p>
@@ -88,12 +88,10 @@ function edgeInspector( { data, items, edge, tab } ) {
         const audits = data.audits.filter(
             ( audit ) => audit.targetType === 'edge' && audit.targetId === edge.id,
         );
-        details = citation
-            ? section( 'Citation checks', auditCards( audits ) )
-            : section(
-                  'Review records',
-                  auditCards( audits ) || '<p>No separate review is recorded for this link.</p>',
-              );
+        details = section(
+            citation ? 'Citation checks' : 'Review records',
+            auditCards( audits ) || '<p>No audit recorded for this link.</p>',
+        );
     } else if ( tab === 'source' ) {
         details = citation
             ? section(
@@ -104,17 +102,13 @@ function edgeInspector( { data, items, edge, tab } ) {
                   'Source',
                   `${rich( edge.rationale )}<p>${externalLink( edge.source, edge.locator )}</p>`,
               );
-    } else if ( citation ) {
-        details = section(
-            'Proof dependency under review',
-            '<p>The reference list confirms this citation. To establish a dependency, identify the result, where it is used, and which assumptions apply.</p><p class="muted">This citation has no linked Lean or numerical evidence.</p>',
-        );
     } else {
         const records = data.evidence.filter( ( record ) => edge.evidenceIds.includes( record.id ) );
         const evidence = records
             .map( ( record ) => `<p>${rich( record.summary )}</p>${evidenceLink( record.url )}` )
             .join( '' );
         details = section( 'Linked evidence', evidence || '<p>No evidence record is linked.</p>' );
+        if ( citation ) details += '<p>A citation alone does not establish a proof dependency.</p>';
     }
     return { heading, content: linked + details };
 }
@@ -124,7 +118,7 @@ function itemHeading( item, paper ) {
     const badge = {
         task: 'Task',
         claim: verdictLabels[ item.verdict ],
-        paper: 'Included · mathematical claims await review',
+        paper: paper.status === 'selected' ? 'Selected paper' : 'Candidate paper',
     }[ item.kind ];
     return `<div class="reader-heading">
         <span class="eyebrow">${paper.tier === 'core' ? 'CORE' : 'RELATED'} / ${esc( item.id )}</span>
@@ -136,9 +130,7 @@ function itemHeading( item, paper ) {
 
 function paperSource( paper, claims ) {
     const countDate = paper.citationCheckedAt ? reviewDate( paper.citationCheckedAt ) : 'Unavailable';
-    const impact =
-        paper.impactNote ||
-        'Related papers were selected for topical relevance and traceable citations. Citation counts measure bibliographic activity only.';
+
     const guide = ( paper.readingGuide || [] ).map( ( entry ) => `<li>${rich( entry )}</li>` ).join( '' );
     return [
         section(
@@ -160,7 +152,7 @@ function paperSource( paper, claims ) {
             'Citation data',
             `<div class="impact-number">${esc( paper.citationCount ?? '—' )}<span>Crossref citations</span></div>
             <p class="muted">${countDate}. This is the cumulative count at the time of retrieval.</p>
-            ${paper.citationSource ? externalLink( paper.citationSource, 'View count source' ) : ''}<p>${esc( impact )}</p>`,
+            ${paper.citationSource ? externalLink( paper.citationSource, 'View count source' ) : ''}${paper.impactNote ? `<p>${rich( paper.impactNote )}</p>` : ''}`,
         ),
         section(
             'Read more',
@@ -172,8 +164,7 @@ function paperSource( paper, claims ) {
             : '',
         section(
             'Claims',
-            actions( claims ) ||
-                '<p class="muted">The full theorem and its assumptions still need to be extracted. Bibliographic checks establish the identity of the paper.</p>',
+            actions( claims ) || '<p class="muted">No claims recorded for this paper.</p>',
         ),
     ].join( '' );
 }
@@ -202,24 +193,22 @@ function reviewsForPaper( data, paper, claims, edges ) {
     const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
     const notes = data.reviews
         .filter( ( review ) => claimIds.has( review.claimId ) )
-        .map( ( review ) => review.notes );
+        .map( ( review ) => review.reviewer + ' · ' + review.result + ' — ' + review.notes );
     const audits = data.audits.filter(
         ( audit ) => audit.targetType === 'paper' && audit.targetId === paper.id,
     );
     return [
         section(
-            'Completed bibliographic and citation checks',
-            '<p>Each check records its source. Bibliographic checks and DOI matches confirm the identity of a citation.</p>',
+            'Bibliographic checks',
+            auditCards( audits ) || '<p>No checks recorded for this paper.</p>',
         ),
-        auditCards( audits ),
         section(
             'Citations involving this paper',
-            citationButtons( edges ) || '<p>No confirmed connections yet.</p>',
+            citationButtons( edges ) || '<p>No citations recorded for this paper.</p>',
         ),
         section(
             'Mathematical reviews',
-            paragraphs( notes ) ||
-                '<p>Review is pending for the statements, assumptions, proofs, and possible counterexamples.</p>',
+            paragraphs( notes ) || '<p>No mathematical reviews recorded.</p>',
         ),
     ].join( '' );
 }
@@ -230,15 +219,12 @@ function evidenceForItem( data, item, paper, claims ) {
     const cards = records
         .map(
             ( record ) => `<article>
-        <h4>${esc( record.claimId )}</h4><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url )}
+        <h4>${esc( record.claimId )}</h4><small>${esc( record.kind )} · ${esc( record.status )}</small><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url )}
     </article>`,
         )
         .join( '' );
     return [
-        section(
-            'Lean and numerical evidence',
-            cards || '<p>No corresponding Lean or numerical evidence is available.</p>',
-        ),
+        section( 'Evidence records', cards || '<p>No evidence recorded for these claims.</p>' ),
         section( 'Next steps', actions( data.tasks.filter( ( task ) => task.paperId === paper.id ) ) ),
         section(
             'Reproducing the evidence',
@@ -257,9 +243,9 @@ export function itemInspector( { data, items, selected, edgeId, tab } ) {
     let content;
     if ( tab === 'source' ) {
         content = sourceDetails( item, paper, claims );
-        if ( edges.length ) content += section( 'Checked citations', citationButtons( edges ) );
+        if ( edges.length ) content += section( 'Recorded citations', citationButtons( edges ) );
     } else if ( tab === 'review' ) {
-        content = reviewsForPaper( data, paper, claims, edges );
+        content = reviewsForPaper( data, paper, item.kind === 'claim' ? [ item ] : claims, edges );
     } else {
         content = evidenceForItem( data, item, paper, claims );
     }

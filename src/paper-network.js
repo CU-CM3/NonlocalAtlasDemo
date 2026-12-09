@@ -1,18 +1,13 @@
-import { escapeText as esc, externalLink } from './reading.js';
 import {
     paperConnections,
-    relationTypes,
     relationWidth,
-    importanceLevels,
     importanceScore,
-    importanceText,
     pairKey,
     groupConnections,
     visibleConnections,
-    connectionName,
 } from './paper-relations.js';
 
-import { paperGroupLayout, paperGroupName, groupHeaderHeight, groupInset } from './paper-groups.js';
+import { paperGroupLayout, groupHeaderHeight, groupInset } from './paper-groups.js';
 import { groupedConnectionGeometry } from './paper-group-connections.js';
 
 export {
@@ -61,191 +56,19 @@ export function primaryConnections( data, positions = paperPositions( data.paper
     for ( const paper of data.papers ) {
         if ( core.has( paper.id ) ) continue;
         const candidates = connections.filter(
-            ( { from, to } ) =>
-                ( from === paper.id && core.has( to ) ) || ( to === paper.id && core.has( from ) ),
+            ( { from, to } ) => from === paper.id || to === paper.id,
         );
+        const linksToCore = ( { from, to } ) => Number( core.has( from ) || core.has( to ) );
         candidates.sort(
-            ( a, b ) => importanceScore( b ) - importanceScore( a ) || distance( a ) - distance( b ),
+            ( a, b ) =>
+                linksToCore( b ) - linksToCore( a ) ||
+                importanceScore( b ) - importanceScore( a ) ||
+                distance( a ) - distance( b ),
         );
         if ( !candidates.length ) continue;
         for ( const connection of pairs.get( pairKey( candidates[ 0 ] ) ) ) primary.add( connection.id );
     }
     return primary;
-}
-
-function legendLine( label, width ) {
-    return `<p class="line-key-row">
-        <svg viewBox="0 0 64 16" aria-hidden="true">
-            <path d="M3 8H61" fill="none" stroke="currentColor" stroke-width="${width}" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <span>${esc( label )}</span>
-    </p>`;
-}
-
-function lineKey() {
-    const types = Object.values( relationTypes )
-        .map( ( { label, description } ) => `<dt>${esc( label )}</dt><dd>${esc( description )}</dd>` )
-        .join( '' );
-    const strengths = importanceLevels
-        .map( ( { label, width }, index ) => legendLine( `${index + 1} · ${label}`, width ) )
-        .join( '' );
-    return `<details class="line-key">
-        <summary>Connection legend</summary>
-        <dl>${types}</dl>
-        <h3>Line width</h3>
-        <p>A higher importance score gives the connection a thicker line.</p>
-        ${strengths}
-    </details>`;
-}
-
-function connectionPaths( connection ) {
-    const { id, type, from, to } = connection;
-    const { color, label } = relationTypes[ type ];
-    const name = `${connectionName( connection )} · ${label} · ${importanceText( connection )}`;
-    return `<g class="network-edge" data-edge="${esc( id )}" data-type="${esc( type )}"
-        data-from="${esc( from )}" data-to="${esc( to )}" style="--relation-color: ${color}">
-        <path class="network-wire" stroke-width="${relationWidth( connection )}"/>
-        <path class="network-arrow" aria-hidden="true"/>
-        <path class="network-hit" tabindex="0" role="button" aria-label="${esc( name )}"/>
-    </g>`;
-}
-
-function paperCard( paper ) {
-    const id = esc( paper.id );
-    const keywords = ( paper.keywords || [] ).map( ( word ) => `<li>${esc( word )}</li>` ).join( '' );
-    return `<article class="network-card ${esc( paper.tier )}" aria-labelledby="map-paper-${id}"
-        id="deck-${id}" data-paper="${id}">
-        <header>
-            <span><b>${id}</b><span>${esc( paper.year )}</span></span>
-            <button class="expand-button" data-expand-paper="${id}" title="Open the three reading views"
-                aria-label="Open ${id} in three reading views">${expandIcon}</button>
-        </header>
-        <h3 class="network-card-heading">
-            <button id="map-paper-${id}" class="network-title" data-read-paper="${id}" title="${esc( paper.title )}">
-                ${esc( paper.title )}
-            </button>
-        </h3>
-        <p class="network-authors">${paper.authors.map( esc ).join( ' · ' )}</p>
-        <ul class="network-keywords">${keywords}</ul>
-        <footer>
-            ${externalLink( paper.url, 'DOI', `Open DOI for ${paper.id}` )}
-            <button data-focus-paper="${id}" aria-label="Connections for ${id}" aria-pressed="false">Connections</button>
-        </footer>
-    </article>`;
-}
-
-function relationFilter( [ type, { color, label, description } ] ) {
-    const id = esc( type );
-    return `<button type="button" data-relation-type="${id}" aria-pressed="true" title="${esc( description )}"
-        style="--relation-color: ${color}"><i aria-hidden="true"></i>${esc( label )}</button>`;
-}
-
-export function networkPage( data, query = '', secondary = true ) {
-    const search = query.trim().toLowerCase();
-    const papers = data.papers.filter( ( paper ) => {
-        if ( !secondary && paper.tier !== 'core' ) return false;
-        const fields = [
-            paper.id,
-            paper.title,
-            paper.shortTitle,
-            paperGroupName( paper ),
-            paper.doi,
-            ...paper.authors,
-            ...( paper.keywords || [] ),
-        ];
-        return !search || fields.join( ' ' ).toLowerCase().includes( search );
-    } );
-    const byId = new Map( papers.map( ( paper ) => [ paper.id, paper ] ) );
-    const ids = new Set( byId.keys() );
-    const lines = paperConnections( data )
-        .filter( ( { from, to } ) => ids.has( from ) && ids.has( to ) )
-        .map( connectionPaths )
-        .join( '' );
-    const groups = paperGroupLayout( data.papers )
-        .groups.map( ( group, index ) => {
-            const members = group.paperIds.filter( ( id ) => ids.has( id ) );
-            if ( !members.length ) return '';
-            return `<section class="paper-group" data-group="${esc( group.name )}" aria-labelledby="group-title-${index}">
-            <h2 class="paper-group-heading">
-                <button type="button" aria-expanded="true" aria-controls="group-papers-${index}">
-                    <span id="group-title-${index}">${esc( group.name )}</span>
-                    <span class="group-count">${members.length} ${members.length === 1 ? 'paper' : 'papers'}</span>
-                </button>
-            </h2>
-            <div class="group-papers" id="group-papers-${index}">
-                ${members.map( ( id ) => paperCard( byId.get( id ) ) ).join( '' )}
-            </div>
-        </section>`;
-        } )
-        .join( '' );
-    const options = papers
-        .map( ( paper ) => {
-            const tier = paper.tier === 'secondary' ? 'Related' : 'Core';
-            return `<option value="${esc( paper.id )}">${esc( `${tier} · ${paper.id} · ${paper.shortTitle}` )}</option>`;
-        } )
-        .join( '' );
-    const filters = Object.entries( relationTypes ).map( relationFilter ).join( '' );
-    const coreCount = data.papers.filter( ( paper ) => paper.tier === 'core' ).length;
-    const citationCount = data.edges.filter( ( edge ) => edge.kind === 'cites' ).length;
-    const empty = papers.length
-        ? ''
-        : `<p class="network-empty">No papers match. ${secondary ? 'Try another keyword.' : 'Try another keyword or include related papers.'}</p>`;
-
-    return `<section class="network-shell" aria-labelledby="network-heading">
-        <h1 id="network-heading" class="sr-only">Nonlocal diffusion literature</h1>
-        <div class="network-guide-content" hidden>
-            <div class="network-selects">
-                <label>Paper scope
-                    <select class="paper-scope">
-                        <option value="core" ${secondary ? '' : 'selected'}>Core (${coreCount})</option>
-                        <option value="all" ${secondary ? 'selected' : ''}>All (${data.papers.length})</option>
-                    </select>
-                </label>
-                <label>Locate a paper
-                    <select class="paper-locator">
-                        <option value="">Choose a paper</option>
-                        ${options}
-                    </select>
-                </label>
-            </div>
-            <h3>Explore the map</h3>
-            <p>The atlas includes ${data.papers.length} papers and ${citationCount} citations.
-                Each group contains papers from one research area. Core papers have a thicker green border in the overview.</p>
-            <ul>
-                <li>Select a group title to fold or expand its papers.</li>
-                <li>Select a paper title to read its results and evidence.</li>
-                <li>Select Connections on a paper to see its links.</li>
-                <li>Select a line to inspect its sources.</li>
-                <li>Drag the canvas to move it. Use + or − to zoom.</li>
-                <li>With keyboard focus on the canvas, use the arrow keys to move.
-                    Press Home to fit the visible papers.</li>
-            </ul>
-            <h3>Connection types</h3>
-            <p>Select a type to hide or show its lines.</p>
-            <div class="network-legend" role="group" aria-label="Filter connection types">${filters}</div>
-            ${lineKey()}
-        </div>
-        <div class="network-controls" role="group" aria-label="Map controls">
-            <button data-net-action="out" aria-label="Zoom out" title="Zoom out">−</button>
-            <output class="network-scale" aria-label="Zoom level"></output>
-            <button data-net-action="in" aria-label="Zoom in" title="Zoom in">+</button>
-            <button data-net-action="fit">Fit all</button>
-            <button data-net-action="clear" hidden>Clear focus</button>
-        </div>
-        <div class="network-viewport" data-query="${esc( query )}" tabindex="0" role="region"
-            aria-label="Paper canvas. Use the arrow keys to pan and plus or minus to zoom.">
-            <div class="network-world">
-                <svg class="network-lines" width="100%" height="100%" role="group" aria-label="Connections between papers">
-                    <defs><clipPath id="network-label-gaps"><path clip-rule="evenodd"/></clipPath></defs>
-                    <g class="paper-group-frames" clip-path="url(#network-label-gaps)" aria-hidden="true"></g>
-                    ${lines}
-                </svg>
-                ${groups}
-            </div>
-        </div>
-        ${empty}
-        <div class="network-tooltip" role="tooltip" hidden></div>
-    </section>`;
 }
 
 function setBox( element, { x, y, w, h } ) {
@@ -259,12 +82,7 @@ function rectanglePath( x, y, w, h ) {
     return `M${x},${y}h${w}v${h}h${-w}Z`;
 }
 
-export function mountNetwork(
-    root,
-    data,
-    memory,
-    { openPaper, openConnection, setScope, guideHost },
-) {
+export function mountNetwork( root, data, memory, { openConnection, enabled } ) {
     const viewport = root.querySelector( '.network-viewport' );
     const world = root.querySelector( '.network-world' );
     const tip = root.querySelector( '.network-tooltip' );
@@ -334,8 +152,8 @@ export function mountNetwork(
                 setBox( cardsById.get( id ), { ...box, x: box.x - frame.x, y: box.y - frame.y } );
             }
         }
+        root.querySelector( '.paper-group-frames' ).innerHTML = outlines.join( '' );
         if ( outlines.length ) {
-            root.querySelector( '.paper-group-frames' ).innerHTML = outlines.join( '' );
             const worldRect = world.getBoundingClientRect();
             const scale = worldRect.width / world.offsetWidth;
             const worldBox = ( rect ) => ( {
@@ -385,7 +203,6 @@ export function mountNetwork(
         [ ...root.querySelectorAll( '.network-edge' ) ].map( ( g ) => [ g.dataset.edge, g ] ),
     );
     const primary = primaryConnections( data, landscape.positions );
-    const enabled = new Set( memory.enabled || Object.keys( relationTypes ) );
     let pose = memory.query === query && memory.portrait === portrait ? memory.pose : null;
     let focus = drawnPositions.has( memory.focus ) ? memory.focus : null;
     let drag = null;
@@ -393,9 +210,12 @@ export function mountNetwork(
     let savedPose = memory.savedPose;
     let hover = null;
     memory.focus = focus;
-    // Routing depends on zoom and the visible papers. Hover and focus only change presentation.
-    function updateGeometry() {
-        if ( geometryZoom === pose.z ) return;
+    const routed = new Set();
+    function updateGeometry( visible ) {
+        if ( geometryZoom !== pose.z ) routed.clear();
+        geometryZoom = pose.z;
+        const missing = new Set( [ ...visible ].filter( ( id ) => !routed.has( id ) ) );
+        if ( !missing.size ) return;
         const geometry = groupedConnectionGeometry(
             connections,
             drawnPositions,
@@ -403,23 +223,25 @@ export function mountNetwork(
             pose.z,
             labelBoxes,
             frameBoxes,
+            missing,
         );
-        geometryZoom = pose.z;
-        for ( const { id } of connections ) {
+        for ( const [ id, path ] of geometry ) {
+            routed.add( id );
             const group = nodes.get( id );
-            const path = geometry.get( id );
-            group.querySelector( '.network-wire' ).setAttribute( 'd', path?.d || '' );
-            group.querySelector( '.network-hit' ).setAttribute( 'd', path?.d || '' );
-            group.querySelector( '.network-arrow' ).setAttribute( 'd', path?.arrowD || '' );
+            group.querySelector( '.network-wire' ).setAttribute( 'd', path.d );
+            group.querySelector( '.network-hit' ).setAttribute( 'd', path.d );
+            group.querySelector( '.network-arrow' ).setAttribute( 'd', path.arrowD );
         }
     }
 
     function updateEdges() {
         const active = focus || hover;
         const visible = new Set(
-            visibleConnections( connections, primary, enabled, active ).map( ( { id } ) => id ),
+            visibleConnections( connections, primary, enabled, active )
+                .filter( ( { from, to } ) => representatives.get( from ) !== representatives.get( to ) )
+                .map( ( { id } ) => id ),
         );
-        updateGeometry();
+        updateGeometry( visible );
         for ( const r of connections ) {
             const g = nodes.get( r.id );
             const hit = g.querySelector( '.network-hit' );
@@ -514,38 +336,9 @@ export function mountNetwork(
             ).focus( { preventScroll: true } );
     }
 
-    function bindPaperCards() {
-        for ( const button of root.querySelectorAll( '[data-expand-paper], [data-read-paper]' ) ) {
-            button.onclick = () =>
-                openPaper(
-                    button.dataset.expandPaper || button.dataset.readPaper,
-                    undefined,
-                    button,
-                );
-        }
-        for ( const button of root.querySelectorAll( '[data-focus-paper]' ) ) {
-            button.onclick = () => setFocus( button.dataset.focusPaper );
-        }
-        for ( const card of cards ) {
-            card.onpointerenter = () => {
-                hover = card.dataset.paper;
-                updateEdges();
-            };
-            card.onpointerleave = () => {
-                hover = null;
-                updateEdges();
-            };
-            card.onfocusin = () => {
-                hover = card.dataset.paper;
-                updateEdges();
-            };
-            card.onfocusout = ( e ) => {
-                if ( !card.contains( e.relatedTarget ) ) {
-                    hover = null;
-                    updateEdges();
-                }
-            };
-        }
+    function hoverPaper( id ) {
+        hover = id;
+        updateEdges();
     }
 
     function bindConnection( r ) {
@@ -559,7 +352,7 @@ export function mountNetwork(
             if ( drag || !interactive() ) return;
             tip.textContent = label;
             tip.hidden = false;
-            const box = root.querySelector( '.network-shell' ).getBoundingClientRect();
+            const box = root.getBoundingClientRect();
             const rect = hit.getBoundingClientRect();
             tip.style.left =
                 Math.max(
@@ -598,39 +391,22 @@ export function mountNetwork(
         };
     }
 
-    for ( const [ name, element ] of groupElements ) {
-        element.querySelector( 'button' ).onclick = () => {
-            if ( folded.has( name ) ) folded.delete( name );
-            else folded.add( name );
-            placeGroups();
-            if ( focus && !drawnPositions.has( focus ) ) {
-                focus = memory.focus = null;
-                syncFocus();
-            }
-            hover = null;
-            tip.hidden = true;
-            updateEdges();
-        };
-    }
-    bindPaperCards();
     for ( const connection of connections ) bindConnection( connection );
 
-    for ( const b of root.querySelectorAll( '[data-relation-type]' ) ) {
-        b.setAttribute( 'aria-pressed', enabled.has( b.dataset.relationType ) );
-        b.onclick = () => {
-            const type = b.dataset.relationType;
-            enabled.has( type ) ? enabled.delete( type ) : enabled.add( type );
-            memory.enabled = [ ...enabled ];
-            b.setAttribute( 'aria-pressed', enabled.has( type ) );
-            hover = null;
-            tip.hidden = true;
-            updateEdges();
-        };
+    function toggleGroup( name ) {
+        if ( folded.has( name ) ) folded.delete( name );
+        else folded.add( name );
+        placeGroups();
+        if ( focus && !drawnPositions.has( focus ) ) {
+            focus = memory.focus = null;
+            syncFocus();
+        }
+        hover = null;
+        tip.hidden = true;
+        updateEdges();
     }
 
-    root.querySelector( '.paper-scope' ).onchange = ( e ) => setScope( e.target.value === 'all' );
-    root.querySelector( '.paper-locator' ).onchange = ( e ) => {
-        const id = e.target.value;
+    function locatePaper( id ) {
         const b = layout.positions.get( id );
         if ( !b ) return;
         const group = layout.groups.find( ( entry ) => entry.paperIds.includes( id ) );
@@ -643,27 +419,7 @@ export function mountNetwork(
             z,
         };
         applyCamera();
-        e.target.value = '';
-        guideHost?.closest( 'dialog' )?.close();
-        root.querySelector( '[data-read-paper="' + CSS.escape( id ) + '"]' )?.focus( {
-            preventScroll: true,
-        } );
-    };
-    root.querySelectorAll( '[data-net-action]' ).forEach(
-        ( b ) =>
-            ( b.onclick = () => {
-                const action = b.dataset.netAction;
-                if ( action === 'fit' ) toggleOverview();
-                else if ( action === 'clear' ) setFocus( focus );
-                else zoomAt( action === 'in' ? 1.2 : 1 / 1.2 );
-            } ),
-    );
-
-    if ( guideHost ) {
-        const guide = root.querySelector( '.network-guide-content' );
-        guideHost.replaceChildren( guide );
-        guide.hidden = false;
-        guideHost.hidden = false;
+        cardsById.get( id )?.querySelector( '[data-read-paper]' )?.focus( { preventScroll: true } );
     }
 
     const canvasListeners = new AbortController();
@@ -815,12 +571,22 @@ export function mountNetwork(
         applyCamera();
     } );
     observer.observe( viewport );
-    return () => {
-        observer.disconnect();
-        canvasListeners.abort();
-        if ( guideHost ) {
-            guideHost.hidden = true;
-            guideHost.replaceChildren();
-        }
+    return {
+        setFocus,
+        clearFocus: () => setFocus( focus ),
+        hoverPaper,
+        toggleGroup,
+        locatePaper,
+        toggleOverview,
+        zoomAt,
+        refreshFilters() {
+            hover = null;
+            tip.hidden = true;
+            updateEdges();
+        },
+        dispose() {
+            observer.disconnect();
+            canvasListeners.abort();
+        },
     };
 }

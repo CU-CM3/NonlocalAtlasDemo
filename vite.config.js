@@ -1,0 +1,108 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, normalizePath } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { publicData, readData } from './scripts/model.mjs';
+import { publicDiscovery } from './src/discovery.js';
+
+const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
+
+function escapeHtml( value ) {
+    return value
+        .replaceAll( '&', '&amp;' )
+        .replaceAll( '"', '&quot;' )
+        .replaceAll( '<', '&lt;' )
+        .replaceAll( '>', '&gt;' );
+}
+
+// Development and production use the same validated, public records.
+async function loadAtlas() {
+    const atlas = publicData( await readData() );
+    const files = new Map();
+    let discovery = null;
+    if ( atlas.scope.discovery?.savedSearch ) {
+        const saved = await readFile( src + '/data/discovery.json', 'utf8' );
+        discovery = publicDiscovery( JSON.parse( saved ) );
+    }
+    files.set( 'data/public.json', JSON.stringify( atlas, null, 2 ) + '\n' );
+    files.set( 'data/discovery.json', JSON.stringify( discovery, null, 2 ) + '\n' );
+    const experimentFile = 'data/experiment.json';
+    const references = atlas.evidence.filter( ( record ) => record.url === './' + experimentFile );
+    if ( references.length ) {
+        const bytes = await readFile( src + '/' + experimentFile );
+        const digest = createHash( 'sha256' ).update( bytes ).digest( 'hex' );
+        for ( const record of references ) {
+            if ( record.artifactSha256 && record.artifactSha256 !== digest ) {
+                throw new Error( 'Experiment file hash differs from evidence ' + record.id );
+            }
+        }
+        files.set( experimentFile, bytes );
+    }
+    return { files, metadata: { TITLE: atlas.title, DESCRIPTION: atlas.scope.topic } };
+}
+
+function atlasData() {
+    let site;
+    return {
+        name: 'atlas-data',
+        async buildStart() {
+            site = await loadAtlas();
+        },
+        transformIndexHtml( html ) {
+            return html.replace( /__ATLAS_(TITLE|DESCRIPTION)__/g, ( _, key ) =>
+                escapeHtml( site.metadata[ key ] ),
+            );
+        },
+        generateBundle() {
+            for ( const [ fileName, source ] of site.files ) {
+                this.emitFile( { type: 'asset', fileName, source } );
+            }
+        },
+        configureServer( server ) {
+            server.middlewares.use( ( request, response, next ) => {
+                const name = request.url.split( '?' )[ 0 ].slice( 1 );
+                if ( !site.files.has( name ) ) return next();
+                response.setHeader( 'Content-Type', 'application/json; charset=utf-8' );
+                response.end( site.files.get( name ) );
+            } );
+        },
+        async handleHotUpdate( { file, server } ) {
+            if ( !file.startsWith( src + '/data/' ) ) return;
+            site = await loadAtlas();
+            server.ws.send( { type: 'full-reload' } );
+            return [];
+        },
+    };
+}
+
+export default defineConfig( {
+    base: './',
+    plugins: [ vue(), atlasData() ],
+    resolve: { alias: { '@': src } },
+    optimizeDeps: { entries: [ 'index.html' ] },
+    server: {
+        host: '127.0.0.1',
+        fs: {
+            deny: [
+                '.env',
+                '.env.*',
+                '*.{crt,pem}',
+                '**/.git/**',
+                '**/src/data/**',
+                '**/{docs,feed,tests,scripts,.preview}/**',
+            ],
+        },
+        watch: { ignored: [ '**/feed/**', '**/.atlas-build-*/**' ] },
+    },
+    build: {
+        license: { fileName: 'THIRD_PARTY_LICENSES.md' },
+        rollupOptions: {
+            output: {
+                entryFileNames: 'assets/atlas.js',
+                assetFileNames: 'assets/[name][extname]',
+                inlineDynamicImports: true,
+            },
+        },
+    },
+} );

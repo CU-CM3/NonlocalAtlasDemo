@@ -6,28 +6,22 @@ export const groupInset = 34;
 const groupGap = 100;
 export const groupHeaderHeight = 78;
 
-const foundations = 'Theoretical foundations';
-const discretization = 'Discretization and compatibility';
-const boundaries = 'Boundaries and coupling';
-const meshfree = 'Meshfree methods and peridynamics';
-
-// Each landscape band is a column of groups. Each portrait band is a row.
-const landscapeBands = [
-    [ [ discretization, 2 ] ],
-    [
-        [ foundations, 1 ],
-        [ meshfree, 1 ],
-    ],
-    [ [ boundaries, 2 ] ],
-];
-const portraitBands = [
-    [ [ discretization, 3 ] ],
-    [
-        [ foundations, 1 ],
-        [ meshfree, 2 ],
-    ],
-    [ [ boundaries, 3 ] ],
-];
+// Pack small groups into the same column (landscape) or row (portrait).
+function layoutBands( byArea, portrait ) {
+    const bands = [];
+    for ( const [ name, members ] of byArea ) {
+        const columns = Math.ceil( Math.sqrt( members.length / ( portrait ? 1 : 2 ) ) );
+        const span = portrait ? columns : Math.ceil( members.length / columns );
+        let band = bands.find( ( entry ) => entry.span + span <= 3 );
+        if ( !band ) {
+            band = { span: 0, areas: [] };
+            bands.push( band );
+        }
+        band.span += span;
+        band.areas.push( [ name, columns ] );
+    }
+    return bands;
+}
 
 export function paperGroupName( paper ) {
     return ( typeof paper.cluster === 'string' && paper.cluster.trim() ) || 'Unassigned';
@@ -40,20 +34,13 @@ export function paperGroupLayout( papers, portrait = false ) {
         if ( !byArea.has( name ) ) byArea.set( name, [] );
         byArea.get( name ).push( paper );
     }
-    const bands = portrait ? portraitBands : landscapeBands;
-    const plannedAreas = new Set( bands.flat().map( ( [ name ] ) => name ) );
-    const extraAreas = [ ...byArea.keys() ].filter( ( name ) => !plannedAreas.has( name ) ).sort();
-    const extraBands = extraAreas.map( ( name ) => [
-        [ name, Math.min( byArea.get( name ).length, portrait ? 3 : 2 ) ],
-    ] );
-
     const positions = new Map();
     const groups = [];
     let bandStart = 0;
-    for ( const band of [ ...bands, ...extraBands ] ) {
+    for ( const band of layoutBands( byArea, portrait ) ) {
         let nextGroup = 0;
         let bandSize = 0;
-        for ( const [ name, columns ] of band ) {
+        for ( const [ name, columns ] of band.areas ) {
             const members = byArea.get( name );
             if ( !members ) continue;
             members.sort(

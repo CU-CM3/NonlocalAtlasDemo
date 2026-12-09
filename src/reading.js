@@ -86,7 +86,7 @@ export function sourceReference( claim ) {
 }
 
 export function isInteriorExperiment( evidence ) {
-    return evidence.id === 'evidence-N3-interior' && evidence.claimId === 'N3-interior-demo@1';
+    return evidence.kind === 'numerical' && evidence.widget === 'interior-midpoint';
 }
 
 export function evidenceLink( url ) {
@@ -121,11 +121,11 @@ function claimHeading( claim ) {
 }
 
 function claimBody( claim, inlineReview ) {
-    const notes = claim.reviewNotes?.length
-        ? claim.reviewNotes
-        : [ 'The statement has been extracted. Independent review of the full proof is pending.' ];
     const review = inlineReview
-        ? `<details class="claim-check"><summary>Review notes and open questions</summary>${richList( notes )}</details>`
+        ? `<details class="claim-check"><summary>Review notes and open questions</summary>
+            <p>Claim verdict: ${escapeText( claim.verdict.replaceAll( '_', ' ' ) )}.</p>
+            ${claim.reviewNotes?.length ? richList( claim.reviewNotes ) : ''}
+        </details>`
         : `<button type="button" data-result-review="${escapeText( claim.id )}">View review and evidence</button>`;
     const notation = claim.notation?.length
         ? `<details><summary>Notation</summary>${richList( claim.notation )}</details>`
@@ -134,7 +134,7 @@ function claimBody( claim, inlineReview ) {
         <div class="source-location">
             <span>${escapeText( claim.locator )}</span>
             ${sourceReference( claim )}
-            <details><summary>Version used</summary><small>${escapeText( claim.sourceVersion )}</small></details>
+            ${claim.sourceVersion ? `<details><summary>Version used</summary><small>${escapeText( claim.sourceVersion )}</small></details>` : ''}
         </div>
         <p class="why">${rich( claim.importance || claim.scope )}</p>
         <h4>Statement</h4>
@@ -201,9 +201,8 @@ function paperOverview( paper, claims ) {
     return `<div class="deck-cover">
         <h2>${escapeText( paper.shortTitle )}</h2><p>${rich( paper.summary )}</p>
         <span class="deck-count">${counts.join( ' · ' )}</span>
-        <h3>Why read this paper?</h3>${richList( paper.priorities )}
+        ${paper.priorities?.length ? '<h3>Why read this paper?</h3>' + richList( paper.priorities ) : ''}
         ${paperLinks( paper )}
-        <p class="deck-limit">The proofs in this paper still require review.</p>
     </div>`;
 }
 
@@ -220,50 +219,48 @@ function paperSources( paper, claims, prefix ) {
         ${paperLinks( paper )}<p>${citations}</p>
     </details>
     <p class="deck-intro">${rich( note )}</p>
-    <details class="reading-priorities"><summary>Suggested starting points</summary>${richList( paper.priorities )}</details>
-    ${claims.map( ( claim ) => claimCard( claim, false, prefix, { inlineReview: true } ) ).join( '' )}`;
+    ${paper.priorities?.length ? `<details class="reading-priorities"><summary>Suggested starting points</summary>${richList( paper.priorities )}</details>` : ''}
+    ${claims.map( ( claim ) => claimCard( claim, false, prefix, { inlineReview: true } ) ).join( '' ) || '<p>No source results recorded for this paper.</p>'}`;
 }
 
 function evidenceSummary( evidence ) {
-    const command = evidence.command
-        ? `<pre>${escapeText( evidence.command )}</pre><small>${escapeText( evidence.environment )}</small>`
+    const command = evidence.command ? `<pre>${escapeText( evidence.command )}</pre>` : '';
+    const environment = evidence.environment
+        ? `<small>${escapeText( evidence.environment )}</small>`
         : '';
     const hash = evidence.artifactSha256
         ? `<details><summary>Result SHA-256</summary><code>${escapeText( evidence.artifactSha256 )}</code></details>`
         : '';
     return `<div class="deck-evidence">
+        <small>${escapeText( evidence.kind )} · ${escapeText( evidence.status )}</small>
         <b>${escapeText( evidence.summary )}</b><p>${rich( evidence.scope )}</p>
-        ${evidenceLink( evidence.url )}${command}${hash}
+        ${evidenceLink( evidence.url )}${command}${environment}${hash}
     </div>`;
 }
 
-function evidenceGap( claims ) {
-    let description =
-        'The preceding view lists the results and assumptions extracted from the source.';
-    if ( !claims.length ) description = 'No claims have been recorded for this paper.';
-    else if ( claims.every( ( claim ) => claim.extractionStatus === 'abstract_contribution' ) ) {
-        description =
-            'The abstract supports the contributions in the preceding view. The complete theorems and assumptions still need to be checked against the full text.';
-    }
-    return `<p>${description} No completed Lean or numerical verification is available.</p>`;
-}
-
-function paperEvidence( claims, records ) {
+function paperEvidence( claims, data ) {
     const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
-    const evidence = records.filter( ( item ) => claimIds.has( item.claimId ) );
-    const targets = claims
-        .slice( 0, 4 )
-        .map( ( claim ) => `${claim.number || claim.title}: ${claim.scope}` );
+    const evidence = data.evidence.filter( ( item ) => claimIds.has( item.claimId ) );
+    const reviews = data.reviews.filter( ( item ) => claimIds.has( item.claimId ) );
     return `<h3>Available evidence</h3>
-        ${evidence.length ? evidence.map( evidenceSummary ).join( '' ) : evidenceGap( claims )}
+        ${evidence.map( evidenceSummary ).join( '' ) || '<p>No evidence recorded for this paper.</p>'}
         ${evidence.some( isInteriorExperiment ) ? '<div class="experiment"></div>' : ''}
-        <h3>Specific review targets</h3>${richList( targets )}
-        <p class="deck-limit">The numerical results cover the stated model and parameters. A Lean proof and a review of the whole paper are pending.</p>`;
+        <h3>Recorded reviews</h3>
+        ${
+            reviews
+                .map(
+                    ( review ) =>
+                        `<details><summary>${escapeText( review.claimId )} · ${escapeText( review.result )}</summary>
+                <p>${escapeText( review.reviewer )}</p><p>${rich( review.notes )}</p><p>${rich( review.scope )}</p>
+            </details>`,
+                )
+                .join( '' ) || '<p>No reviews recorded for this paper.</p>'
+        }
+        ${claims.length ? '<h3>Specific review targets</h3>' + richList( claims.slice( 0, 4 ).map( ( c ) => ( c.number || c.title ) + ': ' + c.scope ) ) : ''}`;
 }
 
 function deckNavigation( paper, layer ) {
-    if ( layer === 0 )
-        return '<span>1 / 3 · Paper overview</span><small>Proof review pending</small>';
+    if ( layer === 0 ) return '<span>1 / 3 · Paper overview</span>';
     const id = escapeText( paper.id );
     return `<button type="button" data-deck-prev="${id}">Previous view</button>
         <span><b>${layer + 1} / 3</b> ${readingLayerNames[ layer ]}</span>
@@ -281,7 +278,7 @@ export function deckCard( data, paper, layer = 0, options = {} ) {
             body = paperSources( paper, orderedClaims( data, paper.id ), options.prefix );
             break;
         case 2:
-            body = paperEvidence( claims, data.evidence );
+            body = paperEvidence( claims, data );
             break;
     }
 
@@ -323,12 +320,12 @@ export function deckPage( data, layers = {}, query = '', showSecondary = true ) 
             )
             .join( '' )}</div>`;
     return `<div class="deck-introduction">
-        <div><span class="eyebrow">Nonlocal Atlas</span><h1>Papers on nonlocal diffusion</h1>
+        <div><h1>${escapeText( data.title )}</h1>
         <p>Select a paper to see source statements, assumptions, and evidence.</p></div>
         <label><span class="sr-only">Find a paper</span><input id="deck-search" type="search" value="${escapeText( query )}" placeholder="Search by paper or author"></label>
     </div>
     ${term ? `<p class="search-result-status" role="status">${message}</p>` : ''}
-    <div class="deck-section-title"><h2>Five core papers</h2><span>Selected papers and versions through 2021</span></div>
+    <div class="deck-section-title"><h2>Core papers (${core.length})</h2></div>
     ${grid( core )}
     ${showSecondary ? `<div class="deck-section-title" id="secondary-section"><h2>Closely related papers</h2></div>${grid( related )}` : ''}
     <p class="deck-endnote">Connections are documented in the sources. Citation counts are cumulative and measure bibliographic activity.</p>`;

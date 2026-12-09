@@ -10,7 +10,7 @@
     "npm install --ignore-scripts --no-save @mathjax/src@4.1.3 esbuild@0.28.2 prettier@3.6.2 acorn@8.15.0",
     "npx --no-install esbuild mathjax-entry.mjs --bundle --format=esm --platform=browser --target=es2022 '--banner:js=// Nonlocal Atlas browser bundle of MathJax 4.1.3. See LICENSE and provenance.json.' --outfile=tex-mml.mjs",
     "node scripts/format.mjs --write tex-mml.mjs",
-    "Copy tex-mml.mjs and node_modules/@mathjax/src/LICENSE into web/vendor/mathjax/ and verify the SHA-256 values below."
+    "Copy tex-mml.mjs into src/vendor/mathjax/ and node_modules/@mathjax/src/LICENSE into public/vendor/mathjax/. Verify the SHA-256 values below."
   ],
   "files": [
     {

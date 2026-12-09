@@ -1,7 +1,7 @@
-import { auditCorpus, discover } from './discovery.js';
+import { auditCorpus, discover, snapshotRange } from './discovery.js';
 import { safeExternalUrl } from './reading.js';
 
-const inputIds = [ 'run-discovery', 'run-audit', 'agent-topic', 'date-pre2022', 'date-today' ];
+const inputIds = [ 'run-discovery', 'run-audit', 'agent-topic', 'date-scope', 'date-today' ];
 
 function paperCount( count ) {
     return `${count} ${count === 1 ? 'paper' : 'papers'}`;
@@ -226,7 +226,7 @@ export function createDiscoveryView( {
         if ( searching ) {
             summary.textContent = `${state.runLive ? 'Search results' : 'Saved search results'} · ${checkedAt}`;
             download.textContent = 'Export search results';
-            query.textContent = `Publications through ${run.dateRange?.until || '2021-12-31'} · Keywords: ${run.query}`;
+            query.textContent = `Publications through ${snapshotRange( run ).until} · Keywords: ${run.query}`;
             showMetrics( metrics, searchMetrics( run ) );
             showSearch( results, run );
         } else {
@@ -237,14 +237,14 @@ export function createDiscoveryView( {
         }
     }
 
-    function setBusy( busy, cancel, trigger ) {
+    function setBusy( busy, cancel, trigger, inputs ) {
         state.busy = busy;
         if ( busy ) {
             cancel.hidden = false;
             cancel.disabled = false;
             if ( document.activeElement === trigger ) cancel.focus( { preventScroll: true } );
         }
-        for ( const id of inputIds ) byId( id ).disabled = busy;
+        for ( const input of inputs ) input.disabled = busy;
         if ( !busy ) {
             const restore = document.activeElement === cancel;
             cancel.disabled = true;
@@ -255,13 +255,13 @@ export function createDiscoveryView( {
 
     function startService( audit, options ) {
         const { papers, edges, scope } = state.data;
-        if ( audit ) return services.auditCorpus( { ...options, papers, edges } );
+        if ( audit ) return services.auditCorpus( { ...options, papers, edges, scope } );
         return services.discover( {
             ...options,
+            scope,
             topic: byId( 'agent-topic' ).value,
-            dateMode: byId( 'date-today' ).checked ? 'today' : 'pre2022',
+            dateMode: byId( 'date-today' ).checked ? 'today' : 'scope',
             cores: papers.filter( ( paper ) => paper.tier === 'core' ),
-            excludedDois: scope.excludedDois,
         } );
     }
 
@@ -270,12 +270,13 @@ export function createDiscoveryView( {
         const audit = mode === 'audit';
         const trigger = byId( audit ? 'run-audit' : 'run-discovery' );
         const cancel = byId( audit ? 'cancel-audit' : 'cancel-run' );
+        const inputs = inputIds.map( byId );
         const status = byId( 'agent-status' );
         const log = byId( 'agent-log' );
         const logDetails = byId( 'run-log-details' );
         const controller = new AbortController();
         state.controller = controller;
-        setBusy( true, cancel, trigger );
+        setBusy( true, cancel, trigger, inputs );
         log.replaceChildren();
         logDetails.hidden = false;
         logDetails.open = false;
@@ -304,7 +305,7 @@ export function createDiscoveryView( {
                 ( state.run ? ' Previous results are available below.' : ' You can try again.' );
         } finally {
             state.controller = null;
-            setBusy( false, cancel, trigger );
+            setBusy( false, cancel, trigger, inputs );
         }
     }
     return { renderRun, runAgent };

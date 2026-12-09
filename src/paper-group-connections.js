@@ -18,6 +18,7 @@ export function groupedConnectionGeometry(
     zoom,
     labelBoxes = [],
     groupFrames = [],
+    requestedIds = null,
 ) {
     const keys = new Map();
     const boxes = new Map();
@@ -44,6 +45,8 @@ export function groupedConnectionGeometry(
     const endpointBoxes = new Set( boxes.values() );
     const openFrames = groupFrames.filter( ( frame ) => !endpointBoxes.has( frame ) );
     for ( const lanes of groupConnections( projected ).values() ) {
+        // Route the complete bundle so lanes stay fixed when a filter reveals another edge.
+        if ( requestedIds && !lanes.some( ( { id } ) => requestedIds.has( id ) ) ) continue;
         const source = boxes.get( lanes[ 0 ].from );
         const target = boxes.get( lanes[ 0 ].to );
         // Keep even the outer lanes on the smaller frame when many papers share endpoints.

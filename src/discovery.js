@@ -1,7 +1,7 @@
 export const API = 'https://api.crossref.org/works';
-const DEFAULT_UNTIL = '2021-12-31';
+// Older snapshots and callers without an atlas scope use this historical cutoff.
+const LEGACY_UNTIL = '2021-12-31';
 const requestSpacingMs = 1100;
-const nonlocalQueries = [ 'nonlocal diffusion volume constraints', 'nonlocal vector calculus' ];
 const dateInNewYork = new Intl.DateTimeFormat( 'en-US', {
     timeZone: 'America/New_York',
     year: 'numeric',
@@ -18,9 +18,14 @@ function newYorkDate( now ) {
     return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-export function discoveryRange( mode = 'pre2022', now = new Date() ) {
+export function discoveryRange( mode = 'pre2022', now = new Date(), researchYearMax ) {
     if ( mode === 'today' ) return { mode, until: newYorkDate( now ) };
-    if ( mode === 'pre2022' ) return { mode, until: DEFAULT_UNTIL };
+    if ( mode === 'pre2022' ) return { mode, until: LEGACY_UNTIL };
+    if ( mode === 'scope' ) {
+        if ( !Number.isInteger( researchYearMax ) || researchYearMax < 1600 || researchYearMax > 9999 )
+            throw new Error( 'Invalid discovery cutoff year' );
+        return { mode, until: researchYearMax + '-12-31' };
+    }
     throw new Error( 'Invalid discovery date mode' );
 }
 
@@ -84,7 +89,7 @@ function authorName( author ) {
 
 const metadataUrl = ( doi ) => API + '/' + encodeURIComponent( doi );
 
-export function candidate( work, until = DEFAULT_UNTIL ) {
+export function candidate( work, until = LEGACY_UNTIL ) {
     const doi = normalizeDoi( work?.DOI );
     const title =
         Array.isArray( work?.title ) && typeof work.title[ 0 ] === 'string' ? work.title[ 0 ].trim() : '';
@@ -143,12 +148,14 @@ function checkedUrl( value ) {
     return value;
 }
 
-function snapshotRange( run ) {
+export function snapshotRange( run ) {
     if ( !Object.hasOwn( run, 'dateRange' ) ) return discoveryRange();
-    if ( ![ 'today', 'pre2022' ].includes( run.dateRange?.mode ) )
-        throw new Error( 'Invalid discovery date range' );
-    const range = discoveryRange( run.dateRange.mode, run.checkedAt );
-    if ( range.until !== run.dateRange.until || range.until > newYorkDate( new Date() ) )
+    const { mode, until } = run.dateRange ?? {};
+    if ( mode === 'scope' && validCutoff( until ) && until.endsWith( '-12-31' ) && until >= '1600-12-31' )
+        return { mode, until };
+    if ( ![ 'today', 'pre2022' ].includes( mode ) ) throw new Error( 'Invalid discovery date range' );
+    const range = discoveryRange( mode, run.checkedAt );
+    if ( range.until !== until || range.until > newYorkDate( new Date() ) )
         throw new Error( 'Invalid discovery date range' );
     return range;
 }
@@ -301,10 +308,14 @@ function auditEdges( paper, work, papers, edges, source ) {
 export async function auditCorpus( {
     papers,
     edges = [],
+    scope,
     fetcher = fetch,
     signal,
     onEvent = () => {},
 } ) {
+    const until = scope
+        ? discoveryRange( 'scope', undefined, scope.researchYearMax ).until
+        : LEGACY_UNTIL;
     const audit = {
         kind: 'metadata_audit',
         checkedAt: new Date().toISOString(),
@@ -321,7 +332,7 @@ export async function auditCorpus( {
             const doi = normalizeDoi( paper.doi );
             if ( normalizeDoi( work.DOI ) !== doi )
                 throw new Error( 'The returned DOI differs from the requested DOI' );
-            const eligible = candidate( work );
+            const eligible = candidate( work, until );
             const referenceCount = work.reference?.length || 0;
             audit.papers.push( {
                 id: paper.id,
@@ -351,8 +362,7 @@ export async function auditCorpus( {
     return audit;
 }
 
-async function searchWorks( query, until, { fetcher, signal, onEvent } ) {
-    const queries = /nonlocal/i.test( query ) ? new Set( [ query, ...nonlocalQueries ] ) : [ query ];
+async function searchWorks( queries, until, { fetcher, signal, onEvent } ) {
     const works = [];
     const sources = [];
     for ( const text of queries ) {
@@ -374,11 +384,15 @@ async function searchWorks( query, until, { fetcher, signal, onEvent } ) {
     return { works, sources };
 }
 
-function scopeReason( title, nonlocal, tokens ) {
-    if ( nonlocal && title.includes( 'fractional' ) )
-        return 'The title identifies a fractional model outside the finite-horizon scope.';
-    if ( nonlocal && !title.includes( 'nonlocal' ) )
-        return 'The title does not identify a nonlocal model.';
+function normalizeTerm( text ) {
+    return text.trim().toLowerCase().replace( /[-‐‑]/g, '' );
+}
+
+function scopeReason( title, required, excluded, tokens ) {
+    const forbidden = excluded.find( ( term ) => title.includes( term ) );
+    if ( forbidden ) return 'The title contains an excluded term: ' + forbidden;
+    const missing = required.find( ( term ) => !title.includes( term ) );
+    if ( missing ) return 'The title lacks a required term: ' + missing;
     if ( tokens.length && !tokens.some( ( token ) => title.includes( token ) ) )
         return 'Title does not match the search terms. Manual review is needed.';
     return '';
@@ -409,10 +423,10 @@ function distinctTitles( ranked, rejected ) {
     return candidates;
 }
 
-function screenWorks( works, { query, until, cores, excludedDois } ) {
-    const nonlocal = /nonlocal/i.test( query );
-    const normalizeTitle = ( title ) => title.toLowerCase().replaceAll( 'non-local', 'nonlocal' );
-    const tokens = normalizeTitle( query ).match( /[a-z]{4,}/g ) || [];
+function screenWorks( works, { queries, rules, until, cores, excludedDois } ) {
+    const tokens = normalizeTerm( queries.join( ' ' ) ).match( /\p{L}{4,}/gu ) || [];
+    const required = ( rules.requiredTitleTerms ?? [] ).map( normalizeTerm );
+    const excludedTerms = ( rules.excludedTitleTerms ?? [] ).map( normalizeTerm );
     const excluded = new Set( excludedDois.map( normalizeDoi ) );
     const byDoi = new Map();
     const rejected = [];
@@ -427,7 +441,7 @@ function screenWorks( works, { query, until, cores, excludedDois } ) {
             continue;
         }
         const reason =
-            scopeReason( normalizeTitle( row.title ), nonlocal, tokens ) ||
+            scopeReason( normalizeTerm( row.title ), required, excludedTerms, tokens ) ||
             ( excluded.has( row.doi )
                 ? 'Excluded from this collection’s automatic recommendations'
                 : '' );
@@ -449,25 +463,35 @@ function screenWorks( works, { query, until, cores, excludedDois } ) {
 
 export async function discover( {
     topic,
+    scope = {},
     cores = [],
-    excludedDois = [],
-    dateMode = 'pre2022',
+    excludedDois = scope.excludedDois ?? [],
+    dateMode = scope.researchYearMax === undefined ? 'pre2022' : 'scope',
     now = new Date(),
     fetcher = fetch,
     signal,
     onEvent = () => {},
 } ) {
-    const query = String( topic || '' ).trim();
+    const defaultQuery = ( scope.discovery?.query ?? scope.topic ?? '' ).trim();
+    const query = String( topic ?? defaultQuery ).trim();
     if ( query.length < 3 || query.length > 200 )
         throw new Error( 'Enter a search topic between 3 and 200 characters long' );
     const checkedAt = new Date( now ).toISOString();
-    const dateRange = discoveryRange( dateMode, now );
-    const { works, sources } = await searchWorks( query, dateRange.until, {
+    const dateRange = discoveryRange( dateMode, now, scope.researchYearMax );
+    const rules = query.toLowerCase() === defaultQuery.toLowerCase() ? ( scope.discovery ?? {} ) : {};
+    const queries = [ ...new Set( [ query, ...( rules.additionalQueries ?? [] ).map( ( q ) => q.trim() ) ] ) ];
+    const { works, sources } = await searchWorks( queries, dateRange.until, {
         fetcher,
         signal,
         onEvent,
     } );
-    const screened = screenWorks( works, { query, until: dateRange.until, cores, excludedDois } );
+    const screened = screenWorks( works, {
+        queries,
+        rules,
+        until: dateRange.until,
+        cores,
+        excludedDois,
+    } );
     const { counts, proposedCores, secondary } = screened;
     onEvent( {
         step: 'screen',

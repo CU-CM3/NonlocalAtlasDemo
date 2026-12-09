@@ -217,8 +217,7 @@ export function createReadingWindow( data ) {
         const saved = memory.evidence;
         evidenceBrowser = makeBrowser( column( evidenceLayer ), 'evidence' );
         if ( !items.length ) {
-            evidenceBrowser.innerHTML =
-                '<p>No claims or experiments are available for this paper.</p>';
+            evidenceBrowser.innerHTML = '<p>No claims recorded for this paper.</p>';
             return;
         }
         if ( !items.some( ( item ) => item.id === saved.selected ) ) {
@@ -427,7 +426,7 @@ export function createConnectionWindow( data, openPaper ) {
         }
     } );
 
-    return ( edge, trigger ) => {
+    function open( edge, trigger ) {
         const from = papers.get( edge.from );
         const to = papers.get( edge.to );
         const type = relationTypes[ edge.type ];
@@ -461,5 +460,6 @@ export function createConnectionWindow( data, openPaper ) {
         dialog.querySelector( 'header span' ).style.color = type.color;
         if ( !dialog.open ) dialog.showModal();
         focusControl( dialog.querySelector( '[data-close]' ) );
-    };
+    }
+    return { open, dialog };
 }

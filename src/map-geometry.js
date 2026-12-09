@@ -83,13 +83,12 @@ function shortestRoute( vertices, blocked ) {
         for ( let next = 0; next < vertices.length; next++ ) {
             if ( visited.has( next ) ) continue;
             const end = vertices[ next ];
+            const distance = distances[ current ] + Math.hypot( start.x - end.x, start.y - end.y );
+            if ( distance >= distances[ next ] ) continue;
             if ( blocked( start, end, current === 0 || next === 0, current === 1 || next === 1 ) )
                 continue;
-            const distance = distances[ current ] + Math.hypot( start.x - end.x, start.y - end.y );
-            if ( distance < distances[ next ] ) {
-                distances[ next ] = distance;
-                previous[ next ] = current;
-            }
+            distances[ next ] = distance;
+            previous[ next ] = current;
         }
     }
     if ( !Number.isFinite( distances[ 1 ] ) ) return vertices.slice( 0, 2 );

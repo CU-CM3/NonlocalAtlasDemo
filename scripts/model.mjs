@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import { importanceLevels, importanceScore } from '../web/paper-relations.js';
+import { paperGroupName } from '../src/paper-groups.js';
+import { importanceLevels, importanceScore } from '../src/paper-relations.js';
 
 const publicFields = {
     papers: [
@@ -84,6 +85,7 @@ const publicFields = {
         'fidelity',
         'noSorry',
         'axioms',
+        'widget',
     ],
     edges: [
         'id',
@@ -129,6 +131,8 @@ const publicFields = {
     ],
 };
 export const collections = Object.keys( publicFields );
+const scopeTextFields = [ 'selectionNote', 'relatedNote', 'discoveryNote', 'formalSystem' ];
+const discoveryLists = [ 'additionalQueries', 'requiredTitleTerms', 'excludedTitleTerms' ];
 
 function assertValid( condition, message ) {
     if ( !condition ) {
@@ -173,11 +177,43 @@ function expectTextFields( row, names ) {
 function validateScope( data ) {
     assertValid( data?.schemaVersion === '0.1', 'unsupported schemaVersion' );
     assertValid( hasText( data.title ), 'missing title' );
-    assertValid( data.scope?.researchYearMax === 2021, 'research cutoff must be 2021' );
+    const cutoff = data.scope?.researchYearMax;
+    assertValid(
+        Number.isInteger( cutoff ) && cutoff >= 1600 && cutoff <= 9999,
+        'scope.researchYearMax must be an integer from 1600 to 9999',
+    );
     expectChoice( data.scope.topicStatus, [ 'candidate', 'selected' ], 'topicStatus' );
     assertValid( hasText( data.scope.topic ) && hasText( data.scope.note ), 'missing scope description' );
     if ( data.scope.excludedDois !== undefined )
         assertValid( isTextList( data.scope.excludedDois ), 'excludedDois must be strings' );
+    for ( const key of scopeTextFields )
+        if ( data.scope[ key ] !== undefined )
+            assertValid( hasText( data.scope[ key ] ), 'scope.' + key + ' must contain text' );
+    if ( data.scope.discovery !== undefined ) {
+        const settings = data.scope.discovery;
+        assertValid(
+            settings && typeof settings === 'object' && !Array.isArray( settings ),
+            'scope.discovery must be an object',
+        );
+        if ( settings.savedSearch !== undefined )
+            assertValid(
+                typeof settings.savedSearch === 'boolean',
+                'scope.discovery.savedSearch must be true or false',
+            );
+        if ( settings.query !== undefined ) {
+            const length = typeof settings.query === 'string' ? settings.query.trim().length : 0;
+            assertValid(
+                length >= 3 && length <= 200,
+                'scope.discovery.query must contain 3 to 200 characters',
+            );
+        }
+        for ( const key of discoveryLists )
+            if ( settings[ key ] !== undefined )
+                assertValid(
+                    isTextList( settings[ key ] ),
+                    'scope.discovery.' + key + ' must be an array of nonempty strings',
+                );
+    }
 }
 
 function createLookup( data ) {
@@ -206,7 +242,7 @@ function createLookup( data ) {
     };
 }
 
-function validatePaper( paper ) {
+function validatePaper( paper, cutoff ) {
     expectTextFields( paper, [ 'title', 'shortTitle', 'doi', 'summary' ] );
     assertValid(
         isTextList( paper.authors ) && paper.authors.length > 0,
@@ -219,8 +255,8 @@ function validatePaper( paper ) {
         );
     for ( const key of [ 'year', 'versionYear' ] )
         assertValid(
-            Number.isInteger( paper[ key ] ) && paper[ key ] >= 1600 && paper[ key ] <= 2021,
-            paper.id + ': year/version must be <=2021',
+            Number.isInteger( paper[ key ] ) && paper[ key ] >= 1600 && paper[ key ] <= cutoff,
+            paper.id + '.' + key + ' must be an integer from 1600 to ' + cutoff,
         );
     assertValid( /^10\.\d{4,9}\//.test( paper.doi ), paper.id + ': invalid DOI' );
     expectHttps( paper.url, paper.id );
@@ -301,8 +337,15 @@ function validateEvidence( evidence, lookup ) {
         evidence.id,
     );
     expectChoice( evidence.status, [ 'planned', 'passed', 'failed' ], evidence.id );
+    if ( evidence.widget !== undefined )
+        assertValid(
+            evidence.widget === 'interior-midpoint' && evidence.kind === 'numerical',
+            evidence.id + '.widget must be interior-midpoint on numerical evidence',
+        );
     if ( evidence.status === 'passed' && [ 'numerical', 'formal' ].includes( evidence.kind ) ) {
-        expectTextFields( evidence, [ 'command', 'environment' ] );
+        expectTextFields( evidence, [ 'environment' ] );
+        if ( !evidence.widget || evidence.command !== undefined )
+            expectTextFields( evidence, [ 'command' ] );
         assertValid(
             /^[a-f0-9]{64}$/.test( evidence.artifactSha256 ),
             evidence.id + ': artifact hash required',
@@ -476,8 +519,13 @@ function groupByClaim( rows ) {
 
 export function validate( data ) {
     validateScope( data );
+    const missing = collections.filter( ( name ) => name !== 'papers' && !Object.hasOwn( data, name ) );
+    if ( missing.length ) {
+        data = { ...data };
+        for ( const name of missing ) data[ name ] = [];
+    }
     const lookup = createLookup( data );
-    for ( const paper of data.papers ) validatePaper( paper );
+    for ( const paper of data.papers ) validatePaper( paper, data.scope.researchYearMax );
     for ( const task of data.tasks ) validateTask( task, lookup );
     for ( const claim of data.claims ) validateClaim( claim, lookup );
     for ( const evidence of data.evidence ) validateEvidence( evidence, lookup );
@@ -508,6 +556,10 @@ function selectFields( row, keys ) {
 
 function exportRecord( collection, record ) {
     const row = selectFields( record, publicFields[ collection ] );
+    if ( collection === 'papers' ) {
+        row.tier ??= 'secondary';
+        row.cluster = paperGroupName( row );
+    }
     if ( collection === 'edges' || collection === 'relations' )
         row.importanceScore = importanceScore( row );
     if ( collection === 'relations' ) {
@@ -519,8 +571,8 @@ function exportRecord( collection, record ) {
     return row;
 }
 
-export function publicData( data ) {
-    validate( data );
+export function publicData( source ) {
+    const data = validate( source );
     const result = {
         schemaVersion: data.schemaVersion,
         title: data.title,
@@ -530,8 +582,15 @@ export function publicData( data ) {
             'topic',
             'note',
             'excludedDois',
+            ...scopeTextFields,
         ] ),
     };
+    if ( data.scope.discovery )
+        result.scope.discovery = selectFields( data.scope.discovery, [
+            'query',
+            'savedSearch',
+            ...discoveryLists,
+        ] );
     for ( const collection of collections ) {
         result[ collection ] = data[ collection ]
             .filter( ( row ) => row.visibility === 'public' )
@@ -541,7 +600,7 @@ export function publicData( data ) {
     return validate( result );
 }
 
-export async function readData( location = new URL( '../data/atlas.json', import.meta.url ) ) {
+export async function readData( location = new URL( '../src/data/atlas.json', import.meta.url ) ) {
     const source = await readFile( location, 'utf8' );
     return validate( JSON.parse( source ) );
 }

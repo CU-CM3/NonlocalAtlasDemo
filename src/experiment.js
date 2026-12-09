@@ -42,7 +42,7 @@ export function experimentRows( points = 8, corrected = true ) {
 
 function downloadResults( document, m, corrected, rows ) {
     const data = JSON.stringify(
-        { model: 'N3 constant kernel interior test', m, corrected, rows },
+        { model: 'Constant-kernel interior midpoint test', m, corrected, rows },
         null,
         2,
     );
@@ -87,7 +87,7 @@ export function mountExperiment( host, initial = {}, onChange = () => {}, prefix
         </div>
         <button type="button" id="${id( 'exp-download' )}" data-exp-control="exp-download">Download these results</button>
         <p class="deck-limit">${model} This experiment tests the interior operator only.
-            The Neumann boundary solution and the paper’s full theorems remain unverified.
+            The table reports the operator error at the specified point.
             The moment correction is specific to this implementation.</p>`;
 
     const method = host.querySelector( '[data-exp-control="exp-method"]' );

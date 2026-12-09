@@ -11,21 +11,21 @@ export const relationTypes = {
         color: '#ba5362',
         directed: true,
         description:
-            'A → B means A explicitly adopts or extends the framework in B, for example by applying it to new boundary conditions. Select the connection for details.',
+            'A → B means A explicitly adopts or extends the framework in B. Select the connection for details.',
     },
     problem: {
         label: 'Shared problem',
         color: '#a18523',
         directed: false,
         description:
-            'The papers address the same question, such as whether nonlocal solutions approach local solutions as the interaction radius shrinks. Models and assumptions can differ. The line has no direction.',
+            'The papers address the same question. Models and assumptions can differ. The line has no direction.',
     },
     comparison: {
         label: 'Method comparison',
         color: '#27816f',
         directed: false,
         description:
-            'The papers use different methods for related problems, such as distinct boundary treatments or discretizations. The comparison is undirected and does not imply a citation.',
+            'The papers use different methods for related problems. The comparison is undirected and does not imply a citation.',
     },
 };
 

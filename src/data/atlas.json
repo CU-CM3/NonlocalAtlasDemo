@@ -4,8 +4,19 @@
   "scope": {
     "researchYearMax": 2021,
     "topicStatus": "selected",
+    "formalSystem": "Lean",
     "topic": "Nonlocal diffusion: from models to reliable discretization",
     "note": "Five core papers and ten closely related papers, all in versions dated 2021 or earlier. Each entry distinguishes source statements, review notes, and reproducible evidence.",
+    "discovery": {
+      "savedSearch": true,
+      "query": "nonlocal diffusion asymptotically compatible",
+      "additionalQueries": ["nonlocal diffusion volume constraints", "nonlocal vector calculus"],
+      "requiredTitleTerms": ["nonlocal"],
+      "excludedTitleTerms": ["fractional"]
+    },
+    "discoveryNote": "Three searches covered nonlocal diffusion, volume constraints, and vector calculus. Screening used the publication date, title, and DOI.",
+    "selectionNote": "The core papers cover operator calculus, asymptotic compatibility, spectral methods, Neumann constraints, and vector-valued reproducing-kernel discretization. Full-text availability and open review questions influenced the selection.",
+    "relatedNote": "Each related paper cites at least one core paper. The records identify its contribution, scope, and supporting source.",
     "excludedDois": [
       "10.1137/110833294",
       "10.1137/13091631X",
@@ -4925,6 +4936,7 @@
   "evidence": [
     {
       "id": "evidence-N3-interior",
+      "widget": "interior-midpoint",
       "visibility": "public",
       "claimId": "N3-interior-demo@1",
       "kind": "numerical",
@@ -4932,7 +4944,6 @@
       "scope": "At an interior point, this constant-kernel experiment compares midpoint quadrature with and without second-moment correction. It evaluates the operator directly. The original boundary-value theorems remain unverified.",
       "summary": "Interior-operator experiment: the corrected rule exhibits close to second-order convergence, while the uncorrected error levels off.",
       "url": "./data/experiment.json",
-      "command": "node scripts/experiment.mjs",
       "environment": "Node.js v24.22.3",
       "artifactSha256": "443518a8f1e4c96868fdfdea2292e73bcb70ccbed24881833dcf26679377e023"
     }

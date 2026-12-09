@@ -1,14 +1,27 @@
 # Nonlocal Atlas
 
-Nonlocal Atlas is an interactive literature map for nonlocal diffusion, its discretization, and its local limits. It connects 5 core papers and 10 related papers with 90 records of mathematical results and research contributions. Open a paper card to see the version used, the assumptions behind a result, its location in the source, and its review status. [Atlas data](data/atlas.json)
+Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and research evidence.
 
-## Explore the atlas
+## Update the atlas
 
-For a local preview, run `npm start` in the project folder. Open the preview address printed in the terminal.
+Edit [src/data/atlas.json](src/data/atlas.json). Use the existing records as examples.
 
-- The map opens with all 15 papers grouped by research area. Select a group title to fold or expand its papers.
-- Open **?** for search, filters, and the connection legend. Choose **Core (5)** to see the five core papers. Select a connection to read its rationale and sources.
-- Open a paper to read its overview, source results, and review evidence side by side. The site includes MathJax and renders formulas locally. In the N3 experiment, change the number of quadrature points to compare the errors of two midpoint rules.
-- Open **?**, then **Paper search**, to inspect the saved search. Running a new search sends the keywords and date range to Crossref. Checking citations queries Crossref for the papers’ DOIs.
+- A new atlas needs `schemaVersion`, `title`, `scope`, and `papers`. You can omit unused collections.
+- Give each paper a unique `id`. Set `cluster` to group papers and `tier` to `core` or `secondary`.
+- Link claims with `paperId`. Citation edges point from the citing paper (`from`) to the cited paper (`to`).
+- Set `visibility` to `"public"` for each published record and every record it references.
 
-The papers and the versions used in the atlas all date to 2021 or earlier. The numerical experiment tests an operator approximation at one interior point. The proofs of the source theorems still await independent verification.
+Live searches send keywords and the publication cutoff to Crossref. Citation checks send paper DOIs.
+
+## Preview and build
+
+Use Node.js 22.12 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL. The page reloads when you save your data.
+
+Run `npm run build` to validate the data and build `dist/`. Use `npm run preview` to check the build.
