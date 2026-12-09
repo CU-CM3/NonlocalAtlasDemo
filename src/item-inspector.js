@@ -1,4 +1,5 @@
 import { edgeLabels } from './graph-adapter.js';
+import { paperText } from './paper-relations.js';
 import { rich, evidenceLink, escapeText as esc, externalLink } from './reading.js';
 
 export const workflowLabels = {
@@ -19,12 +20,12 @@ function section( title, content ) {
     return `<section><h3>${esc( title )}</h3>${content}</section>`;
 }
 
-function paragraphs( rows ) {
-    return rows.map( ( text ) => `<p>${rich( text )}</p>` ).join( '' );
+function paragraphs( rows, papers ) {
+    return rows.map( ( text ) => `<p>${rich( paperText( text, papers ) )}</p>` ).join( '' );
 }
 
-function jump( id, label = id ) {
-    return `<button class="relation-link" data-select="${esc( id )}">${esc( label || id )}</button>`;
+function jump( id, label ) {
+    return `<button class="relation-link" data-select="${esc( id )}">${esc( label )}</button>`;
 }
 
 function actions( rows ) {
@@ -37,11 +38,21 @@ function actions( rows ) {
         .join( '' );
 }
 
-function citationButtons( edges ) {
+export function edgeTitle( edge, items ) {
+    const label = ( id ) => {
+        const item = items.get( id );
+        return item.shortTitle
+            ? `${item.mapLabel || item.shortTitle} (${item.year})`
+            : item.number || item.title;
+    };
+    return `${label( edge.from )} → ${label( edge.to )}`;
+}
+
+function citationButtons( edges, papers ) {
     return edges
         .map(
             ( edge ) => `<button class="edge-row" data-edge="${esc( edge.id )}">
-        <span>${esc( edge.from )} → ${esc( edge.to )}</span><small>${esc( edge.locator )}</small>
+        <span>${esc( edgeTitle( edge, papers ) )}</span><small>${esc( edge.locator )}</small>
     </button>`,
         )
         .join( '' );
@@ -51,7 +62,7 @@ function reviewDate( value ) {
     return new Date( value ).toLocaleDateString( 'en-US', { timeZone: 'America/New_York' } );
 }
 
-export function auditCards( records ) {
+export function auditCards( records, papers ) {
     return records
         .map( ( audit ) => {
             const primary = audit.method === 'primary_bibliography';
@@ -59,7 +70,7 @@ export function auditCards( records ) {
             return `<article class="audit-card">
             <div><strong>${primary ? 'Primary bibliography check' : 'Automated metadata check'}</strong>
                 <span class="badge ${matched ? 'ok' : 'pending'}">${matched ? 'Matched' : 'Unresolved'}</span></div>
-            <p>${rich( audit.notes )}</p>
+            <p>${rich( paperText( audit.notes, papers ) )}</p>
             <small>${esc( audit.reviewer )} · ${reviewDate( audit.checkedAt )}</small>
             <p>${externalLink( audit.source, audit.locator )}</p>
         </article>`;
@@ -67,11 +78,11 @@ export function auditCards( records ) {
         .join( '' );
 }
 
-function edgeInspector( { data, items, edge, tab } ) {
+function edgeInspector( { data, items, papers, edge, tab } ) {
     const citation = edge.kind === 'cites';
     const from = items.get( edge.from );
     const to = items.get( edge.to );
-    const endpoints = `${esc( edge.from )} → ${esc( edge.to )}`;
+    const endpoints = esc( edgeTitle( edge, items ) );
     const heading = citation
         ? `<div class="reader-heading"><span class="eyebrow">RELATION / CITATION</span>
             <h2>${endpoints}</h2><p>Citation direction and evidence</p>
@@ -82,7 +93,10 @@ function edgeInspector( { data, items, edge, tab } ) {
               'Linked papers',
               `${jump( from.id, from.shortTitle )}<p>Citation</p>${jump( to.id, to.shortTitle )}`,
           )
-        : section( 'Linked claims', `${jump( from.id, from.number )} → ${jump( to.id, to.number )}` );
+        : section(
+              'Linked claims',
+              `${jump( from.id, from.number || from.title )} → ${jump( to.id, to.number || to.title )}`,
+          );
     let details;
     if ( tab === 'review' ) {
         const audits = data.audits.filter(
@@ -90,18 +104,16 @@ function edgeInspector( { data, items, edge, tab } ) {
         );
         details = section(
             citation ? 'Citation checks' : 'Review records',
-            auditCards( audits ) || '<p>No audit recorded for this link.</p>',
+            auditCards( audits, papers ) || '<p>No audit recorded for this link.</p>',
         );
     } else if ( tab === 'source' ) {
+        const rationale = rich( paperText( edge.rationale, papers ) );
         details = citation
             ? section(
                   'Source location',
-                  `<p>${esc( edge.locator )}</p>${externalLink( edge.source, 'Open primary source' )}<p>${rich( edge.rationale )}</p>`,
+                  `<p>${esc( edge.locator )}</p>${externalLink( edge.source, 'Open primary source' )}<p>${rationale}</p>`,
               )
-            : section(
-                  'Source',
-                  `${rich( edge.rationale )}<p>${externalLink( edge.source, edge.locator )}</p>`,
-              );
+            : section( 'Source', `${rationale}<p>${externalLink( edge.source, edge.locator )}</p>` );
     } else {
         const records = data.evidence.filter( ( record ) => edge.evidenceIds.includes( record.id ) );
         const evidence = records
@@ -121,17 +133,19 @@ function itemHeading( item, paper ) {
         paper: paper.status === 'selected' ? 'Selected paper' : 'Candidate paper',
     }[ item.kind ];
     return `<div class="reader-heading">
-        <span class="eyebrow">${paper.tier === 'core' ? 'CORE' : 'RELATED'} / ${esc( item.id )}</span>
+        <span class="eyebrow">${paper.tier === 'core' ? 'CORE' : 'RELATED'} / ${esc( item.number || item.kind )}</span>
         <h2>${rich( item.shortTitle || item.title )}</h2>
         <p class="subtitle">${esc( lastNames )} / ${esc( paper.year )}</p>
         <span class="badge">${esc( badge )}</span>
     </div>`;
 }
 
-function paperSource( paper, claims ) {
+function paperSource( paper, claims, papers ) {
     const countDate = paper.citationCheckedAt ? reviewDate( paper.citationCheckedAt ) : 'Unavailable';
 
-    const guide = ( paper.readingGuide || [] ).map( ( entry ) => `<li>${rich( entry )}</li>` ).join( '' );
+    const guide = ( paper.readingGuide || [] )
+        .map( ( entry ) => `<li>${rich( paperText( entry, papers ) )}</li>` )
+        .join( '' );
     return [
         section(
             'Original paper',
@@ -146,7 +160,7 @@ function paperSource( paper, claims ) {
         ),
         section(
             'Overview',
-            `<p>${rich( paper.summary )}</p><p><strong>${rich( paper.role || paper.cluster )}</strong></p>`,
+            `<p>${rich( paper.summary )}</p><p><strong>${rich( paperText( paper.role || paper.cluster, papers ) )}</strong></p>`,
         ),
         section(
             'Citation data',
@@ -160,7 +174,7 @@ function paperSource( paper, claims ) {
             <button id="expand-neighbors">Show this paper’s network</button> <button id="enter-paper">Explore claims and tasks</button>`,
         ),
         paper.catalogueNotes?.length
-            ? section( 'Version and bibliographic notes', paragraphs( paper.catalogueNotes ) )
+            ? section( 'Version and bibliographic notes', paragraphs( paper.catalogueNotes, papers ) )
             : '',
         section(
             'Claims',
@@ -169,7 +183,7 @@ function paperSource( paper, claims ) {
     ].join( '' );
 }
 
-function sourceDetails( item, paper, claims ) {
+function sourceDetails( item, paper, claims, papers ) {
     if ( item.kind === 'task' ) {
         return section(
             'Task and completion criteria',
@@ -181,15 +195,15 @@ function sourceDetails( item, paper, claims ) {
     if ( item.kind === 'claim' ) {
         const assumptions = item.assumptions.map( ( text ) => `<li>${rich( text )}</li>` ).join( '' );
         return (
-            section( 'Full statement', `<p>${rich( item.statement )}</p>` ) +
+            section( 'Full statement', `<p>${rich( paperText( item.statement, papers ) )}</p>` ) +
             section( 'Assumptions', `<ol>${assumptions}</ol>` ) +
             section( 'Source location', `<p>${esc( item.locator )}</p>` )
         );
     }
-    return paperSource( paper, claims );
+    return paperSource( paper, claims, papers );
 }
 
-function reviewsForPaper( data, paper, claims, edges ) {
+function reviewsForPaper( data, paper, claims, edges, papers ) {
     const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
     const notes = data.reviews
         .filter( ( review ) => claimIds.has( review.claimId ) )
@@ -200,15 +214,15 @@ function reviewsForPaper( data, paper, claims, edges ) {
     return [
         section(
             'Bibliographic checks',
-            auditCards( audits ) || '<p>No checks recorded for this paper.</p>',
+            auditCards( audits, papers ) || '<p>No checks recorded for this paper.</p>',
         ),
         section(
             'Citations involving this paper',
-            citationButtons( edges ) || '<p>No citations recorded for this paper.</p>',
+            citationButtons( edges, papers ) || '<p>No citations recorded for this paper.</p>',
         ),
         section(
             'Mathematical reviews',
-            paragraphs( notes ) || '<p>No mathematical reviews recorded.</p>',
+            paragraphs( notes, papers ) || '<p>No mathematical reviews recorded.</p>',
         ),
     ].join( '' );
 }
@@ -219,7 +233,7 @@ function evidenceForItem( data, item, paper, claims ) {
     const cards = records
         .map(
             ( record ) => `<article>
-        <h4>${esc( record.claimId )}</h4><small>${esc( record.kind )} · ${esc( record.status )}</small><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url )}
+        <h4>${esc( claims.find( ( claim ) => claim.id === record.claimId )?.number || 'Result' )}</h4><small>${esc( record.kind )} · ${esc( record.status )}</small><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url )}
     </article>`,
         )
         .join( '' );
@@ -233,19 +247,25 @@ function evidenceForItem( data, item, paper, claims ) {
     ].join( '' );
 }
 
-export function itemInspector( { data, items, selected, edgeId, tab } ) {
+export function itemInspector( { data, items, papers, selected, edgeId, tab } ) {
     const edge = data.edges.find( ( record ) => record.id === edgeId );
-    if ( edge ) return edgeInspector( { data, items, edge, tab } );
+    if ( edge ) return edgeInspector( { data, items, papers, edge, tab } );
     const item = items.get( selected );
     const paper = item.kind === 'paper' ? item : items.get( item.paperId );
     const claims = data.claims.filter( ( claim ) => claim.paperId === paper.id );
     const edges = data.edges.filter( ( record ) => record.from === paper.id || record.to === paper.id );
     let content;
     if ( tab === 'source' ) {
-        content = sourceDetails( item, paper, claims );
-        if ( edges.length ) content += section( 'Recorded citations', citationButtons( edges ) );
+        content = sourceDetails( item, paper, claims, papers );
+        if ( edges.length ) content += section( 'Recorded citations', citationButtons( edges, papers ) );
     } else if ( tab === 'review' ) {
-        content = reviewsForPaper( data, paper, item.kind === 'claim' ? [ item ] : claims, edges );
+        content = reviewsForPaper(
+            data,
+            paper,
+            item.kind === 'claim' ? [ item ] : claims,
+            edges,
+            papers,
+        );
     } else {
         content = evidenceForItem( data, item, paper, claims );
     }

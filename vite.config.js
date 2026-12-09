@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, normalizePath } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { publicData, readData } from './scripts/model.mjs';
-import { publicDiscovery } from './src/discovery.js';
+import { readCatalog } from './scripts/catalog.mjs';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
 
@@ -20,11 +20,7 @@ function escapeHtml( value ) {
 async function loadAtlas() {
     const atlas = publicData( await readData() );
     const files = new Map();
-    let discovery = null;
-    if ( atlas.scope.discovery?.savedSearch ) {
-        const saved = await readFile( src + '/data/discovery.json', 'utf8' );
-        discovery = publicDiscovery( JSON.parse( saved ) );
-    }
+    const discovery = await readCatalog( atlas );
     files.set( 'data/public.json', JSON.stringify( atlas, null, 2 ) + '\n' );
     files.set( 'data/discovery.json', JSON.stringify( discovery, null, 2 ) + '\n' );
     const experimentFile = 'data/experiment.json';

@@ -10,7 +10,7 @@ import {
 } from './reading.js';
 import { mountExperiment } from './experiment.js';
 import { expandIcon } from './paper-network.js';
-import { relationTypes, importanceText } from './paper-relations.js';
+import { relationTypes, importanceText, paperText } from './paper-relations.js';
 import { evidenceItems, evidenceIndex, evidenceResult } from './evidence-reader.js';
 
 const sourceLayer = 1;
@@ -72,7 +72,7 @@ function layerMarkup( data, paper, name, index, initialLayer ) {
 
 function readerMarkup( data, paper, initialLayer ) {
     return `<header class="reader-topbar">
-        <div><span>${escapeText( paper.id )} · ${escapeText( paper.year )}</span><h2 id="reading-window-title">${escapeText( paper.shortTitle )}</h2></div>
+        <div><span>${escapeText( paper.year )}</span><h2 id="reading-window-title">${escapeText( paper.shortTitle )}</h2></div>
         <div class="reader-actions">
             <button type="button" data-restore hidden>Restore all views</button>
             <button type="button" data-close-reader aria-label="Close reader">Close</button>
@@ -436,26 +436,27 @@ export function createConnectionWindow( data, openPaper ) {
             edge.basis === 'source_explicit'
                 ? 'Explicit in the source'
                 : 'Comparison of two papers';
-        const arrow = [ 'citation', 'framework' ].includes( edge.type ) ? ' → ' : ' and ';
+        const separator = type.directed ? '→' : 'and';
         const links = edge.sources.map( ( source ) => {
-            const label = [ source.paperId, source.locator, papers.get( source.paperId )?.shortTitle ]
+            const paper = papers.get( source.paperId );
+            const label = [ paper?.shortTitle, paper?.year, source.locator ]
                 .filter( Boolean )
                 .join( ' · ' );
             return externalLink( source.url, label );
         } );
         const paperButtons = [ from, to ].map(
             ( paper ) =>
-                `<button type="button" data-paper="${escapeText( paper.id )}">Read ${escapeText( paper.id )}</button>`,
+                `<button type="button" data-paper="${escapeText( paper.id )}">Read ${escapeText( paper.mapLabel || paper.shortTitle )}</button>`,
         );
 
         dialog.innerHTML = `<header>
             <span>${escapeText( type.label )} · ${escapeText( importanceText( edge ) )}</span>
             <button type="button" data-close aria-label="Close connection details">Close</button>
         </header>
-        <h2 id="connection-window-title">${escapeText( from.shortTitle )} <span>and</span> ${escapeText( to.shortTitle )}</h2>
-        <p class="connection-basis">${basis} · ${escapeText( from.id )}${arrow}${escapeText( to.id )}</p>
-        <h3 class="relation-label">${escapeText( edge.label )}</h3><p>${rich( edge.detail )}</p>
-        <div class="connection-strength"><b>Significance</b><p>${rich( edge.importanceReason )}</p></div>
+        <h2 id="connection-window-title">${escapeText( from.shortTitle )} <span>${separator}</span> ${escapeText( to.shortTitle )}</h2>
+        <p class="connection-basis">${basis}</p>
+        <h3 class="relation-label">${escapeText( paperText( edge.label, papers ) )}</h3><p>${rich( paperText( edge.detail, papers ) )}</p>
+        <div class="connection-strength"><b>Significance</b><p>${rich( paperText( edge.importanceReason, papers ) )}</p></div>
         <div class="relation-sources">${links.join( '' )}</div><div class="connection-papers">${paperButtons.join( '' )}</div>`;
         dialog.querySelector( 'header span' ).style.color = type.color;
         if ( !dialog.open ) dialog.showModal();

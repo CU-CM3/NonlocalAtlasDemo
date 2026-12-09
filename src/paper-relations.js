@@ -48,8 +48,34 @@ export function importanceText( connection ) {
     return `Importance ${score} of ${importanceLevels.length} (${importanceLevels[ score - 1 ].label})`;
 }
 
-export function connectionName( { type, from, to } ) {
-    switch ( type ) {
+// The original reading notes also refer to three works outside this map.
+const externalTopics = {
+    C1: 'Volume constraints',
+    N1: 'Approximation comparison',
+    S07: 'Meshfree quadrature',
+};
+
+// Keep record keys in the source and use topic names in reading text.
+export function paperText( text, papers ) {
+    return text?.replace(
+        /\b([A-Z]\d+)\b(?! (?:functions?|elements?|spaces?)\b)( \([^)]+\))?/g,
+        ( match, id, extra = '' ) => {
+            const paper = papers.get( id );
+            if ( !paper ) return externalTopics[ id ] ? externalTopics[ id ] + extra : match;
+            if ( extra === ' (' + paper.shortTitle + ')' ) return paper.shortTitle;
+            return ( paper.mapLabel || paper.shortTitle ) + extra;
+        },
+    );
+}
+
+export function connectionName( connection, papers ) {
+    const name = ( id ) => {
+        const paper = papers.get( id );
+        return paper.mapLabel || paper.shortTitle;
+    };
+    const from = name( connection.from );
+    const to = name( connection.to );
+    switch ( connection.type ) {
         case 'citation':
             return `${from} cites ${to}`;
         case 'framework':

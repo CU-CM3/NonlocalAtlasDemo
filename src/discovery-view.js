@@ -1,4 +1,5 @@
 import { auditCorpus, discover, snapshotRange } from './discovery.js';
+import { paperText } from './paper-relations.js';
 import { safeExternalUrl } from './reading.js';
 
 const inputIds = [ 'run-discovery', 'run-audit', 'agent-topic', 'date-scope', 'date-today' ];
@@ -32,7 +33,14 @@ function auditMetrics( run ) {
     };
 }
 
-function resultElements( document, openPaper ) {
+function resultElements( document, openPaper, papers ) {
+    function paperLabel( id ) {
+        const paper = papers.get( id );
+        return paper
+            ? `${paper.mapLabel || paper.shortTitle || paper.title} (${paper.year})`
+            : 'Paper';
+    }
+
     function element( tag, text, className ) {
         const node = document.createElement( tag );
         if ( text != null ) node.textContent = text;
@@ -60,11 +68,12 @@ function resultElements( document, openPaper ) {
         const citations = element( 'p', 'Cites core papers: ' );
         const sources = details( 'Metadata evidence' );
         for ( const { to, locator } of paper.links ) {
-            const button = element( 'button', to, 'relation-link' );
+            const label = paperLabel( to );
+            const button = element( 'button', label, 'relation-link' );
             button.type = 'button';
             button.onclick = () => openPaper( to );
             citations.append( button, ' ' );
-            sources.append( element( 'p', `${to} · ${locator}` ) );
+            sources.append( element( 'p', `${label} · ${locator}` ) );
         }
         appendLink( sources, paper.source, 'Crossref record' );
         card.append( citations, sources );
@@ -164,14 +173,16 @@ function resultElements( document, openPaper ) {
             const card = element( 'article', null, 'candidate-card' );
             const status = edge.result === 'matched' ? 'Matched' : 'No metadata match';
             card.append(
-                element( 'strong', `${edge.from} → ${edge.to} · ${status}` ),
+                element( 'strong', `${paperLabel( edge.from )} → ${paperLabel( edge.to )} · ${status}` ),
                 element( 'p', edge.locator ),
             );
             appendLink( card, edge.source, 'Original reference' );
             results.append( card );
         }
         for ( const error of run.errors )
-            results.append( element( 'p', `${error.paperId} · ${error.message}`, 'notice' ) );
+            results.append(
+                element( 'p', `${paperLabel( error.paperId )} · ${error.message}`, 'notice' ),
+            );
     }
 
     function showMetrics( container, metrics ) {
@@ -192,9 +203,11 @@ export function createDiscoveryView( {
     services = { discover, auditCorpus },
 } ) {
     const byId = ( id ) => document.getElementById( id );
+    const papers = new Map( state.data.papers.map( ( paper ) => [ paper.id, paper ] ) );
     const { element, empty, showSearch, showAudit, showMetrics } = resultElements(
         document,
         openPaper,
+        papers,
     );
 
     function renderRun() {
@@ -282,8 +295,9 @@ export function createDiscoveryView( {
         logDetails.open = false;
         status.textContent = audit ? 'Checking atlas citations…' : 'Searching for papers…';
         function onEvent( { message } ) {
-            log.append( element( 'li', message ) );
-            status.textContent = message;
+            const text = audit ? paperText( message, papers ) : message;
+            log.append( element( 'li', text ) );
+            status.textContent = text;
         }
 
         try {

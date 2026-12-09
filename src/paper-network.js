@@ -8,7 +8,12 @@ import {
 } from './paper-relations.js';
 
 import { paperGroupLayout, groupHeaderHeight, groupInset } from './paper-groups.js';
-import { groupedConnectionGeometry } from './paper-group-connections.js';
+import { bindMapTouch } from './map-touch.js';
+import {
+    groupedConnectionGeometry,
+    groupLinks,
+    overviewRoutes,
+} from './paper-group-connections.js';
 
 export {
     connectionGeometry,
@@ -82,7 +87,7 @@ function rectanglePath( x, y, w, h ) {
     return `M${x},${y}h${w}v${h}h${-w}Z`;
 }
 
-export function mountNetwork( root, data, memory, { openConnection, enabled } ) {
+export function mountNetwork( root, data, memory, { openConnection, enabled, showGroupLinks } ) {
     const viewport = root.querySelector( '.network-viewport' );
     const world = root.querySelector( '.network-world' );
     const tip = root.querySelector( '.network-tooltip' );
@@ -108,6 +113,8 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
     let geometryZoom;
 
     function placeGroups() {
+        // Measure the unscaled headings for the individual paper routes.
+        if ( showGroupLinks ) world.style.setProperty( '--heading-scale', 1 );
         frameBoxes = [];
         labelBoxes = [];
         const outlines = [];
@@ -119,6 +126,8 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
             const bounds = boundsOf( members.map( ( id ) => layout.positions.get( id ) ) );
             const closed = folded.has( group.name );
             const frame = {
+                name: group.name,
+                paperIds: members,
                 x: bounds.x - groupInset,
                 y: bounds.y - groupHeaderHeight,
                 w: closed ? Math.min( 720, bounds.w + 2 * groupInset ) : bounds.w + 2 * groupInset,
@@ -139,7 +148,8 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
                     element.style.height = frame.h + 'px';
                 }
                 const inset = closed ? 0 : 19;
-                outlines.push( `<rect x="${frame.x}" y="${frame.y + inset}" width="${frame.w}"
+                frame.inset = inset;
+                outlines.push( `<rect data-tone="${element.dataset.tone}" x="${frame.x}" y="${frame.y + inset}" width="${frame.w}"
                     height="${frame.h - inset}" rx="19" class="${closed ? 'folded' : ''}"/>` );
             }
             // Group objects and paper IDs are distinct keys, even when their names coincide.
@@ -170,6 +180,13 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
                 labelCutouts.push( rectanglePath( box.x, box.y, box.w, box.h ) );
                 // The folded frame already protects its title and paper count.
                 if ( folded.has( name ) ) continue;
+                if ( showGroupLinks ) {
+                    const fit = Math.min(
+                        ( element.offsetWidth - 40 ) / box.w,
+                        ( groupHeaderHeight - 8 ) / ( box.h - 8 ),
+                    );
+                    button.style.setProperty( '--heading-fit', fit );
+                }
                 titleRange.selectNodeContents( button.firstElementChild );
                 for ( const rect of titleRange.getClientRects() ) labelBoxes.push( worldBox( rect ) );
             }
@@ -207,8 +224,9 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
     let focus = drawnPositions.has( memory.focus ) ? memory.focus : null;
     let drag = null;
     let overview = !!pose && !!memory.overview;
-    let savedPose = memory.savedPose;
+    let savedView = memory.savedView;
     let hover = null;
+    let grouped = world.classList.contains( 'group-overview' );
     memory.focus = focus;
     const routed = new Set();
     function updateGeometry( visible ) {
@@ -235,11 +253,26 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
     }
 
     function updateEdges() {
-        const active = focus || hover;
+        const pairs =
+            showGroupLinks && !focus && pose.z <= 0.4
+                ? groupLinks( frameBoxes, connections, enabled )
+                : [];
+        if ( grouped || pairs.length ) {
+            grouped = pairs.length > 0;
+            world.classList.toggle( 'group-overview', grouped );
+            world.style.setProperty( '--map-unit', 1 / pose.z + 'px' );
+            world.style.setProperty( '--heading-scale', 0.4 / pose.z );
+            showGroupLinks( overviewRoutes( frameBoxes, pairs, pose.z, portrait ) );
+        }
+        const active = focus || ( !grouped && hover );
         const visible = new Set(
-            visibleConnections( connections, primary, enabled, active )
-                .filter( ( { from, to } ) => representatives.get( from ) !== representatives.get( to ) )
-                .map( ( { id } ) => id ),
+            grouped
+                ? []
+                : visibleConnections( connections, primary, enabled, active )
+                      .filter(
+                          ( { from, to } ) => representatives.get( from ) !== representatives.get( to ),
+                      )
+                      .map( ( { id } ) => id ),
         );
         updateGeometry( visible );
         for ( const r of connections ) {
@@ -247,7 +280,7 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
             const hit = g.querySelector( '.network-hit' );
             const related = active && ( r.from === active || r.to === active );
             const internal = representatives.get( r.from ) === representatives.get( r.to );
-            const inactive = ( !!focus && !related ) || internal;
+            const inactive = grouped || ( !!focus && !related ) || internal;
             g.style.display = visible.has( r.id ) && !internal ? '' : 'none';
             g.classList.toggle( 'highlighted', !!related );
             g.classList.toggle( 'faded', !!active && !related );
@@ -266,12 +299,14 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         paintTransform();
         root.querySelector( '.network-scale' ).value = Math.round( pose.z * 100 ) + '%';
         world.classList.toggle( 'overview-cards', pose.z < 0.8 );
+        world.classList.toggle( 'compact-cards', pose.z < 0.65 );
+        world.classList.toggle( 'small-cards', pose.z < 0.28 );
         memory.portrait = portrait;
         memory.pose = { ...pose };
         memory.query = query;
         memory.paperKey = paperKey;
         memory.overview = overview;
-        memory.savedPose = savedPose;
+        memory.savedView = savedView;
         root.querySelector( '[data-net-action="fit"]' ).textContent = overview
             ? 'Return to view'
             : 'Fit all';
@@ -282,7 +317,12 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
     function fitCamera( w = viewport.clientWidth, h = viewport.clientHeight ) {
         const bounds = boundsOf( frameBoxes );
         // Allow space beside the frames for parallel lines and above and below for canvas controls.
-        const z = Math.min( 1, Math.max( 1, w - 64 ) / bounds.w, Math.max( 1, h - 120 ) / bounds.h );
+        const routes = frameBoxes.length > 2;
+        const z = Math.min(
+            1,
+            Math.max( 1, w - ( portrait && routes ? 112 : 64 ) ) / bounds.w,
+            Math.max( 1, h - ( !portrait && routes ? 212 : 152 ) ) / bounds.h,
+        );
         return {
             x: ( w - bounds.w * z ) / 2 - bounds.x * z,
             y: ( h - bounds.h * z ) / 2 - bounds.y * z,
@@ -292,27 +332,31 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
 
     function toggleOverview() {
         if ( !overview ) {
-            savedPose = { ...pose };
+            savedView = { pose: { ...pose }, focus };
             pose = fitCamera();
+            focus = null;
             overview = true;
         } else {
-            pose = savedPose || fitCamera();
+            pose = savedView?.pose || fitCamera();
+            focus = drawnPositions.has( savedView?.focus ) ? savedView.focus : null;
             overview = false;
         }
+        hover = null;
+        syncFocus();
         applyCamera();
     }
 
     function zoomAt( factor, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2 ) {
-        const z = Math.max( Math.min( 0.15, pose.z ), Math.min( 1.6, pose.z * factor ) );
+        const z = Math.max( Math.min( 0.15, fitCamera().z ), Math.min( 1.6, pose.z * factor ) );
         const k = z / pose.z;
         pose = { x: x - ( x - pose.x ) * k, y: y - ( y - pose.y ) * k, z };
         applyCamera();
     }
 
     function syncFocus() {
+        memory.focus = focus;
         const clear = root.querySelector( '[data-net-action="clear"]' );
         clear.hidden = !focus;
-        clear.textContent = focus ? 'Clear ' + focus + ' focus' : 'Clear focus';
         root.querySelectorAll( '[data-focus-paper]' ).forEach( ( b ) =>
             b.setAttribute( 'aria-pressed', b.dataset.focusPaper === focus ),
         );
@@ -323,22 +367,20 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         const clear = root.querySelector( '[data-net-action="clear"]' );
         const returnFocus = document.activeElement === clear;
         focus = focus === id ? null : id;
-        memory.focus = focus;
         hover = null;
         tip.hidden = true;
         syncFocus();
         updateEdges();
-        if ( returnFocus && !focus )
-            (
-                [ ...root.querySelectorAll( '[data-focus-paper]' ) ].find(
-                    ( button ) => button.dataset.focusPaper === previous,
-                ) || viewport
-            ).focus( { preventScroll: true } );
+        if ( returnFocus && !focus ) {
+            const card = cardsById.get( previous );
+            const selector = pose.z < 0.8 ? '[data-read-paper]' : '[data-focus-paper]';
+            ( card?.querySelector( selector ) || viewport ).focus( { preventScroll: true } );
+        }
     }
 
     function hoverPaper( id ) {
         hover = id;
-        updateEdges();
+        if ( !grouped ) updateEdges();
     }
 
     function bindConnection( r ) {
@@ -398,7 +440,7 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         else folded.add( name );
         placeGroups();
         if ( focus && !drawnPositions.has( focus ) ) {
-            focus = memory.focus = null;
+            focus = null;
             syncFocus();
         }
         hover = null;
@@ -412,7 +454,14 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         const group = layout.groups.find( ( entry ) => entry.paperIds.includes( id ) );
         if ( folded.delete( group.name ) ) placeGroups();
         overview = false;
-        const z = Math.max( 0.9, pose.z );
+        if ( focus !== id ) focus = null;
+        hover = null;
+        syncFocus();
+        const z = Math.min(
+            Math.max( 1, pose.z ),
+            Math.max( 1, viewport.clientWidth - 32 ) / b.w,
+            Math.max( 1, viewport.clientHeight - 128 ) / b.h,
+        );
         pose = {
             x: viewport.clientWidth / 2 - ( b.x + b.w / 2 ) * z,
             y: viewport.clientHeight / 2 - ( b.y + b.h / 2 ) * z,
@@ -430,28 +479,36 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         },
         { signal: canvasListeners.signal },
     );
+    function panBy( dx, dy ) {
+        pose.x += dx;
+        pose.y += dy;
+        paintTransform();
+        memory.pose = { ...pose };
+        tip.hidden = true;
+    }
+
     function bindCanvasGestures() {
+        bindMapTouch( viewport, { panBy, zoomAt, signal: canvasListeners.signal } );
         viewport.onpointerdown = ( e ) => {
             if (
+                e.pointerType === 'touch' ||
                 e.button !== 0 ||
                 drag ||
-                e.target.closest( 'button, a, select, input, .network-card, .network-hit' )
+                e.target.closest(
+                    'button, a, select, input, .network-card, .network-hit, .group-link',
+                )
             )
                 return;
-            drag = { x: e.clientX, y: e.clientY, pose: { ...pose }, id: e.pointerId };
+            drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
             viewport.setPointerCapture( e.pointerId );
             tip.hidden = true;
             viewport.classList.add( 'dragging' );
         };
         viewport.onpointermove = ( e ) => {
             if ( !drag || drag.id !== e.pointerId ) return;
-            pose = {
-                ...drag.pose,
-                x: drag.pose.x + e.clientX - drag.x,
-                y: drag.pose.y + e.clientY - drag.y,
-            };
-            paintTransform();
-            memory.pose = { ...pose };
+            panBy( e.clientX - drag.x, e.clientY - drag.y );
+            drag.x = e.clientX;
+            drag.y = e.clientY;
         };
 
         const stop = ( e ) => {
@@ -473,9 +530,7 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
                     zoomAt( e.deltaY > 0 ? 0.9 : 1.1, e.clientX - r.left, e.clientY - r.top );
                 } else {
                     e.preventDefault();
-                    pose.x -= e.deltaX;
-                    pose.y -= e.deltaY;
-                    applyCamera();
+                    panBy( -e.deltaX, -e.deltaY );
                 }
             },
             { passive: false, signal: canvasListeners.signal },
@@ -517,9 +572,10 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
             if ( e.target !== viewport || e.ctrlKey || e.metaKey || e.altKey ) return;
             if ( [ 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown' ].includes( e.key ) ) {
                 e.preventDefault();
-                pose.x += e.key === 'ArrowLeft' ? 70 : e.key === 'ArrowRight' ? -70 : 0;
-                pose.y += e.key === 'ArrowUp' ? 70 : e.key === 'ArrowDown' ? -70 : 0;
-                applyCamera();
+                panBy(
+                    e.key === 'ArrowLeft' ? 70 : e.key === 'ArrowRight' ? -70 : 0,
+                    e.key === 'ArrowUp' ? 70 : e.key === 'ArrowDown' ? -70 : 0,
+                );
             }
             if ( e.key === '+' || e.key === '=' ) zoomAt( 1.2 );
             if ( e.key === '-' ) zoomAt( 1 / 1.2 );
@@ -527,6 +583,8 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
                 e.preventDefault();
                 pose = fitCamera();
                 overview = false;
+                focus = null;
+                syncFocus();
                 applyCamera();
             }
         };
@@ -535,7 +593,8 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
     bindCanvasGestures();
 
     if ( memory.revealScope ) {
-        if ( !overview ) savedPose = pose || fitCamera();
+        if ( !overview ) savedView = { pose: pose || fitCamera(), focus };
+        focus = null;
         pose = fitCamera();
         overview = true;
         memory.revealScope = false;
@@ -554,7 +613,7 @@ export function mountNetwork( root, data, memory, { openConnection, enabled } ) 
         if ( placeCards( w, h ) ) {
             pose = fitCamera();
             overview = false;
-            savedPose = null;
+            savedView = null;
         } else if (
             overview ||
             ( pose.x === previousFit.x && pose.y === previousFit.y && pose.z === previousFit.z )

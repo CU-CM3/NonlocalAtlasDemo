@@ -1,0 +1,114 @@
+.discovery-panel .workflow-intro h1 {
+    margin-bottom: 4px;
+}
+
+#catalog-scope {
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+.catalog-search-row {
+    display: flex;
+    gap: var(--control-gap);
+}
+
+.catalog-search-row button {
+    padding-inline: clamp(14px, 3vw, 28px);
+}
+
+.catalog-audit {
+    margin-block: 14px 20px;
+    color: var(--atlas-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.catalog-audit summary {
+    width: fit-content;
+    padding-block: 5px;
+}
+
+.catalog-audit ul {
+    padding: 0;
+    list-style: none;
+}
+
+.catalog-audit li {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+}
+
+.catalog-audit li button {
+    padding: 0;
+    border: 0;
+    color: var(--green);
+    text-align: left;
+    text-decoration: underline;
+}
+
+.catalog-results .run-header {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.catalog-results #run-summary {
+    font-size: 16px;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+}
+
+.catalog-paper {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(10px, 2vw, 20px);
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.catalog-year {
+    align-self: start;
+    padding: 2px 7px;
+    background: #edf4ef;
+    color: var(--green);
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.catalog-paper h3 {
+    margin: 0 0 5px;
+    font:
+        500 clamp(18px, 2vw, 21px) / 1.3 Georgia,
+        serif;
+}
+
+.catalog-paper p {
+    margin: 2px 0;
+    color: var(--atlas-muted);
+}
+
+.catalog-paper a {
+    display: inline-block;
+    padding-top: 4px;
+}
+
+@media (max-width: 440px) {
+    .catalog-search-row {
+        display: grid;
+    }
+
+    .catalog-search-row button {
+        min-height: 44px;
+    }
+
+    .catalog-paper {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .catalog-year {
+        justify-self: start;
+    }
+}

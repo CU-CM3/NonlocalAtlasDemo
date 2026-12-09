@@ -1,9 +1,11 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue';
 import { rich, isInteriorExperiment, safeExternalUrl } from '../reading.js';
-import { auditCards } from '../item-inspector.js';
+import { auditCards, edgeTitle } from '../item-inspector.js';
+import { paperText } from '../paper-relations.js';
 
 const { data } = defineProps( { data: Object } );
+const papers = new Map( data.papers.map( ( paper ) => [ paper.id, paper ] ) );
 const emit = defineEmits( [ 'open-paper', 'search' ] );
 const step = ref( 0 );
 const detail = ref( null );
@@ -94,15 +96,19 @@ async function goToStep( index ) {
                         Crossref match.
                     </p>
                     <details v-for="edge in citations" :key="edge.id" class="relation-detail">
-                        <summary>{{ edge.from }} → {{ edge.to }}</summary>
-                        <p v-html="rich( edge.connectionDetail || edge.rationale )"></p>
+                        <summary>{{ edgeTitle( edge, papers ) }}</summary>
+                        <p
+                            v-html="
+                                rich( paperText( edge.connectionDetail || edge.rationale, papers ) )
+                            "
+                        ></p>
                         <p>{{ edge.locator }}</p>
                         <a :href="safeExternalUrl( edge.source )" target="_blank" rel="noopener">
                             Primary source
                         </a>
                         <div
                             v-if="citationAudits.get( edge.id ).length"
-                            v-html="auditCards( citationAudits.get( edge.id ) )"
+                            v-html="auditCards( citationAudits.get( edge.id ), papers )"
                         ></div>
                     </details>
                 </template>
@@ -119,7 +125,7 @@ async function goToStep( index ) {
                     @click="emit( 'open-paper', paper.id )"
                 >
                     <span>
-                        <strong>{{ paper.id }} · {{ paper.shortTitle }}</strong>
+                        <strong>{{ paper.shortTitle }}</strong>
                         <small>{{ paper.year }} · {{ paper.cluster }}</small>
                     </span>
                     <span>
@@ -139,7 +145,7 @@ async function goToStep( index ) {
                         "
                     >
                         Open numerical experiment
-                        <span v-if="experiments.length > 1">· {{ experiment.claimId }}</span>
+                        <span v-if="experiments.length > 1">· {{ experiment.summary }}</span>
                     </button>
                 </template>
                 <div class="step-actions">

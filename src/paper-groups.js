@@ -3,16 +3,15 @@ const cardHeight = 260;
 const columnGap = 128;
 const rowGap = 120;
 export const groupInset = 34;
-const groupGap = 100;
 export const groupHeaderHeight = 78;
 
 // Pack small groups into the same column (landscape) or row (portrait).
-function layoutBands( byArea, portrait ) {
+function layoutBands( byArea, portrait, maxSpan ) {
     const bands = [];
     for ( const [ name, members ] of byArea ) {
         const columns = Math.ceil( Math.sqrt( members.length / ( portrait ? 1 : 2 ) ) );
         const span = portrait ? columns : Math.ceil( members.length / columns );
-        let band = bands.find( ( entry ) => entry.span + span <= 3 );
+        let band = bands.find( ( entry ) => entry.span + span <= maxSpan );
         if ( !band ) {
             band = { span: 0, areas: [] };
             bands.push( band );
@@ -28,6 +27,8 @@ export function paperGroupName( paper ) {
 }
 
 export function paperGroupLayout( papers, portrait = false ) {
+    // Leave room for the connection counts at the smaller portrait fit scale.
+    const groupGap = portrait ? 340 : 250;
     const byArea = new Map();
     for ( const paper of papers ) {
         const name = paperGroupName( paper );
@@ -37,7 +38,8 @@ export function paperGroupLayout( papers, portrait = false ) {
     const positions = new Map();
     const groups = [];
     let bandStart = 0;
-    for ( const band of layoutBands( byArea, portrait ) ) {
+    const maxSpan = portrait ? 3 : Math.max( 3, Math.ceil( Math.sqrt( papers.length / 2 ) ) );
+    for ( const band of layoutBands( byArea, portrait, maxSpan ) ) {
         let nextGroup = 0;
         let bandSize = 0;
         for ( const [ name, columns ] of band.areas ) {

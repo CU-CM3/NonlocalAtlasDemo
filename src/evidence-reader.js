@@ -3,6 +3,7 @@ import {
     rich,
     richList,
     orderedClaims,
+    readingReviews,
     sourceReference,
     evidenceLink,
     isInteriorExperiment,
@@ -83,16 +84,17 @@ function indexEntry( item, selectedId, reviews ) {
 
 export function evidenceIndex( data, paper, selectedId ) {
     const items = evidenceItems( data, paper.id );
+    const reviews = readingReviews( data, new Set( items.map( ( item ) => item.claim.id ) ) );
     return `<nav class="evidence-index" aria-label="Claim and evidence index">
         <h3>Claims and evidence</h3>
-        <div class="evidence-index-list">${items.map( ( item ) => indexEntry( item, selectedId, data.reviews || [] ) ).join( '' )}</div>
+        <div class="evidence-index-list">${items.map( ( item ) => indexEntry( item, selectedId, reviews ) ).join( '' )}</div>
     </nav>`;
 }
 
 function versionDetails( claim ) {
     return `<details class="evidence-binding">
         <summary>Linked claim and version</summary>
-        <p><code>${escapeText( claim.id )}</code> · Claim version ${escapeText( claim.version )}</p>
+        <p>${escapeText( claim.number || claim.claimKind || 'Result' )} · Claim version ${escapeText( claim.version )}</p>
         ${claim.sourceVersion ? `<p>${escapeText( claim.sourceVersion )}</p>` : ''}<p>${escapeText( claim.locator )}</p>
         ${sourceReference( claim )}
     </details>`;

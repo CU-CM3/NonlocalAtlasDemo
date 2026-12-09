@@ -8,6 +8,7 @@ const publicFields = {
         'visibility',
         'title',
         'shortTitle',
+        'mapLabel',
         'authors',
         'year',
         'versionYear',
@@ -129,6 +130,7 @@ const publicFields = {
         'edgeIds',
         'sources',
     ],
+    groupNotes: [ 'id', 'visibility', 'title', 'summary', 'edgeIds' ],
 };
 export const collections = Object.keys( publicFields );
 const scopeTextFields = [ 'selectionNote', 'relatedNote', 'discoveryNote', 'formalSystem' ];
@@ -186,6 +188,8 @@ function validateScope( data ) {
     assertValid( hasText( data.scope.topic ) && hasText( data.scope.note ), 'missing scope description' );
     if ( data.scope.excludedDois !== undefined )
         assertValid( isTextList( data.scope.excludedDois ), 'excludedDois must be strings' );
+    if ( data.scope.catalogSource !== undefined )
+        expectChoice( data.scope.catalogSource, [ 'NonlocalAtlas' ], 'catalogSource' );
     for ( const key of scopeTextFields )
         if ( data.scope[ key ] !== undefined )
             assertValid( hasText( data.scope[ key ] ), 'scope.' + key + ' must contain text' );
@@ -262,7 +266,7 @@ function validatePaper( paper, cutoff ) {
     expectHttps( paper.url, paper.id );
     expectHttps( paper.source, paper.id );
     expectChoice( paper.status, [ 'candidate', 'selected' ], paper.id );
-    for ( const key of [ 'role', 'demoQuestion', 'journal' ] )
+    for ( const key of [ 'role', 'demoQuestion', 'journal', 'mapLabel' ] )
         if ( paper[ key ] !== undefined )
             assertValid( hasText( paper[ key ] ), paper.id + ': invalid ' + key );
     if ( paper.readingGuide !== undefined )
@@ -508,6 +512,28 @@ function validateRelation( relation, lookup ) {
         );
 }
 
+function validateGroupNote( note, lookup ) {
+    expectTextFields( note, [ 'title', 'summary' ] );
+    assertValid(
+        isTextList( note.edgeIds ) &&
+            note.edgeIds.length > 0 &&
+            new Set( note.edgeIds ).size === note.edgeIds.length,
+        note.id + ': list distinct supporting citations',
+    );
+    let groups;
+    for ( const id of note.edgeIds ) {
+        const edge = lookup( id, 'edges' );
+        assertValid( edge.kind === 'cites', note.id + ': expected a citation' );
+        const from = paperGroupName( lookup( edge.from, 'papers' ) );
+        const to = paperGroupName( lookup( edge.to, 'papers' ) );
+        groups ??= new Set( [ from, to ] );
+        assertValid(
+            from !== to && groups.has( from ) && groups.has( to ),
+            note.id + ': citations must connect the same two groups',
+        );
+    }
+}
+
 function groupByClaim( rows ) {
     const groups = new Map();
     for ( const row of rows ) {
@@ -525,6 +551,20 @@ export function validate( data ) {
         for ( const name of missing ) data[ name ] = [];
     }
     const lookup = createLookup( data );
+    const { originalPaperIds, minimumCitationNeighbors } = data.scope;
+    if ( originalPaperIds !== undefined || minimumCitationNeighbors !== undefined ) {
+        assertValid(
+            isTextList( originalPaperIds ) &&
+                originalPaperIds.length > 0 &&
+                new Set( originalPaperIds ).size === originalPaperIds.length,
+            'List distinct originalPaperIds',
+        );
+        for ( const id of originalPaperIds ) lookup( id, 'papers' );
+        assertValid(
+            Number.isInteger( minimumCitationNeighbors ) && minimumCitationNeighbors > 0,
+            'minimumCitationNeighbors must be a positive integer',
+        );
+    }
     for ( const paper of data.papers ) validatePaper( paper, data.scope.researchYearMax );
     for ( const task of data.tasks ) validateTask( task, lookup );
     for ( const claim of data.claims ) validateClaim( claim, lookup );
@@ -543,6 +583,7 @@ export function validate( data ) {
     for ( const edge of data.edges ) validateEdge( edge, lookup, uses );
     for ( const audit of data.audits ) validateAudit( audit, lookup );
     for ( const relation of data.relations ) validateRelation( relation, lookup );
+    for ( const note of data.groupNotes ) validateGroupNote( note, lookup );
     return data;
 }
 
@@ -571,6 +612,48 @@ function exportRecord( collection, record ) {
     return row;
 }
 
+// Only count distinct neighbors with a checked bibliography, in either direction.
+function selectConnectedPapers( data ) {
+    const original = new Set( data.scope.originalPaperIds );
+    const minimum = data.scope.minimumCitationNeighbors;
+    const neighbors = new Map( data.papers.map( ( paper ) => [ paper.id, new Set() ] ) );
+    const checked = new Set(
+        data.audits
+            .filter( ( a ) => a.method === 'primary_bibliography' && a.result === 'matched' )
+            .map( ( a ) => a.targetId ),
+    );
+    for ( const edge of data.edges ) {
+        if ( edge.kind !== 'cites' || !checked.has( edge.id ) ) continue;
+        neighbors.get( edge.from ).add( edge.to );
+        neighbors.get( edge.to ).add( edge.from );
+    }
+    // Recheck papers that lose a neighbor when another candidate drops out.
+    const pending = [ ...neighbors.keys() ];
+    for ( const id of pending ) {
+        const peers = neighbors.get( id );
+        if ( !peers || original.has( id ) || peers.size >= minimum ) continue;
+        neighbors.delete( id );
+        for ( const peer of peers ) {
+            const adjacent = neighbors.get( peer );
+            adjacent.delete( id );
+            if ( adjacent.size === minimum - 1 ) pending.push( peer );
+        }
+    }
+
+    data.papers = data.papers.filter( ( p ) => neighbors.has( p.id ) );
+    data.tasks = data.tasks.filter( ( task ) => neighbors.has( task.paperId ) );
+    data.claims = data.claims.filter( ( claim ) => neighbors.has( claim.paperId ) );
+    const claims = new Set( data.claims.map( ( claim ) => claim.id ) );
+    data.reviews = data.reviews.filter( ( review ) => claims.has( review.claimId ) );
+    data.evidence = data.evidence.filter( ( item ) => claims.has( item.claimId ) );
+    const endpoints = new Set( [ ...neighbors.keys(), ...claims ] );
+    data.edges = data.edges.filter( ( e ) => endpoints.has( e.from ) && endpoints.has( e.to ) );
+    data.relations = data.relations.filter( ( r ) => neighbors.has( r.from ) && neighbors.has( r.to ) );
+    const edges = new Set( data.edges.map( ( edge ) => edge.id ) );
+    data.audits = data.audits.filter( ( a ) => neighbors.has( a.targetId ) || edges.has( a.targetId ) );
+    data.groupNotes = data.groupNotes.filter( ( note ) => note.edgeIds.every( ( id ) => edges.has( id ) ) );
+}
+
 export function publicData( source ) {
     const data = validate( source );
     const result = {
@@ -582,6 +665,9 @@ export function publicData( source ) {
             'topic',
             'note',
             'excludedDois',
+            'catalogSource',
+            'originalPaperIds',
+            'minimumCitationNeighbors',
             ...scopeTextFields,
         ] ),
     };
@@ -596,7 +682,8 @@ export function publicData( source ) {
             .filter( ( row ) => row.visibility === 'public' )
             .map( ( row ) => exportRecord( collection, row ) );
     }
-    // Every published verdict must still have its supporting public evidence.
+    // Validate public references before selection and check the remaining evidence afterwards.
+    if ( result.scope.originalPaperIds ) selectConnectedPapers( validate( result ) );
     return validate( result );
 }
 

@@ -2,10 +2,11 @@
 import { computed, onMounted, onBeforeUnmount, shallowReactive, watch } from 'vue';
 import { mapLayout, dependencyLayout, tieredLayout, edgeLabels } from '../graph-adapter.js';
 import { rich } from '../reading.js';
-import { importanceText, relationWidth } from '../paper-relations.js';
-import { itemInspector, workflowLabels, verdictLabels } from '../item-inspector.js';
+import { importanceText, paperText, relationWidth } from '../paper-relations.js';
+import { edgeTitle, itemInspector, workflowLabels, verdictLabels } from '../item-inspector.js';
 
 const { data, items } = defineProps( { data: Object, items: Map } );
+const papers = new Map( data.papers.map( ( paper ) => [ paper.id, paper ] ) );
 const emit = defineEmits( [ 'open-paper' ] );
 const byId = ( id ) => document.getElementById( id );
 const state = shallowReactive( {
@@ -36,7 +37,14 @@ const directions = {
 };
 const tabs = { source: '01 Source and assumptions', review: '02 Review', evidence: '03 Evidence' };
 const inspector = computed( () =>
-    itemInspector( { data, items, selected: state.selected, edgeId: state.edgeId, tab: state.tab } ),
+    itemInspector( {
+        data,
+        items,
+        papers,
+        selected: state.selected,
+        edgeId: state.edgeId,
+        tab: state.tab,
+    } ),
 );
 
 function resetFilters() {
@@ -64,11 +72,7 @@ function matches( item ) {
     const q = state.query.trim().toLowerCase();
     return (
         ( state.kind === 'all' || state.kind === item.kind ) &&
-        ( !q ||
-            [ item.id, item.title, item.shortTitle, item.doi, ...( item.authors || [] ) ]
-                .join( ' ' )
-                .toLowerCase()
-                .includes( q ) )
+        ( !q || ( item.kind !== 'paper' && item.title.toLowerCase().includes( q ) ) )
     );
 }
 
@@ -100,7 +104,7 @@ const searchStatus = computed( () => {
     );
     return count
         ? `${count} matching ${count === 1 ? 'item' : 'items'}`
-        : 'No matches. Try a title or DOI.';
+        : 'No matches. Try another task or claim title.';
 } );
 
 function svg( tag, attrs = {} ) {
@@ -213,7 +217,7 @@ function edgeRoute( edge, source, target ) {
 
 function mapEdge( edge, boxes, paper ) {
     const label = edgeLabels[ edge.kind ];
-    const endpoints = `${edge.from} → ${edge.to}`;
+    const endpoints = edgeTitle( edge, items );
     const description = `${label} · ${endpoints} · ${importanceText( edge )}`;
     const connected = edge.from === paper.id || edge.to === paper.id;
     const line = svg( 'path', {
@@ -226,7 +230,7 @@ function mapEdge( edge, boxes, paper ) {
         'aria-label': description,
     } );
     const title = svg( 'title' );
-    title.textContent = `${description} · ${edge.rationale}`;
+    title.textContent = `${description} · ${paperText( edge.rationale, papers )}`;
     line.append( title );
     line.onclick = ( event ) => {
         event.stopPropagation();
@@ -271,14 +275,14 @@ function mapNode( node ) {
     const title = svg( 'title' );
     title.textContent =
         item.kind === 'claim' && /[\\$]/.test( item.title )
-            ? [ item.paperId, item.number || item.claimKind || 'Claim' ].join( ' · ' )
+            ? [ paperFor( item ).shortTitle, item.number || item.claimKind || 'Claim' ].join( ' · ' )
             : item.title;
     group.append( title );
     if ( item.kind === 'paper' ) {
         addText( group, item.shortTitle, box.x + 13, box.y + 26, box.w - 26, 17, 'node-title', 1 );
         addText(
             group,
-            `${item.id}  /  ${item.year}  ·  ${item.tier === 'core' ? 'Core' : 'Related'} · ${item.citationCount ?? '—'} citations`,
+            `${item.year} · ${item.tier === 'core' ? 'Core' : 'Related'} · ${item.citationCount ?? '—'} citations`,
             box.x + 13,
             box.y + 43,
             box.w - 26,
@@ -367,7 +371,7 @@ function renderMap() {
     const noNodes = !layout.nodes.length;
     byId( 'map-empty' ).hidden = !( noMatch || noNodes );
     byId( 'map-empty' ).textContent = noMatch
-        ? 'No matching items. Clear the search or change the item type.'
+        ? 'No matching items. Clear the filter or change the item type.'
         : state.view === 'dependency'
           ? 'No claims have been recorded yet. Links between results require evidence of where each result is used.'
           : 'No items in this scope.';
@@ -487,14 +491,14 @@ onBeforeUnmount( () => {
         <header class="outline-heading">
             <h1 id="topic">{{ data.scope.topic }}</h1>
         </header>
-        <label class="search-label" for="search">Search papers, tasks, or claims</label>
+        <label class="search-label" for="search">Filter tasks and claims</label>
         <div class="search-wrap">
             <span aria-hidden="true">⌕</span>
             <input
                 id="search"
                 v-model="state.query"
-                type="search"
-                placeholder="Title, author, DOI…"
+                type="text"
+                placeholder="Task or claim title"
                 autocomplete="off"
             />
         </div>
@@ -513,11 +517,11 @@ onBeforeUnmount( () => {
                     :data-select="paper.id"
                     @click="select( paper.id )"
                 >
-                    <span class="paper-code">{{ paper.id }}</span>
+                    <span class="paper-code">{{ paper.year }}</span>
                     <span>
                         {{ paper.shortTitle }}
                         <small>
-                            {{ paper.year }} · {{ paper.tier === 'core' ? 'Core' : 'Related' }} ·
+                            {{ paper.tier === 'core' ? 'Core' : 'Related' }} ·
                             {{ paper.citationCount ?? '—' }} citations
                         </small>
                     </span>

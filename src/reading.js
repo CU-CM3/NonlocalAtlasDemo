@@ -1,4 +1,5 @@
 import { texToMathML } from './vendor/mathjax/tex-mml.mjs';
+import { paperText } from './paper-relations.js';
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export function escapeText( value ) {
@@ -154,10 +155,20 @@ export function claimCard( claim, open = false, prefix = '', { inlineReview = fa
     </details>`;
 }
 
-export const orderedClaims = ( data, paperId ) =>
-    data.claims
+export function orderedClaims( data, paperId ) {
+    const papers = new Map( ( data.papers || [] ).map( ( paper ) => [ paper.id, paper ] ) );
+    return data.claims
         .filter( ( claim ) => claim.paperId === paperId )
+        .map( ( claim ) => ( {
+            ...claim,
+            importance: paperText( claim.importance, papers ),
+            statement: paperText( claim.statement, papers ),
+            scope: paperText( claim.scope, papers ),
+            notation: claim.notation?.map( ( note ) => paperText( note, papers ) ),
+            reviewNotes: claim.reviewNotes?.map( ( note ) => paperText( note, papers ) ),
+        } ) )
         .sort( ( a, b ) => ( b.priority === 'core' ) - ( a.priority === 'core' ) );
+}
 
 export function sourceResult( claim ) {
     return `<article class="source-result" id="reader-focus-result-${escapeText( claim.id )}">
@@ -238,10 +249,17 @@ function evidenceSummary( evidence ) {
     </div>`;
 }
 
+export function readingReviews( data, claimIds ) {
+    const papers = new Map( ( data.papers || [] ).map( ( paper ) => [ paper.id, paper ] ) );
+    return ( data.reviews || [] )
+        .filter( ( review ) => claimIds.has( review.claimId ) )
+        .map( ( review ) => ( { ...review, notes: paperText( review.notes, papers ) } ) );
+}
+
 function paperEvidence( claims, data ) {
-    const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
-    const evidence = data.evidence.filter( ( item ) => claimIds.has( item.claimId ) );
-    const reviews = data.reviews.filter( ( item ) => claimIds.has( item.claimId ) );
+    const byId = new Map( claims.map( ( claim ) => [ claim.id, claim ] ) );
+    const evidence = data.evidence.filter( ( item ) => byId.has( item.claimId ) );
+    const reviews = readingReviews( data, byId );
     return `<h3>Available evidence</h3>
         ${evidence.map( evidenceSummary ).join( '' ) || '<p>No evidence recorded for this paper.</p>'}
         ${evidence.some( isInteriorExperiment ) ? '<div class="experiment"></div>' : ''}
@@ -250,7 +268,7 @@ function paperEvidence( claims, data ) {
             reviews
                 .map(
                     ( review ) =>
-                        `<details><summary>${escapeText( review.claimId )} · ${escapeText( review.result )}</summary>
+                        `<details><summary>${claimNumber( byId.get( review.claimId ) )} · ${escapeText( review.result )}</summary>
                 <p>${escapeText( review.reviewer )}</p><p>${rich( review.notes )}</p><p>${rich( review.scope )}</p>
             </details>`,
                 )
@@ -268,14 +286,14 @@ function deckNavigation( paper, layer ) {
 }
 
 export function deckCard( data, paper, layer = 0, options = {} ) {
-    const claims = data.claims.filter( ( claim ) => claim.paperId === paper.id );
+    const claims = orderedClaims( data, paper.id );
     let body = '';
     switch ( layer ) {
         case 0:
             body = paperOverview( paper, claims );
             break;
         case 1:
-            body = paperSources( paper, orderedClaims( data, paper.id ), options.prefix );
+            body = paperSources( paper, claims, options.prefix );
             break;
         case 2:
             body = paperEvidence( claims, data );
@@ -287,8 +305,8 @@ export function deckCard( data, paper, layer = 0, options = {} ) {
         return `<div class="deck-body" tabindex="0" aria-label="${title} · ${readingLayerNames[ layer ]}">${body}</div>`;
     }
     return `<header class="deck-header">
-        <span><b>${escapeText( paper.id )}</b>${layer ? ' ' + title : ''}</span>
-        <small>${escapeText( paper.year )} · ${paper.tier === 'core' ? 'Core' : 'Related'}</small>
+        <span><b>${escapeText( paper.year )}</b>${layer ? ' ' + title : ''}</span>
+        <small>${paper.tier === 'core' ? 'Core' : 'Related'}</small>
     </header>
     <div class="deck-body ${layer === 0 ? 'cover-body' : ''}" tabindex="-1" aria-label="${title} content">${body}</div>
     <footer class="deck-footer">${deckNavigation( paper, layer )}</footer>`;

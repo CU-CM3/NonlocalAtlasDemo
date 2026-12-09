@@ -189,6 +189,31 @@ button:focus-visible {
     pointer-events: auto;
 }
 
+.find-paper,
+.browse-groups {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #1533220d;
+    font-size: 14px;
+}
+
+.find-paper svg,
+.browse-groups svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.browse-groups {
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+}
+
 #help-trigger {
     display: grid;
     place-items: center;
@@ -268,27 +293,30 @@ button:focus-visible {
     overscroll-behavior: contain;
 }
 
-#map-search-tools {
-    display: grid;
-    gap: 5px;
-    margin-bottom: 12px;
-}
-
-#map-search-tools label {
+.browse-intro {
+    margin: 0 0 14px;
     font-size: 14px;
-    font-weight: 600;
-}
-
-#deck-search {
-    min-width: 0;
-    padding: 9px 12px;
-    border: 1px solid #bdc3c7;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-#map-search-status {
+    line-height: 1.5;
     color: var(--atlas-muted);
+}
+
+@media (max-width: 420px) {
+    .masthead.on-canvas {
+        gap: 6px;
+        padding-inline: 10px;
+    }
+
+    .find-paper,
+    .browse-groups {
+        gap: 6px;
+        padding-inline: 9px;
+    }
+}
+
+@media (max-width: 360px) {
+    .browse-groups svg {
+        display: none;
+    }
 }
 
 #discovery-guide p {
