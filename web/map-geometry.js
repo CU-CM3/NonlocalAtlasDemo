@@ -181,11 +181,17 @@ export function parallelRoute( path, a, b, offset ) {
 const pathData = ( points ) => points.map( ( p, i ) => ( i ? 'L' : 'M' ) + p.x + ',' + p.y ).join( ' ' );
 
 // The complete pair determines lanes; filters and focus never enter geometry.
-export function connectionGeometry( connections, positions, zoom ) {
+export function connectionGeometry(
+    connections,
+    positions,
+    zoom,
+    fixedObstacles = [],
+    laneZoom = zoom,
+) {
     const groups = groupConnections( connections );
     const result = new Map();
     const types = Object.keys( relationTypes );
-    const laneZoom = Math.max( 0.2, zoom );
+    const arrowZoom = Math.max( 0.2, zoom );
     for ( const group of groups.values() ) {
         group.sort(
             ( a, b ) => types.indexOf( a.type ) - types.indexOf( b.type ) || a.id.localeCompare( b.id ),
@@ -193,16 +199,33 @@ export function connectionGeometry( connections, positions, zoom ) {
         const [ from, to ] = pairKey( group[ 0 ] ).split( '|' );
         const a = positions.get( from );
         const b = positions.get( to );
-        const padding = ( ( group.length - 1 ) * 7 ) / laneZoom + 8;
+        // Keep a small screen-space gap from boxes and text at every map scale.
         const obstacles = [ ...positions ]
             .filter( ( [ id ] ) => id !== from && id !== to )
-            .map( ( [ , box ] ) => paddedBox( box, padding ) );
-        const route = connectionRoute( a, b, obstacles, padding );
+            .map( ( [ , box ] ) => box )
+            .concat( fixedObstacles )
+            .map( ( box ) => paddedBox( box, 4 / zoom ) );
+        const arrowObstacles = [ a, b, ...obstacles ];
+        let spacing = 14 / Math.max( 0.2, laneZoom );
+        let route;
+        // Reduce the lane spacing when padded obstacles close a passage around a card.
+        for ( ; ; spacing /= 2 ) {
+            const padding = ( ( group.length - 1 ) * spacing ) / 2 + 8;
+            const expanded = obstacles.map( ( box ) => paddedBox( box, padding ) );
+            route = connectionRoute( a, b, expanded, padding );
+            if (
+                group.length === 1 ||
+                spacing < 1 ||
+                route.length > 2 ||
+                !expanded.some( ( box ) => crossesBox( route[ 0 ], route[ 1 ], box ) )
+            )
+                break;
+        }
         group.forEach( ( r, i ) => {
-            let points = parallelRoute( route, a, b, ( ( i - ( group.length - 1 ) / 2 ) * 14 ) / laneZoom );
+            let points = parallelRoute( route, a, b, ( i - ( group.length - 1 ) / 2 ) * spacing );
             if ( r.from !== from ) points = points.reverse();
             const arrow = relationTypes[ r.type ].directed
-                ? directionArrow( points, laneZoom, [ ...positions.values() ] )
+                ? directionArrow( points, arrowZoom, arrowObstacles )
                 : [];
             result.set( r.id, { points, d: pathData( points ), arrow, arrowD: pathData( arrow ) } );
         } );
@@ -229,7 +252,7 @@ export function directionArrow( points, zoom, boxes = [] ) {
             if ( len < length + 2 / zoom ) continue;
             const ux = dx / len;
             const uy = dy / len;
-            for ( const d of [ 12 / zoom, len * 0.25, len * 0.5, len * 0.75, 3 / zoom, 1.5 / zoom ] ) {
+            for ( const d of [ 15 / zoom, len * 0.25, len * 0.5, len * 0.75, 3 / zoom, 1.5 / zoom ] ) {
                 if ( d < 1 / zoom || d + length > len ) continue;
                 const tip = { x: p.x - ux * d, y: p.y - uy * d };
                 const tail = { x: tip.x - ux * length, y: tip.y - uy * length };

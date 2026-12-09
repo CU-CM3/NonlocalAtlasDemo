@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { importanceLevels, importanceScore } from '../web/paper-relations.js';
 
 const publicFields = {
     papers: [
@@ -94,6 +95,7 @@ const publicFields = {
         'locator',
         'rationale',
         'evidenceIds',
+        'importanceScore',
         'connectionType',
         'connectionDetail',
     ],
@@ -117,6 +119,7 @@ const publicFields = {
         'to',
         'type',
         'basis',
+        'importanceScore',
         'importance',
         'label',
         'detail',
@@ -143,6 +146,14 @@ function isTextList( value ) {
 
 function expectChoice( value, choices, label ) {
     assertValid( choices.includes( value ), label + ': invalid value' );
+}
+
+function validateImportanceScore( row ) {
+    const score = row.importanceScore;
+    assertValid(
+        Number.isInteger( score ) && score >= 1 && score <= importanceLevels.length,
+        row.id + ': importanceScore must be an integer from 1 to ' + importanceLevels.length,
+    );
 }
 
 function expectHttps( value, label ) {
@@ -342,6 +353,7 @@ function validateVerdict( claim, reviews, passedEvidence ) {
 
 function validateEdge( edge, lookup, useEdges ) {
     expectChoice( edge.kind, [ 'cites', 'uses', 'propagates_issue', 'repairs' ], edge.id );
+    if ( edge.importanceScore !== undefined ) validateImportanceScore( edge );
     const kind = edge.kind === 'cites' ? 'papers' : 'claims';
     lookup( edge.from, kind );
     lookup( edge.to, kind );
@@ -397,7 +409,13 @@ function validateRelation( relation, lookup ) {
     assertValid( relation.from !== relation.to, relation.id + ': self relation' );
     expectChoice( relation.type, [ 'framework', 'problem', 'comparison' ], relation.id );
     expectChoice( relation.basis, [ 'source_explicit', 'curated_comparison' ], relation.id );
-    expectChoice( relation.importance, [ 'context', 'close', 'central' ], relation.id );
+    if ( relation.importanceScore !== undefined ) validateImportanceScore( relation );
+    else
+        expectChoice(
+            relation.importance,
+            importanceLevels.map( ( level ) => level.key ),
+            relation.id,
+        );
     expectTextFields( relation, [ 'label', 'detail', 'importanceReason' ] );
     assertValid( Array.isArray( relation.edgeIds ), relation.id + ': edgeIds required' );
     for ( const id of relation.edgeIds ) {
@@ -490,7 +508,10 @@ function selectFields( row, keys ) {
 
 function exportRecord( collection, record ) {
     const row = selectFields( record, publicFields[ collection ] );
+    if ( collection === 'edges' || collection === 'relations' )
+        row.importanceScore = importanceScore( row );
     if ( collection === 'relations' ) {
+        row.importance = importanceLevels[ row.importanceScore - 1 ].key;
         row.sources = record.sources.map( ( source ) =>
             selectFields( source, [ 'paperId', 'url', 'locator', 'claimIds' ] ),
         );

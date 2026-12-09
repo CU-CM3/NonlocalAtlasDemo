@@ -10,7 +10,7 @@ import {
 } from './reading.js';
 import { mountExperiment } from './experiment.js';
 import { expandIcon } from './paper-network.js';
-import { relationTypes, importanceLabels } from './paper-relations.js';
+import { relationTypes, importanceText } from './paper-relations.js';
 import { evidenceItems, evidenceIndex, evidenceResult } from './evidence-reader.js';
 
 const sourceLayer = 1;
@@ -450,7 +450,7 @@ export function createConnectionWindow( data, openPaper ) {
         );
 
         dialog.innerHTML = `<header>
-            <span>${escapeText( type.label )} · ${escapeText( importanceLabels[ edge.importance ] )}</span>
+            <span>${escapeText( type.label )} · ${escapeText( importanceText( edge ) )}</span>
             <button type="button" data-close aria-label="Close connection details">Close</button>
         </header>
         <h2 id="connection-window-title">${escapeText( from.shortTitle )} <span>and</span> ${escapeText( to.shortTitle )}</h2>

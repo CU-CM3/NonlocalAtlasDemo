@@ -4,21 +4,22 @@
 
 :root {
     font-family: Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif;
-    color: #252925;
+    color: var(--atlas-ink);
     background: #fff;
     font-synthesis: none;
-    --atlas-ink: #173d30;
-    --atlas-muted: #52695e;
+    --atlas-ink: #272c30;
+    --atlas-muted: #596168;
     --blue: #446881;
     --focus: #25603d;
     --page-inset: clamp(1rem, 3vw, 3.5rem);
     --panel-inset: clamp(0.75rem, 2vw, 1.25rem);
     --section-gap: clamp(1rem, 2vw, 1.5rem);
     --control-gap: 0.5rem;
-    --muted: #53635a;
-    --line: #dce3e0;
+    --muted: var(--atlas-muted);
+    --line: #d9dde0;
     --green: #285b49;
-    --soft: #f0f5f3;
+    --soft: #f7f8f9;
+    --selected: #eceff0;
 }
 
 * {
@@ -27,7 +28,7 @@
 
 body {
     margin: 0;
-    background: #f5f7f2;
+    background: #fff;
 }
 
 button,
@@ -71,7 +72,7 @@ a {
 }
 
 button:hover {
-    background: #f0f3ee;
+    background: var(--soft);
 }
 
 [tabindex]:focus-visible,
@@ -83,8 +84,8 @@ input:focus-visible {
 }
 
 button.active {
-    background: #e9eee6;
-    border-color: #ccd6c7;
+    background: var(--selected);
+    border-color: #c7cdd0;
 }
 
 button:disabled {
@@ -197,7 +198,7 @@ button:focus-visible {
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid #aebfb3;
+    border: 1px solid #bdc3c7;
     border-radius: 50%;
     box-shadow: 0 2px 8px #1533220d;
     font:
@@ -213,7 +214,7 @@ button:focus-visible {
     overflow: hidden;
     color: var(--atlas-ink);
     background: #fff;
-    border: 1px solid #bdcec3;
+    border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 16px 60px #102c2333;
 }
@@ -224,7 +225,7 @@ button:focus-visible {
 }
 
 #atlas-help::backdrop {
-    background: #18362852;
+    background: #25292d52;
 }
 
 .help-heading,
@@ -283,7 +284,7 @@ button:focus-visible {
 #deck-search {
     min-width: 0;
     padding: 9px 12px;
-    border: 1px solid #b9cbbf;
+    border: 1px solid #bdc3c7;
     border-radius: 6px;
     font-size: 16px;
 }
@@ -310,7 +311,7 @@ button:focus-visible {
     min-width: 0;
     overflow: hidden;
     display: flex;
-    background: #f5f8f7;
+    background: #fff;
 }
 
 .workspace.reading-mode {
@@ -330,7 +331,6 @@ button:focus-visible {
     max-height: none;
     min-height: 0;
     overflow: visible;
-    background: #f5f7f2;
 }
 
 .workspace.simple-mode {
@@ -490,7 +490,7 @@ button:focus-visible {
 }
 
 .tree-paper.selected {
-    background: #eaf0e6;
+    background: var(--selected);
 }
 
 .tree-paper small {
@@ -518,7 +518,7 @@ button:focus-visible {
 .tree-child.selected {
     color: #252925;
     border-left: 2px solid var(--green);
-    background: #f4f6f1;
+    background: var(--soft);
 }
 
 .search-status {

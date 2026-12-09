@@ -2,7 +2,6 @@ export const relationTypes = {
     citation: {
         label: 'Citation',
         color: '#4977b9',
-        dash: '',
         directed: true,
         description:
             'A → B means A lists B in its references. The arrow points to the cited paper. A proof dependency requires additional evidence.',
@@ -10,7 +9,6 @@ export const relationTypes = {
     framework: {
         label: 'Framework',
         color: '#ba5362',
-        dash: '',
         directed: true,
         description:
             'A → B means A explicitly adopts or extends the framework in B, for example by applying it to new boundary conditions. Select the connection for details.',
@@ -18,7 +16,6 @@ export const relationTypes = {
     problem: {
         label: 'Shared problem',
         color: '#a18523',
-        dash: '6 4',
         directed: false,
         description:
             'The papers address the same question, such as whether nonlocal solutions approach local solutions as the interaction radius shrinks. Models and assumptions can differ. The line has no direction.',
@@ -26,15 +23,30 @@ export const relationTypes = {
     comparison: {
         label: 'Method comparison',
         color: '#27816f',
-        dash: '6 4',
         directed: false,
         description:
             'The papers use different methods for related problems, such as distinct boundary treatments or discretizations. The comparison is undirected and does not imply a citation.',
     },
 };
 
-export const importanceLabels = { context: 'Background', close: 'Close', central: 'Central' };
-const widths = { context: 1.4, close: 2.5, central: 3.8 };
+// Scores start at 1. The keys identify ratings from older atlas records.
+export const importanceLevels = [
+    { key: 'context', label: 'Background', width: 1.4 },
+    { key: 'close', label: 'Close', width: 2.5 },
+    { key: 'central', label: 'Central', width: 6 },
+];
+
+export function importanceScore( connection ) {
+    return (
+        connection.importanceScore ??
+        Math.max( 1, 1 + importanceLevels.findIndex( ( level ) => level.key === connection.importance ) )
+    );
+}
+
+export function importanceText( connection ) {
+    const score = importanceScore( connection );
+    return `Importance ${score} of ${importanceLevels.length} (${importanceLevels[ score - 1 ].label})`;
+}
 
 export function connectionName( { type, from, to } ) {
     switch ( type ) {
@@ -47,8 +59,8 @@ export function connectionName( { type, from, to } ) {
     }
 }
 
-export function relationWidth( { importance } ) {
-    return widths[ importance ] ?? widths.context;
+export function relationWidth( connection ) {
+    return importanceLevels[ importanceScore( connection ) - 1 ].width;
 }
 
 function bibliographicConnection( edge ) {
@@ -57,7 +69,7 @@ function bibliographicConnection( edge ) {
         from: edge.from,
         to: edge.to,
         type: 'citation',
-        importance: 'context',
+        importanceScore: importanceScore( edge ),
         basis: 'source_explicit',
         label: 'Bibliographic citation',
         detail: edge.connectionDetail || edge.rationale,
@@ -72,7 +84,11 @@ export function paperConnections( data ) {
     const citations = data.edges
         .filter( ( edge ) => edge.kind === 'cites' )
         .map( bibliographicConnection );
-    return citations.concat( data.relations || [] );
+    const relations = ( data.relations || [] ).map( ( relation ) => ( {
+        ...relation,
+        importanceScore: importanceScore( relation ),
+    } ) );
+    return citations.concat( relations );
 }
 
 export function pairKey( { from, to } ) {
@@ -98,7 +114,7 @@ export function visibleConnections( connections, primary, enabled, focus = null 
         } else if ( group.some( ( connection ) => primary.has( connection.id ) ) ) {
             // Choose lanes before filtering so disabling a type cannot promote a substitute.
             const ranked = group.sort(
-                ( a, b ) => relationWidth( b ) - relationWidth( a ) || a.id.localeCompare( b.id ),
+                ( a, b ) => importanceScore( b ) - importanceScore( a ) || a.id.localeCompare( b.id ),
             );
             visible.push( ...ranked.slice( 0, 2 ) );
         }

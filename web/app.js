@@ -4,6 +4,7 @@ import { publicDiscovery } from './discovery.js';
 import { rich, escapeText as esc, externalLink as link } from './reading.js';
 import { networkPage, mountNetwork } from './paper-network.js';
 import { paperGroupName } from './paper-groups.js';
+import { importanceText, relationWidth } from './paper-relations.js';
 import { createReadingWindow, createConnectionWindow } from './reading-window.js';
 
 import { auditCards, itemInspector, workflowLabels, verdictLabels } from './item-inspector.js';
@@ -215,17 +216,19 @@ function edgeRoute( edge, source, target ) {
 function mapEdge( edge, boxes, paper ) {
     const label = edgeLabels[ edge.kind ];
     const endpoints = `${edge.from} → ${edge.to}`;
+    const description = `${label} · ${endpoints} · ${importanceText( edge )}`;
     const connected = edge.from === paper.id || edge.to === paper.id;
     const line = svg( 'path', {
         d: edgeRoute( edge, boxes.get( edge.from ), boxes.get( edge.to ) ),
         class: `edge ${edge.kind}${connected ? ' connected' : ''}`,
+        'stroke-width': relationWidth( edge ),
         'marker-end': 'url(#arrow)',
         role: 'button',
         tabindex: 0,
-        'aria-label': `${label} evidence for ${endpoints}`,
+        'aria-label': description,
     } );
     const title = svg( 'title' );
-    title.textContent = `${label}: ${endpoints}; ${edge.rationale}`;
+    title.textContent = `${description} · ${edge.rationale}`;
     line.append( title );
     line.onclick = ( event ) => {
         event.stopPropagation();

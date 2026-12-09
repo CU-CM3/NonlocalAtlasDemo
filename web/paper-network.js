@@ -3,7 +3,9 @@ import {
     paperConnections,
     relationTypes,
     relationWidth,
-    importanceLabels,
+    importanceLevels,
+    importanceScore,
+    importanceText,
     pairKey,
     groupConnections,
     visibleConnections,
@@ -62,17 +64,19 @@ export function primaryConnections( data, positions = paperPositions( data.paper
             ( { from, to } ) =>
                 ( from === paper.id && core.has( to ) ) || ( to === paper.id && core.has( from ) ),
         );
-        candidates.sort( ( a, b ) => relationWidth( b ) - relationWidth( a ) || distance( a ) - distance( b ) );
+        candidates.sort(
+            ( a, b ) => importanceScore( b ) - importanceScore( a ) || distance( a ) - distance( b ),
+        );
         if ( !candidates.length ) continue;
         for ( const connection of pairs.get( pairKey( candidates[ 0 ] ) ) ) primary.add( connection.id );
     }
     return primary;
 }
 
-function legendLine( label, width, dash = '' ) {
+function legendLine( label, width ) {
     return `<p class="line-key-row">
         <svg viewBox="0 0 64 16" aria-hidden="true">
-            <path d="M3 8H61" fill="none" stroke="currentColor" stroke-width="${width}" stroke-dasharray="${dash}"/>
+            <path d="M3 8H61" fill="none" stroke="currentColor" stroke-width="${width}" vector-effect="non-scaling-stroke"/>
         </svg>
         <span>${esc( label )}</span>
     </p>`;
@@ -82,30 +86,25 @@ function lineKey() {
     const types = Object.values( relationTypes )
         .map( ( { label, description } ) => `<dt>${esc( label )}</dt><dd>${esc( description )}</dd>` )
         .join( '' );
-    const strengths = Object.entries( importanceLabels )
-        .map( ( [ importance, label ] ) => legendLine( label, relationWidth( { importance } ) ) )
+    const strengths = importanceLevels
+        .map( ( { label, width }, index ) => legendLine( `${index + 1} · ${label}`, width ) )
         .join( '' );
     return `<details class="line-key">
         <summary>Connection legend</summary>
         <dl>${types}</dl>
         <h3>Line width</h3>
-        <p>Within each type, thicker lines mark closer connections.</p>
+        <p>A higher importance score gives the connection a thicker line.</p>
         ${strengths}
-        <h3>Line style</h3>
-        ${legendLine( 'A solid line marks a connection stated in the source.', 2.5 )}
-        ${legendLine( 'A dashed line marks a comparison between papers.', 2.5, relationTypes.problem.dash )}
-        <p>Read all dash spacings the same way.</p>
     </details>`;
 }
 
 function connectionPaths( connection ) {
-    const { id, type, from, to, basis, importance } = connection;
-    const { color, dash, label } = relationTypes[ type ];
-    const name = `${connectionName( connection )}: ${label}, ${importanceLabels[ importance ]}`;
-    const wireStyle = `stroke-width: ${relationWidth( connection )}; stroke-dasharray: ${basis === 'curated_comparison' ? dash : ''}`;
+    const { id, type, from, to } = connection;
+    const { color, label } = relationTypes[ type ];
+    const name = `${connectionName( connection )} · ${label} · ${importanceText( connection )}`;
     return `<g class="network-edge" data-edge="${esc( id )}" data-type="${esc( type )}"
         data-from="${esc( from )}" data-to="${esc( to )}" style="--relation-color: ${color}">
-        <path class="network-wire" style="${wireStyle}"/>
+        <path class="network-wire" stroke-width="${relationWidth( connection )}"/>
         <path class="network-arrow" aria-hidden="true"/>
         <path class="network-hit" tabindex="0" role="button" aria-label="${esc( name )}"/>
     </g>`;
@@ -211,7 +210,7 @@ export function networkPage( data, query = '', secondary = true ) {
             </div>
             <h3>Explore the map</h3>
             <p>The atlas includes ${data.papers.length} papers and ${citationCount} citations.
-                Each group contains papers from one research area. Green cards mark core papers in the overview.</p>
+                Each group contains papers from one research area. Core papers have a thicker green border in the overview.</p>
             <ul>
                 <li>Select a group title to fold or expand its papers.</li>
                 <li>Select a paper title to read its results and evidence.</li>
@@ -237,6 +236,8 @@ export function networkPage( data, query = '', secondary = true ) {
             aria-label="Paper canvas. Use the arrow keys to pan and plus or minus to zoom.">
             <div class="network-world">
                 <svg class="network-lines" width="100%" height="100%" role="group" aria-label="Connections between papers">
+                    <defs><clipPath id="network-label-gaps"><path clip-rule="evenodd"/></clipPath></defs>
+                    <g class="paper-group-frames" clip-path="url(#network-label-gaps)" aria-hidden="true"></g>
                     ${lines}
                 </svg>
                 ${groups}
@@ -252,6 +253,10 @@ function setBox( element, { x, y, w, h } ) {
     element.style.top = y + 'px';
     element.style.width = w + 'px';
     element.style.height = h + 'px';
+}
+
+function rectanglePath( x, y, w, h ) {
+    return `M${x},${y}h${w}v${h}h${-w}Z`;
 }
 
 export function mountNetwork(
@@ -279,12 +284,15 @@ export function mountNetwork(
     let layout;
     let portrait;
     let frameBoxes;
+    let labelBoxes;
     let drawnPositions;
     let representatives;
     let geometryZoom;
 
     function placeGroups() {
         frameBoxes = [];
+        labelBoxes = [];
+        const outlines = [];
         drawnPositions = new Map();
         representatives = new Map();
         for ( const group of layout.groups ) {
@@ -304,8 +312,17 @@ export function mountNetwork(
             if ( element ) {
                 setBox( element, frame );
                 element.classList.toggle( 'folded', closed );
-                element.querySelector( 'button' ).setAttribute( 'aria-expanded', String( !closed ) );
+                const button = element.querySelector( '.paper-group-heading button' );
+                button.setAttribute( 'aria-expanded', String( !closed ) );
                 element.querySelector( '.group-papers' ).hidden = closed;
+                if ( closed ) {
+                    // Keep connections to the frame clear of wrapped titles and paper counts.
+                    frame.h = Math.max( frame.h, button.offsetHeight + 2 * groupInset );
+                    element.style.height = frame.h + 'px';
+                }
+                const inset = closed ? 0 : 19;
+                outlines.push( `<rect x="${frame.x}" y="${frame.y + inset}" width="${frame.w}"
+                    height="${frame.h - inset}" rx="19" class="${closed ? 'folded' : ''}"/>` );
             }
             // Group objects and paper IDs are distinct keys, even when their names coincide.
             if ( closed ) drawnPositions.set( group, frame );
@@ -316,6 +333,35 @@ export function mountNetwork(
                 drawnPositions.set( id, box );
                 setBox( cardsById.get( id ), { ...box, x: box.x - frame.x, y: box.y - frame.y } );
             }
+        }
+        if ( outlines.length ) {
+            root.querySelector( '.paper-group-frames' ).innerHTML = outlines.join( '' );
+            const worldRect = world.getBoundingClientRect();
+            const scale = worldRect.width / world.offsetWidth;
+            const worldBox = ( rect ) => ( {
+                x: ( rect.left - worldRect.left ) / scale,
+                y: ( rect.top - worldRect.top ) / scale,
+                w: rect.width / scale,
+                h: rect.height / scale,
+            } );
+            const labelCutouts = [];
+            const titleRange = document.createRange();
+            for ( const [ name, element ] of groupElements ) {
+                const button = element.querySelector( '.paper-group-heading button' );
+                const box = worldBox( button.getBoundingClientRect() );
+                labelCutouts.push( rectanglePath( box.x, box.y, box.w, box.h ) );
+                // The folded frame already protects its title and paper count.
+                if ( folded.has( name ) ) continue;
+                titleRange.selectNodeContents( button.firstElementChild );
+                for ( const rect of titleRange.getClientRects() ) labelBoxes.push( worldBox( rect ) );
+            }
+            const { x, y, w, h } = boundsOf( frameBoxes );
+            // Leave room for the stroke on the outside of each frame.
+            const outer = rectanglePath( x - 2, y - 2, w + 4, h + 4 );
+            root.querySelector( '#network-label-gaps path' ).setAttribute(
+                'd',
+                [ outer, ...labelCutouts ].join( ' ' ),
+            );
         }
         geometryZoom = null;
     }
@@ -355,6 +401,8 @@ export function mountNetwork(
             drawnPositions,
             representatives,
             pose.z,
+            labelBoxes,
+            frameBoxes,
         );
         geometryZoom = pose.z;
         for ( const { id } of connections ) {
@@ -503,7 +551,7 @@ export function mountNetwork(
     function bindConnection( r ) {
         const g = nodes.get( r.id );
         const hit = g.querySelector( '.network-hit' );
-        const label = `${connectionName( r )} · ${relationTypes[ r.type ].label} · ${importanceLabels[ r.importance ]}: ${r.label}`;
+        const label = `${hit.getAttribute( 'aria-label' )} · ${r.label}`;
         const interactive = () =>
             g.style.display !== 'none' && ( !focus || r.from === focus || r.to === focus );
 

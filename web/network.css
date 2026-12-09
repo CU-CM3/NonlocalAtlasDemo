@@ -31,7 +31,7 @@
     overflow: clip;
     touch-action: none;
     cursor: grab;
-    background-color: #f7f9f4;
+    background-color: #fff;
 }
 
 .network-controls {
@@ -45,7 +45,7 @@
     max-width: calc(100% - 28px);
     padding: 3px;
     background: #fff;
-    border: 1px solid #c9d7ce;
+    border: 1px solid var(--line);
     border-radius: 10px;
     box-shadow: 0 2px 8px #203b3014;
 }
@@ -112,7 +112,7 @@
     min-width: 0;
     height: 40px;
     padding: 6px 9px;
-    border: 1px solid #c7d4cb;
+    border: 1px solid var(--line);
     border-radius: 5px;
     background: #fff;
     color: var(--atlas-ink);
@@ -191,17 +191,19 @@
 }
 
 .paper-group {
-    --group-ink: #546d60;
     position: absolute;
     pointer-events: none;
 }
 
-.paper-group::before {
-    content: '';
-    position: absolute;
-    inset: 19px 0 0;
-    border: 2.5px solid #94a99c;
-    border-radius: 19px;
+.paper-group-frames {
+    fill: none;
+    stroke: #a9b0b4;
+    stroke-width: 2.5;
+    pointer-events: none;
+}
+
+.paper-group-frames .folded {
+    stroke-dasharray: 8 6;
 }
 
 .paper-group-heading {
@@ -220,11 +222,13 @@
     display: flex;
     align-items: baseline;
     gap: 12px;
+    max-width: 100%;
     padding: 3px 10px;
     border: 0;
-    background: #f7f9f4;
-    color: var(--group-ink);
+    background: transparent;
+    color: var(--atlas-muted);
     text-align: left;
+    overflow-wrap: anywhere;
     pointer-events: auto;
 }
 
@@ -242,7 +246,6 @@
 
 .paper-group-heading button:hover {
     color: var(--atlas-ink);
-    background: #eef3ed;
 }
 
 .group-count {
@@ -251,11 +254,6 @@
         500 22px/1.2 system-ui,
         sans-serif;
     white-space: nowrap;
-}
-
-.paper-group.folded::before {
-    inset: 0;
-    border-style: dashed;
 }
 
 .folded .paper-group-heading {
@@ -279,7 +277,7 @@
     right: 20px;
     text-align: center;
     font-size: 16px;
-    background: #f7f9f4;
+    background: #fff;
     color: var(--atlas-muted);
     padding: 14px;
 }
@@ -335,18 +333,17 @@
     outline: none;
 }
 
-.network-hit:focus-visible {
-    stroke: var(--relation-color);
-    stroke-opacity: 0.9;
-    stroke-width: 6;
+.network-edge:has(.network-hit:focus-visible) .network-wire {
+    filter: drop-shadow(0 0 3px var(--relation-color));
 }
 
 .network-tooltip {
     position: absolute;
     z-index: 4;
     pointer-events: none;
-    background: #213f2e;
-    color: #fff;
+    background: #fff;
+    color: var(--atlas-ink);
+    border: 1px solid var(--line);
     padding: 10px 13px;
     border-radius: 7px;
     max-width: min(390px, 90%);
@@ -378,23 +375,23 @@
     flex-direction: column;
     box-sizing: border-box;
     background: #fff;
-    border: 1.5px solid #b8cbbf;
+    border: 1.5px solid #b7bec2;
     border-radius: 10px;
     box-shadow:
-        0 5px 0 -2px #e7efea,
-        0 5px 0 0 #c8d7ce,
-        0 12px 24px #254a3410;
+        0 5px 0 -2px #f3f4f5,
+        0 5px 0 0 #ccd0d3,
+        0 12px 24px #20242810;
     pointer-events: auto;
     cursor: default;
-    color: #243c2d;
+    color: var(--atlas-ink);
     padding: 12px 15px 10px;
 }
 
 .network-card.secondary {
-    border-color: #cbd5ce;
+    border-color: #cbd0d3;
     box-shadow:
-        0 3px 0 -1px #eef3ef,
-        0 3px 0 0 #d1ddd5;
+        0 3px 0 -1px #f7f8f9,
+        0 3px 0 0 #d7dadc;
 }
 
 .network-card.chosen {
@@ -414,7 +411,7 @@
     margin-bottom: 5px;
     font-size: 14px;
     min-height: 24px;
-    color: #53695b;
+    color: var(--atlas-muted);
 }
 
 .network-card > header > span {
@@ -454,7 +451,7 @@
 }
 
 .expand-button:hover {
-    background: #e8f1eb;
+    background: var(--soft);
 }
 
 .network-card .network-title {
@@ -467,7 +464,7 @@
     font-weight: 600;
     white-space: normal;
     overflow: visible;
-    color: #173728;
+    color: var(--atlas-ink);
     line-height: 1.2;
 }
 
@@ -479,7 +476,7 @@
 .network-authors {
     font-size: 15px;
     margin: 8px 0 0;
-    color: #53695b;
+    color: var(--atlas-muted);
     line-height: 1.25;
     margin-top: 6px;
 }
@@ -497,8 +494,8 @@
 .network-keywords li {
     line-height: 1.3;
     border-radius: 4px;
-    background: #f0f5f1;
-    color: #50715b;
+    background: var(--soft);
+    color: var(--atlas-muted);
     white-space: nowrap;
     padding: 2px 5px;
     font-size: 12px;
@@ -542,8 +539,7 @@
 }
 
 .overview-cards .network-card.core {
-    background: #e9f2e9;
-    border-color: #779d82;
+    border: 3px solid #779d82;
 }
 
 .overview-cards .network-title::after {
@@ -561,7 +557,7 @@
 /* Connection details */
 
 .connection-window::backdrop {
-    background: #142b21aa;
+    background: #25292d80;
     backdrop-filter: blur(3px);
 }
 
