@@ -1,6 +1,6 @@
 import { edgeLabels } from './graph-adapter.js';
 import { paperText } from './paper-relations.js';
-import { rich, evidenceLink, escapeText as esc, externalLink } from './reading.js';
+import { rich, evidenceLink, escapeText as esc, externalLink, reviewOutcome } from './reading.js';
 
 export const workflowLabels = {
     plan: 'Planned',
@@ -204,10 +204,18 @@ function sourceDetails( item, paper, claims, papers ) {
 }
 
 function reviewsForPaper( data, paper, claims, edges, papers ) {
-    const claimIds = new Set( claims.map( ( claim ) => claim.id ) );
+    const byId = new Map( claims.map( ( claim ) => [ claim.id, claim ] ) );
     const notes = data.reviews
-        .filter( ( review ) => claimIds.has( review.claimId ) )
-        .map( ( review ) => review.reviewer + ' · ' + review.result + ' — ' + review.notes );
+        .filter( ( review ) => byId.has( review.claimId ) )
+        .map( ( review ) => {
+            const claim = byId.get( review.claimId );
+            return (
+                [ claim.number || claim.title, review.reviewer, reviewOutcome( review ) ].join( ' · ' ) +
+                '\n' +
+                review.notes +
+                ( review.purpose === 'correctness' ? '\n' + review.scope : '' )
+            );
+        } );
     const audits = data.audits.filter(
         ( audit ) => audit.targetType === 'paper' && audit.targetId === paper.id,
     );

@@ -6,7 +6,7 @@ import './assets/main.css';
 import './assets/interactive.css';
 import './assets/reading.css';
 import './assets/network.css';
-import './assets/reader-detail.css';
+import './assets/article.css';
 
 async function start() {
     const response = await fetch( './data/public.json' );

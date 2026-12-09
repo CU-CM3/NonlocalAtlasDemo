@@ -1,7 +1,7 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { safeExternalUrl } from '../reading.js';
-import { paperGroupLayout, paperGroupName } from '../paper-groups.js';
+import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
 import { mountNetwork } from '../paper-network.js';
 import {
@@ -20,13 +20,11 @@ const props = defineProps( {
     secondary: { type: Boolean, default: true },
     memory: { type: Object, required: true },
 } );
-const emit = defineEmits( [ 'open-paper', 'open-connection', 'set-scope', 'count' ] );
+const emit = defineEmits( [ 'open-paper', 'open-connection', 'open-group', 'set-scope', 'count' ] );
 const root = ref( null );
 const bundles = shallowRef( [] );
 const highlighted = shallowRef( null );
 const previewStyle = shallowRef( {} );
-const selected = shallowRef( null );
-const groupDialog = ref( null );
 
 function linkCount( bundle ) {
     const count = bundle.links.length;
@@ -51,12 +49,9 @@ function previewBundle( bundle, event ) {
     highlighted.value = bundle;
 }
 
-async function inspectBundle( bundle ) {
+function inspectBundle( bundle, trigger ) {
     highlighted.value = null;
-    selected.value = bundle;
-    await nextTick();
-    groupDialog.value.showModal();
-    groupDialog.value.scrollTop = 0;
+    emit( 'open-group', bundle, enabled.value, trigger );
 }
 
 const enabled = ref( new Set( props.memory.enabled ?? Object.keys( relationTypes ) ) );
@@ -81,12 +76,7 @@ const papers = computed( () => {
     } );
 } );
 const byId = computed( () => new Map( papers.value.map( ( paper ) => [ paper.id, paper ] ) ) );
-// Assign colors before filtering or rotating the map so each area keeps its color.
-const tones = computed( () => {
-    const palette = [ 'sage', 'blue', 'clay', 'violet', 'gold' ];
-    const names = new Set( props.data.papers.map( paperGroupName ) );
-    return new Map( Array.from( names, ( name, i ) => [ name, palette[ i % palette.length ] ] ) );
-} );
+const tones = computed( () => paperGroupTones( props.data.papers ) );
 const groups = computed( () =>
     paperGroupLayout( props.data.papers )
         .groups.map( ( group ) => ( {
@@ -222,7 +212,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                     </li>
                     <li>Zoom in to see full titles, authors, and keywords.</li>
                     <li>Select a group title to fold or expand its papers.</li>
-                    <li>Select a paper title to read its results and evidence.</li>
+                    <li>Select a paper to read its conclusions, results, and citations.</li>
                     <li>
                         At 80% zoom or more, use DOI to open a paper or Connections to see its
                         links.
@@ -333,16 +323,15 @@ onBeforeUnmount( () => canvas?.dispose() );
                         :data-group-edge="bundle.key"
                         role="button"
                         tabindex="0"
-                        aria-haspopup="dialog"
                         :aria-label="describeBundle( bundle )"
                         @pointerenter="previewBundle( bundle, $event )"
                         @pointerleave="highlighted = null"
                         @focus="previewBundle( bundle, $event )"
                         @blur="highlighted = null"
                         @keydown.esc="highlighted = null"
-                        @click="inspectBundle( bundle )"
-                        @keydown.enter.prevent="inspectBundle( bundle )"
-                        @keydown.space.prevent="inspectBundle( bundle )"
+                        @click="inspectBundle( bundle, $event.currentTarget )"
+                        @keydown.enter.prevent="inspectBundle( bundle, $event.currentTarget )"
+                        @keydown.space.prevent="inspectBundle( bundle, $event.currentTarget )"
                     >
                         <path class="group-wire" :d="bundle.d" :stroke-width="bundle.width" />
                         <path class="network-hit" :d="bundle.d" />
@@ -427,10 +416,8 @@ onBeforeUnmount( () => canvas?.dispose() );
                                 <button
                                     class="expand-button"
                                     :data-expand-paper="paper.id"
-                                    title="Open the three reading views"
-                                    :aria-label="
-                                        'Open ' + paper.shortTitle + ' in three reading views'
-                                    "
+                                    title="Open paper page"
+                                    :aria-label="'Open paper page for ' + paper.shortTitle"
                                     @click="openPaper( paper, $event )"
                                 >
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -495,44 +482,5 @@ onBeforeUnmount( () => canvas?.dispose() );
             <strong>{{ highlighted.reading.title }}</strong>
             <p>{{ highlighted.reading.summary }}</p>
         </aside>
-        <dialog
-            ref="groupDialog"
-            class="connection-window group-links-dialog"
-            aria-labelledby="group-links-title"
-            @close="selected = null"
-        >
-            <header>
-                <span v-if="selected">{{ linkCount( selected ) }} between groups</span>
-                <form method="dialog"><button autofocus>Close</button></form>
-            </header>
-            <template v-if="selected">
-                <div class="group-pair">
-                    <span :data-tone="tones.get( selected.first )">{{ selected.first }}</span>
-                    <span :data-tone="tones.get( selected.second )">{{ selected.second }}</span>
-                </div>
-                <h2 id="group-links-title">{{ selected.reading.title }}</h2>
-                <p class="group-summary">{{ selected.reading.summary }}</p>
-                <template
-                    v-for="( rows, index ) in [ selected.reading.examples, selected.reading.others ]"
-                    :key="index"
-                >
-                    <h3 v-if="rows.length">{{ index ? 'Other links' : 'Supporting papers' }}</h3>
-                    <button
-                        v-for="link in rows"
-                        :key="link.id"
-                        type="button"
-                        class="group-link-row"
-                        @click="emit( 'open-connection', link, $event.currentTarget )"
-                    >
-                        <span :style="{ '--relation-color': relationTypes[ link.type ].color }">
-                            {{ relationTypes[ link.type ].label }}
-                        </span>
-                        {{ byId.get( link.from ).shortTitle }}
-                        {{ relationTypes[ link.type ].directed ? '→' : 'and' }}
-                        {{ byId.get( link.to ).shortTitle }}
-                    </button>
-                </template>
-            </template>
-        </dialog>
     </section>
 </template>

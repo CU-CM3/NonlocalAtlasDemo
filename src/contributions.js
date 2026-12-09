@@ -1,0 +1,55 @@
+import { claimSection, orderedClaims, readingReviews } from './reading.js';
+
+function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
+    // A mixed record's verdict applies to its statement. Only experiments rate its numerical part.
+    const verdict = numerical && claim.claimKind === 'mixed' ? null : claim.verdict;
+    const checks = reviews.filter( ( r ) => r.method !== ( numerical ? 'formalization' : 'experiment' ) );
+    const passed = ( kind ) => evidence.some( ( e ) => e.kind === kind && e.status === 'passed' );
+    if ( verdict === 'refuted' ) return 'refuted';
+    if (
+        passed( 'counterexample' ) ||
+        checks.some( ( review ) => review.result === 'fail' ) ||
+        ( numerical && evidence.some( ( e ) => e.kind === 'numerical' && e.status === 'failed' ) )
+    )
+        return 'concern';
+    if ( numerical && passed( 'numerical' ) ) return 'reproducible';
+    if ( !numerical && formalSystem === 'Lean' && passed( 'formal' ) ) return 'lean';
+    if ( verdict === 'conditional' ) return 'positive';
+    const approvals = checks.filter( ( review ) => review.result === 'pass' );
+    if ( approvals.some( ( review ) => review.method === 'analytical' && review.expert === true ) )
+        return 'expert';
+    if ( verdict === 'supported' || passed( 'analytical' ) ) return 'supported';
+    if ( approvals.length || ( !numerical && passed( 'formal' ) ) ) return 'positive';
+    if ( checks.some( ( review ) => review.purpose === 'correctness' ) ) return 'inconclusive';
+    return 'unchecked';
+}
+
+export function contributions( data, paperId ) {
+    const claims = orderedClaims( data, paperId );
+    const reviews = readingReviews( data, new Set( claims.map( ( claim ) => claim.id ) ) );
+    const result = { theory: [], numerical: [] };
+    for ( const claim of claims ) {
+        const mixed = claim.claimKind === 'mixed';
+        const sections = mixed ? [ 'theory', 'numerical' ] : [ claimSection( claim ) ];
+        for ( const section of sections ) {
+            const numerical = section === 'numerical';
+            const item = {
+                claim: mixed && numerical ? { ...claim, title: claim.numericalTitle } : claim,
+                reviews: reviews.filter(
+                    ( r ) =>
+                        r.claimId === claim.id &&
+                        ( !mixed || ( r.method === 'experiment' ) === numerical ),
+                ),
+                evidence: ( data.evidence || [] ).filter(
+                    ( e ) =>
+                        e.claimId === claim.id &&
+                        ( !mixed || ( e.kind === 'numerical' ) === numerical ),
+                ),
+            };
+            item.status = confidence( item, numerical, data.scope?.formalSystem );
+            item.assessments = item.reviews.filter( ( review ) => review.purpose === 'correctness' );
+            result[ section ].push( item );
+        }
+    }
+    return result;
+}

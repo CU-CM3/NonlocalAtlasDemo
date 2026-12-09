@@ -7,7 +7,7 @@ import { edgeTitle, itemInspector, workflowLabels, verdictLabels } from '../item
 
 const { data, items } = defineProps( { data: Object, items: Map } );
 const papers = new Map( data.papers.map( ( paper ) => [ paper.id, paper ] ) );
-const emit = defineEmits( [ 'open-paper' ] );
+const emit = defineEmits( [ 'open-paper', 'open-connection' ] );
 const byId = ( id ) => document.getElementById( id );
 const state = shallowReactive( {
     data,
@@ -194,6 +194,10 @@ function currentLayout( item, paper, stage ) {
 }
 
 function showEdge( id ) {
+    if ( data.edges.some( ( edge ) => edge.id === id && edge.kind === 'cites' ) ) {
+        emit( 'open-connection', id );
+        return;
+    }
     state.edgeId = id;
     state.tab = 'review';
 }
@@ -317,18 +321,18 @@ function mapNode( node ) {
             );
     }
 
+    function openNode() {
+        if ( item.kind === 'paper' ) emit( 'open-paper', item.id );
+        else select( node.id );
+    }
     group.onclick = ( event ) => {
         event.stopPropagation();
-        if ( !state.dragged ) select( node.id );
-    };
-    group.ondblclick = ( event ) => {
-        event.preventDefault();
-        if ( item.kind === 'paper' ) expandMapPaper( item );
+        if ( !state.dragged ) openNode();
     };
     group.onkeydown = ( event ) => {
         if ( event.key === 'Enter' || event.key === ' ' ) {
             event.preventDefault();
-            select( node.id );
+            openNode();
             byId( group.id )?.focus( { preventScroll: true } );
         } else if ( event.key === 'ArrowRight' && item.kind === 'paper' ) {
             event.preventDefault();
@@ -342,6 +346,7 @@ function mapNode( node ) {
 }
 
 function renderMap() {
+    if ( !byId( 'stage' ).clientWidth ) return;
     const selected = items.get( state.selected );
     const paper = paperFor( selected );
     const stage = mapStage();
@@ -377,11 +382,11 @@ function renderMap() {
           : 'No items in this scope.';
     byId( 'map-hint' ).textContent =
         state.view === 'atlas'
-            ? 'Click to read, double-click to expand, or drag to pan'
+            ? 'Select a paper to read it. Press the right arrow to expand it. Drag to pan.'
             : edgeLabels[ state.edgeKind ] +
               ' · Connections: ' +
               ( layout.edges?.length || 0 ) +
-              ' · Select a connection for evidence or double-click a paper to see its network.';
+              ' · Select a connection for evidence. Press the right arrow on a paper to see its network.';
 }
 
 function inspectAction( event ) {
@@ -455,13 +460,20 @@ function bindMapGestures() {
 }
 
 function leaveFocus( event ) {
-    if ( event.key === 'Escape' ) state.focus = null;
+    if ( event.key === 'Escape' && byId( 'stage' ).clientWidth ) state.focus = null;
 }
 let observer;
 onMounted( () => {
     bindMapGestures();
     renderMap();
-    observer = new ResizeObserver( renderMap );
+    let size = mapStage();
+    observer = new ResizeObserver( () => {
+        if ( !byId( 'stage' ).clientWidth ) return;
+        const next = mapStage();
+        if ( next.w === size.w && next.h === size.h ) return;
+        size = next;
+        renderMap();
+    } );
     observer.observe( byId( 'stage' ) );
     window.addEventListener( 'keydown', leaveFocus );
 } );

@@ -138,11 +138,7 @@ async function goToStep( index ) {
                         v-for="( experiment, index ) in experiments"
                         :key="experiment.id"
                         :id="index === 0 ? 'open-experiment' : undefined"
-                        @click="
-                            emit( 'open-paper', experiment.claimId, 2, {
-                                evidenceId: 'evidence:' + experiment.id,
-                            } )
-                        "
+                        @click="emit( 'open-paper', experiment.claimId )"
                     >
                         Open numerical experiment
                         <span v-if="experiments.length > 1">· {{ experiment.summary }}</span>

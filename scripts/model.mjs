@@ -17,6 +17,7 @@ const publicFields = {
         'source',
         'status',
         'summary',
+        'conclusion',
         'role',
         'demoQuestion',
         'readingGuide',
@@ -25,6 +26,8 @@ const publicFields = {
         'cluster',
         'versionLabel',
         'versionUrl',
+        'referenceCount',
+        'referenceSource',
         'citationCount',
         'citationSource',
         'citationCheckedAt',
@@ -58,7 +61,9 @@ const publicFields = {
         'extractionStatus',
         'reviewNotes',
         'priority',
+        'section',
         'claimKind',
+        'numericalTitle',
     ],
     reviews: [
         'id',
@@ -66,6 +71,8 @@ const publicFields = {
         'claimId',
         'reviewer',
         'method',
+        'purpose',
+        'expert',
         'result',
         'scope',
         'notes',
@@ -177,7 +184,7 @@ function expectTextFields( row, names ) {
 }
 
 function validateScope( data ) {
-    assertValid( data?.schemaVersion === '0.1', 'unsupported schemaVersion' );
+    assertValid( [ '0.1', '0.2' ].includes( data?.schemaVersion ), 'unsupported schemaVersion' );
     assertValid( hasText( data.title ), 'missing title' );
     const cutoff = data.scope?.researchYearMax;
     assertValid(
@@ -266,19 +273,26 @@ function validatePaper( paper, cutoff ) {
     expectHttps( paper.url, paper.id );
     expectHttps( paper.source, paper.id );
     expectChoice( paper.status, [ 'candidate', 'selected' ], paper.id );
-    for ( const key of [ 'role', 'demoQuestion', 'journal', 'mapLabel' ] )
+    for ( const key of [ 'role', 'demoQuestion', 'journal', 'mapLabel', 'conclusion' ] )
         if ( paper[ key ] !== undefined )
             assertValid( hasText( paper[ key ] ), paper.id + ': invalid ' + key );
     if ( paper.readingGuide !== undefined )
         assertValid( isTextList( paper.readingGuide ), paper.id + ': readingGuide must be text items' );
     if ( paper.tier !== undefined ) expectChoice( paper.tier, [ 'core', 'secondary' ], paper.id );
     if ( paper.versionUrl !== undefined ) expectHttps( paper.versionUrl, paper.id );
+    if ( paper.referenceCount !== undefined )
+        assertValid(
+            Number.isSafeInteger( paper.referenceCount ) && paper.referenceCount >= 0,
+            paper.id + ': reference count',
+        );
+    if ( paper.referenceSource !== undefined ) expectHttps( paper.referenceSource, paper.id );
+    if ( paper.citationSource !== undefined || paper.citationCount !== undefined )
+        expectHttps( paper.citationSource, paper.id );
     if ( paper.citationCount !== undefined ) {
         assertValid(
             Number.isInteger( paper.citationCount ) && paper.citationCount >= 0,
             paper.id + ': citation count',
         );
-        expectHttps( paper.citationSource, paper.id );
         assertValid(
             Number.isFinite( Date.parse( paper.citationCheckedAt ) ),
             paper.id + ': citation date',
@@ -303,9 +317,26 @@ function validateTask( task, lookup ) {
     );
 }
 
-function validateClaim( claim, lookup ) {
+function validateClaim( claim, lookup, schemaVersion ) {
     lookup( claim.paperId, 'papers' );
     expectTextFields( claim, [ 'title', 'statement', 'locator', 'scope' ] );
+    if ( schemaVersion === '0.2' || claim.section !== undefined )
+        expectChoice( claim.section, [ 'theory', 'numerical' ], claim.id + '.section' );
+    if ( schemaVersion === '0.2' ) {
+        assertValid(
+            claim.claimKind !== 'mixed' && claim.numericalTitle === undefined,
+            claim.id + ': use a separate record for each contribution',
+        );
+        if (
+            [ 'demo', 'numerical' ].includes( claim.claimKind ) ||
+            claim.extractionStatus === 'derived_example'
+        )
+            assertValid( claim.section === 'numerical', claim.id + ': expected a numerical result' );
+        if ( claim.extractionStatus ) expectTextFields( claim, [ 'sourceUrl', 'sourceVersion' ] );
+        if ( claim.id.includes( '@' ) )
+            assertValid( claim.id.endsWith( '@' + claim.version ), claim.id + ': version mismatch' );
+    } else if ( claim.claimKind === 'mixed' || claim.numericalTitle !== undefined )
+        expectTextFields( claim, [ 'numericalTitle' ] );
     assertValid(
         Number.isInteger( claim.version ) && claim.version > 0,
         claim.id + ': invalid version',
@@ -326,7 +357,13 @@ function validateClaim( claim, lookup ) {
     if ( claim.extractionStatus !== undefined )
         expectChoice(
             claim.extractionStatus,
-            [ 'source_extracted', 'full_text_statement', 'abstract_contribution', 'derived_example' ],
+            [
+                'source_extracted',
+                'full_text_statement',
+                'source_excerpt',
+                'abstract_contribution',
+                'derived_example',
+            ],
             claim.id,
         );
 }
@@ -374,6 +411,16 @@ function validateReview( review, lookup ) {
         review.id,
     );
     expectChoice( review.result, [ 'pass', 'fail', 'inconclusive' ], review.id );
+    if ( review.purpose !== undefined )
+        assertValid(
+            review.method === 'ai_review' && review.purpose === 'correctness',
+            review.id + ': only AI reviews can specify a correctness assessment',
+        );
+    if ( review.expert !== undefined )
+        assertValid(
+            typeof review.expert === 'boolean' && review.method === 'analytical',
+            review.id + ': only analytical reviews can specify human expert status',
+        );
     assertValid( Array.isArray( review.evidenceIds ), review.id + ': evidenceIds required' );
     review.evidenceIds.forEach( ( id ) => {
         assertValid(
@@ -409,8 +456,9 @@ function validateEdge( edge, lookup, useEdges ) {
     expectTextFields( edge, [ 'locator', 'rationale' ] );
     if ( edge.connectionType !== undefined ) {
         expectChoice( edge.connectionType, [ 'citation', 'method' ], edge.id );
-        expectTextFields( edge, [ 'connectionDetail' ] );
     }
+    if ( edge.connectionType !== undefined || edge.connectionDetail !== undefined )
+        expectTextFields( edge, [ 'connectionDetail' ] );
     assertValid( Array.isArray( edge.evidenceIds ), edge.id + ': evidenceIds required' );
     edge.evidenceIds.forEach( ( id ) => lookup( id, 'evidence' ) );
     if ( edge.kind === 'propagates_issue' ) {
@@ -467,6 +515,11 @@ function validateRelation( relation, lookup ) {
     assertValid( Array.isArray( relation.edgeIds ), relation.id + ': edgeIds required' );
     for ( const id of relation.edgeIds ) {
         const edge = lookup( id, 'edges' );
+        if ( relation.type === 'framework' )
+            assertValid(
+                edge.from === relation.from && edge.to === relation.to,
+                relation.id + ': framework citation must have the same direction',
+            );
         assertValid(
             edge.kind === 'cites' &&
                 [ relation.from, relation.to ].includes( edge.from ) &&
@@ -532,6 +585,7 @@ function validateGroupNote( note, lookup ) {
             note.id + ': citations must connect the same two groups',
         );
     }
+    return JSON.stringify( [ ...groups ].sort() );
 }
 
 function groupByClaim( rows ) {
@@ -567,7 +621,7 @@ export function validate( data ) {
     }
     for ( const paper of data.papers ) validatePaper( paper, data.scope.researchYearMax );
     for ( const task of data.tasks ) validateTask( task, lookup );
-    for ( const claim of data.claims ) validateClaim( claim, lookup );
+    for ( const claim of data.claims ) validateClaim( claim, lookup, data.schemaVersion );
     for ( const evidence of data.evidence ) validateEvidence( evidence, lookup );
     for ( const review of data.reviews ) validateReview( review, lookup );
 
@@ -580,10 +634,33 @@ export function validate( data ) {
     const uses = new Set(
         data.edges.filter( ( edge ) => edge.kind === 'uses' ).map( ( edge ) => edge.from + '/' + edge.to ),
     );
-    for ( const edge of data.edges ) validateEdge( edge, lookup, uses );
+    const references = new Map();
+    for ( const edge of data.edges ) {
+        validateEdge( edge, lookup, uses );
+        if ( edge.kind !== 'cites' || edge.visibility !== 'public' ) continue;
+        if ( !references.has( edge.from ) ) references.set( edge.from, new Set() );
+        const cited = references.get( edge.from );
+        assertValid( !cited.has( edge.to ), edge.id + ': duplicate citation' );
+        cited.add( edge.to );
+    }
+    for ( const [ id, cited ] of references ) {
+        const paper = lookup( id, 'papers' );
+        // Crossref can omit entries. Only a counted bibliography gives a hard upper bound.
+        if ( paper.referenceSource && paper.referenceCount !== undefined )
+            assertValid(
+                cited.size <= paper.referenceCount,
+                id + ': citations exceed bibliography total',
+            );
+    }
     for ( const audit of data.audits ) validateAudit( audit, lookup );
     for ( const relation of data.relations ) validateRelation( relation, lookup );
-    for ( const note of data.groupNotes ) validateGroupNote( note, lookup );
+    const groupPairs = new Set();
+    for ( const note of data.groupNotes ) {
+        const pair = validateGroupNote( note, lookup );
+        if ( note.visibility !== 'public' ) continue;
+        assertValid( !groupPairs.has( pair ), note.id + ': duplicate group note' );
+        groupPairs.add( pair );
+    }
     return data;
 }
 

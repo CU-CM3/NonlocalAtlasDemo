@@ -2,8 +2,10 @@ import {
     escapeText,
     rich,
     richList,
+    claimSection,
     orderedClaims,
     readingReviews,
+    reviewOutcome,
     sourceReference,
     evidenceLink,
     isInteriorExperiment,
@@ -35,7 +37,12 @@ export function evidenceItems( data, paperId ) {
     }
     for ( const claim of claims ) {
         if ( represented.has( claim.id ) ) continue;
-        const kind = data.scope?.formalSystem ? 'formal' : 'claim';
+        const kind =
+            claimSection( claim ) === 'numerical'
+                ? 'numerical'
+                : data.scope?.formalSystem
+                  ? 'formal'
+                  : 'claim';
         items.push( { id: kind + ':' + claim.id, kind, claim } );
     }
     return items;
@@ -46,12 +53,12 @@ function evidenceLabel( { kind, claim, evidence } ) {
     return escapeText( claim.number || claim.claimKind || 'Result' );
 }
 
-function recordedChecks( reviews, claimId ) {
+export function recordedChecks( reviews, claimId ) {
     const records = reviews.filter( ( review ) => review.claimId === claimId );
     if ( !records.length ) return '';
     const summaries = records.map(
         ( review ) => `<p>
-        <b>${escapeText( review.reviewer )}</b> · ${escapeText( review.method.replaceAll( '_', ' ' ) )} · ${escapeText( review.result )}<br>${rich( review.notes )}
+        <b>${escapeText( review.reviewer )}</b> · ${escapeText( review.method.replaceAll( '_', ' ' ) )} · ${escapeText( reviewOutcome( review ) )}<br>${rich( review.notes )}
         <br><small>${rich( review.scope )}</small>
     </p>`,
     );
@@ -76,7 +83,7 @@ function indexEntry( item, selectedId, reviews ) {
     return `<div class="evidence-index-item">
         <button type="button" data-evidence-item="${escapeText( item.id )}" aria-controls="reader-evidence-content"${current}>
             <span>${evidenceLabel( item )}</span><strong>${rich( item.claim.title )}</strong>
-            <small>${item.evidence ? escapeText( item.evidence.status ) : item.kind === 'formal' ? 'Formalization pending' : 'No evidence recorded'}</small>
+            <small>${item.evidence ? escapeText( item.evidence.status ) : item.kind === 'formal' ? 'Formalization pending' : item.kind === 'numerical' ? 'No reproduction recorded' : 'No evidence recorded'}</small>
         </button>
         ${selected ? reviewDisclosure( item.claim, reviews ) : ''}
     </div>`;
@@ -100,7 +107,7 @@ function versionDetails( claim ) {
     </details>`;
 }
 
-function recordDetails( { kind, evidence } ) {
+export function recordDetails( { kind, evidence } ) {
     const { summary, status, scope, url, command, environment, artifactSha256 } = evidence;
     const formal = [];
     if ( evidence.kind === 'formal' ) {
@@ -128,6 +135,7 @@ export function evidenceResult( data, item ) {
     const { claim } = item;
     let body = '<p>No evidence recorded for this claim version.</p>';
     if ( item.evidence ) body = recordDetails( item );
+    else if ( item.kind === 'numerical' ) body = '<p>No reproduction recorded for this result.</p>';
     else if ( item.kind === 'formal' ) {
         const system = escapeText( data.scope.formalSystem );
         body = `<section class="formalization-empty" aria-label="${system} formalization details">

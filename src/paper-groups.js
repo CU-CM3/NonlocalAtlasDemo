@@ -26,6 +26,13 @@ export function paperGroupName( paper ) {
     return ( typeof paper.cluster === 'string' && paper.cluster.trim() ) || 'Unassigned';
 }
 
+// Preserve each area's color when the map is filtered or rotated.
+export function paperGroupTones( papers ) {
+    const palette = [ 'sage', 'blue', 'clay', 'violet', 'gold' ];
+    const names = new Set( papers.map( paperGroupName ) );
+    return new Map( Array.from( names, ( name, i ) => [ name, palette[ i % palette.length ] ] ) );
+}
+
 export function paperGroupLayout( papers, portrait = false ) {
     // Leave room for the connection counts at the smaller portrait fit scale.
     const groupGap = portrait ? 340 : 250;

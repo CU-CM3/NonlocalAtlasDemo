@@ -1,22 +1,22 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
 import ResearchMap from '@/views/ResearchMap.vue';
 import WorkflowPanel from '@/views/WorkflowPanel.vue';
-import { restoreLocation } from '@/router/index.js';
-import { paperGroupName } from './paper-groups.js';
-import { createReadingWindow, createConnectionWindow } from './reading-window.js';
+import AtlasPage from '@/views/AtlasPage.vue';
+import { createPageIndex, groupHref, linkHref, paperHref } from '@/router/index.js';
 
 const { data } = defineProps( { data: { type: Object, required: true } } );
-const items = new Map();
-for ( const [ rows, kind ] of [
-    [ data.papers, 'paper' ],
-    [ data.tasks, 'task' ],
-    [ data.claims, 'claim' ],
-] ) {
-    for ( const item of rows ) items.set( item.id, { ...item, kind } );
-}
+const index = createPageIndex( data );
+const { items } = index;
+const page = shallowRef( null );
+const article = ref( null );
+const atlasTitle = document.title;
+const scrollRestoration = history.scrollRestoration;
+let opener;
+let originScroll = 0;
+let entry = 0;
 const mode = ref( 'reading' );
 const visitedDiscovery = ref( false );
 const secondary = ref( true );
@@ -25,10 +25,7 @@ const help = ref( null );
 const browsing = ref( false );
 const discovery = ref( null );
 const main = ref( null );
-const networkKey = ref( 0 );
 const memory = {};
-let reader;
-let connections;
 
 async function openHelp( showPapers = false ) {
     browsing.value = showPapers;
@@ -38,6 +35,7 @@ async function openHelp( showPapers = false ) {
 }
 
 function helpShortcut( event ) {
+    if ( page.value ) return;
     if ( event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey ) return;
     if (
         event.target.closest( 'input, textarea, select, [contenteditable="true"]' ) ||
@@ -70,40 +68,85 @@ async function setScope( includeRelated ) {
     document.querySelector( '.paper-scope' )?.focus( { preventScroll: true } );
 }
 
-async function openRecord( id, layer = 1, options = {} ) {
+function openRecord( id, _layer, trigger ) {
     const item = items.get( id );
     if ( !item ) return;
-    const paper = item.kind === 'paper' ? item : items.get( item.paperId );
-    if ( paper.tier === 'secondary' ) secondary.value = true;
-    if ( memory.foldedGroups?.delete( paperGroupName( paper ) ) ) networkKey.value++;
-    mode.value = 'reading';
-    await nextTick();
-    if ( item.kind === 'claim' ) options = { ...options, claimId: item.id };
-    reader.open( paper.id, layer, document.getElementById( 'map-paper-' + paper.id ), options );
+    const paperId = item.kind === 'paper' ? id : item.paperId;
+    const claimId = item.kind === 'claim' ? id : undefined;
+    openPage( paperHref( paperId, claimId ), trigger );
 }
 
-const followLocation = () => restoreLocation( openRecord );
+function openPage( href, trigger = document.activeElement ) {
+    if ( href === location.hash && page.value ) return;
+    if ( !page.value ) {
+        opener = trigger;
+        originScroll = window.scrollY;
+        // The research map also uses legacy record hashes for its inspector.
+        history.replaceState( null, '', location.pathname + location.search );
+    }
+    const depth = page.value ? history.state?.depth : 0;
+    history.pushState(
+        { depth: depth == null ? null : depth + 1, previous: page.value?.title, entry: ++entry },
+        '',
+        href,
+    );
+    followLocation();
+}
+
+async function followLocation() {
+    const record = index.resolve( location.hash );
+    if ( !record && !page.value ) return;
+    if ( help.value.open ) help.value.close();
+    article.value?.remember();
+    page.value = record && {
+        ...record,
+        key: location.hash + ':' + ( history.state?.entry ?? 0 ),
+        previous: history.state?.previous,
+    };
+    document.title = record ? record.title + ' · ' + atlasTitle : atlasTitle;
+    await nextTick();
+    if ( record ) return;
+    window.scrollTo( 0, originScroll );
+    const target = opener?.isConnected ? opener : main.value;
+    target.focus( { preventScroll: true } );
+}
+
+function returnToMap() {
+    if ( history.state?.depth ) return history.go( -history.state.depth );
+    history.replaceState( null, '', location.pathname + location.search );
+    followLocation();
+}
 
 onMounted( () => {
-    reader = createReadingWindow( data );
-    connections = createConnectionWindow( data, ( ...args ) => reader.open( ...args ) );
+    history.scrollRestoration = 'manual';
     window.addEventListener( 'hashchange', followLocation );
     document.addEventListener( 'keydown', helpShortcut );
     followLocation();
 } );
 onBeforeUnmount( () => {
+    history.scrollRestoration = scrollRestoration;
     window.removeEventListener( 'hashchange', followLocation );
     document.removeEventListener( 'keydown', helpShortcut );
-    reader.close();
-    reader.dialog.remove();
-    connections.dialog.remove();
 } );
 </script>
 
 <template>
-    <a class="skip-link" href="#main-content">Skip to workspace</a>
+    <KeepAlive :max="12">
+        <AtlasPage
+            v-if="page"
+            ref="article"
+            :origin="mode"
+            :key="page.key"
+            :page="page"
+            :data="data"
+            :index="index"
+            @open="openPage"
+            @return="returnToMap"
+        />
+    </KeepAlive>
+    <a v-if="!page" class="skip-link" href="#main-content">Skip to workspace</a>
 
-    <header class="masthead" :class="{ 'on-canvas': mode === 'reading' }">
+    <header :hidden="!!page" class="masthead" :class="{ 'on-canvas': mode === 'reading' }">
         <button
             v-if="mode === 'reading' && data.papers.length"
             class="find-paper"
@@ -231,12 +274,19 @@ onBeforeUnmount( () => {
 
     <main
         id="main-content"
+        :hidden="!!page"
         tabindex="-1"
         ref="main"
         class="workspace"
         :class="{ 'simple-mode': mode !== 'map', 'reading-mode': mode === 'reading' }"
     >
-        <ResearchMap v-if="mode === 'map'" :data="data" :items="items" @open-paper="openRecord" />
+        <ResearchMap
+            v-if="mode === 'map'"
+            :data="data"
+            :items="items"
+            @open-paper="openRecord"
+            @open-connection="( id ) => openPage( linkHref( id ) )"
+        />
         <div class="center" :hidden="mode === 'map'">
             <section
                 v-if="mode === 'reading'"
@@ -246,13 +296,16 @@ onBeforeUnmount( () => {
             >
                 <PaperNetwork
                     v-if="data.papers.length"
-                    :key="networkKey"
                     :data="data"
                     :browsing="browsing"
                     :secondary="secondary"
                     :memory="memory"
-                    @open-paper="( ...args ) => reader.open( ...args )"
-                    @open-connection="( ...args ) => connections.open( ...args )"
+                    @open-paper="openRecord"
+                    @open-connection="( link, trigger ) => openPage( linkHref( link.id ), trigger )"
+                    @open-group="
+                        ( bundle, enabled, trigger ) =>
+                            openPage( groupHref( bundle, secondary, enabled ), trigger )
+                    "
                     @set-scope="setScope"
                     @count="count = $event"
                 />

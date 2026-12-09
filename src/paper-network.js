@@ -23,8 +23,6 @@ export {
     connectionRoute,
 } from './map-geometry.js';
 
-export const expandIcon =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
 export const connectionWidth = relationWidth;
 
 export function paperPositions( papers ) {

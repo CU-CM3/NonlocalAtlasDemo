@@ -100,7 +100,7 @@ function bibliographicConnection( edge ) {
         label: 'Bibliographic citation',
         detail: edge.connectionDetail || edge.rationale,
         importanceReason:
-            'The bibliography confirms the reference. A specific proof or algorithmic dependency requires additional evidence.',
+            'A citation alone does not show that a proof or algorithm depends on the cited work or that an error carries over.',
         edgeIds: [ edge.id ],
         sources: [ { paperId: edge.from, url: edge.source, locator: edge.locator, claimIds: [] } ],
     };

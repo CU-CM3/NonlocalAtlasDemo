@@ -83,6 +83,8 @@ export function externalLink( url, label, accessibleLabel = '' ) {
 }
 
 export function sourceReference( claim ) {
+    if ( claim.extractionStatus === 'source_excerpt' )
+        return externalLink( claim.sourceUrl, 'Open publisher page' );
     return externalLink( claim.sourceUrl, 'Open original paper' );
 }
 
@@ -99,6 +101,7 @@ export function evidenceLink( url ) {
 
 const status = {
     full_text_statement: 'Statement from full text',
+    source_excerpt: 'Publisher section excerpt',
     abstract_contribution: 'Contribution from abstract',
     derived_example: 'Atlas example',
     source_extracted: 'Statement from full text',
@@ -113,7 +116,9 @@ function sourceStatus( claim ) {
 }
 
 function claimHeading( claim ) {
-    const label = [ 'abstract_contribution', 'derived_example' ].includes( claim.extractionStatus )
+    const label = [ 'abstract_contribution', 'source_excerpt', 'derived_example' ].includes(
+        claim.extractionStatus,
+    )
         ? 'abstract-label'
         : '';
     return `<span class="result-number">${claimNumber( claim )}</span>
@@ -124,7 +129,7 @@ function claimHeading( claim ) {
 function claimBody( claim, inlineReview ) {
     const review = inlineReview
         ? `<details class="claim-check"><summary>Review notes and open questions</summary>
-            <p>Claim verdict: ${escapeText( claim.verdict.replaceAll( '_', ' ' ) )}.</p>
+            <p>${claim.extractionStatus === 'derived_example' ? 'The numerical check covers only the atlas example.' : claim.verdict === 'unreviewed' ? 'The atlas has no final verdict for this result.' : 'Claim verdict: ' + escapeText( claim.verdict.replaceAll( '_', ' ' ) ) + '.'}</p>
             ${claim.reviewNotes?.length ? richList( claim.reviewNotes ) : ''}
         </details>`
         : `<button type="button" data-result-review="${escapeText( claim.id )}">View review and evidence</button>`;
@@ -170,8 +175,15 @@ export function orderedClaims( data, paperId ) {
         .sort( ( a, b ) => ( b.priority === 'core' ) - ( a.priority === 'core' ) );
 }
 
-export function sourceResult( claim ) {
-    return `<article class="source-result" id="reader-focus-result-${escapeText( claim.id )}">
+// Version 0.1 used the result type to choose a matrix.
+export function claimSection( claim ) {
+    return (
+        claim.section ?? ( [ 'numerical', 'demo' ].includes( claim.claimKind ) ? 'numerical' : 'theory' )
+    );
+}
+
+export function sourceResult( claim, prefix = '' ) {
+    return `<article class="source-result" id="${escapeText( prefix )}reader-focus-result-${escapeText( claim.id )}">
         <header class="source-result-heading">
             <span class="result-number">${claimNumber( claim )}</span>
             <h3>${rich( claim.title )}</h3>
@@ -249,6 +261,12 @@ function evidenceSummary( evidence ) {
     </div>`;
 }
 
+const assessmentLabels = { pass: 'Likely sound', fail: 'Concern', inconclusive: 'Inconclusive' };
+
+export function reviewOutcome( review ) {
+    return review.purpose === 'correctness' ? assessmentLabels[ review.result ] : review.result;
+}
+
 export function readingReviews( data, claimIds ) {
     const papers = new Map( ( data.papers || [] ).map( ( paper ) => [ paper.id, paper ] ) );
     return ( data.reviews || [] )
@@ -268,7 +286,7 @@ function paperEvidence( claims, data ) {
             reviews
                 .map(
                     ( review ) =>
-                        `<details><summary>${claimNumber( byId.get( review.claimId ) )} · ${escapeText( review.result )}</summary>
+                        `<details><summary>${claimNumber( byId.get( review.claimId ) )} · ${escapeText( reviewOutcome( review ) )}</summary>
                 <p>${escapeText( review.reviewer )}</p><p>${rich( review.notes )}</p><p>${rich( review.scope )}</p>
             </details>`,
                 )
