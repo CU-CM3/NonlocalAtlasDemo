@@ -78,6 +78,17 @@ const publicFields = {
         'notes',
         'evidenceIds',
     ],
+    corrections: [
+        'id',
+        'visibility',
+        'reviewId',
+        'statement',
+        'assumptions',
+        'reasoning',
+        'locator',
+        'check',
+        'result',
+    ],
     evidence: [
         'id',
         'visibility',
@@ -430,6 +441,24 @@ function validateReview( review, lookup ) {
     } );
 }
 
+function validateCorrections( corrections, lookup ) {
+    const published = new Set();
+    for ( const fix of corrections ) {
+        const review = lookup( fix.reviewId, 'reviews' );
+        assertValid(
+            review.purpose === 'correctness' && review.result !== 'pass',
+            fix.id + ': correction needs a concern or inconclusive assessment',
+        );
+        expectTextFields( fix, [ 'statement', 'reasoning', 'locator', 'check' ] );
+        assertValid( isTextList( fix.assumptions ), fix.id + ': invalid correction assumptions' );
+        expectChoice( fix.result, [ 'pass', 'fail', 'inconclusive' ], fix.id );
+        if ( fix.visibility === 'public' ) {
+            assertValid( !published.has( review.id ), fix.id + ': duplicate public correction' );
+            published.add( review.id );
+        }
+    }
+}
+
 function validateVerdict( claim, reviews, passedEvidence ) {
     if ( [ 'supported', 'conditional' ].includes( claim.verdict ) )
         assertValid(
@@ -624,6 +653,7 @@ export function validate( data ) {
     for ( const claim of data.claims ) validateClaim( claim, lookup, data.schemaVersion );
     for ( const evidence of data.evidence ) validateEvidence( evidence, lookup );
     for ( const review of data.reviews ) validateReview( review, lookup );
+    validateCorrections( data.corrections, lookup );
 
     const reviews = groupByClaim( data.reviews );
     const passed = groupByClaim( data.evidence.filter( ( record ) => record.status === 'passed' ) );
@@ -722,6 +752,8 @@ function selectConnectedPapers( data ) {
     data.claims = data.claims.filter( ( claim ) => neighbors.has( claim.paperId ) );
     const claims = new Set( data.claims.map( ( claim ) => claim.id ) );
     data.reviews = data.reviews.filter( ( review ) => claims.has( review.claimId ) );
+    const reviews = new Set( data.reviews.map( ( review ) => review.id ) );
+    data.corrections = data.corrections.filter( ( fix ) => reviews.has( fix.reviewId ) );
     data.evidence = data.evidence.filter( ( item ) => claims.has( item.claimId ) );
     const endpoints = new Set( [ ...neighbors.keys(), ...claims ] );
     data.edges = data.edges.filter( ( e ) => endpoints.has( e.from ) && endpoints.has( e.to ) );

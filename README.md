@@ -21,6 +21,8 @@ Give a theorem and its experiment separate IDs, statements, assumptions, and sco
 
 Use the versioned result ID in `reviews[].claimId`, `evidence[].claimId`, and link sources. When a statement changes materially, give the revision a new ID and version. Keep earlier reviews with the version they checked. The page derives confidence from these records.
 
+Keep proposed atlas corrections in `corrections`. Give each proposal a unique versioned `id` and link `reviewId` to the original concern or inconclusive AI assessment. Include the revised `statement`, changed `assumptions`, `reasoning`, source `locator`, and a separate AI `check` with its `result`. Only one public correction per review is allowed. Only a passing check can change the square to light green. The original claim, review, and verdict stay intact.
+
 ### Paper and group links
 
 - Record a citation once in `edges` with `kind: "cites"`. Set `from` to the citing paper and `to` to the cited paper. The page derives incoming and outgoing counts from the published graph. It reads each endpoint's description from its paper record.
@@ -33,7 +35,7 @@ A citation in either direction counts once per neighbor when a primary bibliogra
 
 Select a paper, a connection, or a group count on a line to open its page. **Paper map** restores the diagram. Browser Back returns to the previous page. Each page has a shareable address, such as `#paper/N3` or `#link/N3-cites-N2`.
 
-Select a numbered square to read the result, assumptions, and evidence. White indicates no correctness check. Dashed gray indicates an inconclusive assessment. Red and green indicate concerns and support. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. Each check applies only to its claim version.
+Select a numbered square to read the result, assumptions, and evidence. White indicates no correctness check. Dashed gray indicates an inconclusive assessment. Red flags a concern. Dark green means the original result is possibly correct. Light green means the proposed correction is possibly correct under the revised assumptions. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. Each check applies only to its claim version.
 
 The five core papers include provisional AI assessments of the recorded results. Each uses `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record.
 

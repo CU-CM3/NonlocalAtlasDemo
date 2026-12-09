@@ -10952,6 +10952,283 @@
       "evidenceIds": []
     }
   ],
+  "corrections": [
+    {
+      "id": "correction-C2-P5.6@1",
+      "visibility": "public",
+      "reviewId": "assessment-C2-P5.6@1",
+      "statement": "With symmetric truncation, \\(d_j=-d_j^*\\) is bounded uniformly from \\(H^1(\\mathbb R^n)\\) to \\(L^2(\\mathbb R^n)\\). For every \\(u\\in H^1\\), \\(d_ju\\to\\partial_ju\\) and \\(d_j^*u\\to-\\partial_ju\\) strongly in \\(L^2\\) as \\(\\epsilon\\to0\\). Under (5.13c), both operators also map \\(H^t\\) boundedly to \\(H^{t-s}\\) for each fixed \\(\\epsilon\\) and \\(t\\ge0\\).",
+      "assumptions": [
+        "For fixed \\(\\epsilon\\), integrate over \\(\\rho<|z|<\\epsilon\\) in (5.10) and take the limit in the target Sobolev space as \\(\\rho\\downarrow0\\)."
+      ],
+      "reasoning": "Oddness cancels the constant term on each annulus. The limiting multiplier is \\(m_j(\\xi)=i\\int_{B_\\epsilon}\\sin(z\\cdot\\xi)z_j\\varphi_\\epsilon(|z|)\\,dz\\). The bound \\(|\\sin a|\\le |a|^s\\) for \\(0<s\\le1\\), or \\(|\\sin a|\\le1\\) for \\(s=0\\), controls the discarded ball by its vanishing \\((1+s)\\)-moment times \\((1+|\\xi|^2)^{s/2}\\). Radial normalization gives \\(\\int z_jz_k\\varphi_\\epsilon\\,dz=\\delta_{jk}\\), so \\(|m_j|\\le n|\\xi|\\) and \\(|m_j-i\\xi_j|\\le n\\epsilon^2|\\xi|^3/6\\) by the sine remainder. Plancherel and dominated convergence with majorant \\((n+1)^2|\\xi|^2|\\widehat u|^2\\) give the strong limits.",
+      "locator": "2011 preprint, manuscript pp. 24–27 (PDF pp. 26–29), (5.8)–(5.11) and Proposition 5.6, (5.13a–c).",
+      "check": "On each annulus the two components sum to zero. After cancellation, the omitted inner ball contributes at most \\(\\int_{|z|<\\rho}|z|^{1+s}\\varphi_\\epsilon\\,dz\\) to the \\(H^t\\)-to-\\(H^{t-s}\\) operator norm. This tends to zero even for the singular example with \\(s=1\\). The normalized second moment gives the multiplier limit \\(i\\xi_j\\) and the uniform bound \\(n|\\xi|\\), sufficient for strong convergence on \\(H^1\\).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C2-C5.4@1",
+      "visibility": "public",
+      "reviewId": "assessment-C2-C5.4@1",
+      "statement": "With symmetric truncation, all six weighted operators map \\(H^t\\) boundedly to \\(H^{t-s}\\) componentwise under (5.13c) for fixed \\(\\epsilon\\). For \\(H^1\\) inputs, \\(\\mathcal D_\\omega v\\to\\nabla\\cdot v\\), \\(\\mathcal G_\\omega u\\to\\nabla u\\), \\(\\mathcal D_\\omega^*u\\to-\\nabla u\\) and \\(\\mathcal G_\\omega^*v\\to-\\nabla\\cdot v\\) strongly in \\(L^2\\). In three dimensions both \\(\\mathcal C_\\omega v\\) and \\(\\mathcal C_\\omega^*v\\) converge to \\(\\nabla\\times v\\) in \\(L^2\\).",
+      "assumptions": [
+        "For fixed \\(\\epsilon\\), integrate over \\(\\rho<|z|<\\epsilon\\) in (5.10) and take the limit in the target Sobolev space as \\(\\rho\\downarrow0\\)."
+      ],
+      "reasoning": "Each annulus cancels the odd constant term, so \\(d_j^*=-d_j\\). Each operator is a finite sum of these components. Transposition of the skew cross-product matrix cancels the adjoint minus sign for curl. The component bounds and limits of the symmetrically truncated Proposition 5.6 therefore carry over by the triangle inequality.",
+      "locator": "2011 preprint, manuscript pp. 24–28 (PDF pp. 26–30), (5.10)–(5.14), especially Corollary 5.4.",
+      "check": "Equations (3.1c) and (3.4c) put the kernel on the left of the cross product. After annular cancellation both curl operators have first component \\(d_2v_3-d_3v_2\\), with cyclic permutations for the others. The divergence and gradient adjoints each retain a minus sign. The six limits follow from the repaired component estimates.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C2-L5.2@1",
+      "visibility": "public",
+      "reviewId": "assessment-C2-L5.2@1",
+      "statement": "With symmetric truncation and fixed transformed fields \\(Lu,Lv\\) in the stated \\(H^1\\) spaces, \\(\\mathcal D_\\omega(Lv)\\to\\nabla\\cdot(Lv)\\), \\(\\mathcal D_\\omega^*(Lu)\\to-\\nabla(Lu)\\), \\(\\mathcal G_\\omega(Lu)\\to\\nabla(Lu)\\) and \\(\\mathcal G_\\omega^*(Lv)\\to-\\nabla\\cdot(Lv)\\) in \\(L^2\\). In three dimensions both weighted curl operators on \\(Lv\\) converge to \\(\\nabla\\times(Lv)\\) in \\(L^2\\).",
+      "assumptions": [
+        "Define each component in (5.10) by integrating over \\(\\rho<|z|<\\epsilon\\) and taking the \\(L^2\\) limit as \\(\\rho\\downarrow0\\) for fixed \\(\\epsilon\\)."
+      ],
+      "reasoning": "The symmetric truncation cancels the odd term before the kernel singularity is approached. Apply the resulting Corollary 5.4 directly to \\(Lu\\) and \\(Lv\\). This argument never passes \\(L\\) through a limit, so the stated commutation assumption can be dropped for (5.16) itself.",
+      "locator": "2011 preprint, manuscript pp. 24–28 (PDF pp. 26–30), (5.10), (5.14) and Lemma 5.2, (5.16).",
+      "check": "For fixed \\(Lu,Lv\\) in the stated \\(H^1\\) spaces, the repaired component estimates apply directly to these fields. No continuity of \\(L\\) or interchange of \\(L\\) with a limit is needed. This reasoning does not extend automatically to fields that vary with the horizon.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C2-P7.1@1",
+      "visibility": "public",
+      "reviewId": "assessment-C2-P7.1@1",
+      "statement": "Under (7.4), inclusion–exclusion in both arguments and zero interaction with the empty set, \\(I(A,B;q)+I(B,A;q)=0\\) for all regions \\(A,B\\), including overlapping regions.",
+      "assumptions": [
+        "For every region \\(E\\) and fixed \\(q\\), require \\(I(\\varnothing,E;q)=I(E,\\varnothing;q)=0\\).",
+        "Use a family of regions closed under finite unions, intersections and differences, as for the subsets of \\(\\mathbb R^n\\) in (7.5)."
+      ],
+      "reasoning": "Zero interaction with the empty set reduces (7.5) to disjoint additivity (7.8), the premise printed in the proposition heading. For disjoint \\(A,B\\), expand \\(I(A\\cup B,A\\cup B;q)=0\\) in both arguments. The diagonal terms vanish by (7.4), leaving the two opposite fluxes. For overlapping sets, partition the union into \\(A\\setminus B\\), \\(B\\setminus A\\) and \\(A\\cap B\\). The cross terms cancel in pairs and the common part has zero self-interaction.",
+      "locator": "2011 preprint, manuscript pp. 33–34 (PDF pp. 35–36), (7.4)–(7.8), especially the disjoint case after (7.7).",
+      "check": "The empty-set condition gives disjoint additivity in both slots. For disjoint sets the diagonal identity on their union cancels the two cross terms. Splitting overlapping sets into their common part and two disjoint remainders reduces every term to this cancellation or a zero diagonal. The printed heading already assumes (7.8). The repair justifies deriving it from (7.5).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C2-P7.2@1",
+      "visibility": "public",
+      "reviewId": "assessment-C2-P7.2@1",
+      "statement": "For disjoint \\(A,B\\) and any \\(C\\), inclusion–exclusion and zero interaction with the empty set give \\(I(A\\cup B,C;q)=I(A,C;q)+I(B,C;q)\\) and \\(I(C,A\\cup B;q)=I(C,A;q)+I(C,B;q)\\).",
+      "assumptions": [
+        "For every region \\(E\\) and fixed \\(q\\), require \\(I(\\varnothing,E;q)=I(E,\\varnothing;q)=0\\)."
+      ],
+      "reasoning": "In (7.5), substitute \\(A\\cap B=\\varnothing\\). The two correction terms are \\(I(\\varnothing,C;q)\\) and \\(I(C,\\varnothing;q)\\), so the added condition removes both. Conversely, taking \\(A=B=\\varnothing\\) in (7.8) forces both terms to vanish.",
+      "locator": "2011 preprint, manuscript pp. 33–34 (PDF pp. 35–36), inclusion–exclusion (7.5) and Proposition 7.2, (7.8).",
+      "check": "For disjoint sets the two corrections in (7.5) are precisely \\(I(\\varnothing,C;q)\\) and \\(I(C,\\varnothing;q)\\). Setting both to zero is sufficient and also necessary, as taking both disjoint sets empty in (7.8) shows. The diagonal identity alone does not remove these corrections.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N2-theorem-2-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-N2-theorem-2-5@1",
+      "statement": "With compactness along all diverging real parameter sequences, the continuous solutions of (2.7) satisfy \\(\\|u_\\sigma-u_\\infty\\|_{T_0}\\to0\\) as \\(\\sigma\\to\\infty\\). The printed compactness condition tests only integer indices.",
+      "assumptions": [
+        "Strengthen Assumption 2.1(ii) to every sequence \\(\\sigma_n\\to\\infty\\). If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\)."
+      ],
+      "reasoning": "Testing with the solution gives \\(\\|u_\\sigma\\|_{T_\\sigma}\\le\\|f\\|_{T_0}/(C_1M_1)\\). From any diverging sequence extract \\(u_{\\sigma_n}\\to u\\) in \\(T_0\\) with \\(u\\in T_\\infty\\). For \\(v\\in T_*\\), symmetry gives \\((f,v)_{T_0}=(u_{\\sigma_n},A_\\infty v)_{T_0}+\\langle(A_{\\sigma_n}-A_\\infty)v,u_{\\sigma_n}\\rangle\\). The last term vanishes by (2.4) and the energy bound. The first tends to \\(a_\\infty(u,v)\\) since \\(A_\\infty v\\in T_0\\). Density and coercivity identify every such limit as \\(u_\\infty\\), proving convergence.",
+      "locator": "Printed pp. 1643–1645, Assumptions 2.1(ii) and 2.3, equation (2.7) and Theorem 2.5.",
+      "check": "Testing (2.7) bounds the energy norm by \\(\\|f\\|_{T_0}/(C_1M_1)\\). The stronger compactness hypothesis covers half-integer parameters as well as integers. In (2.4), the dual norm multiplies this bounded energy norm, while \\(A_\\infty v\\in T_0\\) pairs with the strong limit. Density and uniqueness identify all subsequential limits.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N2-theorem-2-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-N2-theorem-2-7@1",
+      "statement": "Fix \\(h>0\\). Supplement (2.11) with a condition on limits of vectors from the varying spaces. With this condition and compactness along every diverging sequence, the Galerkin solutions satisfy \\(\\|u_{\\sigma,h}-u_{\\infty,h}\\|_{T_0}\\to0\\) as \\(\\sigma\\to\\infty\\).",
+      "assumptions": [
+        "Strengthen Assumption 2.1(ii) to every sequence \\(\\sigma_n\\to\\infty\\). If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\).",
+        "If \\(\\sigma_n\\to\\infty\\), \\(w_n\\in W_{\\sigma_n,h}\\) have bounded \\(T_{\\sigma_n}\\) norms and \\(w_n\\to w\\) in \\(T_0\\), require \\(w\\in W_{\\infty,h}\\). For example, this holds if \\(W_{\\sigma,h}=D_h\\cap T_\\sigma\\) for all \\(\\sigma\\), with \\(D_h\\) closed in \\(T_0\\)."
+      ],
+      "reasoning": "Testing (2.8) with the discrete solution gives the uniform energy bound \\(\\|f\\|_{T_0}/(C_1M_1)\\). Every diverging sequence therefore has a subsequence converging in \\(T_0\\) to some \\(w\\in W_{\\infty,h}\\). By (2.11), both \\(w\\) and every fixed \\(v_h\\in W_{\\infty,h}\\) belong to each \\(W_{\\sigma,h}\\). The differences \\(u_{\\sigma,h}-w\\) are bounded in \\(T_\\sigma\\) by Assumption 2.1(i) and tend to zero in \\(T_0\\) along this subsequence. Apply (2.13) to the differences and (2.12) to \\(w,v_h\\) to obtain \\(a_\\infty(w,v_h)=(f,v_h)_{T_0}\\). Uniqueness fixes every limit as \\(u_{\\infty,h}\\).",
+      "locator": "Printed pp. 1643–1644 and 1646–1647, Assumption 2.1(ii), Theorem 2.7 and equations (2.11)–(2.14).",
+      "check": "The new limit condition puts each cluster point \\(w\\) in \\(W_{\\infty,h}\\), excluding the varying-space counterexample. Equation (2.11) then makes the difference with \\(w\\) admissible. Its bounded energy and vanishing pivot norm allow (2.13), and (2.12) gives the limiting Galerkin equation. If needed, extend the differences by zero off a strictly increasing subsequence.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N2-theorem-2-9@1",
+      "visibility": "public",
+      "reviewId": "assessment-N2-theorem-2-9@1",
+      "statement": "Require compactness and approximation along each prescribed joint path. For every \\(\\sigma_n\\to\\infty\\) and \\(h_n\\to0\\), the Galerkin solutions then satisfy \\(\\|u_{\\sigma_n,h_n}-u_\\infty\\|_{T_0}\\to0\\). No relation between the two rates is needed.",
+      "assumptions": [
+        "Strengthen Assumption 2.1(ii) to every sequence \\(\\sigma_n\\to\\infty\\). If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\).",
+        "For every prescribed joint path and every \\(v\\in T_*\\), require \\(v_n\\in W_{\\sigma_n,h_n}\\) with \\(\\|v_n-v\\|_{T_{\\sigma_n}}\\to0\\). The stronger \\(T_\\infty\\) approximation in (2.6) suffices if it holds along every such path."
+      ],
+      "reasoning": "The bound (2.15) yields a subsequence \\(u_n=u_{\\sigma_n,h_n}\\to u\\) in \\(T_0\\), with \\(u\\in T_\\infty\\). For \\(v\\in T_*\\), test with its approximant \\(v_n\\). Boundedness of the forms and the uniform pivot embedding give \\(a_{\\sigma_n}(u_n,v)-(f,v)_{T_0}\\to0\\). By symmetry this form equals \\((u_n,A_\\infty v)_{T_0}+\\langle(A_{\\sigma_n}-A_\\infty)v,u_n\\rangle\\), which tends to \\(a_\\infty(u,v)\\) by (2.4). This uses no value of \\(a_\\infty\\) on a possibly nonconforming \\(u_n\\). Density and uniqueness give \\(u=u_\\infty\\) for every convergent subsequence.",
+      "locator": "Printed pp. 1643–1644 and 1647–1648, Assumptions 2.1(ii) and 2.4(ii), Theorem 2.9 and equations (2.15)–(2.16).",
+      "check": "Along the specified path, the test replacement costs at most \\((C_2\\|u_n\\|_{T_{\\sigma_n}}+\\|f\\|_{T_0}/M_1)\\|v_n-v\\|_{T_{\\sigma_n}}\\), which tends to zero. Compactness on that same path and (2.4) identify the limit using only tests in \\(T_*\\). The proof never evaluates \\(a_\\infty\\) on a varying-space trial function.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N2-theorem-3-12@1",
+      "visibility": "public",
+      "reviewId": "assessment-N2-theorem-3-12@1",
+      "statement": "On a fixed mesh, keep the ambient polynomial space fixed as in the construction before (3.9). Even when it allows jumps, \\(\\|u_{\\delta,h}-u_{0,h}\\|_{L^2(\\Omega)}\\to0\\) as \\(\\delta\\downarrow0\\), where the local Galerkin space is \\(V_{0,h}=D_h\\cap H_0^1(\\Omega)\\). Inclusion of continuous linear elements alone does not fix this limit space.",
+      "assumptions": [
+        "Take \\(\\Omega\\) to be a bounded Lipschitz polyhedral domain. Then an \\(H^1(\\mathbb R^d)\\) function that vanishes almost everywhere outside \\(\\Omega\\) restricts to \\(H_0^1(\\Omega)\\).",
+        "Use one finite-dimensional space \\(D_h\\subset L^2(\\Omega)\\) of elementwise polynomials, extended by zero, with the same degrees and constraints for every horizon. Set \\(V_{\\delta,h}=D_h\\cap S_\\delta\\) for \\(0<\\delta\\le1\\).",
+        "Use the bilinear local form \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\,dx\\) defined by the \\(S_0\\) inner product on p. 1649."
+      ],
+      "reasoning": "Testing (3.10) with its solution and using Lemma 3.2 gives a finite uniform energy bound. Lemma 3.3 gives a subsequence converging in \\(L^2\\) to \\(u\\in H_0^1(\\Omega)\\). Closedness of \\(D_h\\) gives \\(u\\in V_{0,h}\\). For \\(\\phi\\in C_c^\\infty(\\Omega)\\) and small \\(\\delta\\), every contributing bond has both endpoints in \\(\\Omega\\). Symmetry and Lemma 3.5 give \\(b_\\delta(u_{\\delta,h},\\phi)=(u_{\\delta,h},L_\\delta\\phi)\\to(u,-\\Delta\\phi)\\). The zero-extension translation estimate and (3.3) give \\(\\|v\\|_{S_\\delta}\\le\\sqrt d\\|\\nabla v\\|_2\\) for \\(v\\in H_0^1\\). The uniform bound and density extend the limit to every such \\(v\\). In particular, \\(V_{0,h}\\subset V_{\\delta,h}\\) for every horizon. Thus (3.10) identifies the unique limit \\(u_{0,h}\\).",
+      "locator": "Printed pp. 1648–1652 and 1654–1655, (3.3), the local inner product on p. 1649, (3.7)–(3.10), Lemmas 3.2, 3.3 and 3.5, and Theorem 3.12.",
+      "check": "The common ambient space excludes the alternating-degree example. The translation estimate controls test approximation uniformly, and compactly supported tests avoid the boundary convention in (3.2). The corrected argument gives the fixed-space limit on a Lipschitz polyhedron.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N2-theorem-4-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-N2-theorem-4-5@1",
+      "statement": "For the full-neighborhood form specified here, with the second moment \\(d\\) in (3.3), the Galerkin displacements converge in \\(L^2(\\Omega;\\mathbb R^d)\\) along every path \\(\\delta,h\\to0\\) to the zero-trace weak solution of \\(-\\operatorname{div}(2\\mu E(u)+\\lambda\\,\\operatorname{div}(u)I)=\\mathbf f\\). Here \\(E(u)=(\\nabla u+\\nabla u^T)/2\\), \\(\\mu=\\alpha/(d+2)\\) and \\(\\lambda=k-2\\alpha/[d(d+2)]\\).",
+      "assumptions": [
+        "Take \\(\\Omega\\) to be a bounded Lipschitz polyhedral domain. Then an \\(H^1(\\mathbb R^d)\\) function that vanishes almost everywhere outside \\(\\Omega\\) restricts to \\(H_0^1(\\Omega)\\).",
+        "In (4.1), \\(m\\) and \\(D_\\omega^*\\), integrate each neighbor variable over \\(B_\\delta(x)\\) using zero exterior values. Keep the outer integral over \\(\\Omega\\). Thus \\(m=d\\), and bonds crossing the boundary contribute to the energy.",
+        "Take \\(k,\\alpha\\) bounded above and bounded away from zero. Require the continuous linear subspaces to approximate every \\(H_0^1\\) test in \\(H^1\\) along each joint path."
+      ],
+      "reasoning": "Set \\(e=z/|z|\\), \\(d\\rho=|z|^2\\gamma(|z|)\\,dz\\) on \\(B_1\\), \\(q_\\delta w=(w(x+\\delta z)-w(x))\\cdot e/(\\delta|z|)\\) and \\(D=\\int q_\\delta w\\,d\\rho\\). Since \\(\\int d\\rho=d\\), the energy density is \\(\\alpha\\int|q_\\delta w-D/d|^2d\\rho+kD^2\\). This controls \\(\\int|q_\\delta w|^2d\\rho\\) uniformly. Testing with the solution and using Lemmas 4.1 and 4.4 yields bounded quotients and a subsequence converging in \\(L^2\\) to \\(u\\in H_0^1\\). Moving the difference onto smooth interior tests identifies the weak quotient limit as \\(e^TE(u)e\\). For the approximating tests the quotients converge strongly by the translation bound \\(\\|q_\\delta v\\|_{L^2(dx\\,d\\rho)}\\le\\sqrt d\\|\\nabla v\\|_2\\) and smooth density. Radial symmetry gives \\(\\int e^TEe\\,d\\rho=\\operatorname{tr}E\\) and \\(\\int(e^TEe)^2d\\rho=((\\operatorname{tr}E)^2+2|E|^2)/(d+2)\\). Polarization in (4.5) gives the stated stress, including for variable coefficients. The local energy is \\(2\\mu|E-(\\operatorname{tr}E)I/d|^2+k(\\operatorname{tr}E)^2\\). Korn’s inequality implies uniqueness and hence full convergence.",
+      "locator": "Printed pp. 1648–1649 and 1657–1659, normalization (3.3), equation (4.1), Lemmas 4.1–4.4 and Theorem 4.5.",
+      "check": "The mass \\(d\\) gives the fourth angular moment coefficient \\(1/(d+2)\\). Subtracting the mean bond strain changes the trace coefficient by \\(-\\alpha/d\\). This yields exactly the proposed Lamé coefficients and the symmetric stress divergence for variable material functions. The full-neighborhood convention is an explicit change to (4.1).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N3-l3-8@1",
+      "visibility": "public",
+      "reviewId": "assessment-N3-l3-8@1",
+      "statement": "The interior estimate \\(T_\\delta(x)=O(\\delta^2)\\) holds for \\(\\delta\\le x<1\\). For \\(0<x<\\delta\\), replace the boundary polynomial in Lemma 3.8 by \\[T_\\delta(x)=u_0'''(0)\\int_x^\\delta (x^2s-2xs^2+5s^3/6)\\rho_\\delta(s)\\,ds+O(\\delta^2).\\] The remainder is uniform in \\(x\\).",
+      "assumptions": [
+        "Use (24)–(26) with \\(0<\\delta<1/2\\). Assume that \\(u_0\\) has a bounded \\(C^4\\) extension across zero and extends by zero with the same regularity past one. Use symmetric truncation at the kernel singularity if needed."
+      ],
+      "reasoning": "On the full symmetric interval the second moment gives the local operator. The fourth moment is at most \\(\\delta^2\\), so the error is \\(O(\\delta^2)\\). Near zero, remove the missing interactions by subtracting \\(2[u_0(x-s)-u_0(x)]\\) in the integrand for \\(x<s<\\delta\\). In the load correction (25), put \\(y=s-x\\) and use \\(f=-u_0''\\). The linear term vanishes by \\(u_0'(0)=0\\). The coefficients of \\(u_0''(0)\\) are \\(2xs-s^2\\) and \\(s^2-2xs\\), which cancel. The coefficients of \\(u_0'''(0)\\) are \\(x^2s-xs^2+s^3/3\\) and \\(s^3/2-xs^2\\). Adding them gives the stated polynomial. Both remaining integrands are \\(O(s^4)\\) since \\(x\\le s\\).",
+      "locator": "Published version (2017), pp. 289–291, (24)–(27) and Lemma 3.8.",
+      "check": "For \\(u_0=x^3/6\\) near zero, kernel (27) and \\(x=\\delta/4\\), direct integration of (24)–(25) gives \\(447\\delta/4096\\). The corrected expression gives the same value. The difference from the printed formula is \\(\\int_x^\\delta s(s-2x)^2\\rho_\\delta(s)\\,ds=117\\delta/2048\\).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S02-theorem-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-S02-theorem-4@1",
+      "statement": "With the added initial regularity, the Fourier solution \\(u=u_N^0\\) of (3.7) satisfies all three estimates in (3.8)–(3.9). For \\(0\\le t\\le T\\), \\[\\|u(t)\\|_2^2\\le2\\pi,\\qquad \\|u(t)\\|_\\infty\\le C,\\qquad \\int_0^T\\|\\partial_x^4u(t)\\|_2\\,dt\\le C.\\] The constants are independent of \\(N\\).",
+      "assumptions": [
+        "Take real periodic data \\(u_{\\mathrm{init}}\\in H^3_{\\mathrm{per}}(-\\pi,\\pi)\\) with \\(|u_{\\mathrm{init}}|\\le1\\). This is a sufficient regularity condition. It need not be minimal."
+      ],
+      "reasoning": "Each test lies in the Fourier space, so the orthogonal projection drops out of the pairing. Testing with \\(u\\) gives \\(y'\\le2y-y^2/\\pi\\) for \\(y=\\|u\\|_2^2\\), and \\(y(0)\\le2\\pi\\). Testing with \\(-u''\\) gives \\(\\tfrac12(\\|u'\\|_2^2)'+\\epsilon^2\\|u''\\|_2^2\\le\\|u'\\|_2^2\\), where the outer derivative is in time. Grönwall’s inequality and the one-dimensional Sobolev embedding bound \\(\\sup_t\\|u\\|_\\infty\\) and \\(\\int_0^T\\|u''\\|_2^2dt\\). Periodic integration by parts gives \\(\\int(u')^4=-3\\int u(u')^2u''\\), hence \\(\\|u'\\|_4^2\\le3\\|u\\|_\\infty\\|u''\\|_2\\). It follows that \\(\\|(u-u^3)''\\|_2\\le C\\|u''\\|_2\\). Testing with \\(-\\partial_x^6u\\) and integrating twice in the reaction term gives \\[\\tfrac12\\partial_t\\|u'''\\|_2^2+\\epsilon^2\\|u''''\\|_2^2\\le C\\|u''\\|_2\\|u''''\\|_2.\\] Absorb half of the dissipation by Young’s inequality and integrate in time. Cauchy–Schwarz in time now gives (3.9).",
+      "locator": "Printed pp. 1907–1908, Fourier system (3.7) and Theorem 4, (3.8)–(3.9).",
+      "check": "The initial projection does not increase the \\(H^3\\) norm. Thus the integrated estimate uses only the fixed initial norm, \\(\\epsilon\\) and \\(T\\), with no inverse power of the grid spacing. The dyadic counterexample has divergent \\(H^3\\) norm since its squared third derivative contributes a multiple of \\(2^{4j}\\) at frequency \\(2^j\\).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-T4.1@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-T4.1@1",
+      "statement": "For the sampled operator in (27), \\(\\lvert r_\\Omega^h(-\\mathcal L_\\delta^S u)\\rvert_h\\ge c\\|u\\|_{L^2(\\mathbb R^d)}\\) for every trial field \\(u\\). The constant can depend on \\(H_0\\) and the fixed parameters. It is uniform in \\(H\\) and \\(\\delta\\) without a fixed ratio.",
+      "assumptions": [
+        "Fix a finite upper bound \\(H_0\\) and take \\(0<H=h_{\\max}\\le H_0\\).",
+        "Use the full lattice for the intermediate dilatation in (27). Set displacement coefficients outside \\(\\Omega\\) to zero.",
+        "Define (1) by symmetric principal value. Replace the displacement difference in the bond integral by \\([u(x+s)+u(x-s)-2u(x)]/2\\)."
+      ],
+      "reasoning": "The paired difference is \\(O(|s|^2)\\) for locally \\(C^2\\) fields, so (3) makes the paired integral absolutely convergent. Write \\(u=i^ha\\) and \\(D_h=r^h\\mathcal D_\\delta i^h\\). Odd kernels and even splines give \\(r^h\\mathcal G_\\delta i^h=-D_h^*\\). Thus the sampled dilatation contributes a nonnegative multiple of \\(\\|D_ha\\|_2^2\\). On \\([-\\pi,\\pi]^d\\), the sampled negative bond symbol sums the continuous bond matrices at \\((\\theta+2\\pi k)\\oslash h\\) with nonnegative cubic spline Fourier weights. The principal weight is at least \\((2/\\pi)^{4d}\\). The series converges since the matrices grow at most quadratically and each spline factor decays as the fourth power. By (34)–(35) the principal term dominates \\(c\\min(|\\theta|^2/H^2,\\delta^{-2})I\\). Taylor expansion gives the small-frequency bound. On a fixed annulus of positive kernel density, the cosine integral gives strict positivity away from zero and tends to zero in its oscillatory part at infinity. At most \\(CH^{-d}\\) coefficients are nonzero, so \\(\\|\\widehat a\\|_\\infty^2\\le CH^{-d}\\|a\\|_2^2\\). A ball of radius \\(\\eta H\\) contains at most half the Fourier mass for fixed small \\(\\eta\\). Parseval now gives energy at least \\(c\\|a\\|_2^2\\). Pairing with \\(a\\) uses only interior residuals. Cauchy–Schwarz and \\(\\lvert b\\rvert_h\\asymp(\\prod_jh_j)^{1/2}\\|b\\|_2\\) finish the estimate. This norm comparison follows from the same principal spline weight and the bounded sum of squared weights.",
+      "locator": "Theorem 4.1, pp. 12 and 16. Operator (27), pp. 11–12. Norm (29), p. 12. Bond multipliers (34)–(35), pp. 13–14. Spline transform in Appendix A.2, pp. 36–37. Bond integral (1), p. 4, and second moment (3), p. 5.",
+      "check": "The principal spline weight and positive bond symbol control frequencies outside a ball of radius \\(\\eta H\\). The upper bound on \\(H\\) gives the required coefficient count. The full-lattice adjoint identity treats the sampled dilatation exactly.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-L4.7@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-L4.7@1",
+      "statement": "For the interior samples, \\(\\lvert r_\\Omega^h(\\mathcal L_\\delta^S\\Pi^h u-\\mathcal L_\\delta^S u)\\rvert_h\\le CH^2\\lvert u^{(4)}\\rvert_\\infty\\). The first operator projects the dilatation as in (27). The second is the continuum operator (8).",
+      "assumptions": [
+        "Take \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) with bounded fourth derivatives.",
+        "Fix a finite upper bound \\(H_0\\) and take \\(0<H=h_{\\max}\\le H_0\\).",
+        "Use only the samples in \\(\\Omega\\). Extend the residual sequence by zero in the norm (29).",
+        "Define (1) by symmetric principal value. Replace the displacement difference in the bond integral by \\([u(x+s)+u(x-s)-2u(x)]/2\\)."
+      ],
+      "reasoning": "The paired difference is \\(O(|s|^2)\\) for locally \\(C^2\\) fields, so (3) makes the paired integral absolutely convergent. Set \\(E=\\Pi^hu-u\\). Lemma 4.6 bounds \\(\\|\\nabla^2 E\\|_\\infty\\) by \\(CH^2\\lvert u^{(4)}\\rvert_\\infty\\). Symmetric second differences and (3) give this bound for the bond error. In (45), \\(\\Pi^h\\mathcal D_\\delta E\\) has the same gradient bound because \\(\\Pi^h\\) preserves Lipschitz bounds up to a fixed factor. This follows by subtracting a constant before differentiating the local spline sum. For \\((\\Pi^h-I)\\mathcal D_\\delta u\\), use the first-derivative spline estimate, obtained by Taylor expansion through degree two and exact differentiation of the spline approximation of quadratics, and \\(\\|\\nabla^3\\mathcal D_\\delta u\\|_\\infty\\le C\\lvert u^{(4)}\\rvert_\\infty\\) from (3) and (5). Equation (7) controls the remaining gradient operator by the Lipschitz bound. The splines form a nonnegative partition of unity. Their interior sum has support in a fixed bounded box, so (29) costs only a fixed factor.",
+      "locator": "Lemma 4.7, pp. 16–19. Equations (3), (5) and (7), p. 5. Norm (29), p. 12. Lemma 4.6, p. 16. Equations (44)–(50), pp. 17–19. Bond integral (1), p. 4, and second moment (3), p. 5.",
+      "check": "The interior reconstruction has bounded support and supremum at most the maximum nodal error. Repeated distant copies no longer enlarge the norm. Taylor expansion through degree two gives the required first derivative estimate for the spline approximation of \\(\\mathcal D_\\delta u\\) from its bounded third derivatives.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-L4.9@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-L4.9@1",
+      "statement": "For the interior samples, \\(\\lvert r_\\Omega^h(\\mathcal L_\\delta^S\\Pi^h u-\\mathcal L_0^S u)\\rvert_h\\le C(H^2+\\delta^2)\\lvert u^{(4)}\\rvert_\\infty\\). The constant is uniform over the stated mesh and horizon range.",
+      "assumptions": [
+        "Take \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) with bounded fourth derivatives.",
+        "Fix a finite upper bound \\(H_0\\) and take \\(0<H=h_{\\max}\\le H_0\\).",
+        "Use only the samples in \\(\\Omega\\). Extend the residual sequence by zero in the norm (29).",
+        "Define (1) by symmetric principal value. Replace the displacement difference in the bond integral by \\([u(x+s)+u(x-s)-2u(x)]/2\\)."
+      ],
+      "reasoning": "The paired difference is \\(O(|s|^2)\\) for locally \\(C^2\\) fields, so (3) makes the paired integral absolutely convergent. Insert the continuum operator (8) and use the interior estimate for Lemma 4.7. In the bond integral, symmetry removes the odd Taylor terms. The normalized angular fourth moment gives \\((\\Delta u+2\\nabla\\operatorname{div}u)/(2(d+2))\\) before material scaling. For the other term, write \\(\\mathcal G_\\delta(\\mathcal D_\\delta u-\\operatorname{div}u)+(\\mathcal G_\\delta-\\nabla)\\operatorname{div}u\\). Apply the first-order operator expansions to \\(\\nabla u\\) and \\(\\operatorname{div}u\\), respectively. Symmetry cancels their quadratic terms and (3) gives the identity second moment. The remaining errors are bounded by \\(C\\lvert u^{(4)}\\rvert_\\infty\\int\\rho_\\delta(|s|)|s|^4\\,ds\\le Cd\\delta^2\\lvert u^{(4)}\\rvert_\\infty\\). The constants on p. 6 give the operator in (11). The bounded interior grid converts the pointwise bound to (29).",
+      "locator": "Lemma 4.9, p. 20. Equations (1)–(8), pp. 4–5. Local normalization and (11), p. 6. Norm (29), p. 12. Equations (44)–(50), pp. 17–19. Bond integral (1), p. 4, and second moment (3), p. 5.",
+      "check": "The isotropic fourth moment gives the factor \\(1/[2(d+2)]\\) before bond scaling. The two material coefficients then give \\(\\mu\\Delta u+(\\lambda+\\mu)\\nabla\\operatorname{div}u\\). The fourth moment bounds the remainder uniformly, and interior restriction removes the whole-grid obstruction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-T5.1@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-T5.1@1",
+      "statement": "At fixed \\(\\delta=M_0H\\) with \\(H=h_{\\max}\\), the operator in (28) satisfies \\(\\lvert r_\\Omega^h(-\\mathcal L_{\\delta,\\epsilon}^Su)\\rvert_h\\ge c\\|u\\|_{L^2(\\mathbb R^d)}\\) for every trial field. The bound is uniform in \\(H\\) for the fixed normalized rule. Isolated frequency resonances are allowed.",
+      "assumptions": [
+        "Use positive weights and a node set invariant, including its weights, under each coordinate reflection. Exclude the zero offset from all sums, including (22).",
+        "Keep the finite normalized nodes and weights fixed as the grid changes.",
+        "Use the full lattice for the intermediate dilatation in (28). Set displacement coefficients outside \\(\\Omega\\) to zero.",
+        "Retain the fixed ratio \\(\\delta=M_0H\\). This proof allows isolated resonant frequencies, so the earlier nonresonance restriction can be dropped."
+      ],
+      "reasoning": "Write \\(u=i^ha\\). As for (27), the sampled gradient is the negative adjoint of the sampled divergence, and every bond alias has nonnegative spline weight. The principal weight is at least \\((2/\\pi)^{4d}\\). For normalized nodes \\(t\\), set \\(w_t=\\omega(t)\\rho(|t|)\\) and \\(b_t=M_0(t\\oslash\\widehat h)\\). In a real unit direction \\(v\\) the principal bond form dominates \\(c\\delta^{-2}\\sum_t w_t(v\\cdot t)^2(1-\\cos(b_t\\cdot\\theta))/|t|^2\\). Reflections and (22) give \\(\\sum_t w_t(v\\cdot t)^2(q\\cdot t)^2/|t|^2=(|q|^2+2(v\\cdot q)^2)/(d+2)\\). Thus nodes with positive coefficient span space. By compactness in \\(v\\), one can always choose \\(d\\) independent rows \\(b_t\\) whose coefficients exceed a fixed positive threshold. For each such row matrix \\(B\\), the cosine sum controls \\(\\operatorname{dist}(B\\theta,2\\pi\\mathbb Z^d)^2\\). There are finitely many matrices. On the frequency cube their nearest lattice points have finitely many preimages \\(Z\\). Invertibility gives a lower bound \\(c\\delta^{-2}\\operatorname{dist}(\\theta,Z)^2\\). Since \\(H\\le\\delta_0/M_0\\), bounded support gives \\(\\|\\widehat a\\|_\\infty^2\\le CH^{-d}\\|a\\|_2^2\\). Balls of radius \\(\\eta H\\) about \\(Z\\) contain at most half the Fourier mass for small fixed \\(\\eta\\). Outside them the bound is uniform. Parseval, interior pairing and the spline norm comparison for Theorem 4.1 yield the result.",
+      "locator": "Theorem 5.1, p. 21. Quadrature (12)–(18) and (22), pp. 7–9. Operator (28) and norm (29), pp. 11–12. Directional argument in place of (53)–(57) and (67), pp. 21–25. Spline transform, pp. 36–37.",
+      "check": "For each polarization, the contracted fourth moment is positive in every nonzero direction. Thus the active rows span the space, and compactness gives a uniform threshold for some independent row set. The finite union of resonance preimages leaves at least half the Fourier mass outside balls of radius \\(\\eta H\\). Since \\(\\delta=M_0H\\), the lower bound there is uniform. This avoids the rotation and the divergent series in (67).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-L5.4@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-L5.4@1",
+      "statement": "For each component and every \\(x\\), \\(\\lvert[(\\mathcal L_{\\delta,\\epsilon}^S-\\mathcal L_\\delta^S)u]_i(x)\\rvert\\le C\\delta^2\\lvert u^{(4)}\\rvert_\\infty\\). Here both operators act directly on the smooth field, without spline projection.",
+      "assumptions": [
+        "Take \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) with bounded fourth derivatives.",
+        "Use positive weights and a node set invariant, including its weights, under each coordinate reflection. Exclude the zero offset from all sums, including (22).",
+        "Define (1) by symmetric principal value. Replace the displacement difference in the bond integral by \\([u(x+s)+u(x-s)-2u(x)]/2\\)."
+      ],
+      "reasoning": "The paired difference is \\(O(|s|^2)\\) for locally \\(C^2\\) fields, so (3) makes the paired integral absolutely convergent. Each reflection cancels every moment with an odd power of that coordinate. All remaining fourth moments divided by \\(|s|^2\\) have the form in (22). Contracting two indices gives the identity second-moment matrix for both rules. Thus the bond terms agree through degree three. Their remainders are bounded by the fourth absolute moments, each at most \\(d\\delta^2\\) by (3) or (13). For either rule, denote the two first-order operators by \\(G,D\\). In \\(G(Du-\\operatorname{div}u)+(G-\\nabla)\\operatorname{div}u\\), bound the first term by \\(C\\|\\nabla(Du-\\operatorname{div}u)\\|_\\infty\\). Apply Taylor expansion to \\(D\\) on \\(\\nabla u\\) and to \\(G\\) on \\(\\operatorname{div}u\\). The linear terms match the local derivatives, the quadratic terms cancel, and the same fourth moments bound the remainders. Subtraction gives the estimate.",
+      "locator": "Lemma 5.4, pp. 25–27, especially (70) on p. 26 and (71)–(73) on pp. 26–27. Normalization (3), p. 5. Quadrature (13)–(18) and (22), pp. 7–9. Bond integral (1), p. 4, and second moment (3), p. 5.",
+      "check": "Each coordinate reflection cancels every monomial with an odd exponent in that coordinate. This covers the missing mixed fourth moments. Contracting (22) then gives the full second-moment matrix. The two first-order Taylor estimates use only fourth derivatives of the displacement.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-L5.5@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-L5.5@1",
+      "statement": "Use the same smooth field \\(u\\) on both sides. Then \\(\\lvert r_\\Omega^h(\\mathcal L_{\\delta,\\epsilon}^S\\Pi^hu-\\mathcal L_0^Su)\\rvert_h\\le C(h_{\\max}^2+\\delta^2)\\lvert u^{(4)}\\rvert_\\infty\\). The first term uses the projected dilatation in (28).",
+      "assumptions": [
+        "Take \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) with bounded fourth derivatives.",
+        "Use positive weights and a node set invariant, including its weights, under each coordinate reflection. Exclude the zero offset from all sums, including (22).",
+        "Keep the finite normalized nodes and weights fixed as the grid changes.",
+        "Use only the samples in \\(\\Omega\\). Extend the residual sequence by zero in the norm (29).",
+        "Keep (22) and the fixed ratio \\(\\delta=M_0h_{\\max}\\). Coordinate reflection and (22) together give quadratic exactness. No condition on irrational coordinate ratios or exclusion of isolated resonances is needed."
+      ],
+      "reasoning": "Apply the interior argument of Lemma 4.7 to the finite sums. Pair opposite nodes for the bond error and use (13) for both first-order operators. This bounds the projected spline error by \\(Ch_{\\max}^2|u^{(4)}|_\\infty\\). Apply the Taylor argument of Lemma 5.4 directly to the unprojected quadrature operator. The reflected moments (22) give the local Navier operator and (13) bounds the fourth moment by \\(d\\delta^2\\). Only interior residuals enter (29), and their spline reconstruction has uniformly bounded support since \\(h_{\\max}\\le\\delta_0/M_0\\).",
+      "locator": "Lemma 5.5 and (74), p. 28. Operator (28) and norm (29), pp. 11–12. Equations (44)–(50), pp. 17–19. Lemma 4.9, p. 20. Equations (70)–(73), pp. 26–27.",
+      "check": "The same field appears in both terms. Paired quadrature bounds the spline error by the second moment, and coordinate reflection makes all quadratic moments exact. The fourth moment gives the local truncation error directly. The interior reconstruction is supported in a box of fixed size.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-S12-T5.6@1",
+      "visibility": "public",
+      "reviewId": "assessment-S12-T5.6@1",
+      "statement": "With compatible exterior coefficients and fixed \\(\\delta=M_0h_{\\max}\\), the solution of (28) satisfies \\(\\|u^0-u^{\\delta,\\epsilon,h}\\|_{L^2(\\Omega)}\\le C(h_{\\max}^2+\\delta^2)\\). The constant can depend on the extension, normalized quadrature rule and fixed ratio.",
+      "assumptions": [
+        "Use positive weights and a node set invariant, including its weights, under each coordinate reflection. Exclude the zero offset from all sums, including (22).",
+        "Keep the finite normalized nodes and weights fixed as the grid changes.",
+        "Choose a fixed \\(C^4(\\mathbb R^d;\\mathbb R^d)\\) extension \\(U\\) of \\(u^0\\) with bounded derivatives through order four. At each exterior grid node whose coefficient enters an interior equation or whose spline meets \\(\\Omega\\), prescribe \\(U(x_k)\\). For the homogeneous scheme all these samples must be zero.",
+        "Use \\(f_0=-\\mathcal L_0^S U\\) at interior nodes and retain the full intermediate dilatation stencil.",
+        "Keep (22) and the fixed ratio \\(\\delta=M_0h_{\\max}\\). Coordinate reflection and (22) together give quadratic exactness. No condition on irrational coordinate ratios or exclusion of isolated resonances is needed."
+      ],
+      "reasoning": "Form an interior trial field from the coefficients \\(U(x_k)-u_k^{\\delta,\\epsilon,h}\\) at interior nodes, extended by zero. By exterior compatibility this field equals \\(\\Pi^h U-u^{\\delta,\\epsilon,h}\\) on \\(\\Omega\\) and gives the same residual at every interior node. The corrected Theorem 5.1 makes the square interior system invertible and bounds this field by its interior residual. Equation (28) and the corrected Lemma 5.5 bound that residual by \\(C(h_{\\max}^2+\\delta^2)\\). Lemma 4.6 contributes at most \\(Ch_{\\max}^2\\) for \\(U-\\Pi^hU\\) on \\(\\Omega\\).",
+      "locator": "Theorem 5.6 and Lemma 5.5, p. 28. Local equation (11), p. 6. Scheme (28), pp. 11–12. Lemma 4.6, p. 16. Theorem 5.1, p. 21.",
+      "check": "Matching exterior coefficients makes the comparison error an interior trial field. Directional stability and interior consistency then yield the claimed rate at a fixed ratio. The last interpolation error uses the bounded second derivatives of the extension.",
+      "result": "pass"
+    }
+  ],
   "evidence": [
     {
       "id": "evidence-N3-interior",

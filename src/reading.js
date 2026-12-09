@@ -261,7 +261,11 @@ function evidenceSummary( evidence ) {
     </div>`;
 }
 
-const assessmentLabels = { pass: 'Likely sound', fail: 'Concern', inconclusive: 'Inconclusive' };
+const assessmentLabels = {
+    pass: 'Possibly correct',
+    fail: 'Concern',
+    inconclusive: 'Inconclusive',
+};
 
 export function reviewOutcome( review ) {
     return review.purpose === 'correctness' ? assessmentLabels[ review.result ] : review.result;
@@ -269,9 +273,18 @@ export function reviewOutcome( review ) {
 
 export function readingReviews( data, claimIds ) {
     const papers = new Map( ( data.papers || [] ).map( ( paper ) => [ paper.id, paper ] ) );
+    const corrections = new Map(
+        ( data.corrections || [] )
+            .filter( ( fix ) => fix.visibility === 'public' && fix.result === 'pass' )
+            .map( ( fix ) => [ fix.reviewId, fix ] ),
+    );
     return ( data.reviews || [] )
         .filter( ( review ) => claimIds.has( review.claimId ) )
-        .map( ( review ) => ( { ...review, notes: paperText( review.notes, papers ) } ) );
+        .map( ( review ) => ( {
+            ...review,
+            notes: paperText( review.notes, papers ),
+            correction: corrections.get( review.id ),
+        } ) );
 }
 
 function paperEvidence( claims, data ) {

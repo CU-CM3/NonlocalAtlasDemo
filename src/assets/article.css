@@ -384,6 +384,9 @@
     --cell: #f27b69;
 }
 [data-status='positive'] {
+    --cell: #176344;
+}
+[data-status='fixed'] {
     --cell: #ccebd7;
 }
 [data-status='supported'] {
@@ -418,10 +421,6 @@
 
 .confidence-key [data-status='concern'] {
     background: linear-gradient(90deg, #fff1ed, #f27b69);
-}
-
-.confidence-key [data-status='positive'] {
-    background: linear-gradient(90deg, #e9f9f0, #75c597);
 }
 
 /* Numbered contribution grids */
@@ -463,7 +462,23 @@
 }
 
 .agent-assessment[data-result='pass'] {
+    border-left: 4px solid var(--cell);
     background: #edf8f1;
+}
+
+.atlas-correction {
+    border-left: 4px solid var(--cell);
+    background: #f3faf5;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+.atlas-correction > strong {
+    color: #17523a;
+}
+
+.atlas-correction details {
+    padding-top: 8px;
 }
 
 .agent-assessment[data-result='fail'] {
@@ -508,6 +523,10 @@
     border-radius: 5px;
     border-color: color-mix(in srgb, var(--cell), #1d4236 24%);
     color: #172b26;
+}
+
+.result-cell[data-status='positive'] {
+    color: white;
 }
 
 .result-cell[data-current='true'] {

@@ -1,6 +1,12 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef } from 'vue';
-import { isInteriorExperiment, rich, sourceResult, reviewOutcome } from '../reading.js';
+import {
+    isInteriorExperiment,
+    rich,
+    sourceReference,
+    sourceResult,
+    reviewOutcome,
+} from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
 import { mountExperiment } from '../experiment.js';
 
@@ -14,18 +20,16 @@ const labels = {
     inconclusive: 'Inconclusive',
     concern: 'Concern',
     refuted: 'Refuted',
-    positive: 'Some support',
+    positive: 'Possibly correct',
+    fixed: 'Possibly correct after fix',
     supported: 'Supported',
     expert: 'Expert approved',
     lean: 'Lean verified',
     reproducible: 'Reproducible',
 };
 const assessments = results.flatMap( ( item ) => item.assessments );
-const counts = {
-    pass: assessments.filter( ( row ) => row.result === 'pass' ).length,
-    fail: assessments.filter( ( row ) => row.result === 'fail' ).length,
-    inconclusive: assessments.filter( ( row ) => row.result === 'inconclusive' ).length,
-};
+const counts = { pass: 0, fixed: 0, fail: 0, inconclusive: 0 };
+for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]++;
 const selected = shallowRef( results.find( ( item ) => item.claim.id === initialId ) );
 const otherChecks = computed( () =>
     selected.value?.reviews.filter( ( review ) => review.purpose !== 'correctness' ),
@@ -82,8 +86,9 @@ function mountDemo( element ) {
                 <summary>
                     <strong>AI assessment</strong>
                     <span v-if="counts.pass" data-status="positive">
-                        {{ counts.pass }} likely sound
+                        {{ counts.pass }} possibly correct
                     </span>
+                    <span v-if="counts.fixed" data-status="fixed">{{ counts.fixed }} fixed</span>
                     <span v-if="counts.fail" data-status="concern">
                         {{ counts.fail }} {{ counts.fail === 1 ? 'concern' : 'concerns' }}
                     </span>
@@ -94,7 +99,8 @@ function mountDemo( element ) {
                 <p>
                     AI agents checked the listed results against the selected version. A concern can
                     apply to a proof step or a missing assumption even if the conclusion holds.
-                    These judgments are provisional. Select a square to read the reasoning.
+                    Light green applies only to a proposed correction. The original assessment stays
+                    with the source statement. All AI assessments are provisional.
                 </p>
             </details>
             <div class="matrix-row" @pointerleave="preview = null">
@@ -150,17 +156,60 @@ function mountDemo( element ) {
             </div>
             <div :id="panelId" ref="panel" class="result-detail" :hidden="!selected">
                 <template v-if="selected" :key="selected.claim.id">
-                    <div
-                        v-for="assessment in selected.assessments"
-                        :key="assessment.id"
-                        class="agent-assessment"
-                        :data-result="assessment.result"
+                    <template v-for="assessment in selected.assessments" :key="assessment.id">
+                        <div
+                            v-if="assessment.correction"
+                            class="atlas-correction"
+                            data-status="fixed"
+                        >
+                            <strong>Proposed atlas correction · Possibly correct after fix</strong>
+                            <p v-html="rich( assessment.correction.statement )"></p>
+                            <template v-if="assessment.correction.assumptions.length">
+                                <h4>Changed assumptions</h4>
+                                <ul>
+                                    <li
+                                        v-for="condition in assessment.correction.assumptions"
+                                        :key="condition"
+                                        v-html="rich( condition )"
+                                    ></li>
+                                </ul>
+                            </template>
+                            <details>
+                                <summary>Reasoning and AI check</summary>
+                                <p v-html="rich( assessment.correction.reasoning )"></p>
+                                <h4>AI check</h4>
+                                <p v-html="rich( assessment.correction.check )"></p>
+                            </details>
+                            <small>
+                                {{ assessment.correction.locator }}
+                                <span v-html="sourceReference( selected.claim )"></span>
+                            </small>
+                        </div>
+                        <div
+                            class="agent-assessment"
+                            :data-result="assessment.result"
+                            :data-status="assessment.result === 'pass' ? 'positive' : null"
+                        >
+                            <strong>
+                                {{
+                                    assessment.correction
+                                        ? 'Original AI assessment'
+                                        : 'AI assessment'
+                                }}
+                                · {{ reviewOutcome( assessment ) }}
+                            </strong>
+                            <p v-html="rich( assessment.notes )"></p>
+                            <small v-html="rich( assessment.scope )"></small>
+                        </div>
+                    </template>
+                    <details
+                        v-if="selected.assessments.some( ( row ) => row.correction )"
+                        :key="selected.claim.id"
                     >
-                        <strong>AI assessment · {{ reviewOutcome( assessment ) }}</strong>
-                        <p v-html="rich( assessment.notes )"></p>
-                        <small v-html="rich( assessment.scope )"></small>
-                    </div>
-                    <div v-html="sourceResult( selected.claim, section + '-' )"></div>
+                        <summary>Original statement and assumptions</summary>
+                        <div v-html="sourceResult( selected.claim, section + '-' )"></div>
+                    </details>
+                    <div v-else v-html="sourceResult( selected.claim, section + '-' )"></div>
                     <details v-if="otherChecks.length">
                         <summary>Other recorded checks</summary>
                         <div v-html="recordedChecks( otherChecks, selected.claim.id )"></div>

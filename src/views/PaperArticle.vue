@@ -50,7 +50,11 @@ function jump( id ) {
                 </li>
                 <li>
                     <i data-status="positive"></i>
-                    More likely correct
+                    Possibly correct
+                </li>
+                <li>
+                    <i data-status="fixed"></i>
+                    Possibly correct after fix
                 </li>
                 <li>
                     <i data-status="expert"></i>

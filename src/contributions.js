@@ -8,12 +8,18 @@ function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
     if ( verdict === 'refuted' ) return 'refuted';
     if (
         passed( 'counterexample' ) ||
-        checks.some( ( review ) => review.result === 'fail' ) ||
+        checks.some( ( review ) => review.result === 'fail' && !review.correction ) ||
         ( numerical && evidence.some( ( e ) => e.kind === 'numerical' && e.status === 'failed' ) )
     )
         return 'concern';
     if ( numerical && passed( 'numerical' ) ) return 'reproducible';
     if ( !numerical && formalSystem === 'Lean' && passed( 'formal' ) ) return 'lean';
+    if ( checks.some( ( review ) => review.correction ) ) {
+        const unresolved = checks.some(
+            ( r ) => r.purpose === 'correctness' && r.result === 'inconclusive' && !r.correction,
+        );
+        return unresolved ? 'inconclusive' : 'fixed';
+    }
     if ( verdict === 'conditional' ) return 'positive';
     const approvals = checks.filter( ( review ) => review.result === 'pass' );
     if ( approvals.some( ( review ) => review.method === 'analytical' && review.expert === true ) )
