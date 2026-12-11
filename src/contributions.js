@@ -1,5 +1,33 @@
 import { claimSection, orderedClaims, readingReviews } from './reading.js';
 
+export const confidenceLabels = {
+    unchecked: 'Unchecked',
+    inconclusive: 'Inconclusive',
+    concern: 'Concern',
+    refuted: 'Refuted',
+    positive: 'Possibly correct',
+    fixed: 'Possibly correct after fix',
+    supported: 'Supported',
+    expert: 'Expert approved',
+    lean: 'Lean verified',
+    reproducible: 'Reproducible',
+};
+
+export const confidenceExplanations = {
+    unchecked: 'The Atlas has no qualifying check for this result version.',
+    inconclusive: 'The review leaves a question about correctness open.',
+    concern: 'A review or test found a problem. Read the evidence to see which step it affects.',
+    refuted: 'The Atlas recorded a counterexample and a review that refutes the statement.',
+    positive:
+        'A check supports the result under the stated assumptions. This can be an AI assessment.',
+    fixed: 'A separate check supports the proposed correction. The original assessment still applies to the original statement.',
+    supported: 'The Atlas recorded a supporting verdict or a successful analytical check.',
+    expert: 'An expert approved this version in an analytical review.',
+    lean: 'Lean checked the formal proof recorded in the Atlas. Compare the formal statement with the paper.',
+    reproducible:
+        'The recorded numerical test passed. Its scope can be narrower than the experiment in the paper.',
+};
+
 function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
     // A mixed record's verdict applies to its statement. Only experiments rate its numerical part.
     const verdict = numerical && claim.claimKind === 'mixed' ? null : claim.verdict;

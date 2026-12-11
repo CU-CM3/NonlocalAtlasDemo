@@ -1,12 +1,39 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import {
+    computed,
+    defineAsyncComponent,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    provide,
+    reactive,
+    ref,
+    shallowRef,
+    watch,
+} from 'vue';
+import {
+    describeResultFilters,
+    emptyFilters,
+    readSearchLocation,
+    searchHref,
+} from './search-location.js';
+import { countResultsByPaper, findResults, indexResults } from './result-search.js';
+import { createPacketSelection, packetKey } from './packet-selection.js';
+import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
-import ResearchMap from '@/views/ResearchMap.vue';
 import WorkflowPanel from '@/views/WorkflowPanel.vue';
 import AtlasPage from '@/views/AtlasPage.vue';
-import { createPageIndex, groupHref, linkHref, paperHref } from '@/router/index.js';
+import {
+    createPageIndex,
+    groupHref,
+    linkHref,
+    paperHref,
+    readLocatedPaper,
+} from '@/router/index.js';
 
+const ResearchMap = defineAsyncComponent( () => import( '@/views/ResearchMap.vue' ) );
+const ResearchPacket = defineAsyncComponent( () => import( '@/components/ResearchPacket.vue' ) );
 const { data } = defineProps( { data: { type: Object, required: true } } );
 const index = createPageIndex( data );
 const { items } = index;
@@ -14,11 +41,31 @@ const page = shallowRef( null );
 const article = ref( null );
 const atlasTitle = document.title;
 const scrollRestoration = history.scrollRestoration;
-let opener;
-let originScroll = 0;
+const returnPoints = {};
 let entry = 0;
 const mode = ref( 'reading' );
-const visitedDiscovery = ref( false );
+const searches = reactive( { results: { ...emptyFilters }, discovery: { ...emptyFilters } } );
+const rows = computed( () => indexResults( data, index ) );
+const matches = computed( () => findResults( rows.value, searches.results ) );
+const matchCounts = computed( () => countResultsByPaper( matches.value ) );
+const network = ref( null );
+const mapHash = ref( '' );
+const mappedResults = computed( () => readSearchLocation( mapHash.value )?.mode === 'resultMap' );
+const resultMemory = shallowRef( {} );
+watch(
+    () => searchHref( mode.value, searches[ mode.value ] ),
+    ( href ) => {
+        if (
+            href &&
+            !page.value &&
+            readSearchLocation( location.hash )?.mode === mode.value &&
+            href !== location.hash
+        )
+            history.replaceState( history.state, '', href );
+    },
+);
+const visited = reactive( new Set() );
+const finder = ref( null );
 const secondary = ref( true );
 const count = ref( data.papers.length );
 const help = ref( null );
@@ -26,12 +73,42 @@ const browsing = ref( false );
 const discovery = ref( null );
 const main = ref( null );
 const memory = {};
+const packet = createPacketSelection( rows, 'nonlocal-atlas:packet:' + location.pathname );
+const packetDialog = ref( null );
+const packetView = shallowRef( null );
+let packetTrigger;
+provide( packetKey, { ...packet, show: showPacket } );
+
+async function showPacket( trigger, preview = null ) {
+    packetTrigger = trigger;
+    packetView.value = { preview };
+    await nextTick();
+    packetDialog.value.showModal();
+}
+
+function openPacketResult( href ) {
+    packetDialog.value.close();
+    openPage( href, packetTrigger );
+}
+
+async function removeFromPacket( row ) {
+    const save = packetTrigger.closest( '.save-result' )?.querySelector( '.save-to-packet' );
+    if ( row ) packet.toggle( row );
+    else packet.clear();
+    if ( packet.saved.value.length ) return;
+    packetDialog.value.close();
+    await nextTick();
+    if ( save ) save.focus();
+    else finder.value?.focusSearch();
+}
 
 async function openHelp( showPapers = false ) {
     browsing.value = showPapers;
     await nextTick();
     help.value.showModal();
     help.value.querySelector( '.help-body' ).scrollTop = 0;
+    if ( showPapers && matchMedia( '(pointer: fine)' ).matches )
+        help.value.querySelector( '#map-paper-search' )?.focus();
 }
 
 function helpShortcut( event ) {
@@ -46,14 +123,44 @@ function helpShortcut( event ) {
     openHelp();
 }
 
-async function navigate( destination ) {
+async function showMode( destination, restoreOpener = false ) {
     if ( help.value.open ) help.value.close();
-    if ( destination === 'discovery' ) visitedDiscovery.value = true;
+    visited.add( destination );
     mode.value = destination;
     await nextTick();
+    if ( page.value || mode.value !== destination ) return;
+    document.title = mappedResults.value
+        ? 'Results on the map · ' + atlasTitle
+        : searches[ destination ]
+          ? ( destination === 'results' ? 'Find results' : 'Paper search' ) + ' · ' + atlasTitle
+          : atlasTitle;
+    const point = returnPoints[ destination ];
+    if ( restoreOpener && point?.trigger?.isConnected && point.hash === location.hash ) {
+        window.scrollTo( 0, point.y );
+        point.trigger.focus( { preventScroll: true } );
+        return;
+    }
     main.value.focus( { preventScroll: true } );
     window.scrollTo( 0, 0 );
     if ( destination === 'discovery' ) discovery.value.focusSearch();
+    if ( destination === 'results' ) finder.value.focusSearch();
+}
+
+function navigate( destination ) {
+    if ( destination === 'results' && mappedResults.value && history.state?.fromResults )
+        return history.back();
+    if (
+        mapHash.value ||
+        ( destination !== mode.value && ( searches[ destination ] || searches[ mode.value ] ) )
+    ) {
+        if ( !mapHash.value && !searches[ mode.value ] )
+            history.replaceState( { mode: mode.value }, '', location.pathname + location.search );
+        const href =
+            searchHref( destination, searches[ destination ] ) || location.pathname + location.search;
+        history.pushState( { mode: destination }, '', href );
+        mapHash.value = '';
+    }
+    showMode( destination );
 }
 
 async function setScope( includeRelated ) {
@@ -63,6 +170,7 @@ async function setScope( includeRelated ) {
         memory.overview = false;
     }
     secondary.value = includeRelated;
+    mapHash.value = '';
     history.replaceState( null, '', location.pathname + location.search );
     await nextTick();
     document.querySelector( '.paper-scope' )?.focus( { preventScroll: true } );
@@ -79,14 +187,30 @@ function openRecord( id, _layer, trigger ) {
 function openPage( href, trigger = document.activeElement ) {
     if ( href === location.hash && page.value ) return;
     if ( !page.value ) {
-        opener = trigger;
-        originScroll = window.scrollY;
         // The research map also uses legacy record hashes for its inspector.
-        history.replaceState( null, '', location.pathname + location.search );
+        if ( !mapHash.value && !searches[ mode.value ] )
+            history.replaceState( { mode: mode.value }, '', location.pathname + location.search );
+        returnPoints[ mode.value ] = { trigger, y: window.scrollY, hash: location.hash };
+    }
+    if ( href.startsWith( '#map/' ) ) {
+        const fromResults = !page.value && mode.value === 'results';
+        history.pushState( { mode: 'reading', fromResults }, '', href );
+        followLocation();
+        return;
     }
     const depth = page.value ? history.state?.depth : 0;
     history.pushState(
-        { depth: depth == null ? null : depth + 1, previous: page.value?.title, entry: ++entry },
+        {
+            depth: depth == null ? null : depth + 1,
+            origin: mode.value,
+            sourceMap: page.value
+                ? page.value.sourceMap
+                : mappedResults.value
+                  ? mapHash.value
+                  : undefined,
+            previous: page.value?.title,
+            entry: ++entry,
+        },
         '',
         href,
     );
@@ -94,26 +218,62 @@ function openPage( href, trigger = document.activeElement ) {
 }
 
 async function followLocation() {
-    const record = index.resolve( location.hash );
-    if ( !record && !page.value ) return;
+    if ( packetDialog.value?.open ) packetDialog.value.close();
+    const search = readSearchLocation( location.hash );
+    const resultMap = search?.mode === 'resultMap';
+    const located = readLocatedPaper( location.hash, items );
+    const record = search || located ? null : index.resolve( location.hash );
+    const returning = !!page.value;
+    if (
+        !search &&
+        !located &&
+        !record &&
+        !returning &&
+        ( location.hash || ( !mapHash.value && !searches[ mode.value ] ) )
+    )
+        return;
     if ( help.value.open ) help.value.close();
     article.value?.remember();
-    page.value = record && {
-        ...record,
-        key: location.hash + ':' + ( history.state?.entry ?? 0 ),
-        previous: history.state?.previous,
-    };
-    document.title = record ? record.title + ' · ' + atlasTitle : atlasTitle;
-    await nextTick();
-    if ( record ) return;
-    window.scrollTo( 0, originScroll );
-    const target = opener?.isConnected ? opener : main.value;
-    target.focus( { preventScroll: true } );
+    if ( record ) {
+        if ( history.state?.origin ) mode.value = history.state.origin;
+        else if ( record.kind === 'comparison' ) mode.value = 'results';
+        // Keep the search in browser history. A copied paper link stays independent of the search.
+        const sourceMap = history.state?.sourceMap;
+        const source = sourceMap && readSearchLocation( sourceMap );
+        if ( record.paper && !record.claimId && source?.mode === 'resultMap' ) {
+            const paperRows = rows.value.filter( ( row ) => row.paper.id === record.paper.id );
+            record.mapMatches = findResults( paperRows, source.filters );
+            record.mapFilters = describeResultFilters( source.filters );
+        }
+        page.value = {
+            ...record,
+            sourceMap,
+            key: location.hash + ':' + ( history.state?.entry ?? 0 ),
+            previous: history.state?.previous,
+        };
+        document.title = record.title + ' · ' + atlasTitle;
+        return;
+    }
+    page.value = null;
+    const previousMap = mapHash.value;
+    mapHash.value = resultMap || located ? location.hash : '';
+    if ( resultMap && previousMap !== location.hash ) resultMemory.value = {};
+    if ( located && items.get( located ).tier !== 'core' ) secondary.value = true;
+    if ( search ) Object.assign( searches[ resultMap ? 'results' : search.mode ], search.filters );
+    const destination = mapHash.value
+        ? 'reading'
+        : search?.mode || history.state?.mode || ( returning ? mode.value : 'reading' );
+    const resume = returning && destination === mode.value && previousMap === mapHash.value;
+    await showMode( destination, resume || ( !!previousMap && destination === 'results' ) );
+    if ( located && !resume && !page.value && mapHash.value === location.hash )
+        network.value?.locatePaper( located );
 }
 
 function returnToMap() {
     if ( history.state?.depth ) return history.go( -history.state.depth );
-    history.replaceState( null, '', location.pathname + location.search );
+    const href =
+        searchHref( mode.value, searches[ mode.value ] ) || location.pathname + location.search;
+    history.replaceState( { mode: mode.value }, '', href );
     followLocation();
 }
 
@@ -122,6 +282,8 @@ onMounted( () => {
     window.addEventListener( 'hashchange', followLocation );
     document.addEventListener( 'keydown', helpShortcut );
     followLocation();
+    // A direct paper or search link can open without laying out the map.
+    if ( !page.value ) visited.add( mode.value );
 } );
 onBeforeUnmount( () => {
     history.scrollRestoration = scrollRestoration;
@@ -144,11 +306,13 @@ onBeforeUnmount( () => {
             @return="returnToMap"
         />
     </KeepAlive>
-    <a v-if="!page" class="skip-link" href="#main-content">Skip to workspace</a>
+    <a v-if="!page" class="skip-link" href="#main-content" @click.prevent="main.focus()">
+        Skip to workspace
+    </a>
 
     <header :hidden="!!page" class="masthead" :class="{ 'on-canvas': mode === 'reading' }">
         <button
-            v-if="mode === 'reading' && data.papers.length"
+            v-if="mode === 'reading' && !mappedResults && data.papers.length"
             class="find-paper"
             aria-controls="discovery-panel"
             @click="navigate( 'discovery' )"
@@ -157,24 +321,57 @@ onBeforeUnmount( () => {
                 <circle cx="10" cy="10" r="7" />
                 <path d="m15 15 6 6" />
             </svg>
-            Find papers
+            <span>Find papers</span>
+        </button>
+        <button
+            v-if="mode === 'reading' && data.claims.length"
+            class="find-results"
+            aria-controls="result-finder"
+            @click="navigate( 'results' )"
+        >
+            <svg
+                v-if="!mappedResults"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+            >
+                <path d="M4 5h16M4 12h16M4 19h10" />
+            </svg>
+            <span>{{ mappedResults ? '← Results' : 'Find results' }}</span>
         </button>
         <button
             v-if="mode === 'reading' && data.papers.length"
             class="browse-groups"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
-            title="Browse map papers by group"
+            :title="
+                mappedResults ? 'Browse papers with matching results' : 'Browse map papers by group'
+            "
             @click="openHelp( true )"
         >
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
             </svg>
-            <span>
+            <span v-if="mappedResults">
+                <span class="map-result-count">
+                    {{ matches.length }} {{ matches.length === 1 ? 'result' : 'results' }} in
+                </span>
+                {{ matchCounts.size }} {{ matchCounts.size === 1 ? 'paper' : 'papers' }}
+            </span>
+            <span v-else>
                 {{ count }}
                 <template v-if="!secondary">of {{ data.papers.length }}</template>
                 {{ count === 1 ? 'paper' : 'papers' }}
             </span>
+        </button>
+        <button
+            v-if="mappedResults"
+            class="clear-matches"
+            aria-label="Clear map highlights"
+            @click="navigate( 'reading' )"
+        >
+            Clear
         </button>
         <button
             type="button"
@@ -198,9 +395,42 @@ onBeforeUnmount( () => {
         </button>
     </header>
 
+    <dialog
+        id="packet-dialog"
+        ref="packetDialog"
+        aria-labelledby="packet-heading"
+        @close="packetView = null"
+    >
+        <header class="help-heading">
+            <h2 id="packet-heading">Research packet</h2>
+            <form method="dialog"><button type="submit" autofocus>Close</button></form>
+        </header>
+        <div class="help-body" v-if="packetView">
+            <ResearchPacket
+                :rows="packet.saved.value"
+                :catalog="rows"
+                :initial-preview="packetView.preview"
+                :temporary="packet.temporary.value"
+                @cancel="packetDialog.close()"
+                @add="packet.add"
+                @open="openPacketResult"
+                @remove="removeFromPacket"
+                @clear="removeFromPacket()"
+            />
+        </div>
+    </dialog>
+
     <dialog id="atlas-help" ref="help" aria-labelledby="atlas-help-title" :class="{ browsing }">
         <header class="help-heading">
-            <h2 id="atlas-help-title">{{ browsing ? 'Papers on the map' : 'Atlas guide' }}</h2>
+            <h2 id="atlas-help-title">
+                {{
+                    browsing
+                        ? mappedResults
+                            ? 'Papers with matching results'
+                            : 'Papers on the map'
+                        : 'Atlas guide'
+                }}
+            </h2>
             <form method="dialog">
                 <button
                     type="submit"
@@ -212,8 +442,8 @@ onBeforeUnmount( () => {
             </form>
         </header>
         <div class="help-body">
-            <p v-if="browsing" class="browse-intro">
-                Select a group, then choose a paper to center it on the map.
+            <p v-if="mappedResults" class="map-filters">
+                {{ describeResultFilters( searches.results ) }}
             </p>
             <div id="network-guide" :hidden="mode !== 'reading'"></div>
             <section id="workflow-guide" :hidden="mode !== 'workflow'">
@@ -221,6 +451,43 @@ onBeforeUnmount( () => {
                 <p>
                     Select a step to inspect the paper selection, citation records, or review
                     evidence.
+                </p>
+            </section>
+            <section v-if="mode === 'results'" class="results-guide">
+                <h3>Find results</h3>
+                <p>
+                    Search statements, assumptions, reviews, corrections, and evidence across all
+                    papers on the map. Each result must match every search term. Expand a match to
+                    see which passages contain each term.
+                </p>
+                <p>
+                    Atlas confidence applies to the result version. External checks apply to the
+                    paper.
+                </p>
+                <p>
+                    Select a result to read the source and prepare an agent task. Export results
+                    saves all matches as JSON.
+                </p>
+                <p>
+                    Select Show on map to highlight every paper with a matching result. Select the
+                    paper count to locate a match. Open a highlighted paper to see its matching
+                    results and their sources.
+                </p>
+                <p>
+                    Select Compare on two results to read them side by side. You can change the
+                    search between selections. The comparison link includes both result versions.
+                </p>
+                <p>
+                    Use Save to packet for one result. Use Select for packet to choose from all
+                    matches. Select Papers only to work with one checkbox per paper.
+                </p>
+                <p>
+                    Open Research packet to copy a synthesis prompt, download evidence as JSON, or
+                    download the bibliography as BibTeX. Each publication appears once.
+                </p>
+                <p>
+                    Select Open packet to review a saved packet or a results export. The Atlas
+                    checks the versions in your browser. You choose which results to add.
                 </p>
             </section>
             <section id="discovery-guide" :hidden="mode !== 'discovery'">
@@ -233,10 +500,14 @@ onBeforeUnmount( () => {
                     Check citations compares atlas DOIs with reference lists in Crossref. The paper
                     can contain citations that Crossref omits.
                 </p>
+                <p>
+                    Select With external checks to find papers that other projects examined. Select
+                    External checks to read the scope of each report.
+                </p>
                 <p>Export search results saves the matching records as a JSON file.</p>
             </section>
         </div>
-        <div v-if="browsing && !secondary" class="help-links">
+        <div v-if="browsing && !secondary && !mappedResults" class="help-links">
             <button type="button" @click="setScope( true )">Include related papers</button>
         </div>
         <nav v-else-if="!browsing" class="help-links" aria-label="Explore the atlas">
@@ -268,6 +539,15 @@ onBeforeUnmount( () => {
             >
                 Paper search
             </button>
+            <button
+                v-if="data.claims.length"
+                type="button"
+                @click="navigate( 'results' )"
+                :aria-pressed="mode === 'results'"
+                aria-controls="result-finder"
+            >
+                Find results
+            </button>
             <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Credits ↗</a>
         </nav>
     </dialog>
@@ -295,31 +575,54 @@ onBeforeUnmount( () => {
                 class="reading-panel"
             >
                 <PaperNetwork
-                    v-if="data.papers.length"
+                    v-if="visited.has( 'reading' ) && data.papers.length"
+                    ref="network"
+                    :key="mappedResults ? mapHash : 'reading'"
                     :data="data"
                     :browsing="browsing"
-                    :secondary="secondary"
-                    :memory="memory"
+                    :checks-for="index.checksFor"
+                    :secondary="mappedResults || secondary"
+                    :match-counts="mappedResults ? matchCounts : undefined"
+                    :memory="mappedResults ? resultMemory : memory"
                     @open-paper="openRecord"
                     @open-connection="( link, trigger ) => openPage( linkHref( link.id ), trigger )"
                     @open-group="
                         ( bundle, enabled, trigger ) =>
-                            openPage( groupHref( bundle, secondary, enabled ), trigger )
+                            openPage(
+                                groupHref( bundle, mappedResults || secondary, enabled ),
+                                trigger,
+                            )
                     "
                     @set-scope="setScope"
                     @count="count = $event"
                 />
-                <p v-else class="atlas-loading" role="status">This atlas has no public papers.</p>
+                <p v-else-if="!data.papers.length" class="atlas-loading" role="status">
+                    This atlas has no public papers.
+                </p>
             </section>
             <WorkflowPanel
+                v-if="visited.has( 'workflow' )"
                 v-show="mode === 'workflow'"
                 :data="data"
                 @open-paper="openRecord"
                 @search="navigate( 'discovery' )"
             />
+            <ResultFinder
+                v-if="visited.has( 'results' )"
+                v-show="mode === 'results'"
+                ref="finder"
+                v-model:filters="searches.results"
+                :data="data"
+                :rows="rows"
+                :matches="matches"
+                :papers="matchCounts.size"
+                @open="openPage"
+            />
             <DiscoveryPanel
                 ref="discovery"
-                v-if="visitedDiscovery"
+                v-model:filters="searches.discovery"
+                :index="index"
+                v-if="visited.has( 'discovery' )"
                 v-show="mode === 'discovery'"
                 :data="data"
                 @open-paper="openRecord"

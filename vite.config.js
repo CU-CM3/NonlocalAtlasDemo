@@ -5,6 +5,7 @@ import { defineConfig, normalizePath } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { publicData, readData } from './scripts/model.mjs';
 import { readCatalog } from './scripts/catalog.mjs';
+import { readExternalChecks } from './scripts/external-checks.mjs';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
 
@@ -21,6 +22,7 @@ async function loadAtlas() {
     const atlas = publicData( await readData() );
     const files = new Map();
     const discovery = await readCatalog( atlas );
+    atlas.externalChecks = await readExternalChecks( [ ...atlas.papers, ...discovery.papers ] );
     files.set( 'data/public.json', JSON.stringify( atlas, null, 2 ) + '\n' );
     files.set( 'data/discovery.json', JSON.stringify( discovery, null, 2 ) + '\n' );
     const experimentFile = 'data/experiment.json';
@@ -97,7 +99,7 @@ export default defineConfig( {
             output: {
                 entryFileNames: 'assets/atlas.js',
                 assetFileNames: 'assets/[name][extname]',
-                inlineDynamicImports: true,
+                chunkFileNames: 'assets/[name].js',
             },
         },
     },

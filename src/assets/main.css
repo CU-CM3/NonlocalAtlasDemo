@@ -190,6 +190,8 @@ button:focus-visible {
 }
 
 .find-paper,
+.find-results,
+.clear-matches,
 .browse-groups {
     display: flex;
     align-items: center;
@@ -202,6 +204,7 @@ button:focus-visible {
 }
 
 .find-paper svg,
+.find-results svg,
 .browse-groups svg {
     fill: none;
     stroke: currentColor;
@@ -230,7 +233,8 @@ button:focus-visible {
     color: var(--atlas-ink);
 }
 
-#atlas-help {
+#atlas-help,
+#packet-dialog {
     width: min(31rem, calc(100% - 24px));
     max-height: calc(100dvh - 32px);
     padding: 0;
@@ -242,12 +246,18 @@ button:focus-visible {
     box-shadow: 0 16px 60px #102c2333;
 }
 
-#atlas-help[open] {
+#packet-dialog {
+    width: min(42rem, calc(100% - 24px));
+}
+
+#atlas-help[open],
+#packet-dialog[open] {
     display: flex;
     flex-direction: column;
 }
 
-#atlas-help::backdrop {
+#atlas-help::backdrop,
+#packet-dialog::backdrop {
     background: #25292d52;
 }
 
@@ -293,32 +303,61 @@ button:focus-visible {
     overscroll-behavior: contain;
 }
 
-.browse-intro {
-    margin: 0 0 14px;
+.paper-results .checks-filter,
+.discovery-panel .checks-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 4px 0;
+    font-weight: 400;
     font-size: 14px;
-    line-height: 1.5;
-    color: var(--atlas-muted);
+    cursor: pointer;
+    width: fit-content;
+    accent-color: var(--green);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 380px) {
+    .map-result-count {
+        display: none;
+    }
+}
+@media (max-width: 500px) {
     .masthead.on-canvas {
         gap: 6px;
         padding-inline: 10px;
     }
 
     .find-paper,
+    .find-results,
     .browse-groups {
         gap: 6px;
         padding-inline: 9px;
     }
 }
 
-@media (max-width: 360px) {
-    .browse-groups svg {
+@media (max-width: 460px) {
+    .masthead.on-canvas button svg {
         display: none;
     }
 }
 
+@media (max-width: 370px) {
+    .masthead.on-canvas button:not(#help-trigger) {
+        padding-inline: 6px;
+        font-size: 13px;
+    }
+}
+
+.map-filters {
+    color: var(--green);
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.results-guide p,
 #discovery-guide p {
     font-size: 14px;
     line-height: 1.5;
@@ -354,6 +393,8 @@ button:focus-visible {
 }
 
 .reading-mode > .center {
+    /* Give the map its full width while Vue hides the previous panel. */
+    display: block;
     max-height: none;
     min-height: 0;
     overflow: visible;
@@ -367,6 +408,7 @@ button:focus-visible {
 .simple-mode > .center {
     max-height: none;
     min-height: 0;
+    overflow: clip;
 }
 
 .simple-mode .discovery-panel,

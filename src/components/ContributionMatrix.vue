@@ -8,25 +8,16 @@ import {
     reviewOutcome,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
+import { confidenceLabels as labels } from '../contributions.js';
 import { mountExperiment } from '../experiment.js';
+import SaveResult from './SaveResult.vue';
 
 const { section, results, initialId } = defineProps( {
     section: String,
     results: Array,
     initialId: String,
 } );
-const labels = {
-    unchecked: 'Unchecked',
-    inconclusive: 'Inconclusive',
-    concern: 'Concern',
-    refuted: 'Refuted',
-    positive: 'Possibly correct',
-    fixed: 'Possibly correct after fix',
-    supported: 'Supported',
-    expert: 'Expert approved',
-    lean: 'Lean verified',
-    reproducible: 'Reproducible',
-};
+const emit = defineEmits( [ 'select' ] );
 const assessments = results.flatMap( ( item ) => item.assessments );
 const counts = { pass: 0, fixed: 0, fail: 0, inconclusive: 0 };
 for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]++;
@@ -43,6 +34,7 @@ let settings = {};
 async function toggle( item ) {
     selected.value = selected.value === item ? null : item;
     preview.value = null;
+    emit( 'select', selected.value ? { section, id: item.claim.id } : null );
     if ( !selected.value ) return;
     await nextTick();
     if ( panel.value.getBoundingClientRect().top > window.innerHeight - 140 )
@@ -156,6 +148,7 @@ function mountDemo( element ) {
             </div>
             <div :id="panelId" ref="panel" class="result-detail" :hidden="!selected">
                 <template v-if="selected" :key="selected.claim.id">
+                    <SaveResult :row="{ claim: selected.claim, section }" />
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
                         <div
                             v-if="assessment.correction"

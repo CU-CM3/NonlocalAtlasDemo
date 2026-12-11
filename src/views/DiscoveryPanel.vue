@@ -1,19 +1,33 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import SearchLink from '../components/SearchLink.vue';
+import { emptyFilters, searchHref } from '../search-location.js';
+import ExternalChecks from '../components/ExternalChecks.vue';
+import { downloadJson } from '../download.js';
 import { searchCatalog } from '../catalog.js';
 import { auditCorpus } from '../discovery.js';
 import { safeExternalUrl } from '../reading.js';
 import '../assets/catalog.css';
 
-const { data } = defineProps( { data: Object } );
+const { data, index } = defineProps( { data: Object, index: Object } );
 const emit = defineEmits( [ 'open-paper' ] );
 const input = ref( null );
 const resultsHeading = ref( null );
-const query = ref( '' );
+const filters = defineModel( 'filters', { type: Object, default: () => ( { ...emptyFilters } ) } );
+const href = computed( () => searchHref( 'discovery', filters.value ) );
 const catalog = shallowRef( null );
 const unavailable = ref( false );
 const loading = new AbortController();
-const matches = computed( () => searchCatalog( catalog.value?.papers ?? [], query.value ) );
+
+const withChecks = computed(
+    () => catalog.value?.papers.filter( ( paper ) => index.checksFor( paper ).length ) ?? [],
+);
+const matches = computed( () => {
+    const pool = filters.value.checkedOnly ? withChecks.value : ( catalog.value?.papers ?? [] );
+    return filters.value.checkedOnly && !filters.value.query.trim()
+        ? pool
+        : searchCatalog( pool, filters.value.query );
+} );
 
 function focusSearch() {
     input.value.focus();
@@ -42,14 +56,16 @@ onBeforeUnmount( () => {
 
 function downloadResults() {
     if ( !matches.value.length ) return;
-    const results = { query: query.value.trim(), papers: matches.value };
-    const link = document.createElement( 'a' );
-    link.href = URL.createObjectURL(
-        new Blob( [ JSON.stringify( results, null, 2 ) ], { type: 'application/json' } ),
-    );
-    link.download = 'atlas-search-results.json';
-    link.click();
-    setTimeout( () => URL.revokeObjectURL( link.href ), 1000 );
+    const results = {
+        query: filters.value.query.trim(),
+        checkedOnly: filters.value.checkedOnly,
+        searchUrl: new URL( href.value, location.href ).href,
+        papers: matches.value.map( ( paper ) => {
+            const externalChecks = index.checksFor( paper );
+            return externalChecks.length ? { ...paper, externalChecks } : paper;
+        } ),
+    };
+    downloadJson( 'atlas-search-results.json', results );
 }
 
 // This optional network check uses only the map. It cannot change the catalog search.
@@ -106,8 +122,8 @@ async function checkCitations() {
         <header class="workflow-intro">
             <h1 id="search-title">Paper search</h1>
             <p v-if="catalog?.catalogSize" id="catalog-scope">
-                Search {{ catalog.papers.length }} of the {{ catalog.catalogSize }} papers in the
-                local NonlocalAtlas catalog. Papers already on the map are excluded.
+                Search {{ catalog.papers.length }} additional papers in the local NonlocalAtlas
+                catalog.
             </p>
         </header>
         <form id="discovery-search" role="search" @submit.prevent="resultsHeading.focus()">
@@ -117,7 +133,7 @@ async function checkCitations() {
                     ref="input"
                     id="agent-topic"
                     type="search"
-                    v-model="query"
+                    v-model="filters.query"
                     placeholder="Title, author, keyword, or DOI"
                     autocomplete="off"
                     :disabled="unavailable"
@@ -127,6 +143,10 @@ async function checkCitations() {
                     Search
                 </button>
             </div>
+            <label v-if="withChecks.length || filters.checkedOnly" class="checks-filter">
+                <input type="checkbox" v-model="filters.checkedOnly" />
+                With external checks ({{ withChecks.length }})
+            </label>
         </form>
 
         <details class="catalog-audit">
@@ -186,19 +206,24 @@ async function checkCitations() {
                 <h2 ref="resultsHeading" id="run-summary" tabindex="-1" aria-live="polite">
                     <template v-if="unavailable">Catalog unavailable</template>
                     <template v-else-if="!catalog">Loading the catalog…</template>
-                    <template v-else-if="!query.trim()">Search results</template>
+                    <template v-else-if="!filters.query.trim() && !filters.checkedOnly">
+                        Search results
+                    </template>
                     <template v-else>
                         {{ matches.length }} {{ matches.length === 1 ? 'paper' : 'papers' }}
                     </template>
                 </h2>
-                <button
-                    type="button"
-                    id="download-run"
-                    :disabled="!matches.length"
-                    @click="downloadResults"
-                >
-                    Export search results
-                </button>
+                <div class="search-actions">
+                    <SearchLink :href="href" />
+                    <button
+                        type="button"
+                        id="download-run"
+                        :disabled="!matches.length"
+                        @click="downloadResults"
+                    >
+                        Export search results
+                    </button>
+                </div>
             </header>
             <div id="run-results">
                 <p v-if="unavailable">
@@ -207,7 +232,7 @@ async function checkCitations() {
                 <p v-else-if="catalog && !catalog.papers.length">
                     There are no papers outside the map in this catalog.
                 </p>
-                <p v-else-if="catalog && !query.trim()">
+                <p v-else-if="catalog && !filters.query.trim() && !filters.checkedOnly">
                     Enter a title, author, keyword, year, journal, or DOI to find papers.
                 </p>
                 <p v-else-if="catalog && !matches.length">
@@ -227,6 +252,13 @@ async function checkCitations() {
                         >
                             {{ paper.doi }}
                         </a>
+                        <ExternalChecks
+                            v-if="index.checksFor( paper ).length"
+                            catalog
+                            :paper="paper"
+                            :checks="index.checksFor( paper )"
+                            :sources="index.sources"
+                        />
                     </div>
                 </article>
             </div>

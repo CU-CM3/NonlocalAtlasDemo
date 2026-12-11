@@ -1,5 +1,7 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, shallowReactive, watch } from 'vue';
+import '../vendor/autoform/project-map-layout.js';
+import '../vendor/autoform/project-map-local.js';
 import { mapLayout, dependencyLayout, tieredLayout, edgeLabels } from '../graph-adapter.js';
 import { rich } from '../reading.js';
 import { importanceText, paperText, relationWidth } from '../paper-relations.js';

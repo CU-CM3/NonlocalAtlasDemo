@@ -1,6 +1,7 @@
 <script setup>
 import { onActivated, ref } from 'vue';
 import PaperArticle from './PaperArticle.vue';
+import ResultComparison from './ResultComparison.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import { auditCards } from '../item-inspector.js';
 import { paperHref } from '../router/index.js';
@@ -21,6 +22,7 @@ const originLabels = {
     reading: 'Paper map',
     map: 'Research map',
     discovery: 'Paper search',
+    results: 'Find results',
     workflow: 'Workflow',
 };
 const root = ref( null );
@@ -46,6 +48,12 @@ defineExpose( { remember } );
 
 onActivated( () => {
     const heading = root.value.querySelector( 'h1' );
+    const brief = root.value.querySelector( '.research-tools[open] > summary' );
+    if ( !position && brief ) {
+        brief.focus( { preventScroll: true } );
+        brief.scrollIntoView( { block: 'center' } );
+        return;
+    }
     const selected = root.value.querySelector( '.result-cell[aria-expanded="true"]' );
     const target = position?.target;
     if ( target && root.value.contains( target ) ) target.focus( { preventScroll: true } );
@@ -86,6 +94,7 @@ function goBack() {
         </header>
         <main class="article-layout" :class="{ 'with-contents': page.paper }">
             <PaperArticle v-if="page.paper" :page="page" :index="index" />
+            <ResultComparison v-else-if="page.kind === 'comparison'" :page="page" :index="index" />
             <article v-else-if="link" class="connection-article">
                 <div class="article-kicker">
                     <span :style="{ '--area-accent': type.color }">{{ type.label }}</span>

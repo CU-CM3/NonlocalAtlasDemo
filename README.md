@@ -45,6 +45,10 @@ Select the paper count to browse mapped papers by group. **Find papers** searche
 
 Search and export run in the browser. Only **Check citations** sends map DOIs to Crossref.
 
+- At 18% zoom or less, each dot represents one paper.
+- Use **Find results** to compare results or collect them in a research packet. Export a prompt, JSON evidence, or BibTeX references.
+- Open **External checks** to see which projects reviewed a paper. Atlas evidence determines result confidence. Preview updates with `npm run update:checks -- --dry-run`, then save them with `npm run update:checks`.
+
 ## Preview and build
 
 Use Node.js 22.12 or newer.

@@ -12,6 +12,7 @@
     "prestart": "npm run build",
     "start": "node --watch scripts/serve.mjs",
     "build": "node scripts/build.mjs",
+    "update:checks": "node scripts/external-checks.mjs",
     "check": "npm run build && node --test \"tests/*.test.mjs\"",
     "test": "npm run check",
     "format": "node scripts/format.mjs --write",

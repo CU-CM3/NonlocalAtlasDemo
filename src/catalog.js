@@ -1,6 +1,6 @@
 import { normalizeDoi } from './discovery.js';
 
-function searchable( value ) {
+export function searchable( value ) {
     return value
         .normalize( 'NFKD' )
         .toLowerCase()

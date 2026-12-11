@@ -111,7 +111,7 @@ function claimNumber( claim ) {
     return escapeText( claim.number || claim.claimKind || 'Result' );
 }
 
-function sourceStatus( claim ) {
+export function sourceStatus( claim ) {
     return escapeText( status[ claim.extractionStatus ] || claim.extractionStatus || 'Source result' );
 }
 

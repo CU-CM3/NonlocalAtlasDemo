@@ -1,5 +1,12 @@
 <script setup>
+import { ref } from 'vue';
+import { downloadBibliography } from '../download.js';
+import { confidenceExplanations, confidenceLabels } from '../contributions.js';
+import ExternalChecks from '../components/ExternalChecks.vue';
+import ResearchTools from '../components/ResearchTools.vue';
+import PaperMatches from '../components/PaperMatches.vue';
 import { paperGroupName } from '../paper-groups.js';
+import { locateHref } from '../router/index.js';
 import { paperText } from '../paper-relations.js';
 import { rich, safeExternalUrl } from '../reading.js';
 import ContributionMatrix from '../components/ContributionMatrix.vue';
@@ -7,6 +14,11 @@ import ConnectionList from '../components/ConnectionList.vue';
 
 const { page, index } = defineProps( { page: Object, index: Object } );
 const { paper, claimId, theory, numerical, incoming, outgoing, related, bibliography } = page;
+const selectedSection =
+    page.claimSection || ( theory.some( ( row ) => row.claim.id === claimId ) ? 'theory' : 'numerical' );
+const selection = ref( null );
+const explain = ref( false );
+const external = index.checksFor( paper );
 const group = paperGroupName( paper );
 const { items } = index;
 const totalsSource = safeExternalUrl( bibliography.url );
@@ -34,44 +46,27 @@ function jump( id ) {
             </button>
         </nav>
         <div class="confidence-key">
-            <strong>Confidence</strong>
-            <ul>
-                <li>
-                    <i data-status="unchecked"></i>
-                    Unchecked
-                </li>
-                <li>
-                    <i data-status="inconclusive"></i>
-                    Inconclusive
-                </li>
-                <li>
-                    <i data-status="concern"></i>
-                    Less likely correct
-                </li>
-                <li>
-                    <i data-status="positive"></i>
-                    Possibly correct
-                </li>
-                <li>
-                    <i data-status="fixed"></i>
-                    Possibly correct after fix
-                </li>
-                <li>
-                    <i data-status="expert"></i>
-                    Expert approved
-                </li>
-                <li>
-                    <i data-status="lean"></i>
-                    Lean verified
-                    <small>Theory</small>
-                </li>
-                <li>
-                    <i data-status="reproducible"></i>
-                    Reproducible
-                    <small>Numerical</small>
+            <strong>Atlas confidence</strong>
+            <button
+                class="explain-levels"
+                type="button"
+                :aria-expanded="explain"
+                aria-controls="confidence-levels"
+                @click="explain = !explain"
+            >
+                {{ explain ? 'Hide definitions' : 'Explain levels' }}
+            </button>
+            <ul id="confidence-levels">
+                <li v-for="( label, status ) in confidenceLabels" :key="status">
+                    <i :data-status="status"></i>
+                    {{ label }}
+                    <small v-if="status === 'lean'">Theory</small>
+                    <small v-if="status === 'reproducible'">Numerical</small>
+                    <p v-if="explain">{{ confidenceExplanations[ status ] }}</p>
                 </li>
             </ul>
         </div>
+        <ExternalChecks :paper="paper" :checks="external" :sources="index.sources" />
     </aside>
     <article class="paper-article" :data-tone="index.tones.get( group )">
         <header id="overview">
@@ -83,6 +78,11 @@ function jump( id ) {
             <p class="byline">{{ paper.authors.join( ' · ' ) }}</p>
         </header>
         <div class="paper-reading">
+            <PaperMatches
+                v-if="page.mapMatches"
+                :rows="page.mapMatches"
+                :filters="page.mapFilters"
+            />
             <div class="paper-conclusion">
                 <strong>{{ paper.conclusion ? 'Main conclusion' : 'Overview' }}</strong>
                 <p v-html="rich( paper.conclusion || paper.summary )"></p>
@@ -112,14 +112,20 @@ function jump( id ) {
                     {{ paper.citationCheckedAt.slice( 0, 10 ) }}.
                 </p>
             </details>
-            <ContributionMatrix section="theory" :results="theory" :initial-id="claimId" />
             <ContributionMatrix
+                @select="selection = $event"
+                section="theory"
+                :results="theory"
+                :initial-id="selectedSection === 'theory' ? claimId : undefined"
+            />
+            <ContributionMatrix
+                @select="selection = $event"
                 section="numerical"
                 :results="numerical"
-                :initial-id="theory.some( ( row ) => row.claim.id === claimId ) ? undefined : claimId"
+                :initial-id="selectedSection === 'numerical' ? claimId : undefined"
             />
         </div>
-        <aside class="paper-context" aria-label="Publication and citations">
+        <aside class="paper-context" aria-label="Publication, research tools and citations">
             <section class="publication">
                 <h2>Publication</h2>
                 <p v-if="paper.journal">{{ paper.journal }}</p>
@@ -132,6 +138,16 @@ function jump( id ) {
                     DOI {{ paper.doi }}
                     <span aria-hidden="true">↗</span>
                 </a>
+                <div class="paper-links">
+                    <a class="paper-locate" :href="locateHref( paper.id )">Locate on map</a>
+                    <button
+                        type="button"
+                        class="paper-bibtex"
+                        @click="downloadBibliography( [ paper ] )"
+                    >
+                        Download BibTeX
+                    </button>
+                </div>
                 <a
                     class="paper-source"
                     :href="safeExternalUrl( paper.versionUrl || paper.source )"
@@ -145,6 +161,12 @@ function jump( id ) {
                     <span aria-hidden="true">↗</span>
                 </a>
             </section>
+            <ResearchTools
+                :page="page"
+                :index="index"
+                :external="external"
+                :selection="selection"
+            />
             <section id="citations">
                 <h2 tabindex="-1">Citations on the map</h2>
                 <details class="citation-block" data-direction="incoming">

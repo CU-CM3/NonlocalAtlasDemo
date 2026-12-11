@@ -1,5 +1,6 @@
 import { paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
+import { normalizeDoi } from '../discovery.js';
 import { contributions } from '../contributions.js';
 import {
     connectionName,
@@ -9,12 +10,35 @@ import {
     relationTypes,
 } from '../paper-relations.js';
 
-export function paperHref( id, claimId ) {
-    return '#paper/' + encodeURIComponent( id ) + ( claimId ? '/' + encodeURIComponent( claimId ) : '' );
+export function paperHref( id, claimId, section ) {
+    const path = '#paper/' + encodeURIComponent( id );
+    if ( !claimId ) return path;
+    const claim = path + '/' + encodeURIComponent( claimId );
+    return section ? claim + '?section=' + encodeURIComponent( section ) : claim;
 }
 
 export function linkHref( id ) {
     return '#link/' + encodeURIComponent( id );
+}
+
+export function locateHref( id ) {
+    return '#map/paper/' + encodeURIComponent( id );
+}
+
+export function readLocatedPaper( hash, items ) {
+    const match = /^#map\/paper\/([^/?#]+)$/.exec( hash );
+    if ( !match ) return;
+    try {
+        const item = items.get( decodeURIComponent( match[ 1 ] ) );
+        if ( item?.kind === 'paper' ) return item.id;
+    } catch {
+        // Ignore an incomplete percent escape in a pasted link.
+    }
+}
+
+export function comparisonHref( first, second ) {
+    const path = ( row ) => row.section + '/' + encodeURIComponent( row.claim.id );
+    return '#compare/' + path( first ) + '/' + path( second );
 }
 
 // A pair of group names survives changes in layout and orientation. Include the
@@ -40,6 +64,18 @@ export function createPageIndex( data ) {
     ] ) {
         for ( const item of rows ) items.set( item.id, { ...item, kind } );
     }
+    const external = new Map();
+    const sources = ( data.externalChecks ?? [] ).map(
+        ( { project, url, updatedAt, manual, records } ) => {
+            for ( const { doi, ...record } of records ) {
+                const key = normalizeDoi( doi );
+                if ( !external.has( key ) ) external.set( key, [] );
+                external.get( key ).push( { project, ...record } );
+            }
+            return { project, url, updatedAt, manual };
+        },
+    );
+    const checksFor = ( paper ) => external.get( normalizeDoi( paper.doi ) ) ?? [];
     const links = paperConnections( data );
     const byId = new Map( links.map( ( link ) => [ link.id, link ] ) );
     const pairs = groupConnections( links );
@@ -109,15 +145,44 @@ export function createPageIndex( data ) {
         };
     }
 
+    function comparisonPage( parts ) {
+        const unavailable = { kind: 'comparison', title: 'Comparison unavailable' };
+        if ( parts.length !== 5 ) return unavailable;
+        const [ , firstSection, firstId, secondSection, secondId ] = parts;
+        if ( firstSection === secondSection && firstId === secondId ) return unavailable;
+        const results = [];
+        for ( const [ section, id ] of [
+            [ firstSection, firstId ],
+            [ secondSection, secondId ],
+        ] ) {
+            if ( section !== 'theory' && section !== 'numerical' ) return unavailable;
+            const claim = items.get( id );
+            if ( claim?.kind !== 'claim' ) return unavailable;
+            const paper = items.get( claim.paperId );
+            const row = contributions( data, paper.id )[ section ].find( ( item ) => item.claim.id === id );
+            if ( !row ) return unavailable;
+            results.push( { ...row, section, paper, external: checksFor( paper ) } );
+        }
+        const key = pairKey( { from: results[ 0 ].paper.id, to: results[ 1 ].paper.id } );
+        return {
+            kind: 'comparison',
+            title: 'Compare results',
+            results,
+            links: pairs.get( key ) || [],
+        };
+    }
+
     function resolve( hash ) {
         const [ path, query ] = hash.slice( 1 ).split( '?' );
         let parts;
         try {
             parts = path.split( '/' ).map( decodeURIComponent );
         } catch {
+            if ( path.startsWith( 'compare/' ) ) return comparisonPage( [] );
             return;
         }
         const [ kind, id, target ] = parts;
+        if ( kind === 'compare' ) return comparisonPage( parts );
         if ( kind === 'groups' ) return groupPage( id, target, new URLSearchParams( query ) );
         if ( kind === 'link' ) {
             const link = byId.get( id );
@@ -136,8 +201,15 @@ export function createPageIndex( data ) {
                 ( e ) => items.get( e.claimId )?.paperId === paper.id,
             )?.claimId;
         }
-        return paperPage( paper, claimId );
+        const page = paperPage( paper, claimId );
+        const section = new URLSearchParams( query ).get( 'section' );
+        if (
+            [ 'theory', 'numerical' ].includes( section ) &&
+            page[ section ].some( ( row ) => row.claim.id === claimId )
+        )
+            page.claimSection = section;
+        return page;
     }
 
-    return { items, links, resolve, tones: paperGroupTones( data.papers ) };
+    return { items, links, resolve, sources, checksFor, tones: paperGroupTones( data.papers ) };
 }

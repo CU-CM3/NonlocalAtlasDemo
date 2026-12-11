@@ -1,9 +1,11 @@
-const cardWidth = 370;
+// Layout units are independent of the camera. Even grid spans keep dot centers on the grid.
+export const mapGrid = 10;
+const cardWidth = 380;
 const cardHeight = 260;
-const columnGap = 128;
+const columnGap = 120;
 const rowGap = 120;
-export const groupInset = 34;
-export const groupHeaderHeight = 78;
+export const groupInset = 40;
+export const groupHeaderHeight = 80;
 
 // Pack small groups into the same column (landscape) or row (portrait).
 function layoutBands( byArea, portrait, maxSpan ) {

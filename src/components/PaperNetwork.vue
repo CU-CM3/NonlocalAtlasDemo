@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { searchCatalog } from '../catalog.js';
 import { safeExternalUrl } from '../reading.js';
 import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
@@ -17,14 +18,55 @@ const props = defineProps( {
     data: { type: Object, required: true },
     query: { type: String, default: '' },
     browsing: Boolean,
+    checksFor: Function,
+    matchCounts: Map,
     secondary: { type: Boolean, default: true },
     memory: { type: Object, required: true },
 } );
 const emit = defineEmits( [ 'open-paper', 'open-connection', 'open-group', 'set-scope', 'count' ] );
 const root = ref( null );
+// The browser needs only the paper buttons to measure the first view.
+const level = ref( import.meta.env.SSR ? 'full' : 'dots' );
+const dots = computed( () => level.value === 'dots' );
+const detailed = computed( () => level.value === 'full' || level.value === 'titles' );
+const drawEdges = ref( import.meta.env.SSR );
 const bundles = shallowRef( [] );
 const highlighted = shallowRef( null );
 const previewStyle = shallowRef( {} );
+const touchPreview = shallowRef( null );
+const openPreviewButton = ref( null );
+const previewAtBottom = ref( true );
+let lastPointerType;
+
+function dismissPreview( returnFocus = false ) {
+    const button = touchPreview.value?.button;
+    touchPreview.value = null;
+    if ( returnFocus ) button?.focus( { preventScroll: true } );
+}
+
+function pressMap( event ) {
+    lastPointerType = event.pointerType;
+    if ( !event.target.closest( '.dot-preview' ) ) dismissPreview();
+}
+
+async function selectPaper( paper, event ) {
+    // Some touch browsers send a MouseEvent for click after a touch pointerup.
+    if ( !dots.value || !event.detail || ( event.pointerType || lastPointerType ) !== 'touch' )
+        return openPaper( paper, event );
+    const button = event.currentTarget;
+    const box = root.value.getBoundingClientRect();
+    previewAtBottom.value = event.clientY < box.top + box.height / 2;
+    touchPreview.value = { paper, button };
+    canvas.hoverPaper( null );
+    await nextTick();
+    openPreviewButton.value?.focus( { preventScroll: true } );
+}
+
+function openPreview() {
+    const { paper, button } = touchPreview.value;
+    dismissPreview();
+    emit( 'open-paper', paper.id, undefined, button );
+}
 
 function linkCount( bundle ) {
     const count = bundle.links.length;
@@ -36,7 +78,7 @@ function describeBundle( bundle ) {
 }
 
 function previewBundle( bundle, event ) {
-    if ( event.pointerType === 'touch' ) return;
+    if ( event.pointerType === 'touch' || highlighted.value === bundle ) return;
     const box = root.value.getBoundingClientRect();
     const badge = event.currentTarget.querySelector( '.group-link-count' ).getBoundingClientRect();
     const x = ( event.clientX ?? badge.left + badge.width / 2 ) - box.left;
@@ -77,6 +119,45 @@ const papers = computed( () => {
 } );
 const byId = computed( () => new Map( papers.value.map( ( paper ) => [ paper.id, paper ] ) ) );
 const tones = computed( () => paperGroupTones( props.data.papers ) );
+const browseInput = ref( null );
+const browseQuery = ref( '' );
+const browseTerm = computed( () => browseQuery.value.trim().toLowerCase() );
+const checkedOnly = ref( false );
+function matchLabel( id ) {
+    const count = props.matchCounts.get( id ) || 0;
+    return count === 1 ? '1 matching result' : count + ' matching results';
+}
+// Search within the current scope without changing the map or its camera.
+const browseIndex = computed( () =>
+    papers.value
+        .filter( ( paper ) => !props.matchCounts || props.matchCounts.has( paper.id ) )
+        .map( ( paper ) => ( {
+            ...paper,
+            checked: !!props.checksFor?.( paper ).length,
+            keywords: [
+                paper.id,
+                paper.shortTitle,
+                paper.mapLabel,
+                paperGroupName( paper ),
+                ...( paper.keywords || [] ),
+            ],
+        } ) ),
+);
+const matches = computed( () => {
+    const query = browseTerm.value;
+    if ( !query ) return browseIndex.value;
+    const exact = browseIndex.value.find( ( paper ) => paper.id.toLowerCase() === query );
+    return exact ? [ exact ] : searchCatalog( browseIndex.value, query );
+} );
+const checkedMatches = computed( () => matches.value.filter( ( paper ) => paper.checked ) );
+const browsePapers = computed( () => ( checkedOnly.value ? checkedMatches.value : matches.value ) );
+const browseGroups = computed( () => {
+    if ( !props.matchCounts && !checkedOnly.value && !browseTerm.value ) return groups.value;
+    const ids = new Set( browsePapers.value.map( ( paper ) => paper.id ) );
+    return groups.value
+        .map( ( group ) => ( { ...group, papers: group.papers.filter( ( paper ) => ids.has( paper.id ) ) } ) )
+        .filter( ( group ) => group.papers.length );
+} );
 const groups = computed( () =>
     paperGroupLayout( props.data.papers )
         .groups.map( ( group ) => ( {
@@ -93,9 +174,17 @@ const connections = computed( () =>
 
 let canvas;
 function mountCanvas() {
+    dismissPreview();
     canvas?.dispose();
     canvas = mountNetwork( root.value, props.data, props.memory, {
         openConnection: ( connection, trigger ) => emit( 'open-connection', connection, trigger ),
+        showCards( nextLevel ) {
+            if ( nextLevel !== 'dots' ) dismissPreview();
+            level.value = nextLevel;
+        },
+        showPaperLinks( visible ) {
+            drawEdges.value = visible;
+        },
         showGroupLinks( routes ) {
             bundles.value = routes.map( ( route ) => ( {
                 ...route,
@@ -121,27 +210,95 @@ function locate( id, control ) {
     control.closest( 'dialog' )?.close();
     canvas.locatePaper( id );
 }
+defineExpose( { locatePaper: ( id ) => canvas.locatePaper( id ) } );
+
+function clearBrowse() {
+    browseQuery.value = '';
+    checkedOnly.value = false;
+    browseInput.value.focus();
+}
+
+function selectMatch( event ) {
+    if ( !browsePapers.value.length ) return;
+    if ( browsePapers.value.length === 1 )
+        return locate( browsePapers.value[ 0 ].id, event.currentTarget );
+    const firstGroup = event.currentTarget.closest( '.paper-results' ).querySelector( 'details' );
+    firstGroup.open = true;
+    firstGroup.querySelector( '.paper-result' ).focus();
+}
 
 function openPaper( paper, event ) {
     emit( 'open-paper', paper.id, undefined, event.currentTarget );
 }
 
 onMounted( mountCanvas );
+watch(
+    drawEdges,
+    ( visible ) => {
+        if ( visible ) canvas.refreshEdges();
+    },
+    { flush: 'post' },
+);
 watch( [ () => props.data, () => props.query, () => props.secondary ], mountCanvas, { flush: 'post' } );
 onBeforeUnmount( () => canvas?.dispose() );
 </script>
 
 <template>
-    <section ref="root" class="network-shell" aria-labelledby="network-heading">
+    <section
+        ref="root"
+        class="network-shell"
+        aria-labelledby="network-heading"
+        @pointerdown.capture="pressMap"
+        @keydown.esc="touchPreview && dismissPreview( true )"
+    >
         <h1 id="network-heading" class="sr-only">{{ data.title }}</h1>
         <Teleport to="#network-guide">
             <div v-if="browsing" class="paper-results">
-                <p v-if="!groups.length">No papers in this view.</p>
+                <form role="search" aria-label="Mapped papers" @submit.prevent="selectMatch">
+                    <input
+                        ref="browseInput"
+                        v-model="browseQuery"
+                        id="map-paper-search"
+                        type="search"
+                        autocomplete="off"
+                        aria-label="Search mapped papers"
+                        placeholder="Title, author, ID, DOI, or group"
+                    />
+                    <label
+                        v-if="checkedOnly || browseIndex.some( ( paper ) => paper.checked )"
+                        class="checks-filter"
+                    >
+                        <input type="checkbox" v-model="checkedOnly" />
+                        With external checks ({{ checkedMatches.length }})
+                    </label>
+                    <div class="browse-summary">
+                        <span role="status">
+                            {{ browsePapers.length }} of {{ browseIndex.length }}
+                            {{ browseIndex.length === 1 ? 'paper' : 'papers' }}
+                        </span>
+                        <button
+                            v-if="browseQuery || checkedOnly"
+                            type="button"
+                            aria-label="Clear search and filters"
+                            @click="clearBrowse"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                </form>
+                <p v-if="matchCounts?.size === 0" class="browse-empty">
+                    No papers match. Select Results to change the filters.
+                </p>
+                <p v-else-if="!browseGroups.length" class="browse-empty">
+                    No papers match. Try fewer terms or clear the filters.
+                </p>
                 <details
-                    v-for="group in groups"
+                    v-for="group in browseGroups"
                     :key="group.name"
                     :data-tone="tones.get( group.name )"
-                    :open="groups.length === 1"
+                    :open="
+                        !!matchCounts || browseGroups.length === 1 || !!browseTerm || checkedOnly
+                    "
                 >
                     <summary>
                         <span>{{ group.name }}</span>
@@ -155,15 +312,30 @@ onBeforeUnmount( () => canvas?.dispose() );
                         :title="paper.title"
                         @click="locate( paper.id, $event.currentTarget )"
                     >
-                        <span>{{ paper.year }}</span>
-                        <span>{{ paper.shortTitle }}</span>
+                        <span>
+                            {{ paper.year }}
+                            <template v-if="browseTerm">
+                                <br />
+                                {{ paper.id }}
+                            </template>
+                        </span>
+                        <span>
+                            {{ browseTerm ? paper.title : paper.shortTitle }}
+                            <small v-if="matchCounts">{{ matchLabel( paper.id ) }}</small>
+                            <small v-if="browseTerm">{{ paper.authors.join( ' · ' ) }}</small>
+                        </span>
                         <span aria-hidden="true">↗</span>
                     </button>
                 </details>
             </div>
             <div v-else class="network-guide-content">
+                <p v-if="matchCounts">
+                    A square marks each matching dot. Select the paper count to browse the matching
+                    papers. Open a highlighted paper to see the matching results. Select Clear to
+                    restore your map.
+                </p>
                 <div class="network-selects">
-                    <label>
+                    <label v-if="!matchCounts">
                         Paper scope
                         <select
                             class="paper-scope"
@@ -202,17 +374,32 @@ onBeforeUnmount( () => canvas?.dispose() );
                 <p v-if="data.scope?.originalPaperIds">{{ data.scope.note }}</p>
                 <ul>
                     <li>
+                        Select Dots to see one dot per paper. A ring marks a core paper. Hover over
+                        a dot or focus it to read the title. On a touchscreen, tap a dot to preview
+                        the paper. Select Open paper to read it. Select Cards to return. The map
+                        also shows dots at 18% zoom or less.
+                    </li>
+                    <li>
                         At 40% zoom or less, each number counts the links between two groups. Hover
                         over a line to see how the research areas connect. Select the number to read
                         the explanation and check the sources.
                     </li>
                     <li>
                         Select the paper count to browse the map by group. Find papers searches the
-                        rest of the NonlocalAtlas catalog.
+                        rest of the NonlocalAtlas catalog. Find results searches statements,
+                        assumptions, and reviews on the map.
                     </li>
                     <li>Zoom in to see full titles, authors, and keywords.</li>
                     <li>Select a group title to fold or expand its papers.</li>
                     <li>Select a paper to read its conclusions, results, and citations.</li>
+                    <li>
+                        Open External checks to see which projects examined the paper. Only Atlas
+                        checks set result confidence.
+                    </li>
+                    <li>
+                        Select a result. Open Research agent tools to prepare a task with its
+                        sources and assumptions.
+                    </li>
                     <li>
                         At 80% zoom or more, use DOI to open a paper or Connections to see its
                         links.
@@ -269,6 +456,13 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </details>
             </div>
         </Teleport>
+        <span v-if="dots && papers.length" class="dot-key" :class="{ 'match-key': matchCounts }">
+            <span v-if="matchCounts">Match</span>
+            <span v-else>
+                Core
+                <span>paper</span>
+            </span>
+        </span>
         <div class="network-controls" role="group" aria-label="Map controls">
             <button
                 data-net-action="out"
@@ -278,7 +472,10 @@ onBeforeUnmount( () => canvas?.dispose() );
             >
                 −
             </button>
-            <output class="network-scale" aria-label="Zoom level"></output>
+            <output
+                class="network-scale"
+                :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
+            ></output>
             <button
                 data-net-action="in"
                 aria-label="Zoom in"
@@ -288,6 +485,13 @@ onBeforeUnmount( () => canvas?.dispose() );
                 +
             </button>
             <button data-net-action="fit" @click="canvas.toggleOverview()">Fit all</button>
+            <button
+                data-net-action="dots"
+                :title="dots ? 'Show paper cards' : 'Show all papers as dots'"
+                @click="canvas.toggleDots()"
+            >
+                {{ dots ? 'Cards' : 'Dots' }}
+            </button>
             <button data-net-action="clear" hidden @click="canvas.clearFocus()">Clear focus</button>
         </div>
         <div
@@ -324,7 +528,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         role="button"
                         tabindex="0"
                         :aria-label="describeBundle( bundle )"
-                        @pointerenter="previewBundle( bundle, $event )"
+                        @pointermove="previewBundle( bundle, $event )"
                         @pointerleave="highlighted = null"
                         @focus="previewBundle( bundle, $event )"
                         @blur="highlighted = null"
@@ -342,7 +546,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         </g>
                     </g>
                     <g
-                        v-for="link in connections"
+                        v-for="link in drawEdges ? connections : []"
                         :key="link.id"
                         class="network-edge"
                         :data-edge="link.id"
@@ -401,19 +605,26 @@ onBeforeUnmount( () => canvas?.dispose() );
                             :aria-labelledby="'map-paper-' + paper.id"
                             :id="'deck-' + paper.id"
                             :data-paper="paper.id"
+                            :data-matches="matchCounts ? matchCounts.get( paper.id ) || 0 : undefined"
                             @pointerenter="
                                 $event.pointerType !== 'touch' && canvas.hoverPaper( paper.id )
                             "
                             @pointerleave="canvas.hoverPaper( null )"
-                            @focusin="canvas.hoverPaper( paper.id )"
+                            @focusin="!touchPreview && canvas.hoverPaper( paper.id )"
                             @focusout="
                                 !$event.currentTarget.contains( $event.relatedTarget ) &&
                                 canvas.hoverPaper( null )
                             "
                         >
-                            <header>
-                                <span>{{ paper.year }}</span>
+                            <header v-if="!dots">
+                                <span>
+                                    {{ paper.year }}
+                                    <template v-if="detailed && matchCounts?.has( paper.id )">
+                                        · {{ matchLabel( paper.id ) }}
+                                    </template>
+                                </span>
                                 <button
+                                    v-if="detailed"
                                     class="expand-button"
                                     :data-expand-paper="paper.id"
                                     title="Open paper page"
@@ -430,21 +641,32 @@ onBeforeUnmount( () => canvas?.dispose() );
                                     :id="'map-paper-' + paper.id"
                                     class="network-title"
                                     :data-read-paper="paper.id"
-                                    :title="paper.title"
-                                    :aria-label="paper.title"
-                                    @click="openPaper( paper, $event )"
+                                    :title="dots ? undefined : paper.title"
+                                    :aria-label="
+                                        matchCounts
+                                            ? paper.title + ' · ' + matchLabel( paper.id )
+                                            : paper.title
+                                    "
+                                    :data-previewed="
+                                        touchPreview?.paper.id === paper.id || undefined
+                                    "
+                                    @click="selectPaper( paper, $event )"
                                 >
-                                    <span class="paper-full-title">{{ paper.title }}</span>
-                                    <span class="paper-map-label">
+                                    <span v-if="detailed" class="paper-full-title">
+                                        {{ paper.title }}
+                                    </span>
+                                    <span v-if="!dots" class="paper-map-label">
                                         {{ paper.mapLabel || paper.shortTitle }}
                                     </span>
                                 </button>
                             </h3>
-                            <p class="network-authors">{{ paper.authors.join( ' · ' ) }}</p>
-                            <ul class="network-keywords">
+                            <p v-if="detailed" class="network-authors">
+                                {{ paper.authors.join( ' · ' ) }}
+                            </p>
+                            <ul v-if="detailed" class="network-keywords">
                                 <li v-for="( word, k ) in paper.keywords" :key="k">{{ word }}</li>
                             </ul>
-                            <footer>
+                            <footer v-if="level === 'full'">
                                 <a
                                     v-if="safeExternalUrl( paper.url )"
                                     :href="safeExternalUrl( paper.url )"
@@ -457,7 +679,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                                 <button
                                     :data-focus-paper="paper.id"
                                     :aria-label="'Connections for ' + paper.shortTitle"
-                                    aria-pressed="false"
+                                    :aria-pressed="memory.focus === paper.id"
                                     @click="canvas.setFocus( paper.id )"
                                 >
                                     Connections
@@ -468,7 +690,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </section>
             </div>
         </div>
-        <p v-if="!papers.length" class="network-empty">
+        <p v-if="matchCounts?.size === 0" class="network-empty" role="status">
+            No papers match. Select Results to change the filters.
+        </p>
+        <p v-else-if="!papers.length" class="network-empty">
             {{
                 !data.papers.length
                     ? 'This atlas contains no public papers.'
@@ -478,6 +703,25 @@ onBeforeUnmount( () => canvas?.dispose() );
             }}
         </p>
         <div class="network-tooltip" role="tooltip" hidden></div>
+        <aside
+            v-if="touchPreview"
+            class="dot-preview"
+            :class="{ 'at-bottom': previewAtBottom }"
+            :data-tone="tones.get( paperGroupName( touchPreview.paper ) )"
+            aria-labelledby="dot-preview-title"
+        >
+            <p>
+                {{ touchPreview.paper.year }} · {{ paperGroupName( touchPreview.paper ) }}
+                <template v-if="matchCounts">· {{ matchLabel( touchPreview.paper.id ) }}</template>
+            </p>
+            <h2 id="dot-preview-title">{{ touchPreview.paper.title }}</h2>
+            <div>
+                <button ref="openPreviewButton" type="button" @click="openPreview">
+                    Open paper
+                </button>
+                <button type="button" @click="dismissPreview( true )">Dismiss</button>
+            </div>
+        </aside>
         <aside v-if="highlighted" class="group-preview" :style="previewStyle" role="tooltip">
             <strong>{{ highlighted.reading.title }}</strong>
             <p>{{ highlighted.reading.summary }}</p>

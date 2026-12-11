@@ -1,3 +1,5 @@
+import { mapGrid } from './paper-groups.js';
+
 // Translate atlas records into the inputs used by the local Autoform layout adapters.
 export const edgeLabels = {
     cites: 'Citation',
@@ -7,6 +9,20 @@ export const edgeLabels = {
 };
 
 const defaultStage = { w: 820, h: 580 };
+
+// Snap opposite edges together so adjacent regions retain their order.
+function paperBox( box ) {
+    const snap = ( value ) => Math.round( value / mapGrid ) * mapGrid;
+    const x = snap( box.x );
+    const y = snap( box.y );
+    return {
+        ...box,
+        x,
+        y,
+        w: Math.max( mapGrid, snap( box.x + box.w ) - x ),
+        h: Math.max( mapGrid, snap( box.y + box.h ) - y ),
+    };
+}
 
 function indexedChildren( { tasks, claims } ) {
     const children = new Map();
@@ -49,7 +65,7 @@ export function mapLayout( data, focusPaper = null, stage = defaultStage ) {
     const layout = engine.packLevels( { regions, region_edges: [] }, stage );
     const nodes = data.papers.flatMap( ( { id } ) => {
         const rows = children.get( id ) || [];
-        const box = layout.boxes[ id ];
+        const box = paperBox( layout.boxes[ id ] );
         const boxes = engine.packPart(
             { part: { id }, children: rows.map( region ), results: [], edges: [] },
             box,
@@ -81,7 +97,7 @@ export function dependencyLayout( data, focusId, kind = 'uses' ) {
     const { boxes, bounds } = engine.layout( neighborhood, 100 );
     const nodes = Object.entries( boxes ).map( ( [ index, box ] ) => ( {
         id: records[ index ].id,
-        box,
+        box: kind === 'cites' ? paperBox( box ) : box,
         kind: kind === 'cites' ? 'paper' : 'claim',
     } ) );
     const visible = new Set( nodes.map( ( { id } ) => id ) );
@@ -139,6 +155,7 @@ export function citationLayout( data, stage = defaultStage ) {
         band: 0,
     };
     const { cards } = engine.layoutCommunity( data.papers, pairs, [], box );
+    for ( const { id } of data.papers ) cards[ id ] = paperBox( cards[ id ] );
     const routes = engine.bundleEdges( cards, pairs, { ...box, margin: 30 }, true );
     const edges = citations.map( ( edge ) => routedCitation( edge, routes ) );
     const nodes = data.papers.map( ( { id } ) => ( { id, kind: 'paper', box: cards[ id ] } ) );
@@ -183,10 +200,10 @@ export function tieredLayout( data, { tier = 'all', cluster = 'all', focus = nul
         related.filter( ( _, index ) => index % 2 === 0 ),
         related.filter( ( _, index ) => index % 2 === 1 ),
     ];
-    const width = 222;
-    const height = 62;
-    const columnStride = width + 72;
-    const rowStride = 84;
+    const width = 220;
+    const height = 60;
+    const columnStride = width + 70;
+    const rowStride = 80;
     const nodes = columns.flatMap( ( column, columnIndex ) =>
         column.map( ( { id }, rowIndex ) => ( {
             id,
@@ -205,7 +222,7 @@ export function tieredLayout( data, { tier = 'all', cluster = 'all', focus = nul
         bounds: {
             x: -25,
             y: -25,
-            w: ( related.length ? 3 : 1 ) * columnStride - 72 + 50,
+            w: ( related.length ? 2 : 0 ) * columnStride + width + 50,
             h: ( rows - 1 ) * rowStride + height + 50,
         },
     };

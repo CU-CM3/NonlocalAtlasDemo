@@ -253,6 +253,23 @@
     color: #1c312b;
 }
 
+.paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    font-size: 14px;
+}
+
+.paper-bibtex {
+    padding-inline: 0;
+    border: none;
+    color: var(--green);
+    text-decoration: underline;
+    font-size: 14px;
+    min-height: 38px;
+}
+
 .paper-doi {
     display: block;
     font-size: 14px;
@@ -360,10 +377,25 @@
     font-size: 13px;
 }
 
+.paper-contents .explain-levels {
+    margin: -8px 0 9px;
+    font-size: 13px;
+    min-height: 32px;
+}
+
 .confidence-key li {
     display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
+}
+
+.confidence-key li p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
 .confidence-key small {
@@ -417,10 +449,6 @@
 .result-cell[data-status='inconclusive'] {
     border-style: dashed;
     border-color: #7a8591;
-}
-
-.confidence-key [data-status='concern'] {
-    background: linear-gradient(90deg, #fff1ed, #f27b69);
 }
 
 /* Numbered contribution grids */
@@ -648,6 +676,9 @@
         23px/1.35 Georgia,
         serif;
 }
+.result-detail > .save-result {
+    margin-bottom: 12px;
+}
 
 .result-detail h4 {
     margin: 20px 0 6px;
@@ -855,6 +886,7 @@
         display: none;
     }
 
+    .paper-locate,
     .byline,
     .publication p {
         margin: 0;
