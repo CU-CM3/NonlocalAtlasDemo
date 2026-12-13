@@ -8,10 +8,15 @@ export const groupInset = 40;
 export const groupHeaderHeight = 80;
 
 // Pack small groups into the same column (landscape) or row (portrait).
-function layoutBands( byArea, portrait, maxSpan ) {
+function layoutBands( byArea, portrait, maxSpan, compact ) {
     const bands = [];
     for ( const [ name, members ] of byArea ) {
-        const columns = Math.ceil( Math.sqrt( members.length / ( portrait ? 1 : 2 ) ) );
+        let columns = Math.ceil( Math.sqrt( members.length / ( portrait ? 1 : 2 ) ) );
+        if ( compact ) {
+            columns = portrait
+                ? Math.min( members.length, maxSpan )
+                : Math.ceil( members.length / maxSpan );
+        }
         const span = portrait ? columns : Math.ceil( members.length / columns );
         let band = bands.find( ( entry ) => entry.span + span <= maxSpan );
         if ( !band ) {
@@ -35,9 +40,9 @@ export function paperGroupTones( papers ) {
     return new Map( Array.from( names, ( name, i ) => [ name, palette[ i % palette.length ] ] ) );
 }
 
-export function paperGroupLayout( papers, portrait = false ) {
+export function paperGroupLayout( papers, portrait = false, compactSpan ) {
     // Leave room for the connection counts at the smaller portrait fit scale.
-    const groupGap = portrait ? 340 : 250;
+    const groupGap = compactSpan ? 160 : portrait ? 340 : 250;
     const byArea = new Map();
     for ( const paper of papers ) {
         const name = paperGroupName( paper );
@@ -47,8 +52,9 @@ export function paperGroupLayout( papers, portrait = false ) {
     const positions = new Map();
     const groups = [];
     let bandStart = 0;
-    const maxSpan = portrait ? 3 : Math.max( 3, Math.ceil( Math.sqrt( papers.length / 2 ) ) );
-    for ( const band of layoutBands( byArea, portrait, maxSpan ) ) {
+    const maxSpan =
+        compactSpan ?? ( portrait ? 3 : Math.max( 3, Math.ceil( Math.sqrt( papers.length / 2 ) ) ) );
+    for ( const band of layoutBands( byArea, portrait, maxSpan, !!compactSpan ) ) {
         let nextGroup = 0;
         let bandSize = 0;
         for ( const [ name, columns ] of band.areas ) {

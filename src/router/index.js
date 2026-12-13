@@ -17,6 +17,10 @@ export function paperHref( id, claimId, section ) {
     return section ? claim + '?section=' + encodeURIComponent( section ) : claim;
 }
 
+export function readerHref( id ) {
+    return id ? '#reader/' + encodeURIComponent( id ) : '#reader';
+}
+
 export function linkHref( id ) {
     return '#link/' + encodeURIComponent( id );
 }
@@ -182,6 +186,11 @@ export function createPageIndex( data ) {
             return;
         }
         const [ kind, id, target ] = parts;
+        if ( kind === 'reader' ) {
+            const start = id ?? data.papers[ 0 ]?.id;
+            if ( parts.length > 2 || items.get( start )?.kind !== 'paper' ) return;
+            return { kind, title: 'All papers', start };
+        }
         if ( kind === 'compare' ) return comparisonPage( parts );
         if ( kind === 'groups' ) return groupPage( id, target, new URLSearchParams( query ) );
         if ( kind === 'link' ) {

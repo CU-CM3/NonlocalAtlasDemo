@@ -8,6 +8,7 @@ import { readCatalog } from './scripts/catalog.mjs';
 import { readExternalChecks } from './scripts/external-checks.mjs';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
+const defaultPort = 4175;
 
 function escapeHtml( value ) {
     return value
@@ -79,8 +80,10 @@ export default defineConfig( {
     plugins: [ vue(), atlasData() ],
     resolve: { alias: { '@': src } },
     optimizeDeps: { entries: [ 'index.html' ] },
+    preview: { port: defaultPort },
     server: {
         host: '127.0.0.1',
+        port: defaultPort,
         fs: {
             deny: [
                 '.env',

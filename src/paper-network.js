@@ -9,6 +9,8 @@ import {
 
 import { paperGroupLayout, groupHeaderHeight, groupInset, mapGrid } from './paper-groups.js';
 import { bindMapTouch } from './map-touch.js';
+import { paperRoadRoutes } from './paper-roads.js';
+import { groupRoads, paperRoads } from './connection-roads.js';
 import {
     groupedConnectionGeometry,
     groupLinks,
@@ -61,6 +63,31 @@ export function dotPositions( positions, size ) {
     return dots;
 }
 
+// A drag toggles each enclosed paper against its state at pointerdown. Moving back
+// over a paper or shrinking the rectangle therefore never toggles it twice.
+export function rectangleSelection( selected, positions, pose ) {
+    const before = new Set( selected );
+    const papers = [];
+    for ( const [ id, box ] of positions ) {
+        if ( typeof id !== 'string' ) continue; // Folded group, not a visible paper.
+        const left = pose.x + box.x * pose.z;
+        const top = pose.y + box.y * pose.z;
+        papers.push( { id, left, top, right: left + box.w * pose.z, bottom: top + box.h * pose.z } );
+    }
+    return ( rect ) => {
+        for ( const { id, left, top, right, bottom } of papers ) {
+            const inside =
+                !!rect &&
+                left >= rect.x &&
+                top >= rect.y &&
+                right <= rect.x + rect.w &&
+                bottom <= rect.y + rect.h;
+            if ( before.has( id ) !== inside ) selected.add( id );
+            else selected.delete( id );
+        }
+    };
+}
+
 export function boundsOf( boxes ) {
     const rows = [ ...boxes ];
     if ( !rows.length ) return { x: 0, y: 0, w: 1000, h: 600 };
@@ -72,6 +99,26 @@ export function boundsOf( boxes ) {
         w: Math.max( ...rows.map( ( b ) => b.x + b.w ) ) - x,
         h: Math.max( ...rows.map( ( b ) => b.y + b.h ) ) - y,
     };
+}
+
+// Try different numbers of rows (or columns on a phone) and keep the largest readable cards.
+export function subgraphLayout( papers, width, height ) {
+    let best;
+    let scale = -Infinity;
+    const limit = Math.max( 1, Math.ceil( Math.sqrt( papers.length ) ) );
+    for ( let span = 1; span <= limit; span++ ) {
+        const layout = paperGroupLayout( papers, width < height, span );
+        const bounds = boundsOf( layout.groups );
+        const fit = Math.min(
+            Math.max( 1, width - 64 ) / bounds.w,
+            Math.max( 1, height - 152 ) / bounds.h,
+        );
+        if ( fit > scale ) {
+            best = layout;
+            scale = fit;
+        }
+    }
+    return best;
 }
 
 export function primaryConnections( data, positions = paperPositions( data.papers ) ) {
@@ -121,9 +168,21 @@ export function mountNetwork(
     root,
     data,
     memory,
-    { openConnection, enabled, showGroupLinks, showCards, showPaperLinks },
+    {
+        openConnection,
+        enabled,
+        showGroupLinks,
+        showRoads,
+        useBundledLines = () => true,
+        showCards,
+        showPaperLinks,
+        subgraph,
+        selectionLinks,
+        getSelection,
+    },
 ) {
     const viewport = root.querySelector( '.network-viewport' );
+    const rectangle = root.querySelector( '.selection-rectangle' );
     const world = root.querySelector( '.network-world' );
     const tip = root.querySelector( '.network-tooltip' );
     const cards = [ ...root.querySelectorAll( '.network-card' ) ];
@@ -145,6 +204,7 @@ export function mountNetwork(
     let labelBoxes;
     let drawnPositions;
     let representatives;
+    let routes;
     let geometryZoom;
 
     function placeGroups() {
@@ -234,13 +294,18 @@ export function mountNetwork(
             );
         }
         geometryZoom = null;
+        routes = null;
     }
 
     function placeCards( w, h ) {
-        const usePortrait = w < 700 && w < h;
+        const usePortrait = ( !!subgraph || w < 700 ) && w < h;
         if ( portrait === usePortrait ) return false;
         portrait = usePortrait;
-        layout = portrait ? paperGroupLayout( data.papers, true ) : landscape;
+        layout = subgraph
+            ? subgraphLayout( subgraph, w, h )
+            : portrait
+              ? paperGroupLayout( data.papers, true )
+              : landscape;
         const bounds = boundsOf( layout.groups );
         world.style.width = bounds.x + bounds.w + groupInset + 'px';
         world.style.height = bounds.y + bounds.h + groupInset + 'px';
@@ -265,7 +330,7 @@ export function mountNetwork(
     let cardPose = restore ? memory.cardPose : null;
     let hover = null;
     let dotSize = 0;
-    let grouped = world.classList.contains( 'group-overview' );
+    let grouped = false;
     memory.focus = focus;
     const routed = new Set();
     function updateGeometry( visible ) {
@@ -292,46 +357,66 @@ export function mountNetwork(
     }
 
     function updateEdges() {
-        const overviewLinks = showGroupLinks && !focus && pose.z <= 0.4;
+        const bundled = showRoads && useBundledLines();
+        const choosing = !!selectionLinks && !subgraph;
+        const overviewLinks = showGroupLinks && !selectionLinks && !focus && pose.z <= 0.4;
         const pairs = overviewLinks ? groupLinks( frameBoxes, connections, enabled ) : [];
         if ( grouped || overviewLinks ) {
             grouped = pairs.length > 0 || ( !!overviewLinks && !!dotSize );
-            world.classList.toggle( 'group-overview', grouped );
-            world.style.setProperty( '--heading-scale', 0.4 / pose.z );
-            showGroupLinks( overviewRoutes( frameBoxes, pairs, pose.z, portrait ) );
+            const overview = overviewRoutes( frameBoxes, pairs, pose.z, portrait );
+            if ( grouped && bundled ) {
+                const { roads, counts } = groupRoads( overview, frameBoxes, pose.z );
+                showRoads( roads );
+                showGroupLinks( counts );
+            } else showGroupLinks( overview );
         }
-        const active = focus || ( !grouped && hover );
+        // Keep the group labels legible while showing individual links at small scales.
+        world.classList.toggle( 'group-overview', grouped || ( !!selectionLinks && pose.z <= 0.4 ) );
+        world.style.setProperty( '--heading-scale', 0.4 / pose.z );
+        const active = !choosing && ( focus || ( !grouped && hover ) );
         cards.forEach( ( c ) => c.classList.toggle( 'chosen', c.dataset.paper === active ) );
-        showPaperLinks?.( !grouped );
-        if ( grouped && showPaperLinks ) {
+        showPaperLinks?.( !grouped && !bundled );
+        // Vue removes the original paths in both the overview and the bundled view.
+        if ( bundled || ( grouped && showPaperLinks ) ) {
             nodes.clear();
             routed.clear();
+            if ( grouped ) return;
+        }
+        // Include every permitted link in the selection, even those omitted in the overview.
+        let visible = grouped ? new Set() : selectionLinks;
+        if ( !visible ) {
+            primary ??= primaryConnections( data, landscape.positions );
+            visible = new Set(
+                visibleConnections( connections, primary, enabled, active )
+                    .filter( ( { from, to } ) => representatives.get( from ) !== representatives.get( to ) )
+                    .map( ( { id } ) => id ),
+            );
+        }
+        if ( bundled ) {
+            // Reuse the street layout across changes to zoom, focus and filters.
+            routes ??= paperRoadRoutes( drawnPositions, representatives, frameBoxes, connections );
+            const included = routes.filter(
+                ( { link } ) =>
+                    visible.has( link.id ) &&
+                    ( !focus || choosing || link.from === focus || link.to === focus ),
+            );
+            const dots = dotSize ? dotPositions( drawnPositions, dotSize ) : null;
+            showRoads( paperRoads( included, pose.z, dots ), active );
             return;
         }
         if ( !nodes.size ) {
             for ( const edge of root.querySelectorAll( '.network-edge' ) )
                 nodes.set( edge.dataset.edge, edge );
-            // Vue calls refreshEdges after it inserts the individual paths.
             if ( !nodes.size ) return;
             for ( const connection of connections ) bindConnection( connection );
-            primary ??= primaryConnections( data, landscape.positions );
         }
-        const visible = new Set(
-            grouped
-                ? []
-                : visibleConnections( connections, primary, enabled, active )
-                      .filter(
-                          ( { from, to } ) => representatives.get( from ) !== representatives.get( to ),
-                      )
-                      .map( ( { id } ) => id ),
-        );
         updateGeometry( visible );
         for ( const r of connections ) {
             const g = nodes.get( r.id );
             const hit = g.querySelector( '.network-hit' );
             const related = active && ( r.from === active || r.to === active );
             const internal = representatives.get( r.from ) === representatives.get( r.to );
-            const inactive = grouped || ( !!focus && !related ) || internal;
+            const inactive = choosing || grouped || ( !!focus && !related ) || internal;
             g.style.display = visible.has( r.id ) && !internal ? '' : 'none';
             g.classList.toggle( 'highlighted', !!related );
             g.classList.toggle( 'faded', !!active && !related );
@@ -357,7 +442,7 @@ export function mountNetwork(
         world.classList.toggle( 'dot-cards', !!dotSize );
         const level = paperCardLevel( pose.z );
         if ( !dotSize ) cardPose = null;
-        showCards?.( level );
+        showCards?.( level, overview );
         root.querySelector( '.network-scale' ).value = Math.round( pose.z * 100 ) + '%';
         world.classList.toggle( 'overview-cards', level !== 'full' );
         world.classList.toggle( 'compact-cards', level === 'labels' || level === 'dots' );
@@ -368,9 +453,6 @@ export function mountNetwork(
         memory.paperKey = paperKey;
         memory.overview = overview;
         memory.savedView = savedView;
-        root.querySelector( '[data-net-action="fit"]' ).textContent = overview
-            ? 'Return to view'
-            : 'Fit all';
         tip.hidden = true;
         updateEdges();
     }
@@ -378,7 +460,7 @@ export function mountNetwork(
     function fitCamera( w = viewport.clientWidth, h = viewport.clientHeight, maxZoom = 1 ) {
         const bounds = boundsOf( frameBoxes );
         // Allow space beside the frames for parallel lines and above and below for canvas controls.
-        const routes = frameBoxes.length > 2;
+        const routes = !subgraph && frameBoxes.length > 2;
         const z = Math.min(
             maxZoom,
             Math.max( 1, w - ( portrait && routes ? 112 : 64 ) ) / bounds.w,
@@ -555,7 +637,7 @@ export function mountNetwork(
 
     function hoverPaper( id ) {
         hover = id;
-        if ( !grouped ) updateEdges();
+        if ( !grouped && ( !selectionLinks || subgraph ) ) updateEdges();
         if ( !dotSize ) return;
         const button = cardsById.get( id )?.querySelector( '[data-read-paper]' );
         if ( button && !drag ) showTip( button.getAttribute( 'aria-label' ), button );
@@ -566,8 +648,7 @@ export function mountNetwork(
         const g = nodes.get( r.id );
         const hit = g.querySelector( '.network-hit' );
         const label = `${hit.getAttribute( 'aria-label' )} · ${r.label}`;
-        const interactive = () =>
-            g.style.display !== 'none' && ( !focus || r.from === focus || r.to === focus );
+        const interactive = () => g.style.display !== 'none' && !g.classList.contains( 'inactive' );
 
         const brief = ( event ) => {
             if ( drag || !interactive() ) return;
@@ -620,13 +701,48 @@ export function mountNetwork(
     }
 
     const canvasListeners = new AbortController();
+    function updateRectangle( event ) {
+        const { x, y, bounds, preview } = drag;
+        const endX = Math.max( 0, Math.min( bounds.width, event.clientX - bounds.left ) );
+        const endY = Math.max( 0, Math.min( bounds.height, event.clientY - bounds.top ) );
+        const w = Math.abs( endX - x );
+        const h = Math.abs( endY - y );
+        if ( rectangle.hidden && Math.hypot( w, h ) < 8 ) return;
+        const box = { x: Math.min( x, endX ), y: Math.min( y, endY ), w, h };
+        rectangle.hidden = false;
+        setBox( rectangle, box );
+        preview( box );
+    }
+
+    function endDrag( commit = false ) {
+        if ( !drag ) return;
+        if ( drag.preview ) {
+            if ( !commit ) drag.preview( null );
+            rectangle.hidden = true;
+        }
+        drag = null;
+        viewport.classList.remove( 'dragging' );
+    }
+
     document.addEventListener(
         'keydown',
         ( e ) => {
-            if ( e.key === 'Escape' ) tip.hidden = true;
+            if ( e.key !== 'Escape' ) return;
+            tip.hidden = true;
+            if ( !drag?.preview ) return;
+            // Escape during a drag restores the draft without leaving Select papers.
+            e.preventDefault();
+            e.stopPropagation();
+            endDrag();
         },
-        { signal: canvasListeners.signal },
+        { capture: true, signal: canvasListeners.signal },
     );
+    document.defaultView?.addEventListener( 'blur', () => endDrag(), {
+        signal: canvasListeners.signal,
+    } );
+    document.addEventListener( 'visibilitychange', () => endDrag(), {
+        signal: canvasListeners.signal,
+    } );
     function panBy( dx, dy ) {
         pose.x += dx;
         pose.y += dy;
@@ -636,10 +752,21 @@ export function mountNetwork(
     }
 
     function bindCanvasGestures() {
-        bindMapTouch( viewport, { panBy, zoomAt, signal: canvasListeners.signal } );
+        bindMapTouch( viewport, {
+            panBy,
+            zoomAt,
+            dragBy( dx, dy ) {
+                if ( !drag?.preview ) panBy( dx, dy );
+            },
+            signal: canvasListeners.signal,
+        } );
         viewport.onpointerdown = ( e ) => {
+            // Leave capture with the touch handler when a second finger starts a pinch.
+            if ( e.pointerType === 'touch' && !e.isPrimary ) {
+                endDrag();
+                return;
+            }
             if (
-                e.pointerType === 'touch' ||
                 e.button !== 0 ||
                 drag ||
                 e.target.closest(
@@ -647,31 +774,47 @@ export function mountNetwork(
                 )
             )
                 return;
-            drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+            const selected = !e.shiftKey && getSelection?.();
+            if ( selected ) {
+                e.preventDefault();
+                viewport.focus( { preventScroll: true } );
+                const bounds = viewport.getBoundingClientRect();
+                const positions = dotSize ? dotPositions( drawnPositions, dotSize ) : drawnPositions;
+                drag = {
+                    x: e.clientX - bounds.left,
+                    y: e.clientY - bounds.top,
+                    id: e.pointerId,
+                    bounds,
+                    preview: rectangleSelection( selected, positions, pose ),
+                };
+            } else {
+                if ( e.pointerType === 'touch' ) return;
+                drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+                viewport.classList.add( 'dragging' );
+            }
             viewport.setPointerCapture( e.pointerId );
             tip.hidden = true;
-            viewport.classList.add( 'dragging' );
         };
         viewport.onpointermove = ( e ) => {
             if ( !drag || drag.id !== e.pointerId ) return;
+            if ( drag.preview ) return updateRectangle( e );
             panBy( e.clientX - drag.x, e.clientY - drag.y );
             drag.x = e.clientX;
             drag.y = e.clientY;
         };
 
-        const stop = ( e ) => {
+        viewport.onpointerup = ( e ) => {
             if ( !drag || e.pointerId !== drag.id ) return;
-            if ( viewport.hasPointerCapture( drag.id ) ) viewport.releasePointerCapture( drag.id );
-            drag = null;
-            viewport.classList.remove( 'dragging' );
+            if ( drag.preview ) updateRectangle( e );
+            endDrag( true );
         };
-
-        viewport.onpointerup = stop;
-        viewport.onpointercancel = stop;
-        viewport.onlostpointercapture = stop;
+        viewport.onpointercancel = viewport.onlostpointercapture = ( e ) => {
+            if ( e.pointerId === drag?.id && e.target === viewport ) endDrag();
+        };
         viewport.addEventListener(
             'wheel',
             ( e ) => {
+                if ( drag?.preview ) return e.preventDefault();
                 if ( e.ctrlKey || e.metaKey ) {
                     e.preventDefault();
                     const r = viewport.getBoundingClientRect();
@@ -719,6 +862,7 @@ export function mountNetwork(
             { signal: canvasListeners.signal },
         );
         viewport.onkeydown = ( e ) => {
+            if ( drag?.preview ) return;
             if ( e.target !== viewport || e.ctrlKey || e.metaKey || e.altKey ) return;
             if ( [ 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown' ].includes( e.key ) ) {
                 e.preventDefault();
@@ -756,6 +900,7 @@ export function mountNetwork(
         const w = viewport.clientWidth;
         const h = viewport.clientHeight;
         if ( !w || !h || ( w === previousWidth && h === previousHeight ) ) return;
+        endDrag();
         reflow( w, h );
         applyCamera();
     }
@@ -769,6 +914,13 @@ export function mountNetwork(
         locatePaper,
         toggleOverview,
         toggleDots,
+        setSelectionLinks( links ) {
+            if ( links === selectionLinks ) return;
+            selectionLinks = links;
+            hover = null;
+            tip.hidden = true;
+            updateEdges();
+        },
         refreshEdges: updateEdges,
         zoomAt,
         refreshFilters() {
@@ -777,6 +929,7 @@ export function mountNetwork(
             updateEdges();
         },
         dispose() {
+            endDrag();
             memory.viewport = { width: previousWidth, height: previousHeight };
             memory.cardPose = cardPose;
             observer.disconnect();

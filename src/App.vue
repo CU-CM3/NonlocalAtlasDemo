@@ -2,6 +2,7 @@
 import {
     computed,
     defineAsyncComponent,
+    h,
     nextTick,
     onBeforeUnmount,
     onMounted,
@@ -23,15 +24,24 @@ import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
 import WorkflowPanel from '@/views/WorkflowPanel.vue';
-import AtlasPage from '@/views/AtlasPage.vue';
 import {
     createPageIndex,
     groupHref,
     linkHref,
     paperHref,
+    readerHref,
     readLocatedPaper,
 } from '@/router/index.js';
 
+const AtlasPage = defineAsyncComponent( {
+    loader: () => import( '@/views/AtlasPage.vue' ),
+    loadingComponent: () => h( 'p', { class: 'atlas-loading', role: 'status' }, 'Loading page…' ),
+    errorComponent: () =>
+        h( 'p', { class: 'atlas-loading', role: 'alert' }, [
+            'The page could not load. ',
+            h( 'a', { href: './' }, 'Return to the paper map' ),
+        ] ),
+} );
 const ResearchMap = defineAsyncComponent( () => import( '@/views/ResearchMap.vue' ) );
 const ResearchPacket = defineAsyncComponent( () => import( '@/components/ResearchPacket.vue' ) );
 const { data } = defineProps( { data: { type: Object, required: true } } );
@@ -67,8 +77,16 @@ watch(
 const visited = reactive( new Set() );
 const finder = ref( null );
 const secondary = ref( true );
-const count = ref( data.papers.length );
+const visiblePapers = shallowRef( data.papers );
+const visibleMatches = computed( () =>
+    visiblePapers.value.map( ( paper ) => matchCounts.value.get( paper.id ) ).filter( Boolean ),
+);
+const resultCount = computed( () => visibleMatches.value.reduce( ( sum, n ) => sum + n, 0 ) );
+const count = computed( () =>
+    mappedResults.value ? visibleMatches.value.length : visiblePapers.value.length,
+);
 const help = ref( null );
+const browseButton = ref( null );
 const browsing = ref( false );
 const discovery = ref( null );
 const main = ref( null );
@@ -233,7 +251,7 @@ async function followLocation() {
     )
         return;
     if ( help.value.open ) help.value.close();
-    article.value?.remember();
+    article.value?.remember?.();
     if ( record ) {
         if ( history.state?.origin ) mode.value = history.state.origin;
         else if ( record.kind === 'comparison' ) mode.value = 'results';
@@ -248,7 +266,11 @@ async function followLocation() {
         page.value = {
             ...record,
             sourceMap,
-            key: location.hash + ':' + ( history.state?.entry ?? 0 ),
+            // A scroll changes the reader bookmark, but it is still the same history entry.
+            key:
+                ( record.kind === 'reader' ? '#reader' : location.hash ) +
+                ':' +
+                ( history.state?.entry ?? 0 ),
             previous: history.state?.previous,
         };
         document.title = record.title + ' · ' + atlasTitle;
@@ -342,6 +364,7 @@ onBeforeUnmount( () => {
         </button>
         <button
             v-if="mode === 'reading' && data.papers.length"
+            ref="browseButton"
             class="browse-groups"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
@@ -355,9 +378,9 @@ onBeforeUnmount( () => {
             </svg>
             <span v-if="mappedResults">
                 <span class="map-result-count">
-                    {{ matches.length }} {{ matches.length === 1 ? 'result' : 'results' }} in
+                    {{ resultCount }} {{ resultCount === 1 ? 'result' : 'results' }} in
                 </span>
-                {{ matchCounts.size }} {{ matchCounts.size === 1 ? 'paper' : 'papers' }}
+                {{ count }} {{ count === 1 ? 'paper' : 'papers' }}
             </span>
             <span v-else>
                 {{ count }}
@@ -365,6 +388,17 @@ onBeforeUnmount( () => {
                 {{ count === 1 ? 'paper' : 'papers' }}
             </span>
         </button>
+        <a
+            v-if="mode === 'reading' && data.papers.length && !mappedResults"
+            class="read-all-papers"
+            :href="readerHref()"
+            @click.left.exact.prevent="openPage( readerHref(), $event.currentTarget )"
+        >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" />
+            </svg>
+            Read all papers
+        </a>
         <button
             v-if="mappedResults"
             class="clear-matches"
@@ -507,8 +541,16 @@ onBeforeUnmount( () => {
                 <p>Export search results saves the matching records as a JSON file.</p>
             </section>
         </div>
-        <div v-if="browsing && !secondary && !mappedResults" class="help-links">
-            <button type="button" @click="setScope( true )">Include related papers</button>
+        <div v-if="browsing && !mappedResults" class="help-links">
+            <button v-if="!secondary" type="button" @click="setScope( true )">
+                Include related papers
+            </button>
+            <a
+                :href="readerHref()"
+                @click.left.exact.prevent="openPage( readerHref(), browseButton )"
+            >
+                Read all papers
+            </a>
         </div>
         <nav v-else-if="!browsing" class="help-links" aria-label="Explore the atlas">
             <button
@@ -594,7 +636,8 @@ onBeforeUnmount( () => {
                             )
                     "
                     @set-scope="setScope"
-                    @count="count = $event"
+                    @browse-papers="openHelp( true )"
+                    @visible-papers="visiblePapers = $event"
                 />
                 <p v-else-if="!data.papers.length" class="atlas-loading" role="status">
                     This atlas has no public papers.

@@ -192,6 +192,7 @@ button:focus-visible {
 .find-paper,
 .find-results,
 .clear-matches,
+.read-all-papers,
 .browse-groups {
     display: flex;
     align-items: center;
@@ -205,11 +206,28 @@ button:focus-visible {
 
 .find-paper svg,
 .find-results svg,
+.read-all-papers svg,
 .browse-groups svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
+}
+
+.read-all-papers {
+    border: 1px solid var(--line);
+    text-decoration: none;
+    background: white;
+}
+
+.read-all-papers:hover {
+    background: var(--soft);
+}
+
+@media (max-width: 630px) {
+    .masthead .read-all-papers {
+        display: none;
+    }
 }
 
 .browse-groups {

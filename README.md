@@ -33,6 +33,8 @@ A citation in either direction counts once per neighbor when a primary bibliogra
 
 ## Browse and search
 
+The map opens in **2D** with **Bundled** lines. Select a thick line to see its links. Choose **Original** for separate lines or **3D** to explore papers by year.
+
 Select a paper, a connection, or a group count on a line to open its page. **Paper map** restores the diagram. Browser Back returns to the previous page. Each page has a shareable address, such as `#paper/N3` or `#link/N3-cites-N2`.
 
 Select a numbered square to read the result, assumptions, and evidence. White indicates no correctness check. Dashed gray indicates an inconclusive assessment. Red flags a concern. Dark green means the original result is possibly correct. Light green means the proposed correction is possibly correct under the revised assumptions. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. Each check applies only to its claim version.

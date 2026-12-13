@@ -62,7 +62,7 @@ if ( process.argv[ 1 ] && import.meta.url === pathToFileURL( process.argv[ 1 ] )
         console.error( error.message );
         process.exitCode = 1;
     } );
-    server.listen( Number( process.env.PORT || 4173 ), '127.0.0.1', () => {
+    server.listen( Number( process.env.PORT || 4175 ), '127.0.0.1', () => {
         console.log( `Local: http://127.0.0.1:${server.address().port}` );
     } );
 }

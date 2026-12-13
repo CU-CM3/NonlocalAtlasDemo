@@ -68,6 +68,14 @@ export function paperText( text, papers ) {
     );
 }
 
+export function relationDirection( link, paperId ) {
+    const outgoing = link.from === paperId;
+    if ( link.type === 'citation' ) return outgoing ? 'Cites' : 'Cited by';
+    if ( link.type === 'framework' )
+        return outgoing ? 'Uses the framework of' : 'Provides a framework for';
+    return relationTypes[ link.type ].label;
+}
+
 export function connectionName( connection, papers ) {
     const name = ( id ) => {
         const paper = papers.get( id );

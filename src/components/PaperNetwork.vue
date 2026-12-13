@@ -1,10 +1,24 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import {
+    computed,
+    defineAsyncComponent,
+    h,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    shallowRef,
+    watch,
+} from 'vue';
 import { searchCatalog } from '../catalog.js';
 import { safeExternalUrl } from '../reading.js';
 import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
 import { mountNetwork } from '../paper-network.js';
+import { roadWidth } from '../connection-roads.js';
+import ConnectionBundle from './ConnectionBundle.vue';
+import SelectPapersButton from './SelectPapersButton.vue';
+import SpaceSelectionBar from './SpaceSelectionBar.vue';
 import {
     connectionName,
     importanceLevels,
@@ -23,15 +37,65 @@ const props = defineProps( {
     secondary: { type: Boolean, default: true },
     memory: { type: Object, required: true },
 } );
-const emit = defineEmits( [ 'open-paper', 'open-connection', 'open-group', 'set-scope', 'count' ] );
+const emit = defineEmits( [
+    'open-paper',
+    'open-connection',
+    'open-group',
+    'set-scope',
+    'visible-papers',
+    'browse-papers',
+] );
+const loadSpace = () => import( './PaperSpace.vue' );
+const SpaceGuide = defineAsyncComponent( () => loadSpace().then( ( space ) => space.SpaceGuide ) );
+const PaperSpace = defineAsyncComponent( {
+    loader: loadSpace,
+    loadingComponent: () =>
+        h( 'p', { class: 'network-empty', role: 'status' }, 'Loading the 3D view…' ),
+    errorComponent: () =>
+        h(
+            'p',
+            { class: 'network-empty', role: 'alert' },
+            'The 3D view could not load. Select 2D to return to the map.',
+        ),
+} );
 const root = ref( null );
+const in3D = ref( false );
+const spaceCamera = shallowRef( null );
+const subgraphCamera = shallowRef( null );
+const subgraphIds = shallowRef( null );
+const draft = ref( null );
+const inSubgraph = computed( () => !!subgraphIds.value && !draft.value );
+const subgraphMemory = shallowRef( {} );
+const mapMemory = computed( () => ( inSubgraph.value ? subgraphMemory.value : props.memory ) );
+const locateRequest = shallowRef( null );
 // The browser needs only the paper buttons to measure the first view.
 const level = ref( import.meta.env.SSR ? 'full' : 'dots' );
+const overview = ref( false );
+const fitLabel = computed( () => ( overview.value ? 'Return to view' : 'Fit all' ) );
 const dots = computed( () => level.value === 'dots' );
 const detailed = computed( () => level.value === 'full' || level.value === 'titles' );
+const lineStyle = ref( props.memory.lineStyle ?? 'bundled' );
+const bundled = computed( () => lineStyle.value === 'bundled' );
+const lineWidths = computed( () =>
+    bundled.value
+        ? [ 1, 4, 16 ].map( ( count ) => ( {
+              width: roadWidth( count ),
+              label: count === 1 ? '1 link' : count + ' links',
+          } ) )
+        : importanceLevels,
+);
 const drawEdges = ref( import.meta.env.SSR );
 const bundles = shallowRef( [] );
+const roads = shallowRef( [] );
+const inspected = shallowRef( null );
+let roadTrigger;
 const highlighted = shallowRef( null );
+const highlightedLinks = computed( () => new Set( highlighted.value?.links ) );
+const highlightedPapers = computed( () => {
+    const item = highlighted.value;
+    if ( !item || item.first ) return null;
+    return new Set( item.links.flatMap( ( link ) => [ link.from, link.to ] ) );
+} );
 const previewStyle = shallowRef( {} );
 const touchPreview = shallowRef( null );
 const openPreviewButton = ref( null );
@@ -50,6 +114,7 @@ function pressMap( event ) {
 }
 
 async function selectPaper( paper, event ) {
+    if ( draft.value ) return togglePaper( paper.id );
     // Some touch browsers send a MouseEvent for click after a touch pointerup.
     if ( !dots.value || !event.detail || ( event.pointerType || lastPointerType ) !== 'touch' )
         return openPaper( paper, event );
@@ -74,15 +139,41 @@ function linkCount( bundle ) {
 }
 
 function describeBundle( bundle ) {
+    if ( bundle.type ) {
+        const relation = relationTypes[ bundle.type ].label;
+        if ( bundle.links.length === 1 ) {
+            const link = bundle.links[ 0 ];
+            return [ relation, connectionName( link, byId.value ), importanceText( link ) ].join( ' · ' );
+        }
+        const label = relation + ' · ' + linkCount( bundle );
+        if ( !bundle.group ) return label;
+        return label + ' · ' + bundle.first + ( bundle.directed ? ' → ' : ' and ' ) + bundle.second;
+    }
     return `${linkCount( bundle )} between “${bundle.first}” and “${bundle.second}”. ${bundle.reading.title}`;
 }
 
+function previewLinks( road ) {
+    const examples = road.links.slice( 0, 2 ).map( ( link ) => connectionName( link, byId.value ) );
+    const more = road.links.length - examples.length;
+    if ( more ) examples.push( `+ ${more} more` );
+    return examples.join( '\n' );
+}
+
 function previewBundle( bundle, event ) {
-    if ( event.pointerType === 'touch' || highlighted.value === bundle ) return;
+    if (
+        inspected.value ||
+        draft.value ||
+        event.pointerType === 'touch' ||
+        highlighted.value === bundle
+    )
+        return;
     const box = root.value.getBoundingClientRect();
-    const badge = event.currentTarget.querySelector( '.group-link-count' ).getBoundingClientRect();
+    const badge = event.currentTarget.getBoundingClientRect();
     const x = ( event.clientX ?? badge.left + badge.width / 2 ) - box.left;
-    const y = ( event.clientY ?? badge.top + badge.height / 2 ) - box.top;
+    const y = Math.max(
+        0,
+        Math.min( box.height, ( event.clientY ?? badge.top + badge.height / 2 ) - box.top ),
+    );
     const below = y < box.height / 2;
     previewStyle.value = {
         left: Math.max( 8, Math.min( x - 180, box.width - 376 ) ) + 'px',
@@ -93,13 +184,32 @@ function previewBundle( bundle, event ) {
 
 function inspectBundle( bundle, trigger ) {
     highlighted.value = null;
+    inspected.value = null;
     emit( 'open-group', bundle, enabled.value, trigger );
+}
+
+function inspectRoad( road, trigger ) {
+    if ( draft.value ) return;
+    highlighted.value = null;
+    roadTrigger = trigger;
+    if ( road.links.length === 1 ) return openConnection( road.links[ 0 ] );
+    inspected.value = road;
+}
+
+function openConnection( link ) {
+    inspected.value = null;
+    emit( 'open-connection', link, roadTrigger );
 }
 
 const enabled = ref( new Set( props.memory.enabled ?? Object.keys( relationTypes ) ) );
 const coreCount = computed( () => props.data.papers.filter( ( p ) => p.tier === 'core' ).length );
 const citationCount = computed( () => props.data.edges.filter( ( e ) => e.kind === 'cites' ).length );
-const papers = computed( () => {
+// The 3D axis and its guide use the same scale even when the map is filtered.
+const years = computed( () => {
+    const values = props.data.papers.map( ( paper ) => paper.year );
+    return { first: Math.min( ...values ), last: Math.max( ...values ) };
+} );
+const scopePapers = computed( () => {
     const search = props.query.trim().toLowerCase();
     return props.data.papers.filter( ( paper ) => {
         if ( !props.secondary && paper.tier !== 'core' ) return false;
@@ -117,7 +227,61 @@ const papers = computed( () => {
         return fields.join( ' ' ).toLowerCase().includes( search );
     } );
 } );
+// Commit a snapshot only on View subgraph. Editing and canceling leave that snapshot intact.
+const papers = computed( () =>
+    inSubgraph.value
+        ? scopePapers.value.filter( ( paper ) => subgraphIds.value.has( paper.id ) )
+        : scopePapers.value,
+);
 const byId = computed( () => new Map( papers.value.map( ( paper ) => [ paper.id, paper ] ) ) );
+watch( scopePapers, ( scope ) => {
+    spaceCamera.value = null;
+    const visible = new Set( scope.map( ( paper ) => paper.id ) );
+    if ( draft.value ) for ( const id of draft.value ) if ( !visible.has( id ) ) draft.value.delete( id );
+    if ( subgraphIds.value ) {
+        const kept = new Set( [ ...subgraphIds.value ].filter( ( id ) => visible.has( id ) ) );
+        subgraphIds.value = kept.size >= 2 ? kept : null;
+    }
+} );
+
+function startSelection( initial = [] ) {
+    dismissPreview();
+    locateRequest.value = null;
+    browseQuery.value = '';
+    checkedOnly.value = false;
+    draft.value = new Set( subgraphIds.value ?? initial );
+}
+function cancelSelection() {
+    locateRequest.value = null;
+    draft.value = null;
+}
+function showFullMap() {
+    locateRequest.value = null;
+    subgraphIds.value = null;
+}
+function togglePaper( id ) {
+    if ( draft.value.has( id ) ) draft.value.delete( id );
+    else draft.value.add( id );
+}
+function toggleGroup( members ) {
+    const remove = members.every( ( paper ) => draft.value.has( paper.id ) );
+    for ( const paper of members ) {
+        if ( remove ) draft.value.delete( paper.id );
+        else draft.value.add( paper.id );
+    }
+}
+function viewSubgraph( angle ) {
+    if ( draft.value.size < 2 ) return;
+    locateRequest.value = null;
+    subgraphIds.value = new Set( draft.value );
+    subgraphMemory.value = {};
+    subgraphCamera.value = angle;
+    draft.value = null;
+}
+function saveCamera( camera, subgraph ) {
+    if ( subgraph ) subgraphCamera.value = camera;
+    else spaceCamera.value = camera;
+}
 const tones = computed( () => paperGroupTones( props.data.papers ) );
 const browseInput = ref( null );
 const browseQuery = ref( '' );
@@ -171,19 +335,54 @@ const connections = computed( () =>
         ( link ) => byId.value.has( link.from ) && byId.value.has( link.to ),
     ),
 );
+const visibleLinks = computed( () =>
+    connections.value.filter( ( link ) => enabled.value.has( link.type ) ),
+);
+// Both views count and draw the same links, including parallel relationships.
+const selectionLinks = computed( () => {
+    const chosen = draft.value;
+    if ( !chosen && !inSubgraph.value ) return null;
+    const links = chosen
+        ? visibleLinks.value.filter( ( link ) => chosen.has( link.from ) && chosen.has( link.to ) )
+        : visibleLinks.value;
+    return new Set( links.map( ( link ) => link.id ) );
+} );
 
 let canvas;
 function mountCanvas() {
     dismissPreview();
+    highlighted.value = null;
+    inspected.value = null;
+    roads.value = [];
+    bundles.value = [];
     canvas?.dispose();
-    canvas = mountNetwork( root.value, props.data, props.memory, {
-        openConnection: ( connection, trigger ) => emit( 'open-connection', connection, trigger ),
-        showCards( nextLevel ) {
-            if ( nextLevel !== 'dots' ) dismissPreview();
-            level.value = nextLevel;
-        },
+    emit( 'visible-papers', papers.value );
+    if ( in3D.value ) {
+        canvas = null;
+        return;
+    }
+    canvas = mountNetwork( root.value, props.data, mapMemory.value, {
+        subgraph: inSubgraph.value ? papers.value : null,
+        selectionLinks: selectionLinks.value,
+        getSelection: () => draft.value,
+        useBundledLines: () => bundled.value,
+        openConnection: ( link, trigger ) => emit( 'open-connection', link, trigger ),
         showPaperLinks( visible ) {
             drawEdges.value = visible;
+        },
+        showCards( nextLevel, fitted ) {
+            if ( nextLevel !== 'dots' ) dismissPreview();
+            level.value = nextLevel;
+            overview.value = fitted;
+        },
+        showRoads( next, active ) {
+            highlighted.value = null;
+            roads.value = next.map( ( road ) => ( {
+                ...road,
+                faded:
+                    active &&
+                    !road.links.some( ( link ) => link.from === active || link.to === active ),
+            } ) );
         },
         showGroupLinks( routes ) {
             bundles.value = routes.map( ( route ) => ( {
@@ -194,7 +393,23 @@ function mountCanvas() {
         },
         enabled: enabled.value,
     } );
-    emit( 'count', papers.value.length );
+}
+
+function setDimension( show3D ) {
+    if ( !show3D ) locateRequest.value = null;
+    in3D.value = show3D;
+}
+
+function showPaperIn3D( id ) {
+    if ( !subgraphIds.value?.has( id ) ) subgraphIds.value = null;
+    locateRequest.value = { id, inspect: true };
+    setDimension( true );
+}
+
+async function showPaperIn2D( id ) {
+    setDimension( false );
+    await nextTick();
+    canvas?.locatePaper( id );
 }
 
 function toggleType( type ) {
@@ -202,15 +417,24 @@ function toggleType( type ) {
     if ( types.has( type ) ) types.delete( type );
     else types.add( type );
     props.memory.enabled = [ ...types ];
-    canvas.refreshFilters();
+    canvas?.refreshFilters();
+}
+
+async function locatePaper( id ) {
+    if ( inSubgraph.value && !subgraphIds.value.has( id ) ) {
+        showFullMap();
+        await nextTick();
+    }
+    if ( !in3D.value ) return canvas?.locatePaper( id );
+    locateRequest.value = { id };
 }
 
 function locate( id, control ) {
     if ( !id ) return;
     control.closest( 'dialog' )?.close();
-    canvas.locatePaper( id );
+    locatePaper( id );
 }
-defineExpose( { locatePaper: ( id ) => canvas.locatePaper( id ) } );
+defineExpose( { locatePaper } );
 
 function clearBrowse() {
     browseQuery.value = '';
@@ -220,6 +444,8 @@ function clearBrowse() {
 
 function selectMatch( event ) {
     if ( !browsePapers.value.length ) return;
+    if ( browsePapers.value.length === 1 && draft.value )
+        return togglePaper( browsePapers.value[ 0 ].id );
     if ( browsePapers.value.length === 1 )
         return locate( browsePapers.value[ 0 ].id, event.currentTarget );
     const firstGroup = event.currentTarget.closest( '.paper-results' ).querySelector( 'details' );
@@ -232,14 +458,32 @@ function openPaper( paper, event ) {
 }
 
 onMounted( mountCanvas );
+watch( lineStyle, ( style ) => {
+    props.memory.lineStyle = style;
+    highlighted.value = null;
+    roads.value = [];
+    canvas?.refreshFilters();
+} );
+// The original renderer measures and binds the individual paths after Vue inserts them.
 watch(
     drawEdges,
     ( visible ) => {
-        if ( visible ) canvas.refreshEdges();
+        if ( visible ) canvas?.refreshEdges();
     },
     { flush: 'post' },
 );
-watch( [ () => props.data, () => props.query, () => props.secondary ], mountCanvas, { flush: 'post' } );
+watch( [ () => props.data, () => props.query, () => props.secondary, in3D, inSubgraph ], mountCanvas, {
+    flush: 'post',
+} );
+watch( selectionLinks, ( links ) => canvas?.setSelectionLinks( links ), { flush: 'post' } );
+watch(
+    [ inSubgraph, () => !!draft.value ],
+    () => {
+        const target = in3D.value ? '.space-scene' : '.network-viewport';
+        root.value?.querySelector( target )?.focus( { preventScroll: true } );
+    },
+    { flush: 'post' },
+);
 onBeforeUnmount( () => canvas?.dispose() );
 </script>
 
@@ -247,13 +491,20 @@ onBeforeUnmount( () => canvas?.dispose() );
     <section
         ref="root"
         class="network-shell"
+        :class="{ selecting: draft }"
         aria-labelledby="network-heading"
         @pointerdown.capture="pressMap"
-        @keydown.esc="touchPreview && dismissPreview( true )"
+        @keydown.esc="draft ? cancelSelection() : touchPreview && dismissPreview( true )"
     >
         <h1 id="network-heading" class="sr-only">{{ data.title }}</h1>
         <Teleport to="#network-guide">
             <div v-if="browsing" class="paper-results">
+                <div v-if="draft" class="selection-summary">
+                    <strong role="status">{{ draft.size }} selected</strong>
+                    <button type="button" :disabled="!draft.size" @click="draft.clear()">
+                        Clear selection
+                    </button>
+                </div>
                 <form role="search" aria-label="Mapped papers" @submit.prevent="selectMatch">
                     <input
                         ref="browseInput"
@@ -302,15 +553,32 @@ onBeforeUnmount( () => canvas?.dispose() );
                 >
                     <summary>
                         <span>{{ group.name }}</span>
-                        <small>{{ group.papers.length }}</small>
+                        <small>
+                            <template v-if="draft">
+                                {{ group.papers.filter( ( p ) => draft.has( p.id ) ).length }} /
+                            </template>
+                            {{ group.papers.length }}
+                        </small>
                     </summary>
+                    <button
+                        v-if="draft && group.papers.length > 1"
+                        type="button"
+                        class="group-selection"
+                        @click="toggleGroup( group.papers )"
+                    >
+                        {{ group.papers.every( ( p ) => draft.has( p.id ) ) ? 'Deselect' : 'Select' }}
+                        all {{ group.papers.length }} in this group
+                    </button>
                     <button
                         v-for="paper in group.papers"
                         :key="paper.id"
                         class="paper-result"
                         type="button"
                         :title="paper.title"
-                        @click="locate( paper.id, $event.currentTarget )"
+                        :aria-pressed="draft ? draft.has( paper.id ) : undefined"
+                        @click="
+                            draft ? togglePaper( paper.id ) : locate( paper.id, $event.currentTarget )
+                        "
                     >
                         <span>
                             {{ paper.year }}
@@ -324,7 +592,9 @@ onBeforeUnmount( () => canvas?.dispose() );
                             <small v-if="matchCounts">{{ matchLabel( paper.id ) }}</small>
                             <small v-if="browseTerm">{{ paper.authors.join( ' · ' ) }}</small>
                         </span>
-                        <span aria-hidden="true">↗</span>
+                        <span aria-hidden="true">
+                            {{ draft ? ( draft.has( paper.id ) ? '✓' : '' ) : '↗' }}
+                        </span>
                     </button>
                 </details>
             </div>
@@ -372,7 +642,25 @@ onBeforeUnmount( () => canvas?.dispose() );
                     border in the overview.
                 </p>
                 <p v-if="data.scope?.originalPaperIds">{{ data.scope.note }}</p>
-                <ul>
+                <SpaceGuide v-if="in3D" :years="years" />
+                <ul v-else>
+                    <li>
+                        Choose Select papers, then select two or more cards or dots. Use List to
+                        search for papers or select a whole group. Select View subgraph to see their
+                        connections. You can switch between 2D and 3D, edit your selection, or
+                        select Full map to return.
+                    </li>
+                    <li>
+                        In Select papers, drag from empty space to draw a rectangle. Each card or
+                        dot fully inside it switches between selected and unselected. Press Escape
+                        before you release to undo the drag. To pan, hold Shift while dragging or
+                        use two fingers.
+                    </li>
+                    <li>
+                        The Atlas opens in 2D. Select 3D to use publication year as the third axis.
+                        When you switch views, each map remembers its position. Select Show in 3D on
+                        a full paper card or in a dot preview to inspect that paper.
+                    </li>
                     <li>
                         Select Dots to see one dot per paper. A ring marks a core paper. Hover over
                         a dot or focus it to read the title. On a touchscreen, tap a dot to preview
@@ -380,9 +668,8 @@ onBeforeUnmount( () => canvas?.dispose() );
                         also shows dots at 18% zoom or less.
                     </li>
                     <li>
-                        At 40% zoom or less, each number counts the links between two groups. Hover
-                        over a line to see how the research areas connect. Select the number to read
-                        the explanation and check the sources.
+                        In the overview, each number counts all visible links between two groups.
+                        Select the number to read about both groups and check the sources.
                     </li>
                     <li>
                         Select the paper count to browse the map by group. Find papers searches the
@@ -404,7 +691,11 @@ onBeforeUnmount( () => canvas?.dispose() );
                         At 80% zoom or more, use DOI to open a paper or Connections to see its
                         links.
                     </li>
-                    <li>Select a line to inspect its sources.</li>
+                    <li>
+                        Use the line style menu next to Dots or Cards. Bundled lines combine links
+                        of the same type and direction. Select a thick section to see its links.
+                        Choose Original to see separate paper links and one line per group pair.
+                    </li>
                     <li>Drag the canvas to move it. Pinch or use + and − to zoom.</li>
                     <li>
                         With keyboard focus on the canvas, use the arrow keys to move. Press Home to
@@ -428,7 +719,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         {{ relation.label }}
                     </button>
                 </div>
-                <details class="line-key">
+                <details v-if="!in3D" class="line-key">
                     <summary>Connection legend</summary>
                     <dl>
                         <template v-for="( relation, type ) in relationTypes" :key="type">
@@ -437,69 +728,202 @@ onBeforeUnmount( () => canvas?.dispose() );
                         </template>
                     </dl>
                     <h3>Line width</h3>
-                    <p>
-                        Thicker group lines indicate more links. For individual papers, thicker
-                        lines indicate higher importance.
+                    <p v-if="bundled">
+                        A thicker line carries more links. Colors separate the types. Arrows show
+                        the direction of citations and framework links.
                     </p>
-                    <p v-for="( level, i ) in importanceLevels" :key="level.key" class="line-key-row">
+                    <p v-else>
+                        Thicker group lines carry more links. For individual papers, thicker lines
+                        indicate higher importance. Select a line to check its sources.
+                    </p>
+                    <p v-for="item in lineWidths" :key="item.label" class="line-key-row">
                         <svg viewBox="0 0 64 16" aria-hidden="true">
                             <path
                                 d="M3 8H61"
                                 fill="none"
                                 stroke="currentColor"
-                                :stroke-width="level.width"
+                                :stroke-width="item.width"
                                 vector-effect="non-scaling-stroke"
                             />
                         </svg>
-                        <span>{{ i + 1 }} · {{ level.label }}</span>
+                        <span>{{ item.label }}</span>
                     </p>
                 </details>
             </div>
         </Teleport>
-        <span v-if="dots && papers.length" class="dot-key" :class="{ 'match-key': matchCounts }">
-            <span v-if="matchCounts">Match</span>
-            <span v-else>
-                Core
-                <span>paper</span>
+        <div class="map-footer">
+            <div
+                v-if="!in3D"
+                class="network-controls paper-controls"
+                role="group"
+                aria-label="Paper controls"
+            >
+                <button
+                    data-net-action="dots"
+                    :title="dots ? 'Show paper cards' : 'Show all papers as dots'"
+                    @click="canvas.toggleDots()"
+                >
+                    {{ dots ? 'Cards' : 'Dots' }}
+                </button>
+                <label class="line-style" title="2D line style">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <template v-if="bundled">
+                            <path
+                                d="M2 4C6 4 5 10 8 10H12C15 10 14 4 18 4M2 16C6 16 5 10 8 10H12C15 10 14 16 18 16"
+                            />
+                            <path d="M7 10H13" stroke-width="3" />
+                        </template>
+                        <path v-else d="M2 4L18 16M2 16L18 4M2 10H18" />
+                    </svg>
+                    <select v-model="lineStyle" data-net-action="lines" aria-label="2D line style">
+                        <option value="bundled">Bundled</option>
+                        <option value="original">Original</option>
+                    </select>
+                </label>
+                <button data-net-action="clear" hidden @click="canvas.clearFocus()">
+                    Clear focus
+                </button>
+                <SelectPapersButton
+                    v-if="!draft && !inSubgraph && papers.length > 1"
+                    title="Select papers individually or drag a rectangle around them"
+                    @click="startSelection( memory.focus ? [ memory.focus ] : [] )"
+                />
+            </div>
+            <SpaceSelectionBar
+                v-if="!in3D && ( draft || inSubgraph )"
+                :choosing="!!draft"
+                :count="draft?.size ?? papers.length"
+                :links="selectionLinks.size"
+                @browse="emit( 'browse-papers' )"
+                @clear="draft.clear()"
+                @cancel="cancelSelection"
+                @apply="viewSubgraph()"
+                @edit="startSelection()"
+                @restore="showFullMap"
+            />
+            <span
+                v-else-if="!in3D && dots && papers.length"
+                class="dot-key"
+                :class="{ 'match-key': matchCounts }"
+            >
+                <span v-if="matchCounts">Match</span>
+                <span v-else>
+                    Core
+                    <span>paper</span>
+                </span>
             </span>
-        </span>
-        <div class="network-controls" role="group" aria-label="Map controls">
-            <button
-                data-net-action="out"
-                aria-label="Zoom out"
-                title="Zoom out"
-                @click="canvas.zoomAt( 1 / 1.2 )"
-            >
-                −
-            </button>
-            <output
-                class="network-scale"
-                :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
-            ></output>
-            <button
-                data-net-action="in"
-                aria-label="Zoom in"
-                title="Zoom in"
-                @click="canvas.zoomAt( 1.2 )"
-            >
-                +
-            </button>
-            <button data-net-action="fit" @click="canvas.toggleOverview()">Fit all</button>
-            <button
-                data-net-action="dots"
-                :title="dots ? 'Show paper cards' : 'Show all papers as dots'"
-                @click="canvas.toggleDots()"
-            >
-                {{ dots ? 'Cards' : 'Dots' }}
-            </button>
-            <button data-net-action="clear" hidden @click="canvas.clearFocus()">Clear focus</button>
+            <div class="network-controls view-controls" role="group" aria-label="Map controls">
+                <template v-if="!in3D">
+                    <button
+                        data-net-action="out"
+                        aria-label="Zoom out"
+                        title="Zoom out"
+                        @click="canvas.zoomAt( 1 / 1.2 )"
+                    >
+                        −
+                    </button>
+                    <output
+                        class="network-scale"
+                        :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
+                    ></output>
+                    <button
+                        data-net-action="in"
+                        aria-label="Zoom in"
+                        title="Zoom in"
+                        @click="canvas.zoomAt( 1.2 )"
+                    >
+                        +
+                    </button>
+                    <button
+                        data-net-action="fit"
+                        :aria-label="fitLabel"
+                        :title="fitLabel"
+                        @click="canvas.toggleOverview()"
+                    >
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 20 20"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path v-if="overview" d="M7 3L2 8L7 13M2 8H12A5 5 0 0 1 12 18H9" />
+                            <path v-else d="M7 3H3V7M13 3H17V7M17 13V17H13M7 17H3V13" />
+                        </svg>
+                        <span>{{ fitLabel }}</span>
+                    </button>
+                </template>
+                <div class="map-dimensions" role="group" aria-label="Map view">
+                    <button
+                        type="button"
+                        aria-label="2D view"
+                        :aria-pressed="!in3D"
+                        @click="setDimension( false )"
+                    >
+                        2D
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="3D view"
+                        :aria-pressed="in3D"
+                        @click="setDimension( true )"
+                    >
+                        3D
+                    </button>
+                </div>
+            </div>
         </div>
+        <PaperSpace
+            v-if="in3D"
+            :key="inSubgraph ? 'subgraph' : 'all'"
+            :saved-camera="inSubgraph ? subgraphCamera : spaceCamera"
+            :subgraph="inSubgraph"
+            :draft="draft"
+            :locate-request="locateRequest"
+            :years="years"
+            :papers="papers"
+            :connections="visibleLinks"
+            :draft-links="draft ? selectionLinks : undefined"
+            :tones="tones"
+            :match-counts="matchCounts"
+            @save-camera="saveCamera"
+            @start-selection="startSelection"
+            @toggle-paper="togglePaper"
+            @clear-selection="draft.clear()"
+            @cancel-selection="cancelSelection"
+            @view-subgraph="viewSubgraph"
+            @full-map="showFullMap"
+            @browse-papers="emit( 'browse-papers' )"
+            @open-paper="( id, layer, trigger ) => emit( 'open-paper', id, layer, trigger )"
+            @open-connection="( link, trigger ) => emit( 'open-connection', link, trigger )"
+            @show-in-2d="showPaperIn2D"
+        />
         <div
+            v-else
+            :key="inSubgraph ? 'selected-papers' : 'all-papers'"
             class="network-viewport"
+            :class="{ 'individual-links': draft || inSubgraph }"
             :data-query="query"
             tabindex="0"
             role="region"
-            aria-label="Paper canvas. Use the arrow keys to pan and plus or minus to zoom."
+            :aria-label="
+                draft
+                    ? 'Select papers. Toggle a paper with Space or drag a rectangle from empty space. Use the arrow keys to pan.'
+                    : 'Paper canvas. Use the arrow keys to pan and plus or minus to zoom.'
+            "
         >
             <div class="network-world">
                 <svg
@@ -520,32 +944,6 @@ onBeforeUnmount( () => canvas?.dispose() );
                         aria-hidden="true"
                     ></g>
                     <g
-                        v-for="bundle in bundles"
-                        :key="'group-' + bundle.key"
-                        class="group-link"
-                        :class="{ muted: highlighted && highlighted !== bundle }"
-                        :data-group-edge="bundle.key"
-                        role="button"
-                        tabindex="0"
-                        :aria-label="describeBundle( bundle )"
-                        @pointermove="previewBundle( bundle, $event )"
-                        @pointerleave="highlighted = null"
-                        @focus="previewBundle( bundle, $event )"
-                        @blur="highlighted = null"
-                        @keydown.esc="highlighted = null"
-                        @click="inspectBundle( bundle, $event.currentTarget )"
-                        @keydown.enter.prevent="inspectBundle( bundle, $event.currentTarget )"
-                        @keydown.space.prevent="inspectBundle( bundle, $event.currentTarget )"
-                    >
-                        <path class="group-wire" :d="bundle.d" :stroke-width="bundle.width" />
-                        <path class="network-hit" :d="bundle.d" />
-                        <g class="group-link-count" :transform="bundle.badge">
-                            <path class="group-count-target" d="M-16 -16h32v32h-32z" />
-                            <circle r="10" />
-                            <text text-anchor="middle" dy=".35em">{{ bundle.links.length }}</text>
-                        </g>
-                    </g>
-                    <g
                         v-for="link in drawEdges ? connections : []"
                         :key="link.id"
                         class="network-edge"
@@ -553,7 +951,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                         :data-type="link.type"
                         :data-from="link.from"
                         :data-to="link.to"
-                        :style="{ '--relation-color': relationTypes[ link.type ].color }"
+                        :style="{
+                            '--relation-color': relationTypes[ link.type ].color,
+                            '--weight': relationWidth( link ),
+                        }"
                     >
                         <path class="network-wire" :stroke-width="relationWidth( link )" />
                         <path class="network-arrow" aria-hidden="true" />
@@ -569,6 +970,90 @@ onBeforeUnmount( () => canvas?.dispose() );
                                 ].join( ' · ' )
                             "
                         />
+                    </g>
+                    <g
+                        v-for="road in roads"
+                        :key="road.key"
+                        class="connection-road"
+                        :class="{
+                            inactive: draft,
+                            faded: highlighted
+                                ? !road.links.some( ( link ) => highlightedLinks.has( link ) )
+                                : road.faded,
+                            highlighted: highlighted === road,
+                        }"
+                        :data-type="road.type"
+                        :data-count="road.links.length"
+                        :data-group-road="road.pair"
+                        :style="{ '--relation-color': relationTypes[ road.type ].color }"
+                    >
+                        <path class="network-wire" :stroke-width="road.width" :d="road.d" />
+                        <path
+                            v-if="road.arrowD && road.links.length > 1"
+                            class="network-arrow arrow-gap"
+                            :d="road.arrowD"
+                            aria-hidden="true"
+                        />
+                        <path
+                            v-if="road.arrowD"
+                            class="network-arrow"
+                            :d="road.arrowD"
+                            aria-hidden="true"
+                        />
+                        <path
+                            class="network-hit"
+                            :d="road.d"
+                            :stroke-width="road.hitWidth"
+                            :tabindex="draft ? -1 : 0"
+                            role="button"
+                            :aria-disabled="!!draft"
+                            :aria-label="describeBundle( road )"
+                            :aria-description="
+                                road.links.length > 1 ? previewLinks( road ) : undefined
+                            "
+                            :aria-haspopup="road.links.length > 1 ? 'dialog' : undefined"
+                            @pointermove="previewBundle( road, $event )"
+                            @pointerleave="highlighted = null"
+                            @focus="previewBundle( road, $event )"
+                            @blur="highlighted = null"
+                            @keydown.esc="highlighted = null"
+                            @click="inspectRoad( road, $event.currentTarget )"
+                            @keydown.enter.prevent="inspectRoad( road, $event.currentTarget )"
+                            @keydown.space.prevent="inspectRoad( road, $event.currentTarget )"
+                        />
+                    </g>
+                    <g
+                        v-for="bundle in bundles"
+                        :key="'group-' + bundle.key"
+                        class="group-link"
+                        :class="{
+                            muted:
+                                highlighted &&
+                                highlighted !== bundle &&
+                                highlighted.pair !== bundle.key,
+                        }"
+                        :data-group-edge="bundle.key"
+                        role="button"
+                        tabindex="0"
+                        :aria-label="describeBundle( bundle )"
+                        @pointermove="previewBundle( bundle, $event )"
+                        @pointerleave="highlighted = null"
+                        @focus="previewBundle( bundle, $event )"
+                        @blur="highlighted = null"
+                        @keydown.esc="highlighted = null"
+                        @click="inspectBundle( bundle, $event.currentTarget )"
+                        @keydown.enter.prevent="inspectBundle( bundle, $event.currentTarget )"
+                        @keydown.space.prevent="inspectBundle( bundle, $event.currentTarget )"
+                    >
+                        <template v-if="!bundled">
+                            <path class="group-wire" :d="bundle.d" :stroke-width="bundle.width" />
+                            <path class="network-hit" :d="bundle.d" />
+                        </template>
+                        <g class="group-link-count" :transform="bundle.badge">
+                            <path class="group-count-target" d="M-16 -16h32v32h-32z" />
+                            <circle r="10" />
+                            <text text-anchor="middle" dy=".35em">{{ bundle.links.length }}</text>
+                        </g>
                     </g>
                 </svg>
                 <section
@@ -605,6 +1090,8 @@ onBeforeUnmount( () => canvas?.dispose() );
                             :aria-labelledby="'map-paper-' + paper.id"
                             :id="'deck-' + paper.id"
                             :data-paper="paper.id"
+                            :data-linked="highlightedPapers?.has( paper.id )"
+                            :data-picked="draft ? draft.has( paper.id ) : undefined"
                             :data-matches="matchCounts ? matchCounts.get( paper.id ) || 0 : undefined"
                             @pointerenter="
                                 $event.pointerType !== 'touch' && canvas.hoverPaper( paper.id )
@@ -624,7 +1111,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                                     </template>
                                 </span>
                                 <button
-                                    v-if="detailed"
+                                    v-if="detailed && !draft"
                                     class="expand-button"
                                     :data-expand-paper="paper.id"
                                     title="Open paper page"
@@ -641,6 +1128,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                                     :id="'map-paper-' + paper.id"
                                     class="network-title"
                                     :data-read-paper="paper.id"
+                                    :aria-pressed="draft ? draft.has( paper.id ) : undefined"
                                     :title="dots ? undefined : paper.title"
                                     :aria-label="
                                         matchCounts
@@ -666,7 +1154,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                             <ul v-if="detailed" class="network-keywords">
                                 <li v-for="( word, k ) in paper.keywords" :key="k">{{ word }}</li>
                             </ul>
-                            <footer v-if="level === 'full'">
+                            <footer v-if="level === 'full' && !draft">
                                 <a
                                     v-if="safeExternalUrl( paper.url )"
                                     :href="safeExternalUrl( paper.url )"
@@ -679,16 +1167,24 @@ onBeforeUnmount( () => canvas?.dispose() );
                                 <button
                                     :data-focus-paper="paper.id"
                                     :aria-label="'Connections for ' + paper.shortTitle"
-                                    :aria-pressed="memory.focus === paper.id"
+                                    :aria-pressed="mapMemory.focus === paper.id"
                                     @click="canvas.setFocus( paper.id )"
                                 >
                                     Connections
+                                </button>
+                                <button
+                                    type="button"
+                                    :aria-label="'Show in 3D, ' + paper.shortTitle"
+                                    @click="showPaperIn3D( paper.id )"
+                                >
+                                    Show in 3D
                                 </button>
                             </footer>
                         </article>
                     </div>
                 </section>
             </div>
+            <div class="selection-rectangle" hidden aria-hidden="true"></div>
         </div>
         <p v-if="matchCounts?.size === 0" class="network-empty" role="status">
             No papers match. Select Results to change the filters.
@@ -702,7 +1198,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                       : 'No papers match. Try another keyword or include related papers.'
             }}
         </p>
-        <div class="network-tooltip" role="tooltip" hidden></div>
+        <div v-if="!in3D" class="network-tooltip" role="tooltip" hidden></div>
         <aside
             v-if="touchPreview"
             class="dot-preview"
@@ -719,12 +1215,31 @@ onBeforeUnmount( () => canvas?.dispose() );
                 <button ref="openPreviewButton" type="button" @click="openPreview">
                     Open paper
                 </button>
+                <button type="button" @click="showPaperIn3D( touchPreview.paper.id )">
+                    Show in 3D
+                </button>
                 <button type="button" @click="dismissPreview( true )">Dismiss</button>
             </div>
         </aside>
+        <ConnectionBundle
+            v-if="inspected"
+            :bundle="inspected"
+            :papers="byId"
+            @close="inspected = null"
+            @open-connection="openConnection"
+            @open-group="inspectBundle( inspected, roadTrigger )"
+        />
         <aside v-if="highlighted" class="group-preview" :style="previewStyle" role="tooltip">
-            <strong>{{ highlighted.reading.title }}</strong>
-            <p>{{ highlighted.reading.summary }}</p>
+            <template v-if="highlighted.reading">
+                <strong>{{ highlighted.reading.title }}</strong>
+                <p>{{ highlighted.reading.summary }}</p>
+            </template>
+            <template v-else>
+                <strong>{{ describeBundle( highlighted ) }}</strong>
+                <p v-if="highlighted.links.length > 1" class="road-examples">
+                    {{ previewLinks( highlighted ) }}
+                </p>
+            </template>
         </aside>
     </section>
 </template>

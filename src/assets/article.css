@@ -42,6 +42,23 @@
     font-weight: 600;
 }
 
+.article-bar .read-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+    background: #f3f8f5;
+    border: 1px solid #d5e4dc;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.article-bar .read-all:hover {
+    background: #e6f0eb;
+}
+
 .article-bar button:hover,
 .paper-contents button:hover {
     background: none;
@@ -872,7 +889,7 @@
         display: contents;
     }
 
-    .publication {
+    .paper-article .publication {
         order: 1;
         margin: 4px 0 24px;
         display: flex;
@@ -881,25 +898,25 @@
         gap: 6px 16px;
     }
 
-    .publication h2,
-    .paper-source svg {
+    .paper-article .publication h2,
+    .paper-article .paper-source svg {
         display: none;
     }
 
     .paper-locate,
     .byline,
-    .publication p {
+    .paper-article .publication p {
         margin: 0;
     }
 
-    .publication p {
+    .paper-article .publication p {
         color: var(--muted);
         font-family: inherit;
         font-size: 14px;
     }
 
-    .paper-source,
-    .paper-source:hover {
+    .paper-article .paper-source,
+    .paper-article .paper-source:hover {
         margin: 0;
         padding: 0;
         gap: 4px;
@@ -965,6 +982,18 @@
 }
 
 @media (max-width: 620px) {
+    .article-bar .read-all {
+        padding-inline: 7px;
+        margin-left: 0;
+        font-size: 13px;
+    }
+    .article-bar nav:has(.read-all) .previous-page {
+        gap: 0;
+        margin: 0;
+    }
+    .article-bar .read-all svg {
+        display: none;
+    }
     .atlas-name {
         font-size: 0;
         gap: 0;
@@ -1036,5 +1065,11 @@
 
     .experiment {
         margin-inline: -12px;
+    }
+}
+@media (max-width: 400px) {
+    .article-bar nav:has(.read-all) .previous-page::before,
+    .article-bar .previous-page ~ .read-all + .atlas-name {
+        display: none;
     }
 }

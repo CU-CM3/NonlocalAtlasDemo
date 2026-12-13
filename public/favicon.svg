@@ -1,4 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="8" fill="#194934"/>
-  <text x="24" y="32" fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-style="italic" font-weight="bold">NA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="favicon-title favicon-desc">
+  <title id="favicon-title">Nonlocal Atlas</title>
+  <desc id="favicon-desc">An N and an A share a stroke to form a capital M across two blue pages.</desc>
+  <defs>
+    <filter id="recess" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dy="6" result="depth"/>
+      <feComposite in="SourceAlpha" in2="depth" operator="out" result="shade"/>
+      <feFlood flood-color="#032360" flood-opacity=".52"/>
+      <feComposite in2="shade" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+
+  <path fill="#043a94" d="M24 96Q24 68 52 64Q156 48 256 116V464Q156 396 52 412Q24 416 24 388Z"/>
+  <path fill="#1f7ecd" d="M256 116Q356 48 460 64Q488 68 488 96V388Q488 416 460 412Q356 396 256 464Z"/>
+
+  <g filter="url(#recess)">
+    <path fill="#d9eeff" d="
+      M68 360V136Q68 112 92 112H116Q136 112 148 132
+      L256 296L364 132L272 388Q244 400 224 372L124 212V360Z"/>
+    <path fill="#fff" fill-rule="evenodd" d="
+      M236 384L364 132Q376 112 396 112H420Q444 112 444 136
+      V360H388V316H320L288 372Q264 412 236 384Z
+      M340 276H388V200Z"/>
+  </g>
 </svg>

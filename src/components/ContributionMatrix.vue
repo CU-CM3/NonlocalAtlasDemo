@@ -12,10 +12,11 @@ import { confidenceLabels as labels } from '../contributions.js';
 import { mountExperiment } from '../experiment.js';
 import SaveResult from './SaveResult.vue';
 
-const { section, results, initialId } = defineProps( {
+const { section, results, initialId, prefix } = defineProps( {
     section: String,
     results: Array,
     initialId: String,
+    prefix: { type: String, default: '' },
 } );
 const emit = defineEmits( [ 'select' ] );
 const assessments = results.flatMap( ( item ) => item.assessments );
@@ -27,7 +28,8 @@ const otherChecks = computed( () =>
 );
 const preview = shallowRef( null );
 const current = computed( () => preview.value || selected.value || results[ 0 ] );
-const panelId = section + '-detail';
+const sectionId = prefix + section;
+const panelId = sectionId + '-detail';
 const panel = ref( null );
 let settings = {};
 
@@ -54,19 +56,19 @@ function mountDemo( element ) {
             ( value ) => {
                 settings = value;
             },
-            'article-',
+            prefix ? sectionId + '-' : 'article-',
         );
 }
 </script>
 
 <template>
     <section
-        :id="section"
+        :id="sectionId"
         class="contribution-section"
         :class="{ 'empty-section': !results.length }"
-        :aria-labelledby="section + '-title'"
+        :aria-labelledby="sectionId + '-title'"
     >
-        <h2 :id="section + '-title'" tabindex="-1">
+        <h2 :id="sectionId + '-title'" tabindex="-1">
             {{ section === 'theory' ? 'Theoretical contributions' : 'Numerical contributions' }}
             <small>{{ results.length }}</small>
         </h2>
@@ -200,9 +202,9 @@ function mountDemo( element ) {
                         :key="selected.claim.id"
                     >
                         <summary>Original statement and assumptions</summary>
-                        <div v-html="sourceResult( selected.claim, section + '-' )"></div>
+                        <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
-                    <div v-else v-html="sourceResult( selected.claim, section + '-' )"></div>
+                    <div v-else v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     <details v-if="otherChecks.length">
                         <summary>Other recorded checks</summary>
                         <div v-html="recordedChecks( otherChecks, selected.claim.id )"></div>
