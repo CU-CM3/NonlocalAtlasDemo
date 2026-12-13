@@ -2,6 +2,64 @@
 
 Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and research evidence.
 
+## Development Tracker
+
+Each row lists the proposal date above the completion date. Early entries include work on the [original prototype][atlas-import]. `Unknown` marks an unrecorded date. `TBD` marks pending work.
+
+| Feature | Status | Proposed<br>Completed | Notes | Contributors |
+| --- | --- | --- | --- | --- |
+| [C2 operator notation][c2] | Planned | 2026-12-04<br>TBD | Check the operators and kernel assumptions against the 2013 edition. | |
+| [C2 proof dependencies][c2] | Planned | 2026-12-04<br>TBD | Identify which cited results the proof uses and where. | |
+| [N2 test case][n2] | Planned | 2026-12-04<br>TBD | Select a result and record its assumptions and order of limits. | |
+| [N2 reproduction experiment][n2] | Planned | 2026-12-04<br>TBD | After selecting the test case, vary the parameters and plot the error. | |
+
+<details>
+<summary>Completed features</summary>
+
+| Feature | Status | Proposed<br>Completed | Notes | Contributors |
+| --- | --- | --- | --- | --- |
+| 3D paper map | Completed | Unknown<br>[2026-12-13][map-tools] | Explore papers by publication year. | |
+| Bundled connections | Completed | Unknown<br>[2026-12-13][map-tools] | Select a bundle to inspect its individual links. | |
+| Subgraphs | Completed | Unknown<br>[2026-12-13][map-tools] | Select papers to isolate their connections. | |
+| Continuous reading | Completed | Unknown<br>[2026-12-13][map-tools] | Scroll through papers with the contents and checks in sync. | |
+| Result comparison | Completed | Unknown<br>[2026-12-11][research-tools] | Find results across papers and compare their assumptions. | |
+| Research packets | Completed | Unknown<br>[2026-12-11][research-tools] | Export a prompt, JSON evidence or BibTeX references. | |
+| External checks | Completed | Unknown<br>[2026-12-11][research-tools] | See which projects reviewed a paper and what they checked. | |
+| AI-reviewed corrections | Completed | Unknown<br>[2026-12-09][corrections] | Read a proposed revision alongside the original claim and review. | |
+| Paper and connection pages | Completed | Unknown<br>[2026-12-09][pages] | Share a direct link to a paper or a connection. | |
+| Local catalog search | Completed | Unknown<br>[2026-12-09][catalog] | Find papers outside the current map. | |
+| Vue 3 and Vite migration | Completed | Unknown<br>[2026-12-08][vue] | Build the atlas from Vue components with Vite. | |
+| Connection importance scores | Completed | Unknown<br>[2026-12-08][importance] | Each link has an importance score from 1 to 3. | |
+| Paper groups | Completed | Unknown<br>[2026-12-08][groups] | Expand or collapse papers by research area. | |
+| Relationship types | Completed | 2026-12-05<br>2026-12-05 | Colors distinguish citations, frameworks, shared problems and method comparisons. | |
+| Interactive paper map | Completed | 2026-12-04<br>2026-12-04 | Inspect the strength and source of each link. | |
+| Layered paper reader | Completed | 2026-12-01<br>2026-12-04 | Read the overview, original statements and evidence together. | |
+| Crossref citation checks | Completed | Unknown<br>2026-12-04 | Compare citations with reference lists that Crossref provides. | |
+| N3 quadrature experiment | Completed | Unknown<br>2026-12-04 | Compare two midpoint rules at one interior point. | |
+
+</details>
+
+<details>
+<summary>Deferred and archived features</summary>
+
+| Feature | Status | Proposed<br>Completed | Notes | Contributors |
+| --- | --- | --- | --- | --- |
+| Live Crossref keyword search | Archived | Unknown<br>2026-12-04 | [Local catalog search][catalog] replaced live queries on 2026-12-09. | |
+
+</details>
+
+[c2]: https://cu-cm3.github.io/NonlocalAtlasDemo/#paper/C2
+[n2]: https://cu-cm3.github.io/NonlocalAtlasDemo/#paper/N2
+[map-tools]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/d8bd943c895766acabf40cbfbb40c2428313dfc0
+[research-tools]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/4d6edd3ffd7dce695df43ff121b0e3bbcc2e6701
+[corrections]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/c668ff6726c8729da6998e3663d66d0f48cb92f9
+[pages]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/a93338a88ed4144ae1c74c3064c426120b03a6c3
+[catalog]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/5e70afe929d096f09bd23647d7beda1f92b9ec4c
+[vue]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/d7d9637e2b64357758640c0510248b2df8b315bc
+[importance]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/2e1155f5369c66724245d0864dc0baa98102b8af
+[groups]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/3a25a77bd79c5c70a1f07462addb2aaa0656d85a
+[atlas-import]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/4bb8c1cfafadbf1ca5d0ecaa2634a259283bec38
+
 ## Update the atlas
 
 Edit [src/data/atlas.json](src/data/atlas.json). Use the existing records as examples.
