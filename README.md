@@ -4,38 +4,31 @@ Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and re
 
 ## Development Tracker
 
-Each row lists the proposal date above the completion date. Early entries include work on the [original prototype][atlas-import]. `Unknown` marks an unrecorded date. `TBD` marks pending work.
-
-| Feature | Status | Proposed<br>Completed | Notes | Contributors |
-| --- | --- | --- | --- | --- |
-| [C2 operator notation][c2] | Planned | 2026-12-04<br>TBD | Check the operators and kernel assumptions against the 2013 edition. | |
-| [C2 proof dependencies][c2] | Planned | 2026-12-04<br>TBD | Identify which cited results the proof uses and where. | |
-| [N2 test case][n2] | Planned | 2026-12-04<br>TBD | Select a result and record its assumptions and order of limits. | |
-| [N2 reproduction experiment][n2] | Planned | 2026-12-04<br>TBD | After selecting the test case, vary the parameters and plot the error. | |
+Dates include work on the [original prototype][atlas-import]. When the proposal date is missing, both lines show the completion date.
 
 <details>
 <summary>Completed features</summary>
 
 | Feature | Status | Proposed<br>Completed | Notes | Contributors |
 | --- | --- | --- | --- | --- |
-| 3D paper map | Completed | Unknown<br>[2026-12-13][map-tools] | Explore papers by publication year. | |
-| Bundled connections | Completed | Unknown<br>[2026-12-13][map-tools] | Select a bundle to inspect its individual links. | |
-| Subgraphs | Completed | Unknown<br>[2026-12-13][map-tools] | Select papers to isolate their connections. | |
-| Continuous reading | Completed | Unknown<br>[2026-12-13][map-tools] | Scroll through papers with the contents and checks in sync. | |
-| Result comparison | Completed | Unknown<br>[2026-12-11][research-tools] | Find results across papers and compare their assumptions. | |
-| Research packets | Completed | Unknown<br>[2026-12-11][research-tools] | Export a prompt, JSON evidence or BibTeX references. | |
-| External checks | Completed | Unknown<br>[2026-12-11][research-tools] | See which projects reviewed a paper and what they checked. | |
-| AI-reviewed corrections | Completed | Unknown<br>[2026-12-09][corrections] | Read a proposed revision alongside the original claim and review. | |
-| Paper and connection pages | Completed | Unknown<br>[2026-12-09][pages] | Share a direct link to a paper or a connection. | |
-| Local catalog search | Completed | Unknown<br>[2026-12-09][catalog] | Find papers outside the current map. | |
-| Vue 3 and Vite migration | Completed | Unknown<br>[2026-12-08][vue] | Build the atlas from Vue components with Vite. | |
-| Connection importance scores | Completed | Unknown<br>[2026-12-08][importance] | Each link has an importance score from 1 to 3. | |
-| Paper groups | Completed | Unknown<br>[2026-12-08][groups] | Expand or collapse papers by research area. | |
+| 3D paper map | Completed | 2026-12-13<br>[2026-12-13][map-tools] | Explore papers by publication year. | |
+| Bundled connections | Completed | 2026-12-13<br>[2026-12-13][map-tools] | Select a bundle to inspect its individual links. | |
+| Subgraphs | Completed | 2026-12-13<br>[2026-12-13][map-tools] | Select papers to isolate their connections. | |
+| Continuous reading | Completed | 2026-12-13<br>[2026-12-13][map-tools] | Scroll through papers with the contents and checks in sync. | |
+| Result comparison | Completed | 2026-12-11<br>[2026-12-11][research-tools] | Compare statements, assumptions, evidence and sources side by side. | |
+| Research packets | Completed | 2026-12-11<br>[2026-12-11][research-tools] | Collect results from several papers and export a prompt, JSON evidence or BibTeX references. | |
+| External checks | Completed | 2026-12-11<br>[2026-12-11][research-tools] | See what Formal Papers or Pith checked, when and on which edition if known. Download a JSON evidence brief. | |
+| AI-reviewed corrections | Completed | 2026-12-09<br>[2026-12-09][corrections] | Compare the original assumptions with the revision and read the separate AI check. | |
+| Paper and connection pages | Completed | 2026-12-09<br>[2026-12-09][pages] | Share a direct link to a paper or a connection. | |
+| Local catalog search | Completed | 2026-12-09<br>[2026-12-09][catalog] | Search by title, author or DOI for papers outside the current map. | |
+| Vue 3 and Vite migration | Completed | 2026-12-08<br>[2026-12-08][vue] | Build the atlas from Vue components with Vite. | |
+| Connection importance scores | Completed | 2026-12-08<br>[2026-12-08][importance] | Line width reflects the score, from 1 (background) to 3 (central). | |
+| Paper groups | Completed | 2026-12-08<br>[2026-12-08][groups] | Expand or collapse papers by research area. | |
 | Relationship types | Completed | 2026-12-05<br>2026-12-05 | Colors distinguish citations, frameworks, shared problems and method comparisons. | |
 | Interactive paper map | Completed | 2026-12-04<br>2026-12-04 | Inspect the strength and source of each link. | |
 | Layered paper reader | Completed | 2026-12-01<br>2026-12-04 | Read the overview, original statements and evidence together. | |
-| Crossref citation checks | Completed | Unknown<br>2026-12-04 | Compare citations with reference lists that Crossref provides. | |
-| N3 quadrature experiment | Completed | Unknown<br>2026-12-04 | Compare two midpoint rules at one interior point. | |
+| Crossref citation checks | Completed | 2026-12-04<br>2026-12-04 | Check citation DOIs against Crossref reference lists and inspect unmatched citations. | |
+| N3 quadrature experiment | Completed | 2026-12-04<br>2026-12-04 | Compare midpoint errors at one interior point with and without second-moment correction. | |
 
 </details>
 
@@ -44,12 +37,10 @@ Each row lists the proposal date above the completion date. Early entries includ
 
 | Feature | Status | Proposed<br>Completed | Notes | Contributors |
 | --- | --- | --- | --- | --- |
-| Live Crossref keyword search | Archived | Unknown<br>2026-12-04 | [Local catalog search][catalog] replaced live queries on 2026-12-09. | |
+| Live Crossref keyword search | Archived | 2026-12-04<br>2026-12-04 | [Local catalog search][catalog] replaced live queries on 2026-12-09. | |
 
 </details>
 
-[c2]: https://cu-cm3.github.io/NonlocalAtlasDemo/#paper/C2
-[n2]: https://cu-cm3.github.io/NonlocalAtlasDemo/#paper/N2
 [map-tools]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/d8bd943c895766acabf40cbfbb40c2428313dfc0
 [research-tools]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/4d6edd3ffd7dce695df43ff121b0e3bbcc2e6701
 [corrections]: https://github.com/CU-CM3/NonlocalAtlasDemo/commit/c668ff6726c8729da6998e3663d66d0f48cb92f9
