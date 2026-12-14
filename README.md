@@ -4,6 +4,13 @@ Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and re
 
 ## Development Tracker
 
+[View the timeline in Jot](https://yee172.com/Jot/#/?file=https%3A%2F%2Fraw.githubusercontent.com%2FCU-CM3%2FNonlocalAtlasDemo%2Fmain%2Fdevelopment-tracker.json). The link displays the version on `main`.
+
+1. Open the [Jot workspace backup (JSON)](development-tracker.json) on GitHub. Select **Download raw file** to save `development-tracker.json`.
+2. Create a blank workspace in [Jot](https://yee172.com/Jot/). The import replaces the contents of the selected workspace.
+3. Select **Settings and backup → Current workspace → Import backup**. Choose `development-tracker.json`.
+4. After editing, select **Settings and backup → Current workspace → Export backup**. Save the downloaded file as `development-tracker.json` in the repository root.
+
 Dates include work on the [original prototype][atlas-import]. When the proposal date is missing, both lines show the completion date.
 
 <details>
