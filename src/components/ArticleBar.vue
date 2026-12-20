@@ -3,6 +3,7 @@ defineProps( { origin: String, previous: String, title: String } );
 const emit = defineEmits( [ 'return' ] );
 const originLabels = {
     reading: 'Paper map',
+    galaxy: 'Galaxy',
     map: 'Research map',
     discovery: 'Paper search',
     results: 'Find results',

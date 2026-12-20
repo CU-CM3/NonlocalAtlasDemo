@@ -1,0 +1,44 @@
+/* The packet opens in the document top layer. Keep the same keyboard,
+   import and export behavior as the reader, with the map's contrast. */
+#packet-dialog.galaxy-packet {
+    --green: var(--star-accent);
+    --muted: var(--star-muted);
+    --atlas-ink: var(--star-ink);
+    --soft: #112a40;
+    --line: var(--star-edge);
+    background: #081726;
+    border-color: #335470;
+    box-shadow: 0 20px 96px #0009;
+}
+#packet-dialog.galaxy-packet::backdrop {
+    background: #020916b8;
+}
+#packet-dialog.galaxy-packet .help-heading h2 {
+    font:
+        650 clamp(18px, 4.5vw, 23px) / 1.3 system-ui,
+        sans-serif;
+}
+.galaxy-packet :is(.packet-preview footer, button, .select-paper) {
+    background: #0e2336;
+    border-color: #345167;
+}
+.galaxy-packet :is(button, .choices label):hover {
+    background: #1c3d57;
+}
+.galaxy-packet button:is(.add-results, .copy-prompt, [aria-pressed='true']) {
+    color: #031425;
+    background: var(--star-accent);
+}
+.galaxy-packet button:is(.add-results, .copy-prompt, [aria-pressed='true']):hover {
+    background: #cbf2ff;
+}
+.galaxy-packet .packet-preview .warning {
+    background: #352613;
+}
+.galaxy-packet :is(.warning, .unavailable summary, .difference, .file-error) {
+    color: #ffcd89;
+}
+.galaxy-packet :is(button, a, summary, textarea, input):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}

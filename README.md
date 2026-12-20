@@ -94,7 +94,7 @@ A citation in either direction counts once per neighbor when a primary bibliogra
 
 ## Browse and search
 
-The map opens in **2D** with **Bundled** lines. Select a thick line to see its links. Choose **Original** for separate lines or **3D** to explore papers by year.
+The map opens in **2D** with **Bundled** lines. Select a thick line to see its links. Choose **Original** for separate lines, **3D** to explore papers by year, or **Galaxy** to explore research areas.
 
 Select a paper, a connection, or a group count on a line to open its page. **Paper map** restores the diagram. Browser Back returns to the previous page. Each page has a shareable address, such as `#paper/N3` or `#link/N3-cites-N2`.
 

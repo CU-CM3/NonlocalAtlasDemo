@@ -11,6 +11,7 @@ import {
     watch,
 } from 'vue';
 import { searchCatalog } from '../catalog.js';
+import { galaxyHome } from '../router/index.js';
 import { safeExternalUrl } from '../reading.js';
 import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
@@ -34,6 +35,9 @@ const props = defineProps( {
     browsing: Boolean,
     checksFor: Function,
     matchCounts: Map,
+    galaxyHash: String,
+    planetVisit: Object,
+    galaxyMatches: Array,
     secondary: { type: Boolean, default: true },
     memory: { type: Object, required: true },
 } );
@@ -44,7 +48,20 @@ const emit = defineEmits( [
     'set-scope',
     'visible-papers',
     'browse-papers',
+    'visit-galaxy',
+    'galaxy-title',
+    'open-page',
 ] );
+const PaperGalaxy = defineAsyncComponent( {
+    loader: () => import( '../galaxy/PaperGalaxy.vue' ),
+    loadingComponent: () =>
+        h( 'p', { class: 'network-empty', role: 'status' }, 'Loading the galaxy…' ),
+    errorComponent: () =>
+        h( 'p', { class: 'network-empty', role: 'alert' }, [
+            'The galaxy could not load. ',
+            h( 'a', { href: './' }, 'Return to the paper map' ),
+        ] ),
+} );
 const loadSpace = () => import( './PaperSpace.vue' );
 const SpaceGuide = defineAsyncComponent( () => loadSpace().then( ( space ) => space.SpaceGuide ) );
 const PaperSpace = defineAsyncComponent( {
@@ -330,10 +347,10 @@ const groups = computed( () =>
         } ) )
         .filter( ( group ) => group.papers.length ),
 );
+const allConnections = computed( () => paperConnections( props.data ) );
+const fullGalaxy = computed( () => props.galaxyHash && history.state?.fullGalaxy );
 const connections = computed( () =>
-    paperConnections( props.data ).filter(
-        ( link ) => byId.value.has( link.from ) && byId.value.has( link.to ),
-    ),
+    allConnections.value.filter( ( link ) => byId.value.has( link.from ) && byId.value.has( link.to ) ),
 );
 const visibleLinks = computed( () =>
     connections.value.filter( ( link ) => enabled.value.has( link.type ) ),
@@ -349,15 +366,20 @@ const selectionLinks = computed( () => {
 } );
 
 let canvas;
-function mountCanvas() {
+// Drop old connections before drawing a narrower scope. Otherwise the labels
+// for the previous frame can refer to papers the new scope has already removed.
+function clearOverlays() {
     dismissPreview();
     highlighted.value = null;
     inspected.value = null;
     roads.value = [];
     bundles.value = [];
+}
+
+function mountCanvas() {
     canvas?.dispose();
     emit( 'visible-papers', papers.value );
-    if ( in3D.value ) {
+    if ( in3D.value || props.galaxyHash ) {
         canvas = null;
         return;
     }
@@ -400,6 +422,22 @@ function setDimension( show3D ) {
     in3D.value = show3D;
 }
 
+function leaveGalaxy( show3D, context ) {
+    locateRequest.value = null;
+    setDimension( show3D );
+    emit( 'visit-galaxy', '', context );
+}
+
+// A visit from a surface must never change the original paper selection.
+const returnTrip = computed( () =>
+    byId.value.has( props.planetVisit?.id ) ? props.planetVisit : null,
+);
+function locateFromGalaxy( { id, space } ) {
+    if ( draft.value || !byId.value.has( id ) ) return;
+    if ( space ) showPaperIn3D( id );
+    else showPaperIn2D( id );
+}
+
 function showPaperIn3D( id ) {
     if ( !subgraphIds.value?.has( id ) ) subgraphIds.value = null;
     locateRequest.value = { id, inspect: true };
@@ -434,7 +472,7 @@ function locate( id, control ) {
     control.closest( 'dialog' )?.close();
     locatePaper( id );
 }
-defineExpose( { locatePaper } );
+defineExpose( { locatePaper, locateFromGalaxy } );
 
 function clearBrowse() {
     browseQuery.value = '';
@@ -472,9 +510,9 @@ watch(
     },
     { flush: 'post' },
 );
-watch( [ () => props.data, () => props.query, () => props.secondary, in3D, inSubgraph ], mountCanvas, {
-    flush: 'post',
-} );
+const canvasInputs = [ papers, in3D, () => !!props.galaxyHash ];
+watch( canvasInputs, clearOverlays );
+watch( canvasInputs, mountCanvas, { flush: 'post' } );
 watch( selectionLinks, ( links ) => canvas?.setSelectionLinks( links ), { flush: 'post' } );
 watch(
     [ inSubgraph, () => !!draft.value ],
@@ -494,10 +532,12 @@ onBeforeUnmount( () => canvas?.dispose() );
         :class="{ selecting: draft }"
         aria-labelledby="network-heading"
         @pointerdown.capture="pressMap"
-        @keydown.esc="draft ? cancelSelection() : touchPreview && dismissPreview( true )"
+        @keydown.esc="
+            !galaxyHash && ( draft ? cancelSelection() : touchPreview && dismissPreview( true ) )
+        "
     >
         <h1 id="network-heading" class="sr-only">{{ data.title }}</h1>
-        <Teleport to="#network-guide">
+        <Teleport v-if="!galaxyHash" to="#network-guide">
             <div v-if="browsing" class="paper-results">
                 <div v-if="draft" class="selection-summary">
                     <strong role="status">{{ draft.size }} selected</strong>
@@ -635,6 +675,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </div>
                 <h3>Explore the map</h3>
                 <p>
+                    Select Galaxy for a 3D star map. Each star represents a research area. Select a
+                    planet to inspect a paper and its results.
+                </p>
+                <p>
                     The atlas includes {{ data.papers.length }}
                     {{ data.papers.length === 1 ? 'paper' : 'papers' }} and {{ citationCount }}
                     {{ citationCount === 1 ? 'citation' : 'citations' }}. Each group contains papers
@@ -751,13 +795,68 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </details>
             </div>
         </Teleport>
-        <div class="map-footer">
-            <div
-                v-if="!in3D"
-                class="network-controls paper-controls"
-                role="group"
-                aria-label="Paper controls"
-            >
+        <Teleport v-if="!galaxyHash" to=".masthead">
+            <div class="map-dimensions" role="group" aria-label="Map view">
+                <button
+                    type="button"
+                    aria-label="2D view"
+                    :aria-pressed="!in3D"
+                    @click="setDimension( false )"
+                >
+                    2D
+                </button>
+                <button
+                    type="button"
+                    aria-label="3D view"
+                    :aria-pressed="in3D"
+                    @click="setDimension( true )"
+                >
+                    3D
+                </button>
+                <button
+                    v-if="!draft"
+                    type="button"
+                    class="galaxy-button"
+                    :data-return-planet="returnTrip?.id"
+                    :aria-label="
+                        returnTrip ? 'Return to ' + returnTrip.id + ' in Galaxy' : 'Galaxy view'
+                    "
+                    :title="
+                        returnTrip
+                            ? 'Return to ' + returnTrip.id + ' in Galaxy'
+                            : 'Explore papers as planets in 3D'
+                    "
+                    @click="emit( 'visit-galaxy', returnTrip?.href || galaxyHome )"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        aria-hidden="true"
+                    >
+                        <ellipse cx="12" cy="12" rx="11.5" ry="4.5" transform="rotate(-36 12 12)" />
+                        <path
+                            v-if="returnTrip"
+                            d="M2 4v6h6M2 10a10 10 0 0 1 18-2"
+                            stroke-width="2"
+                        />
+                        <path
+                            v-else
+                            d="m12 5 1.6 5.3L19 12l-5.4 1.7L12 19l-1.6-5.3L5 12l5.4-1.7Z"
+                            fill="currentColor"
+                            stroke="none"
+                        />
+                        <circle cx="6" cy="5" r="1" fill="currentColor" />
+                    </svg>
+                    <span>Galaxy</span>
+                </button>
+            </div>
+        </Teleport>
+        <div v-if="!galaxyHash && !in3D" class="map-footer">
+            <div class="network-controls paper-controls" role="group" aria-label="Paper controls">
                 <button
                     data-net-action="dots"
                     :title="dots ? 'Show paper cards' : 'Show all papers as dots'"
@@ -799,7 +898,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                 />
             </div>
             <SpaceSelectionBar
-                v-if="!in3D && ( draft || inSubgraph )"
+                v-if="draft || inSubgraph"
                 :choosing="!!draft"
                 :count="draft?.size ?? papers.length"
                 :links="selectionLinks.size"
@@ -811,7 +910,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                 @restore="showFullMap"
             />
             <span
-                v-else-if="!in3D && dots && papers.length"
+                v-else-if="dots && papers.length"
                 class="dot-key"
                 :class="{ 'match-key': matchCounts }"
             >
@@ -822,72 +921,70 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </span>
             </span>
             <div class="network-controls view-controls" role="group" aria-label="Map controls">
-                <template v-if="!in3D">
-                    <button
-                        data-net-action="out"
-                        aria-label="Zoom out"
-                        title="Zoom out"
-                        @click="canvas.zoomAt( 1 / 1.2 )"
+                <button
+                    data-net-action="out"
+                    aria-label="Zoom out"
+                    title="Zoom out"
+                    @click="canvas.zoomAt( 1 / 1.2 )"
+                >
+                    −
+                </button>
+                <output
+                    class="network-scale"
+                    :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
+                ></output>
+                <button
+                    data-net-action="in"
+                    aria-label="Zoom in"
+                    title="Zoom in"
+                    @click="canvas.zoomAt( 1.2 )"
+                >
+                    +
+                </button>
+                <button
+                    data-net-action="fit"
+                    :aria-label="fitLabel"
+                    :title="fitLabel"
+                    @click="canvas.toggleOverview()"
+                >
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 20 20"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
                     >
-                        −
-                    </button>
-                    <output
-                        class="network-scale"
-                        :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
-                    ></output>
-                    <button
-                        data-net-action="in"
-                        aria-label="Zoom in"
-                        title="Zoom in"
-                        @click="canvas.zoomAt( 1.2 )"
-                    >
-                        +
-                    </button>
-                    <button
-                        data-net-action="fit"
-                        :aria-label="fitLabel"
-                        :title="fitLabel"
-                        @click="canvas.toggleOverview()"
-                    >
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 20 20"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path v-if="overview" d="M7 3L2 8L7 13M2 8H12A5 5 0 0 1 12 18H9" />
-                            <path v-else d="M7 3H3V7M13 3H17V7M17 13V17H13M7 17H3V13" />
-                        </svg>
-                        <span>{{ fitLabel }}</span>
-                    </button>
-                </template>
-                <div class="map-dimensions" role="group" aria-label="Map view">
-                    <button
-                        type="button"
-                        aria-label="2D view"
-                        :aria-pressed="!in3D"
-                        @click="setDimension( false )"
-                    >
-                        2D
-                    </button>
-                    <button
-                        type="button"
-                        aria-label="3D view"
-                        :aria-pressed="in3D"
-                        @click="setDimension( true )"
-                    >
-                        3D
-                    </button>
-                </div>
+                        <path v-if="overview" d="M7 3L2 8L7 13M2 8H12A5 5 0 0 1 12 18H9" />
+                        <path v-else d="M7 3H3V7M13 3H17V7M17 13V17H13M7 17H3V13" />
+                    </svg>
+                    <span>{{ fitLabel }}</span>
+                </button>
             </div>
         </div>
+        <PaperGalaxy
+            v-if="galaxyHash"
+            :hash="galaxyHash"
+            :data="data"
+            :papers="fullGalaxy ? data.papers : papers"
+            :map-papers="draft ? undefined : byId"
+            :connections="fullGalaxy ? allConnections : connections"
+            :enabled="enabled"
+            :matches="galaxyMatches"
+            :previous-3d="in3D"
+            :subgraph="inSubgraph && !fullGalaxy"
+            @toggle-type="toggleType"
+            @visit="( href, context ) => emit( 'visit-galaxy', href, context )"
+            @title="emit( 'galaxy-title', $event )"
+            @open="( href, trigger, position ) => emit( 'open-page', href, trigger, position )"
+            @exit="leaveGalaxy"
+            @full-map="showFullMap"
+        />
         <PaperSpace
-            v-if="in3D"
+            v-else-if="in3D"
             :key="inSubgraph ? 'subgraph' : 'all'"
             :saved-camera="inSubgraph ? subgraphCamera : spaceCamera"
             :subgraph="inSubgraph"
@@ -1186,10 +1283,10 @@ onBeforeUnmount( () => canvas?.dispose() );
             </div>
             <div class="selection-rectangle" hidden aria-hidden="true"></div>
         </div>
-        <p v-if="matchCounts?.size === 0" class="network-empty" role="status">
+        <p v-if="!galaxyHash && matchCounts?.size === 0" class="network-empty" role="status">
             No papers match. Select Results to change the filters.
         </p>
-        <p v-else-if="!papers.length" class="network-empty">
+        <p v-else-if="!galaxyHash && !papers.length" class="network-empty">
             {{
                 !data.papers.length
                     ? 'This atlas contains no public papers.'
@@ -1198,7 +1295,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                       : 'No papers match. Try another keyword or include related papers.'
             }}
         </p>
-        <div v-if="!in3D" class="network-tooltip" role="tooltip" hidden></div>
+        <div v-if="!galaxyHash && !in3D" class="network-tooltip" role="tooltip" hidden></div>
         <aside
             v-if="touchPreview"
             class="dot-preview"

@@ -58,6 +58,12 @@ function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
     return 'unchecked';
 }
 
+// The number belongs to a section in the paper reader. Filters and the
+// order of the two columns in a comparison do not change it.
+export function resultCode( section, index ) {
+    return ( section === 'theory' ? 'T' : 'N' ) + ( index + 1 );
+}
+
 export function contributions( data, paperId ) {
     const claims = orderedClaims( data, paperId );
     const reviews = readingReviews( data, new Set( claims.map( ( claim ) => claim.id ) ) );

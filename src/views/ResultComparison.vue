@@ -6,9 +6,12 @@ import { confidenceLabels } from '../contributions.js';
 import { evidenceLink, rich, reviewOutcome, sourceReference, sourceStatus } from '../reading.js';
 import { comparisonBrief } from '../research-tools.js';
 import { resultHref } from '../result-search.js';
+import { comparisonGalaxyHref } from '../router/index.js';
 
 const { page, index } = defineProps( { page: Object, index: Object } );
 const { results, links } = page;
+const galaxy = results && comparisonGalaxyHref( ...results );
+const local = results && results[ 0 ].paper.id === results[ 1 ].paper.id;
 const brief = results && comparisonBrief( page, location.origin + location.pathname );
 const sections = {
     statements: 'Statements',
@@ -16,12 +19,13 @@ const sections = {
     assessments: 'Atlas assessments and evidence',
     sources: 'Sources',
 };
-function reference( { paper, claim, section } ) {
+function reference( { paper, claim, section, code } ) {
     const numbered = claim.number && claim.number !== 'Contribution';
     return [
-        numbered ? paper.id : claim.id,
+        paper.id + '/' + code,
         section === 'theory' ? 'Theory' : 'Numerical',
-        numbered && claim.number,
+        claim.extractionStatus === 'derived_example' ? 'Atlas example' : numbered && claim.number,
+        'v' + claim.version,
     ]
         .filter( Boolean )
         .join( ' · ' );
@@ -31,7 +35,16 @@ function reference( { paper, claim, section } ) {
 <template>
     <article class="comparison">
         <header>
-            <h1 tabindex="-1">{{ page.title }}</h1>
+            <div>
+                <h1 tabindex="-1">{{ page.title }}</h1>
+                <a v-if="galaxy" class="comparison-map" :href="galaxy">
+                    {{
+                        local ? 'View both buildings on ' + results[ 0 ].paper.id : 'Compare planets'
+                    }}
+                    in Galaxy
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
             <BriefActions v-if="brief" :brief="brief" comparison />
         </header>
         <p v-if="!results">
@@ -166,6 +179,13 @@ function reference( { paper, claim, section } ) {
 }
 .comparison h1 {
     margin: 0;
+}
+.comparison-map {
+    display: inline-block;
+    margin-top: 5px;
+    padding-block: 5px;
+    font-size: 14px;
+    font-weight: 600;
 }
 .pair {
     display: grid;

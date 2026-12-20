@@ -1,7 +1,7 @@
 import { rich, escapeText } from './reading.js';
 
 const horizons = [ 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125 ];
-const pointCounts = [ 4, 8, 16, 32 ];
+export const pointCounts = [ 4, 8, 16, 32 ];
 const sine = ( x ) => Math.sin( Math.PI * x );
 
 // Interior stencil derived from equations (24) and (27) of N3.

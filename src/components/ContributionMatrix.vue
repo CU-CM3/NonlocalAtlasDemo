@@ -10,6 +10,7 @@ import {
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
 import { confidenceLabels as labels } from '../contributions.js';
 import { mountExperiment } from '../experiment.js';
+import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
 
 const { section, results, initialId, prefix } = defineProps( {
@@ -150,7 +151,21 @@ function mountDemo( element ) {
             </div>
             <div :id="panelId" ref="panel" class="result-detail" :hidden="!selected">
                 <template v-if="selected" :key="selected.claim.id">
-                    <SaveResult :row="{ claim: selected.claim, section }" />
+                    <div class="result-actions">
+                        <SaveResult :row="{ claim: selected.claim, section }" />
+                        <a
+                            :href="
+                                galaxyHref(
+                                    'paper',
+                                    selected.claim.paperId,
+                                    section,
+                                    selected.claim.id,
+                                )
+                            "
+                        >
+                            View building in Galaxy
+                        </a>
+                    </div>
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
                         <div
                             v-if="assessment.correction"

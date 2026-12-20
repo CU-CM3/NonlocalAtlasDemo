@@ -55,8 +55,21 @@ export function rich( value ) {
     const fragments = [];
     let start = 0;
     for ( const match of text.matchAll( mathDelimiters ) ) {
-        fragments.push( prose( text.slice( start, match.index ) ), renderFormula( match ) );
+        fragments.push( prose( text.slice( start, match.index ) ) );
         start = match.index + match[ 0 ].length;
+        let formula = renderFormula( match );
+        // Keep sentence punctuation beside a display equation. Preserve the
+        // source TeX and the cached formula when other passages use it again.
+        if (
+            ( match[ 1 ] !== undefined || match[ 2 ] !== undefined ) &&
+            /[.,;:!?]/.test( text[ start ] ) &&
+            ( start + 1 === text.length || /\s/.test( text[ start + 1 ] ) ) &&
+            formula.includes( '</math>' )
+        ) {
+            formula = formula.replace( '</math>', '<mtext>' + text[ start ] + '</mtext></math>' );
+            start++;
+        }
+        fragments.push( formula );
     }
     fragments.push( prose( text.slice( start ) ) );
     return fragments.join( '' );

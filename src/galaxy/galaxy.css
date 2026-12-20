@@ -1,0 +1,1102 @@
+.paper-galaxy,
+.galaxy-packet {
+    --star-ink: #f1f7ff;
+    --star-muted: #a2b8cb;
+    --star-edge: #afcff12e;
+    --star-hover: #a9d7ff15;
+    --star-accent: #93defc;
+    --star-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --focus: #ffdc89;
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+}
+.paper-galaxy {
+    --side-space: clamp(14px, 2.3vw, 54px);
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 0;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'header header' 'title sidebar' 'map sidebar' 'controls controls';
+    color: var(--star-ink);
+    background: #030b17;
+    font-size: 14px;
+    line-height: 1.45;
+}
+.paper-galaxy.with-panel {
+    grid-template-columns: minmax(0, 1fr) clamp(324px, 30vw, 438px);
+}
+.paper-galaxy .sky-frame,
+.paper-galaxy::before {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    height: 100%;
+    width: 100%;
+    pointer-events: none;
+}
+.sky-frame {
+    overflow: clip;
+}
+.star-sky {
+    width: 100%;
+    height: 100%;
+    background: center / cover no-repeat url('./nebula.webp');
+    transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+    .star-sky {
+        transform: none !important;
+    }
+}
+.paper-galaxy::before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(ellipse at center, transparent 48%, #0008144d 80%, #010918aa);
+}
+.paper-galaxy .map-icon {
+    display: block;
+    flex-shrink: 0;
+}
+/* Keep keyboard travel short even when the map has many individual targets. */
+.paper-galaxy button.key-jump {
+    position: absolute;
+    z-index: 40;
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--star-ink);
+    background: #123451;
+    border: 1px solid var(--star-accent);
+    padding: 9px 12px;
+}
+.paper-galaxy button.key-jump:not(:focus) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: none;
+    padding: 0;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.paper-galaxy select {
+    overflow: hidden;
+}
+.paper-galaxy .subtle {
+    color: var(--star-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.paper-galaxy .section-tag {
+    color: var(--star-accent);
+    text-transform: uppercase;
+    font: 600 11px/1.4 var(--star-mono);
+    letter-spacing: 0.14em;
+}
+.paper-galaxy .icon-button {
+    border: none;
+    display: inline-grid;
+    place-items: center;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    width: 36px;
+    height: 36px;
+    flex: none;
+}
+.paper-galaxy
+    button:where(
+        :not(
+            .celestial-target,
+            .star-caption,
+            .site-target,
+            .passage-jump,
+            .route-badge,
+            .key-jump,
+            :disabled
+        )
+    ):hover {
+    background-color: var(--star-hover);
+}
+.paper-galaxy .action {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px;
+    align-items: center;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #061728;
+    background: var(--star-accent);
+    text-decoration: none;
+}
+.paper-galaxy .action.secondary {
+    color: var(--star-accent);
+    border: 1px solid var(--star-edge);
+    background: transparent;
+}
+.paper-galaxy .text-mentions,
+.paper-galaxy .result-links {
+    width: 100%;
+    margin: 6px 0 10px;
+}
+.paper-galaxy .action:hover {
+    background: #ccf3ff;
+    color: #061728;
+}
+.paper-galaxy .galaxy-stage {
+    grid-area: map;
+}
+.star-head,
+.star-heading,
+.star-tools {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding-inline: max(var(--side-space), env(safe-area-inset-left))
+        max(var(--side-space), env(safe-area-inset-right));
+}
+.star-head {
+    grid-area: header;
+    gap: 14px;
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--star-edge);
+    background: #040d1bb0;
+}
+.star-head button,
+.star-tools button,
+.star-heading button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    color: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.star-head .star-brand {
+    margin-right: auto;
+    padding-left: 0;
+    gap: 10px;
+    font:
+        600 19px/1.3 system-ui,
+        sans-serif;
+    letter-spacing: -0.03em;
+}
+.star-brand .map-icon {
+    width: 35px;
+    height: 35px;
+    color: var(--star-accent);
+    stroke-width: 1.2px;
+}
+.star-head .star-path,
+.star-head .star-compare {
+    color: var(--star-accent);
+}
+@media (max-width: 1020px) {
+    .star-head .star-compare {
+        width: 36px;
+        padding: 0;
+    }
+    .star-compare span {
+        display: none;
+    }
+}
+.star-head .star-search,
+.star-tools .links-control {
+    border: 1px solid var(--star-edge);
+    background: #12243a9e;
+    border-radius: 7px;
+    gap: 10px;
+    padding: 7px 12px;
+}
+.star-search kbd {
+    padding: 1px 6px;
+    color: var(--star-muted);
+    margin-left: 15px;
+    border: 1px solid var(--star-edge);
+    border-radius: 4px;
+    font: 12px/1.35 var(--star-mono);
+}
+.galaxy-views,
+.star-camera {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid var(--star-edge);
+    background: #07101ead;
+}
+.galaxy-views button {
+    padding-inline: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--star-muted);
+}
+.galaxy-views button[aria-pressed='true'],
+.star-tools .links-control[aria-pressed='true'] {
+    background: #18334c;
+    color: #b6eaff;
+    box-shadow: inset 0 0 0 1px #5b9bbc70;
+}
+.star-heading {
+    grid-area: title;
+    z-index: 1;
+    justify-content: space-between;
+    min-height: 54px;
+    gap: 10px;
+    font-size: 13px;
+    color: #c0cfde;
+}
+.star-hint {
+    color: var(--star-muted);
+    margin-left: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.star-heading .surface-level,
+.star-heading .ruler-toggle,
+.star-heading .restore-panel {
+    color: var(--star-accent);
+    background: #0d2137b0;
+    border: 1px solid var(--star-edge);
+    font-size: 13px;
+    min-height: 32px;
+    flex: none;
+}
+.star-heading .ruler-toggle[aria-pressed='true'] {
+    background: #d9f6ff;
+    border-color: #fff;
+    color: #0b1f37;
+}
+.ruler-toggle b {
+    font-weight: 600;
+    white-space: nowrap;
+}
+.star-heading:has(.ruler-toggle) {
+    justify-content: flex-start;
+}
+.star-heading .ruler-toggle {
+    width: 106px;
+}
+.star-heading .restore-all .map-icon {
+    display: none;
+}
+/* Do not shift the altitude control when a reader sets the first point.
+   Leave room for the two optional buttons on a search or an expanded map. */
+@container surface-bar (width < 832px) {
+    .galaxy-trail:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel))
+        .system-jump
+        span:first-child {
+        display: none;
+    }
+    .galaxy-trail:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel)) .short-name {
+        display: block;
+    }
+}
+@container surface-bar (width < 670px) {
+    .galaxy-trail:has(~ .ruler-toggle) .system-jump span:first-child,
+    .galaxy-trail:has(~ .ruler-toggle) > :is(button:nth-child(2), .map-icon:nth-child(3)) {
+        display: none;
+    }
+    .galaxy-trail:has(~ .ruler-toggle) .short-name {
+        display: block;
+    }
+}
+@container surface-bar (width < 490px) {
+    .star-heading .ruler-toggle {
+        width: 78px;
+        padding-inline: 5px;
+    }
+    .star-heading .ruler-toggle .map-icon,
+    .ruler-toggle ~ .restore-all span {
+        display: none;
+    }
+    .star-heading .ruler-toggle ~ .restore-all .map-icon {
+        display: block;
+    }
+}
+@container surface-bar (width < 420px) {
+    .galaxy-trail:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel))
+        .system-jump
+        .short-name {
+        display: none;
+    }
+    .galaxy-trail:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel))
+        .system-jump
+        .map-icon {
+        display: block;
+        margin: auto;
+    }
+}
+@container surface-bar (width < 398px) {
+    .star-heading .surface-level:has(~ .ruler-toggle) .map-icon {
+        display: none;
+    }
+    .star-heading .surface-level:has(~ .ruler-toggle) span {
+        display: inline;
+    }
+}
+@container surface-bar (width < 358px) {
+    .galaxy-trail:has(~ .ruler-toggle) .system-jump .short-name {
+        display: none;
+    }
+    .galaxy-trail:has(~ .ruler-toggle) .system-jump .map-icon {
+        display: block;
+        margin: auto;
+    }
+}
+@container surface-bar (width < 335px) {
+    .star-heading
+        .surface-level:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel))
+        span {
+        display: none;
+    }
+    .star-heading
+        .surface-level:has(~ .ruler-toggle):has(~ :is(.restore-all, .restore-panel))
+        .map-icon {
+        display: block;
+    }
+    .star-heading
+        :is(
+            .surface-level:has(~ .ruler-toggle),
+            .ruler-toggle ~ .restore-all,
+            .ruler-toggle ~ .restore-panel
+        ) {
+        padding-inline: 5px;
+    }
+}
+@container surface-bar (width < 310px) {
+    .star-heading .ruler-toggle:has(~ .restore-all) {
+        padding-inline: 1px;
+        font-size: 11px;
+        width: 55px;
+    }
+}
+.star-heading .surface-level {
+    border-color: #68caf15c;
+    background-color: #142f46;
+    color: #b4eaff;
+}
+@media (max-width: 455px) {
+    .surface-level:has(~ .restore-all) span,
+    .surface-level:has(~ .restore-panel) span {
+        display: none;
+    }
+}
+.map-only .star-hint {
+    margin-inline: 0;
+}
+.map-totals,
+.galaxy-trail {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    min-width: 0;
+}
+/* Keep each map one tap away. The list of links, the full-map button
+   and the details button can all change the space available here. */
+.map-totals {
+    container: overview / inline-size;
+    flex: 1;
+    column-gap: clamp(4px, 1%, 10px);
+    font: 500 12px/1.5 var(--star-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+    color: #bad3e7;
+}
+.map-totals ~ .star-hint {
+    container: overview-hint / inline-size;
+    flex: 0 0 clamp(0px, 100% - 650px, 38%);
+    text-align: right;
+}
+@container overview-hint (width < 214px) {
+    .overview-tip span {
+        display: none;
+    }
+}
+@container overview-hint (width < 110px) {
+    .overview-tip {
+        display: none;
+    }
+}
+.map-totals .paper-count::before {
+    content: '·';
+    padding-right: 12px;
+    color: #6f8aa4;
+}
+.map-totals .match-total {
+    color: #ffdc8f;
+}
+.map-totals .checks-entry {
+    flex: none;
+    gap: 6px;
+    color: var(--star-accent);
+    border: 1px solid #73cbe842;
+    background: #0d2137b0;
+    min-height: 32px;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+}
+.map-totals .flight-entry {
+    color: #ffdda2;
+    background: #53381c94;
+    border-color: #ffde9e59;
+}
+@container overview (width < 746px) {
+    .map-totals:has(.saved-entry) .system-count,
+    .map-totals:has(.saved-entry) .paper-count::before {
+        display: none;
+    }
+}
+@container overview (width < 630px) {
+    .map-totals .system-count,
+    .map-totals .paper-count::before,
+    .map-totals .saved-entry span {
+        display: none;
+    }
+    .map-totals .checks-entry,
+    .map-totals .paper-count {
+        font-size: 11px;
+        letter-spacing: 0.035em;
+    }
+    .map-totals .checks-entry {
+        padding-inline: 5px;
+        gap: 4px;
+        min-width: 32px;
+    }
+}
+@container overview (width < 488px) {
+    .map-totals:has(.saved-entry) .time-entry span {
+        display: none;
+    }
+}
+@container overview (width < 424px) {
+    .map-totals .time-entry span,
+    .map-totals:has(.saved-entry) .count-label {
+        display: none;
+    }
+    .map-totals .checks-entry .map-icon {
+        width: 16px;
+    }
+}
+@container overview (width < 344px) {
+    .map-totals .count-label,
+    .map-totals:has(.saved-entry) .paper-count {
+        display: none;
+    }
+}
+@container overview (width < 286px) {
+    .map-totals .paper-count,
+    .map-totals .flight-entry span,
+    .map-totals .maps-entry span {
+        display: none;
+    }
+}
+@container overview (width < 232px) {
+    .map-totals .saved-entry {
+        display: none;
+    }
+}
+@container overview (width < 184px) {
+    .map-totals .time-entry {
+        display: none;
+    }
+}
+@container overview (width < 148px) {
+    .map-totals .flight-entry {
+        display: none;
+    }
+}
+.galaxy-trail {
+    gap: 7px;
+}
+.galaxy-trail .icon-button {
+    margin-left: -9px;
+}
+.galaxy-trail button:not(.icon-button),
+.galaxy-trail span {
+    display: block;
+    min-width: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding-inline: 3px;
+}
+.galaxy-trail button:not(.icon-button) {
+    color: var(--star-accent);
+}
+.galaxy-trail button:nth-child(2) {
+    flex: none;
+}
+.galaxy-trail button:not(.icon-button):last-child {
+    min-width: 34px;
+}
+.galaxy-trail > .map-icon {
+    width: 13px;
+    color: #7f93a7;
+}
+
+/* Use the short star label from the map when a planet's controls leave
+   little room. Keep the full name on the button for assistive technology. */
+.star-heading:has(.system-jump, .pair-jump, [data-result-view], .ruler-toggle) {
+    container: surface-bar / inline-size;
+    gap: clamp(4px, 1vw, 10px);
+}
+.galaxy-trail:has(.system-jump) {
+    flex: none;
+}
+.galaxy-trail .system-jump span {
+    padding: 0;
+}
+.system-jump .map-icon,
+.system-jump .short-name {
+    display: none;
+}
+.galaxy-trail button.system-jump {
+    min-width: 30px;
+}
+.galaxy-trail button.pair-jump {
+    flex: none;
+    min-width: 28px;
+}
+.galaxy-trail .pair-name small {
+    font: inherit;
+}
+.galaxy-trail .pair-name b {
+    display: none;
+}
+@container surface-bar (width < 315px) {
+    .galaxy-trail .pair-name small {
+        display: none;
+    }
+    .galaxy-trail .pair-name b {
+        display: inline;
+    }
+    .galaxy-trail .pair-name {
+        font-size: 12px;
+    }
+}
+@container surface-bar (width < 754px) {
+    .galaxy-trail:has(~ :is(.restore-all, .restore-panel)) .system-jump span:first-child {
+        display: none;
+    }
+    .galaxy-trail:has(~ :is(.restore-all, .restore-panel)) .short-name {
+        display: block;
+    }
+}
+@container surface-bar (width < 590px) {
+    .system-jump span:first-child,
+    .restore-panel span,
+    .surface-level:has(~ :is(.restore-all, .restore-panel)) span {
+        display: none;
+    }
+    .system-jump .short-name {
+        display: block;
+    }
+    .galaxy-trail > :is(button:nth-child(2), .map-icon:nth-child(3)) {
+        display: none;
+    }
+    .galaxy-trail button.system-jump {
+        font-size: 13px;
+    }
+    .galaxy-trail {
+        gap: 3px;
+    }
+}
+@container surface-bar (width < 390px) {
+    .galaxy-trail:has(.result-cursor)
+        + [data-result-view]:not(:has(~ :is(.restore-all, .restore-panel)))
+        .map-icon {
+        display: none;
+    }
+    .galaxy-trail:has(~ :is(.restore-all, .restore-panel)) .system-jump .short-name {
+        display: none;
+    }
+    .galaxy-trail:has(~ :is(.restore-all, .restore-panel)) .system-jump .map-icon {
+        display: block;
+        margin: auto;
+    }
+}
+@container surface-bar (width < 290px) {
+    .system-jump .short-name {
+        display: none;
+    }
+    .system-jump .map-icon {
+        display: block;
+        margin: auto;
+    }
+}
+.star-heading .restore-all {
+    color: var(--star-accent);
+}
+.star-empty,
+.star-notice {
+    grid-area: map;
+    align-self: center;
+    justify-self: center;
+    padding: 14px;
+    background: #0e2035;
+    border-radius: 6px;
+}
+.star-notice {
+    align-self: start;
+    z-index: 6;
+}
+.star-notice button {
+    margin-left: 10px;
+    background: none;
+    border-color: var(--star-edge);
+    color: var(--star-accent);
+}
+.star-tools {
+    grid-area: controls;
+    padding-block: 13px max(13px, env(safe-area-inset-bottom));
+    gap: 18px;
+    background: #050e1dba;
+    border-top: 1px solid var(--star-edge);
+}
+.star-tools.with-timeline {
+    padding-block: 8px max(8px, env(safe-area-inset-bottom));
+}
+@media (width > 820px) {
+    .star-tools.with-stops .check-strip {
+        flex: 0 1 clamp(34px, 100vw - 880px, 108px);
+    }
+}
+@media (max-width: 820px) {
+    .star-tools.with-stops {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+}
+.links-control small {
+    color: var(--star-accent);
+    font: 13px var(--star-mono);
+}
+.result-distance {
+    color: var(--star-ink);
+    font: 600 12px var(--star-mono);
+    white-space: nowrap;
+}
+.result-distance span {
+    color: #ffe7b5;
+    font:
+        13px system-ui,
+        sans-serif;
+}
+@media (max-width: 660px) {
+    .result-distance span {
+        display: none;
+    }
+}
+@media (max-width: 354px) {
+    .result-distance {
+        display: none;
+    }
+}
+.star-filters {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.star-filters button,
+.star-tools .toggle-routes {
+    font-size: 13px;
+    color: #c9d9e4;
+}
+.star-filters svg {
+    color: var(--lane);
+}
+.star-filters button[aria-pressed='false'] {
+    text-decoration: line-through;
+    color: #8c9aad;
+}
+.star-filters button[aria-pressed='false'] svg {
+    color: #8999aa;
+}
+.star-filters button:disabled {
+    opacity: 1;
+}
+.star-tools .toggle-routes {
+    color: var(--star-accent);
+}
+.star-camera {
+    margin-left: auto;
+}
+.star-camera .toggle-ids {
+    font: 600 13px var(--star-mono);
+    color: var(--star-muted);
+    border-right: 1px solid var(--star-edge);
+    border-radius: 5px 0 0 5px;
+}
+.star-camera .toggle-ids[aria-pressed='true'] {
+    color: var(--star-accent);
+    background: #18334c;
+    box-shadow: inset 0 0 0 1px #5b9bbc70;
+}
+.star-camera output {
+    width: 43px;
+    text-align: center;
+    font: 12px var(--star-mono);
+}
+.star-camera button:last-child {
+    border-left: 1px solid var(--star-edge);
+    border-radius: 0 5px 5px 0;
+}
+.star-tools .restore-stage {
+    display: none;
+}
+.star-dialog {
+    padding: 0;
+    width: min(540px, calc(100% - 22px));
+    max-height: min(760px, calc(100dvh - 36px));
+    border: 1px solid var(--star-edge);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #071524;
+    color: var(--star-ink);
+    box-shadow: 0 24px 100px #0009;
+}
+.star-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+.star-dialog:has(.guide-notice) {
+    height: min(760px, calc(100dvh - 36px));
+}
+.star-dialog:has(.directory.sizing) {
+    width: min(1300px, calc(100% - 22px));
+    height: min(920px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+}
+@media (max-height: 450px) {
+    .star-dialog[open]:has(.directory) {
+        max-height: calc(100dvh - 12px);
+        height: calc(100dvh - 12px);
+        display: block;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+.star-dialog.chart-dialog {
+    width: min(956px, calc(100% - 22px));
+    height: min(790px, calc(100dvh - 28px));
+    max-height: calc(100dvh - 28px);
+    max-width: calc(100% - 12px);
+}
+.chart-dialog header {
+    flex-shrink: 0;
+}
+@media (min-width: 781px) {
+    .star-dialog.chart-dialog:has(.both-sides, .distance-matrix) {
+        width: min(1260px, calc(100% - 22px));
+    }
+}
+@media (max-width: 780px) {
+    .star-dialog.chart-dialog {
+        width: min(506px, calc(100% - 12px));
+    }
+    .star-dialog.chart-dialog h2 {
+        font-size: 16px;
+    }
+}
+.star-dialog::backdrop {
+    background: #010612a8;
+    backdrop-filter: blur(5px);
+}
+.star-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 12px 20px;
+}
+.star-dialog h2 {
+    margin: 0;
+    font-size: 19px;
+}
+@media (max-width: 1100px) {
+    .star-tools {
+        gap: 8px;
+    }
+    .star-filters {
+        gap: 0;
+    }
+    .star-filters button {
+        padding-inline: 6px;
+    }
+    .with-panel .star-hint {
+        display: none;
+    }
+}
+@media (max-width: 1000px) {
+    .star-filters {
+        display: none;
+    }
+}
+@media (max-width: 935px) {
+    .star-search kbd {
+        display: none;
+    }
+}
+@media (max-width: 864px) {
+    .star-head {
+        gap: 6px;
+    }
+    .star-head .star-search,
+    .star-head .star-path {
+        width: 38px;
+        padding: 0;
+        border: none;
+        background: transparent;
+    }
+    .star-search span,
+    .star-path span {
+        display: none;
+    }
+    .star-head .star-brand {
+        font-size: 17px;
+    }
+    .galaxy-views button {
+        padding-inline: 9px;
+    }
+}
+@media (max-width: 800px) {
+    .star-tools {
+        padding-block: 8px max(8px, env(safe-area-inset-bottom));
+    }
+    .star-hint {
+        display: none;
+    }
+    .paper-galaxy.with-panel {
+        grid-template-columns: minmax(0, 1fr) min(43vw, 322px);
+    }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 479px) {
+    .paper-galaxy.with-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1.05fr) minmax(0, 1fr) auto;
+        grid-template-areas: 'header' 'title' 'map' 'sidebar' 'controls';
+    }
+    .paper-galaxy.with-panel.expanded {
+        grid-template-rows: auto auto 0 minmax(0, 1fr) auto;
+    }
+    .with-panel.expanded .galaxy-stage,
+    .with-panel.expanded .star-camera,
+    .with-panel.expanded .toggle-routes {
+        display: none;
+    }
+    .with-panel.expanded .restore-stage {
+        display: inline-flex;
+        margin-left: auto;
+        color: var(--star-accent);
+    }
+    .star-head {
+        padding-block: max(8px, env(safe-area-inset-top)) 8px;
+    }
+    .star-heading {
+        min-height: 42px;
+    }
+    .star-head .star-brand {
+        gap: 6px;
+        font-size: 15px;
+        padding-right: 0;
+    }
+    .star-brand .map-icon {
+        width: 27px;
+        height: 27px;
+    }
+    .galaxy-views button,
+    .star-tools button {
+        font-size: 13px;
+    }
+    .galaxy-views button {
+        min-width: 36px;
+        padding: 3px 7px;
+    }
+    .star-camera {
+        gap: 0;
+    }
+    .star-camera .icon-button {
+        width: 34px;
+    }
+    .star-tools .links-control {
+        gap: 6px;
+        padding: 5px 8px;
+    }
+    .star-tools .toggle-routes {
+        padding-inline: 3px;
+        font-size: 12px;
+    }
+    .galaxy-trail {
+        gap: 3px;
+    }
+    .galaxy-trail button {
+        font-size: 13px;
+    }
+}
+@media (max-width: 460px), (min-width: 1001px) and (max-width: 1080px) {
+    .star-tools .toggle-routes {
+        display: none;
+    }
+}
+@media (max-width: 355px) {
+    .star-tools:has(.toggle-ids) .links-control svg {
+        display: none;
+    }
+}
+@media (max-width: 374px) {
+    .star-tools:has(.check-strip) {
+        gap: 5px;
+        padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right));
+    }
+    .star-tools:has(.check-strip) .links-control {
+        gap: 4px;
+        padding-inline: 5px;
+    }
+    .star-tools:has(.check-strip) .links-control svg {
+        display: none;
+    }
+    .star-tools:has(.check-strip) .star-camera .icon-button {
+        width: 32px;
+    }
+    .star-tools:has(.check-strip) .star-camera output {
+        width: 35px;
+    }
+}
+/* At desktop widths the footer already shows every status and count. */
+@media (min-width: 1070px) {
+    .paper-galaxy:has(.check-strip) .signal-key {
+        display: none;
+    }
+}
+@media (max-width: 537px) {
+    .star-head :is(.star-search, .star-path, .star-compare, .icon-button) {
+        width: 34px;
+    }
+    .star-head {
+        gap: 0;
+        padding-inline: 10px;
+    }
+    .star-head .star-brand {
+        font-size: 14px;
+    }
+}
+@media (max-width: 680px) {
+    .star-tools.with-timeline {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+}
+@media (max-width: 425px) {
+    .map-totals ~ .restore-panel span {
+        display: none;
+    }
+    .galaxy-trail {
+        gap: 4px;
+    }
+    .galaxy-trail:has(> .map-icon:nth-of-type(2))
+        > :is(button:nth-child(2), .map-icon:nth-child(3)),
+    .map-only .galaxy-trail > :is(button:nth-child(2), .map-icon:nth-child(3)) {
+        display: none;
+    }
+}
+@media (max-width: 525px) {
+    .star-brand .brand-full {
+        display: none;
+    }
+}
+@media (max-width: 380px) {
+    .galaxy-views .map-icon {
+        display: none;
+    }
+    .galaxy-views button {
+        min-width: 32px;
+        padding-inline: 4px;
+    }
+    .galaxy-views {
+        gap: 1px;
+    }
+}
+@media (max-width: 355px) {
+    .star-brand .map-icon {
+        display: none;
+    }
+}
+@media (max-height: 530px) {
+    .star-head {
+        padding-block: 3px;
+    }
+    .star-heading {
+        min-height: 30px;
+    }
+    .star-tools {
+        padding-block: 4px;
+    }
+    .star-head button,
+    .star-tools button,
+    .star-heading button {
+        min-height: 32px;
+    }
+    .star-hint {
+        display: none;
+    }
+}
+@media (max-width: 479px) and (max-height: 420px) {
+    .paper-galaxy.with-panel:not(.expanded) {
+        grid-template-rows: auto auto minmax(0, 1fr) clamp(43px, 100dvh - 287px, 42%) auto;
+    }
+    .star-head {
+        padding-block: max(1px, env(safe-area-inset-top)) 1px;
+    }
+    .star-tools {
+        padding-block: 2px max(2px, env(safe-area-inset-bottom));
+    }
+    .star-tools.with-timeline {
+        padding-block: 2px max(2px, env(safe-area-inset-bottom));
+        row-gap: 1px;
+    }
+}
+@media (max-height: 356px) {
+    .star-head {
+        padding-block: max(1px, env(safe-area-inset-top)) 1px;
+    }
+    .star-brand .map-icon {
+        width: 26px;
+        height: 26px;
+    }
+    .star-heading .icon-button,
+    .star-head .icon-button,
+    .star-tools .icon-button {
+        height: 32px;
+    }
+    .star-tools {
+        padding-block: 2px max(2px, env(safe-area-inset-bottom));
+    }
+}
+@media (min-width: 460px) and (max-width: 680px) and (max-height: 480px) {
+    .with-timeline .links-control {
+        width: 34px;
+        gap: 0;
+        font-size: 0;
+    }
+    .with-timeline .star-camera output {
+        display: none;
+    }
+    .with-timeline .star-camera button {
+        width: 31px;
+    }
+}

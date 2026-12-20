@@ -98,11 +98,27 @@ export default defineConfig( {
     },
     build: {
         license: { fileName: 'THIRD_PARTY_LICENSES.md' },
+        modulePreload: {
+            resolveDependencies( file, dependencies ) {
+                // WebKit can keep a failed module preload across reloads.
+                // Let import() request the guide after its stylesheet loads.
+                if ( file === 'assets/GalaxyGuide.js' )
+                    return dependencies.filter( ( dependency ) => dependency !== file );
+                return dependencies;
+            },
+        },
         rollupOptions: {
             output: {
                 entryFileNames: 'assets/atlas.js',
                 assetFileNames: 'assets/[name][extname]',
                 chunkFileNames: 'assets/[name].js',
+                manualChunks( id ) {
+                    if ( id.includes( '/node_modules/three/' ) ) return 'three';
+                    // Both spatial views now use the Atlas year scale. Keep
+                    // the existing shared chunk name independent of import order.
+                    if ( id === src + '/year-axis.js' || id === src + '/space-navigation.js' )
+                        return 'space-navigation';
+                },
             },
         },
     },

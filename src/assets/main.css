@@ -239,6 +239,7 @@ button:focus-visible {
     display: grid;
     place-items: center;
     margin-left: auto;
+    flex: none;
     width: 44px;
     height: 44px;
     padding: 0;
@@ -335,35 +336,78 @@ button:focus-visible {
     accent-color: var(--green);
 }
 
-@media (max-width: 380px) {
-    .map-result-count {
-        display: none;
-    }
-}
-@media (max-width: 500px) {
+@media (max-width: 960px) {
     .masthead.on-canvas {
         gap: 6px;
         padding-inline: 10px;
     }
 
-    .find-paper,
-    .find-results,
-    .browse-groups {
+    .masthead.on-canvas :is(.find-paper, .find-results, .browse-groups, .read-all-papers) {
         gap: 6px;
-        padding-inline: 9px;
+        padding-inline: 8px;
+    }
+
+    .masthead .map-dimensions button {
+        padding-inline: 8px;
     }
 }
 
-@media (max-width: 460px) {
-    .masthead.on-canvas button svg {
-        display: none;
+@media (max-width: 820px) {
+    .masthead .find-paper span,
+    .masthead .find-results:has(svg) span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .masthead :is(.find-paper, .find-results:has(svg)) {
+        justify-content: center;
+        width: 42px;
     }
 }
 
-@media (max-width: 370px) {
-    .masthead.on-canvas button:not(#help-trigger) {
+@media (max-width: 590px) {
+    .masthead.on-canvas {
+        gap: 4px;
+        padding-inline: 6px;
+    }
+
+    .masthead :is(.find-paper, .find-results:has(svg)),
+    .masthead.on-canvas #help-trigger {
+        width: 36px;
+        min-height: 36px;
+        height: 36px;
+    }
+
+    .masthead.on-canvas :is(.find-results, .browse-groups, .clear-matches, .map-dimensions button) {
+        min-height: 36px;
         padding-inline: 6px;
         font-size: 13px;
+    }
+
+    .masthead .map-result-count,
+    .masthead .browse-groups svg,
+    .masthead .galaxy-button svg {
+        display: none;
+    }
+
+    .masthead .map-dimensions {
+        gap: 1px;
+        padding: 2px;
+    }
+}
+
+@media (max-width: 390px) {
+    .masthead.on-canvas {
+        gap: 3px;
+        padding-inline: 4px;
+    }
+
+    .masthead.on-canvas :is(.find-results, .browse-groups, .clear-matches, .map-dimensions button) {
+        padding-inline: 4px;
+        font-size: 12px;
     }
 }
 

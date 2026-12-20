@@ -6,7 +6,7 @@ import PaperArticle from './PaperArticle.vue';
 import ResultComparison from './ResultComparison.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import { auditCards } from '../item-inspector.js';
-import { paperHref, readerHref } from '../router/index.js';
+import { galaxyHref, paperHref, readerHref } from '../router/index.js';
 import { rich, safeExternalUrl } from '../reading.js';
 import { relationTypes, importanceText, paperText } from '../paper-relations.js';
 
@@ -99,6 +99,7 @@ onActivated( () => {
                     <div class="article-kicker">
                         <span :style="{ '--area-accent': type.color }">{{ type.label }}</span>
                         {{ importanceText( link ) }}
+                        <a :href="galaxyHref( 'link', link.id )">View link in Galaxy</a>
                     </div>
                     <h1 tabindex="-1">{{ page.title }}</h1>
                     <p v-if="!type.directed" class="link-explanation">{{ type.description }}</p>

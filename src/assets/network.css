@@ -140,6 +140,7 @@
 }
 
 .line-style select {
+    overflow: hidden;
     min-height: 38px;
     padding-left: 34px;
     border: 0;
@@ -157,20 +158,46 @@
 
 .map-dimensions {
     display: flex;
-    gap: 2px;
-    padding: 2px;
-    border-radius: 7px;
-    background: var(--soft);
+    flex: none;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 2px 8px #203b3014;
 }
 
 .map-dimensions button {
-    background: transparent;
+    min-height: 38px;
+    padding: 4px 13px;
+    border: 0;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .map-dimensions button[aria-pressed='true'] {
     background: var(--green);
     color: white;
     font-weight: 700;
+}
+
+.map-dimensions .galaxy-button {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    color: #214f73;
+    font-weight: 600;
+}
+
+.map-dimensions .galaxy-button:hover {
+    background: #e2edf8;
+}
+
+@media (max-width: 380px) {
+    .paper-space:has(.space-paper-details) .space-controls .start-selection span {
+        display: none;
+    }
 }
 
 .network-scale {

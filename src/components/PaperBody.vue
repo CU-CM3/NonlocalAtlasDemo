@@ -2,7 +2,7 @@
 import ContributionMatrix from './ContributionMatrix.vue';
 import PaperMatches from './PaperMatches.vue';
 import { paperGroupName } from '../paper-groups.js';
-import { paperHref } from '../router/index.js';
+import { galaxyHref, paperHref } from '../router/index.js';
 import { paperText } from '../paper-relations.js';
 import { rich, safeExternalUrl } from '../reading.js';
 
@@ -25,6 +25,7 @@ const selectedSection =
             <span>{{ group }}</span>
             {{ paper.year }} · {{ paper.tier === 'core' ? 'Core paper' : 'Related paper' }}
             <a v-if="prefix" :href="paperHref( paper.id )">Open paper</a>
+            <a v-else :href="galaxyHref( 'paper', paper.id )">View planet in Galaxy</a>
         </div>
         <h1 :id="prefix ? prefix + 'title' : undefined" tabindex="-1">{{ paper.title }}</h1>
         <p class="byline">{{ paper.authors.join( ' · ' ) }}</p>

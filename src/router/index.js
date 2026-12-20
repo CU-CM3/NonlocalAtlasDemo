@@ -1,7 +1,7 @@
 import { paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
 import { normalizeDoi } from '../discovery.js';
-import { contributions } from '../contributions.js';
+import { contributions, resultCode } from '../contributions.js';
 import {
     connectionName,
     groupConnections,
@@ -29,6 +29,17 @@ export function locateHref( id ) {
     return '#map/paper/' + encodeURIComponent( id );
 }
 
+// Keep the star map and its data model in the optional Galaxy chunk.
+export const galaxyHome = '#galaxy';
+
+export function galaxyHref( ...parts ) {
+    return [ galaxyHome, ...parts.map( encodeURIComponent ) ].join( '/' );
+}
+
+export function isGalaxy( hash ) {
+    return hash === galaxyHome || hash.startsWith( galaxyHome + '/' );
+}
+
 export function readLocatedPaper( hash, items ) {
     const match = /^#map\/paper\/([^/?#]+)$/.exec( hash );
     if ( !match ) return;
@@ -43,6 +54,17 @@ export function readLocatedPaper( hash, items ) {
 export function comparisonHref( first, second ) {
     const path = ( row ) => row.section + '/' + encodeURIComponent( row.claim.id );
     return '#compare/' + path( first ) + '/' + path( second );
+}
+
+// A paper can have both results. In that case show their actual
+// separation, with both building codes on the same globe.
+export function comparisonGalaxyHref( first, second ) {
+    const a = first.claim.paperId,
+        b = second.claim.paperId;
+    const results = [ first.section, first.claim.id, second.section, second.claim.id ];
+    return a === b
+        ? galaxyHref( 'distance', a, ...results )
+        : galaxyHref( 'compare', a, b, ...results );
 }
 
 // A pair of group names survives changes in layout and orientation. Include the
@@ -163,9 +185,16 @@ export function createPageIndex( data ) {
             const claim = items.get( id );
             if ( claim?.kind !== 'claim' ) return unavailable;
             const paper = items.get( claim.paperId );
-            const row = contributions( data, paper.id )[ section ].find( ( item ) => item.claim.id === id );
-            if ( !row ) return unavailable;
-            results.push( { ...row, section, paper, external: checksFor( paper ) } );
+            const rows = contributions( data, paper.id )[ section ];
+            const i = rows.findIndex( ( item ) => item.claim.id === id );
+            if ( i < 0 ) return unavailable;
+            results.push( {
+                ...rows[ i ],
+                section,
+                code: resultCode( section, i ),
+                paper,
+                external: checksFor( paper ),
+            } );
         }
         const key = pairKey( { from: results[ 0 ].paper.id, to: results[ 1 ].paper.id } );
         return {

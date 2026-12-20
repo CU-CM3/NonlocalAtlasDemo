@@ -106,6 +106,9 @@ div.reader-pane {
 }
 .paper-picker {
     position: relative;
+    /* WebKit can count the widest option of the transparent select
+       in the page's scroll area, even on a narrow phone. */
+    overflow: clip;
     width: min(38vw, 420px);
     padding: 7px 12px;
     min-height: 38px;

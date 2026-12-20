@@ -1,6 +1,6 @@
 import { bibliography } from './bibliography.js';
 
-function download( filename, text, type ) {
+export function download( filename, text, type ) {
     const link = document.createElement( 'a' );
     link.href = URL.createObjectURL( new Blob( [ text ], { type } ) );
     link.download = filename;

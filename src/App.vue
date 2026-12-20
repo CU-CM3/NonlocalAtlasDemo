@@ -20,6 +20,7 @@ import {
 } from './search-location.js';
 import { countResultsByPaper, findResults, indexResults } from './result-search.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
+import { galaxyTravel, historyWriter, requestedAddress } from './galaxy/travel.js';
 import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
@@ -27,6 +28,7 @@ import WorkflowPanel from '@/views/WorkflowPanel.vue';
 import {
     createPageIndex,
     groupHref,
+    isGalaxy,
     linkHref,
     paperHref,
     readerHref,
@@ -60,6 +62,15 @@ const matches = computed( () => findResults( rows.value, searches.results ) );
 const matchCounts = computed( () => countResultsByPaper( matches.value ) );
 const network = ref( null );
 const mapHash = ref( '' );
+const galaxyHash = ref( '' );
+const visits = historyWriter();
+provide( requestedAddress, () => visits.pending() ?? galaxyHash.value );
+const planetVisit = shallowRef( null );
+let galaxyTitle = 'Galaxy';
+function setGalaxyTitle( title ) {
+    galaxyTitle = title;
+    if ( !page.value && galaxyHash.value ) document.title = title + ' · ' + atlasTitle;
+}
 const mappedResults = computed( () => readSearchLocation( mapHash.value )?.mode === 'resultMap' );
 const resultMemory = shallowRef( {} );
 watch(
@@ -117,7 +128,13 @@ async function removeFromPacket( row ) {
     packetDialog.value.close();
     await nextTick();
     if ( save ) save.focus();
+    else if ( packetTrigger?.isConnected && packetTrigger.closest( '.paper-galaxy' ) )
+        packetTrigger.focus();
     else finder.value?.focusSearch();
+}
+
+function packetClosed() {
+    if ( !packetDialog.value?.open ) packetView.value = null;
 }
 
 async function openHelp( showPapers = false ) {
@@ -130,7 +147,7 @@ async function openHelp( showPapers = false ) {
 }
 
 function helpShortcut( event ) {
-    if ( page.value ) return;
+    if ( page.value || galaxyHash.value ) return;
     if ( event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey ) return;
     if (
         event.target.closest( 'input, textarea, select, [contenteditable="true"]' ) ||
@@ -141,17 +158,33 @@ function helpShortcut( event ) {
     openHelp();
 }
 
+// During a rapid sequence, Escape cancels the last uncommitted visit
+// before the map can also move up a level. Leave editor keys to the control.
+function cancelVisit( event ) {
+    if (
+        event.key === 'Escape' &&
+        !event.repeat &&
+        !event.isComposing &&
+        !event.target.closest?.( 'input, select, dialog' ) &&
+        !galaxyHash.value.startsWith( '#galaxy/year/' ) &&
+        visits.cancel()
+    )
+        event.preventDefault();
+}
+
 async function showMode( destination, restoreOpener = false ) {
     if ( help.value.open ) help.value.close();
     visited.add( destination );
     mode.value = destination;
     await nextTick();
     if ( page.value || mode.value !== destination ) return;
-    document.title = mappedResults.value
-        ? 'Results on the map · ' + atlasTitle
-        : searches[ destination ]
-          ? ( destination === 'results' ? 'Find results' : 'Paper search' ) + ' · ' + atlasTitle
-          : atlasTitle;
+    document.title = galaxyHash.value
+        ? galaxyTitle + ' · ' + atlasTitle
+        : mappedResults.value
+          ? 'Results on the map · ' + atlasTitle
+          : searches[ destination ]
+            ? ( destination === 'results' ? 'Find results' : 'Paper search' ) + ' · ' + atlasTitle
+            : atlasTitle;
     const point = returnPoints[ destination ];
     if ( restoreOpener && point?.trigger?.isConnected && point.hash === location.hash ) {
         window.scrollTo( 0, point.y );
@@ -167,6 +200,10 @@ async function showMode( destination, restoreOpener = false ) {
 function navigate( destination ) {
     if ( destination === 'results' && mappedResults.value && history.state?.fromResults )
         return history.back();
+    if ( planetVisit.value && destination !== mode.value ) {
+        planetVisit.value = null;
+        history.replaceState( { mode: mode.value }, '' );
+    }
     if (
         mapHash.value ||
         ( destination !== mode.value && ( searches[ destination ] || searches[ mode.value ] ) )
@@ -188,6 +225,7 @@ async function setScope( includeRelated ) {
         memory.overview = false;
     }
     secondary.value = includeRelated;
+    planetVisit.value = null;
     mapHash.value = '';
     history.replaceState( null, '', location.pathname + location.search );
     await nextTick();
@@ -202,11 +240,90 @@ function openRecord( id, _layer, trigger ) {
     openPage( paperHref( paperId, claimId ), trigger );
 }
 
+function rememberGalaxy( { links, panel } ) {
+    history.replaceState( { ...history.state, galaxyLinks: links, galaxyPanel: panel }, '' );
+}
+
+function openFromGalaxy( href, trigger, position ) {
+    visits.write( 2, () => {
+        rememberGalaxy( position );
+        openPage( href, trigger );
+    } );
+}
+
+function visitGalaxy(
+    href,
+    { links, panel, recover, fromScene, locate, flight, initialHighlight } = {},
+) {
+    visits.cancel();
+    if ( href === galaxyHash.value ) return;
+    if ( href && !galaxyHash.value && history.state?.planetOrigin?.href === href ) {
+        const index = window.navigation?.currentEntry?.index ?? history.length - 1;
+        if ( index > 0 ) return history.back();
+    }
+    const { back, replace } = galaxyTravel(
+        galaxyHash.value,
+        href,
+        history.state?.galaxyReturn,
+        fromScene,
+        flight,
+    );
+    const target = href || mapHash.value || location.pathname + location.search;
+    // Keep the original map scope when the reader uses the galaxy or a shared result link.
+    const state = href
+        ? { mode: 'reading', baseMap: mapHash.value, fullGalaxy: history.state?.fullGalaxy }
+        : { mode: 'reading' };
+    if ( !href && locate ) state.planetOrigin = { ...locate, href: galaxyHash.value };
+    if ( initialHighlight ) state.galaxyPanel = { highlight: initialHighlight };
+    const save =
+        galaxyHash.value &&
+        !recover &&
+        !replace &&
+        ( links || panel || history.state?.galaxyPanel || history.state?.galaxyLinks );
+    visits.write(
+        save ? 2 : 1,
+        () => {
+            if ( recover ) {
+                // The browser can discard old history entries during a long reading session.
+                history.replaceState( state, '', target );
+            } else if ( replace ) {
+                // Keep one entry while the reader changes the year or a source selection.
+                history.replaceState(
+                    { ...history.state, galaxyLinks: links, galaxyPanel: null },
+                    '',
+                    target,
+                );
+            } else {
+                if ( back ) state.galaxyReturn = back;
+                if ( save ) rememberGalaxy( { links, panel } );
+                history.pushState( state, '', target );
+            }
+            followLocation();
+        },
+        href,
+    );
+}
+
 function openPage( href, trigger = document.activeElement ) {
     if ( href === location.hash && page.value ) return;
+    if ( isGalaxy( href ) ) {
+        if ( href === page.value?.galaxyOrigin && history.state?.depth ) return returnToMap();
+        // A reader can follow references beyond their selected subgraph. Expand only the
+        // galaxy for that trip, so both original maps retain the user's selection.
+        const members = page.value?.paper
+            ? [ page.value.paper ]
+            : page.value?.kind === 'comparison' && page.value.results
+              ? page.value.results.map( ( row ) => row.paper )
+              : page.value?.endpoints || data.papers;
+        const visible = new Set( visiblePapers.value.map( ( paper ) => paper.id ) );
+        const fullGalaxy = members.some( ( paper ) => !visible.has( paper.id ) );
+        history.pushState( { mode: 'reading', baseMap: mapHash.value, fullGalaxy }, '', href );
+        followLocation();
+        return;
+    }
     if ( !page.value ) {
         // The research map also uses legacy record hashes for its inspector.
-        if ( !mapHash.value && !searches[ mode.value ] )
+        if ( !galaxyHash.value && !mapHash.value && !searches[ mode.value ] && !planetVisit.value )
             history.replaceState( { mode: mode.value }, '', location.pathname + location.search );
         returnPoints[ mode.value ] = { trigger, y: window.scrollY, hash: location.hash };
     }
@@ -221,6 +338,7 @@ function openPage( href, trigger = document.activeElement ) {
         {
             depth: depth == null ? null : depth + 1,
             origin: mode.value,
+            galaxyOrigin: page.value ? page.value.galaxyOrigin : galaxyHash.value,
             sourceMap: page.value
                 ? page.value.sourceMap
                 : mappedResults.value
@@ -236,15 +354,22 @@ function openPage( href, trigger = document.activeElement ) {
 }
 
 async function followLocation() {
+    visits.cancel();
     if ( packetDialog.value?.open ) packetDialog.value.close();
-    const search = readSearchLocation( location.hash );
+    const galaxy = isGalaxy( location.hash );
+    const base = galaxy ? history.state?.baseMap || '' : location.hash;
+    const search = readSearchLocation( base );
     const resultMap = search?.mode === 'resultMap';
-    const located = readLocatedPaper( location.hash, items );
-    const record = search || located ? null : index.resolve( location.hash );
+    const located = readLocatedPaper( base, items );
+    const origin = !galaxy && history.state?.planetOrigin;
+    const record = galaxy || search || located ? null : index.resolve( location.hash );
     const returning = !!page.value;
     if (
+        !galaxy &&
+        !galaxyHash.value &&
         !search &&
         !located &&
+        !origin &&
         !record &&
         !returning &&
         ( location.hash || ( !mapHash.value && !searches[ mode.value ] ) )
@@ -266,6 +391,7 @@ async function followLocation() {
         page.value = {
             ...record,
             sourceMap,
+            galaxyOrigin: history.state?.galaxyOrigin,
             // A scroll changes the reader bookmark, but it is still the same history entry.
             key:
                 ( record.kind === 'reader' ? '#reader' : location.hash ) +
@@ -277,17 +403,24 @@ async function followLocation() {
         return;
     }
     page.value = null;
+    planetVisit.value = typeof origin?.href === 'string' && isGalaxy( origin.href ) ? origin : null;
+    const withinGalaxy = galaxy && galaxyHash.value && !returning;
+    galaxyHash.value = galaxy ? location.hash : '';
+    if ( withinGalaxy && base === mapHash.value ) return;
     const previousMap = mapHash.value;
-    mapHash.value = resultMap || located ? location.hash : '';
-    if ( resultMap && previousMap !== location.hash ) resultMemory.value = {};
+    mapHash.value = resultMap || located ? base : '';
+    if ( resultMap && previousMap !== base ) resultMemory.value = {};
     if ( located && items.get( located ).tier !== 'core' ) secondary.value = true;
     if ( search ) Object.assign( searches[ resultMap ? 'results' : search.mode ], search.filters );
-    const destination = mapHash.value
-        ? 'reading'
-        : search?.mode || history.state?.mode || ( returning ? mode.value : 'reading' );
+    const destination =
+        galaxy || mapHash.value
+            ? 'reading'
+            : search?.mode || history.state?.mode || ( returning ? mode.value : 'reading' );
     const resume = returning && destination === mode.value && previousMap === mapHash.value;
     await showMode( destination, resume || ( !!previousMap && destination === 'results' ) );
-    if ( located && !resume && !page.value && mapHash.value === location.hash )
+    if ( planetVisit.value && !returning && !page.value && !galaxyHash.value )
+        return network.value?.locateFromGalaxy( planetVisit.value );
+    if ( located && !galaxy && !resume && !page.value && mapHash.value === location.hash )
         network.value?.locatePaper( located );
 }
 
@@ -302,12 +435,19 @@ function returnToMap() {
 onMounted( () => {
     history.scrollRestoration = 'manual';
     window.addEventListener( 'hashchange', followLocation );
+    window.addEventListener( 'pagehide', visits.cancel );
+    window.addEventListener( 'popstate', visits.cancel );
+    window.addEventListener( 'keydown', cancelVisit, true );
     document.addEventListener( 'keydown', helpShortcut );
     followLocation();
     // A direct paper or search link can open without laying out the map.
     if ( !page.value ) visited.add( mode.value );
 } );
 onBeforeUnmount( () => {
+    visits.cancel();
+    window.removeEventListener( 'pagehide', visits.cancel );
+    window.removeEventListener( 'popstate', visits.cancel );
+    window.removeEventListener( 'keydown', cancelVisit, true );
     history.scrollRestoration = scrollRestoration;
     window.removeEventListener( 'hashchange', followLocation );
     document.removeEventListener( 'keydown', helpShortcut );
@@ -319,7 +459,7 @@ onBeforeUnmount( () => {
         <AtlasPage
             v-if="page"
             ref="article"
-            :origin="mode"
+            :origin="page.galaxyOrigin ? 'galaxy' : mode"
             :key="page.key"
             :page="page"
             :data="data"
@@ -332,10 +472,15 @@ onBeforeUnmount( () => {
         Skip to workspace
     </a>
 
-    <header :hidden="!!page" class="masthead" :class="{ 'on-canvas': mode === 'reading' }">
+    <header
+        :hidden="!!page || !!galaxyHash"
+        class="masthead"
+        :class="{ 'on-canvas': mode === 'reading' }"
+    >
         <button
             v-if="mode === 'reading' && !mappedResults && data.papers.length"
             class="find-paper"
+            title="Find papers"
             aria-controls="discovery-panel"
             @click="navigate( 'discovery' )"
         >
@@ -348,6 +493,7 @@ onBeforeUnmount( () => {
         <button
             v-if="mode === 'reading' && data.claims.length"
             class="find-results"
+            :title="mappedResults ? 'Return to results' : 'Find results'"
             aria-controls="result-finder"
             @click="navigate( 'results' )"
         >
@@ -431,9 +577,10 @@ onBeforeUnmount( () => {
 
     <dialog
         id="packet-dialog"
+        :class="{ 'galaxy-packet': galaxyHash && !page }"
         ref="packetDialog"
         aria-labelledby="packet-heading"
-        @close="packetView = null"
+        @close="packetClosed"
     >
         <header class="help-heading">
             <h2 id="packet-heading">Research packet</h2>
@@ -623,10 +770,16 @@ onBeforeUnmount( () => {
                     :data="data"
                     :browsing="browsing"
                     :checks-for="index.checksFor"
+                    :galaxy-hash="galaxyHash"
+                    :planet-visit="planetVisit"
+                    @galaxy-title="setGalaxyTitle"
+                    :galaxy-matches="galaxyHash && mappedResults ? matches : undefined"
                     :secondary="mappedResults || secondary"
                     :match-counts="mappedResults ? matchCounts : undefined"
                     :memory="mappedResults ? resultMemory : memory"
                     @open-paper="openRecord"
+                    @visit-galaxy="visitGalaxy"
+                    @open-page="openFromGalaxy"
                     @open-connection="( link, trigger ) => openPage( linkHref( link.id ), trigger )"
                     @open-group="
                         ( bundle, enabled, trigger ) =>
