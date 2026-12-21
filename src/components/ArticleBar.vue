@@ -31,7 +31,10 @@ function goBack() {
                 @click="goBack"
                 :title="previous"
             >
-                <span>Back · {{ previous }}</span>
+                <span>
+                    Back
+                    <span class="previous-title">· {{ previous }}</span>
+                </span>
             </button>
             <slot />
             <span class="atlas-name">

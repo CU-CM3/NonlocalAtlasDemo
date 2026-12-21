@@ -161,6 +161,7 @@ export function resultRecord( result, base ) {
     const { section, claim, status, reviews, evidence } = result;
     return {
         section,
+        code: result.code,
         // The verdict on a mixed source applies only to its theoretical statement.
         claim:
             claim.claimKind === 'mixed' && section === 'numerical'

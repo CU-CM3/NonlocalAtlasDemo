@@ -1,13 +1,27 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
-import { paperHref } from '../router/index.js';
+import { computed, inject, nextTick, ref, watch } from 'vue';
+import { paperHref, pathReaderHref } from '../router/index.js';
+import { resultRowsKey } from '../result-search.js';
+import { resultCaption } from '../result-numbers.js';
+import { readingGraph, fullPathOption } from '../path-reader.js';
+import { matrixHref } from '../search-location.js';
 import { relationTypes } from '../paper-relations.js';
 import { countLabel, nearbyLinks } from './atlas.js';
-import { bridgePath, checkPath, mapPath, planetPath, yearPath } from './location.js';
+import {
+    bridgePath,
+    checkPath,
+    mapPath,
+    planetPath,
+    resultOrbitHref,
+    yearPath,
+} from './location.js';
+import { alternateStop, resultGraph } from './resultPaths.js';
 import MapIcon from './MapIcon.vue';
 import SurfaceDetails from './SurfaceDetails.vue';
 import BuildingLocations from './BuildingLocations.vue';
 import RouteList from './RouteList.vue';
+import PinControls from './PinControls.vue';
+import { loadPinPanel, pinPanel } from './pinPanel.js';
 import LinkFilters from './LinkFilters.vue';
 import RouteRecord from './RouteRecord.vue';
 import PathRecord from './PathRecord.vue';
@@ -33,6 +47,9 @@ const props = defineProps( {
     notes: Array,
     enabled: Set,
     showLinks: Boolean,
+    selection: Object,
+    drawn: Number,
+    fitted: Boolean,
     peer: String,
     farPlots: Set,
     showArrows: Boolean,
@@ -45,6 +62,8 @@ const emit = defineEmits( [
     'open',
     'preview',
     'links',
+    'pin',
+    'fit-pair',
     'highlight',
     'mark',
     'experiment',
@@ -62,8 +81,54 @@ const emit = defineEmits( [
 const panel = ref( null );
 const heading = ref( null );
 const mapButton = ref( null );
+const sources = ref( null );
+const catalog = inject( resultRowsKey );
+const branch = computed( () => {
+    const { resultPath: path, resultStop: stop } = props.view;
+    if ( stop === undefined || path.count < 2 ) return;
+    const next = alternateStop( resultGraph( props.atlas ), path, stop );
+    if ( !next ) return;
+    const target = next.row.key + ' · ' + resultCaption( next.row.site );
+    return {
+        href: resultOrbitHref( next.path, next.stop ),
+        label: 'Path ' + path.option + '/' + path.count,
+        title: 'Switch to path ' + next.path.option + ' and show ' + target,
+    };
+} );
+const reader = computed( () => {
+    const { resultPath: path, resultStop } = props.view;
+    if ( !path ) return;
+    const { atlas } = props;
+    const option =
+        atlas.planets.size === atlas.catalogIds.length
+            ? path.option
+            : fullPathOption(
+                  readingGraph( catalog.value ),
+                  path.nodes.map( ( row ) => row.site ),
+              );
+    const at = option && path.nodes[ resultStop ];
+    return {
+        href: pathReaderHref( path.start.site, path.end.site, option, at?.site ),
+        label: option ? 'Sources' : 'Shorter path',
+        title: !option
+            ? 'Find a shorter path in the full Atlas'
+            : at
+              ? 'Read path sources at ' + at.key
+              : 'Read path sources',
+    };
+} );
+// A hover preview does not need the source cards. If the optional panel
+// fails to load, the same records are still available in the route list.
+watch(
+    () => props.selection?.origin,
+    ( origin ) => {
+        if ( origin ) loadPinPanel();
+    },
+    { immediate: true },
+);
 const links = computed( () => nearbyLinks( props.routes, props.view ) );
 const isSystem = computed( () => props.view.level === 'system' );
+const areaMatrix = computed( () => matrixHref( null, { area: props.view.system.name } ) );
 const systemRows = computed(
     () => props.view.system?.planets.map( ( planet ) => ( { planet, ...buildingCounts( planet ) } ) ) || [],
 );
@@ -79,6 +144,7 @@ const listing = computed(
 );
 const title = computed( () => {
     const { planet, system, second, link, trace, checks } = props.view;
+    if ( props.view.pinned ) return 'Pinned links for ' + props.view.pinned.join( ' and ' );
     if ( props.view.collection ) return 'Saved results';
     if ( props.view.topic ) return props.view.topic.label;
     if ( props.view.mention ) return 'Text mentions on ' + planet.id;
@@ -139,6 +205,7 @@ function remember() {
     const scroll = body.scrollTop;
     const control = [ ...body.querySelectorAll( controls ) ].indexOf( document.activeElement );
     const open = [ ...body.querySelectorAll( 'details' ) ].flatMap( ( node, i ) => ( node.open ? [ i ] : [] ) );
+    if ( sources.value === document.activeElement ) return { scroll, open, sources: true };
     if ( props.view.highlight ) {
         const { section, status, basis, matchesOnly } = props.view.highlight;
         return { scroll, control, open, highlight: { section, status, basis, matchesOnly } };
@@ -148,8 +215,14 @@ function remember() {
     if ( scroll || control >= 0 || open.length || props.view.resultStop !== undefined )
         return { scroll, control, open };
 }
-function focus( position ) {
+async function focus( position ) {
     const body = panel.value;
+    if ( position?.open && props.selection?.origin && pinPanel.value === undefined ) {
+        // The positions of the controls include expanded source locations.
+        await loadPinPanel();
+        await nextTick();
+        if ( !body?.isConnected || !props.selection?.origin ) return;
+    }
     if ( position?.open && body ) {
         const details = body.querySelectorAll( 'details' );
         for ( const i of position.open ) {
@@ -169,13 +242,16 @@ function focus( position ) {
             row.open = true;
         }
         body.scrollTop = position.scroll;
-        const control = body.querySelectorAll( controls )[ position.control ];
+        if ( position.mapKey ) return;
+        const control = position.sources
+            ? sources.value
+            : body.querySelectorAll( controls )[ position.control ];
         if ( control && !control.disabled && control.getClientRects().length ) {
             control.focus( { preventScroll: true } );
             return;
         }
     }
-    heading.value?.focus( { preventScroll: true } );
+    if ( !position?.mapKey ) heading.value?.focus( { preventScroll: true } );
 }
 function open( href, trigger ) {
     emit( 'open', href, trigger );
@@ -192,6 +268,22 @@ watch(
     },
     { flush: 'post' },
 );
+watch(
+    () => props.selection?.ids.join( '/' ),
+    async () => {
+        const current = document.activeElement;
+        const inside = panel.value?.contains( current );
+        await nextTick();
+        if ( !panel.value ) return;
+        panel.value.scrollTop = 0;
+        // Choosing a row replaces the list. Keep keyboard navigation at the
+        // selected paper and leave map focus alone after a planet selection.
+        if ( inside && !current.isConnected && document.activeElement === document.body )
+            panel.value
+                .querySelector( '.pin-controls select:last-of-type' )
+                ?.focus( { preventScroll: true } );
+    },
+);
 defineExpose( {
     focus,
     remember,
@@ -205,16 +297,40 @@ defineExpose( {
 </script>
 
 <template>
-    <aside
+    <section
         class="galaxy-panel"
         :class="{ 'with-result': view.site && !listing }"
         :aria-label="title"
     >
         <div class="rail-header">
-            <span tabindex="-1" ref="heading" class="section-tag">
-                {{ tag }}
+            <button
+                v-if="branch"
+                type="button"
+                ref="heading"
+                class="switch-branch"
+                :title="branch.title"
+                :aria-label="branch.label + '. ' + branch.title"
+                @click="emit( 'visit', branch.href )"
+            >
+                {{ branch.label }}
+                <MapIcon name="next" />
+            </button>
+            <span v-else tabindex="-1" ref="heading" class="section-tag">
+                {{ selection?.origin ? 'Pinned links' : tag }}
                 <span class="sr-only">· {{ title }}</span>
             </span>
+            <a
+                v-if="reader"
+                ref="sources"
+                class="path-source-link"
+                :href="reader.href"
+                :aria-label="reader.title"
+                :title="reader.title"
+                @click.left.exact.prevent="open( reader.href, $event.currentTarget )"
+            >
+                <MapIcon name="book" />
+                <span>{{ reader.label }}</span>
+            </a>
             <button
                 ref="mapButton"
                 class="icon-button expand-map"
@@ -326,6 +442,7 @@ defineExpose( {
                 :network="atlas.network"
                 :origin="view.linked.origin"
                 :target="view.linked.target"
+                @open="open"
                 @visit="emit( 'visit', $event )"
                 @preview="emit( 'preview', $event )"
             />
@@ -385,7 +502,7 @@ defineExpose( {
                     {{ view.planet.id }} · {{ view.planet.paper.year }}
                     <template v-if="view.planet.paper.tier === 'core'">· Core paper</template>
                 </div>
-                <h2>{{ title }}</h2>
+                <h2 v-if="!selection?.origin">{{ title }}</h2>
                 <template v-if="isPlanet && !view.neighbors">
                     <p v-if="!view.site" class="paper-name">{{ view.planet.paper.title }}</p>
                     <PaperAuthors
@@ -436,28 +553,44 @@ defineExpose( {
                     Earlier papers have smaller orbits. Larger planets have more results. A ring
                     marks a core paper.
                 </p>
-                <button
-                    v-if="isSystem"
-                    class="paper-action"
-                    @click="emit( 'visit', checkPath( 'all', '', view.system ) )"
-                >
-                    <MapIcon name="checks" />
-                    View result checks
-                </button>
-                <button
-                    v-if="isSystem"
-                    class="paper-action system-timeline"
-                    type="button"
-                    @click="
-                        emit(
-                            'visit',
-                            yearPath( view.system.planets.at( -1 ).paper.year, enabled, view.system ),
-                        )
-                    "
-                >
-                    <MapIcon name="timeline" />
-                    Timeline
-                </button>
+                <div v-if="isSystem" class="planet-actions system-actions">
+                    <button
+                        class="paper-action"
+                        type="button"
+                        aria-label="View result checks"
+                        @click="emit( 'visit', checkPath( 'all', '', view.system ) )"
+                    >
+                        <MapIcon name="checks" />
+                        Checks
+                    </button>
+                    <a
+                        class="paper-action system-matrix"
+                        :href="areaMatrix"
+                        :aria-label="'Result matrix for all papers in ' + view.system.name"
+                        title="View all Atlas results in this research area"
+                        @click.left.exact.prevent="open( areaMatrix, $event.currentTarget )"
+                    >
+                        <MapIcon name="sections" />
+                        Matrix
+                    </a>
+                    <button
+                        class="paper-action system-timeline"
+                        type="button"
+                        @click="
+                            emit(
+                                'visit',
+                                yearPath(
+                                    view.system.planets.at( -1 ).paper.year,
+                                    enabled,
+                                    view.system,
+                                ),
+                            )
+                        "
+                    >
+                        <MapIcon name="timeline" />
+                        Timeline
+                    </button>
+                </div>
                 <div
                     v-if="isSystem || isPlanet"
                     class="mode-tabs"
@@ -476,14 +609,42 @@ defineExpose( {
                     </button>
                 </div>
                 <template v-if="listing">
+                    <PinControls
+                        v-if="view.level === 'galaxy'"
+                        :atlas="atlas"
+                        :selection="selection"
+                        @pin="emit( 'pin', $event )"
+                    />
                     <LinkFilters
+                        v-if="!selection?.origin || pinPanel === null"
                         rail
                         label="Filter links"
                         :enabled="enabled"
                         @toggle="emit( 'toggle-type', $event )"
                     />
+                    <component
+                        v-if="selection?.origin && pinPanel"
+                        :is="pinPanel"
+                        :atlas="atlas"
+                        :selection="selection"
+                        :enabled="enabled"
+                        :drawn="drawn"
+                        :fitted="fitted"
+                        :peer="peer"
+                        @pin="emit( 'pin', $event )"
+                        @fit-pair="emit( 'fit-pair' )"
+                        @toggle="emit( 'toggle-type', $event )"
+                        @visit="emit( 'visit', $event )"
+                        @preview="emit( 'preview', $event )"
+                    />
+                    <p v-else-if="selection?.origin" class="subtle" role="status">
+                        <template v-if="pinPanel === null">
+                            The source cards did not load. Select a link to read its sources.
+                        </template>
+                        <template v-else>Loading link sources…</template>
+                    </p>
                     <NeighborList
-                        v-if="view.neighbors"
+                        v-else-if="view.neighbors"
                         :view="view"
                         :peer="peer"
                         :atlas="atlas"
@@ -530,14 +691,18 @@ defineExpose( {
                         {{ countLabel( internal, 'link' ) }} within this system ·
                         {{ links.length - internal }} to other systems
                     </p>
-                    <p v-else-if="view.level === 'galaxy'" class="subtle">
+                    <p v-else-if="view.level === 'galaxy' && !selection?.origin" class="subtle">
                         {{ countLabel( links.length, 'paper link' ) }} ·
                         {{ links.length - crossCount }} within systems
                     </p>
                     <RouteList
-                        v-if="!view.neighbors && ( !view.bridge || links.length )"
+                        v-if="
+                            ( !selection?.origin || pinPanel === null ) &&
+                            !view.neighbors &&
+                            ( !view.bridge || links.length )
+                        "
                         :atlas="atlas"
-                        :links="links"
+                        :links="selection?.links || links"
                         :focus-id="view.planet?.id"
                         @visit="emit( 'visit', $event )"
                         @preview="emit( 'preview', $event )"
@@ -624,7 +789,7 @@ defineExpose( {
                 </section>
             </template>
         </div>
-    </aside>
+    </section>
 </template>
 
 <style scoped>
@@ -654,6 +819,52 @@ defineExpose( {
 }
 .rail-header .expand-map {
     color: var(--star-accent);
+}
+.switch-branch,
+.path-source-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--star-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 34px;
+    min-width: 34px;
+    padding: 3px 9px;
+    border: 1px solid var(--star-edge);
+    background: #122e43;
+    border-radius: 5px;
+}
+.switch-branch {
+    margin-right: auto;
+    font-variant-numeric: tabular-nums;
+}
+.switch-branch:hover,
+.path-source-link:hover {
+    background: #204964;
+}
+@container galaxy-rail (width < 343px) {
+    .switch-branch,
+    .path-source-link {
+        padding-inline: 5px;
+    }
+    .switch-branch {
+        gap: 2px;
+    }
+    .path-source-link svg {
+        display: none;
+    }
+}
+@container galaxy-rail (width < 292px) {
+    .path-source-link span {
+        display: none;
+    }
+    .path-source-link svg {
+        display: block;
+    }
 }
 @container galaxy-rail (width < 260px) {
     .rail-header {
@@ -758,8 +969,8 @@ defineExpose( {
     width: 100%;
     margin-top: 10px;
 }
-.system-timeline {
-    margin-left: 12px;
+.system-actions {
+    justify-content: space-between;
 }
 .planet-actions {
     display: flex;
@@ -937,7 +1148,7 @@ defineExpose( {
         padding-inline: 0 3px;
         gap: 2px;
     }
-    .paper-galaxy:not(.expanded) .rail-header .section-tag {
+    .paper-galaxy:not(.expanded) .rail-header :is(.section-tag, .switch-branch) {
         position: absolute;
         clip-path: inset(50%);
         width: 1px;
@@ -946,6 +1157,12 @@ defineExpose( {
     }
     .paper-galaxy:not(.expanded) .rail-header button {
         width: 30px;
+    }
+    .paper-galaxy:not(.expanded) .rail-header .path-source-link span {
+        display: none;
+    }
+    .paper-galaxy:not(.expanded) .rail-header .path-source-link svg {
+        display: block;
     }
     .paper-galaxy:not(.expanded) .rail-body {
         grid-area: 1 / 1;

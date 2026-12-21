@@ -45,7 +45,7 @@ function leaderEnd( anchor, spot, w, h, obstacles ) {
 // Use screen coordinates for all labels, including the projected points of
 // tilted orbits. Always protect the trigger. Prefer a short leader and avoid
 // covers over stars, captions, other planets and route controls in that order.
-export function placeCallout( layout, anchor, size, obstacles ) {
+export function placeCallout( layout, anchor, size, obstacles, maxCost = Infinity ) {
     const { width, height } = layout;
     const { x, y, r } = anchor;
     const w = size.width / 2,
@@ -63,7 +63,7 @@ export function placeCallout( layout, anchor, size, obstacles ) {
     )
         return;
     let best,
-        score = Infinity;
+        score = maxCost;
     // On a phone the space between two buildings can be narrower than
     // the passage. Try the screen edges before covering either endpoint.
     const across = [ 1, -1, 0, 1.62, -1.62 ];
@@ -77,6 +77,14 @@ export function placeCallout( layout, anchor, size, obstacles ) {
         const shortY = ( h + r + 7 ) / ( h + r + 19 );
         across.push( shortX, -shortX );
         down.push( shortY, -shortY );
+        // A paper may have links in every direction. Check the gaps between
+        // the usual candidates before covering an arrow or a linked planet.
+        if ( anchor.planet ) {
+            for ( let u = w + margin + 24; u < width - w - margin; u += 24 )
+                across.push( ( u - x ) / ( w + r + 26 ) );
+            for ( let v = h + margin + 24; v < height - h - margin; v += 24 )
+                down.push( ( v - y ) / ( h + r + 19 ) );
+        }
     }
     for ( const dx of across ) {
         for ( const dy of down ) {
@@ -92,9 +100,14 @@ export function placeCallout( layout, anchor, size, obstacles ) {
             // Prefer the clear edge, even if it is farther from the list.
             if ( anchor.detached ) cost *= 0.025;
             for ( const item of obstacles ) {
+                if ( cost >= score ) break;
                 const a = Math.abs( item.x - u ) - w,
                     b = Math.abs( item.y - v ) - h;
                 if ( item.r != null ) {
+                    if ( a >= item.r + 6 || b >= item.r + 6 ) continue;
+                    // An arrow matters more than the edge of a planet, but
+                    // less than its center. Keep the direction readable.
+                    if ( item.arrow && a < 7 && b < 7 ) cost += 3 * ( width + height );
                     const overlap = item.r + 6 - Math.hypot( Math.max( 0, a ), Math.max( 0, b ) );
                     if ( overlap > 0 ) {
                         if ( item.center && anchor.edges ) {

@@ -1,3 +1,6 @@
+import { numberOf, reference } from '../result-numbers.js';
+export { numberOf };
+
 // These are occurrences in Atlas text. They are independent of the paper
 // graph. A passage can mention a theorem to explain why it does not apply.
 export const mentionFields = {
@@ -7,21 +10,6 @@ export const mentionFields = {
     importance: 'Atlas context',
     reviewNotes: 'Atlas review note',
 };
-
-const label = /^(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table) \d+(?:\.\d+)*$/;
-const reference =
-    /\b(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table)s?\s+(\d+(?:\.\d+)*)\b(?!\.\d)(?:\s+(?:and|or)\s+(\d+(?:\.\d+)*)\b(?!\.\d))?/g;
-
-export function numberOf( claim ) {
-    if ( label.test( claim.number ) ) return claim.number;
-    // Some contributions keep their original theorem number in the locator.
-    // Accept it only when the statement itself opens with that exact label.
-    if ( claim.number === 'Contribution' ) {
-        const start = claim.statement?.match( /^(Theorem \d+(?:\.\d+)*) (?:states|gives)\b/ );
-        const locations = [ ...( claim.locator || '' ).matchAll( reference ) ];
-        if ( start && locations.length === 1 && locations[ 0 ][ 0 ] === start[ 1 ] ) return start[ 1 ];
-    }
-}
 
 function sameSource( a, b ) {
     if ( a.paperId !== b.paperId || !a.sourceUrl || a.sourceUrl !== b.sourceUrl ) return false;

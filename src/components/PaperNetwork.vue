@@ -1,18 +1,19 @@
 <script setup>
 import {
     computed,
-    defineAsyncComponent,
-    h,
     nextTick,
     onBeforeUnmount,
     onMounted,
     ref,
+    shallowReactive,
     shallowRef,
+    toRefs,
     watch,
 } from 'vue';
-import { searchCatalog } from '../catalog.js';
+import { resultAddress, searchCatalog } from '../catalog.js';
+import { PaperGalaxy, PaperSpace, SpaceGuide } from '../async-views.js';
 import { galaxyHome } from '../router/index.js';
-import { safeExternalUrl } from '../reading.js';
+import { rich, safeExternalUrl } from '../reading.js';
 import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
 import { mountNetwork } from '../paper-network.js';
@@ -35,7 +36,9 @@ const props = defineProps( {
     browsing: Boolean,
     checksFor: Function,
     matchCounts: Map,
+    lookupResults: Function,
     galaxyHash: String,
+    fullGalaxy: Boolean,
     planetVisit: Object,
     galaxyMatches: Array,
     secondary: { type: Boolean, default: true },
@@ -51,38 +54,22 @@ const emit = defineEmits( [
     'visit-galaxy',
     'galaxy-title',
     'open-page',
+    'show-result',
 ] );
-const PaperGalaxy = defineAsyncComponent( {
-    loader: () => import( '../galaxy/PaperGalaxy.vue' ),
-    loadingComponent: () =>
-        h( 'p', { class: 'network-empty', role: 'status' }, 'Loading the galaxy…' ),
-    errorComponent: () =>
-        h( 'p', { class: 'network-empty', role: 'alert' }, [
-            'The galaxy could not load. ',
-            h( 'a', { href: './' }, 'Return to the paper map' ),
-        ] ),
-} );
-const loadSpace = () => import( './PaperSpace.vue' );
-const SpaceGuide = defineAsyncComponent( () => loadSpace().then( ( space ) => space.SpaceGuide ) );
-const PaperSpace = defineAsyncComponent( {
-    loader: loadSpace,
-    loadingComponent: () =>
-        h( 'p', { class: 'network-empty', role: 'status' }, 'Loading the 3D view…' ),
-    errorComponent: () =>
-        h(
-            'p',
-            { class: 'network-empty', role: 'alert' },
-            'The 3D view could not load. Select 2D to return to the map.',
-        ),
-} );
 const root = ref( null );
-const in3D = ref( false );
-const spaceCamera = shallowRef( null );
-const subgraphCamera = shallowRef( null );
-const subgraphIds = shallowRef( null );
+// The canvas unmounts during a search. Keep only the map choices and
+// camera data in the same per-map memory as the 2D pan and zoom.
+const { in3D, spaceCamera, subgraphCamera, subgraphIds, subgraphMemory } = toRefs(
+    ( props.memory.view ??= shallowReactive( {
+        in3D: false,
+        spaceCamera: null,
+        subgraphCamera: null,
+        subgraphIds: null,
+        subgraphMemory: {},
+    } ) ),
+);
 const draft = ref( null );
 const inSubgraph = computed( () => !!subgraphIds.value && !draft.value );
-const subgraphMemory = shallowRef( {} );
 const mapMemory = computed( () => ( inSubgraph.value ? subgraphMemory.value : props.memory ) );
 const locateRequest = shallowRef( null );
 // The browser needs only the paper buttons to measure the first view.
@@ -324,14 +311,42 @@ const browseIndex = computed( () =>
             ],
         } ) ),
 );
+const browseAddress = computed( () =>
+    resultAddress(
+        browseQuery.value,
+        ( id ) => props.data.papers.find( ( paper ) => paper.id.toLowerCase() === id )?.id,
+    ),
+);
+const resultHits = computed( () => {
+    const { code, claimId, label } = browseAddress.value;
+    if ( !code && !claimId && !label ) return;
+    const byPaper = new Map();
+    for ( const hit of props.lookupResults( browseAddress.value ) ) {
+        const id = hit.result.paper.id;
+        if ( !byPaper.has( id ) ) byPaper.set( id, [] );
+        byPaper.get( id ).push( hit );
+    }
+    return byPaper;
+} );
 const matches = computed( () => {
     const query = browseTerm.value;
     if ( !query ) return browseIndex.value;
-    const exact = browseIndex.value.find( ( paper ) => paper.id.toLowerCase() === query );
-    return exact ? [ exact ] : searchCatalog( browseIndex.value, query );
+    const { paperId, text } = browseAddress.value;
+    if ( paperId ) {
+        const candidates = browseIndex.value.filter( ( paper ) => paper.id === paperId );
+        return resultHits.value || !text ? candidates : searchCatalog( candidates, text );
+    }
+    if ( resultHits.value )
+        return browseIndex.value.filter( ( paper ) => resultHits.value.has( paper.id ) );
+    return searchCatalog( browseIndex.value, query );
 } );
 const checkedMatches = computed( () => matches.value.filter( ( paper ) => paper.checked ) );
 const browsePapers = computed( () => ( checkedOnly.value ? checkedMatches.value : matches.value ) );
+const browseResults = computed( () =>
+    !draft.value && resultHits.value
+        ? browsePapers.value.flatMap( ( paper ) => resultHits.value.get( paper.id ) || [] )
+        : null,
+);
 const browseGroups = computed( () => {
     if ( !props.matchCounts && !checkedOnly.value && !browseTerm.value ) return groups.value;
     const ids = new Set( browsePapers.value.map( ( paper ) => paper.id ) );
@@ -348,7 +363,6 @@ const groups = computed( () =>
         .filter( ( group ) => group.papers.length ),
 );
 const allConnections = computed( () => paperConnections( props.data ) );
-const fullGalaxy = computed( () => props.galaxyHash && history.state?.fullGalaxy );
 const connections = computed( () =>
     allConnections.value.filter( ( link ) => byId.value.has( link.from ) && byId.value.has( link.to ) ),
 );
@@ -482,13 +496,17 @@ function clearBrowse() {
 
 function selectMatch( event ) {
     if ( !browsePapers.value.length ) return;
-    if ( browsePapers.value.length === 1 && draft.value )
-        return togglePaper( browsePapers.value[ 0 ].id );
-    if ( browsePapers.value.length === 1 )
-        return locate( browsePapers.value[ 0 ].id, event.currentTarget );
+    if ( browseResults.value ) {
+        if ( !browseResults.value.length ) return;
+        if ( browseResults.value.length === 1 )
+            return emit( 'show-result', browseResults.value[ 0 ].href );
+    } else if ( browsePapers.value.length === 1 ) {
+        const id = browsePapers.value[ 0 ].id;
+        return draft.value ? togglePaper( id ) : locate( id, event.currentTarget );
+    }
     const firstGroup = event.currentTarget.closest( '.paper-results' ).querySelector( 'details' );
     firstGroup.open = true;
-    firstGroup.querySelector( '.paper-result' ).focus();
+    firstGroup.querySelector( browseResults.value ? '.browse-result' : '.paper-result' ).focus();
 }
 
 function openPaper( paper, event ) {
@@ -553,7 +571,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         type="search"
                         autocomplete="off"
                         aria-label="Search mapped papers"
-                        placeholder="Title, author, ID, DOI, or group"
+                        placeholder="Title, author, ID, DOI or N3 T4"
                     />
                     <label
                         v-if="checkedOnly || browseIndex.some( ( paper ) => paper.checked )"
@@ -566,6 +584,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                         <span role="status">
                             {{ browsePapers.length }} of {{ browseIndex.length }}
                             {{ browseIndex.length === 1 ? 'paper' : 'papers' }}
+                            <template v-if="browseResults">
+                                · {{ browseResults.length }}
+                                {{ browseResults.length === 1 ? 'result' : 'results' }}
+                            </template>
                         </span>
                         <button
                             v-if="browseQuery || checkedOnly"
@@ -579,6 +601,13 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </form>
                 <p v-if="matchCounts?.size === 0" class="browse-empty">
                     No papers match. Select Results to change the filters.
+                </p>
+                <p v-else-if="browseResults && !browseResults.length" class="browse-empty">
+                    {{
+                        browseAddress.code
+                            ? 'No result with this code is on the current map.'
+                            : 'No result with this number or ID matches the current filters.'
+                    }}
                 </p>
                 <p v-else-if="!browseGroups.length" class="browse-empty">
                     No papers match. Try fewer terms or clear the filters.
@@ -609,33 +638,51 @@ onBeforeUnmount( () => canvas?.dispose() );
                         {{ group.papers.every( ( p ) => draft.has( p.id ) ) ? 'Deselect' : 'Select' }}
                         all {{ group.papers.length }} in this group
                     </button>
-                    <button
-                        v-for="paper in group.papers"
-                        :key="paper.id"
-                        class="paper-result"
-                        type="button"
-                        :title="paper.title"
-                        :aria-pressed="draft ? draft.has( paper.id ) : undefined"
-                        @click="
-                            draft ? togglePaper( paper.id ) : locate( paper.id, $event.currentTarget )
-                        "
-                    >
-                        <span>
-                            {{ paper.year }}
-                            <template v-if="browseTerm">
+                    <template v-for="paper in group.papers" :key="paper.id">
+                        <a
+                            v-for="{ result, href } in browseResults && resultHits.get( paper.id )"
+                            :key="href"
+                            class="browse-result"
+                            :href="href"
+                            @click.left.exact.prevent="emit( 'show-result', href )"
+                        >
+                            <strong>
+                                {{ paper.id }} {{ result.code }}
+                                <template v-if="result.numbering.caption">
+                                    · {{ result.numbering.caption }}
+                                </template>
+                                · Open in matrix →
+                            </strong>
+                            <span v-html="rich( result.claim.title )"></span>
+                        </a>
+                        <button
+                            class="paper-result"
+                            type="button"
+                            :title="paper.title"
+                            :aria-pressed="draft ? draft.has( paper.id ) : undefined"
+                            @click="
+                                draft
+                                    ? togglePaper( paper.id )
+                                    : locate( paper.id, $event.currentTarget )
+                            "
+                        >
+                            <span>
+                                {{ paper.year }}
                                 <br />
                                 {{ paper.id }}
-                            </template>
-                        </span>
-                        <span>
-                            {{ browseTerm ? paper.title : paper.shortTitle }}
-                            <small v-if="matchCounts">{{ matchLabel( paper.id ) }}</small>
-                            <small v-if="browseTerm">{{ paper.authors.join( ' · ' ) }}</small>
-                        </span>
-                        <span aria-hidden="true">
-                            {{ draft ? ( draft.has( paper.id ) ? '✓' : '' ) : '↗' }}
-                        </span>
-                    </button>
+                            </span>
+                            <span>
+                                {{ browseTerm && !browseResults ? paper.title : paper.shortTitle }}
+                                <small v-if="matchCounts">{{ matchLabel( paper.id ) }}</small>
+                                <small v-if="browseTerm && !browseResults">
+                                    {{ paper.authors.join( ' · ' ) }}
+                                </small>
+                            </span>
+                            <span aria-hidden="true">
+                                {{ draft ? ( draft.has( paper.id ) ? '✓' : '' ) : '↗' }}
+                            </span>
+                        </button>
+                    </template>
                 </details>
             </div>
             <div v-else class="network-guide-content">
@@ -667,6 +714,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         >
                             <option value="">Choose a paper</option>
                             <option v-for="paper in papers" :key="paper.id" :value="paper.id">
+                                {{ paper.id }} ·
                                 {{ paper.tier === 'secondary' ? 'Related' : 'Core' }} ·
                                 {{ paper.year }} · {{ paper.shortTitle }}
                             </option>
@@ -674,6 +722,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                     </label>
                 </div>
                 <h3>Explore the map</h3>
+                <p>
+                    Press / to find a paper by ID. Enter N3 T4 or N3 Theorem 3.10 to open the same
+                    result in the matrix. Enter #T4 to see that code across the papers on this map.
+                </p>
                 <p>
                     Select Galaxy for a 3D star map. Each star represents a research area. Select a
                     planet to inspect a paper and its results.
@@ -967,6 +1019,7 @@ onBeforeUnmount( () => canvas?.dispose() );
         </div>
         <PaperGalaxy
             v-if="galaxyHash"
+            :key="fullGalaxy ? 'all' : 'local'"
             :hash="galaxyHash"
             :data="data"
             :papers="fullGalaxy ? data.papers : papers"
@@ -1202,6 +1255,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                         >
                             <header v-if="!dots">
                                 <span>
+                                    <b class="map-id">{{ paper.id }}</b>
                                     {{ paper.year }}
                                     <template v-if="detailed && matchCounts?.has( paper.id )">
                                         · {{ matchLabel( paper.id ) }}
@@ -1304,7 +1358,8 @@ onBeforeUnmount( () => canvas?.dispose() );
             aria-labelledby="dot-preview-title"
         >
             <p>
-                {{ touchPreview.paper.year }} · {{ paperGroupName( touchPreview.paper ) }}
+                {{ touchPreview.paper.id }} · {{ touchPreview.paper.year }} ·
+                {{ paperGroupName( touchPreview.paper ) }}
                 <template v-if="matchCounts">· {{ matchLabel( touchPreview.paper.id ) }}</template>
             </p>
             <h2 id="dot-preview-title">{{ touchPreview.paper.title }}</h2>

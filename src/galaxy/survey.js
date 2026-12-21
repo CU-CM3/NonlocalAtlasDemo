@@ -37,13 +37,13 @@ export function surveyBody( { planet, system, members }, routes, timeline ) {
         links: links.length,
         internal,
         peers: planet && peers,
+        rows: planet && linkRows( links, { paperIds: [ planet.id ] } ),
         corridors,
     };
 }
 
-// Interpret the arrows in the order printed on the card. A mixed corridor
-// can contain several records for a single pair, in either direction.
-export function surveyBundle( { first, links } ) {
+// Count each type in both directions relative to the paper or system on the card.
+function linkRows( links, first ) {
     const rows = [];
     for ( const type of types ) {
         const members = links.filter( ( link ) => link.type === type );
@@ -55,5 +55,9 @@ export function surveyBundle( { first, links } ) {
             ...systemFlows( members, first ),
         } );
     }
-    return { pairs: new Set( links.map( pairKey ) ).size, rows };
+    return rows;
+}
+
+export function surveyBundle( { first, links } ) {
+    return { pairs: new Set( links.map( pairKey ) ).size, rows: linkRows( links, first ) };
 }

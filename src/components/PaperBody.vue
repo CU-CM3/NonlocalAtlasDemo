@@ -22,7 +22,7 @@ const selectedSection =
 <template>
     <header :id="prefix + 'overview'">
         <div class="article-kicker">
-            <span>{{ group }}</span>
+            <span>{{ paper.id }} · {{ group }}</span>
             {{ paper.year }} · {{ paper.tier === 'core' ? 'Core paper' : 'Related paper' }}
             <a v-if="prefix" :href="paperHref( paper.id )">Open paper</a>
             <a v-else :href="galaxyHref( 'paper', paper.id )">View planet in Galaxy</a>

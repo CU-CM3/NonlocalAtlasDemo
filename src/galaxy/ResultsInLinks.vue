@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { relationTypes } from '../paper-relations.js';
 import { rich } from '../reading.js';
+import { matrixHref } from '../search-location.js';
 import { countLabel, lanes, sections } from './atlas.js';
 import { comparePath, linkedPath, planetPath, resultPathHref, routePath } from './location.js';
 import MapIcon from './MapIcon.vue';
@@ -11,7 +12,8 @@ const { network, origin, target } = defineProps( {
     origin: Object,
     target: Object,
 } );
-const emit = defineEmits( [ 'visit', 'preview' ] );
+const emit = defineEmits( [ 'visit', 'preview', 'open' ] );
+const matrix = computed( () => matrixHref( origin.site, { linkedOnly: true } ) );
 const pair = computed( () => [ origin.site, target.site ] );
 const index = computed( () => network.rows.indexOf( origin ) );
 const picker = ref( null );
@@ -148,10 +150,10 @@ watch(
                 Start at {{ target.planet.id }} {{ target.site.code }}
             </button>
         </div>
-        <h4 aria-live="polite">
+        <h2 class="source-heading" aria-live="polite">
             Links that list {{ origin.planet.id }} {{ origin.site.code }} and
             {{ target.planet.id }} {{ target.site.code }}
-        </h4>
+        </h2>
         <button
             v-for="link in target.links"
             :key="link.id"
@@ -194,6 +196,15 @@ watch(
             Find a path from {{ origin.key }}
             <MapIcon name="next" />
         </button>
+        <a
+            class="action secondary"
+            :href="matrix"
+            @click.left.exact.prevent="emit( 'open', matrix, $event.currentTarget )"
+        >
+            <MapIcon name="compare" />
+            {{ origin.planet.id }} {{ origin.site.code }} in the result matrix
+            <MapIcon name="open" />
+        </a>
         <p class="subtle">
             The selector includes {{ countLabel( network.rows.length, 'result' ) }} from
             {{ countLabel( network.records.length, 'link' ) }} that name results from both papers. AI
@@ -203,6 +214,13 @@ watch(
 </template>
 
 <style scoped>
+.result-network .source-heading {
+    margin: 0 0 7px;
+    font:
+        650 14px/1.4 system-ui,
+        sans-serif;
+    letter-spacing: normal;
+}
 .origin-picker {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

@@ -38,6 +38,7 @@ onBeforeUnmount( () => observer?.disconnect() );
             fill="none"
             stroke="currentColor"
         >
+            <slot name="labels" :box="{ ...spot, w: size.width, h: size.height }" />
             <line :x1="spot.startX" :y1="spot.startY" :x2="spot.endX" :y2="spot.endY" />
             <circle :cx="spot.startX" :cy="spot.startY" r="2.2" fill="#091728" />
         </svg>

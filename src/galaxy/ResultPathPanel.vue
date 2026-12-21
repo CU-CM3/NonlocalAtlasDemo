@@ -1,9 +1,10 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { packetKey } from '../packet-selection.js';
+import { resultCaption } from '../result-numbers.js';
 import { relationTypes } from '../paper-relations.js';
 import { rich } from '../reading.js';
-import { countLabel, lanes, sections } from './atlas.js';
+import { countLabel, lanes } from './atlas.js';
 import {
     comparePath,
     distancePath,
@@ -21,8 +22,8 @@ import MapIcon from './MapIcon.vue';
 const { atlas, path, stop } = defineProps( { atlas: Object, path: Object, stop: Number } );
 const emit = defineEmits( [ 'visit', 'preview' ] );
 const graph = computed( () => resultGraph( atlas ) );
-const packet = inject( packetKey, null );
 const sites = computed( () => path.nodes.map( ( row ) => row.site ) );
+const packet = inject( packetKey, null );
 const remaining = computed( () => sites.value.filter( ( site ) => !packet.has( site ) ).length );
 const list = ref( null );
 const current = computed( () => path.nodes[ stop ] );
@@ -114,7 +115,7 @@ function measureEnds( event ) {
                 >
                     <option v-for="row in graph.rows" :key="row.key" :value="row.key">
                         {{ row.key }} · {{ row.planet.name }} ·
-                        {{ row.site.building.label || sections[ row.site.section ] }}
+                        {{ resultCaption( row.site ) }}
                     </option>
                 </select>
             </label>
@@ -128,7 +129,7 @@ function measureEnds( event ) {
                     <option v-for="row in path.destinations.rows" :key="row.key" :value="row.key">
                         {{ row.key }} · {{ countLabel( path.destinations.distance( row ), 'step' ) }} ·
                         {{ row.planet.name }} ·
-                        {{ row.site.building.label || sections[ row.site.section ] }}
+                        {{ resultCaption( row.site ) }}
                     </option>
                 </select>
             </label>
@@ -143,7 +144,7 @@ function measureEnds( event ) {
             </button>
         </div>
         <div v-if="!current" class="path-choice">
-            <h2 role="status">
+            <h2 aria-live="polite" aria-atomic="true">
                 {{ countLabel( path.steps.length, 'step' ) }}
                 <span v-if="path.count > 1">· Path {{ path.option }} of {{ path.count }}</span>
             </h2>
@@ -235,6 +236,7 @@ function measureEnds( event ) {
                             {{ row.key }}
                         </span>
                         <span>
+                            <span class="paper-number">{{ resultCaption( row.site ) }}</span>
                             <b v-html="rich( row.site.claim.title )"></b>
                             <small>
                                 {{ row.site.signal.symbol }} {{ row.site.statusLabel }} · v{{
@@ -489,6 +491,12 @@ function measureEnds( event ) {
 }
 .path-result b {
     font-weight: 560;
+}
+.paper-number {
+    display: block;
+    color: var(--star-muted);
+    font-size: 12px;
+    margin-bottom: 2px;
 }
 .path-result small {
     display: block;

@@ -1,16 +1,25 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { relationTypes } from '../paper-relations.js';
 import { countLabel, lanes, signals } from './atlas.js';
-import { captions, starRoutes, paperRoutes, neighborRoutes, resultRoutes } from './annotations.js';
+import {
+    captions,
+    starRoutes,
+    paperRoutes,
+    neighborRoutes,
+    resultRoutes,
+    pairBadges,
+} from './annotations.js';
 import { useMapPreview } from './useMapPreview.js';
 import { useStarRenderer } from './useStarRenderer.js';
 import { paperLabels } from './paperLabels.js';
+import { previewLanes } from './mapLanes.js';
 import {
     cameraBookmark,
     cameraControls,
     faceSite,
     farSide,
+    framePair,
     flightControl,
     magnified,
     savedCamera,
@@ -55,7 +64,7 @@ import {
     yearPath,
 } from './location.js';
 import CelestialTarget from './CelestialTarget.vue';
-import { buttonCenters, mapContact } from './mapContact.js';
+import { buttonCenters, mapContact, tapRadius } from './mapContact.js';
 import ProjectedMap from './ProjectedMap.vue';
 import NeighborCard from './NeighborCard.vue';
 import MapSurvey from './MapSurvey.vue';
@@ -67,6 +76,7 @@ const props = defineProps( {
     atlas: { type: Object, required: true },
     view: { type: Object, required: true },
     routes: { type: Object, required: true },
+    selection: Object,
     preview: String,
     showRoutes: Boolean,
     showIds: Boolean,
@@ -85,6 +95,9 @@ const emit = defineEmits( [
     'passage',
     'locations',
     'peer',
+    'pin',
+    'drawn',
+    'reset-pair',
     'surface',
     'choose',
     'label-space',
@@ -101,6 +114,7 @@ const layout = shallowRef( null );
 const listeners = new AbortController();
 let observer,
     flight,
+    fittedPose,
     currentKey,
     inspecting,
     visible = false,
@@ -128,8 +142,9 @@ const key = computed( () => {
     return level + '/' + ( planet?.id || system.name );
 } );
 const points = computed( () => ( layout.value ? projectedBodies( layout.value, pose.value ) : [] ) );
+const labeled = computed( () => props.showIds || !!props.selection );
 const targets = computed( () =>
-    layout.value ? mapTargets( layout.value, pose.value, points.value, props.showIds ) : [],
+    layout.value ? mapTargets( layout.value, pose.value, points.value, labeled.value ) : [],
 );
 const projections = computed( () => ( layout.value ? projectedSites( layout.value, pose.value ) : [] ) );
 const sites = computed( () => projections.value.filter( ( p ) => p.visible ) );
@@ -281,10 +296,15 @@ const arrows = computed( () => {
     );
 } );
 const buttons = computed( () => {
-    if ( !props.view.comparing && !arrows.value.length ) return pins.value;
+    if ( !props.view.comparing && !globe.value ) return pins.value;
+    if ( !arrows.value.length && !pins.value.some( ( pin ) => pin.gap < 35 ) ) return pins.value;
     const centers = buttonCenters( pins.value, layout.value, arrows.value );
     if ( !centers ) return pins.value;
-    return pins.value.map( ( pin, i ) => ( { ...pin, tight: false, tap: centers[ i ] } ) );
+    return pins.value.map( ( pin, i ) => ( {
+        ...pin,
+        tight: pin.tight || centers[ i ].round,
+        tap: centers[ i ],
+    } ) );
 } );
 const tags = computed( () =>
     globe.value && !props.view.comparing
@@ -329,6 +349,28 @@ function checkCount( body ) {
         : '';
 }
 const readout = computed( () => {
+    if ( props.selection ) {
+        const { origin, other, byId } = props.selection;
+        if ( !origin ) return 'Select a planet to pin its links';
+        if ( namedResult.value ) {
+            const { planet, site, links } = namedResult.value;
+            return planet.id + ' ' + site.code + ' · Named in ' + countLabel( links.size, 'link' );
+        }
+        if ( chosenRecord.value ) return lineLabel( { link: chosenRecord.value } );
+        const planet = previewBody.value?.planet;
+        if ( !other && planet === origin ) return 'Select ' + origin.id + ' to open its results';
+        if ( planet && planet !== origin )
+            return (
+                planet.name +
+                ' · ' +
+                countLabel( byId.get( planet.id )?.links.length || 0, 'link' ) +
+                ' with ' +
+                origin.id
+            );
+        if ( !other ) return origin.id + ' pinned · Select a second planet';
+        const pair = origin.id + ' and ' + other.id;
+        return direct.value.length ? pair + ' · Select a line for its source' : pair;
+    }
     if ( props.view.tool && nearby.value && !props.view.tool.active ) {
         const trigger = focused.value === buildingTip.value.key ? 'Enter' : 'click';
         return 'Shift + ' + trigger + ' to measure this pair';
@@ -338,8 +380,15 @@ const readout = computed( () => {
     if ( survey.value?.record || survey.value?.line?.link )
         return 'Select this line to see its source';
     if ( survey.value?.line ) return 'Select this route to see the links and sources';
-    if ( survey.value?.body?.planet && quickLinks.value )
-        return 'Select the planet for results · Hold Shift to see its links';
+    if ( survey.value?.body?.planet && quickLinks.value ) {
+        if ( props.view.level === 'galaxy' && shortcut.value )
+            return (
+                'Select for results · P to pin links · Shift + ' + shortcut.value + ' for sources'
+            );
+        return shortcut.value
+            ? 'Select the planet for results · Shift + ' + shortcut.value + ' for link sources'
+            : 'Tap the planet for results. Select Links to see the sources.';
+    }
     const link = selectedLink.value;
     if ( link )
         return (
@@ -393,16 +442,31 @@ const names = computed( () => {
     const bodies = props.view.checks
         ? points.value.map( ( point ) => ( { ...point, r: point.r + 8 } ) )
         : points.value;
-    return captions( layout.value, bodies, props.showIds ? '' : active.value, measure );
+    // The paper card identifies the origin. A second name would cover its links.
+    const surveyNames =
+        props.view.level === 'galaxy' && props.showRoutes && !props.view.checks && !props.preview;
+    return captions(
+        layout.value,
+        bodies,
+        labeled.value || surveyNames ? '' : active.value,
+        measure,
+    );
 } );
 const ids = computed( () =>
-    props.showIds && layout.value?.level === 'galaxy'
-        ? paperLabels( layout.value, points.value, names.value, badges.value )
+    labeled.value && layout.value?.level === 'galaxy'
+        ? paperLabels(
+              layout.value,
+              points.value,
+              names.value,
+              badges.value,
+              props.showIds ? null : props.selection,
+              measure,
+          )
         : [],
 );
 const nameButtons = computed( () => !!( props.view.linked || props.view.level === 'link' ) );
 const attachedNames = computed( () => {
-    const labels = props.showIds
+    const labels = labeled.value
         ? [ ...names.value.labels, ...ids.value ]
         : ring.value || nameButtons.value
           ? names.value.labels
@@ -416,7 +480,8 @@ const lines = computed( () => {
         scene.level !== props.view.level ||
         isSurface.value ||
         props.view.checks ||
-        props.view.resultPath
+        props.view.resultPath ||
+        props.selection
     )
         return [];
     const link = selectedLink.value;
@@ -525,6 +590,51 @@ const {
     clear,
     dismiss,
 } = useMapPreview( props, { stage, targets, lines, pins, selector, diagram, arrows } );
+const mapLabels = computed( () => [ ...names.value.labels, ...ids.value ] );
+// Keep system controls in place for Tab and pointer navigation. Their counts
+// describe entire systems, so hide them while tracing one paper's links.
+const tracing = computed(
+    () => props.showRoutes && !!( props.selection?.origin || adjoining.value?.peers ),
+);
+const direct = computed( () =>
+    tracing.value && layout.value?.level === 'galaxy'
+        ? previewLanes(
+              layout.value,
+              points.value,
+              props.selection?.pairs || props.routes.pairs,
+              props.selection?.origin?.id || survey.value.body.planet.id,
+              mapLabels.value,
+              !!props.selection?.other,
+          )
+        : [],
+);
+const visibleBadges = computed( () =>
+    props.selection?.other && direct.value.length
+        ? pairBadges( layout.value, points.value, mapLabels.value, direct.value, measure )
+        : badges.value,
+);
+const chosenRecord = computed( () =>
+    props.selection?.links?.find( ( item ) => item.id === pointedRoute.value ),
+);
+const namedResult = computed( () => props.selection?.namedResults?.get( props.preview ) );
+const pinnedPeer = computed( () => {
+    const origin = props.selection?.origin;
+    if ( !origin ) return;
+    const link = chosenRecord.value;
+    if ( link ) return link.from === origin.id ? link.to : link.from;
+    const id = previewBody.value?.planet?.id;
+    if ( props.selection.peers.has( id ) ) return id;
+} );
+function emphasizedLine( link ) {
+    if ( namedResult.value ) return namedResult.value.links.has( link );
+    if ( chosenRecord.value ) return chosenRecord.value === link;
+    return pinnedPeer.value === link.from || pinnedPeer.value === link.to;
+}
+watch(
+    () => ( props.selection?.origin && tracing.value ? direct.value.length : null ),
+    ( count ) => emit( 'drawn', count ),
+    { immediate: !!props.selection },
+);
 // The list covers both hemispheres. A close view may omit the control
 // for the far side, or put a roof outside the frame. In either case,
 // keep the preview without assigning it to a different building.
@@ -630,12 +740,18 @@ const surveyObstacles = computed( () =>
               ...( compass.value ? [ compass.value ] : [] ),
           ]
         : [
-              ...points.value,
+              ...points.value.map( ( point ) =>
+                  adjoining.value?.peers?.has( point.planet?.id )
+                      ? { ...point, center: true }
+                      : point,
+              ),
+              ...direct.value
+                  .filter( ( line ) => line.arrow )
+                  .map( ( { center } ) => ( { ...center, r: 5, arrow: true } ) ),
               ...( diagram.value?.titles || [] ),
               ...Object.values( diagram.value?.tags || {} ),
-              ...names.value.labels,
-              ...ids.value,
-              ...badges.value.map( ( item ) => item.badge ),
+              ...mapLabels.value,
+              ...( tracing.value ? [] : badges.value.map( ( item ) => item.badge ) ),
           ],
 );
 
@@ -647,16 +763,21 @@ const peer = computed( () => {
     }
     return lines.value.find( ( line ) => line.chosen )?.peer;
 } );
-watch( peer, ( id ) => emit( 'peer', id || '' ) );
-watch( readout, ( text ) => emit( 'inspect', text ) );
+// The panel lists papers for a single pin and individual records for a pair.
+watch(
+    () =>
+        props.selection?.other
+            ? namedResult.value?.key || chosenRecord.value?.id
+            : pinnedPeer.value || peer.value,
+    ( id ) => emit( 'peer', id || '' ),
+);
+watch( readout, ( text ) => emit( 'inspect', text ), { immediate: !!props.selection } );
 const position = ( p ) => ( { left: p.x + 'px', top: p.y + 'px' } );
 function siteButton( pin ) {
     const p = pin.tap || pin;
     const { width, height } = layout.value;
-    const size = Math.min(
-        Math.max( 24, pin.r * 2.01 ),
-        pin.gap == null || pin.tap ? Infinity : pin.gap * 1.65,
-    );
+    const diameter = Math.min( tapRadius( pin ) * 2, ( pin.gap ?? Infinity ) * 1.65 );
+    const size = pin.tap ? pin.tap.radius * 2 : diameter;
     // A close view can leave part of a neighboring roof outside the map.
     // Keep its keyboard outline on screen and away from the controls.
     const limit = ( a, length ) => {
@@ -669,6 +790,7 @@ function siteButton( pin ) {
         maxHeight: limit( p.y, height ),
         '--anchor-x': pin.tap ? pin.x - p.x + 'px' : undefined,
         '--anchor-y': pin.tap ? pin.y - p.y + 'px' : undefined,
+        '--anchor-scale': pin.tap && diameter > size ? diameter / size : undefined,
         '--signal': pin.site.signal.color,
         '--roof': pin.frame ? pin.frame.top + 'px' : undefined,
         '--base': pin.frame ? pin.frame.bottom + 'px' : undefined,
@@ -701,6 +823,13 @@ function visit( body, shift ) {
     }
     if ( shift && quickLinks.value && body.planet )
         return emit( 'visit', neighborPath( body.planet, props.routes.enabled ) );
+    if ( props.selection && body.planet ) {
+        const { origin, other } = props.selection;
+        const id = body.planet.id;
+        if ( !origin ) return emit( 'pin', [ id ] );
+        if ( !other && body.planet === origin ) return emit( 'visit', planetPath( origin ) );
+        return emit( 'pin', id === origin.id || id === other?.id ? [ origin.id ] : [ origin.id, id ] );
+    }
     if ( props.view.timeline && body.system ) {
         const year = body.inactive ? body.firstYear : props.view.year;
         return emit(
@@ -773,6 +902,22 @@ function objectLabel( body ) {
     if ( body.system ) return body.system.name + ', ' + systemCount( body );
     const { paper, matches, sites } = body.planet;
     const totalResults = ', ' + countLabel( sites.length, 'result' );
+    if ( props.selection ) {
+        const { origin, other, byId } = props.selection;
+        const subject = paper.id + ' · ' + paper.title;
+        if ( !origin ) return 'Pin links for ' + subject;
+        if ( !other && body.planet === origin ) return 'Open ' + subject + totalResults;
+        if ( body.planet === origin || body.planet === other )
+            return 'Show all links for ' + origin.id + ' · ' + subject;
+        return (
+            'Select ' +
+            subject +
+            ', ' +
+            countLabel( byId.get( paper.id )?.links.length || 0, 'link' ) +
+            ' with ' +
+            origin.id
+        );
+    }
     const saved = props.view.collection;
     if ( saved?.origin ) {
         if ( body.center ) return 'Open saved result ' + saved.origin.key + totalResults;
@@ -862,6 +1007,10 @@ function turn( target, previous ) {
 }
 function reset() {
     if ( journey.value ) flight.finish();
+    if ( props.selection?.other ) {
+        fittedPose = undefined;
+        emit( 'reset-pair' );
+    }
     if ( pair.value && layout.value && !layout.value.landed ) {
         props.cameras.delete( key.value );
         flight.fly( pose.value, destinationPose(), 380 );
@@ -907,7 +1056,15 @@ function manualPose() {
 function zoom( amount ) {
     move( magnified( manualPose(), amount ) );
 }
-function focus() {
+async function focus( position ) {
+    if ( position?.mapKey ) {
+        // Route labels depend on the final camera, including after a resize.
+        flight.finish();
+        await nextTick();
+        const buttons = stage.value?.querySelectorAll( 'button[data-map-key]' ) || [];
+        const target = [ ...buttons ].find( ( item ) => item.dataset.mapKey === position.mapKey );
+        if ( target ) return target.focus( { preventScroll: true } );
+    }
     stage.value?.focus( { preventScroll: true } );
 }
 function finishForFocus( event ) {
@@ -935,7 +1092,32 @@ function restoreCamera( saved ) {
         move( restored );
     }
 }
-defineExpose( { zoom, reset, revisit, flip, focus, dismiss, readCamera, restoreCamera, bookmark } );
+function previewPaper() {
+    return previewBody.value?.planet?.id;
+}
+function fitPair( previous ) {
+    if ( !layout.value || props.view.level !== 'galaxy' ) return;
+    resize();
+    const end = previous || framePair( layout.value, pose.value, props.selection.ids );
+    if ( !end ) return;
+    fittedPose = previous ? undefined : end;
+    clear();
+    flight.fly( pose.value, end, 460 );
+    return true;
+}
+defineExpose( {
+    zoom,
+    reset,
+    revisit,
+    flip,
+    focus,
+    dismiss,
+    previewPaper,
+    fitPair,
+    readCamera,
+    restoreCamera,
+    bookmark,
+} );
 
 function destinationPose() {
     if ( props.view.comparing || props.view.pathMentions )
@@ -971,6 +1153,9 @@ function resize() {
         return;
     }
     if ( currentKey === key.value && flight.target() ) flight.finish();
+    // Changing orientation can rearrange the five systems. Keep the pair
+    // centered only while the reader has not moved the camera by hand.
+    const refit = currentKey === key.value && props.selection?.other && pose.value === fittedPose;
     const tracking =
         currentKey === key.value &&
         ( pose.value.follows || layout.value?.landed?.home === pose.value );
@@ -980,7 +1165,10 @@ function resize() {
     if ( layout.value.level === 'galaxy' )
         emit( 'label-space', Math.floor( ( width * height ) / ( 50 * 50 ) ) );
     currentKey = key.value;
-    if ( pendingArrival || tracking ) move( destinationPose() );
+    if ( refit ) {
+        fittedPose = framePair( layout.value, pose.value, props.selection.ids );
+        if ( fittedPose ) move( fittedPose );
+    } else if ( pendingArrival || tracking ) move( destinationPose() );
     pendingArrival = false;
 }
 
@@ -1079,7 +1267,9 @@ onBeforeUnmount( () => {
             'on-ground': view.landed,
             'ground-sky': journey ? journey.amount === 1 : view.landed,
             'has-neighbors': ring,
-            'has-ids': showIds,
+            'has-ids': labeled,
+            'picking-links': selection,
+            tracing,
             'linked-results': view.linked,
         }"
         ref="stage"
@@ -1344,8 +1534,65 @@ onBeforeUnmount( () => {
                     @click="emit( 'visit', lineTarget( line ) )"
                     @pointerleave="leaveRoute"
                 />
+                <g v-if="direct.length" aria-hidden="true" class="paper-preview">
+                    <mask
+                        :id="tooltip + '-gaps'"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="100%"
+                        height="100%"
+                    >
+                        <rect width="100%" height="100%" fill="white" />
+                        <circle
+                            v-for="p in points"
+                            :key="p.key"
+                            :cx="p.x"
+                            :cy="p.y"
+                            :r="p.r + 3"
+                            fill="black"
+                        />
+                        <rect
+                            v-for="( p, index ) in mapLabels"
+                            :key="index"
+                            :x="p.x - p.w / 2"
+                            :y="p.y - p.h / 2"
+                            :width="p.w"
+                            :height="p.h"
+                            fill="black"
+                        />
+                    </mask>
+                    <g :mask="'url(#' + tooltip + '-gaps)'">
+                        <path
+                            v-for="line in direct"
+                            :key="line.link.id"
+                            :data-preview-link="line.link.id"
+                            :class="{
+                                'focus-line': emphasizedLine( line.link ),
+                                'quiet-line':
+                                    ( pinnedPeer || chosenRecord || namedResult ) &&
+                                    !emphasizedLine( line.link ),
+                            }"
+                            :stroke="line.color"
+                            :stroke-dasharray="line.dash"
+                            :marker-mid="
+                                line.arrow ? 'url(#star-arrow-' + line.link.type + ')' : undefined
+                            "
+                            :d="line.path"
+                        />
+                    </g>
+                    <path
+                        v-for="line in selection?.origin ? direct : []"
+                        :key="line.link.id"
+                        class="route-target"
+                        :data-map-key="'r-' + line.link.id"
+                        :d="line.path"
+                        @click="emit( 'visit', routePath( line.link ) )"
+                        @pointerleave="leaveRoute"
+                    />
+                </g>
                 <path
-                    v-for="label in [ ...names.labels, ...ids ]"
+                    v-for="label in mapLabels"
                     :key="label.body.key"
                     class="leader"
                     :class="{ picked: active === label.body.key }"
@@ -1354,12 +1601,17 @@ onBeforeUnmount( () => {
                 />
             </svg>
             <button
-                v-for="line in badges"
+                v-for="line in visibleBadges"
                 :key="line.key"
                 class="route-badge"
                 :data-map-key="'r-' + line.key"
                 :class="{
-                    chosen: line.chosen || adjoining?.corridors?.has( line.key ),
+                    chosen:
+                        line.chosen ||
+                        adjoining?.corridors?.has( line.key ) ||
+                        chosenRecord?.id === line.key ||
+                        namedResult?.links.has( line.link ),
+                    muted: ( chosenRecord || namedResult ) && !emphasizedLine( line.link ),
                     count: line.bundle,
                     brief: layout.width < 650 || layout.height < 400,
                 }"
@@ -1402,13 +1654,21 @@ onBeforeUnmount( () => {
                         :key="body.key"
                         :body="body"
                         :caption="attachedNames.get( body.key )"
-                        :with-ids="showIds"
+                        :with-ids="labeled"
                         :at-name="nameButtons"
-                        :emphasized="active === body.key || highlighted.has( body.key )"
+                        :emphasized="
+                            active === body.key ||
+                            highlighted.has( body.key ) ||
+                            selection?.ids.includes( body.planet?.id )
+                        "
                         :class="{
                             active: active === body.key,
                             connected:
-                                highlighted.has( body.key ) || adjoining?.peers?.has( body.planet?.id ),
+                                highlighted.has( body.key ) ||
+                                adjoining?.peers?.has( body.planet?.id ) ||
+                                selection?.peers?.has( body.planet?.id ),
+                            pinned: body.planet && body.planet === selection?.origin,
+                            partner: body.planet && body.planet === selection?.other,
                             star: body.system,
                             grouped: body.grouped,
                             match: body.match ?? ( body.planet || body.system ).matches,
@@ -1423,7 +1683,13 @@ onBeforeUnmount( () => {
                                 ? tooltip
                                 : tipFor( body.key )
                         "
-                        :aria-keyshortcuts="quickLinks && body.planet ? 'Shift+Enter' : undefined"
+                        :aria-keyshortcuts="
+                            quickLinks && body.planet
+                                ? view.level === 'galaxy'
+                                    ? 'Shift+Enter P'
+                                    : 'Shift+Enter'
+                                : undefined
+                        "
                         @keydown.shift.enter.exact="jumpToLinks( $event, body )"
                         @click="visit( body, $event.shiftKey )"
                         @pointerleave="hovered = ''"
@@ -1432,7 +1698,7 @@ onBeforeUnmount( () => {
                     />
                 </div>
                 <button
-                    v-for="label in ring || showIds || nameButtons ? [] : names.labels"
+                    v-for="label in ring || labeled || nameButtons ? [] : names.labels"
                     :key="'name-' + label.body.key"
                     aria-hidden="true"
                     tabindex="-1"
@@ -1589,6 +1855,8 @@ onBeforeUnmount( () => {
                 :layout="layout"
                 :view="view"
                 :obstacles="surveyObstacles"
+                :traces="tracing ? direct : undefined"
+                :label-peers="tracing && !labeled && !view.timeline"
                 :shortcut="shortcut"
             />
             <NeighborCard
@@ -1678,6 +1946,31 @@ onBeforeUnmount( () => {
 }
 .dim {
     opacity: 0.36;
+}
+.tracing .route-badge.count,
+.tracing [data-route] {
+    opacity: 0;
+}
+.paper-preview {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.9;
+    pointer-events: none;
+}
+.picking-links .paper-preview {
+    stroke-width: 2;
+    opacity: 1;
+}
+.paper-preview .focus-line {
+    stroke-width: 2.8;
+    filter: drop-shadow(0 0 4px #83d6fa7a);
+}
+.paper-preview .quiet-line {
+    opacity: 0.2;
+}
+.paper-preview .route-target {
+    stroke-width: 10;
 }
 .leader {
     stroke-width: 1;
@@ -1861,6 +2154,9 @@ onBeforeUnmount( () => {
     width: 26px;
     padding: 0;
 }
+.galaxy-stage .route-badge.muted:not(:hover, :focus-visible) {
+    opacity: 0.6;
+}
 .galaxy-stage .route-badge.chosen,
 .galaxy-stage .route-badge:hover {
     border-color: var(--route);
@@ -1879,6 +2175,8 @@ onBeforeUnmount( () => {
 .site-target::before,
 .site-target::after {
     translate: var(--anchor-x) var(--anchor-y);
+    scale: var(--anchor-scale, 1);
+    pointer-events: none;
 }
 /* A rounded button can still catch a tap in its rectangular corners in
    WebKit. Clip the hit area only, so the label can extend past the roof. */

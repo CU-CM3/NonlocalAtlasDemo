@@ -98,15 +98,9 @@ export default defineConfig( {
     },
     build: {
         license: { fileName: 'THIRD_PARTY_LICENSES.md' },
-        modulePreload: {
-            resolveDependencies( file, dependencies ) {
-                // WebKit can keep a failed module preload across reloads.
-                // Let import() request the guide after its stylesheet loads.
-                if ( file === 'assets/GalaxyGuide.js' )
-                    return dependencies.filter( ( dependency ) => dependency !== file );
-                return dependencies;
-            },
-        },
+        // WebKit can reuse a failed module preload even after a reload.
+        // Let import() request the scripts. Vite still loads each view's CSS.
+        modulePreload: false,
         rollupOptions: {
             output: {
                 entryFileNames: 'assets/atlas.js',

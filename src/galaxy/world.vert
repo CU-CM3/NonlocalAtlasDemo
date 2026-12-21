@@ -36,13 +36,15 @@
     #endif
 #endif
 
-#ifdef VOYAGE
+// Only planets, their rings and their atmospheres can be flight endpoints.
+#if defined(VOYAGE) && !defined(STAR) && !defined(FLARE)
+    #define VOYAGE_PLANET
     uniform vec3 origin;
     uniform vec3 destination;
     varying float focus;
 #endif
 void main() {
-    #ifdef VOYAGE
+    #ifdef VOYAGE_PLANET
         vec3 center = instanceMatrix[3].xyz;
         focus = 1. - step(.01,min(distance(center,origin),distance(center,destination)));
     #endif

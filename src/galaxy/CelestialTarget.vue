@@ -50,7 +50,8 @@ const box = computed( () => ( {
                 compact: caption.compact,
                 primary: body.center,
                 mono: caption.mono,
-                'paper-id': withIds && body.planet,
+                'paper-id': withIds && body.planet && !caption.title,
+                'paper-title': caption.title,
             }"
             :style="{
                 left: offset( caption.x - anchor.x ),
@@ -59,8 +60,16 @@ const box = computed( () => ( {
                 fontSize: caption.font + 'px',
             }"
         >
-            <span>{{ !atName && body.planet ? body.planet.id : caption.name }}</span>
-            <small v-if="atName && !caption.compact">
+            <span>
+                {{
+                    caption.title
+                        ? body.planet.name
+                        : !atName && body.planet
+                          ? body.planet.id
+                          : caption.name
+                }}
+            </span>
+            <small v-if="caption.title || ( atName && !caption.compact )">
                 {{ body.planet.id }} · {{ body.planet.paper.year }}
             </small>
             <small v-else-if="body.system && !caption.compact">
@@ -106,6 +115,17 @@ const box = computed( () => ( {
     opacity: 0.9;
     box-shadow: 0 0 9px var(--tint);
 }
+.celestial-target:is(.pinned, .partner) .orbit-hit::after {
+    content: '';
+    border: 2px solid var(--tint);
+    outline: 1px solid #effaffac;
+    outline-offset: 3px;
+    box-shadow: 0 0 14px var(--tint);
+    opacity: 1;
+}
+.celestial-target.partner .orbit-hit::after {
+    outline-style: dashed;
+}
 .match .orbit-hit::before {
     content: '';
     position: absolute;
@@ -122,6 +142,16 @@ const box = computed( () => ( {
     font-variant-numeric: tabular-nums;
     color: var(--tint);
 }
+.paper-title {
+    border: 1px solid color-mix(in srgb, var(--tint) 56%, transparent);
+    background: linear-gradient(105deg, #11263af7, #061423fa);
+    padding: 6px 4px;
+    border-radius: 5px;
+    color: var(--star-ink);
+}
+.pinned .paper-title {
+    border-left: 3px solid var(--tint);
+}
 .paper-id > span {
     margin-inline: 1px;
     padding-block: 2px;
@@ -133,5 +163,11 @@ const box = computed( () => ( {
 .connected .paper-id > span {
     color: #fff;
     box-shadow: inset 0 0 0 1px var(--tint);
+}
+.pinned .paper-id > span {
+    background: var(--tint);
+    color: #051427;
+    text-shadow: none;
+    box-shadow: 0 0 0 1px #071828;
 }
 </style>

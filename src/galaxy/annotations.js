@@ -343,6 +343,27 @@ function routeBadge( layout, route, type, used, measure ) {
     }
 }
 
+// A badge opens exactly one record. A label that hides a neighboring
+// line or its direction would make the two records hard to distinguish.
+export function pairBadges( layout, bodies, labels, routes, measure ) {
+    const used = [
+        ...labels,
+        ...bodies.map( ( p ) => ( { x: p.x, y: p.y, r: p.hit + 7 } ) ),
+        ...routes.filter( ( row ) => row.arrow ).map( ( row ) => ( { ...row.center, r: 14 } ) ),
+    ];
+    const buttons = [];
+    for ( const route of routes ) {
+        const nearby = routes
+            .filter( ( row ) => row !== route )
+            .flatMap( ( row ) => row.line.map( ( p ) => ( { ...p, r: 9 } ) ) );
+        const badge = routeBadge( layout, route, route.link.type, [ ...used, ...nearby ], measure );
+        if ( !badge ) continue;
+        used.push( badge );
+        buttons.push( { ...route, key: route.link.id, badge } );
+    }
+    return buttons;
+}
+
 // Each curve joins exactly two results that one record lists. A record
 // that names several results can contribute several curves. Clip the ends
 // at the building controls and omit curves to sites behind the horizon.

@@ -94,7 +94,7 @@ defineExpose( { focus, tracedRow, pinnedLink } );
                 ← Back
             </button>
             <p>
-                {{ paper.year }} · {{ paperGroupName( paper ) }}
+                {{ paper.id }} · {{ paper.year }} · {{ paperGroupName( paper ) }}
                 <template v-if="matchCount !== undefined">
                     · {{ matchCount }}
                     {{ matchCount === 1 ? 'matching result' : 'matching results' }}
@@ -183,7 +183,10 @@ defineExpose( { focus, tracedRow, pinnedLink } );
                             emit( 'open-connection', link, $event.currentTarget )
                         "
                     >
-                        <small>{{ relationDirection( link, paper.id ) }} · {{ neighbor.year }}</small>
+                        <small>
+                            {{ relationDirection( link, paper.id ) }} · {{ neighbor.id }} ·
+                            {{ neighbor.year }}
+                        </small>
                         {{ neighbor.title }}
                     </a>
                     <span class="connection-actions">

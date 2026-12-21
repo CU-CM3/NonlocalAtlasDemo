@@ -1,5 +1,11 @@
 import { relationTypes } from '../paper-relations.js';
-import { galaxyHome, galaxyHref as path, isGalaxy } from '../router/index.js';
+import {
+    galaxyHome,
+    galaxyHref as path,
+    galaxyResultHref,
+    isGalaxy,
+    mentionHref,
+} from '../router/index.js';
 import { resultTypes, signals, sourceKinds, sourceSites } from './atlas.js';
 import { examplePath, shortestPath } from './paths.js';
 import { flightPlan } from './flightPlan.js';
@@ -59,6 +65,11 @@ export function bridgePath( first, second, enabled, direction = 'all' ) {
 export function planetPath( planet, site, landed = false ) {
     const mode = landed ? 'land' : 'paper';
     return site ? path( mode, planet.id, site.section, site.claim.id ) : path( mode, planet.id );
+}
+
+export function pinPath( ids, enabled ) {
+    const filter = filterName( enabled );
+    return filter === 'all' ? path( 'pin', ...ids ) : path( 'pin', ...ids, filter );
 }
 
 export function neighborPath( planet, enabled, direction = 'all', area ) {
@@ -148,22 +159,15 @@ export function citationPath( from, to, mode, third ) {
 }
 
 export function linkedPath( origin, target ) {
-    return resultAddress( 'linked', origin?.site, target?.site );
-}
-
-function resultAddress( kind, first, second, option = 1, stop ) {
-    const address = ( site ) => [ site.claim.paperId, site.section, site.claim.id ];
-    const endpoints = [ first, second ].filter( Boolean ).flatMap( address );
-    const orbit = stop === undefined ? [] : [ 'orbit', stop + 1 ];
-    return path( kind, ...orbit, ...endpoints, ...( option === 1 ? [] : [ option ] ) );
+    return galaxyResultHref( 'linked', origin?.site, target?.site );
 }
 
 export function resultPathHref( first, second, option ) {
-    return resultAddress( 'result-path', first, second, option );
+    return galaxyResultHref( 'result-path', first, second, option );
 }
 
 export function resultOrbitHref( route, stop = 0 ) {
-    return resultAddress( 'result-path', route?.start.site, route?.end.site, route?.option, stop );
+    return galaxyResultHref( 'result-path', route?.start.site, route?.end.site, route?.option, stop );
 }
 
 export function recordHref( record ) {
@@ -175,8 +179,7 @@ export function recordHref( record ) {
 export function mentionPath( planet, pair, landed = false ) {
     const scope = landed ? [ 'mentions', 'land' ] : [ 'mentions' ];
     if ( !planet ) return path( ...scope );
-    const ends = pair ? choices( [ pair.from, pair.to ] ) : [];
-    return path( ...scope, planet.id, ...ends );
+    return pair ? mentionHref( pair.from, pair.to, landed ) : path( ...scope, planet.id );
 }
 
 // The codes on the roofs are short labels. Keep the original identifiers
@@ -191,7 +194,7 @@ export function distancePath( planet, from, to, landed = false ) {
 // The rest of the research packet stays in this tab. A bookmark can refer
 // to a result or a pair, but opening it can never add anything to a packet.
 export function savedPath( first, second ) {
-    return resultAddress( 'saved', first, second );
+    return galaxyResultHref( 'saved', first, second );
 }
 
 // Each address can select at most one result from each paper. A link permits
@@ -290,6 +293,13 @@ export function destination( atlas, hash ) {
         return unavailable;
     }
     const [ kind, id, section, claim ] = parts;
+    if ( kind === 'pin' ) {
+        const pair = atlas.planets.has( section );
+        const filters = readFilters( pair ? claim : section );
+        if ( !filters || !atlas.planets.has( id ) || id === section || parts.length > ( pair ? 4 : 3 ) )
+            return unavailable;
+        return { ...home, pinned: pair ? [ id, section ] : [ id ], filters };
+    }
     if ( kind === 'maps' ) {
         const maps = mapSelection( atlas, parts.slice( 1 ) );
         return maps ? { level: 'maps', maps } : unavailable;

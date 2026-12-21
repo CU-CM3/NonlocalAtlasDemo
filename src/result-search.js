@@ -1,13 +1,27 @@
-import { searchable } from './catalog.js';
+import { matchesAddress, resultAddress, searchable } from './catalog.js';
 import { paperResults, resultRecord } from './research-tools.js';
 import { normalizeDoi } from './discovery.js';
-import { searchHref } from './search-location.js';
-import { paperHref } from './router/index.js';
+import { connectionChoice, resultKey, searchHref } from './search-location.js';
+import { resultConnections } from './paper-relations.js';
+import { textMentions } from './galaxy/mentions.js';
+import { paperGroupName } from './paper-groups.js';
+import {
+    comparisonHref,
+    galaxyResultHref,
+    linkHref,
+    mentionHref,
+    paperHref,
+    pathReaderHref,
+} from './router/index.js';
+
+export const resultRowsKey = Symbol( 'Atlas results' );
 
 // Index the same versions and corrections that the paper page displays.
 export function indexResults( data, index ) {
     const rows = [];
+    const papers = new Map();
     for ( const paper of data.papers ) {
+        const start = rows.length;
         const external = index.checksFor( paper );
         const citation = [
             paper.id,
@@ -18,13 +32,15 @@ export function indexResults( data, index ) {
             ...paper.authors,
         ].join( ' ' );
         const page = index.resolve( paperHref( paper.id ) );
-        for ( const { section, claim, status, reviews, evidence } of paperResults( page ) ) {
+        for ( const { section, claim, code, numbering, status, reviews, evidence } of paperResults(
+            page,
+        ) ) {
             const text = [];
             function add( name, value, label = name ) {
                 if ( value ) text.push( { name, label, value, key: searchable( value ) } );
             }
             add( 'Result', claim.id, 'Result ID' );
-            add( 'Result', claim.number, 'Result number' );
+            add( 'Result', numbering.label, 'Result number' );
             add( 'Result', claim.title, 'Result title' );
             add( 'Paper', citation );
             add( 'Scope', claim.scope );
@@ -53,29 +69,88 @@ export function indexResults( data, index ) {
                 add( 'Evidence', item.scope, 'Evidence scope' );
             }
             add( 'Location', claim.locator );
-            rows.push( { paper, claim, section, status, reviews, evidence, external, text } );
+            rows.push( {
+                paper,
+                claim,
+                section,
+                code,
+                numbering,
+                status,
+                reviews,
+                evidence,
+                external,
+                text,
+            } );
+        }
+        papers.set( paper.id, rows.slice( start ) );
+    }
+    // The same source record must name a result in each paper. Store keys
+    // instead of reciprocal row references so the index stays serializable.
+    const { byResult } = resultConnections( index.links, ( id ) => papers.get( id ) );
+    for ( const [ row, { targets } ] of byResult ) {
+        row.hasPath = true;
+        row.related = rows
+            .filter( ( target ) => targets.has( target ) )
+            .map( ( target ) => ( { key: resultKey( target ), links: targets.get( target ) } ) );
+    }
+    // Index both ends of a passage for searches. Keep its original direction
+    // and the exact versions, even when the other end is outside the filter.
+    for ( const sites of papers.values() ) {
+        for ( const { from, to, ...detail } of textMentions( sites ) ) {
+            const record = { ...detail, from: resultKey( from ), to: resultKey( to ) };
+            for ( const site of [ from, to ] ) {
+                site.hasPath = true;
+                site.mentions ||= [];
+                site.mentions.push( record );
+            }
         }
     }
     return rows;
 }
 
-export function findResults( rows, { query = '', section, status, checkedOnly } ) {
+// Return a passage once, from its author, with both versions in the view.
+export function mentionsIn( rows ) {
+    const byKey = new Map( rows.map( ( row ) => [ resultKey( row ), row ] ) );
+    const mentions = [];
+    for ( const [ key, from ] of byKey ) {
+        for ( const record of from.mentions || [] ) {
+            const to = byKey.get( record.to );
+            if ( record.from === key && to ) mentions.push( { ...record, from, to } );
+        }
+    }
+    return mentions;
+}
+
+export function findResults( rows, filters ) {
+    const { query = '', area, section, status, checkedOnly } = filters;
+    const connection = connectionChoice( filters );
     const term = normalizeDoi( query );
     const doi = /^10\.\d{4,9}\/\S+$/.test( term );
-    const resultId = !doi && /^\S+@\d+$/.test( term );
-    const numbered = /^(theorem|lemma|corollary|proposition|example)\s+\d+(\.\d+)*$/.test( term );
+    const address = doi
+        ? {}
+        : resultAddress(
+              term,
+              ( id ) => rows.find( ( row ) => row.paper.id.toLowerCase() === id )?.paper.id,
+          );
+    const { paperId, code, text, label, claimId } = address;
+    // Quoting an ID such as "P1" keeps it available as a mathematical term.
+    const keywords = paperId && text ? paperId + ' ' + text : term.replace( /^"(.+)"$/, '$1' );
     const words =
-        doi || numbered || resultId
+        doi || label || claimId || code || ( paperId && !text )
             ? []
-            : [ ...new Set( searchable( term ).split( /\s+/ ).filter( Boolean ) ) ];
+            : [ ...new Set( searchable( keywords ).split( /\s+/ ).filter( Boolean ) ) ];
     const matches = [];
     for ( const row of rows ) {
+        if ( area && paperGroupName( row.paper ) !== area ) continue;
         if ( section && section !== row.section ) continue;
         if ( status && status !== row.status ) continue;
         if ( checkedOnly && !row.external.length ) continue;
+        if ( connection === 'cross' && !row.related?.length ) continue;
+        if ( connection === 'path' && !row.hasPath ) continue;
+        if ( connection === 'mention' && !row.mentions?.length ) continue;
+        if ( connection === 'none' && row.hasPath ) continue;
         if ( doi && normalizeDoi( row.paper.doi ) !== term ) continue;
-        if ( resultId && row.claim.id.toLowerCase() !== term ) continue;
-        if ( numbered && row.claim.number?.toLowerCase() !== term ) continue;
+        if ( !matchesAddress( row, address ) ) continue;
         const hits = words.map( ( word ) => row.text.find( ( field ) => field.key.includes( word ) ) );
         if ( hits.some( ( hit ) => !hit ) ) continue;
         const passages = words.length
@@ -124,7 +199,24 @@ export function countResultsByPaper( matches ) {
     return counts;
 }
 
-export function exportResults( matches, filters, base ) {
+// A result can keep its diamond when a filter hides every partner. Count
+// and export a pair only once, with both versions present in this view.
+export function resultPairs( matches ) {
+    const seen = new Map();
+    const pairs = [];
+    for ( const second of matches ) {
+        if ( !second.related?.length ) continue;
+        for ( const { key, links } of second.related ) {
+            const first = seen.get( key );
+            if ( first ) pairs.push( { first, second, links } );
+        }
+        seen.set( resultKey( second ), second );
+    }
+    return pairs;
+}
+
+export function exportResults( matches, filters, base, matrix ) {
+    const address = ( href ) => new URL( href, base ).href;
     const papers = new Map();
     const results = matches.map( ( row ) => {
         const { paper, external } = row;
@@ -132,13 +224,40 @@ export function exportResults( matches, filters, base ) {
         papers.set( id, { id, title, authors, year, doi, journal, externalChecks: external } );
         return {
             ...resultRecord( row, base ),
-            atlasUrl: new URL( resultHref( row ), base ).href,
+            atlasUrl: address( resultHref( row ) ),
         };
     } );
+    const pairs = resultPairs( matches ).map( ( { first, second, links } ) => ( {
+        results: [ first, second ].map( ( { paper, code, section, claim } ) => ( {
+            paperId: paper.id,
+            code,
+            section,
+            claimId: claim.id,
+        } ) ),
+        sourceRecords: links.map( ( { id, type, from, to } ) => ( {
+            id,
+            type,
+            from,
+            to,
+            atlasUrl: address( linkHref( id ) ),
+        } ) ),
+        comparisonUrl: address( comparisonHref( first, second ) ),
+        galaxyUrl: address( galaxyResultHref( 'linked', first, second ) ),
+        pathUrl: address( pathReaderHref( first, second ) ),
+    } ) );
     return {
         filters,
-        searchUrl: new URL( searchHref( 'results', filters ), base ).href,
-        mapUrl: new URL( searchHref( 'resultMap', filters ), base ).href,
+        resultPairs: pairs,
+        textMentions: mentionsIn( matches ).map( ( { from, to, number, quotes } ) => ( {
+            from: resultKey( from ),
+            to: resultKey( to ),
+            number,
+            quotes,
+            galaxyUrl: address( mentionHref( from, to ) ),
+            pathUrl: address( pathReaderHref( from, to ) ),
+        } ) ),
+        searchUrl: address( searchHref( 'results', filters, matrix ) ),
+        mapUrl: address( searchHref( 'resultMap', filters ) ),
         papers: [ ...papers.values() ],
         results,
     };

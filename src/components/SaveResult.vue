@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject } from 'vue';
 import { packetKey } from '../packet-selection.js';
+import { textTitle } from '../reading.js';
 
 const { row, compact } = defineProps( { row: Object, compact: Boolean } );
 const packet = inject( packetKey, null );
@@ -13,7 +14,9 @@ const saved = computed( () => packet?.has( row ) );
             type="button"
             class="save-to-packet"
             :aria-label="
-                ( saved ? 'Remove from packet' : 'Save to packet' ) + ' · ' + row.claim.title
+                ( saved ? 'Remove from packet' : 'Save to packet' ) +
+                ' · ' +
+                textTitle( row.claim.title )
             "
             :aria-pressed="saved"
             @click="packet.toggle( row )"

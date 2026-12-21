@@ -1,4 +1,12 @@
 import { resultRecord } from './research-tools.js';
+import { resultKey } from './search-location.js';
+import {
+    fullPathOption,
+    pathAddress,
+    pathBetween,
+    pathSteps,
+    readingGraph,
+} from './path-reader.js';
 
 function validId( id ) {
     return typeof id === 'string' && /^[A-Za-z0-9_.@-]+$/.test( id );
@@ -126,6 +134,55 @@ function changedFields( item, paper, row, base ) {
     return [ ...fields ];
 }
 
+// Rebuild the sequence from matched local versions. Neither the URLs nor
+// the option number in a file can select a path in the current Atlas.
+function previewPath( savedPath, rows, preview, base ) {
+    const steps = savedPath?.steps;
+    if ( !Array.isArray( steps ) || !steps.length || preview.missing.length || preview.duplicates )
+        return;
+    const sites = [ ...preview.additions, ...preview.existing ];
+    if ( steps.length !== sites.length - 1 ) return;
+    const available = new Map( sites.map( ( site ) => [ resultKey( site ), site ] ) );
+    const route = [];
+    let key = steps[ 0 ]?.from;
+    for ( const step of steps ) {
+        if ( !available.has( key ) || step?.from !== key ) return;
+        route.push( available.get( key ) );
+        available.delete( key );
+        key = step.to;
+    }
+    if ( !available.has( key ) ) return;
+    route.push( available.get( key ) );
+
+    const graph = readingGraph( rows );
+    const option = fullPathOption( graph, route );
+    if ( !option ) return;
+    const path = pathBetween( graph, route[ 0 ], route.at( -1 ), option );
+    if ( !path ) return;
+    if ( savedPath.focus !== undefined ) {
+        path.stop = route.findIndex( ( site ) => resultKey( site ) === savedPath.focus );
+        if ( path.stop < 0 ) return;
+    }
+    const changed = pathSteps( path, base ).some( ( { records }, i ) => {
+        const saved = steps[ i ].records;
+        if ( !Array.isArray( saved ) || records.length !== saved.length ) return true;
+        return records.some( ( record, j ) => {
+            const item = saved[ j ];
+            return (
+                !item ||
+                typeof item !== 'object' ||
+                Array.isArray( item ) ||
+                !equal( { ...item, atlasUrl: record.atlasUrl }, record )
+            );
+        } );
+    } );
+    return {
+        href: pathAddress( path ),
+        sequence: route.map( ( row ) => row.paper.id + ' ' + row.code ),
+        changed,
+    };
+}
+
 export function previewPacket( value, rows, saved, base ) {
     if ( !Array.isArray( value?.papers ) || !Array.isArray( value?.results ) )
         throw new Error( 'Choose a research packet or result export with papers and results.' );
@@ -160,6 +217,9 @@ export function previewPacket( value, rows, saved, base ) {
         target.push( row );
         const fields = changedFields( item, papers.get( paperId ), row, base );
         if ( fields.length ) preview.changes.push( { row, fields } );
+    }
+    if ( Object.hasOwn( value, 'path' ) ) {
+        preview.path = previewPath( value.path, rows, preview, base ) || null;
     }
     return preview;
 }

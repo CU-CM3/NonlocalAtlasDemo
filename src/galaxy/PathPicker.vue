@@ -15,9 +15,17 @@ const { atlas, view, enabled, compare } = defineProps( {
 } );
 const emit = defineEmits( [ 'visit', 'switch' ] );
 const path = view.resultPath;
-const from = ref( view.planet?.id || view.from || view.link?.from || path?.start.planet.id || '' );
+const from = ref(
+    view.pinned?.[ 0 ] ||
+        view.planet?.id ||
+        view.from ||
+        view.link?.from ||
+        path?.start.planet.id ||
+        '',
+);
 const to = ref(
-    view.to ||
+    view.pinned?.[ 1 ] ||
+        view.to ||
         view.link?.to ||
         ( path && path.start.planet !== path.end.planet ? path.end.planet.id : '' ),
 );

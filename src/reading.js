@@ -6,6 +6,19 @@ export function escapeText( value ) {
     return String( value ?? '' ).replace( /[&<>"']/g, ( character ) => entities[ character ] );
 }
 
+// Option text, tooltips and accessible names cannot contain MathML.
+// Keep unfamiliar expressions intact and leave the source title alone.
+const compactMath = new Map( [
+    [ 'L^2', 'L²' ],
+    [ 'H^1', 'H¹' ],
+    [ 'H^{-1}', 'H⁻¹' ],
+    [ '\\delta^2', 'δ²' ],
+    [ 'd_j=-d_j^*', 'dⱼ = −dⱼ*' ],
+] );
+export function textTitle( title ) {
+    return title?.replace( /\\\((.*?)\\\)/g, ( source, tex ) => compactMath.get( tex ) ?? source );
+}
+
 function updateFormulaFocus( entries ) {
     for ( const { target } of entries ) {
         const canScroll = target.clientWidth > 0 && target.scrollWidth > target.clientWidth;
@@ -31,6 +44,16 @@ if ( globalThis.customElements && !customElements.get( 'atlas-formula' ) ) {
 }
 
 const renderedFormulas = new Map();
+// MathJax already uses a styled Unicode glyph for these symbols. Remove
+// the duplicate, deprecated variant only for those single-glyph tokens.
+// Keep mathvariant="normal" on upright variables and operators.
+const encodedVariant =
+    / mathvariant="(?:script|double-struck|bold|sans-serif)"(?=[^<>]*>&#x(?:1D[4-7]|21)[\dA-F]{2};<\/m[in]>)/g;
+// Mark TeX accents explicitly for MathML readers. A generic overscript
+// (for example, a condition above an equals sign) is not an accent.
+const accentGroup =
+    /(<mrow [^>]*data-latex="\\(?:widehat|widetilde|hat|tilde|bar|vec)\b[^"]*">\s*<mover)>/g;
+const overline = /<mover(?= data-latex="\\overline\b)/g;
 const mathDelimiters = /\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$([^$\n]+)\$/g;
 
 function renderFormula( [ source, dollars, brackets, parentheses, inline ] ) {
@@ -40,7 +63,13 @@ function renderFormula( [ source, dollars, brackets, parentheses, inline ] ) {
     const display = dollars !== undefined || brackets !== undefined;
     let markup;
     try {
-        const math = texToMathML( tex, display );
+        const math = texToMathML( tex, display )
+            .replace( encodedVariant, '' )
+            .replace( accentGroup, '$1 accent="true">' )
+            .replace( overline, '<mover accent="true"' )
+            // The overline and the ordinary arrow carry legacy operator attributes.
+            .replaceAll( '<mo accent="true">&#x2015;</mo>', '<mo>&#x2015;</mo>' )
+            .replace( /<mo accent="false" (?=[^>]*data-latex="\\to")/g, '<mo ' );
         markup = `<atlas-formula class="math-${display ? 'display' : 'inline'}">${math}</atlas-formula>`;
     } catch {
         markup = `<code class="formula-fallback">${escapeText( tex )}</code>`;

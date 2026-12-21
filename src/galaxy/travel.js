@@ -53,6 +53,11 @@ export function galaxyTravel( current, target, back, fromScene = false, flight )
     const entry = { href: current, depth: 1 };
     const continued = back && { ...back, depth: back.depth + 1 };
 
+    // Pins and link filters change the overview in place. Opening a record
+    // still creates a separate visit so Back can restore the pair.
+    if ( ( level === 'pin' && ( same || !previous ) ) || ( !level && previous === 'pin' ) )
+        return { replace: true };
+
     if ( level === 'year' ) {
         if ( same && yearAreas( to ) === yearAreas( from ) ) return { replace: true };
         if ( same && continued ) return { back: continued };
@@ -118,6 +123,7 @@ export function galaxyTravel( current, target, back, fromScene = false, flight )
                 'link',
                 'linked',
                 'links',
+                'pin',
                 'path',
                 'plan',
                 'fly',

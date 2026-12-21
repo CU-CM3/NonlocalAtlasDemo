@@ -1,14 +1,18 @@
 <script setup>
-import { computed, nextTick, ref, shallowRef } from 'vue';
+import { computed, inject, nextTick, ref, shallowRef } from 'vue';
 import {
     isInteriorExperiment,
     rich,
     sourceReference,
     sourceResult,
     reviewOutcome,
+    textTitle,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
 import { confidenceLabels as labels } from '../contributions.js';
+import { matrixHref } from '../search-location.js';
+import { resultRowsKey } from '../result-search.js';
+import { pathFrom, readingGraph } from '../path-reader.js';
 import { mountExperiment } from '../experiment.js';
 import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
@@ -24,6 +28,12 @@ const assessments = results.flatMap( ( item ) => item.assessments );
 const counts = { pass: 0, fixed: 0, fail: 0, inconclusive: 0 };
 for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]++;
 const selected = shallowRef( results.find( ( item ) => item.claim.id === initialId ) );
+const catalog = inject( resultRowsKey );
+const paths = computed(
+    () =>
+        selected.value &&
+        pathFrom( readingGraph( catalog.value ), { claim: selected.value.claim, section } ),
+);
 const otherChecks = computed( () =>
     selected.value?.reviews.filter( ( review ) => review.purpose !== 'correctness' ),
 );
@@ -101,7 +111,7 @@ function mountDemo( element ) {
             <div class="matrix-row" @pointerleave="preview = null">
                 <div class="result-matrix">
                     <button
-                        v-for="( item, i ) in results"
+                        v-for="item in results"
                         :key="item.claim.id"
                         type="button"
                         class="result-cell"
@@ -115,9 +125,12 @@ function mountDemo( element ) {
                         @blur="preview = null"
                         @click="toggle( item )"
                     >
-                        {{ i + 1 }}
+                        {{ item.code }}
                         <span class="sr-only">
-                            · {{ item.claim.number }} · {{ item.claim.title }} ·
+                            <template v-if="item.numbering.caption">
+                                · {{ item.numbering.caption }}
+                            </template>
+                            · {{ textTitle( item.claim.title ) }} ·
                             {{ labels[ item.status ] }}
                         </span>
                     </button>
@@ -132,13 +145,11 @@ function mountDemo( element ) {
                 >
                     <span>
                         <small>
-                            <template v-if="results.length > 1">
-                                {{ results.indexOf( current ) + 1 }} ·
-                            </template>
+                            {{ current.claim.paperId }}
+                            {{ current.code }} ·
                             {{
-                                current.claim.extractionStatus === 'derived_example'
-                                    ? 'Atlas example'
-                                    : current.claim.number || 'Result'
+                                current.numbering.caption ||
+                                ( section === 'theory' ? 'Theoretical result' : 'Numerical work' )
                             }}
                             · {{ labels[ current.status ] }}
                         </small>
@@ -153,6 +164,8 @@ function mountDemo( element ) {
                 <template v-if="selected" :key="selected.claim.id">
                     <div class="result-actions">
                         <SaveResult :row="{ claim: selected.claim, section }" />
+                        <a :href="matrixHref( { claim: selected.claim, section } )">Result matrix</a>
+                        <a v-if="paths" :href="paths.href">Result paths ({{ paths.count }})</a>
                         <a
                             :href="
                                 galaxyHref(

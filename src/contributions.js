@@ -1,4 +1,5 @@
 import { claimSection, orderedClaims, readingReviews } from './reading.js';
+import { resultNumber } from './result-numbers.js';
 
 export const confidenceLabels = {
     unchecked: 'Unchecked',
@@ -75,6 +76,8 @@ export function contributions( data, paperId ) {
             const numerical = section === 'numerical';
             const item = {
                 claim: mixed && numerical ? { ...claim, title: claim.numericalTitle } : claim,
+                code: resultCode( section, result[ section ].length ),
+                numbering: resultNumber( claim, section ),
                 reviews: reviews.filter(
                     ( r ) =>
                         r.claimId === claim.id &&

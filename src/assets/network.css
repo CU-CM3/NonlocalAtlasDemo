@@ -402,6 +402,29 @@
     line-height: 1.5;
 }
 
+.browse-result {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    color: var(--atlas-ink);
+    background: #f0f7f4;
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.browse-result strong {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.browse-result:hover strong {
+    text-decoration: underline;
+}
+
 .paper-results details {
     margin-top: 8px;
     border-radius: 8px;
@@ -1081,9 +1104,17 @@
 }
 
 .compact-cards .network-card > header > span {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
     font-size: 32px;
     color: var(--area-ink);
     line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.map-id {
+    margin-right: 0.5em;
     font-variant-numeric: tabular-nums;
 }
 

@@ -1,51 +1,42 @@
 <script setup>
 import {
     computed,
-    defineAsyncComponent,
-    h,
     nextTick,
     onBeforeUnmount,
     onMounted,
     provide,
     reactive,
     ref,
+    shallowReactive,
     shallowRef,
     watch,
 } from 'vue';
 import {
     describeResultFilters,
     emptyFilters,
+    matrixHref,
     readSearchLocation,
     searchHref,
 } from './search-location.js';
-import { countResultsByPaper, findResults, indexResults } from './result-search.js';
+import { countResultsByPaper, findResults, indexResults, resultRowsKey } from './result-search.js';
+import { matchesAddress } from './catalog.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
+import { AtlasPage, ResearchMap, ResearchPacket, WorkflowPanel } from './async-views.js';
 import { galaxyTravel, historyWriter, requestedAddress } from './galaxy/travel.js';
 import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
-import WorkflowPanel from '@/views/WorkflowPanel.vue';
 import {
     createPageIndex,
     groupHref,
     isGalaxy,
+    isPathReader,
     linkHref,
     paperHref,
     readerHref,
     readLocatedPaper,
 } from '@/router/index.js';
 
-const AtlasPage = defineAsyncComponent( {
-    loader: () => import( '@/views/AtlasPage.vue' ),
-    loadingComponent: () => h( 'p', { class: 'atlas-loading', role: 'status' }, 'Loading page…' ),
-    errorComponent: () =>
-        h( 'p', { class: 'atlas-loading', role: 'alert' }, [
-            'The page could not load. ',
-            h( 'a', { href: './' }, 'Return to the paper map' ),
-        ] ),
-} );
-const ResearchMap = defineAsyncComponent( () => import( '@/views/ResearchMap.vue' ) );
-const ResearchPacket = defineAsyncComponent( () => import( '@/components/ResearchPacket.vue' ) );
 const { data } = defineProps( { data: { type: Object, required: true } } );
 const index = createPageIndex( data );
 const { items } = index;
@@ -54,15 +45,23 @@ const article = ref( null );
 const atlasTitle = document.title;
 const scrollRestoration = history.scrollRestoration;
 const returnPoints = {};
-let entry = 0;
+// Back can reach entries created before a reload. Keep new reader keys distinct.
+let entry = Date.now();
 const mode = ref( 'reading' );
 const searches = reactive( { results: { ...emptyFilters }, discovery: { ...emptyFilters } } );
+const matrix = shallowRef( null );
+const resultOrigin = ref( '' );
+function searchAddress( destination ) {
+    return searchHref( destination, searches[ destination ], matrix.value );
+}
 const rows = computed( () => indexResults( data, index ) );
+provide( resultRowsKey, rows );
 const matches = computed( () => findResults( rows.value, searches.results ) );
 const matchCounts = computed( () => countResultsByPaper( matches.value ) );
 const network = ref( null );
 const mapHash = ref( '' );
 const galaxyHash = ref( '' );
+const galaxyFull = ref( false );
 const visits = historyWriter();
 provide( requestedAddress, () => visits.pending() ?? galaxyHash.value );
 const planetVisit = shallowRef( null );
@@ -72,23 +71,47 @@ function setGalaxyTitle( title ) {
     if ( !page.value && galaxyHash.value ) document.title = title + ' · ' + atlasTitle;
 }
 const mappedResults = computed( () => readSearchLocation( mapHash.value )?.mode === 'resultMap' );
-const resultMemory = shallowRef( {} );
+function lookupResults( address ) {
+    const list = mappedResults.value ? matches.value : rows.value;
+    const scope = mappedResults.value ? searches.results : emptyFilters;
+    return list
+        .filter( ( row ) => matchesAddress( row, address ) )
+        .map( ( result ) => ( { result, href: matrixHref( result, scope ) } ) );
+}
+// Opening a result map must not overwrite the subgraph or camera on the
+// paper map. Use the same scope for its counts and trips into Galaxy.
+const memory = shallowReactive( {} );
+const resultMemory = shallowRef( shallowReactive( {} ) );
+const mapMemory = computed( () => ( mappedResults.value ? resultMemory.value : memory ) );
+function resultTitle() {
+    return ( matrix.value ? 'Result matrix' : 'Find results' ) + ' · ' + atlasTitle;
+}
 watch(
-    () => searchHref( mode.value, searches[ mode.value ] ),
+    () => searchAddress( mode.value ),
     ( href ) => {
-        if (
-            href &&
-            !page.value &&
-            readSearchLocation( location.hash )?.mode === mode.value &&
-            href !== location.hash
-        )
-            history.replaceState( history.state, '', href );
+        if ( !href || page.value || readSearchLocation( location.hash )?.mode !== mode.value ) return;
+        if ( mode.value === 'results' ) document.title = resultTitle();
+        // A held arrow key can change the selection faster than WebKit
+        // permits history writes. Keep the latest address in the same entry.
+        visits.cancel();
+        if ( href !== location.hash )
+            visits.write( 1, () => history.replaceState( history.state, '', href ), href );
     },
 );
+function changePath( href ) {
+    if ( page.value?.kind !== 'paths' || !isPathReader( href ) ) return;
+    page.value = { ...page.value, hash: href };
+    visits.write( 1, () => history.replaceState( history.state, '', href ), href );
+}
+function finishSelection() {
+    const href = visits.pending();
+    const selected = page.value?.kind === 'paths' ? page.value.hash : searchAddress( mode.value );
+    if ( href && href === selected && visits.cancel() ) history.replaceState( history.state, '', href );
+}
 const visited = reactive( new Set() );
 const finder = ref( null );
 const secondary = ref( true );
-const visiblePapers = shallowRef( data.papers );
+const visiblePapers = computed( () => mapMemory.value.visible ?? data.papers );
 const visibleMatches = computed( () =>
     visiblePapers.value.map( ( paper ) => matchCounts.value.get( paper.id ) ).filter( Boolean ),
 );
@@ -101,7 +124,6 @@ const browseButton = ref( null );
 const browsing = ref( false );
 const discovery = ref( null );
 const main = ref( null );
-const memory = {};
 const packet = createPacketSelection( rows, 'nonlocal-atlas:packet:' + location.pathname );
 const packetDialog = ref( null );
 const packetView = shallowRef( null );
@@ -109,6 +131,9 @@ let packetTrigger;
 provide( packetKey, { ...packet, show: showPacket } );
 
 async function showPacket( trigger, preview = null ) {
+    // WebKit can open a dialog from a tap without focusing the button.
+    // Give the native dialog the correct element to restore on close.
+    trigger.focus( { preventScroll: true } );
     packetTrigger = trigger;
     packetView.value = { preview };
     await nextTick();
@@ -128,7 +153,7 @@ async function removeFromPacket( row ) {
     packetDialog.value.close();
     await nextTick();
     if ( save ) save.focus();
-    else if ( packetTrigger?.isConnected && packetTrigger.closest( '.paper-galaxy' ) )
+    else if ( packetTrigger?.isConnected && packetTrigger.closest( '.paper-galaxy, .path-reader' ) )
         packetTrigger.focus();
     else finder.value?.focusSearch();
 }
@@ -137,7 +162,8 @@ function packetClosed() {
     if ( !packetDialog.value?.open ) packetView.value = null;
 }
 
-async function openHelp( showPapers = false ) {
+async function openHelp( showPapers = false, trigger ) {
+    trigger?.focus( { preventScroll: true } );
     browsing.value = showPapers;
     await nextTick();
     help.value.showModal();
@@ -148,14 +174,25 @@ async function openHelp( showPapers = false ) {
 
 function helpShortcut( event ) {
     if ( page.value || galaxyHash.value ) return;
-    if ( event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey ) return;
+    const browse =
+        event.key === '/' &&
+        ( mode.value === 'results' || ( mode.value === 'reading' && data.papers.length ) );
+    if (
+        ( !browse && event.key !== '?' ) ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.isComposing
+    )
+        return;
     if (
         event.target.closest( 'input, textarea, select, [contenteditable="true"]' ) ||
         document.querySelector( 'dialog[open]' )
     )
         return;
     event.preventDefault();
-    openHelp();
+    if ( browse && mode.value === 'results' ) return finder.value.focusSearch();
+    openHelp( !!browse );
 }
 
 // During a rapid sequence, Escape cancels the last uncommitted visit
@@ -163,6 +200,7 @@ function helpShortcut( event ) {
 function cancelVisit( event ) {
     if (
         event.key === 'Escape' &&
+        galaxyHash.value &&
         !event.repeat &&
         !event.isComposing &&
         !event.target.closest?.( 'input, select, dialog' ) &&
@@ -183,21 +221,27 @@ async function showMode( destination, restoreOpener = false ) {
         : mappedResults.value
           ? 'Results on the map · ' + atlasTitle
           : searches[ destination ]
-            ? ( destination === 'results' ? 'Find results' : 'Paper search' ) + ' · ' + atlasTitle
+            ? destination === 'results'
+                ? resultTitle()
+                : 'Paper search · ' + atlasTitle
             : atlasTitle;
     const point = returnPoints[ destination ];
     if ( restoreOpener && point?.trigger?.isConnected && point.hash === location.hash ) {
         window.scrollTo( 0, point.y );
         point.trigger.focus( { preventScroll: true } );
+        // Search results can wrap onto more lines while the reader is away.
+        if ( destination === 'results' )
+            point.trigger.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
         return;
     }
     main.value.focus( { preventScroll: true } );
     window.scrollTo( 0, 0 );
     if ( destination === 'discovery' ) discovery.value.focusSearch();
-    if ( destination === 'results' ) finder.value.focusSearch();
+    if ( destination === 'results' ) finder.value.focusView();
 }
 
 function navigate( destination ) {
+    finishSelection();
     if ( destination === 'results' && mappedResults.value && history.state?.fromResults )
         return history.back();
     if ( planetVisit.value && destination !== mode.value ) {
@@ -210,8 +254,8 @@ function navigate( destination ) {
     ) {
         if ( !mapHash.value && !searches[ mode.value ] )
             history.replaceState( { mode: mode.value }, '', location.pathname + location.search );
-        const href =
-            searchHref( destination, searches[ destination ] ) || location.pathname + location.search;
+        const href = searchAddress( destination ) || location.pathname + location.search;
+        resultOrigin.value = '';
         history.pushState( { mode: destination }, '', href );
         mapHash.value = '';
     }
@@ -305,9 +349,28 @@ function visitGalaxy(
 }
 
 function openPage( href, trigger = document.activeElement ) {
+    finishSelection();
     if ( href === location.hash && page.value ) return;
+    if ( readSearchLocation( href )?.mode === 'results' ) {
+        const origin = page.value
+            ? page.value.kind === 'paths'
+                ? 'Result paths'
+                : 'Paper'
+            : galaxyHash.value
+              ? 'Galaxy'
+              : mode.value === 'results'
+                ? 'Previous search'
+                : 'Paper map';
+        if ( page.value && !history.state?.origin )
+            history.replaceState( { ...history.state, origin: mode.value }, '' );
+        history.pushState( { mode: 'results', resultOrigin: origin }, '', href );
+        followLocation( { openSearch: true } );
+        return;
+    }
     if ( isGalaxy( href ) ) {
-        if ( href === page.value?.galaxyOrigin && history.state?.depth ) return returnToMap();
+        if ( !page.value && mode.value === 'results' ) {
+            returnPoints.results = { trigger, y: window.scrollY, hash: location.hash };
+        }
         // A reader can follow references beyond their selected subgraph. Expand only the
         // galaxy for that trip, so both original maps retain the user's selection.
         const members = page.value?.paper
@@ -317,7 +380,19 @@ function openPage( href, trigger = document.activeElement ) {
               : page.value?.endpoints || data.papers;
         const visible = new Set( visiblePapers.value.map( ( paper ) => paper.id ) );
         const fullGalaxy = members.some( ( paper ) => !visible.has( paper.id ) );
-        history.pushState( { mode: 'reading', baseMap: mapHash.value, fullGalaxy }, '', href );
+        // The same result-path address can name different intermediate
+        // results in a subgraph and in the complete Atlas.
+        const samePathScope =
+            page.value?.kind !== 'paths' || !fullGalaxy || history.state?.fullGalaxy;
+        if ( href === page.value?.galaxyOrigin && history.state?.depth && samePathScope )
+            return returnToMap();
+        const state = { mode: 'reading', baseMap: mapHash.value, fullGalaxy };
+        if (
+            page.value?.kind === 'paths' ||
+            ( !page.value && mode.value === 'results' && matrix.value )
+        )
+            state.galaxyReturn = { href: location.hash, depth: 1, direct: true };
+        history.pushState( state, '', href );
         followLocation();
         return;
     }
@@ -339,6 +414,7 @@ function openPage( href, trigger = document.activeElement ) {
             depth: depth == null ? null : depth + 1,
             origin: mode.value,
             galaxyOrigin: page.value ? page.value.galaxyOrigin : galaxyHash.value,
+            fullGalaxy: page.value ? history.state?.fullGalaxy : galaxyFull.value,
             sourceMap: page.value
                 ? page.value.sourceMap
                 : mappedResults.value
@@ -353,7 +429,7 @@ function openPage( href, trigger = document.activeElement ) {
     followLocation();
 }
 
-async function followLocation() {
+async function followLocation( { openSearch = false } = {} ) {
     visits.cancel();
     if ( packetDialog.value?.open ) packetDialog.value.close();
     const galaxy = isGalaxy( location.hash );
@@ -378,23 +454,27 @@ async function followLocation() {
     if ( help.value.open ) help.value.close();
     article.value?.remember?.();
     if ( record ) {
+        // A pasted link also needs its own position in the cached reader.
+        if ( [ 'reader', 'paths' ].includes( record.kind ) && history.state?.entry == null )
+            history.replaceState( { ...history.state, entry: ++entry }, '' );
         if ( history.state?.origin ) mode.value = history.state.origin;
-        else if ( record.kind === 'comparison' ) mode.value = 'results';
+        else if ( record.kind === 'comparison' || record.kind === 'paths' ) mode.value = 'results';
         // Keep the search in browser history. A copied paper link stays independent of the search.
         const sourceMap = history.state?.sourceMap;
         const source = sourceMap && readSearchLocation( sourceMap );
         if ( record.paper && !record.claimId && source?.mode === 'resultMap' ) {
-            const paperRows = rows.value.filter( ( row ) => row.paper.id === record.paper.id );
-            record.mapMatches = findResults( paperRows, source.filters );
+            record.mapMatches = findResults( rows.value, source.filters ).filter(
+                ( row ) => row.paper.id === record.paper.id,
+            );
             record.mapFilters = describeResultFilters( source.filters );
         }
         page.value = {
             ...record,
             sourceMap,
             galaxyOrigin: history.state?.galaxyOrigin,
-            // A scroll changes the reader bookmark, but it is still the same history entry.
+            // The reader and the path controls update a bookmark in place.
             key:
-                ( record.kind === 'reader' ? '#reader' : location.hash ) +
+                ( [ 'reader', 'paths' ].includes( record.kind ) ? '#' + record.kind : location.hash ) +
                 ':' +
                 ( history.state?.entry ?? 0 ),
             previous: history.state?.previous,
@@ -404,20 +484,37 @@ async function followLocation() {
     }
     page.value = null;
     planetVisit.value = typeof origin?.href === 'string' && isGalaxy( origin.href ) ? origin : null;
-    const withinGalaxy = galaxy && galaxyHash.value && !returning;
+    const leavingGalaxy = !galaxy && !!galaxyHash.value;
+    const full = !!( galaxy && history.state?.fullGalaxy );
+    const withinGalaxy = galaxy && galaxyHash.value && !returning && full === galaxyFull.value;
     galaxyHash.value = galaxy ? location.hash : '';
+    galaxyFull.value = full;
     if ( withinGalaxy && base === mapHash.value ) return;
     const previousMap = mapHash.value;
     mapHash.value = resultMap || located ? base : '';
-    if ( resultMap && previousMap !== base ) resultMemory.value = {};
+    if ( resultMap && resultMemory.value.hash !== base )
+        resultMemory.value = shallowReactive( { hash: base } );
     if ( located && items.get( located ).tier !== 'core' ) secondary.value = true;
-    if ( search ) Object.assign( searches[ resultMap ? 'results' : search.mode ], search.filters );
+    if ( search ) {
+        const filters = searches[ resultMap ? 'results' : search.mode ];
+        Object.assign( filters, search.filters );
+        if ( !search.filters.area ) delete filters.area;
+        if ( !search.filters.linkedOnly ) delete filters.linkedOnly;
+        if ( !search.filters.connection ) delete filters.connection;
+    }
+    if ( search?.mode === 'results' ) {
+        matrix.value = search.matrix || null;
+        resultOrigin.value = history.state?.resultOrigin || '';
+    }
     const destination =
         galaxy || mapHash.value
             ? 'reading'
             : search?.mode || history.state?.mode || ( returning ? mode.value : 'reading' );
     const resume = returning && destination === mode.value && previousMap === mapHash.value;
-    await showMode( destination, resume || ( !!previousMap && destination === 'results' ) );
+    await showMode(
+        destination,
+        !openSearch && ( resume || ( ( !!previousMap || leavingGalaxy ) && destination === 'results' ) ),
+    );
     if ( planetVisit.value && !returning && !page.value && !galaxyHash.value )
         return network.value?.locateFromGalaxy( planetVisit.value );
     if ( located && !galaxy && !resume && !page.value && mapHash.value === location.hash )
@@ -425,11 +522,16 @@ async function followLocation() {
 }
 
 function returnToMap() {
+    finishSelection();
     if ( history.state?.depth ) return history.go( -history.state.depth );
-    const href =
-        searchHref( mode.value, searches[ mode.value ] ) || location.pathname + location.search;
+    const href = searchAddress( mode.value ) || location.pathname + location.search;
     history.replaceState( { mode: mode.value }, '', href );
     followLocation();
+}
+
+function leaveSearch() {
+    if ( mode.value === 'results' && resultOrigin.value ) history.back();
+    else navigate( 'reading' );
 }
 
 onMounted( () => {
@@ -464,6 +566,7 @@ onBeforeUnmount( () => {
             :page="page"
             :data="data"
             :index="index"
+            @replace-path="changePath"
             @open="openPage"
             @return="returnToMap"
         />
@@ -512,12 +615,15 @@ onBeforeUnmount( () => {
             v-if="mode === 'reading' && data.papers.length"
             ref="browseButton"
             class="browse-groups"
+            aria-keyshortcuts="/"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
             :title="
-                mappedResults ? 'Browse papers with matching results' : 'Browse map papers by group'
+                mappedResults
+                    ? 'Browse papers with matching results (/)'
+                    : 'Browse map papers by group (/)'
             "
-            @click="openHelp( true )"
+            @click="openHelp( true, $event.currentTarget )"
         >
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
@@ -558,14 +664,14 @@ onBeforeUnmount( () => {
             id="back-to-map"
             data-mode="reading"
             :hidden="mode === 'reading'"
-            @click="navigate( 'reading' )"
+            @click="leaveSearch"
         >
-            ← Paper map
+            ← {{ mode === 'results' && resultOrigin ? resultOrigin : 'Paper map' }}
         </button>
         <button
             type="button"
             id="help-trigger"
-            @click="openHelp()"
+            @click="openHelp( false, $event.currentTarget )"
             aria-label="Help"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
@@ -637,38 +743,34 @@ onBeforeUnmount( () => {
             <section v-if="mode === 'results'" class="results-guide">
                 <h3>Find results</h3>
                 <p>
-                    Search statements, assumptions, reviews, corrections, and evidence across all
-                    papers on the map. Each result must match every search term. Expand a match to
-                    see which passages contain each term.
+                    Try N3 for a paper, N3 T4 for one result, or #T4 across papers. Put an ID in
+                    quotes to search the text. Expand a match to see each term in context.
                 </p>
                 <p>
-                    Atlas confidence applies to the result version. External checks apply to the
-                    paper.
+                    Matrix groups results by area and paper. T means theory. N means numerical work.
+                    Use the arrow keys to select a result. Show on map highlights matching papers.
+                </p>
+                <h3>Follow connections</h3>
+                <p>
+                    Use the Connection filter. A blue border marks a text mention in the same paper.
+                    A diamond marks a cross-paper link. Select the result to see its partners in
+                    amber.
                 </p>
                 <p>
-                    Select a result to read the source and prepare an agent task. Export results
-                    saves all matches as JSON.
+                    Open Result paths to find the shortest routes across the full Atlas. Read the
+                    source for each step or select Galaxy to see the planets. Each assessment
+                    applies to one result version. External checks apply to the paper.
+                </p>
+                <h3>Compare and save</h3>
+                <p>
+                    Select Compare on two results. You can search between selections. Export results
+                    saves all matches as JSON. It includes links and passages when both results
+                    match.
                 </p>
                 <p>
-                    Select Show on map to highlight every paper with a matching result. Select the
-                    paper count to locate a match. Open a highlighted paper to see its matching
-                    results and their sources.
-                </p>
-                <p>
-                    Select Compare on two results to read them side by side. You can change the
-                    search between selections. The comparison link includes both result versions.
-                </p>
-                <p>
-                    Use Save to packet for one result. Use Select for packet to choose from all
-                    matches. Select Papers only to work with one checkbox per paper.
-                </p>
-                <p>
-                    Open Research packet to copy a synthesis prompt, download evidence as JSON, or
-                    download the bibliography as BibTeX. Each publication appears once.
-                </p>
-                <p>
-                    Select Open packet to review a saved packet or a results export. The Atlas
-                    checks the versions in your browser. You choose which results to add.
+                    Save one result with Save to packet. Use Select for packet to choose several.
+                    Open the packet to import a path or results, copy a research prompt, or download
+                    evidence and BibTeX references.
                 </p>
             </section>
             <section id="discovery-guide" :hidden="mode !== 'discovery'">
@@ -771,15 +873,18 @@ onBeforeUnmount( () => {
                     :browsing="browsing"
                     :checks-for="index.checksFor"
                     :galaxy-hash="galaxyHash"
+                    :full-galaxy="galaxyFull"
                     :planet-visit="planetVisit"
                     @galaxy-title="setGalaxyTitle"
                     :galaxy-matches="galaxyHash && mappedResults ? matches : undefined"
                     :secondary="mappedResults || secondary"
                     :match-counts="mappedResults ? matchCounts : undefined"
-                    :memory="mappedResults ? resultMemory : memory"
+                    :lookup-results="lookupResults"
+                    :memory="mapMemory"
                     @open-paper="openRecord"
                     @visit-galaxy="visitGalaxy"
                     @open-page="openFromGalaxy"
+                    @show-result="openPage"
                     @open-connection="( link, trigger ) => openPage( linkHref( link.id ), trigger )"
                     @open-group="
                         ( bundle, enabled, trigger ) =>
@@ -790,7 +895,7 @@ onBeforeUnmount( () => {
                     "
                     @set-scope="setScope"
                     @browse-papers="openHelp( true )"
-                    @visible-papers="visiblePapers = $event"
+                    @visible-papers="mapMemory.visible = $event"
                 />
                 <p v-else-if="!data.papers.length" class="atlas-loading" role="status">
                     This atlas has no public papers.
@@ -808,7 +913,9 @@ onBeforeUnmount( () => {
                 v-show="mode === 'results'"
                 ref="finder"
                 v-model:filters="searches.results"
+                v-model:matrix="matrix"
                 :data="data"
+                :index="index"
                 :rows="rows"
                 :matches="matches"
                 :papers="matchCounts.size"

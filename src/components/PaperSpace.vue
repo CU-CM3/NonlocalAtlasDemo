@@ -952,11 +952,13 @@ watch(
             role="tooltip"
         >
             <strong v-if="previewHeight < 80">
-                {{ previewPaper.year }} · {{ previewPaper.mapLabel || previewPaper.shortTitle }}
+                {{ previewPaper.id }} · {{ previewPaper.year }} ·
+                {{ previewPaper.mapLabel || previewPaper.shortTitle }}
             </strong>
             <template v-else>
                 <span class="preview-meta">
-                    {{ previewPaper.year }} · {{ paperGroupName( previewPaper ) }}
+                    {{ previewPaper.id }} · {{ previewPaper.year }} ·
+                    {{ paperGroupName( previewPaper ) }}
                     <template v-if="matchCounts">· {{ matchLabel( previewPaper.id ) }}</template>
                 </span>
                 <strong>{{ compactPreview ? previewPaper.shortTitle : previewPaper.title }}</strong>

@@ -139,6 +139,45 @@ export function groupConnections( connections ) {
     return pairs;
 }
 
+// Source IDs include the version. A general citation has no result IDs.
+export function namedResults( link, paperId, rows = [] ) {
+    const ids = new Set(
+        link.sources
+            ?.filter( ( source ) => source.paperId === paperId )
+            .flatMap( ( source ) => source.claimIds || [] ),
+    );
+    return rows.filter( ( row ) => ids.has( row.claim.id ) );
+}
+
+// Membership in the same source record is symmetric, even if the paper
+// link has a direction. Never join evidence from two different records.
+export function resultConnections( links, rowsFor ) {
+    const records = [];
+    const byResult = new Map();
+    function add( link, from, to ) {
+        for ( const row of from ) {
+            if ( !byResult.has( row ) ) byResult.set( row, { links: [], targets: new Map() } );
+            const item = byResult.get( row );
+            item.links.push( link );
+            for ( const other of to ) {
+                if ( !item.targets.has( other ) ) item.targets.set( other, [] );
+                item.targets.get( other ).push( link );
+            }
+        }
+    }
+    for ( const link of links ) {
+        if ( link.from === link.to || !link.sources?.some( ( source ) => source.claimIds?.length ) )
+            continue;
+        const a = namedResults( link, link.from, rowsFor( link.from ) );
+        const b = namedResults( link, link.to, rowsFor( link.to ) );
+        if ( !a.length || !b.length ) continue;
+        records.push( link );
+        add( link, a, b );
+        add( link, b, a );
+    }
+    return { records, byResult };
+}
+
 export function visibleConnections( connections, primary, enabled, focus = null ) {
     const visible = [];
     for ( const group of groupConnections( connections ).values() ) {

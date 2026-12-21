@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue';
-const { href } = defineProps( { href: String } );
+const { href, subject = 'search' } = defineProps( { href: String, subject: String } );
+const label = subject[ 0 ].toUpperCase() + subject.slice( 1 ) + ' link';
 const message = ref( '' );
 const manual = ref( null );
 const field = ref( null );
@@ -19,11 +20,11 @@ async function copy() {
         await navigator.clipboard.writeText( url );
         if ( original !== href ) return;
         manual.value = null;
-        message.value = 'Search link copied.';
+        message.value = label + ' copied.';
     } catch {
         if ( original !== href ) return;
         manual.value = url;
-        message.value = 'Copy the selected search link.';
+        message.value = 'Copy the selected ' + subject + ' link.';
         await nextTick();
         field.value?.focus();
         field.value?.select();
@@ -33,9 +34,9 @@ async function copy() {
 
 <template>
     <div class="search-link">
-        <button type="button" @click="copy">Copy search link</button>
+        <button type="button" @click="copy">Copy {{ subject }} link</button>
         <small role="status">{{ message }}</small>
-        <input v-if="manual" ref="field" aria-label="Search link" readonly :value="manual" />
+        <input v-if="manual" ref="field" :aria-label="label" readonly :value="manual" />
     </div>
 </template>
 

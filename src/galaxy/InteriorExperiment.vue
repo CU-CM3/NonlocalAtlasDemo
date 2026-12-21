@@ -2,16 +2,23 @@
 import { computed, ref, useId } from 'vue';
 import { pointCounts } from '../experiment.js';
 import { downloadJson } from '../download.js';
+import { rich } from '../reading.js';
 import { errorScale, plotErrors, runInterior } from './interior.js';
 import MapIcon from './MapIcon.vue';
 
-const { site } = defineProps( { site: Object } );
+const { site, inline } = defineProps( { site: Object, inline: Boolean } );
 const m = ref( 8 );
 const run = computed( () => runInterior( site, m.value ) );
 const chart = computed( () => plotErrors( run.value ) );
 const step = ref( run.value.corrected.length - 1 );
 const radii = useId();
 const methods = { corrected: 'Corrected', uncorrected: 'Uncorrected' };
+const instructions = rich(
+    String.raw`Compare two midpoint rules at $x=1/2$. Each step halves the interaction radius $\delta$. Select a radius to compare the errors.`,
+);
+const model = rich(
+    String.raw`The test uses $u(x)=\sin(\pi x)$. It compares the operator with $-u''(1/2)=\pi^2$. The kernel is constant inside the radius.`,
+);
 const selected = computed( () => run.value.corrected[ step.value ] );
 const factor = computed( () =>
     ( run.value.uncorrected[ step.value ].error / selected.value.error ).toPrecision( 4 ),
@@ -22,25 +29,19 @@ function download() {
 </script>
 
 <template>
-    <div class="interior-test" tabindex="0">
+    <div class="interior-test" :class="{ inline }" :tabindex="inline ? undefined : 0">
         <div class="experiment-controls">
             <span class="section-tag">
                 {{ site.claim.paperId }} · {{ site.code }} · v{{ site.claim.version }}
             </span>
             <label>
                 Points per side
-                <select v-model="m" autofocus>
+                <select v-model="m" :autofocus="!inline">
                     <option v-for="n in pointCounts" :key="n" :value="n">{{ n }}</option>
                 </select>
             </label>
         </div>
-        <p>
-            Compare two midpoint rules at
-            <i>x</i>
-            = ½. Each step halves the interaction radius
-            <i>δ</i>
-            . Select a radius to compare the errors.
-        </p>
+        <p v-html="instructions"></p>
         <div class="chart-heading">
             <strong>Absolute error</strong>
             <span>Logarithmic scale</span>
@@ -115,17 +116,7 @@ function download() {
         </p>
         <details>
             <summary>Calculation and scope</summary>
-            <p>
-                The test uses
-                <i>u</i>
-                (
-                <i>x</i>
-                ) = sin(π
-                <i>x</i>
-                ). It compares the operator with −
-                <i>u</i>
-                ″(½) = π². The kernel is constant inside the radius.
-            </p>
+            <p v-html="model"></p>
             <p>
                 The correction divides the midpoint sum by its discrete second moment. The order is
                 log₂(previous error / current error). The first radius has no previous error.
@@ -186,6 +177,7 @@ summary {
 }
 .error-graph {
     display: flex;
+    white-space: nowrap;
     height: clamp(132px, 23dvh, 204px);
     position: relative;
     margin: 17px 0 40px var(--axis);
@@ -311,6 +303,54 @@ summary {
 }
 button.action {
     width: 100%;
+}
+.interior-test.inline {
+    --star-ink: #1c312b;
+    --star-accent: var(--green);
+    --star-muted: var(--muted);
+    --star-edge: var(--line);
+    --star-mono: ui-monospace, monospace;
+    --focus: #184872;
+    --adjusted: #075d87;
+    --raw: #9b500d;
+    --axis: 48px;
+    --tick: 11px;
+    overflow: visible;
+    padding: 12px 0 4px;
+    color: var(--star-ink);
+}
+.inline .section-tag {
+    font: 600 12px var(--star-mono);
+    color: var(--green);
+}
+.inline select {
+    font-size: 16px;
+    border-color: #b4c7bc;
+    background: white;
+}
+.inline .error-graph,
+.inline .dot.uncorrected {
+    background: white;
+}
+.inline .error-graph label:is(:hover, .chosen) {
+    background: #20644714;
+}
+.inline .dot.corrected {
+    box-shadow: none;
+}
+.inline .subtle {
+    color: var(--muted);
+    font-size: 13px;
+}
+.inline .action {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    padding: 8px 4px;
+    min-height: 40px;
+    font-size: 14px;
 }
 @media (max-width: 425px) {
     .interior-test {

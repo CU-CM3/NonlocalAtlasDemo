@@ -5,7 +5,7 @@ import { rich } from '../reading.js';
 import { resultHref } from '../result-search.js';
 
 const { preview } = defineProps( { preview: Object } );
-const emit = defineEmits( [ 'add', 'cancel' ] );
+const emit = defineEmits( [ 'add', 'cancel', 'open' ] );
 const heading = ref( null );
 const { additions, existing, missing = [], duplicates = 0, changes = [] } = preview;
 const differences = new Map( changes.map( ( { row, fields } ) => [ resultHref( row ), fields.join( ', ' ) ] ) );
@@ -43,6 +43,29 @@ onMounted( () => heading.value.focus() );
             {{ preview.search ? 'Select search results' : 'Review import' }}
         </h3>
         <p class="filename">{{ preview.search || preview.name }}</p>
+        <div v-if="preview.path" class="saved-path">
+            <strong>Result path</strong>
+            <p>
+                <template v-for="( title, i ) in preview.path.sequence" :key="title">
+                    <span v-if="i" aria-hidden="true">→</span>
+                    <span class="path-stop">{{ title }}</span>
+                </template>
+            </p>
+            <p v-if="preview.path.changed" class="warning">
+                Some source records differ from the file. The path shows the current Atlas records.
+            </p>
+            <a
+                :href="preview.path.href"
+                @click.left.exact.prevent="emit( 'open', preview.path.href )"
+            >
+                Open result path
+            </a>
+            <small>This opens the path without adding results to your packet.</small>
+        </div>
+        <p v-else-if="preview.path === null" class="warning">
+            The Atlas could not match this sequence to a current shortest path. You can still review
+            individual results.
+        </p>
         <p v-if="additions.length">
             <template v-if="preview.search">
                 {{
@@ -135,6 +158,8 @@ onMounted( () => heading.value.focus() );
                                 />
                                 <span>
                                     <small>
+                                        <b>{{ row.paper.id }} {{ row.code }}</b>
+                                        ·
                                         <template v-if="choices.length === 1">
                                             {{ row.paper.shortTitle }} ·
                                         </template>
@@ -202,6 +227,24 @@ small,
 }
 .filename {
     margin-top: 0;
+}
+.saved-path {
+    padding: 12px 14px;
+    margin-block: 10px;
+    border: 1px solid #c5d8ce;
+    border-radius: 7px;
+    background: #f5faf7;
+    color: var(--green);
+}
+.saved-path a {
+    display: inline-block;
+    font-weight: 600;
+    padding: 5px 0;
+}
+.path-stop {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: ui-monospace, monospace;
 }
 .warning {
     padding: 9px 12px;

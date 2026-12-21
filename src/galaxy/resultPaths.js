@@ -9,14 +9,24 @@ export const recordKey = ( step, i ) => 'record-' + step + '-' + i;
 // two separate passages that point in opposite directions.
 const graphs = new WeakMap();
 export function resultGraph( atlas ) {
-    if ( graphs.has( atlas ) ) return graphs.get( atlas );
+    if ( !graphs.has( atlas ) ) {
+        const planets = atlas.systems.flatMap( ( area ) => area.planets );
+        graphs.set( atlas, buildResultGraph( planets, atlas.network.records ) );
+    }
+    return graphs.get( atlas );
+}
+
+// Both views use the same graph. The reader supplies the versioned results
+// for each paper without constructing any planet surfaces or camera data.
+export function buildResultGraph( planets, links ) {
+    const byPaper = new Map( planets.map( ( planet ) => [ planet.id, planet ] ) );
     const bySite = new Map();
     const records = [];
     function key( planet, site ) {
         if ( !bySite.has( site ) ) bySite.set( site, { planet, site, key: planet.id + '/' + site.code } );
         return bySite.get( site ).key;
     }
-    for ( const planet of atlas.mentionPlanets ) {
+    for ( const planet of planets ) {
         for ( const mention of planet.mentions ) {
             const from = key( planet, mention.from );
             const to = key( planet, mention.to );
@@ -25,19 +35,18 @@ export function resultGraph( atlas ) {
     }
     // Only use a cross-paper step if the same record names both results.
     // A citation, a shared topic or matching status alone cannot add a step.
-    for ( const link of atlas.network.records ) {
-        const a = atlas.planets.get( link.from ),
-            b = atlas.planets.get( link.to );
+    for ( const link of links ) {
+        const a = byPaper.get( link.from ),
+            b = byPaper.get( link.to );
+        if ( !a || !b || a === b ) continue;
         const left = sourceSites( a, link ),
             right = sourceSites( b, link );
         for ( const start of left )
             for ( const end of right )
                 records.push( { from: key( a, start ), to: key( b, end ), link, sites: [ start, end ] } );
     }
-    const rows = atlas.systems.flatMap( ( s ) =>
-        s.planets.flatMap( ( planet ) =>
-            planet.sites.filter( ( site ) => bySite.has( site ) ).map( ( site ) => bySite.get( site ) ),
-        ),
+    const rows = planets.flatMap( ( planet ) =>
+        planet.sites.filter( ( site ) => bySite.has( site ) ).map( ( site ) => bySite.get( site ) ),
     );
     const byKey = new Map( rows.map( ( row ) => [ row.key, row ] ) );
     const graph = adjacency( records, () => false );
@@ -50,9 +59,7 @@ export function resultGraph( atlas ) {
         rows.find( ( row ) => row.site.claim.extractionStatus === 'derived_example' ) ||
         rows.find( ( row ) => row.site.section === 'numerical' ) ||
         rows[ 0 ];
-    const index = { rows, byKey, bySite, records, reach, first };
-    graphs.set( atlas, index );
-    return index;
+    return { rows, byKey, bySite, records, reach, first, neighbors: graph };
 }
 
 // Open a numerical example on another planet when the map has one.
@@ -92,6 +99,20 @@ export function resultPathFor( index, start = index.first, end, option = 1 ) {
         records: leg.links,
     } ) );
     return { start, end, nodes, steps, destinations, count, option };
+}
+
+// When two paths share the current result, show the nearest place they
+// differ. Otherwise an observer in orbit could switch paths and see no change.
+export function alternateStop( index, path, stop ) {
+    if ( !path.nodes[ stop ] || path.count < 2 ) return;
+    const next = resultPathFor( index, path.start, path.end, ( path.option % path.count ) + 1 );
+    if ( !next ) return;
+    let position;
+    for ( const [ i, row ] of next.nodes.entries() ) {
+        if ( row === path.nodes[ i ] ) continue;
+        if ( position === undefined || Math.abs( i - stop ) < Math.abs( position - stop ) ) position = i;
+    }
+    if ( position !== undefined ) return { path: next, stop: position, row: next.nodes[ position ] };
 }
 
 // A measurement always has two specific endpoints. Never substitute a

@@ -640,7 +640,7 @@ export function mountNetwork(
         if ( !grouped && ( !selectionLinks || subgraph ) ) updateEdges();
         if ( !dotSize ) return;
         const button = cardsById.get( id )?.querySelector( '[data-read-paper]' );
-        if ( button && !drag ) showTip( button.getAttribute( 'aria-label' ), button );
+        if ( button && !drag ) showTip( id + ' · ' + button.getAttribute( 'aria-label' ), button );
         else tip.hidden = true;
     }
 

@@ -3,18 +3,22 @@ import { computed } from 'vue';
 import { relationTypes } from '../paper-relations.js';
 import { countLabel, resultTypes } from './atlas.js';
 import { surveyBundle } from './survey.js';
+import { previewLabels } from './paperLabels.js';
+import { placeCallout } from './callout.js';
 import { mentionFields } from './mentions.js';
 import MarkedPassage from './MarkedPassage.vue';
 import BuildingIcon from './BuildingIcon.vue';
 import MapCallout from './MapCallout.vue';
 import MapIcon from './MapIcon.vue';
 
-const { target, view, layout, obstacles, shortcut } = defineProps( {
+const { target, view, layout, obstacles, shortcut, traces, labelPeers } = defineProps( {
     target: Object,
     view: Object,
     layout: Object,
     obstacles: Array,
     shortcut: String,
+    traces: Array,
+    labelPeers: Boolean,
 } );
 const small = computed( () => layout.height < 418 || layout.width < 560 );
 // A small screen can group an entire system into one touch target.
@@ -26,18 +30,31 @@ const gap = computed( () => {
         y: Math.max( y, layout.height - y ) - r - 16,
     };
 } );
-const compact = computed(
-    () =>
-        ( !!target.passage && small.value ) ||
-        layout.width < 310 ||
-        layout.height < 225 ||
-        ( gap.value.x < ( bundle.value ? 314 : 288 ) && gap.value.y < ( small.value ? 175 : 220 ) ),
-);
 const body = computed( () => target.body );
 const planet = computed( () => body.value?.planet );
 const data = computed( () => target.summary );
 const check = computed( () => view.checks?.byKey.get( body.value?.key ) );
 const bundle = computed( () => target.line?.bundle );
+const partial = computed( () => traces && traces.length < data.value?.links );
+// Try the illustrated card first. Allow for a wrapped title, and use the
+// narrower strip of text if the card would hide a link or need a long leader.
+const paperCard = computed( () => {
+    if ( !data.value?.rows?.length || view.level !== 'galaxy' || view.checks || layout.width < 302 )
+        return;
+    const height = 218 + 21 * data.value.rows.length + ( partial.value ? 22 : 0 );
+    if ( !small.value && placeCallout( layout, target.anchor, { width: 234, height }, obstacles, 600 ) )
+        return 'full';
+    if ( layout.height >= 116 && ( gap.value.x >= 282 || gap.value.y >= 116 ) ) return 'compact';
+} );
+const showRows = computed( () => !!paperCard.value );
+const compact = computed(
+    () =>
+        paperCard.value === 'compact' ||
+        ( small.value && !!target.passage ) ||
+        layout.width < 310 ||
+        layout.height < 225 ||
+        ( gap.value.x < ( bundle.value ? 314 : 288 ) && gap.value.y < ( small.value ? 175 : 220 ) ),
+);
 const link = computed( () => target.line?.link );
 const record = computed( () => target.record );
 const corridor = computed( () => bundle.value && surveyBundle( bundle.value ) );
@@ -57,7 +74,7 @@ const showQuote = computed( () => {
         :obstacles="obstacles"
         :tint="passage ? '#ffe4a7' : body?.color || target.line.color"
         :data-survey="target.key"
-        :class="{ brief: small, 'compact-note': compact }"
+        :class="{ brief: small, 'compact-note': compact, 'paper-card': showRows }"
         :style="
             passage && compact
                 ? { '--note-width': '214px' }
@@ -68,6 +85,24 @@ const showQuote = computed( () => {
                     : null
         "
     >
+        <template v-if="labelPeers" #labels="{ box }">
+            <g
+                v-for="label in previewLabels( layout, obstacles, box, body.key, data.peers, traces )"
+                :key="label.body.key"
+            >
+                <path :d="label.line" :stroke="label.body.color" opacity=".7" />
+                <text
+                    :data-preview-id="label.body.planet.id"
+                    :x="label.x"
+                    :y="label.y + 4"
+                    :fill="label.body.color"
+                    text-anchor="middle"
+                    class="preview-id"
+                >
+                    {{ label.body.planet.id }}
+                </text>
+            </g>
+        </template>
         <div v-if="passage" class="link-preview passage-preview">
             <div class="short-name">
                 <b>{{ passage.from.code }} mentions {{ passage.to.code }}</b>
@@ -134,7 +169,10 @@ const showQuote = computed( () => {
             </template>
             <template v-else>
                 <div class="short-name">
-                    <b>{{ planet ? planet.id : countLabel( data.planets, 'paper' ) }}</b>
+                    <b>
+                        {{ planet ? planet.id : countLabel( data.planets, 'paper' ) }}
+                        <template v-if="showRows">· {{ planet.paper.year }}</template>
+                    </b>
                     <span>{{ ( planet || body.system ).name }}</span>
                 </div>
                 <div v-if="body.inactive">First paper in {{ body.firstYear }}</div>
@@ -154,7 +192,7 @@ const showQuote = computed( () => {
                         <span>{{ data.other }} other theory</span>
                         <span>{{ data.numerical }} numerical</span>
                     </div>
-                    <div v-if="gap.y >= 65">
+                    <div v-if="showRows || gap.y >= 65">
                         {{ countLabel( data.links, 'link' ) }} ·
                         {{
                             planet
@@ -163,6 +201,9 @@ const showQuote = computed( () => {
                                   ? 'between systems'
                                   : data.internal + ' within this system'
                         }}
+                        <template v-if="partial">
+                            · {{ countLabel( traces.length, 'line' ) }} shown
+                        </template>
                     </div>
                 </template>
             </template>
@@ -251,7 +292,7 @@ const showQuote = computed( () => {
                     <div>
                         <BuildingIcon section="theory" theorem />
                         <b>{{ data.theorems }}</b>
-                        <span>Theorems</span>
+                        <span>{{ data.theorems === 1 ? 'Theorem' : 'Theorems' }}</span>
                     </div>
                     <div>
                         <BuildingIcon section="theory" />
@@ -281,10 +322,49 @@ const showQuote = computed( () => {
                 </div>
             </template>
         </template>
+        <div v-if="showRows" class="route-rows paper-rows">
+            <div
+                v-for="row in data.rows"
+                :key="row.type"
+                :data-paper-flow="row.type"
+                :style="{ color: row.color }"
+            >
+                <svg
+                    v-if="!compact"
+                    width="24"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    aria-hidden="true"
+                >
+                    <path d="M1 6H23" :stroke-dasharray="row.dash" />
+                    <path v-if="row.directed" d="M17 1 23 6 17 11" />
+                </svg>
+                <span v-if="!compact || row.type !== 'citation'">{{ row.label }}</span>
+                <b v-if="row.forward">
+                    {{ row.type === 'citation' ? 'Cites' : 'Uses' }} {{ row.forward }}
+                </b>
+                <b v-if="row.reverse">
+                    {{ row.type === 'citation' ? 'Cited by' : 'Used by' }} {{ row.reverse }}
+                </b>
+                <b v-if="row.undirected">{{ row.undirected }}</b>
+            </div>
+            <div v-if="partial && !compact" class="detail">
+                {{ traces.length }} of {{ data.links }} lines shown at this zoom
+            </div>
+        </div>
     </MapCallout>
 </template>
 
 <style scoped>
+.preview-id {
+    font: 650 12px var(--star-mono);
+    stroke: #041020;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
 .summary {
     line-height: 16px;
 }
@@ -400,6 +480,12 @@ kbd {
 .route-rows b {
     white-space: nowrap;
 }
+.paper-rows b {
+    font-family: inherit;
+}
+.paper-rows b + b {
+    margin-left: 5px;
+}
 .districts {
     display: grid;
     grid-template-columns: 1fr 1.12fr 1fr;
@@ -444,5 +530,60 @@ kbd {
 .brief .survey-id,
 .brief .detail {
     margin-block: 2px;
+}
+.paper-card {
+    --note-width: 234px;
+}
+.paper-card :deep(.chart-note) {
+    padding: 10px;
+}
+.paper-card.compact-note {
+    --note-width: 282px;
+}
+.paper-card.compact-note :deep(.chart-note) {
+    padding: 6px 9px;
+}
+.compact-note .paper-rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1px 9px;
+    margin: 2px 0 0;
+    padding: 2px 0 0;
+}
+.compact-note .paper-rows > div {
+    padding: 0;
+}
+@media (max-width: 380px), (max-height: 480px) {
+    .paper-card.compact-note :deep(.chart-note) {
+        padding-block: 2px;
+    }
+    .paper-card .summary,
+    .compact-note .paper-rows,
+    .compact-note .paper-rows b {
+        line-height: 14px;
+    }
+    .compact-note .paper-rows {
+        row-gap: 0;
+        margin-top: 0;
+        padding-top: 0;
+    }
+}
+.paper-card .summary .short-name {
+    display: block;
+    white-space: normal;
+}
+.paper-card .short-name b {
+    margin-right: 5px;
+}
+.paper-card .detail {
+    gap: 3px;
+}
+.paper-card .districts svg {
+    width: 30px;
+}
+.paper-card .districts {
+    margin-block: 6px;
+    padding-block: 4px;
 }
 </style>

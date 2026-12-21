@@ -1,17 +1,23 @@
 <script setup>
+import { inject } from 'vue';
 import BriefActions from '../components/BriefActions.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import ExternalChecks from '../components/ExternalChecks.vue';
 import { confidenceLabels } from '../contributions.js';
 import { evidenceLink, rich, reviewOutcome, sourceReference, sourceStatus } from '../reading.js';
 import { comparisonBrief } from '../research-tools.js';
-import { resultHref } from '../result-search.js';
+import { resultHref, resultRowsKey } from '../result-search.js';
+import { pathBetween, pathAddress, readingGraph } from '../path-reader.js';
+import { relationTypes } from '../paper-relations.js';
 import { comparisonGalaxyHref } from '../router/index.js';
 
 const { page, index } = defineProps( { page: Object, index: Object } );
 const { results, links } = page;
 const galaxy = results && comparisonGalaxyHref( ...results );
 const local = results && results[ 0 ].paper.id === results[ 1 ].paper.id;
+const catalog = inject( resultRowsKey );
+const path = results && pathBetween( readingGraph( catalog.value ), ...results );
+const direct = path?.steps.length === 1 ? path.steps[ 0 ].records : [];
 const brief = results && comparisonBrief( page, location.origin + location.pathname );
 const sections = {
     statements: 'Statements',
@@ -19,12 +25,11 @@ const sections = {
     assessments: 'Atlas assessments and evidence',
     sources: 'Sources',
 };
-function reference( { paper, claim, section, code } ) {
-    const numbered = claim.number && claim.number !== 'Contribution';
+function reference( { paper, claim, section, code, numbering } ) {
     return [
         paper.id + '/' + code,
         section === 'theory' ? 'Theory' : 'Numerical',
-        claim.extractionStatus === 'derived_example' ? 'Atlas example' : numbered && claim.number,
+        numbering.caption,
         'v' + claim.version,
     ]
         .filter( Boolean )
@@ -64,6 +69,32 @@ function reference( { paper, claim, section, code } ) {
                         {{ confidenceLabels[ row.status ] }}
                     </span>
                 </div>
+            </div>
+            <div class="result-connection">
+                <template v-if="path">
+                    <strong v-if="!direct.length">
+                        Indirect connection · {{ path.steps.length }} steps
+                    </strong>
+                    <template v-for="record in direct" :key="record.mention?.id || record.link.id">
+                        <strong v-if="record.mention">
+                            {{ record.mention.from.code }} mentions {{ record.mention.to.code }}
+                        </strong>
+                        <strong v-else>{{ relationTypes[ record.link.type ].label }}</strong>
+                    </template>
+                    <a :href="pathAddress( path )">
+                        Read
+                        {{
+                            path.count > 1
+                                ? 'the ' + path.count + ' shortest paths'
+                                : 'the result path'
+                        }}
+                        →
+                    </a>
+                </template>
+                <template v-else>
+                    No recorded path connects these result versions.
+                    <span v-if="links.length">The connections below apply to the papers.</span>
+                </template>
             </div>
             <section v-for="( name, field ) in sections" :key="field">
                 <h2>{{ name }}</h2>
@@ -185,6 +216,20 @@ function reference( { paper, claim, section, code } ) {
     margin-top: 5px;
     padding-block: 5px;
     font-size: 14px;
+    font-weight: 600;
+}
+.result-connection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 14px;
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+.result-connection a {
+    margin-left: auto;
+    padding-block: 5px;
     font-weight: 600;
 }
 .pair {

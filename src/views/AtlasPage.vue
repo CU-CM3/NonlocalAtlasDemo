@@ -4,6 +4,8 @@ import ArticleBar from '../components/ArticleBar.vue';
 import PaperReader from './PaperReader.vue';
 import PaperArticle from './PaperArticle.vue';
 import ResultComparison from './ResultComparison.vue';
+import PathReader from './PathReader.vue';
+import { resultCaption } from '../result-numbers.js';
 import ConnectionList from '../components/ConnectionList.vue';
 import { auditCards } from '../item-inspector.js';
 import { galaxyHref, paperHref, readerHref } from '../router/index.js';
@@ -16,13 +18,21 @@ const { data, page, index, origin } = defineProps( {
     index: Object,
     origin: String,
 } );
-const emit = defineEmits( [ 'open', 'return' ] );
+const emit = defineEmits( [ 'open', 'return', 'replace-path' ] );
 const { items } = index;
 const { link, endpoints, supporting, parallel, checks } = page;
 const type = link && relationTypes[ link.type ];
 const root = ref( null );
 const reader = ref( null );
+const paths = ref( null );
 let position;
+
+function jumpToResult( event ) {
+    const field = event.currentTarget;
+    const stop = field.value;
+    field.value = '';
+    paths.value.jump( stop === 'diagram' ? undefined : Number( stop ) );
+}
 
 function resultLabel( id ) {
     const { number, title } = items.get( id );
@@ -34,12 +44,18 @@ function followLink( event ) {
     if ( !anchor || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey )
         return;
     event.preventDefault();
+    if ( page.kind === 'paths' ) anchor.focus( { preventScroll: true } );
     emit( 'open', anchor.hash );
 }
 
 function remember() {
     if ( reader.value ) return reader.value.remember();
-    position = { y: window.scrollY, target: document.activeElement };
+    position = {
+        y: window.scrollY,
+        target: document.activeElement,
+        width: window.innerWidth,
+        height: window.innerHeight,
+    };
 }
 defineExpose( { remember } );
 
@@ -53,10 +69,18 @@ onActivated( () => {
         return;
     }
     const selected = root.value.querySelector( '.result-cell[aria-expanded="true"]' );
+    const stop = root.value.querySelector( '.path-sources [aria-current="step"] .result-title' );
     const target = position?.target;
+    if (
+        paths.value &&
+        target?.closest( '.path-reader' ) &&
+        ( position.width !== window.innerWidth || position.height !== window.innerHeight )
+    )
+        return paths.value.restore( target );
     if ( target && root.value.contains( target ) ) target.focus( { preventScroll: true } );
-    else ( selected || heading ).focus( { preventScroll: true } );
-    if ( !position && selected ) selected.closest( 'section' ).scrollIntoView();
+    else ( selected || stop || heading ).focus( { preventScroll: true } );
+    if ( !position && stop ) stop.scrollIntoView( { block: 'center' } );
+    else if ( !position && selected ) selected.closest( 'section' ).scrollIntoView();
     else window.scrollTo( 0, position?.y ?? 0 );
 } );
 </script>
@@ -79,6 +103,21 @@ onActivated( () => {
                 :title="data.title"
                 @return="emit( 'return' )"
             >
+                <select
+                    v-if="paths?.path"
+                    class="path-jump"
+                    aria-label="Jump to the diagram or a result on this path"
+                    @change="jumpToResult"
+                >
+                    <option value="" disabled selected>Jump to…</option>
+                    <option value="diagram">Path diagram</option>
+                    <optgroup label="Reading order">
+                        <option v-for="( node, i ) in paths.path.nodes" :key="node.key" :value="i">
+                            {{ i + 1 }} · {{ node.planet.id }} {{ node.site.code }} ·
+                            {{ resultCaption( node.site ) }}
+                        </option>
+                    </optgroup>
+                </select>
                 <a v-if="page.paper" class="read-all" :href="readerHref( page.paper.id )">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -88,8 +127,17 @@ onActivated( () => {
                     Read all papers
                 </a>
             </ArticleBar>
-            <main class="article-layout" :class="{ 'with-contents': page.paper }">
+            <main
+                class="article-layout"
+                :class="{ 'with-contents': page.paper, 'with-path': page.kind === 'paths' }"
+            >
                 <PaperArticle v-if="page.paper" :page="page" :index="index" />
+                <PathReader
+                    v-else-if="page.kind === 'paths'"
+                    ref="paths"
+                    :hash="page.hash"
+                    @replace="emit( 'replace-path', $event )"
+                />
                 <ResultComparison
                     v-else-if="page.kind === 'comparison'"
                     :page="page"
@@ -100,6 +148,9 @@ onActivated( () => {
                         <span :style="{ '--area-accent': type.color }">{{ type.label }}</span>
                         {{ importanceText( link ) }}
                         <a :href="galaxyHref( 'link', link.id )">View link in Galaxy</a>
+                        <a :href="galaxyHref( 'pin', link.from, link.to )">
+                            Pin {{ link.from }} and {{ link.to }} in Galaxy
+                        </a>
                     </div>
                     <h1 tabindex="-1">{{ page.title }}</h1>
                     <p v-if="!type.directed" class="link-explanation">{{ type.description }}</p>

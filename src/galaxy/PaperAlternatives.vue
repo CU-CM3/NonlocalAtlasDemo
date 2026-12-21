@@ -12,6 +12,7 @@ const { atlas, from, to, filters } = defineProps( {
     from: String,
     to: String,
     filters: Set,
+    includeCurrent: Boolean,
 } );
 const emit = defineEmits( [ 'visit' ] );
 const choices = computed( () =>
@@ -40,10 +41,10 @@ const citations = computed( () => {
                 Only the reverse direction has a path in this map.
             </p>
             <h4 v-if="choices[ 0 ].added.length">Fewest filter changes</h4>
-            <h4 v-else-if="!filters">Paths through other papers</h4>
+            <h4 v-else-if="!filters || includeCurrent">Paths through other papers</h4>
             <button
                 v-for="choice in choices"
-                v-show="!filters || choice.added.length"
+                v-show="!filters || includeCurrent || choice.added.length"
                 type="button"
                 :key="choice.address"
                 :data-path-option="choice.address"

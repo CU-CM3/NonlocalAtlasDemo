@@ -1,53 +1,6 @@
-import { numberOf } from './mentions.js';
+import { resultNumber } from '../result-numbers.js';
 
-// Option text, tooltips and accessible names cannot contain MathML.
-// Keep unfamiliar expressions intact and leave the source title alone.
-const compactMath = new Map( [
-    [ 'L^2', 'L²' ],
-    [ 'H^1', 'H¹' ],
-    [ 'H^{-1}', 'H⁻¹' ],
-    [ '\\delta^2', 'δ²' ],
-    [ 'd_j=-d_j^*', 'dⱼ = −dⱼ*' ],
-] );
-export function textTitle( title ) {
-    return title?.replace( /\\\((.*?)\\\)/g, ( source, tex ) => compactMath.get( tex ) ?? source );
-}
-
-// Some Atlas versions have a number but no claimKind. Keep the record
-// intact. A compound label still identifies one result and one check.
-const numbered =
-    /^(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm)s? (\d+(?:\.\d+)*[a-z]?)(?:(?:\s*[–-]\s*| and )(?:(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm) )?(\d+(?:\.\d+)*[a-z]?))?$/;
-const primary =
-    /^(?:Theorem|Lemma|Corollary|Proposition)s? \d+(?:\.\d+)*(?:[–-]\d+(?:\.\d+)*)?(?=,| and Eq\.|$)/;
-
-function labelsFor( label ) {
-    const parts = numbered.exec( label );
-    if ( !parts ) return [];
-    const [ , kind, first, next, second ] = parts;
-    const labels = [ kind + ' ' + first ];
-    // Only the two printed numbers are searchable in a range.
-    if ( second ) labels.push( ( next || kind ) + ' ' + second );
-    return labels;
-}
-
-function displayNumber( claim, section ) {
-    const label = claim.number || '';
-    if (
-        section === 'theory' &&
-        !claim.claimKind &&
-        label === 'Contribution' &&
-        claim.extractionStatus === 'full_text_statement'
-    ) {
-        // The statement can name its own theorem. Require the same number
-        // at the source, or a numbered result at the start of the locator.
-        const exact = numberOf( claim );
-        if ( exact ) return { label: exact, via: 'statement' };
-        if ( /^Theorems? \d/.test( claim.statement ) ) return { label, via: 'number' };
-        const first = claim.locator?.match( primary );
-        if ( first ) return { label: first[ 0 ], via: 'locator' };
-    }
-    return { label, via: 'number' };
-}
+export { textTitle } from '../reading.js';
 
 // Use only printed numbers for the equipment beside a dish. A figure
 // that also names a table still has a single antenna and a single check.
@@ -67,11 +20,8 @@ function roofDesign( shape, names ) {
     return shape;
 }
 
-export function buildingRecord( claim, section, index = [] ) {
-    const { label, via } = displayNumber( claim, section );
-    const names = labelsFor(
-        section === 'numerical' ? label.replace( /^Survey (?=Figure )/, '' ) : label,
-    );
+export function buildingRecord( claim, section, index = [], number = resultNumber( claim, section ) ) {
+    const { label, names, via } = number;
     const theorem = claim.claimKind
         ? claim.claimKind === 'theorem'
         : names.some( ( item ) => item.startsWith( 'Theorem ' ) );

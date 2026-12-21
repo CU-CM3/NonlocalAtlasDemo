@@ -1,29 +1,67 @@
 import { fits } from './annotations.js';
+import { crossesLane } from './mapLanes.js';
 
 // A short line connects an ID to the surface it opens. Keep the system names
 // and route counts in their usual positions when the reader adds labels.
-export function paperLabels( layout, bodies, names, badges ) {
+export function paperLabels( layout, bodies, names, badges, selection, measure ) {
+    const reserved = [ ...names.labels, ...badges.map( ( line ) => line.badge ) ];
+    const include = selection?.origin
+        ? ( body ) => body.planet === selection.origin || selection.peers.has( body.planet.id )
+        : undefined;
+    if ( selection?.other && layout.width >= 600 && layout.height >= 410 ) {
+        const ends = [ selection.origin, selection.other ];
+        const width = Math.ceil( Math.max( ...ends.map( ( paper ) => measure( paper.name, 14 ) ) ) ) + 22;
+        const titles = positionLabels( layout, bodies, reserved, { include, width } );
+        if ( titles.length === 2 ) return titles;
+    }
+    return positionLabels( layout, bodies, reserved, { include } );
+}
+
+// Place temporary IDs last. Keep them clear of the measured card and the
+// arrowheads, without moving any of the map's interactive targets.
+export function previewLabels( layout, obstacles, card, key, peers, routes ) {
+    const bodies = [];
+    const reserved = [ card ];
+    for ( const item of obstacles ) {
+        if ( item.planet || item.system ) bodies.push( item );
+        else reserved.push( item );
+    }
+    return positionLabels( layout, bodies, reserved, {
+        include: ( p ) => p.key === key || peers.has( p.planet.id ),
+        routes,
+    } );
+}
+
+function positionLabels( layout, bodies, reserved, { include, routes, width: titleWidth } ) {
     const { width, height } = layout;
     const stars = new Map( bodies.filter( ( p ) => p.system ).map( ( p ) => [ p.system.name, p ] ) );
     const planets = bodies.filter(
-        ( p ) => p.planet && p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height,
+        ( p ) =>
+            p.planet &&
+            ( !include || include( p ) ) &&
+            p.x >= 0 &&
+            p.x <= width &&
+            p.y >= 0 &&
+            p.y <= height,
     );
     const occupied = [
         ...bodies.map( ( p ) => ( { x: p.x, y: p.y, r: p.system ? p.hit + 1 : p.r + 3 } ) ),
-        ...names.labels,
-        ...badges.map( ( line ) => line.badge ),
+        ...reserved,
     ];
     const compact = Math.min( width, height ) < 500;
-    const font = compact ? 11 : 12;
-    const w = Math.max(
-        25,
-        Math.ceil( Math.max( ...planets.map( ( p ) => p.planet.id.length ) ) * font * 0.61 + 4 ),
-    );
-    const h = 24;
+    const font = titleWidth ? 14 : compact ? 11 : 12;
+    const w =
+        titleWidth ||
+        Math.max(
+            25,
+            Math.ceil( Math.max( ...planets.map( ( p ) => p.planet.id.length ) ) * font * 0.61 + 4 ),
+        );
+    const h = titleWidth ? 50 : 24;
     const fixedCount = occupied.length;
     let labels = [];
     for ( const body of planets ) {
-        const star = stars.get( body.planet.system );
+        const star =
+            ( titleWidth && planets.find( ( p ) => p !== body ) ) || stars.get( body.planet.system );
         const radial = Math.atan2( body.y - star.y, body.x - star.x );
         let best;
         let lowest = Infinity;
@@ -50,16 +88,17 @@ export function paperLabels( layout, bodies, names, badges ) {
                         break;
                     }
                 }
+                if ( routes && crossesLane( spot, routes ) ) score += 23;
                 if ( score >= lowest ) continue;
                 lowest = score;
-                best = { ...spot, body, font, mono: true };
+                best = { ...spot, body, font, mono: !titleWidth, title: !!titleWidth };
             }
         }
         if ( !best ) continue;
         labels.push( best );
         occupied.push( best );
     }
-    if ( labels.length < planets.length && compact ) {
+    if ( labels.length < planets.length && compact && !titleWidth ) {
         // Radial placement can leave gaps too small for the last few IDs
         // on a short screen. Pack whole columns around the same obstacles.
         const packed = packIds(

@@ -80,13 +80,20 @@ async function remove( row, index ) {
 </script>
 
 <template>
-    <PacketPreview v-if="preview" :preview="preview" @add="finishReview" @cancel="finishReview()" />
+    <PacketPreview
+        v-if="preview"
+        :preview="preview"
+        @add="finishReview"
+        @cancel="finishReview()"
+        @open="emit( 'open', $event )"
+    />
     <div v-else class="research-packet">
         <div class="packet-import">
             <div>
                 <strong v-if="!rows.length">Start with a saved file</strong>
                 <small>
-                    Choose an Atlas packet or results export. The file stays in this browser.
+                    Choose an Atlas packet, result path, or results export. The file stays in this
+                    browser.
                 </small>
             </div>
             <input
@@ -125,7 +132,8 @@ async function remove( row, index ) {
                 <li v-for="( row, i ) in rows" :key="resultHref( row )">
                     <div>
                         <small>
-                            {{ row.paper.shortTitle }} ·
+                            <b>{{ row.paper.id }} {{ row.code }}</b>
+                            · {{ row.paper.shortTitle }} ·
                             {{ row.section === 'theory' ? 'Theory' : 'Numerical' }} ·
                             {{ row.claim.id }}
                         </small>

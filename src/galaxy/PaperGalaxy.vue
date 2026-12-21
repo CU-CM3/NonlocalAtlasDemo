@@ -23,13 +23,15 @@ import {
     sourceKinds,
     types,
 } from './atlas.js';
-import { galaxyHome, isGalaxy } from '../router/index.js';
+import { galaxyHome, isGalaxy, isPathReader } from '../router/index.js';
+import { readSearchLocation } from '../search-location.js';
 import { savedCamera } from './camera.js';
 import { savedView } from './saved.js';
 import { compactSystemName } from './annotations.js';
-import { examplePath } from './paths.js';
+import { examplePath, reachablePapers } from './paths.js';
 import { resultOrbitView } from './resultPaths.js';
 import { measureTool } from './measureTool.js';
+import { pinnedLinks } from './pinnedLinks.js';
 import {
     bridgePath,
     checkPath,
@@ -43,6 +45,7 @@ import {
     mapPath,
     mentionPath,
     neighborPath,
+    pinPath,
     planPath,
     planetPath,
     resultOrbitHref,
@@ -108,6 +111,9 @@ const peer = ref( '' );
 const farPlots = ref( new Set() );
 const readout = ref( '' );
 const linksOpen = ref( !!history.state?.galaxyLinks );
+const picking = ref( false );
+const beforeFit = shallowRef( savedCamera( history.state?.galaxyPanel?.beforeFit ) );
+const drawn = ref( null );
 const expanded = ref( !!history.state?.galaxyPanel?.expanded );
 const mapOnly = ref( false );
 const showRoutes = ref( true );
@@ -180,7 +186,7 @@ watch(
             previous.planet !== current.planet
         ) {
             const origin = history.state?.galaxyReturn?.href;
-            const checks = origin && destination( atlas.value, origin ).checks;
+            const checks = origin && isGalaxy( origin ) && destination( atlas.value, origin ).checks;
             highlight.value = checks ? { ...checks, matchesOnly: !!props.matches } : {};
         }
         if (
@@ -234,6 +240,11 @@ const flightReturn = computed( () => {
     if ( href?.split( '/' )[ 1 ] === 'fly' ) return href;
 } );
 function startFlight() {
+    if ( view.value.pinned ) {
+        const [ from, to ] = view.value.pinned;
+        if ( !to || !reachablePapers( routes.value.links, from ).has( to ) ) return modal( 'path' );
+        return visit( flyPath( { from, to, filters: enabled.value } ) );
+    }
     const route = examplePath( routes.value.links, atlas.value.planets );
     if ( route ) visit( flyPath( { ...route, filters: enabled.value } ) );
 }
@@ -251,6 +262,7 @@ const linkSystems = computed( () =>
 );
 // Make the browser's history and bookmarks identify the selected result or route.
 const place = computed( () => {
+    if ( view.value.pinned ) return 'Pinned links · ' + view.value.pinned.join( ' and ' );
     if ( maps.value ) {
         const { from, to } = maps.value;
         return 'Compare maps · ' + from + ( to ? ' and ' + to : '' );
@@ -368,17 +380,61 @@ const overview = computed(
         !view.value.checks &&
         !timeline.value,
 );
+const showingLinks = computed(
+    () => !!view.value.neighbors || !!view.value.pinned || linksOpen.value,
+);
 const openPanel = computed(
-    () => !voyage.value && !maps.value && !comparing.value && ( !overview.value || linksOpen.value ),
+    () =>
+        !voyage.value && !maps.value && !comparing.value && ( !overview.value || showingLinks.value ),
 );
 const crowded = computed(
     () => openPanel.value && !mapOnly.value && labelSpace.value < props.papers.length,
 );
 const idsVisible = computed( () => overview.value && showIds.value && !crowded.value );
-const showingLinks = computed( () => !!view.value.neighbors || linksOpen.value );
+const selection = computed( () =>
+    overview.value && ( view.value.pinned || picking.value )
+        ? pinnedLinks( atlas.value, routes.value, view.value.pinned || [] )
+        : undefined,
+);
+function zoomBack() {
+    if ( !beforeFit.value ) return;
+    if ( overview.value ) scene.value?.fitPair( beforeFit.value );
+    beforeFit.value = null;
+}
+async function fitPair() {
+    if ( expanded.value ) {
+        expanded.value = false;
+        await nextTick();
+    }
+    if ( !selection.value?.other ) return;
+    if ( beforeFit.value ) return zoomBack();
+    const camera = scene.value.readCamera();
+    if ( scene.value.fitPair() ) beforeFit.value = camera;
+}
+function pinPapers( ids ) {
+    if ( !overview.value ) return;
+    // Reversing the two selectors keeps the same shot. A different pair
+    // may be outside the frame, so return to the original camera first.
+    if ( !ids || ids.length !== 2 || !ids.every( ( id ) => selection.value?.ids.includes( id ) ) )
+        zoomBack();
+    preview.value = '';
+    picking.value = !!ids && !ids.length;
+    linksOpen.value = true;
+    // Only the choice of papers and filters belongs in a shared address.
+    // Picking the first planet is a temporary mode on the current map.
+    const href = ids?.length ? pinPath( ids, enabled.value ) : galaxyHome;
+    emit( 'visit', href, { links: true } );
+    if ( picking.value ) {
+        // Picking on a small map needs room for all the ID buttons.
+        expanded.value = false;
+        if ( crowded.value ) expandMap();
+        else nextTick( () => scene.value?.focus() );
+    } else if ( mapOnly.value ) restorePanel();
+}
 // Filters, alternative paths and source choices belong to the same panel.
 // Preserve its scroll position and the keyboard focus on the active control.
 const panelKey = computed( () => {
+    if ( view.value.pinned ) return galaxyHome;
     if ( maps.value ) return mapPath();
     if ( voyage.value ) return flyPath( voyage.value );
     const { link, checks, trace, system, second, from, to } = view.value;
@@ -481,19 +537,21 @@ function visit( href, fromScene = false, initialHighlight ) {
             href = stopPath( route, target.planet, target.site, !!target.landed );
     }
     if ( dialog.value?.open ) dialog.value.close();
+    if ( href === galaxyHome && view.value.pinned ) return toggleLinks( false );
     if ( href === props.hash ) {
         // A second choice can cancel an earlier, still pending, visit.
         if ( initialHighlight ) highlight.value = initialHighlight;
         emit( 'visit', href );
         if ( mapOnly.value ) restorePanel();
         linksOpen.value = false;
+        picking.value = false;
         // Highlighting a type on this globe must leave the camera in place.
         if ( !initialHighlight || dialogMode.value !== 'signals' ) scene.value?.revisit();
         return;
     }
-    emit( 'visit', href, { ...readingPosition( href ), fromScene, initialHighlight } );
+    emit( 'visit', href, { ...readingPosition( href, fromScene ), fromScene, initialHighlight } );
 }
-function readingPosition( href ) {
+function readingPosition( href, fromScene ) {
     // A result change within a comparison keeps both worlds mounted.
     // Save their two views only when the reader leaves the comparison.
     let position = panel.value?.remember();
@@ -502,6 +560,13 @@ function readingPosition( href ) {
         position = scene.value?.remember();
     const camera = scene.value?.bookmark?.();
     if ( camera ) position = { ...position, camera };
+    if (
+        fromScene &&
+        selection.value?.origin &&
+        document.activeElement?.matches( '.galaxy-stage button[data-map-key]' )
+    )
+        position = { ...position, mapKey: document.activeElement.dataset.mapKey };
+    if ( beforeFit.value ) position = { ...position, beforeFit: beforeFit.value };
     if ( expanded.value ) position = { ...position, expanded: true };
     const flight = voyage.value && flyPath( voyage.value, voyage.value.step );
     return { links: linksOpen.value, panel: position, flight };
@@ -519,6 +584,7 @@ function toggleType( type ) {
     if ( filters.has( type ) ) filters.delete( type );
     else filters.add( type );
     const { system, second, from, to, planet, direction, area } = view.value;
+    if ( view.value.pinned ) return visit( pinPath( view.value.pinned, filters ) );
     if ( view.value.topic ) return visit( topicPath( view.value.topic, filters ) );
     if ( timeline.value )
         return visit( yearPath( timeline.value.year, filters, system, second, view.value.subset ) );
@@ -528,11 +594,19 @@ function toggleType( type ) {
     if ( second ) return visit( bridgePath( system, second, filters, view.value.bridge.direction ) );
     visit( tracePath( from, to, filters ) );
 }
+const returnPage = computed( () => {
+    const href = props.hash && history.state?.galaxyReturn?.href;
+    if ( !href ) return;
+    if ( isPathReader( href ) ) return { label: 'Paths', title: 'Back to result path' };
+    if ( readSearchLocation( href )?.matrix )
+        return { label: 'Matrix', title: 'Back to result matrix' };
+} );
 function resume( fallback ) {
     const back = history.state?.galaxyReturn;
-    if ( back?.href && isGalaxy( back.href ) ) {
+    if ( back?.href && ( isGalaxy( back.href ) || returnPage.value ) ) {
         const available = window.navigation?.currentEntry?.index ?? history.length - 1;
         if ( back.depth > 0 && back.depth <= available ) history.go( -back.depth );
+        else if ( returnPage.value ) open( back.href );
         else emit( 'visit', back.href, { recover: true } );
     } else visit( fallback );
 }
@@ -569,11 +643,7 @@ function up() {
     if ( planet ) return resume( systemPath( system ) );
     if ( system ) return resume( galaxyHome );
     if ( view.value.unavailable ) return visit( galaxyHome );
-    if ( linksOpen.value ) {
-        linksOpen.value = false;
-        scene.value?.focus();
-        return;
-    }
+    if ( showingLinks.value ) return toggleLinks( false );
     emit( 'exit', props.previous3d );
 }
 function shortcut( event ) {
@@ -586,7 +656,15 @@ function shortcut( event ) {
     )
         return;
     if ( root.value.closest( '[hidden]' ) || document.querySelector( 'dialog[open]' ) ) return;
-    if ( event.key === '/' || event.key === '?' ) {
+    if ( event.key === 'p' && overview.value && !event.repeat ) {
+        if ( event.target.closest( 'input, select, textarea, [contenteditable], .galaxy-panel' ) )
+            return;
+        const id = scene.value?.previewPaper?.();
+        if ( id ) {
+            event.preventDefault();
+            pinPapers( [ id ] );
+        }
+    } else if ( event.key === '/' || event.key === '?' ) {
         event.preventDefault();
         modal( event.key === '/' ? 'directory' : 'guide' );
     } else if ( event.key === 'Escape' && !event.repeat ) {
@@ -597,6 +675,10 @@ function shortcut( event ) {
         }
         if ( player.value?.pause() ) return;
         if ( scene.value?.dismiss?.() ) return;
+        if ( selection.value && !expanded.value && !mapOnly.value ) {
+            pinPapers( selection.value.other ? [ selection.value.origin.id ] : null );
+            return;
+        }
         if ( expanded.value ) expanded.value = false;
         else up();
     }
@@ -611,6 +693,11 @@ function toggleLinks( show ) {
             else visit( planetPath( planet ) );
         }
         return;
+    }
+    if ( !show ) {
+        picking.value = false;
+        zoomBack();
+        if ( view.value.pinned ) emit( 'visit', galaxyHome, { links: false } );
     }
     linksOpen.value = show;
     preview.value = '';
@@ -641,14 +728,17 @@ let lastStop;
 function switchResultView() {
     const route = view.value.resultPath;
     const { start, end, option } = route;
-    const href = resultPathHref( start.site, end.site, option );
     if ( walking.value ) {
-        lastStop = { href, key: route.nodes[ view.value.resultStop ].key };
-        visit( href );
+        lastStop = { from: start.key, to: end.key, index: view.value.resultStop };
+        visit( resultPathHref( start.site, end.site, option ) );
     } else {
-        const index =
-            lastStop?.href === href ? route.nodes.findIndex( ( row ) => row.key === lastStop.key ) : 0;
-        visit( resultOrbitHref( route, Math.max( 0, index ) ) );
+        // Each shortest path has the same number of steps. Keep the same
+        // position when the reader changes branches or reverses the diagram.
+        let index = 0;
+        if ( lastStop?.from === start.key && lastStop.to === end.key ) index = lastStop.index;
+        if ( lastStop?.from === end.key && lastStop.to === start.key )
+            index = route.steps.length - lastStop.index;
+        visit( resultOrbitHref( route, route.nodes[ index ] ? index : 0 ) );
     }
 }
 function showPassage() {
@@ -663,14 +753,21 @@ function restorePosition( position ) {
     if ( saved?.closeup && saved.claimId === view.value.site?.claim.id )
         scene.value?.restoreCamera?.( saved.closeup );
     if ( openPanel.value ) panel.value?.focus( position );
-    else scene.value?.focus( position );
+    if ( !openPanel.value || position?.mapKey ) scene.value?.focus( position );
 }
 watch( [ () => props.hash, panelKey ], ( [ hash, key ], [ previous, last ] ) => {
     if ( dialog.value?.open ) dialog.value.close();
     dialogMode.value = '';
     preview.value = '';
     peer.value = '';
-    if ( key === last ) {
+    // A pasted address can change the two papers without leaving the
+    // overview. Only in-app selector changes have an explicit panel state.
+    const bookmark =
+        overview.value &&
+        history.state?.galaxyLinks === undefined &&
+        ( view.value.pinned || previous?.startsWith( galaxyHome + '/pin/' ) );
+    if ( bookmark ) zoomBack();
+    if ( key === last && !bookmark ) {
         // Keep the active filter. A path suggestion, however, disappears
         // once a route exists. Back restores the original suggestion.
         const position = history.state?.galaxyPanel;
@@ -688,8 +785,11 @@ watch( [ () => props.hash, panelKey ], ( [ hash, key ], [ previous, last ] ) => 
     if ( history.state?.galaxyPanel?.expanded ) expanded.value = true;
     else if ( !isSurfaceAddress( hash ) || !isSurfaceAddress( previous ) ) expanded.value = false;
     linksOpen.value = !!history.state?.galaxyLinks;
+    picking.value = false;
+    beforeFit.value = savedCamera( history.state?.galaxyPanel?.beforeFit );
     nextTick( () => {
         if ( !root.value || root.value.closest( '[hidden]' ) ) return;
+        if ( bookmark && selection.value?.other && props.hash === hash ) fitPair();
         if ( reading?.isConnected ) {
             const button = reading.disabled
                 ? root.value.querySelector( '[aria-current="step"]' )
@@ -711,6 +811,8 @@ onMounted( () => {
     document.addEventListener( 'keydown', shortcut );
     const position = history.state?.galaxyPanel;
     if ( position ) nextTick( () => restorePosition( position ) );
+    // A new tab has no previous map position. Frame a shared pair once.
+    else if ( selection.value?.other ) fitPair();
 } );
 onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
 </script>
@@ -860,7 +962,7 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                     class="checks-entry maps-entry"
                     aria-label="Compare maps"
                     title="Track the same papers in 2D, 3D and Galaxy"
-                    @click="visit( mapPath() )"
+                    @click="visit( mapPath( view.pinned?.[ 0 ], view.pinned?.[ 1 ] ) )"
                 >
                     <MapIcon name="orbit" />
                     <span>Maps</span>
@@ -879,7 +981,13 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 </button>
             </div>
             <nav v-else aria-label="Galaxy navigation" class="galaxy-trail">
-                <button type="button" class="icon-button" aria-label="Back one level" @click="up">
+                <button
+                    type="button"
+                    class="icon-button"
+                    :aria-label="returnPage?.title || 'Back one level'"
+                    :title="returnPage?.title || 'Back one level'"
+                    @click="up"
+                >
                     <MapIcon name="back" />
                 </button>
                 <button type="button" @click="visit( galaxyHome )">Galaxy</button>
@@ -1273,6 +1381,7 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             :atlas="atlas"
             :view="sceneView"
             :routes="routes"
+            :selection="selection"
             :preview="preview"
             :show-routes="!view.collection && showRoutes"
             :show-ids="idsVisible"
@@ -1288,6 +1397,9 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             @passage="showPassage"
             @locations="modal( 'locations' )"
             @peer="peer = $event"
+            @pin="pinPapers"
+            @drawn="drawn = $event"
+            @reset-pair="beforeFit = null"
             @hemisphere="farPlots = $event"
             @mark="marking = $event"
             @surface="toggleLinks( false )"
@@ -1311,6 +1423,9 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             :locatable="mapPapers?.has( view.planet?.id )"
             :enabled="enabled"
             :show-links="showingLinks"
+            :selection="selection"
+            :drawn="drawn"
+            :fitted="!!beforeFit"
             :peer="peer"
             :far-plots="farPlots"
             :show-arrows="showArrows"
@@ -1318,6 +1433,8 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             :expanded="expanded"
             @open="open"
             @visit="visit"
+            @pin="pinPapers"
+            @fit-pair="fitPair"
             @close="up"
             @preview="preview = $event"
             @expand="expanded = !expanded"
@@ -1363,11 +1480,11 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             >
                 <MapIcon name="routes" />
                 <span>Links</span>
-                <small>{{ links.length }}</small>
+                <small>{{ selection?.links?.length ?? links.length }}</small>
             </button>
             <button v-else type="button" class="links-control" @click="up">
                 <MapIcon name="back" />
-                Back
+                {{ returnPage?.label || 'Back' }}
             </button>
             <button v-if="expanded" class="restore-stage" @click="expanded = false">
                 <MapIcon name="galaxy" />

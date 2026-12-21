@@ -20,11 +20,14 @@ export function useMapPreview( props, { stage, targets, lines, pins, selector, d
     const previewBody = computed( () => targets.value.find( ( p ) => p.key === active.value ) );
     const map = computed(
         () =>
-            [ 'system', 'galaxy', 'topic', 'bridge' ].includes( props.view.level ) ||
+            ( !props.selection?.origin &&
+                [ 'system', 'galaxy', 'topic', 'bridge' ].includes( props.view.level ) ) ||
             ( props.view.level === 'surface' && active.value.startsWith( 'm-' ) ) ||
             ( !!props.view.resultPath && active.value.startsWith( 'record-' ) ),
     );
-    const quickLinks = computed( () => map.value && !props.view.timeline && !props.view.checks );
+    const quickLinks = computed(
+        () => ( map.value || !!props.selection ) && !props.view.timeline && !props.view.checks,
+    );
     const shortcut = computed( () =>
         quickLinks.value && !held.value ? ( hovered.value ? 'click' : 'Enter' ) : '',
     );
@@ -114,7 +117,11 @@ export function useMapPreview( props, { stage, targets, lines, pins, selector, d
         if ( !body ) return;
         return {
             key: body.key,
-            anchor: { ...body, r: body.hit + 3 },
+            anchor: {
+                ...body,
+                r: body.hit + 3,
+                edges: !!body.planet && props.view.level === 'galaxy',
+            },
             body,
             summary: surveyBody( body, props.routes, props.view.timeline ),
         };

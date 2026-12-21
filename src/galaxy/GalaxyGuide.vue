@@ -111,6 +111,16 @@ function reveal( event ) {
                     Point to a star, planet or route number for a preview. On a touchscreen, press
                     and hold. Release to close the preview. Select IDs to label the planets.
                 </p>
+                <p>
+                    Preview a planet to see the IDs of linked papers on the overview. Arrows point
+                    to the cited paper or the source of a framework. Shared problems and method
+                    comparisons have no arrows. One pair can have several links.
+                </p>
+                <p>
+                    The counts follow the active filters. If a line cannot fit, a dashed circle
+                    still marks the other planet. Hold Shift and select the planet to see all its
+                    links and sources. You can also press Shift + Enter.
+                </p>
                 <dl class="shortcuts">
                     <dt>Rotate</dt>
                     <dd>Drag, or hold Shift and press an arrow key.</dd>
@@ -118,6 +128,19 @@ function reveal( event ) {
                     <dd>Drag with two fingers, hold Shift and drag, or use the arrow keys.</dd>
                     <dt>Zoom</dt>
                     <dd>Scroll, pinch, or press + or −. Press Home to reset.</dd>
+                    <dt>Pin links</dt>
+                    <dd>
+                        Press P during a planet preview. You can also open Links, select Pick on map
+                        and choose a planet. Select a second paper to see each link and its sources.
+                        Point to a result or use Tab to highlight the links that name it.
+                    </dd>
+                    <dt>Fit pair</dt>
+                    <dd>
+                        Show both planets together. Select Zoom back to restore the previous view.
+                        Compare, Find a path, Fly and Maps use the pinned papers. A bookmark keeps
+                        the papers and link filters. Press Escape to remove the second paper, then
+                        press it again to clear the pin.
+                    </dd>
                     <dt>Search</dt>
                     <dd>
                         Press / and enter a paper ID. Add a building code for a specific result, for

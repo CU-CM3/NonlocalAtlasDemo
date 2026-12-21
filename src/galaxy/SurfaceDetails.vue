@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { rich, sourceStatus } from '../reading.js';
 import { hasInteriorExperiment } from './interior.js';
 import { paperHref } from '../router/index.js';
+import { matrixHref } from '../search-location.js';
 import { countLabel, sections, sourceSites } from './atlas.js';
 import { linkedPath, mentionPath, planetPath, resultPathHref, topicPath } from './location.js';
 import { mentionsFor } from './mentions.js';
@@ -165,6 +166,15 @@ function neighbor( offset ) {
                 <MapIcon name="open" />
             </a>
             <SavedTools :site="site" @visit="emit( 'visit', $event )" />
+            <a
+                class="action secondary"
+                :href="matrixHref( site )"
+                @click.left.exact.prevent="emit( 'open', matrixHref( site ), $event.currentTarget )"
+            >
+                <MapIcon name="compare" />
+                {{ planet.id }} {{ site.code }} in the result matrix
+                <MapIcon name="open" />
+            </a>
             <button
                 v-if="mentions.length || linked"
                 class="action secondary"

@@ -29,10 +29,9 @@ async function showAll() {
         <ol v-if="rows.length" ref="list">
             <li v-for="row in rows.slice( 0, limit )" :key="row.section + row.claim.id">
                 <small>
+                    {{ row.paper.id }} {{ row.code }} ·
                     {{ row.section === 'theory' ? 'Theory' : 'Numerical' }}
-                    <template v-if="row.claim.number && row.claim.number !== 'Contribution'">
-                        · {{ row.claim.number }}
-                    </template>
+                    <template v-if="row.numbering.caption">· {{ row.numbering.caption }}</template>
                     · {{ confidenceLabels[ row.status ] }}
                 </small>
                 <a :href="resultHref( row )" v-html="rich( row.claim.title )"></a>

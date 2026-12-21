@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
+import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
 import './assets/reading.css';
@@ -14,9 +15,9 @@ async function start() {
 }
 
 start().catch( ( error ) => {
-    const message = document.querySelector( '#app .atlas-loading' );
-    message.setAttribute( 'role', 'alert' );
-    message.textContent =
-        'Cannot open the atlas. Use “npm run dev” in the project folder to preview the atlas.';
+    createApp( ViewUnavailable, {
+        name: 'atlas',
+        help: 'Check your connection and try again.',
+    } ).mount( '#app' );
     console.error( error );
 } );

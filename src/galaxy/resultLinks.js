@@ -1,11 +1,20 @@
-// A citation alone cannot connect two results. Only explicit source IDs admit a jump.
+import {
+    importanceScore,
+    namedResults,
+    relationTypes,
+    resultConnections,
+} from '../paper-relations.js';
+
+// Keep parallel records in the same order in orbit and in the reader.
+export const types = Object.keys( relationTypes );
+export const compareLinks = ( a, b ) =>
+    importanceScore( b ) - importanceScore( a ) ||
+    types.indexOf( a.type ) - types.indexOf( b.type ) ||
+    a.id.localeCompare( b.id );
+export const comparePlanets = ( a, b ) => a.paper.year - b.paper.year || a.id.localeCompare( b.id );
+
 export function sourceSites( planet, link ) {
-    const ids = new Set(
-        link.sources
-            ?.filter( ( source ) => source.paperId === planet.id )
-            .flatMap( ( source ) => source.claimIds || [] ),
-    );
-    return planet.sites.filter( ( site ) => ids.has( site.claim.id ) );
+    return namedResults( link, planet.id, planet.sites );
 }
 
 // Report only co-occurrence in the same record. Two separate records cannot
@@ -19,43 +28,16 @@ export function comparisonEvidence( links, ends ) {
     } );
 }
 
-function entry( planet, site ) {
-    return { planet, site, key: planet.id + '/' + site.code, links: [] };
-}
-
-// Index the source lists in both directions. Record membership is symmetric
-// even when the underlying paper link has a direction. Never join two lists
-// from different records to infer another connection.
 export function resultLinks( planets, links ) {
+    const { byResult, records } = resultConnections( links, ( id ) => planets.get( id )?.sites );
     const bySite = new Map();
-    const records = [];
-    function add( link, from, to ) {
-        for ( const site of from.sites ) {
-            if ( !bySite.has( site ) ) {
-                bySite.set( site, { ...entry( from.planet, site ), targets: [] } );
-            }
-            const row = bySite.get( site );
-            row.links.push( link );
-            for ( const other of to.sites ) {
-                let target = row.targets.find( ( item ) => item.site === other );
-                if ( !target ) {
-                    target = entry( to.planet, other );
-                    row.targets.push( target );
-                }
-                target.links.push( link );
-            }
-        }
+    function entry( site, records ) {
+        const planet = planets.get( site.claim.paperId );
+        return { planet, site, key: planet.id + '/' + site.code, links: records };
     }
-    for ( const link of links ) {
-        if ( !link.sources?.some( ( source ) => source.claimIds?.length ) ) continue;
-        const [ a, b ] = [ link.from, link.to ].map( ( id ) => {
-            const planet = planets.get( id );
-            return { planet, sites: sourceSites( planet, link ) };
-        } );
-        if ( !a.sites.length || !b.sites.length || a.planet === b.planet ) continue;
-        records.push( link );
-        add( link, a, b );
-        add( link, b, a );
+    for ( const [ site, item ] of byResult ) {
+        const targets = Array.from( item.targets, ( [ other, sources ] ) => entry( other, sources ) );
+        bySite.set( site, { ...entry( site, item.links ), targets } );
     }
     // Keep all results from one paper together in the reader's original order.
     const order = ( a, b ) =>

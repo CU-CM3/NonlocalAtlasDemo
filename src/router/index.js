@@ -1,7 +1,8 @@
 import { paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
 import { normalizeDoi } from '../discovery.js';
-import { contributions, resultCode } from '../contributions.js';
+import { contributions } from '../contributions.js';
+import { resultKey } from '../search-location.js';
 import {
     connectionName,
     groupConnections,
@@ -36,8 +37,42 @@ export function galaxyHref( ...parts ) {
     return [ galaxyHome, ...parts.map( encodeURIComponent ) ].join( '/' );
 }
 
+export function galaxyResultHref( kind, first, second, option = 1, stop ) {
+    const address = ( row ) => [ row.claim.paperId, row.section, row.claim.id ];
+    const endpoints = [ first, second ].filter( Boolean ).flatMap( address );
+    const orbit = stop === undefined ? [] : [ 'orbit', stop + 1 ];
+    return galaxyHref( kind, ...orbit, ...endpoints, ...( option === 1 ? [] : [ option ] ) );
+}
+
 export function isGalaxy( hash ) {
     return hash === galaxyHome || hash.startsWith( galaxyHome + '/' );
+}
+
+export function isPathReader( hash ) {
+    return hash === '#paths' || hash.startsWith( '#paths/' );
+}
+
+// Codes on the diagram can change when a paper gains a result. Use the
+// version and section to reopen exactly the two requested endpoints.
+export function pathReaderHref( first, second, option = 1, focus ) {
+    const result = ( row ) => '/' + row.section + '/' + encodeURIComponent( row.claim.id );
+    if ( !first ) return '#paths';
+    const start = '#paths' + result( first );
+    if ( !second ) return start;
+    const at = focus ? '?at=' + encodeURIComponent( resultKey( focus ) ) : '';
+    return start + result( second ) + ( option === 1 ? '' : '/' + option ) + at;
+}
+
+export function mentionHref( from, to, landed = false ) {
+    return galaxyHref(
+        'mentions',
+        ...( landed ? [ 'land' ] : [] ),
+        from.claim.paperId,
+        from.section,
+        from.claim.id,
+        to.section,
+        to.claim.id,
+    );
 }
 
 export function readLocatedPaper( hash, items ) {
@@ -186,12 +221,11 @@ export function createPageIndex( data ) {
             if ( claim?.kind !== 'claim' ) return unavailable;
             const paper = items.get( claim.paperId );
             const rows = contributions( data, paper.id )[ section ];
-            const i = rows.findIndex( ( item ) => item.claim.id === id );
-            if ( i < 0 ) return unavailable;
+            const row = rows.find( ( item ) => item.claim.id === id );
+            if ( !row ) return unavailable;
             results.push( {
-                ...rows[ i ],
+                ...row,
                 section,
-                code: resultCode( section, i ),
                 paper,
                 external: checksFor( paper ),
             } );
@@ -206,6 +240,7 @@ export function createPageIndex( data ) {
     }
 
     function resolve( hash ) {
+        if ( isPathReader( hash ) ) return { kind: 'paths', title: 'Result paths', hash };
         const [ path, query ] = hash.slice( 1 ).split( '?' );
         let parts;
         try {

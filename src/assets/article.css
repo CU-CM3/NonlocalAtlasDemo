@@ -58,6 +58,41 @@
 .article-bar .read-all:hover {
     background: #e6f0eb;
 }
+.article-bar .path-jump {
+    width: 112px;
+    flex: none;
+    overflow: hidden;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 36px;
+    border-radius: 6px;
+    border: 1px solid #c3d6cc;
+    padding-inline: 10px 22px;
+}
+.article-bar nav:has(.path-jump) .previous-page {
+    max-width: min(44%, 28rem);
+}
+@media (max-width: 620px) {
+    .article-bar nav:has(.path-jump) .previous-page {
+        gap: 0;
+        margin: 0;
+    }
+    .article-bar .path-jump {
+        width: 101px;
+        padding-left: 7px;
+        font-size: 13px;
+    }
+}
+@media (max-width: 440px) {
+    .article-bar nav:has(.path-jump) .previous-title,
+    .previous-page ~ .path-jump + .atlas-name {
+        display: none;
+    }
+    .previous-page ~ .path-jump {
+        margin-left: auto;
+    }
+}
 
 .article-bar button:hover,
 .paper-contents button:hover {
@@ -104,6 +139,9 @@
 
 .article-layout {
     padding-block: clamp(28px, 4vw, 52px) 100px;
+}
+.article-layout.with-path {
+    padding-block: clamp(16px, 2vw, 30px) 58px;
 }
 
 .article-layout.with-contents {

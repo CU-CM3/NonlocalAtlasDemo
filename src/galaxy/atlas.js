@@ -1,12 +1,12 @@
-import { contributions, confidenceLabels, resultCode } from '../contributions.js';
+import { contributions, confidenceLabels } from '../contributions.js';
 import { paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupLinks } from '../paper-group-connections.js';
-import { groupConnections, importanceScore, pairKey, relationTypes } from '../paper-relations.js';
+import { groupConnections, pairKey, relationTypes } from '../paper-relations.js';
 import { planetSurfaces } from './worlds.js';
-import { resultLinks } from './resultLinks.js';
+import { compareLinks, comparePlanets, resultLinks } from './resultLinks.js';
 import { textMentions } from './mentions.js';
 import { buildingRecord, buildingTypes, designByKey, textTitle } from './resultLabels.js';
-export { sourceSites, comparisonEvidence } from './resultLinks.js';
+export { sourceSites, comparisonEvidence, types } from './resultLinks.js';
 
 // The light of a star identifies a research area. Only buildings encode confidence.
 const starlight = {
@@ -38,7 +38,6 @@ export const lanes = {
     problem: { color: '#ffcf6d', dash: '2 5' },
     comparison: { color: '#60e2c7', dash: '9 4 2 4' },
 };
-export const types = Object.keys( relationTypes );
 export const sections = { theory: 'Theory', numerical: 'Numerical' };
 export const checkSections = {
     all: 'All results',
@@ -97,12 +96,11 @@ export function countLabel( n, noun ) {
 function buildings( data, paper, matches ) {
     const results = contributions( data, paper.id );
     return Object.keys( sections ).flatMap( ( section ) =>
-        results[ section ].map( ( row, index ) => ( {
+        results[ section ].map( ( row ) => ( {
             ...row,
             section,
             textTitle: textTitle( row.claim.title ),
-            building: buildingRecord( row.claim, section, paper.theoremIndex ),
-            code: resultCode( section, index ),
+            building: buildingRecord( row.claim, section, paper.theoremIndex, row.numbering ),
             signal: signals[ row.status ],
             statusLabel: confidenceLabels[ row.status ],
             match: matches.has( section + '/' + row.claim.id ),
@@ -126,11 +124,6 @@ function groupedSources( data, paperId ) {
     }
     return groups;
 }
-
-const compareLinks = ( a, b ) =>
-    importanceScore( b ) - importanceScore( a ) ||
-    types.indexOf( a.type ) - types.indexOf( b.type ) ||
-    a.id.localeCompare( b.id );
 
 export function resultSummary( sites ) {
     return {
@@ -173,7 +166,7 @@ export function galaxyAtlas( data, papers, links, matches = [] ) {
     }
     const systems = [ ...areas.values() ];
     for ( const system of systems ) {
-        system.planets.sort( ( a, b ) => a.paper.year - b.paper.year || a.id.localeCompare( b.id ) );
+        system.planets.sort( comparePlanets );
         system.paperIds = system.planets.map( ( planet ) => planet.id );
         system.matches = system.planets.reduce( ( n, planet ) => n + planet.matches, 0 );
     }
@@ -201,6 +194,7 @@ export function galaxyAtlas( data, papers, links, matches = [] ) {
         planets,
         sites,
         items,
+        catalogIds: data.papers.map( ( paper ) => paper.id ),
         // Keep the same vocabulary when a reader narrows the map.
         // Only papers on this map can supply a matching passage.
         topicKeywords: data.papers.flatMap( ( paper ) => paper.keywords || [] ),
