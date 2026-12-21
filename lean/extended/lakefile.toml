@@ -1,0 +1,45 @@
+name = "nonlocalExtended"
+version = "0.1.0"
+defaultTargets = ["C2Adjoint", "N2Galerkin", "N3Neumann", "N3Moments"]
+
+[leanOptions]
+autoImplicit = false
+
+# Each target can be checked on its own, without importing the other demos.
+[[lean_lib]]
+name = "C2Adjoint"
+
+[[lean_lib]]
+name = "N2Galerkin"
+
+[[lean_lib]]
+name = "N3Neumann"
+
+[[lean_lib]]
+name = "N3Moments"
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "7b664f60433b2251dcf2a08c1247a30110d89a99"
+
+[[require]]
+name = "PDEAtlas"
+git = "https://github.com/lean-dojo/PDEAtlas.git"
+rev = "31093401370ba22116568624ad96f6999631386e"
+
+# Explicit pins match PaperLib and PDEAtlas's respective manifests.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+[[require]]
+name = "SymLean"
+git = "https://github.com/lean-dojo/SymLean.git"
+rev = "a58375037ab62d35f3ddd1adae6d69a85c966606"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
