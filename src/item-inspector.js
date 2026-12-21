@@ -1,6 +1,14 @@
 import { edgeLabels } from './graph-adapter.js';
 import { paperText } from './paper-relations.js';
-import { rich, evidenceLink, escapeText as esc, externalLink, reviewOutcome } from './reading.js';
+import {
+    rich,
+    evidenceLink,
+    escapeText as esc,
+    externalLink,
+    reviewOutcome,
+    readingReviews,
+    reviewDetails,
+} from './reading.js';
 
 export const workflowLabels = {
     plan: 'Planned',
@@ -205,17 +213,21 @@ function sourceDetails( item, paper, claims, papers ) {
 
 function reviewsForPaper( data, paper, claims, edges, papers ) {
     const byId = new Map( claims.map( ( claim ) => [ claim.id, claim ] ) );
-    const notes = data.reviews
-        .filter( ( review ) => byId.has( review.claimId ) )
+    const notes = readingReviews( data, byId )
         .map( ( review ) => {
             const claim = byId.get( review.claimId );
-            return (
-                [ claim.number || claim.title, review.reviewer, reviewOutcome( review ) ].join( ' · ' ) +
+            const summary =
+                [
+                    paperText( claim.number || claim.title, papers ),
+                    review.reviewer,
+                    reviewOutcome( review ),
+                ].join( ' · ' ) +
                 '\n' +
                 review.notes +
-                ( review.purpose === 'correctness' ? '\n' + review.scope : '' )
-            );
-        } );
+                ( review.purpose === 'correctness' ? '\n' + review.scope : '' );
+            return `<p>${rich( summary )}</p>` + reviewDetails( review );
+        } )
+        .join( '' );
     const audits = data.audits.filter(
         ( audit ) => audit.targetType === 'paper' && audit.targetId === paper.id,
     );
@@ -228,10 +240,7 @@ function reviewsForPaper( data, paper, claims, edges, papers ) {
             'Citations involving this paper',
             citationButtons( edges, papers ) || '<p>No citations recorded for this paper.</p>',
         ),
-        section(
-            'Mathematical reviews',
-            paragraphs( notes, papers ) || '<p>No mathematical reviews recorded.</p>',
-        ),
+        section( 'Mathematical reviews', notes || '<p>No mathematical reviews recorded.</p>' ),
     ].join( '' );
 }
 

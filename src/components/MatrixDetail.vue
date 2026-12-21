@@ -14,6 +14,7 @@ import { resultHref } from '../result-search.js';
 import { relationTypes } from '../paper-relations.js';
 import { paperGroupName } from '../paper-groups.js';
 import { rich, textTitle } from '../reading.js';
+import ResultNotes from '../galaxy/ResultNotes.vue';
 import MatchEvidence from './MatchEvidence.vue';
 import SaveResult from './SaveResult.vue';
 
@@ -29,9 +30,8 @@ const { row, catalog, visible, first } = defineProps( {
 const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal' ] );
 const { paper, claim, code, section, status } = row;
 const area = paperGroupName( paper );
-const assessment = row.reviews.some(
-    ( review ) => review.purpose === 'correctness' && review.method === 'ai_review',
-);
+const assessments = row.reviews.filter( ( review ) => review.purpose === 'correctness' );
+const assessment = assessments.some( ( review ) => review.method === 'ai_review' );
 const selected = computed( () => first && resultKey( first ) === resultKey( row ) );
 const hiddenPartners = computed( () => row.related?.some( ( { key } ) => !visible.has( key ) ) );
 function partnerTitle( other ) {
@@ -95,6 +95,9 @@ for ( const { key, links } of row.related || [] ) {
         </div>
         <p class="scope" v-html="rich( claim.scope )"></p>
         <p v-if="claim.locator" class="locator">{{ claim.locator }}</p>
+        <div v-if="assessment" class="matrix-review">
+            <ResultNotes :key="claim.id" :site="{ claim, assessments }" />
+        </div>
         <p class="system-link">
             Star system ·
             <a
@@ -340,6 +343,30 @@ h3 {
 }
 .scope {
     margin: 0 0 8px;
+}
+.matrix-review {
+    --star-edge: var(--line);
+    --star-ink: var(--green);
+    --star-muted: var(--atlas-muted);
+    margin: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+.matrix-review :deep(summary) {
+    cursor: pointer;
+    color: var(--green);
+    font-weight: 600;
+}
+.matrix-review :deep(.proposed) {
+    border-left: 3px solid #80b59a;
+    padding-inline: 10px;
+    background: #f1f7f4;
+}
+.matrix-review :deep(h4) {
+    font-size: 14px;
+    margin: 10px 0 4px;
+}
+.matrix-review :deep(p) {
+    margin: 0 0 10px;
 }
 .trace-results {
     display: inline-block;

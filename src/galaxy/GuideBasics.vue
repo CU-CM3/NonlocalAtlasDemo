@@ -30,6 +30,11 @@ const mapHash = window.location.hash || '#galaxy';
             to see the other half. Each building represents one result. A gold arrow points to a
             result that another record mentions.
         </p>
+        <p>
+            In Orbit or Land, select the same building again or choose
+            <b>Exit focus</b>
+            to restore the previous view.
+        </p>
         <h3>Compare two buildings</h3>
         <p>
             Use
@@ -48,7 +53,9 @@ const mapHash = window.location.hash || '#galaxy';
         </p>
         <h3>Check the evidence</h3>
         <p>
-            Select
+            Open
+            <b>Theorem matrix</b>
+            in the top bar to see all theory reviews. Select
             <b>Checks</b>
             to read the colors and symbols. Each check applies to one version of one result. Select
             its building to read the statement and evidence.

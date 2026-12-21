@@ -5,7 +5,13 @@ import { hasInteriorExperiment } from './interior.js';
 import { paperHref } from '../router/index.js';
 import { matrixHref } from '../search-location.js';
 import { countLabel, sections, sourceSites } from './atlas.js';
-import { linkedPath, mentionPath, planetPath, resultPathHref, topicPath } from './location.js';
+import {
+    linkedPath,
+    mentionPath,
+    resultPathHref,
+    toggleBuildingPath,
+    topicPath,
+} from './location.js';
 import { mentionsFor } from './mentions.js';
 import { measureClick, measureDescription } from './measureTool.js';
 import { sharedTopics } from './topics.js';
@@ -57,7 +63,7 @@ const mentions = computed( () => mentionsFor( planet, site ) );
 const topics = computed( () => sharedTopics( atlas ).byPlanet.get( planet.id ) );
 
 function inspect( row ) {
-    emit( 'visit', planetPath( planet, row, landed ) );
+    emit( 'visit', toggleBuildingPath( planet, site, row, landed ) );
 }
 function beyond( row ) {
     return !landed && farPlots?.has( row.code );
@@ -121,6 +127,7 @@ function neighbor( offset ) {
                 <button
                     type="button"
                     aria-label="Close result details"
+                    title="Exit focus"
                     class="icon-button"
                     @click="inspect()"
                 >
@@ -284,10 +291,18 @@ function neighbor( offset ) {
                 :style="{ '--signal': row.signal.color }"
                 :aria-pressed="row === ( tool?.from || site )"
                 :aria-keyshortcuts="tool?.readings.has( row ) ? 'Shift+Enter' : undefined"
-                :aria-description="measureDescription( tool, row )"
+                :aria-description="
+                    row === site && !tool?.active
+                        ? 'Select again to exit focus.'
+                        : measureDescription( tool, row )
+                "
                 :data-ruler-origin="tool?.active && tool.from === row ? row.code : undefined"
                 :title="
-                    row.textTitle + ' · ' + row.statusLabel + ( beyond( row ) ? ' · Far side' : '' )
+                    row.textTitle +
+                    ' · ' +
+                    row.statusLabel +
+                    ( beyond( row ) ? ' · Far side' : '' ) +
+                    ( row === site && !tool?.active ? ' · Select again to exit focus' : '' )
                 "
                 :aria-label="
                     row.code +

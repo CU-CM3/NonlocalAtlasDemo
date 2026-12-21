@@ -76,6 +76,9 @@ const publicFields = {
         'result',
         'scope',
         'notes',
+        'independentResult',
+        'calculation',
+        'sourceUrl',
         'evidenceIds',
     ],
     corrections: [
@@ -181,7 +184,7 @@ function validateImportanceScore( row ) {
 }
 
 function expectHttps( value, label ) {
-    const url = URL.canParse( value ) ? new URL( value ) : null;
+    const url = hasText( value ) && URL.canParse( value ) ? new URL( value ) : null;
     assertValid(
         url?.protocol === 'https:' && !url.username && !url.password,
         label + ': https URL required',
@@ -416,6 +419,17 @@ function validateEvidence( evidence, lookup ) {
 function validateReview( review, lookup ) {
     lookup( review.claimId, 'claims' );
     expectTextFields( review, [ 'reviewer', 'scope', 'notes' ] );
+    if ( review.sourceUrl !== undefined ) expectHttps( review.sourceUrl, review.id );
+    if ( review.calculation !== undefined )
+        assertValid(
+            isTextList( review.calculation ) && review.calculation.length > 0,
+            review.id + ': calculation needs at least one nonempty paragraph',
+        );
+    if ( review.independentResult !== undefined )
+        assertValid(
+            hasText( review.independentResult ) && review.calculation?.length,
+            review.id + ': independent result needs a statement and a supporting calculation',
+        );
     expectChoice(
         review.method,
         [ 'analytical', 'ai_review', 'experiment', 'formalization' ],

@@ -67,6 +67,11 @@ export function planetPath( planet, site, landed = false ) {
     return site ? path( mode, planet.id, site.section, site.claim.id ) : path( mode, planet.id );
 }
 
+// The scene and the building list use the same site objects from the planet.
+export function toggleBuildingPath( planet, selected, target, landed ) {
+    return planetPath( planet, target === selected ? null : target, landed );
+}
+
 export function pinPath( ids, enabled ) {
     const filter = filterName( enabled );
     return filter === 'all' ? path( 'pin', ...ids ) : path( 'pin', ...ids, filter );

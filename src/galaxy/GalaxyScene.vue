@@ -61,6 +61,7 @@ import {
     routePath,
     savedPath,
     systemPath,
+    toggleBuildingPath,
     yearPath,
 } from './location.js';
 import CelestialTarget from './CelestialTarget.vue';
@@ -327,7 +328,8 @@ function choose( pin ) {
     if ( linked && pin.key !== linked.origin.key && pin.key !== linked.target.key )
         emit( 'visit', linkedPath( linked.origin, pin ) );
     else if ( props.view.comparing ) emit( 'choose', pin.site );
-    else emit( 'visit', planetPath( pin.planet, pin.site, props.view.landed ) );
+    else
+        emit( 'visit', toggleBuildingPath( pin.planet, props.view.site, pin.site, props.view.landed ) );
 }
 const charts = computed( () => {
     const { checks, system, collection } = props.view;
@@ -1765,6 +1767,11 @@ onBeforeUnmount( () => {
                 :data-claim="pin.site.claim.id"
                 :data-status="pin.site.status"
                 :aria-describedby="tipFor( pin.key )"
+                :aria-description="
+                    view.site === pin.site && !view.tool?.active
+                        ? 'Select again to exit focus.'
+                        : undefined
+                "
                 :aria-label="
                     pin.planet.id +
                     ' · ' +

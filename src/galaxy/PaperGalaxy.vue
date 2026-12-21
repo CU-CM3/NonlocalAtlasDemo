@@ -25,6 +25,7 @@ import {
 } from './atlas.js';
 import { galaxyHome, isGalaxy, isPathReader } from '../router/index.js';
 import { readSearchLocation } from '../search-location.js';
+import TheoremMatrixLink from '../components/TheoremMatrixLink.vue';
 import { savedCamera } from './camera.js';
 import { savedView } from './saved.js';
 import { compactSystemName } from './annotations.js';
@@ -175,6 +176,8 @@ watch(
     location,
     ( current, previous ) => {
         if ( current.level !== 'surface' || current.mention || current.measure ) return;
+        if ( previous?.site && !current.site && previous.planet === current.planet )
+            expanded.value = false;
         // Returning to a paper restores its own controls. A visit from the
         // checks chart carries the exact status, section and search scope.
         const saved = history.state?.galaxyPanel?.highlight;
@@ -484,7 +487,10 @@ function open( href, trigger ) {
     // A reader can open another galaxy view before returning here.
     // Capture the active control even after a tap on a touchscreen.
     trigger?.focus( { preventScroll: true } );
-    emit( 'open', href, trigger, readingPosition( '' ) );
+    const position = readingPosition( '' );
+    if ( trigger?.matches( '.theorem-matrix' ) )
+        position.panel = { ...position.panel, matrixLink: true };
+    emit( 'open', href, trigger, position );
 }
 async function modal( mode ) {
     player.value?.pause();
@@ -748,11 +754,13 @@ function showPassage() {
 function isSurfaceAddress( hash ) {
     return [ 'paper', 'land', 'stop', 'mentions', 'distance' ].includes( hash.split( '/' )[ 1 ] );
 }
-function restorePosition( position ) {
+async function restorePosition( position ) {
     const saved = position?.camera;
     if ( saved?.closeup && saved.claimId === view.value.site?.claim.id )
         scene.value?.restoreCamera?.( saved.closeup );
-    if ( openPanel.value ) panel.value?.focus( position );
+    if ( openPanel.value ) await panel.value?.focus( position );
+    if ( position?.matrixLink )
+        return root.value?.querySelector( '.theorem-matrix' )?.focus( { preventScroll: true } );
     if ( !openPanel.value || position?.mapKey ) scene.value?.focus( position );
 }
 watch( [ () => props.hash, panelKey ], ( [ hash, key ], [ previous, last ] ) => {
@@ -855,6 +863,7 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 <span>Search papers</span>
                 <kbd>/</kbd>
             </button>
+            <TheoremMatrixLink @open="open" />
             <button
                 type="button"
                 class="star-path"
@@ -1208,6 +1217,20 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 <MapIcon :name="view.tool.active ? 'close' : 'measure'" />
                 <span v-if="!view.tool.active">Measure</span>
                 <b v-else>{{ view.tool.from ? view.tool.from.code + ' to …' : 'Pick two' }}</b>
+            </button>
+            <button
+                v-if="view.level === 'surface' && view.site"
+                type="button"
+                class="exit-focus"
+                :title="
+                    view.tool?.active
+                        ? 'Cancel measurement and exit focus'
+                        : 'You can also select the same building again to exit focus'
+                "
+                @click="visit( planetPath( view.planet, null, view.landed ) )"
+            >
+                <MapIcon name="close" />
+                <span>Exit focus</span>
             </button>
             <button
                 v-if="subgraph"

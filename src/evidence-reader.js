@@ -6,6 +6,7 @@ import {
     orderedClaims,
     readingReviews,
     reviewOutcome,
+    reviewDetails,
     sourceReference,
     evidenceLink,
     isInteriorExperiment,
@@ -60,7 +61,7 @@ export function recordedChecks( reviews, claimId ) {
         ( review ) => `<p>
         <b>${escapeText( review.reviewer )}</b> · ${escapeText( review.method.replaceAll( '_', ' ' ) )} · ${escapeText( reviewOutcome( review ) )}<br>${rich( review.notes )}
         <br><small>${rich( review.scope )}</small>
-    </p>`,
+    </p>${reviewDetails( review )}`,
     );
     return '<h4>Recorded checks</h4>' + summaries.join( '' );
 }

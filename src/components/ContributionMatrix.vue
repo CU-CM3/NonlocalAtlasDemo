@@ -6,6 +6,7 @@ import {
     sourceReference,
     sourceResult,
     reviewOutcome,
+    reviewSupport,
     textTitle,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
@@ -102,10 +103,11 @@ function mountDemo( element ) {
                     </span>
                 </summary>
                 <p>
-                    AI agents checked the listed results against the selected version. A concern can
-                    apply to a proof step or a missing assumption even if the conclusion holds.
-                    Light green applies only to a proposed correction. The original assessment stays
-                    with the source statement. All AI assessments are provisional.
+                    Each AI assessment is provisional. Read its scope to see which source and
+                    assumptions it covers. Some checks cover only an abstract or excerpt. A concern
+                    can flag a proof gap or a missing assumption even if the conclusion holds. Light
+                    green applies only to a proposed correction. The original assessment stays with
+                    the source statement.
                 </p>
             </details>
             <div class="matrix-row" @pointerleave="preview = null">
@@ -223,6 +225,10 @@ function mountDemo( element ) {
                             </strong>
                             <p v-html="rich( assessment.notes )"></p>
                             <small v-html="rich( assessment.scope )"></small>
+                            <div
+                                v-if="assessment.calculation || assessment.sourceUrl"
+                                v-html="reviewSupport( assessment )"
+                            ></div>
                         </div>
                     </template>
                     <details
