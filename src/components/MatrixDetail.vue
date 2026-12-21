@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { confidenceExplanations, confidenceLabels } from '../contributions.js';
+import { confidenceReason, confidenceLabels } from '../contributions.js';
 import {
     comparisonHref,
     galaxyHref,
@@ -31,8 +31,11 @@ const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal' ] );
 const { paper, claim, code, section, status } = row;
 const area = paperGroupName( paper );
 const assessment = row.reviews.some(
-    ( review ) => review.purpose === 'correctness' && review.method === 'ai_review' &&
-        ( ( status === 'positive' && review.result === 'pass' ) || ( status === 'fixed' && review.correction ) ),
+    ( review ) =>
+        review.purpose === 'correctness' &&
+        review.method === 'ai_review' &&
+        ( ( status === 'positive' && review.result === 'pass' ) ||
+            ( status === 'fixed' && review.correction ) ),
 );
 const selected = computed( () => first && resultKey( first ) === resultKey( row ) );
 const hiddenPartners = computed( () => row.related?.some( ( { key } ) => !visible.has( key ) ) );
@@ -74,7 +77,7 @@ for ( const { key, links } of row.related || [] ) {
             <span v-if="assessment">Provisional AI assessment</span>
         </div>
         <p class="qualification">
-            {{ confidenceExplanations[ status ] }}
+            {{ confidenceReason( row ) }}
         </p>
         <div class="matrix-actions">
             <a :href="resultHref( row )" class="read-result" @click="emit( 'open', $event )">

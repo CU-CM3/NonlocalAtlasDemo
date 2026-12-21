@@ -117,7 +117,10 @@ function edgeInspector( { data, items, papers, edge, tab } ) {
     } else {
         const records = data.evidence.filter( ( record ) => edge.evidenceIds.includes( record.id ) );
         const evidence = records
-            .map( ( record ) => `<p>${rich( record.summary )}</p>${evidenceLink( record.url )}` )
+            .map(
+                ( record ) =>
+                    `<p>${rich( record.summary )}</p>${evidenceLink( record.url, record.kind )}`,
+            )
             .join( '' );
         details = section( 'Linked evidence', evidence || '<p>No evidence record is linked.</p>' );
         if ( citation ) details += '<p>A citation alone does not establish a proof dependency.</p>';
@@ -241,7 +244,7 @@ function evidenceForItem( data, item, paper, claims ) {
     const cards = records
         .map(
             ( record ) => `<article>
-        <h4>${esc( claims.find( ( claim ) => claim.id === record.claimId )?.number || 'Result' )}</h4><small>${esc( record.kind )} · ${esc( record.status )}</small><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url )}
+        <h4>${esc( claims.find( ( claim ) => claim.id === record.claimId )?.number || 'Result' )}</h4><small>${esc( record.kind )} · ${esc( record.status )}</small><p>${rich( record.summary )}</p><p>${rich( record.scope )}</p>${evidenceLink( record.url, record.kind )}
     </article>`,
         )
         .join( '' );

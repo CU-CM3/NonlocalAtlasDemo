@@ -15,19 +15,36 @@ export const confidenceLabels = {
 };
 
 export const confidenceExplanations = {
-    unchecked: 'No correctness check or other qualifying evidence is recorded for this version. A source transcription alone does not count.',
-    inconclusive: 'A correctness review took place and left a specific question open.',
-    concern: 'A review or test found a problem. Read the evidence to see which step it affects.',
-    refuted: 'A negative review cites a verified counterexample to this version of the statement. Other results are assessed separately.',
-    fixed: 'A separate check supports a proposed correction only. The original issue remains on record.',
-    positive:
-        'A provisional positive assessment. One favorable AI review can suffice. Check the assumptions and any conditions before relying on it.',
-    supported: 'This version has a supported verdict or a passed analytical evidence record. Read the argument and its scope. Expert approval and Lean verification are separate checks.',
-    expert: 'An expert approved this version in an analytical review.',
-    lean: 'Lean checked the formal proof recorded in the Atlas. Compare the formal statement with the paper.',
-    reproducible:
-        'The recorded numerical test passed. Its scope can be narrower than the experiment in the paper.',
+    unchecked: 'No qualifying check yet. Transcription alone does not count.',
+    inconclusive: 'A correctness review left a question open.',
+    concern: 'A check found a problem. Inspect the affected step.',
+    refuted: 'A negative review cites a checked counterexample for this version.',
+    fixed: 'A separate check favors only the proposed correction. The original issue remains.',
+    positive: 'Preliminary support. One favorable AI review can suffice.',
+    supported: 'A supported verdict or passed analytical evidence. Check the scope and reviewer.',
+    expert: 'An expert approved this version after analytical review.',
+    lean: 'Lean checked a proof. Compare its statement with the paper.',
+    reproducible: 'The recorded numerical test passed. Check its scope.',
 };
+
+// Only the selected result can explain the evidence behind its color.
+export function confidenceReason( { status, reviews, evidence } ) {
+    if ( status === 'refuted' ) {
+        const record = evidence.find(
+            ( e ) =>
+                e.kind === 'counterexample' &&
+                e.status === 'passed' &&
+                reviews.some( ( r ) => r.result === 'fail' && r.evidenceIds.includes( e.id ) ),
+        );
+        if ( record ) return record.summary;
+    }
+    if ( status === 'supported' ) {
+        const review = reviews.find( ( r ) => r.method === 'analytical' && r.result === 'pass' );
+        if ( review )
+            return review.reviewer + '. Expert approval and Lean verification are separate checks.';
+    }
+    return confidenceExplanations[ status ];
+}
 
 function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
     // A mixed record's verdict applies to its statement. Only experiments rate its numerical part.

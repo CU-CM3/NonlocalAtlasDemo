@@ -163,7 +163,7 @@ function reference( { paper, claim, section, code, numbering } ) {
                             <div v-for="item in row.evidence" :key="item.id">
                                 <strong>{{ item.summary }}</strong>
                                 <p v-html="rich( item.scope )"></p>
-                                <span v-html="evidenceLink( item.url )"></span>
+                                <span v-html="evidenceLink( item.url, item.kind )"></span>
                             </div>
                         </template>
                         <template v-else>

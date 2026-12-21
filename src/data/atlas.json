@@ -11437,7 +11437,7 @@
       "kind": "counterexample",
       "status": "passed",
       "url": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
-      "summary": "A family of admissible three-point rules has unbounded error on the unit disk. Lean verifies the counterexample for a fixed kernel and test function.",
+      "summary": "Lean checked the three-node counterexample to the arrangement-independent bound. Independent review of its match to the printed assumptions is pending.",
       "scope": "Take \\(x=0,\\ d=2,\\ \\delta=1,\\ K=1,\\ \\alpha=0,\\ m=n=1,\\ p=2,\\ u(y)=y_1^2\\). For \\(t>1\\), use \\((-1/4,1/4),(0,1/4+1/(4t)),(1/4,1/4)\\). Both moment families reduce to affine functions. The moments \\((\\pi,0,0)\\) force weights \\(\\pi((1+t)/2,-t,(1+t)/2)\\). This unique feasible vector minimizes (2.2). Hand calculation gives \\(Q=\\pi(1+t)/16\\) and \\(I=\\pi/4\\), so the error is \\(\\pi|t-3|/16\\). Lean uses only positive disk mass and a fixed integral. The correspondence with the printed hypotheses still needs independent review.",
       "artifactSha256": "1459e1696ceb01374ee4e10de5fcc8f9d0f071b5f88ef67aadb4142620b7bd89",
       "environment": "Lean 4.22.0-rc3 · Mathlib 68bc12adcc1f725a42c969d4cd2d46af1c71f7c8 · SHA-256 of N5.lean with LF endings",

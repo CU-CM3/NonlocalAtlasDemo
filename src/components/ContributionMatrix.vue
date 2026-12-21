@@ -9,7 +9,7 @@ import {
     textTitle,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
-import { confidenceExplanations, confidenceLabels as labels } from '../contributions.js';
+import { confidenceReason, confidenceLabels as labels } from '../contributions.js';
 import { matrixHref } from '../search-location.js';
 import { resultRowsKey } from '../result-search.js';
 import { pathFrom, readingGraph } from '../path-reader.js';
@@ -106,7 +106,9 @@ function mountDemo( element ) {
                     <span v-if="counts.pass" data-status="positive">
                         {{ counts.pass }} possibly correct
                     </span>
-                    <span v-if="counts.fixed" data-status="fixed">{{ counts.fixed }} possibly correct after fix</span>
+                    <span v-if="counts.fixed" data-status="fixed">
+                        {{ counts.fixed }} possibly correct after fix
+                    </span>
                     <span v-if="counts.fail" data-status="concern">
                         {{ counts.fail }} {{ counts.fail === 1 ? 'concern' : 'concerns' }}
                     </span>
@@ -116,10 +118,10 @@ function mountDemo( element ) {
                 </summary>
                 <p>
                     AI agents checked the listed results against the selected version. A concern can
-                    apply to a proof step or a missing assumption even if the conclusion holds.
-                    Pale green applies only to a proposed correction. Medium green marks a
-                    provisional positive assessment of the original result. Dark green indicates
-                    a supported verdict or passed analytical evidence.
+                    apply to a proof step or a missing assumption even if the conclusion holds. Pale
+                    green applies only to a proposed correction. Medium green marks a provisional
+                    positive assessment of the original result. Dark green indicates a supported
+                    verdict or passed analytical evidence.
                 </p>
             </details>
             <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean checks">
@@ -208,11 +210,7 @@ function mountDemo( element ) {
                     </div>
                     <p class="confidence-reason" :data-status="selected.status">
                         <strong>{{ labels[ selected.status ] }}</strong>
-                        <template v-if="selected.status === 'supported' && selected.claim.verdict === 'supported' && otherChecks.some( r => r.method === 'analytical' && r.result === 'pass' )">
-                            The Atlas accepted the argument below for the stated assumptions.
-                            Expert approval and Lean verification are separate checks.
-                        </template>
-                        <template v-else>{{ confidenceExplanations[ selected.status ] }}</template>
+                        {{ confidenceReason( selected ) }}
                     </p>
                     <LeanStep :claim="selected.claim" />
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
@@ -269,8 +267,17 @@ function mountDemo( element ) {
                         <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
                     <div v-else v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
-                    <details v-if="otherChecks.length" :open="['refuted', 'supported'].includes( selected.status )">
-                        <summary>{{ selected.status === 'supported' ? 'Supporting argument' : 'Other recorded checks' }}</summary>
+                    <details
+                        v-if="otherChecks.length"
+                        :open="[ 'refuted', 'supported' ].includes( selected.status )"
+                    >
+                        <summary>
+                            {{
+                                selected.status === 'supported'
+                                    ? 'Supporting argument'
+                                    : 'Other recorded checks'
+                            }}
+                        </summary>
                         <div v-html="recordedChecks( otherChecks, selected.claim.id )"></div>
                     </details>
                     <div

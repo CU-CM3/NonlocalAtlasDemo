@@ -1,15 +1,19 @@
 <script setup>
 import { computed } from 'vue';
-import { confidenceExplanations } from '../contributions.js';
+import { confidenceReason } from '../contributions.js';
 import { rich } from '../reading.js';
 
 const { site } = defineProps( { site: Object } );
 const evidence = computed( () =>
     site.evidence.find( ( record ) => record.kind === 'numerical' && record.status === 'passed' ),
 );
-const review = computed( () => site.assessments.find( ( item ) =>
-    item.method === 'ai_review' && ( site.status === 'fixed' ? item.correction : item.result === 'pass' ),
-) );
+const review = computed( () =>
+    site.assessments.find(
+        ( item ) =>
+            item.method === 'ai_review' &&
+            ( site.status === 'fixed' ? item.correction : item.result === 'pass' ),
+    ),
+);
 </script>
 
 <template>
@@ -27,7 +31,7 @@ const review = computed( () => site.assessments.find( ( item ) =>
         {{ review.result === 'inconclusive' ? 'was inconclusive' : 'found a problem' }}. A separate
         check supports the proposed correction. The assessment is provisional.
     </p>
-    <p v-else>{{ confidenceExplanations[ site.status ] }}</p>
+    <p v-else>{{ confidenceReason( site ) }}</p>
     <p
         v-if="site.building.via !== 'number' || site.building.names.length > 1"
         class="subtle record-label"

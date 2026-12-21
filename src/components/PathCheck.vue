@@ -1,13 +1,24 @@
 <script setup>
 import { computed } from 'vue';
-import { confidenceExplanations, confidenceLabels } from '../contributions.js';
+import { confidenceReason, confidenceLabels } from '../contributions.js';
 import { evidenceLink, reviewOutcome, rich, sourceReference, sourceStatus } from '../reading.js';
 
 const { site } = defineProps( { site: Object } );
-// Extraction notes document the transcription. Only correctness reviews
-// assess the mathematical claim.
-const reviews = computed( () => site.reviews.filter( ( review ) => review.purpose === 'correctness' ) );
-const provisional = computed( () => reviews.value.some( ( r ) => r.method === 'ai_review' ) );
+// Keep source transcription separate from checks of the mathematics.
+const reviews = computed( () =>
+    site.reviews.filter(
+        ( review ) => review.purpose === 'correctness' || review.method === 'analytical',
+    ),
+);
+const provisional = computed(
+    () =>
+        [ 'positive', 'fixed' ].includes( site.status ) &&
+        reviews.value.some(
+            ( r ) =>
+                r.method === 'ai_review' &&
+                ( site.status === 'fixed' ? r.correction : r.result === 'pass' ),
+        ),
+);
 </script>
 
 <template>
@@ -23,11 +34,11 @@ const provisional = computed( () => reviews.value.some( ( r ) => r.method === 'a
                 <path d="M3 6l5 5 5-5" />
             </svg>
         </summary>
-        <p>{{ confidenceExplanations[ site.status ] }}</p>
+        <p>{{ confidenceReason( site ) }}</p>
         <p v-for="record in site.evidence" :key="record.id" class="recorded-evidence">
             <b>Recorded evidence</b>
             <span v-html="rich( record.scope )"></span>
-            <span v-html="evidenceLink( record.url )"></span>
+            <span v-html="evidenceLink( record.url, record.kind )"></span>
         </p>
         <template v-for="review in reviews" :key="review.id">
             <p class="original-check">
@@ -38,6 +49,7 @@ const provisional = computed( () => reviews.value.some( ( r ) => r.method === 'a
                     · {{ reviewOutcome( review ) }}
                 </b>
                 <span v-html="rich( review.scope )"></span>
+                <span v-if="review.method === 'analytical'" v-html="rich( review.notes )"></span>
             </p>
             <div v-if="review.correction" class="correction">
                 <b>Proposed correction</b>

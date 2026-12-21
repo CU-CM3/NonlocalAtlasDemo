@@ -42,7 +42,9 @@ const code = computed( () =>
 );
 
 function download() {
-    const url = URL.createObjectURL( new Blob( [ file.value.source ], { type: 'text/plain;charset=utf-8' } ) );
+    const url = URL.createObjectURL(
+        new Blob( [ file.value.source ], { type: 'text/plain;charset=utf-8' } ),
+    );
     const link = document.createElement( 'a' );
     link.href = url;
     link.download = claim.paperId + '.lean';
@@ -52,20 +54,43 @@ function download() {
 </script>
 
 <template>
-    <details v-if="step" class="lean-step" :data-lean="claim.id" :class="{ counterexample }" @toggle="restore">
-        <summary>Lean 4 · {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }} {{ claim.number }}</summary>
-        <p><strong>{{ counterexample ? 'Checked counterexample' : 'Checked step' }}</strong> · {{ step.summary }}</p>
-        <p><strong>{{ counterexample ? 'Scope' : 'Still open' }}</strong> · {{ step.pending }}</p>
+    <details
+        v-if="step"
+        class="lean-step"
+        :data-lean="claim.id"
+        :class="{ counterexample }"
+        @toggle="restore"
+    >
+        <summary>
+            Lean 4 · {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }}
+            {{ claim.number }}
+        </summary>
+        <p>
+            <strong>{{ counterexample ? 'Checked counterexample' : 'Checked step' }}</strong>
+            · {{ step.summary }}
+        </p>
+        <p>
+            <strong>{{ counterexample ? 'Scope' : 'Still open' }}</strong>
+            · {{ step.pending }}
+        </p>
         <div v-if="counterexample" class="witness">
             <strong>Move the middle node toward the line through the other two</strong>
-            <p>Keep (−¼, ¼) and (¼, ¼) fixed. Put the third point at (0, ¼ + 1/(4t)).
-                Every t &gt; 1 gives a noncollinear triple. Exactness forces the middle weight to be −πt.</p>
-            <label>Parameter t = {{ t }}
-                <input type="range" min="2" max="163" step="1" v-model.number="t">
+            <p>
+                Keep (−¼, ¼) and (¼, ¼) fixed. Put the third point at (0, ¼ + 1/(4t)). Every t &gt;
+                1 gives a noncollinear triple. Exactness forces the middle weight to be −πt.
+            </p>
+            <label>
+                Parameter t = {{ t }}
+                <input type="range" min="2" max="163" step="1" v-model.number="t" />
             </label>
-            <output>Middle weight = −{{ t }}π · Absolute error = {{ t === 3 ? '0' : Math.abs( t - 3 ) / 16 + 'π' }}</output>
-            <p class="limits">The illustration uses the disk integral π/4 and quadrature π(t + 1)/16.
-                The proof below works for arbitrarily large t without using the closed form of the integral.</p>
+            <output>
+                Middle weight = −{{ t }}π · Absolute error =
+                {{ t === 3 ? '0' : Math.abs( t - 3 ) / 16 + 'π' }}
+            </output>
+            <p class="limits">
+                The illustration uses the disk integral π/4 and quadrature π(t + 1)/16. The proof
+                below works for arbitrarily large t without using the closed form of the integral.
+            </p>
         </div>
         <p v-else class="limits">
             Lean checked this lemma under its stated assumptions. The full paper theorem has not
@@ -73,7 +98,13 @@ function download() {
         </p>
         <div class="tools">
             <button type="button" @click="switchView">
-                {{ whole ? ( counterexample ? 'Show main theorem' : 'Show selected lemma' ) : 'Show complete file' }}
+                {{
+                    whole
+                        ? counterexample
+                            ? 'Show main theorem'
+                            : 'Show selected lemma'
+                        : 'Show complete file'
+                }}
             </button>
             <button type="button" @click="download">Download {{ claim.paperId }}.lean</button>
         </div>
@@ -81,7 +112,12 @@ function download() {
             {{ whole ? 'Complete module' : 'Excerpt · see the complete file for definitions' }}
             · {{ claim.paperId }}.lean · line {{ line }}
         </p>
-        <pre ref="viewer" tabindex="0" @scroll="remember" :aria-label="step.name + ' Lean source'"><code>{{ code }}</code></pre>
+        <pre
+            ref="viewer"
+            tabindex="0"
+            @scroll="remember"
+            :aria-label="step.name + ' Lean source'"
+        ><code>{{ code }}</code></pre>
         <details>
             <summary>Version and reproducibility</summary>
             <p>{{ claim.id }} · {{ claim.sourceVersion }} · {{ claim.locator }}</p>
@@ -89,9 +125,16 @@ function download() {
             <p>{{ file.toolchain }} · Mathlib {{ file.mathlib }}</p>
             <p>Axioms · {{ file.axioms.join( ', ' ) }}</p>
             <p>File SHA-256 · {{ file.sha256 }}</p>
-            <p>In a project with the versions above, check the downloaded file with
-                <code>lake env lean {{ claim.paperId }}.lean</code>.</p>
-            <p>For all modules, run <code>lake env node check.mjs</code> in the prepared lean directory.</p>
+            <p>
+                In a project with the versions above, check the downloaded file with
+                <code>lake env lean {{ claim.paperId }}.lean</code>
+                .
+            </p>
+            <p>
+                For all modules, run
+                <code>lake env node check.mjs</code>
+                in the prepared lean directory.
+            </p>
         </details>
     </details>
 </template>
@@ -107,7 +150,9 @@ function download() {
     background: #f4f8f5;
     color: #203e32;
     overflow-wrap: anywhere;
-    font: 14px/1.55 system-ui, sans-serif;
+    font:
+        14px/1.55 system-ui,
+        sans-serif;
 }
 .lean-step summary {
     color: #20503f;
@@ -147,7 +192,10 @@ function download() {
     background: #172c2a;
     color: #eef9f2;
     border-radius: 4px;
-    font: 13px/1.65 'Cascadia Mono', Consolas, monospace;
+    font:
+        13px/1.65 'Cascadia Mono',
+        Consolas,
+        monospace;
     white-space: pre;
     text-align: left;
 }
@@ -160,7 +208,8 @@ function download() {
     border-color: #d69986;
     background: #fff8f5;
 }
-.counterexample summary, .counterexample button {
+.counterexample summary,
+.counterexample button {
     color: #893b29;
 }
 .witness {

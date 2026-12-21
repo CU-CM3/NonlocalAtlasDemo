@@ -117,9 +117,10 @@ export function recordDetails( { kind, evidence } ) {
         if ( Array.isArray( evidence.axioms ) )
             formal.push( 'Axioms: ' + ( evidence.axioms.join( ', ' ) || 'none listed' ) );
     }
-    const heading = kind === 'counterexample' && status === 'passed'
-        ? 'Verified counterexample'
-        : recordLabels[ kind ] + ' · ' + escapeText( status );
+    const heading =
+        kind === 'counterexample' && status === 'passed'
+            ? 'Verified counterexample'
+            : recordLabels[ kind ] + ' · ' + escapeText( status );
     return `<h4>${heading}</h4>
         <p>${rich( summary )}</p><p>${rich( scope )}</p>
         ${kind === 'experiment' ? '<div class="evidence-experiment-slot"></div>' : ''}

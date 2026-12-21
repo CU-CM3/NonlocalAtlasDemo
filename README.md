@@ -6,7 +6,9 @@ Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and re
 
 The [five core modules](lean/README.md) contain checked lemmas for 23 theorem records. On a core paper page, choose a theorem under **Lean 4 · Partial proofs**. The result matrix and Galaxy also show the lemma, its remaining assumptions and the complete source file. A checked step leaves the source verdict, corrections and confidence color unchanged. The [external library examples](lean/extended/README.md) are uncompiled drafts.
 
-The build matches each source hash and declaration to [the audit](lean/audit.json) and a public claim version. Run `node --test lean/test.mjs` after building. The site build requires no Lean installation.
+The separate [N5 counterexample](lean/N5.md) tests the arrangement-independent bound in Theorem 2.1. Open `#paper/N5/N5-T2.1%401?section=theory` and choose **Theorem 2.1** to view the construction. Lean checks a particular family of nodes. Independent review of how this example fits the paper's hypotheses remains open. Use the neighboring square T2 to compare the supported weight formula under the full row rank assumption.
+
+The build matches each source hash and declaration to [the audit](lean/audit.json) and a public claim version. Run `node --test lean/test.mjs lean/confidence.test.mjs` after building. The site build requires no Lean installation.
 
 ## Development Tracker
 
@@ -104,7 +106,15 @@ The map opens in **2D** with **Bundled** lines. Select a thick line to see its l
 
 Select a paper, a connection, or a group count on a line to open its page. **Paper map** restores the diagram. Browser Back returns to the previous page. Each page has a shareable address, such as `#paper/N3` or `#link/N3-cites-N2`.
 
-Select a numbered square to read the result, assumptions, and evidence. White indicates no correctness check. Dashed gray indicates an inconclusive assessment. Red flags a concern. Dark green means the original result is possibly correct. Light green means the proposed correction is possibly correct under the revised assumptions. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. Each check applies only to its claim version.
+Select a numbered square to read the result, assumptions, and evidence. White means there is no qualifying check. Dashed gray means a correctness review left a question open. Pale red marks a concern. Red marks a refuted statement with a negative review citing a verified counterexample for that version.
+
+| Shade | Label | What the record supports |
+| --- | --- | --- |
+| Pale green | Possibly correct after fix | A separate check favors the proposed correction. The original assessment stays on record. |
+| Medium green | Possibly correct | A favorable AI assessment can suffice. A passing analytical review alone also falls here. |
+| Dark green | Supported | The record has an explicit supported verdict with supporting checks or a passed analytical evidence record. Look at the argument and its assumptions. |
+
+These colors describe the evidence recorded for each version. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. A Lean proof of a counterexample is recorded as evidence against the original estimate.
 
 The five core papers include provisional AI assessments of the recorded results. Each uses `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record.
 

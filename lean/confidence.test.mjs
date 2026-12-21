@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { publicData, readData } from '../scripts/model.mjs';
-import { confidenceLabels, contributions } from '../src/contributions.js';
+import { confidenceLabels, confidenceReason, contributions } from '../src/contributions.js';
+import { evidenceLink } from '../src/reading.js';
 import { leanModules } from './atlas.mjs';
 import { signals } from '../src/galaxy/atlas.js';
 
@@ -21,6 +22,9 @@ test('N5 separates the estimate, formula, refinement limit and reported experime
         ['N5-R2@1', 'inconclusive'], ['N5-Fig3@1', 'unchecked'],
     ]);
     const mod = (await leanModules(data)).N5;
+    assert.match(confidenceReason(theory[0]), /Independent review.*pending/);
+    assert.match(confidenceReason(theory[1]), /AI-assisted analytical derivation/);
+    assert.match(evidenceLink(theory[0].evidence[0].url, 'counterexample'), /Source paper/);
     const target = theory[0].claim.id;
     assert.deepEqual(Object.keys(mod.steps), [target]);
     assert.equal(mod.steps[target].name, 'noUniformBound');
@@ -164,6 +168,15 @@ test('a positive review citing the witness cannot stand in for the failing revie
     data.evidence.push(record('counterexample', 'witness'));
     data.reviews.push(review('fail'), { ...review('pass', ['witness']), id: 'test-positive' });
     assert.throws(() => publicData(data), /refut|counterexample/i);
+});
+
+test('the refutation explanation shows the cited counterexample even when another is listed first', () => {
+    const data = fixture();
+    data.claims[0].verdict = 'refuted';
+    data.evidence.push(record('counterexample', 'earlier'),
+        { ...record('counterexample', 'cited'), summary: 'Reviewed construction' });
+    data.reviews.push(review('fail', ['cited']));
+    assert.equal(confidenceReason(row(data)), 'Reviewed construction');
 });
 
 test('refutation stays with its exact version and rejects a cross-version review', () => {
