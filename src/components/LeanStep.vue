@@ -5,12 +5,18 @@ const { claim } = defineProps( { claim: { type: Object, required: true } } );
 const modules = inject( 'leanModules', {} );
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
+const counterexample = computed( () => claim.id === 'N5-T2.1@1' && claim.verdict === 'refuted' );
 const memory = inject( 'leanReading' );
 const saved = memory.get( claim.id ) || { whole: false, positions: new Map() };
+const t = ref( saved.t ?? 19 );
 const whole = ref( saved.whole );
 const viewer = ref( null );
 const line = computed( () => file.value.source.slice( 0, step.value.start ).split( '\n' ).length );
 function remember() {
+    if ( counterexample.value ) {
+        saved.t = t.value;
+        memory.set( claim.id, saved );
+    }
     const pre = viewer.value;
     if ( !pre?.clientHeight ) return;
     saved.positions.set( whole.value, [ pre.scrollLeft, pre.scrollTop ] );
@@ -46,17 +52,28 @@ function download() {
 </script>
 
 <template>
-    <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
-        <summary>Lean 4 · Checked lemma for {{ claim.number }}</summary>
-        <p><strong>Checked step</strong> · {{ step.summary }}</p>
-        <p><strong>Still open</strong> · {{ step.pending }}</p>
-        <p class="limits">
+    <details v-if="step" class="lean-step" :data-lean="claim.id" :class="{ counterexample }" @toggle="restore">
+        <summary>Lean 4 · {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }} {{ claim.number }}</summary>
+        <p><strong>{{ counterexample ? 'Checked counterexample' : 'Checked step' }}</strong> · {{ step.summary }}</p>
+        <p><strong>{{ counterexample ? 'Scope' : 'Still open' }}</strong> · {{ step.pending }}</p>
+        <div v-if="counterexample" class="witness">
+            <strong>Move the middle node toward the line through the other two</strong>
+            <p>Keep (−¼, ¼) and (¼, ¼) fixed. Put the third point at (0, ¼ + 1/(4t)).
+                Every t &gt; 1 gives a noncollinear triple. Exactness forces the middle weight to be −πt.</p>
+            <label>Parameter t = {{ t }}
+                <input type="range" min="2" max="163" step="1" v-model.number="t">
+            </label>
+            <output>Middle weight = −{{ t }}π · Absolute error = {{ t === 3 ? '0' : Math.abs( t - 3 ) / 16 + 'π' }}</output>
+            <p class="limits">The illustration uses the disk integral π/4 and quadrature π(t + 1)/16.
+                The proof below works for arbitrarily large t without using the closed form of the integral.</p>
+        </div>
+        <p v-else class="limits">
             Lean checked this lemma under its stated assumptions. The full paper theorem has not
             been verified here.
         </p>
         <div class="tools">
             <button type="button" @click="switchView">
-                {{ whole ? 'Show selected lemma' : 'Show complete file' }}
+                {{ whole ? ( counterexample ? 'Show main theorem' : 'Show selected lemma' ) : 'Show complete file' }}
             </button>
             <button type="button" @click="download">Download {{ claim.paperId }}.lean</button>
         </div>
@@ -74,7 +91,7 @@ function download() {
             <p>File SHA-256 · {{ file.sha256 }}</p>
             <p>In a project with the versions above, check the downloaded file with
                 <code>lake env lean {{ claim.paperId }}.lean</code>.</p>
-            <p>For all five modules, run <code>lake env node check.mjs</code> in the prepared lean directory.</p>
+            <p>For all modules, run <code>lake env node check.mjs</code> in the prepared lean directory.</p>
         </details>
     </details>
 </template>
@@ -138,6 +155,29 @@ function download() {
     color: inherit;
     background: none;
     font: inherit;
+}
+.lean-step.counterexample {
+    border-color: #d69986;
+    background: #fff8f5;
+}
+.counterexample summary, .counterexample button {
+    color: #893b29;
+}
+.witness {
+    margin: 14px 0;
+    padding-block: 10px;
+    border-block: 1px solid #c88c7c88;
+}
+.witness input {
+    display: block;
+    width: 100%;
+    margin: 6px 0 8px;
+    accent-color: #b45739;
+}
+.witness output {
+    display: block;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 .paper-galaxy .lean-step {
     background: #10283d;

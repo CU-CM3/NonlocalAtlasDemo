@@ -15,7 +15,6 @@
     "excludedDois": [
       "10.1137/110833294",
       "10.1137/13091631X",
-      "10.1016/j.cma.2018.08.016",
       "10.1016/j.cma.2021.113691"
     ],
     "catalogSource": "NonlocalAtlas"
@@ -686,7 +685,7 @@
       "status": "selected",
       "versionUrl": "https://arxiv.org/pdf/1912.06270v1",
       "url": "https://doi.org/10.1016/j.cma.2020.113038",
-      "role": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of S07 [55].",
+      "role": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of N5 [64].",
       "referenceCount": 85,
       "citationCount": 21,
       "citationSource": "https://api.crossref.org/works/10.1016%2Fj.cma.2020.113038",
@@ -783,7 +782,7 @@
       "versionLabel": "Published version (2021)",
       "versionUrl": "https://epubs.siam.org/doi/10.1137/19M1277801",
       "url": "https://doi.org/10.1137/19M1277801",
-      "role": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. S07 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
+      "role": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. N5 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
       "readingGuide": [
         "Read the abstract and problem formulation first.",
         "Use the verified references on this page to locate the core papers. The theorem assumptions still need to be extracted."
@@ -1911,6 +1910,50 @@
         "Finite elements",
         "Fractional Laplacian"
       ]
+    },
+    {
+      "id": "N5",
+      "title": "An asymptotically compatible meshfree quadrature rule for nonlocal problems with applications to peridynamics",
+      "authors": [
+        "Nathaniel Trask",
+        "Huaiqian You",
+        "Yue Yu",
+        "Michael L. Parks"
+      ],
+      "year": 2019,
+      "doi": "10.1016/j.cma.2018.08.016",
+      "shortTitle": "Meshfree quadrature for nonlocal problems",
+      "mapLabel": "Meshfree quadrature",
+      "cluster": "Meshfree methods and peridynamics",
+      "summary": "The authors fit quadrature weights to polynomial moments on particle neighborhoods and apply the rule to nonlocal diffusion and peridynamics.",
+      "conclusion": "The paper gives a constrained least-squares rule, claims a pointwise error bound independent of the particle arrangement and reports tests on cracked domains. These results have separate checks.",
+      "demoQuestion": "Can exact polynomial moments control the error for every arrangement of particles?",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "tier": "secondary",
+      "visibility": "public",
+      "status": "selected",
+      "versionYear": 2019,
+      "versionLabel": "2019 journal edition, CMAME 343, pp. 151–165. Published online 5 September 2018.",
+      "versionUrl": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "url": "https://doi.org/10.1016/j.cma.2018.08.016",
+      "journal": "Computer Methods in Applied Mechanics and Engineering 343, 151–165",
+      "readingGuide": [
+        "Compare the signed weights allowed by (2.2) with the estimate on p. 156. Then check the additional particle-family conditions in Remark 2."
+      ],
+      "referenceCount": 28,
+      "referenceSource": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "theoremIndex": [
+        "Theorem 2.1"
+      ],
+      "priorities": [
+        "Theorem 2.1 and the dependence on particle geometry"
+      ],
+      "keywords": [
+        "Meshfree quadrature",
+        "Moment reproduction",
+        "Peridynamics"
+      ],
+      "sourceSha256": "8c271627c322112f81eea59f54c570db4a64eb24fa399d94b64f12dd289a6b31"
     }
   ],
   "tasks": [
@@ -4847,7 +4890,7 @@
       ],
       "notation": [],
       "locator": "arXiv v1 (2019); §3.1, Theorem 1, Eq. (3.12), pp. 15–16",
-      "scope": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of S07 [55].",
+      "scope": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of N5 [64].",
       "importance": "Distinguishes the subproblem theorem, the coupling algorithm, and numerical evidence for the full algorithm.",
       "sourceUrl": "https://arxiv.org/pdf/1912.06270v1",
       "sourceVersion": "arXiv:1912.06270v1 · 2019-12-13",
@@ -4875,7 +4918,7 @@
       ],
       "notation": [],
       "locator": "§4.1–4.3; Abstract; pp. 24–39",
-      "scope": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of S07 [55].",
+      "scope": "Cites N2 [48], N3 [49], and C1 [66]. Uses Neumann-type boundary tools at the nonlocal/local interface and cites the quadrature method of N5 [64].",
       "importance": "Distinguishes the subproblem theorem, the coupling algorithm, and numerical evidence for the full algorithm.",
       "sourceUrl": "https://arxiv.org/pdf/1912.06270v1",
       "sourceVersion": "arXiv:1912.06270v1 · 2019-12-13",
@@ -4904,7 +4947,7 @@
       ],
       "notation": [],
       "locator": "Publisher Abstract",
-      "scope": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. S07 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
+      "scope": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. N5 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
       "importance": "Links the error analysis of N1 and N2 to practical meshfree algorithms and allows direct comparison with S12.",
       "sourceUrl": "https://epubs.siam.org/doi/10.1137/19M1277801",
       "sourceVersion": "Published version (2021)",
@@ -4931,7 +4974,7 @@
       ],
       "notation": [],
       "locator": "Publisher Abstract",
-      "scope": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. S07 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
+      "scope": "Cites C1 [11], C2 [12], N1 [41], and N2 [42]. N5 [43] takes the quadrature route. S12 extends this paper's scalar framework to the vector Navier operator.",
       "importance": "Links the error analysis of N1 and N2 to practical meshfree algorithms and allows direct comparison with S12.",
       "sourceUrl": "https://epubs.siam.org/doi/10.1137/19M1277801",
       "sourceVersion": "Published version (2021)",
@@ -9151,6 +9194,104 @@
       "section": "numerical",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "visibility": "public",
+      "paperId": "N5",
+      "version": 1,
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "sourceVersion": "2019 journal edition, CMAME 343, pp. 151–165. Published online 5 September 2018.",
+      "extractionStatus": "full_text_statement",
+      "workflow": "in_progress",
+      "section": "theory",
+      "id": "N5-T2.1@1",
+      "number": "Theorem 2.1",
+      "title": "A quadrature error bound independent of particle arrangement",
+      "priority": "core",
+      "claimKind": "theorem",
+      "verdict": "refuted",
+      "statement": "The authors claim that a constant \\(C>0\\) independent of the arrangement of the particles satisfies \\[\\left|\\int_{B(x,\\delta)}K(x,y)u(y)\\,dy-\\sum_j K(x,x_j)u(x_j)\\omega_j\\right|\\le C\\delta^{n+1-\\alpha+d}.\\]",
+      "assumptions": [
+        "Fix \\(x\\) and use quadrature nodes in \\(B(x,\\delta)\\subset\\mathbb R^d\\). Write \\(K(x,y)=a(x,y)/|y-x|^\\alpha\\) with \\(a(x,y)\\le C_a\\) on the ball. Here \\(a\\) denotes the numerator printed as \\(n(x,y)\\).",
+        "Take \\(u\\in C^p\\), \\(p>n\\), \\(m>0\\). The moments and samples must exist. Use weights from (2.2) minimizing \\(\\sum_j\\omega_j^2\\) subject to exact reproduction of both \\(P_m\\) and \\(K(x,\\cdot)P_n\\)."
+      ],
+      "locator": "§2, pp. 154–156. Equations (2.2)–(2.3) on p. 154, Theorem 2.1 on p. 155, proof on pp. 155–156.",
+      "scope": "The pointwise estimate as printed. The theorem specifies neither positive weights nor a uniform lower bound on the quality of the particle geometry.",
+      "reviewNotes": [
+        "The discrete triangle inequality needs absolute weights. The counterexample checks that the actual minimizing weights can violate the estimate. Independent review of the specialization remains open."
+      ]
+    },
+    {
+      "visibility": "public",
+      "paperId": "N5",
+      "version": 1,
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "sourceVersion": "2019 journal edition, CMAME 343, pp. 151–165. Published online 5 September 2018.",
+      "extractionStatus": "full_text_statement",
+      "workflow": "in_progress",
+      "section": "theory",
+      "id": "N5-Eq2.5@1",
+      "number": "Eq. (2.5)",
+      "title": "Minimum-norm weights when the moment matrix has full row rank",
+      "claimKind": "formula",
+      "verdict": "supported",
+      "statement": "With \\(S=BB^\\top\\) invertible, the minimum-norm solution of \\(B\\omega=g\\) in (2.2) is \\[\\omega=B^\\top S^{-1}g.\\]",
+      "assumptions": [
+        "Use the real constraint matrix with \\(B_{ij}=p_i(x_j)\\) and the vector of exact moments \\(g_i=\\int_{B(x,\\delta)}p_i(y)\\,dy\\). Its rows are independent, so \\(S\\) is invertible."
+      ],
+      "locator": "§2, p. 154, Eqs. (2.2), (2.4) and (2.5).",
+      "scope": "Ordinary inverse only. The index convention and block system (2.4) place constraints in rows. The dimension printed in the prose beside (2.4) is transposed.",
+      "reviewNotes": [
+        "The derivation does not cover the pseudoinverse, the stated operation count or stability as nodes move."
+      ]
+    },
+    {
+      "visibility": "public",
+      "paperId": "N5",
+      "version": 1,
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "sourceVersion": "2019 journal edition, CMAME 343, pp. 151–165. Published online 5 September 2018.",
+      "extractionStatus": "full_text_statement",
+      "workflow": "in_progress",
+      "section": "theory",
+      "id": "N5-R2@1",
+      "number": "Remark 2",
+      "title": "Local convergence along quasi-uniform refinements",
+      "claimKind": "remark",
+      "verdict": "unresolved",
+      "statement": "The authors infer convergence of the discrete nonlocal operator to its continuum counterpart, followed by convergence of the discrete solution to the local solution as the horizon and spacing vanish together.",
+      "assumptions": [
+        "Use a quasi-uniform particle family with \\(\\delta=Mh\\) for fixed \\(M>0\\), roughly constant neighbor count and retained unisolvency. Require \\(n>\\alpha\\) and a kernel scaling giving the local continuum limit."
+      ],
+      "locator": "§2, p. 156, Remark 2.",
+      "scope": "A coupled limit for restricted particle families, including a statement about solutions.",
+      "reviewNotes": [
+        "Check uniform stability of the moment systems and of the discrete solution operator along this particular refinement path."
+      ]
+    },
+    {
+      "visibility": "public",
+      "paperId": "N5",
+      "version": 1,
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "sourceVersion": "2019 journal edition, CMAME 343, pp. 151–165. Published online 5 September 2018.",
+      "extractionStatus": "full_text_statement",
+      "workflow": "plan",
+      "section": "numerical",
+      "id": "N5-Fig3@1",
+      "number": "Figure 3",
+      "title": "Reported error for the manufactured crack problem",
+      "claimKind": "numerical",
+      "verdict": "unreviewed",
+      "statement": "On the refinements in Figure 3 the authors report first-order decay in \\(\\delta\\) of the displacement error in the discrete \\(\\ell_2\\) and maximum norms. They also plot the normal error on \\(y=0\\) and compare with weights \\(h^2\\).",
+      "assumptions": [
+        "Use the square with sides from \\(-\\pi\\) to \\(\\pi\\), bulk modulus 1 and Poisson ratio \\(1/4\\). Break bonds crossing \\(x=0\\) and impose \\(u_{tf}=(x+y,-x-3y)\\) on the exterior collar as in §§4–5.1."
+      ],
+      "locator": "§5.1, p. 160, Figure 3.",
+      "scope": "Reported experiment on the manufactured traction-free crack only. No independent run is recorded.",
+      "reviewNotes": [
+        "Reconstruct the particles, horizon sequence and broken bonds before comparing both error norms."
+      ]
     }
   ],
   "reviews": [
@@ -10960,6 +11101,42 @@
       "scope": "This rerun checks the atlas interior stencil derived from (24) and (27). It gives no evidence about either boundary condition.",
       "notes": "The symmetric stencil cancels the linear term. Dividing by the discrete second moment gives exactly \\(-2\\) for \\(u(x)=x^2\\). With eight points per side, the sine test gave successive orders from 1.984 to 2.000 as the radius fell from \\(1/4\\) to \\(1/128\\).",
       "evidenceIds": []
+    },
+    {
+      "id": "review-N5-T2.1@1",
+      "visibility": "public",
+      "claimId": "N5-T2.1@1",
+      "reviewer": "AI-assisted mathematical review",
+      "method": "analytical",
+      "result": "fail",
+      "evidenceIds": [
+        "N5-counterexample@1"
+      ],
+      "scope": "The quantifier over particle arrangements in the printed bound. No judgment about the remaining claims or about a modified theorem with uniform stability assumptions.",
+      "notes": "On p. 156 a triangle inequality for the discrete remainder needs \\(|\\omega_j|\\). Reproducing constants fixes the signed sum only. On the unit disk the three-node family below gives the unique optimizer and an unbounded error with the same smooth function and kernel. The absence of an arrangement-independent constant refutes the stated estimate."
+    },
+    {
+      "id": "review-N5-Eq2.5@1",
+      "visibility": "public",
+      "claimId": "N5-Eq2.5@1",
+      "reviewer": "AI-assisted analytical derivation",
+      "method": "analytical",
+      "result": "pass",
+      "evidenceIds": [],
+      "scope": "Only the ordinary-inverse formula with constraints in rows, as in the block system (2.4). No human expert approval is recorded.",
+      "notes": "Set \\(w=B^\\top S^{-1}g\\). Then \\(Bw=SS^{-1}g=g\\). Every feasible alternative is \\(w+z\\) with \\(Bz=0\\), so \\(w^\\top z=(S^{-1}g)^\\top Bz=0\\). Hence \\(\\|w+z\\|^2=\\|w\\|^2+\\|z\\|^2\\), strictly larger unless \\(z=0\\). This proves uniqueness and minimality. It gives no uniform bound as the nodes move."
+    },
+    {
+      "id": "assessment-N5-R2@1",
+      "visibility": "public",
+      "claimId": "N5-R2@1",
+      "reviewer": "AI-assisted reading",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "inconclusive",
+      "evidenceIds": [],
+      "scope": "The quasi-uniform coupled limit discussed in Remark 2.",
+      "notes": "The counterexample fixes the horizon and varies a three-node geometry. It does not settle this refinement limit. I could not verify a uniform bound on the moment inverses or the discrete stability estimate needed to pass from operator consistency to solution convergence."
     }
   ],
   "corrections": [
@@ -11252,6 +11429,25 @@
       "url": "./data/experiment.json",
       "environment": "Node.js v24.22.3",
       "artifactSha256": "443518a8f1e4c96868fdfdea2292e73bcb70ccbed24881833dcf26679377e023"
+    },
+    {
+      "id": "N5-counterexample@1",
+      "visibility": "public",
+      "claimId": "N5-T2.1@1",
+      "kind": "counterexample",
+      "status": "passed",
+      "url": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "summary": "A family of admissible three-point rules has unbounded error on the unit disk. Lean verifies the counterexample for a fixed kernel and test function.",
+      "scope": "Take \\(x=0,\\ d=2,\\ \\delta=1,\\ K=1,\\ \\alpha=0,\\ m=n=1,\\ p=2,\\ u(y)=y_1^2\\). For \\(t>1\\), use \\((-1/4,1/4),(0,1/4+1/(4t)),(1/4,1/4)\\). Both moment families reduce to affine functions. The moments \\((\\pi,0,0)\\) force weights \\(\\pi((1+t)/2,-t,(1+t)/2)\\). This unique feasible vector minimizes (2.2). Hand calculation gives \\(Q=\\pi(1+t)/16\\) and \\(I=\\pi/4\\), so the error is \\(\\pi|t-3|/16\\). Lean uses only positive disk mass and a fixed integral. The correspondence with the printed hypotheses still needs independent review.",
+      "artifactSha256": "1459e1696ceb01374ee4e10de5fcc8f9d0f071b5f88ef67aadb4142620b7bd89",
+      "environment": "Lean 4.22.0-rc3 · Mathlib 68bc12adcc1f725a42c969d4cd2d46af1c71f7c8 · SHA-256 of N5.lean with LF endings",
+      "command": "lake env lean Nonlocal/N5.lean",
+      "noSorry": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "edges": [
@@ -13356,6 +13552,90 @@
       "locator": "Reference [13], PDF p. 39",
       "source": "https://arxiv.org/pdf/2001.00649#page=39",
       "rationale": "Reproducing kernel collocation for the Navier equation cites Kernel choice and energy stability.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-N5-P1",
+      "kind": "cites",
+      "from": "N5",
+      "to": "P1",
+      "locator": "p. 165, reference [1]",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "rationale": "The bibliography lists Silling’s reformulation of elasticity with long-range forces.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-N5-P13",
+      "kind": "cites",
+      "from": "N5",
+      "to": "P13",
+      "locator": "pp. 153 and 159, reference [3] on p. 165",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "rationale": "The authors cite the meshfree peridynamic method of Silling and Askari.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-N5-P5",
+      "kind": "cites",
+      "from": "N5",
+      "to": "P5",
+      "locator": "p. 152, reference [5] on p. 165",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "rationale": "The authors and title match the bond-based system with a Dirichlet volume constraint. The end page in the reference differs.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-N5-N2",
+      "kind": "cites",
+      "from": "N5",
+      "to": "N2",
+      "locator": "p. 153, reference [8] on p. 165",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "rationale": "The reference identifies the asymptotically compatible schemes paper by Tian and Du.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-S12-N5",
+      "kind": "cites",
+      "from": "S12",
+      "to": "N5",
+      "locator": "arXiv:2001.00649v2, pp. 2–3 and reference [38] on p. 41",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "The authors discuss meshfree quadrature and list the Trask et al. article.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-S08-N5",
+      "kind": "cites",
+      "from": "S08",
+      "to": "N5",
+      "locator": "p. S850, reference [64]",
+      "source": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
+      "rationale": "The bibliography identifies the quadrature paper by Trask et al. by author and title.",
+      "evidenceIds": [],
+      "visibility": "public",
+      "importanceScore": 1
+    },
+    {
+      "id": "cite-S10-N5",
+      "kind": "cites",
+      "from": "S10",
+      "to": "N5",
+      "locator": "SIAM reference list, item [43]",
+      "source": "https://epubs.siam.org/doi/10.1137/19M1277801",
+      "rationale": "The publisher lists the meshfree quadrature article by Trask et al. in the references.",
       "evidenceIds": [],
       "visibility": "public",
       "importanceScore": 1
@@ -18268,6 +18548,97 @@
       "source": "https://api.crossref.org/works/10.1016%2Fj.cma.2020.113264",
       "locator": "Crossref reference[38] · key 10.1016/j.cma.2020.113264_b39",
       "notes": "The publisher’s reference list in Crossref includes DOI 10.1137/17M1139874.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-N5-P1",
+      "targetId": "cite-N5-P1",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.334Z",
+      "result": "matched",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "locator": "p. 165, reference [1]",
+      "notes": "The bibliography lists Silling’s reformulation of elasticity with long-range forces.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-N5-P13",
+      "targetId": "cite-N5-P13",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "locator": "pp. 153 and 159, reference [3] on p. 165",
+      "notes": "The authors cite the meshfree peridynamic method of Silling and Askari.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-N5-P5",
+      "targetId": "cite-N5-P5",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "locator": "p. 152, reference [5] on p. 165",
+      "notes": "The authors and title match the bond-based system with a Dirichlet volume constraint. The end page in the reference differs.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-N5-N2",
+      "targetId": "cite-N5-N2",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://www.sciencedirect.com/science/article/pii/S004578251830402X",
+      "locator": "p. 153, reference [8] on p. 165",
+      "notes": "The reference identifies the asymptotically compatible schemes paper by Tian and Du.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-S12-N5",
+      "targetId": "cite-S12-N5",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "locator": "arXiv:2001.00649v2, pp. 2–3 and reference [38] on p. 41",
+      "notes": "The authors discuss meshfree quadrature and list the Trask et al. article.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-S08-N5",
+      "targetId": "cite-S08-N5",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
+      "locator": "p. S850, reference [64]",
+      "notes": "The bibliography identifies the quadrature paper by Trask et al. by author and title.",
+      "visibility": "public"
+    },
+    {
+      "id": "audit-cite-S10-N5",
+      "targetId": "cite-S10-N5",
+      "targetType": "edge",
+      "method": "primary_bibliography",
+      "reviewer": "AI-assisted bibliography check",
+      "checkedAt": "2026-12-21T19:12:04.335Z",
+      "result": "matched",
+      "source": "https://epubs.siam.org/doi/10.1137/19M1277801",
+      "locator": "SIAM reference list, item [43]",
+      "notes": "The publisher lists the meshfree quadrature article by Trask et al. in the references.",
       "visibility": "public"
     }
   ],

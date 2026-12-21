@@ -7,6 +7,7 @@ const { site } = defineProps( { site: Object } );
 const claim = computed( () => site.claim );
 const correction = computed( () => site.assessments.find( ( review ) => review.correction )?.correction );
 const reviews = computed( () => site.assessments.filter( ( row ) => row.method === 'ai_review' ) );
+const analysis = computed( () => site.reviews.filter( ( row ) => row.method === 'analytical' ) );
 
 // Some results contain dozens of formulas. Convert only what the reader opens.
 const opened = reactive( new Set() );
@@ -18,6 +19,19 @@ function toggle( id, event ) {
 
 <template>
     <LeanStep :key="claim.id" :claim="claim" />
+    <details
+        v-for="check in analysis"
+        :key="check.id"
+        class="result-note analysis"
+        @toggle="toggle( check.id, $event )"
+    >
+        <summary>Analytical review · {{ check.result }}</summary>
+        <template v-if="opened.has( check.id )">
+            <h4>{{ check.reviewer }}</h4>
+            <p v-html="rich( check.notes )"></p>
+            <p class="subtle" v-html="rich( check.scope )"></p>
+        </template>
+    </details>
     <details v-if="correction" class="result-note proposed" @toggle="toggle( 'fix', $event )">
         <summary>Proposed correction</summary>
         <template v-if="opened.has( 'fix' )">

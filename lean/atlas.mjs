@@ -11,9 +11,12 @@ const editions = {
     S12: [2020, 'https://arxiv.org/pdf/2001.00649v2'],
 };
 export const papers = Object.keys(editions);
+editions.N5 = [2019, 'https://www.sciencedirect.com/science/article/pii/S004578251830402X'];
+export const allModules = Object.keys(editions);
 // Fingerprints of the two reviewed catalog descriptions (Chinese and English).
 // They include any original PDF digest available in the catalog.
 const fingerprints = {
+    N5: ['586dc1870eded96adce889e789759be76154658768d388a05451af72f4b8367c'],
     C2: ['e719cc2eb1464fc842757d3d246f5b1c5a49dd0e5cb72c1527d51d7265a8ec1c', '9023036a7e6ba9576f960aa30d5746572b66c7b4cd2b9516ec2b5222ef94a539'],
     N2: ['d0bc206b36832e915400c86227afcad152534f5d83837f5828fcc3eff7c19a62', 'bd1ea23f4f9fef4747f02f5ed1d13d66586e00d8ef5b9a12e38e83853603aa22'],
     S02: ['39baf088698494c75734c03ca4ca3e5b42aa3e5fb0d3ad6fa11148cab8e8ee7a', '9564ca52c2c3d70661fc81edb9ee7f6715984a685507466bab349e056115a830'],
@@ -31,7 +34,7 @@ async function read(name) {
 }
 
 export async function readModule(id) {
-    assert(papers.includes(id));
+    assert(allModules.includes(id));
     assert((await lstat(new URL('Nonlocal', import.meta.url))).isDirectory());
     const source = await read('Nonlocal/' + id + '.lean');
     const sha256 = createHash('sha256').update(source).digest('hex');
@@ -52,8 +55,24 @@ export async function readModule(id) {
     return { source, sha256, steps };
 }
 
-// Only the five fixed modules are eligible. An audit of a lemma never changes
-// a source claim, review, correction, verdict or formal evidence record.
+// The original five papers have partial proof steps. The optional N5 module
+// checks a counterexample. It must never appear as a proof of the estimate.
+function verifyCounterexample(atlas, claim, mod) {
+    const target = JSON.stringify([claim.statement, claim.assumptions, claim.scope, claim.locator]);
+    assert.equal(createHash('sha256').update(target).digest('hex'),
+        '3ea034d21a786b66c74ec89a8b60a0ca4c35d31ec00d8d139feb02fe59ae4dd4',
+        'Changed N5 target requires a new claim version and review');
+    const evidence = atlas.evidence.find(e => e.id === 'N5-counterexample@1');
+    assert(claim.verdict === 'refuted' && evidence?.claimId === claim.id &&
+        evidence.kind === 'counterexample' && evidence.status === 'passed' &&
+        evidence.noSorry === true && evidence.artifactSha256 === mod.sha256 &&
+        !atlas.evidence.some(e => e.claimId === claim.id && e.kind === 'formal' && e.status === 'passed'),
+        'N5 counterexample scope or artifact mismatch');
+    assert.deepEqual(evidence.axioms, axioms, claim.id);
+    assert(atlas.reviews.some(r => r.claimId === claim.id && r.result === 'fail' &&
+        r.method === 'analytical' && r.evidenceIds.includes(evidence.id)), 'Missing N5 counterexample review');
+}
+
 export async function leanModules(atlas) {
     const audit = JSON.parse(await read('audit.json'));
     assert.equal((await read('lean-toolchain')).trim(), toolchain);
@@ -61,10 +80,12 @@ export async function leanModules(atlas) {
     assert.equal(audit.toolchain, toolchain);
     assert.equal(audit.mathlib, mathlib);
     const result = {};
-    for (const id of papers) {
+    for (const id of allModules) {
         const [year, url] = editions[id];
         const paper = atlas.papers.find(p => p.id === id);
-        assert(paper?.tier === 'core' && paper.versionYear === year, 'Source paper mismatch: ' + id);
+        if (id === 'N5' && !paper) continue; // Original Chinese collection.
+        assert(paper?.tier === (id === 'N5' ? 'secondary' : 'core') &&
+            paper.versionYear === year, 'Source paper mismatch: ' + id);
         const mod = await readModule(id);
         const record = audit.modules[id];
         assert.equal(record.sha256, mod.sha256, 'Recheck modified Lean source: ' + id);
@@ -78,6 +99,7 @@ export async function leanModules(atlas) {
             const fingerprint = createHash('sha256').update(edition).digest('hex');
             assert(fingerprints[id].includes(fingerprint), 'Wrong edition description: ' + key);
             assert.deepEqual(record.declarations[step.name], axioms, key);
+            if (id === 'N5') verifyCounterexample(atlas, c, mod);
         }
         result[id] = { ...mod, toolchain, mathlib, axioms };
     }

@@ -9,7 +9,7 @@ import {
     textTitle,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
-import { confidenceLabels as labels } from '../contributions.js';
+import { confidenceExplanations, confidenceLabels as labels } from '../contributions.js';
 import { matrixHref } from '../search-location.js';
 import { resultRowsKey } from '../result-search.js';
 import { pathFrom, readingGraph } from '../path-reader.js';
@@ -32,6 +32,7 @@ const selected = shallowRef( results.find( ( item ) => item.claim.id === initial
 const catalog = inject( resultRowsKey );
 const modules = inject( 'leanModules', {} );
 const proofs = results.filter( ( { claim } ) => modules[ claim.paperId ]?.steps[ claim.id ] );
+const counterexample = proofs.some( ( item ) => item.status === 'refuted' );
 const paths = computed(
     () =>
         selected.value &&
@@ -121,8 +122,8 @@ function mountDemo( element ) {
                     a supported verdict or passed analytical evidence.
                 </p>
             </details>
-            <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean proof steps">
-                <strong>Lean 4 · Partial proofs</strong>
+            <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean checks">
+                <strong>Lean 4 · {{ counterexample ? 'Counterexample' : 'Partial proofs' }}</strong>
                 <button
                     v-for="item in proofs"
                     :key="item.claim.id"
@@ -205,6 +206,14 @@ function mountDemo( element ) {
                             View building in Galaxy
                         </a>
                     </div>
+                    <p class="confidence-reason" :data-status="selected.status">
+                        <strong>{{ labels[ selected.status ] }}</strong>
+                        <template v-if="selected.status === 'supported' && selected.claim.verdict === 'supported' && otherChecks.some( r => r.method === 'analytical' && r.result === 'pass' )">
+                            The Atlas accepted the argument below for the stated assumptions.
+                            Expert approval and Lean verification are separate checks.
+                        </template>
+                        <template v-else>{{ confidenceExplanations[ selected.status ] }}</template>
+                    </p>
                     <LeanStep :claim="selected.claim" />
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
                         <div
@@ -260,8 +269,8 @@ function mountDemo( element ) {
                         <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
                     <div v-else v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
-                    <details v-if="otherChecks.length">
-                        <summary>Other recorded checks</summary>
+                    <details v-if="otherChecks.length" :open="['refuted', 'supported'].includes( selected.status )">
+                        <summary>{{ selected.status === 'supported' ? 'Supporting argument' : 'Other recorded checks' }}</summary>
                         <div v-html="recordedChecks( otherChecks, selected.claim.id )"></div>
                     </details>
                     <div

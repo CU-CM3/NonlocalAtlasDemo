@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { delimiter, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { readModule, papers, toolchain, mathlib, axioms } from './atlas.mjs';
+import { readModule, allModules as papers, toolchain, mathlib, axioms } from './atlas.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const out = resolve('.lake/build/lib/lean');

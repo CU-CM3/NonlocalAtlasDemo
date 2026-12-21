@@ -134,11 +134,11 @@ export function isInteriorExperiment( evidence ) {
     return evidence.kind === 'numerical' && evidence.widget === 'interior-midpoint';
 }
 
-export function evidenceLink( url ) {
+export function evidenceLink( url, kind ) {
     if ( url === './data/experiment.json' ) {
         return '<a href="./data/experiment.json" target="_blank" rel="noopener">Experiment results (JSON)</a>';
     }
-    return externalLink( url, 'Code and records' );
+    return externalLink( url, kind === 'counterexample' ? 'Source paper' : 'Code and records' );
 }
 
 const status = {
@@ -299,7 +299,7 @@ function evidenceSummary( evidence ) {
     return `<div class="deck-evidence">
         <small>${escapeText( evidence.kind )} · ${escapeText( evidence.status )}</small>
         <b>${escapeText( evidence.summary )}</b><p>${rich( evidence.scope )}</p>
-        ${evidenceLink( evidence.url )}${command}${environment}${hash}
+        ${evidenceLink( evidence.url, evidence.kind )}${command}${environment}${hash}
     </div>`;
 }
 

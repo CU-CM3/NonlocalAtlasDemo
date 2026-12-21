@@ -1,5 +1,10 @@
 // One proof step per source claim. The second sentence names the open obligation.
 export const notes = {
+  'N5-T2.1@1': [
+    'On the unit disk with K = 1 and u(y) = y₁², every proposed error bound is exceeded by some three distinct interior nodes using the unique minimum-norm weights exact on affine functions.',
+    'This contradicts the arrangement-independent bound as printed. The match to the paper requires reading its assumptions. Convergence on restricted particle families and the simulations remain separate questions.',
+    '固定单位圆盘、常数核和 u(y) = y₁²。给定任意误差上界，都能选出三个互异内点，使对仿射函数精确的唯一最小范数权重产生更大误差。',
+    '反例只针对原文与排布无关的上界。原文条件与 Lean 的对应仍需人工核对。受限粒子族收敛性和数值实验须分别检查。'],
   'C2-T3.1@1': [
     'Swapping the two variables gives the adjoint pairing for an antisymmetric linear kernel.',
     'Identify the three paper operators and verify their domains and integrability.',

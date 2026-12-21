@@ -410,6 +410,10 @@ function validateEvidence( evidence, lookup ) {
                 isTextList( evidence.axioms ),
             evidence.id + ': formal fidelity / noSorry / axioms required',
         );
+        assertValid(
+            !evidence.axioms.some( ( name ) => /\bsorryAx\b/.test( name ) ),
+            evidence.id + ': passed formal evidence cannot depend on sorryAx',
+        );
     }
 }
 
@@ -468,9 +472,14 @@ function validateVerdict( claim, reviews, passedEvidence ) {
         );
     if ( claim.verdict === 'refuted' )
         assertValid(
-            reviews.some( ( r ) => r.result === 'fail' ) &&
-                passedEvidence.some( ( e ) => e.kind === 'counterexample' ),
-            claim.id + ': refutation needs review and counterexample',
+            reviews.some(
+                ( r ) =>
+                    r.result === 'fail' &&
+                    passedEvidence.some(
+                        ( e ) => e.kind === 'counterexample' && r.evidenceIds.includes( e.id ),
+                    ),
+            ),
+            claim.id + ': refutation needs a failing review citing a passed counterexample',
         );
 }
 

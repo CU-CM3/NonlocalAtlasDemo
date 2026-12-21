@@ -1,4 +1,6 @@
-# Nonlocal Atlas · 五篇论文的 Lean 证明步骤
+# Nonlocal Atlas · 五篇核心论文的证明步骤与 N5 反例
+
+[N5 反例说明](N5.md)和[源码](Nonlocal/N5.lean)单列于原五篇之外。它检查的是 Theorem 2.1 的一个特例如何违反原误差界。中文原图保留原有收录范围，英文 Atlas 本地分支提供 N5 入口。
 
 这五个文件对应 23 条有版本的 Theorem。每个 `-- claim:` 标记下有一条可以检查的引理，附有明确的假设。**目前没有一条原文定理完成了从原始条件到结论的全部形式化与忠实性审查。** 实验、引理和整条原文定理的状态分别记录。
 
@@ -26,7 +28,7 @@ lake build
 lake env node check.mjs
 ```
 
-只读单篇可用 `lake env lean Nonlocal/N2.lean`。复验脚本检查实际工具链、Mathlib 提交、五个模块与联合导入、占位符和每个主声明的 `#print axioms`。审核通过的 23 个主声明使用 Lean 常规公理 `propext`、`Classical.choice`、`Quot.sound`。结果见 [audit.json](audit.json)。源文件按 UTF-8 和 LF 计算 SHA-256。修改声明后先复核范围与 [notes.mjs](notes.mjs)，再用 `lake env node check.mjs --record` 更新记录。网站构建只读取核验记录，未安装 Lean 也可运行。
+只读单篇可用 `lake env lean Nonlocal/N2.lean`。复验脚本检查实际工具链、Mathlib 提交、六个模块与联合导入、占位符和每个主声明的 `#print axioms`。23 个证明步骤和 1 个反例的主声明使用 Lean 常规公理 `propext`、`Classical.choice`、`Quot.sound`。结果见 [audit.json](audit.json)。源文件按 UTF-8 和 LF 计算 SHA-256。修改声明后先复核范围与 [notes.mjs](notes.mjs)，再用 `lake env node check.mjs --record` 更新记录。网站构建只读取核验记录，未安装 Lean 也可运行。
 
 ## 阅读界面和扩展
 

@@ -110,22 +110,25 @@ function versionDetails( claim ) {
 export function recordDetails( { kind, evidence } ) {
     const { summary, status, scope, url, command, environment, artifactSha256 } = evidence;
     const formal = [];
-    if ( evidence.kind === 'formal' ) {
+    if ( evidence.kind === 'formal' || evidence.kind === 'counterexample' ) {
         if ( evidence.fidelity ) formal.push( 'Statement fidelity: ' + evidence.fidelity );
         if ( typeof evidence.noSorry === 'boolean' )
             formal.push( 'No admitted proofs confirmed: ' + ( evidence.noSorry ? 'yes' : 'no' ) );
         if ( Array.isArray( evidence.axioms ) )
             formal.push( 'Axioms: ' + ( evidence.axioms.join( ', ' ) || 'none listed' ) );
     }
-    return `<h4>${recordLabels[ kind ]} · ${escapeText( status )}</h4>
+    const heading = kind === 'counterexample' && status === 'passed'
+        ? 'Verified counterexample'
+        : recordLabels[ kind ] + ' · ' + escapeText( status );
+    return `<h4>${heading}</h4>
         <p>${rich( summary )}</p><p>${rich( scope )}</p>
         ${kind === 'experiment' ? '<div class="evidence-experiment-slot"></div>' : ''}
         <details class="evidence-record">
             <summary>Evidence source and details</summary>
-            ${evidenceLink( url )}
+            ${evidenceLink( url, kind )}
             ${command ? `<pre>${escapeText( command )}</pre>` : ''}
             ${environment ? `<p>${escapeText( environment )}</p>` : ''}
-            ${artifactSha256 ? `<p>Archived result SHA-256</p><code>${escapeText( artifactSha256 )}</code>` : ''}
+            ${artifactSha256 ? `<p>${evidence.id === 'N5-counterexample@1' ? 'N5.lean (LF)' : 'Archived result'} SHA-256</p><code>${escapeText( artifactSha256 )}</code>` : ''}
             ${formal.length ? richList( formal ) : ''}
         </details>`;
 }
