@@ -6,8 +6,8 @@ export const confidenceLabels = {
     inconclusive: 'Inconclusive',
     concern: 'Concern',
     refuted: 'Refuted',
-    positive: 'Possibly correct',
     fixed: 'Possibly correct after fix',
+    positive: 'Possibly correct',
     supported: 'Supported',
     expert: 'Expert approved',
     lean: 'Lean verified',
@@ -15,14 +15,14 @@ export const confidenceLabels = {
 };
 
 export const confidenceExplanations = {
-    unchecked: 'The Atlas has no qualifying check for this result version.',
-    inconclusive: 'The review leaves a question about correctness open.',
+    unchecked: 'No correctness check or other qualifying evidence is recorded for this version. A source transcription alone does not count.',
+    inconclusive: 'A correctness review took place and left a specific question open.',
     concern: 'A review or test found a problem. Read the evidence to see which step it affects.',
-    refuted: 'The Atlas recorded a counterexample and a review that refutes the statement.',
+    refuted: 'A negative review cites a verified counterexample to this version of the statement. Other results are assessed separately.',
+    fixed: 'A separate check supports a proposed correction only. The original issue remains on record.',
     positive:
-        'A check supports the result under the stated assumptions. This can be an AI assessment.',
-    fixed: 'A separate check supports the proposed correction. The original assessment still applies to the original statement.',
-    supported: 'The Atlas recorded a supporting verdict or a successful analytical check.',
+        'A provisional positive assessment. One favorable AI review can suffice. Check the assumptions and any conditions before relying on it.',
+    supported: 'This version has a supported verdict or a passed analytical evidence record. Read the argument and its scope. Expert approval and Lean verification are separate checks.',
     expert: 'An expert approved this version in an analytical review.',
     lean: 'Lean checked the formal proof recorded in the Atlas. Compare the formal statement with the paper.',
     reproducible:

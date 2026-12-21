@@ -472,7 +472,7 @@ h3 small {
 [data-status='inconclusive'] {
     border-style: dashed;
 }
-.result-tile[data-status='positive'] {
+.result-tile[data-status='supported'] {
     color: #fff;
     border-color: #145c40;
 }

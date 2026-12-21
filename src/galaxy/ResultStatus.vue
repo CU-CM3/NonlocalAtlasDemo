@@ -7,7 +7,9 @@ const { site } = defineProps( { site: Object } );
 const evidence = computed( () =>
     site.evidence.find( ( record ) => record.kind === 'numerical' && record.status === 'passed' ),
 );
-const review = computed( () => site.assessments.find( ( item ) => item.method === 'ai_review' ) );
+const review = computed( () => site.assessments.find( ( item ) =>
+    item.method === 'ai_review' && ( site.status === 'fixed' ? item.correction : item.result === 'pass' ),
+) );
 </script>
 
 <template>

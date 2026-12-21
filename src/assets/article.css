@@ -470,14 +470,14 @@
 [data-status='refuted'] {
     --cell: #f27b69;
 }
-[data-status='positive'] {
-    --cell: #176344;
-}
 [data-status='fixed'] {
     --cell: #ccebd7;
 }
-[data-status='supported'] {
+[data-status='positive'] {
     --cell: #75c597;
+}
+[data-status='supported'] {
+    --cell: #176344;
 }
 [data-status='expert'] {
     --cell: #c4a0f4;
@@ -632,8 +632,13 @@
     color: #172b26;
 }
 
-.result-cell[data-status='positive'] {
+.result-cell[data-status='supported'] {
     color: white;
+}
+
+.confidence-key i[data-status='fixed'],
+.result-cell[data-status='fixed'] {
+    border-bottom: 3px double #357453;
 }
 
 .result-cell[data-current='true'] {
@@ -653,6 +658,10 @@
     font-weight: bold;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.result-cell[data-status='supported']:is(:hover, :focus-visible, [aria-expanded='true']) {
+    box-shadow: inset 0 0 0 2px white, 0 0 0 1px var(--green);
 }
 
 .result-preview,

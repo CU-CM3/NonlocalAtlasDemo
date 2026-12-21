@@ -105,7 +105,7 @@ function mountDemo( element ) {
                     <span v-if="counts.pass" data-status="positive">
                         {{ counts.pass }} possibly correct
                     </span>
-                    <span v-if="counts.fixed" data-status="fixed">{{ counts.fixed }} fixed</span>
+                    <span v-if="counts.fixed" data-status="fixed">{{ counts.fixed }} possibly correct after fix</span>
                     <span v-if="counts.fail" data-status="concern">
                         {{ counts.fail }} {{ counts.fail === 1 ? 'concern' : 'concerns' }}
                     </span>
@@ -116,8 +116,9 @@ function mountDemo( element ) {
                 <p>
                     AI agents checked the listed results against the selected version. A concern can
                     apply to a proof step or a missing assumption even if the conclusion holds.
-                    Light green applies only to a proposed correction. The original assessment stays
-                    with the source statement. All AI assessments are provisional.
+                    Pale green applies only to a proposed correction. Medium green marks a
+                    provisional positive assessment of the original result. Dark green indicates
+                    a supported verdict or passed analytical evidence.
                 </p>
             </details>
             <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean proof steps">
