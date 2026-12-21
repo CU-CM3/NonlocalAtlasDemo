@@ -6,8 +6,10 @@ import vue from '@vitejs/plugin-vue';
 import { publicData, readData } from './scripts/model.mjs';
 import { readCatalog } from './scripts/catalog.mjs';
 import { readExternalChecks } from './scripts/external-checks.mjs';
+import { leanModules } from './lean/atlas.mjs';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
+const lean = normalizePath( fileURLToPath( new URL( './lean', import.meta.url ) ) );
 const defaultPort = 4175;
 
 function escapeHtml( value ) {
@@ -21,6 +23,7 @@ function escapeHtml( value ) {
 // Development and production use the same validated, public records.
 async function loadAtlas() {
     const atlas = publicData( await readData() );
+    atlas.leanModules = await leanModules( atlas );
     const files = new Map();
     const discovery = await readCatalog( atlas );
     atlas.externalChecks = await readExternalChecks( [ ...atlas.papers, ...discovery.papers ] );
@@ -67,7 +70,7 @@ function atlasData() {
             } );
         },
         async handleHotUpdate( { file, server } ) {
-            if ( !file.startsWith( src + '/data/' ) ) return;
+            if ( !file.startsWith( src + '/data/' ) && !file.startsWith( lean + '/' ) ) return;
             site = await loadAtlas();
             server.ws.send( { type: 'full-reload' } );
             return [];
@@ -91,10 +94,11 @@ export default defineConfig( {
                 '*.{crt,pem}',
                 '**/.git/**',
                 '**/src/data/**',
+                '**/lean/**',
                 '**/{docs,feed,tests,scripts,.preview}/**',
             ],
         },
-        watch: { ignored: [ '**/feed/**', '**/.atlas-build-*/**' ] },
+        watch: { ignored: [ '**/feed/**', '**/.atlas-build-*/**', '**/.lake/**' ] },
     },
     build: {
         license: { fileName: 'THIRD_PARTY_LICENSES.md' },

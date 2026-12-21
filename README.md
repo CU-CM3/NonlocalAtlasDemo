@@ -2,6 +2,12 @@
 
 Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and research evidence.
 
+## Lean proof steps
+
+The [five core modules](lean/README.md) contain checked lemmas for 23 theorem records. On a core paper page, choose a theorem under **Lean 4 · Partial proofs**. The result matrix and Galaxy also show the lemma, its remaining assumptions and the complete source file. A checked step leaves the source verdict, corrections and confidence color unchanged. The [external library examples](lean/extended/README.md) are uncompiled drafts.
+
+The build matches each source hash and declaration to [the audit](lean/audit.json) and a public claim version. Run `node --test lean/test.mjs` after building. The site build requires no Lean installation.
+
 ## Development Tracker
 
 [View the timeline in Jot](https://yee172.com/Jot/#/?file=https%3A%2F%2Fraw.githubusercontent.com%2FCU-CM3%2FNonlocalAtlasDemo%2Fmain%2Fdevelopment-tracker.json). The static page shows the version on `main`.

@@ -16,6 +16,7 @@ function toggle( id, event ) {
 </script>
 
 <template>
+    <LeanStep :key="claim.id" :claim="claim" />
     <details v-if="correction" class="result-note proposed" @toggle="toggle( 'fix', $event )">
         <summary>Proposed correction</summary>
         <template v-if="opened.has( 'fix' )">

@@ -94,6 +94,7 @@ for ( const { key, links } of row.related || [] ) {
             <SaveResult :row="row" compact />
         </div>
         <p class="scope" v-html="rich( claim.scope )"></p>
+        <LeanStep :key="claim.id" :claim="claim" />
         <p v-if="claim.locator" class="locator">{{ claim.locator }}</p>
         <p class="system-link">
             Star system ·

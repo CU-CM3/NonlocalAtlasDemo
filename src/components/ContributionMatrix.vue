@@ -29,6 +29,8 @@ const counts = { pass: 0, fixed: 0, fail: 0, inconclusive: 0 };
 for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]++;
 const selected = shallowRef( results.find( ( item ) => item.claim.id === initialId ) );
 const catalog = inject( resultRowsKey );
+const modules = inject( 'leanModules', {} );
+const proofs = results.filter( ( { claim } ) => modules[ claim.paperId ]?.steps[ claim.id ] );
 const paths = computed(
     () =>
         selected.value &&
@@ -52,6 +54,15 @@ async function toggle( item ) {
     await nextTick();
     if ( panel.value.getBoundingClientRect().top > window.innerHeight - 140 )
         panel.value.closest( 'section' ).scrollIntoView();
+}
+
+async function showLean( item ) {
+    if ( selected.value !== item ) await toggle( item );
+    const details = panel.value?.querySelector( 'details.lean-step' );
+    if ( !details || details.dataset.lean !== item.claim.id ) return;
+    details.open = true;
+    details.querySelector( 'summary' ).focus( { preventScroll: true } );
+    details.scrollIntoView( { block: 'start' } );
 }
 
 function collapse() {
@@ -108,6 +119,19 @@ function mountDemo( element ) {
                     with the source statement. All AI assessments are provisional.
                 </p>
             </details>
+            <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean proof steps">
+                <strong>Lean 4 · Partial proofs</strong>
+                <button
+                    v-for="item in proofs"
+                    :key="item.claim.id"
+                    type="button"
+                    :aria-controls="panelId"
+                    :aria-current="selected === item ? 'true' : undefined"
+                    @click="showLean( item )"
+                >
+                    {{ item.claim.number }}
+                </button>
+            </nav>
             <div class="matrix-row" @pointerleave="preview = null">
                 <div class="result-matrix">
                     <button
@@ -179,6 +203,7 @@ function mountDemo( element ) {
                             View building in Galaxy
                         </a>
                     </div>
+                    <LeanStep :claim="selected.claim" />
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
                         <div
                             v-if="assessment.correction"
