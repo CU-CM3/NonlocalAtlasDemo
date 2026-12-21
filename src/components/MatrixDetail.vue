@@ -16,6 +16,7 @@ import { paperGroupName } from '../paper-groups.js';
 import { rich, textTitle } from '../reading.js';
 import MatchEvidence from './MatchEvidence.vue';
 import SaveResult from './SaveResult.vue';
+import LeanStep from './LeanStep.vue';
 
 const { row, catalog, visible, first } = defineProps( {
     row: Object,

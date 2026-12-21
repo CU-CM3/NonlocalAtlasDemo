@@ -16,6 +16,7 @@ import { pathFrom, readingGraph } from '../path-reader.js';
 import { mountExperiment } from '../experiment.js';
 import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
+import LeanStep from './LeanStep.vue';
 
 const { section, results, initialId, prefix } = defineProps( {
     section: String,

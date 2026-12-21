@@ -1,21 +1,35 @@
 <script setup>
-import { computed, inject, nextTick, ref } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
 
 const { claim } = defineProps( { claim: { type: Object, required: true } } );
 const modules = inject( 'leanModules', {} );
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
-const whole = ref( false );
+const memory = inject( 'leanReading' );
+const saved = memory.get( claim.id ) || { whole: false, positions: new Map() };
+const whole = ref( saved.whole );
 const viewer = ref( null );
 const line = computed( () => file.value.source.slice( 0, step.value.start ).split( '\n' ).length );
-const positions = new Map();
-async function switchView() {
+function remember() {
     const pre = viewer.value;
-    positions.set( whole.value, [ pre.scrollLeft, pre.scrollTop ] );
-    whole.value = !whole.value;
-    await nextTick();
+    if ( !pre?.clientHeight ) return;
+    saved.positions.set( whole.value, [ pre.scrollLeft, pre.scrollTop ] );
+    saved.whole = whole.value;
+    memory.set( claim.id, saved );
+}
+function restore() {
+    const pre = viewer.value;
+    if ( !pre?.clientHeight ) return;
     const offset = Math.max( line.value - 6, 0 ) * parseFloat( getComputedStyle( pre ).lineHeight );
-    pre.scrollTo( ...( positions.get( whole.value ) || [ 0, whole.value ? offset : 0 ] ) );
+    pre.scrollTo( ...( saved.positions.get( whole.value ) || [ 0, whole.value ? offset : 0 ] ) );
+}
+onBeforeUnmount( remember );
+async function switchView() {
+    remember();
+    whole.value = !whole.value;
+    saved.whole = whole.value;
+    await nextTick();
+    restore();
 }
 const code = computed( () =>
     whole.value ? file.value.source : file.value.source.slice( step.value.start, step.value.stop ),
@@ -32,7 +46,7 @@ function download() {
 </script>
 
 <template>
-    <details v-if="step" class="lean-step" :data-lean="claim.id">
+    <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
         <summary>Lean 4 · Checked lemma for {{ claim.number }}</summary>
         <p><strong>Checked step</strong> · {{ step.summary }}</p>
         <p><strong>Still open</strong> · {{ step.pending }}</p>
@@ -50,7 +64,7 @@ function download() {
             {{ whole ? 'Complete module' : 'Excerpt · see the complete file for definitions' }}
             · {{ claim.paperId }}.lean · line {{ line }}
         </p>
-        <pre ref="viewer" tabindex="0" :aria-label="step.name + ' Lean source'"><code>{{ code }}</code></pre>
+        <pre ref="viewer" tabindex="0" @scroll="remember" :aria-label="step.name + ' Lean source'"><code>{{ code }}</code></pre>
         <details>
             <summary>Version and reproducibility</summary>
             <p>{{ claim.id }} · {{ claim.sourceVersion }} · {{ claim.locator }}</p>
@@ -58,7 +72,9 @@ function download() {
             <p>{{ file.toolchain }} · Mathlib {{ file.mathlib }}</p>
             <p>Axioms · {{ file.axioms.join( ', ' ) }}</p>
             <p>File SHA-256 · {{ file.sha256 }}</p>
-            <p>Run <code>lake env node check.mjs</code> in the prepared lean directory.</p>
+            <p>In a project with the versions above, check the downloaded file with
+                <code>lake env lean {{ claim.paperId }}.lean</code>.</p>
+            <p>For all five modules, run <code>lake env node check.mjs</code> in the prepared lean directory.</p>
         </details>
     </details>
 </template>
@@ -122,5 +138,20 @@ function download() {
     color: inherit;
     background: none;
     font: inherit;
+}
+.paper-galaxy .lean-step {
+    background: #10283d;
+    border-color: var(--star-edge);
+    color: var(--star-ink);
+}
+.paper-galaxy .lean-step p {
+    color: var(--star-ink);
+}
+.paper-galaxy .lean-step .limits {
+    color: var(--star-muted);
+}
+.paper-galaxy .lean-step button,
+.paper-galaxy .lean-step summary {
+    color: var(--star-accent);
 }
 </style>

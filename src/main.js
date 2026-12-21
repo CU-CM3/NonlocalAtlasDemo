@@ -1,6 +1,5 @@
 import { createApp } from 'vue';
 import App from './App.vue';
-import LeanStep from './components/LeanStep.vue';
 import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
@@ -14,7 +13,7 @@ async function start() {
     const data = await response.json();
     createApp( App, { data } )
         .provide( 'leanModules', data.leanModules )
-        .component( 'LeanStep', LeanStep )
+        .provide( 'leanReading', new Map() )
         .mount( '#app' );
 }
 

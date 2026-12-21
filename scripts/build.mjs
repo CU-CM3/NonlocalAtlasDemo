@@ -21,6 +21,8 @@ export const outputFiles = [
     'assets/atlas.js',
     'assets/AtlasPage.js',
     'assets/AtlasPage.css',
+    'assets/LeanStep.js',
+    'assets/LeanStep.css',
     'assets/BriefActions.js',
     'assets/BriefActions.css',
     'assets/PaperSpace.js',

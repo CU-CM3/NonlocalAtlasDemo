@@ -1,5 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
+import LeanStep from '../components/LeanStep.vue';
 import { reviewOutcome, rich, richList } from '../reading.js';
 
 const { site } = defineProps( { site: Object } );
