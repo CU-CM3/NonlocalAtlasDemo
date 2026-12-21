@@ -11,6 +11,15 @@ const editions = {
     S12: [2020, 'https://arxiv.org/pdf/2001.00649v2'],
 };
 export const papers = Object.keys(editions);
+// Fingerprints of the two reviewed catalog descriptions (Chinese and English).
+// They include any original PDF digest available in the catalog.
+const fingerprints = {
+    C2: ['e719cc2eb1464fc842757d3d246f5b1c5a49dd0e5cb72c1527d51d7265a8ec1c', '9023036a7e6ba9576f960aa30d5746572b66c7b4cd2b9516ec2b5222ef94a539'],
+    N2: ['d0bc206b36832e915400c86227afcad152534f5d83837f5828fcc3eff7c19a62', 'bd1ea23f4f9fef4747f02f5ed1d13d66586e00d8ef5b9a12e38e83853603aa22'],
+    S02: ['39baf088698494c75734c03ca4ca3e5b42aa3e5fb0d3ad6fa11148cab8e8ee7a', '9564ca52c2c3d70661fc81edb9ee7f6715984a685507466bab349e056115a830'],
+    N3: ['656a6de0c4d8880b18af08b9b876d51c0b638e01f67e5a4661d873bf58833b52', '3916661b31649b991d45c07698528343bf53536282eea6e3843ed7160c90c36a'],
+    S12: ['8f71ba94283288dd84e1d235aa26647fb7e4315c20d65105c206249d99d0be82', '06888a6e07f4938b2499bf7f61e29860c4e8e4a0855866f799e56982c25fd462'],
+};
 export const axioms = ['propext', 'Classical.choice', 'Quot.sound'];
 export const toolchain = 'leanprover/lean4:v4.22.0-rc3';
 export const mathlib = '68bc12adcc1f725a42c969d4cd2d46af1c71f7c8';
@@ -64,6 +73,10 @@ export async function leanModules(atlas) {
             const number = key.split('@')[0].slice(id.length + 1).replace(/^(theorem-|[tT])/, '').replaceAll('-', '.');
             assert(c?.paperId === id && c.claimKind === 'theorem' && c.number === 'Theorem ' + number && c.sourceUrl === url &&
                 key.endsWith('@' + c.version), 'Wrong edition or missing public claim: ' + key);
+            const edition = JSON.stringify([paper.doi, paper.versionYear, paper.versionLabel,
+                paper.sourceSha256, c.sourceVersion, c.sourceUrl]);
+            const fingerprint = createHash('sha256').update(edition).digest('hex');
+            assert(fingerprints[id].includes(fingerprint), 'Wrong edition description: ' + key);
             assert.deepEqual(record.declarations[step.name], axioms, key);
         }
         result[id] = { ...mod, toolchain, mathlib, axioms };

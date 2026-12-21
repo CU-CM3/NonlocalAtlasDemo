@@ -37,8 +37,10 @@ test('reject missing public records, renumbered claims, different versions and s
     const claims = atlas.claims;
     await assert.rejects(leanModules({ ...atlas, claims: claims.filter(c => c.id !== first) }), /missing public claim/);
     for (const patch of [{ version: 2 }, { paperId: 'N2' }, { number: 'Theorem 4.1' },
-        { sourceUrl: 'https://example.org' }, { claimKind: 'lemma' }]) {
+        { sourceUrl: 'https://example.org' }, { sourceVersion: '2013 published edition' }, { claimKind: 'lemma' }]) {
         const changed = claims.map(c => c.id === first ? { ...c, ...patch } : c);
         await assert.rejects(leanModules({ ...atlas, claims: changed }), /Wrong edition/);
     }
+    const papers = atlas.papers.map(p => p.id === 'N3' ? { ...p, sourceSha256: '0'.repeat(64) } : p);
+    await assert.rejects(leanModules({ ...atlas, papers }), /Wrong edition description/);
 });

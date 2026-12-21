@@ -1,11 +1,22 @@
 <script setup>
-import { computed, inject, ref } from 'vue';
+import { computed, inject, nextTick, ref } from 'vue';
 
 const { claim } = defineProps( { claim: { type: Object, required: true } } );
 const modules = inject( 'leanModules', {} );
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
 const whole = ref( false );
+const viewer = ref( null );
+const line = computed( () => file.value.source.slice( 0, step.value.start ).split( '\n' ).length );
+const positions = new Map();
+async function switchView() {
+    const pre = viewer.value;
+    positions.set( whole.value, [ pre.scrollLeft, pre.scrollTop ] );
+    whole.value = !whole.value;
+    await nextTick();
+    const offset = Math.max( line.value - 6, 0 ) * parseFloat( getComputedStyle( pre ).lineHeight );
+    pre.scrollTo( ...( positions.get( whole.value ) || [ 0, whole.value ? offset : 0 ] ) );
+}
 const code = computed( () =>
     whole.value ? file.value.source : file.value.source.slice( step.value.start, step.value.stop ),
 );
@@ -30,12 +41,16 @@ function download() {
             been verified here.
         </p>
         <div class="tools">
-            <button type="button" @click="whole = !whole">
+            <button type="button" @click="switchView">
                 {{ whole ? 'Show selected lemma' : 'Show complete file' }}
             </button>
             <button type="button" @click="download">Download {{ claim.paperId }}.lean</button>
         </div>
-        <pre :key="code" tabindex="0" :aria-label="step.name + ' Lean source'"><code>{{ code }}</code></pre>
+        <p class="limits">
+            {{ whole ? 'Complete module' : 'Excerpt · see the complete file for definitions' }}
+            · {{ claim.paperId }}.lean · line {{ line }}
+        </p>
+        <pre ref="viewer" tabindex="0" :aria-label="step.name + ' Lean source'"><code>{{ code }}</code></pre>
         <details>
             <summary>Version and reproducibility</summary>
             <p>{{ claim.id }} · {{ claim.sourceVersion }} · {{ claim.locator }}</p>
