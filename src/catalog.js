@@ -11,7 +11,7 @@ export function resultAddress( query, paperIdFor ) {
     const code = text.match( /^#?([tn]\d+)$/ )?.[ 1 ].toUpperCase();
     const label = text.replace( /\s+/g, ' ' );
     if (
-        /^(theorem|proposition|lemma|corollary|remark|figure|table|example|algorithm) \d+(?:\.\d+)*[a-z]?$/.test(
+        /^(theorem|proposition|lemma|corollary|remark|figure|table|example|algorithm) (?:[a-z]\.)?\d+(?:\.\d+)*[a-z]?$/.test(
             label,
         )
     )

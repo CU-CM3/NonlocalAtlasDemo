@@ -190,6 +190,19 @@ export function formationLanes( layout, frame, labels, links ) {
         if ( Math.abs( bend ) > limit ) break;
         if ( clear( arc( a, b, bend, true, true ) ) ) bends.push( bend );
     }
+    // A paper between two areas can obstruct a whole lane. Try the spaces
+    // between lanes while keeping the arrowheads at least eight pixels apart.
+    for ( let i = 0; bends.length < links.length && ( i + 0.5 ) * spacing <= limit; i++ ) {
+        for ( const sign of [ -1, 1 ] ) {
+            const bend = sign * ( i + 0.5 ) * spacing;
+            if (
+                bends.every( ( other ) => Math.abs( bend - other ) >= 16 ) &&
+                clear( arc( a, b, bend, true, true ) )
+            )
+                bends.push( bend );
+            if ( bends.length === links.length ) break;
+        }
+    }
     // Keep every record in the list even when there is no safe route on screen.
     if ( bends.length !== links.length ) return [];
     bends.sort( ( x, y ) => x - y );

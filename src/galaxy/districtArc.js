@@ -141,7 +141,8 @@ export function districtArc( layout, pins, pair, tags ) {
     let route;
     for ( const skew of [ 0, 1.3, -1.3 ] ) {
         for ( const bend of [
-            0.15, -0.15, 0.32, -0.32, 0, 0.49, -0.49, 0.68, -0.68, 0.87, -0.87, 0.58, -0.58,
+            0.15, -0.15, 0.32, -0.32, 0, 0.49, -0.49, 0.68, -0.68, 0.82, -0.82, 0.87, -0.87, 0.58,
+            -0.58,
         ] ) {
             const option = candidate( field, bend * length, skew );
             if ( option && ( !route || option.score > route.score ) ) route = option;

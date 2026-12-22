@@ -1,6 +1,7 @@
-const label = /^(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table) \d+(?:\.\d+)*$/;
+const label =
+    /^(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table) (?:[A-Z]\.)?\d+(?:\.\d+)*$/;
 export const reference =
-    /\b(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table)s?\s+(\d+(?:\.\d+)*)\b(?!\.\d)(?:\s+(?:and|or)\s+(\d+(?:\.\d+)*)\b(?!\.\d))?/g;
+    /\b(Theorem|Lemma|Proposition|Corollary|Example|Figure|Table)s?\s+((?:[A-Z]\.)?\d+(?:\.\d+)*)\b(?!\.\d)(?:\s+(?:and|or)\s+((?:[A-Z]\.)?\d+(?:\.\d+)*)\b(?!\.\d))?/g;
 
 export function numberOf( claim ) {
     if ( label.test( claim.number ) ) return claim.number;
@@ -16,7 +17,7 @@ export function numberOf( claim ) {
 // Some Atlas versions have a number but no claimKind. Keep the record
 // intact. A compound label still identifies one result and one check.
 const numbered =
-    /^(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm)s? (\d+(?:\.\d+)*[a-z]?)(?:(?:\s*[–-]\s*| and )(?:(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm) )?(\d+(?:\.\d+)*[a-z]?))?$/;
+    /^(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm)s? ((?:[A-Z]\.)?\d+(?:\.\d+)*[a-z]?)(?:(?:\s*[–-]\s*| and )(?:(Theorem|Lemma|Proposition|Corollary|Remark|Example|Table|Figure|Algorithm) )?((?:[A-Z]\.)?\d+(?:\.\d+)*[a-z]?))?$/;
 const primary =
     /^(?:Theorem|Lemma|Corollary|Proposition)s? \d+(?:\.\d+)*(?:[–-]\d+(?:\.\d+)*)?(?=,| and Eq\.|$)/;
 

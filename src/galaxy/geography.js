@@ -66,9 +66,11 @@ function settle( points, pairs ) {
     return { value, points };
 }
 
-function distribute( sites, pairs ) {
+function distribute( sites, pairs, towers ) {
     const n = sites.length;
-    const strength = 1.1 + ( n / 5.6 ) ** 2;
+    // In a theorem index, several towers can refer to the same result.
+    // Limit their attraction so the central label still has room to move.
+    const strength = Math.min( towers ? 13 : Infinity, 1.1 + ( n / 5.6 ) ** 2 );
     const springs = pairs.map( ( { i, j, pull } ) => ( {
         i,
         j,
@@ -95,10 +97,12 @@ function distribute( sites, pairs ) {
 // Choose a single orientation for all screen sizes. Prefer a view that
 // shows both kinds of results and keeps the strongest pairs together.
 // This is a rigid rotation. It cannot change any distance on the globe.
-function viewpoint( points, sites, pairs ) {
+function viewpoint( points, sites, pairs, towers ) {
     let best = -Infinity,
         view;
     const n = sites.length;
+    // Towers are the tallest markers. Separate their roofs on small globes.
+    const overlap = towers ? 24 : 12;
     for ( let i = 0; i < 377; i++ ) {
         const eye = lattice( i, 377 );
         const z = points.map( ( p ) => dot( p, eye ) );
@@ -120,7 +124,7 @@ function viewpoint( points, sites, pairs ) {
             if ( a * b > 0 ) {
                 // Avoid silhouettes that overlap on this side or its reverse.
                 const gap = 2 - 2 * dot( points[ i ], points[ j ] ) - ( a - b ) ** 2;
-                score -= 12 * Math.max( 0, 1 - gap / 0.151 ) ** 2;
+                score -= overlap * Math.max( 0, 1 - gap / 0.151 ) ** 2;
             }
         }
         if ( score > best ) {
@@ -171,7 +175,9 @@ function locations( sites, pairs ) {
             Math.cos( angle ),
         ] );
     }
-    return orient( viewpoint( distribute( sites, pairs ), sites, pairs ), sites );
+    const towers = sites.every( ( site ) => site.building.shape === 'tower' );
+    const points = distribute( sites, pairs, towers );
+    return orient( viewpoint( points, sites, pairs, towers ), sites );
 }
 
 // At the initial camera position the positive z axis is the prime meridian.

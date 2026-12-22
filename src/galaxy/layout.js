@@ -107,13 +107,19 @@ function bodyFor( planet, position, radius ) {
 
 function orbitLayout( layout, system, anchor, extent, order, close ) {
     const { width, height, bodies, orbits } = layout;
+    const count = system.planets.length;
+    const crowded = count > 12;
     const separate = close || Math.min( width, height ) >= 480;
     const d = cameraDistance( width, height );
     const [ u, v, depth ] = anchor;
     const center = [ ( u - 0.5 ) * width * ( 1 - depth ), ( 0.5 - v ) * height * ( 1 - depth ), d * depth ];
     const tilt = close
         ? clamp( ( Math.min( width, height ) / extent ) * 0.39, 0.42, 0.76 )
-        : 0.49 + 0.05 * ( order % 3 ) + ( separate ? clamp( 0.53 - extent / 300, 0, 0.23 ) : 0 );
+        : crowded
+          ? separate
+              ? 0.83
+              : 0.57
+          : 0.49 + 0.05 * ( order % 3 ) + ( separate ? clamp( 0.53 - extent / 300, 0, 0.23 ) : 0 );
     const roll = close
         ? ( width < 0.85 * height ? Math.PI / 2 : 0 ) + 0.13
         : [ 0.21, -0.29, 0.24, -0.14, 0.25 ][ order % 5 ];
@@ -150,15 +156,24 @@ function orbitLayout( layout, system, anchor, extent, order, close ) {
             target: Math.max( close ? 12.5 : 21, starRadius / ( 1 - depth ) + 3 ),
         },
     ];
-    const count = system.planets.length;
     // A tighter tilt on short screens needs more samples on each orbit.
     // Keep the inner edge clear of the star and its pointer target.
-    const inner = close
-        ? clamp( 40 / extent, 0.34, count > 8 ? 0.53 : 0.42 )
-        : clamp( ( separate ? 46 : 9.5 ) / extent, 0.34, 0.5 );
-    const steps = separate && extent < 150 ? 120 : 36;
+    const inner = crowded
+        ? close
+            ? 0.29
+            : 0.34
+        : close
+          ? clamp( 40 / extent, 0.34, count > 8 ? 0.53 : 0.42 )
+          : clamp( ( separate ? 46 : 9.5 ) / extent, 0.34, 0.5 );
+    const steps = crowded ? 96 : separate && extent < 150 ? 120 : 36;
     for ( const [ i, planet ] of system.planets.entries() ) {
-        const fraction = count === 1 ? 0.74 : inner + ( ( 1 - inner ) * i ) / ( count - 1 );
+        // Equal areas leave more room between the crowded inner orbits.
+        const progress = i / Math.max( 1, count - 1 );
+        const fraction = crowded
+            ? Math.sqrt( inner ** 2 + ( 1 - inner ** 2 ) * progress )
+            : count === 1
+              ? 0.74
+              : inner + ( 1 - inner ) * progress;
         const orbit = {
             center,
             radius: fraction * scale,
@@ -173,9 +188,12 @@ function orbitLayout( layout, system, anchor, extent, order, close ) {
         const r =
             planetScale( planet ) *
             ( close
-                ? clamp( scale * 0.058, Math.min( 8.5, scale * 0.08 ), 42 )
+                ? clamp( scale * 0.058, Math.min( 8.5, scale * ( crowded ? 0.06 : 0.08 ) ), 42 )
                 : clamp(
-                      Math.min( Math.max( width, height ) * 0.0078, Math.min( width, height ) * 0.014 ),
+                      Math.min(
+                          Math.max( width, height ) * 0.0078,
+                          Math.min( width, height ) * ( crowded && !separate ? 0.011 : 0.014 ),
+                      ),
                       2,
                       15,
                   ) );
@@ -190,24 +208,22 @@ function orbitLayout( layout, system, anchor, extent, order, close ) {
             // Perspective can bring distant markers together near the edge of a screen.
             // Compare projected bodies and leave space for their pointer targets.
             let gap = Infinity,
-                safe = Infinity,
                 clear = Infinity;
             for ( const p of occupied ) {
                 const dx = Math.abs( point.x - p.x ),
                     dy = Math.abs( point.y - p.y );
                 const distance = Math.hypot( dx, dy );
                 gap = Math.min( gap, distance - r - p.r );
-                safe = Math.min( safe, distance - target - p.target );
-                const space = separate ? Math.max( dx, dy ) : distance;
+                const space = separate && !close ? Math.max( dx, dy ) : distance;
                 clear = Math.min( clear, space - target - p.target );
             }
             // Resolve an overlap before comparing the remaining space.
             const score =
                 ( gap +
                     ( separate ? 16 : 0.8 ) * Math.min( 0, clear ) +
-                    90 * Math.min( 0, ( separate ? safe : gap ) - 0.5 ) ) /
+                    90 * Math.min( 0, ( separate ? clear : gap ) - 0.5 ) ) /
                     extent +
-                0.062 * Math.cos( ( j * 2 * Math.PI ) / steps );
+                ( crowded ? 0.035 : 0.062 ) * Math.cos( ( j * 2 * Math.PI ) / steps );
             if ( score > best ) {
                 position = candidate;
                 chosen = { x: point.x, y: point.y, r, target, scale: point.scale };
@@ -363,7 +379,7 @@ function pathLayout( layout, atlas, { ids, count } ) {
 
 // Use distance along the projected ellipse, not equal angles. This leaves
 // similar space for each planet at the long and short ends of a phone screen.
-function ellipse( rx, ry, margin, { dense, rimSpacing, level } ) {
+function ellipse( rx, ry, margin, { dense, rimSpacing, splitRim, level } ) {
     // In a crowded view a superellipse gives the planets near the ends
     // enough room for their rings. Use the ordinary ellipse when it fits.
     const elongated = dense && Math.max( rx, ry ) > 2 * Math.min( rx, ry );
@@ -390,8 +406,9 @@ function ellipse( rx, ry, margin, { dense, rimSpacing, level } ) {
     const distances = [ 0 ];
     // With status rings, space planets by their centers. On a dense rim,
     // measure halfway to the IDs to leave room for the text as well.
-    const inset = level === 'topic' ? 0 : rimSpacing ? ( dense ? margin * 0.55 : 0 ) : margin;
-    const line = rimSpacing ? 20 : 14;
+    const inset =
+        level === 'topic' || splitRim ? 0 : rimSpacing ? ( dense ? margin * 0.55 : 0 ) : margin;
+    const line = rimSpacing < 10 ? 16 : rimSpacing ? 20 : 14;
     let previous = point( 0, inset );
     for ( let i = 1; i <= 200; i++ ) {
         const next = point( step * i, inset );
@@ -442,13 +459,16 @@ function ringLayout( layout, { planet, neighbors, collection, topic } ) {
     // On the smallest maps reserve more room along the curve for
     // three-character IDs. Scale all slots back to the same total.
     const packed = space < 13;
-    const weight = ( row ) => ( packed && row.planet.id.length > 2 ? 1.27 : 1 );
+    const longId = space < 10 ? 1.4 : 1.27;
+    const weight = ( row ) => ( packed && row.planet.id.length > 2 ? longId : 1 );
     const unit = n / rows.reduce( ( sum, row ) => sum + weight( row ), 0 );
     const size = Math.min(
         spacing * ( packed ? 0.172 : layout.dense ? 0.215 : 0.233 ),
         span * fraction,
     );
-    const clearance = space < 16 ? 10 : 13;
+    // Alternate large collections across the rim to keep adjacent IDs separate.
+    layout.splitRim = space < 9;
+    const clearance = !layout.splitRim && space < 16 ? 10 : 13;
     const margin = size + ( layout.dense ? clearance : span < 470 ? 18 : 29 );
     const rx = Math.max(
         width * 0.26,
@@ -489,10 +509,11 @@ function ringLayout( layout, { planet, neighbors, collection, topic } ) {
             const slot = unit * weight( row );
             const middle = cursor + slot / 2;
             cursor += slot;
-            const position = at( middle );
+            const side = layout.splitRim && bodies.length % 2 ? -1 : 1;
+            const position = at( middle, layout.splitRim ? side * 4 : 0 );
             const slotRadius = size * ( 1 - position[ 2 ] / d );
             const radius = slotRadius * ratio( row.planet );
-            const tag = at( middle, margin );
+            const tag = at( middle, side * margin );
             bodies.push( { ...bodyFor( row.planet, position, radius ), tag, slotRadius } );
             // Keep room for an arrow even in a short landscape viewport.
             const distance = Math.hypot( position[ 0 ], position[ 1 ] ) / ( 1 - position[ 2 ] / d );
@@ -612,10 +633,10 @@ export function sceneLayout( atlas, view, width, height ) {
             );
             const extent =
                 Math.min(
-                    width * Math.min( u, 1 - u ) * 0.86,
+                    width * Math.min( u, 1 - u ) * 0.91,
                     height * Math.min( v, 1 - v ) * 1.13,
                     distance * 0.492,
-                    Math.max( width, height ) * ( roomy ? 0.197 : 0.148 ),
+                    Math.max( width, height ) * ( roomy ? 0.197 : 0.17 ),
                     height < 450 ? height * ( roomy ? 0.19 : 0.15 ) : Infinity,
                 ) *
                 ( 0.81 + 0.19 * Math.sqrt( system.planets.length / systems[ 0 ].planets.length ) );
@@ -679,7 +700,7 @@ export function projectedBodies( layout, camera ) {
     return points;
 }
 
-// Keep the forty worlds on the map at every scale. On a small screen the
+// Keep all worlds on the map at every scale. On a small screen the
 // innermost orbits are closer than a fingertip. Offer the whole system as one
 // target until the reader zooms in or opens the system.
 export function mapTargets( layout, camera, points, showIds = false ) {

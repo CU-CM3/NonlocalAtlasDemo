@@ -62,8 +62,10 @@ function polyline( { a, b, width, height, labels, others }, margin ) {
         next = null;
         for ( const q of via ) {
             if ( q.done ) continue;
+            // Keep a route around a dense row moving toward its destination.
+            const forward = ( q.x - p.x ) * ( b.x - a.x ) + ( q.y - p.y ) * ( b.y - a.y );
             const cost = p.cost + Math.sqrt( ( p.x - q.x ) ** 2 + ( p.y - q.y ) ** 2 );
-            if ( cost < q.cost && clear( p, q, circles, boxes ) ) {
+            if ( forward >= 0 && cost < q.cost && clear( p, q, circles, boxes ) ) {
                 q.cost = cost;
                 q.previous = p;
             }

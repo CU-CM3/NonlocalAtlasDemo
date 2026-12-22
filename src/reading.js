@@ -127,7 +127,13 @@ export function externalLink( url, label, accessibleLabel = '' ) {
 export function sourceReference( claim ) {
     if ( claim.extractionStatus === 'source_excerpt' )
         return externalLink( claim.sourceUrl, 'Open publisher page' );
-    return externalLink( claim.sourceUrl, 'Open original paper' );
+    // Keep the edition URL common to all claims for cross-references within a paper.
+    const page = claim.locator?.match( /\bPDF pp?\. (\d+)/ )?.[ 1 ];
+    const url =
+        page && claim.sourceUrl && !claim.sourceUrl.includes( '#' )
+            ? claim.sourceUrl + '#page=' + page
+            : claim.sourceUrl;
+    return externalLink( url, 'Open original paper' );
 }
 
 export function isInteriorExperiment( evidence ) {
@@ -184,7 +190,7 @@ function claimBody( claim, inlineReview ) {
             ${sourceReference( claim )}
             ${claim.sourceVersion ? `<details><summary>Version used</summary><small>${escapeText( claim.sourceVersion )}</small></details>` : ''}
         </div>
-        <p class="why">${rich( claim.importance || claim.scope )}</p>
+        ${claim.importance ? `<p class="why">${rich( claim.importance )}</p>` : ''}
         <h4>Statement</h4>
         <p>${rich( claim.statement )}</p>
         <h4>Assumptions and scope</h4>
