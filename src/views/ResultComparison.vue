@@ -4,7 +4,14 @@ import BriefActions from '../components/BriefActions.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import ExternalChecks from '../components/ExternalChecks.vue';
 import { confidenceLabels } from '../contributions.js';
-import { evidenceLink, rich, reviewOutcome, sourceReference, sourceStatus } from '../reading.js';
+import {
+    evidenceLink,
+    rich,
+    reviewOutcome,
+    reviewSupport,
+    sourceReference,
+    sourceStatus,
+} from '../reading.js';
 import { comparisonBrief } from '../research-tools.js';
 import { resultHref, resultRowsKey } from '../result-search.js';
 import { pathBetween, pathAddress, readingGraph } from '../path-reader.js';
@@ -159,6 +166,10 @@ function reference( { paper, claim, section, code, numbering } ) {
                                 </strong>
                                 <p v-html="rich( review.notes )"></p>
                                 <small v-html="rich( review.scope )"></small>
+                                <div
+                                    v-if="review.calculation || review.sourceUrl"
+                                    v-html="reviewSupport( review )"
+                                ></div>
                             </div>
                             <div v-for="item in row.evidence" :key="item.id">
                                 <strong>{{ item.summary }}</strong>

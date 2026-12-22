@@ -171,6 +171,7 @@
     background: #040d1bb0;
 }
 .star-head button,
+.star-head .theorem-matrix,
 .star-tools button,
 .star-heading button {
     display: inline-flex;
@@ -201,10 +202,18 @@
     stroke-width: 1.2px;
 }
 .star-head .star-path,
+.star-head .theorem-matrix,
 .star-head .star-compare {
     color: var(--star-accent);
 }
-@media (max-width: 1020px) {
+.star-head .theorem-matrix {
+    border-radius: 5px;
+    text-decoration: none;
+}
+.star-head .theorem-matrix:hover {
+    background: var(--star-hover);
+}
+@media (max-width: 1150px) {
     .star-head .star-compare {
         width: 36px;
         padding: 0;
@@ -268,6 +277,7 @@
     text-overflow: ellipsis;
 }
 .star-heading .surface-level,
+.star-heading .exit-focus,
 .star-heading .ruler-toggle,
 .star-heading .restore-panel {
     color: var(--star-accent);
@@ -286,7 +296,7 @@
     font-weight: 600;
     white-space: nowrap;
 }
-.star-heading:has(.ruler-toggle) {
+.star-heading:has(.ruler-toggle, .exit-focus) {
     justify-content: flex-start;
 }
 .star-heading .ruler-toggle {
@@ -552,7 +562,7 @@
 
 /* Use the short star label from the map when a planet's controls leave
    little room. Keep the full name on the button for assistive technology. */
-.star-heading:has(.system-jump, .pair-jump, [data-result-view], .ruler-toggle) {
+.star-heading:has(.system-jump, .pair-jump, [data-result-view], .ruler-toggle, .exit-focus) {
     container: surface-bar / inline-size;
     gap: clamp(4px, 1vw, 10px);
 }
@@ -638,6 +648,54 @@
     .system-jump .map-icon {
         display: block;
         margin: auto;
+    }
+}
+/* Keep Exit focus readable even when the panel takes part of the row. */
+@container surface-bar (width < 920px) {
+    .exit-focus ~ .restore-panel span {
+        display: none;
+    }
+}
+@container surface-bar (width < 780px) {
+    .exit-focus ~ .restore-all span,
+    .galaxy-trail:has(~ .exit-focus) .system-jump span:first-child,
+    .galaxy-trail:has(~ .exit-focus) > :is(button:nth-child(2), .map-icon:nth-child(3)) {
+        display: none;
+    }
+    .galaxy-trail:has(~ .exit-focus) .short-name,
+    .star-heading .exit-focus ~ .restore-all .map-icon {
+        display: block;
+    }
+}
+@container surface-bar (width < 520px) {
+    .star-heading .exit-focus {
+        padding-inline: 6px;
+    }
+    .star-heading .exit-focus .map-icon,
+    .galaxy-trail:has(~ .exit-focus) .system-jump .short-name {
+        display: none;
+    }
+    .galaxy-trail:has(~ .exit-focus) .system-jump .map-icon {
+        display: block;
+        margin: auto;
+    }
+}
+@container surface-bar (width < 490px) {
+    .galaxy-trail:has(~ .exit-focus):has(~ :is(.restore-all, .restore-panel))
+        :is(.system-jump, .system-jump + .map-icon) {
+        display: none;
+    }
+}
+@container surface-bar (width < 360px) {
+    .galaxy-trail:has(~ .exit-focus) :is(.system-jump, .system-jump + .map-icon),
+    .ruler-toggle:has(~ .exit-focus) :is(span, b) {
+        display: none;
+    }
+    .star-heading .ruler-toggle:has(~ .exit-focus) {
+        width: 34px;
+    }
+    .star-heading .ruler-toggle:has(~ .exit-focus) .map-icon {
+        display: block;
     }
 }
 .star-heading .restore-all {
@@ -847,12 +905,12 @@
         display: none;
     }
 }
-@media (max-width: 935px) {
+@media (max-width: 1080px) {
     .star-search kbd {
         display: none;
     }
 }
-@media (max-width: 864px) {
+@media (max-width: 1000px) {
     .star-head {
         gap: 6px;
     }
@@ -872,6 +930,15 @@
     }
     .galaxy-views button {
         padding-inline: 9px;
+    }
+}
+@media (max-width: 740px) {
+    .star-head .theorem-matrix {
+        width: 38px;
+        padding: 0;
+    }
+    .star-head .theorem-matrix > span {
+        display: none;
     }
 }
 @media (max-width: 800px) {
@@ -983,8 +1050,8 @@
         display: none;
     }
 }
-@media (max-width: 537px) {
-    .star-head :is(.star-search, .star-path, .star-compare, .icon-button) {
+@media (max-width: 590px) {
+    .star-head :is(.star-search, .theorem-matrix, .star-path, .star-compare, .icon-button) {
         width: 34px;
     }
     .star-head {
@@ -1014,8 +1081,13 @@
         display: none;
     }
 }
-@media (max-width: 525px) {
+@media (max-width: 560px) {
     .star-brand .brand-full {
+        display: none;
+    }
+}
+@media (max-width: 430px) {
+    .star-head .star-brand > span {
         display: none;
     }
 }
@@ -1032,8 +1104,14 @@
     }
 }
 @media (max-width: 355px) {
-    .star-brand .map-icon {
+    .star-head :is(.star-search, .theorem-matrix, .star-path, .star-compare, .icon-button) {
+        width: 32px;
+    }
+    .galaxy-views button span {
         display: none;
+    }
+    .galaxy-views .map-icon {
+        display: block;
     }
 }
 @media (max-height: 530px) {
@@ -1047,6 +1125,7 @@
         padding-block: 4px;
     }
     .star-head button,
+    .star-head .theorem-matrix,
     .star-tools button,
     .star-heading button {
         min-height: 32px;

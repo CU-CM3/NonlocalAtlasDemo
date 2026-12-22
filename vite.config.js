@@ -112,6 +112,8 @@ export default defineConfig( {
                 chunkFileNames: 'assets/[name].js',
                 manualChunks( id ) {
                     if ( id.includes( '/node_modules/three/' ) ) return 'three';
+                    // Keep the shared formula renderer separate from the atlas readers.
+                    if ( id === src + '/vendor/mathjax/tex-mml.mjs' ) return 'tex-mml';
                     // Both spatial views now use the Atlas year scale. Keep
                     // the existing shared chunk name independent of import order.
                     if ( id === src + '/year-axis.js' || id === src + '/space-navigation.js' )

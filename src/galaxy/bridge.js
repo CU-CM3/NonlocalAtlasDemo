@@ -114,18 +114,26 @@ export function bridgeLayout( layout, bridge, distance, bodyFor ) {
     const band = across ? width : height;
     const length = across ? height : width;
     const step = ( length - 10 ) / count;
-    const radius = Math.min( step * 0.305, span * ( 0.037 + 0.126 / ( count + 1 ) ), span * 0.085 );
+    // Stagger long rows when one slot is narrower than a three-character ID.
+    const stagger = !across && step < 21;
+    layout.stagger = stagger;
+    const radius = Math.min(
+        step * ( stagger ? 0.23 : 0.305 ),
+        span * ( 0.037 + 0.126 / ( count + 1 ) ),
+        span * 0.085,
+    );
     const sun = Math.max( 7, Math.min( span * 0.042, 44 ) );
     const origin = Math.max( sun + ( band < 260 ? 5.5 : 7 ), band * 0.056 );
     layout.dense = step < 43 || span < 300;
-    const text = layout.dense ? 11 : span < 470 ? 12 : 14;
+    const text = stagger ? 10 : layout.dense ? 11 : span < 470 ? 12 : 14;
     const label = across ? text * 0.96 : text * 0.68;
     const offset =
         radius +
         label +
         Math.min( step * 0.15, band < 260 ? 4 : span < 320 ? 5 : span < 540 ? 8 : 12 );
-    const inner = Math.max( band * 0.246, origin + sun + offset * 2 - radius + 1 );
-    const outer = Math.max( offset + label + 6, inner - band * 0.128 );
+    const inset = stagger ? 6 : 0;
+    const inner = Math.max( band * 0.246, origin + sun + offset * 2 - radius + 1 + inset );
+    const outer = Math.max( offset + label + 6 + inset, inner - band * ( stagger ? 0.085 : 0.128 ) );
     layout.sectors = [];
     layout.bridge = bridge;
     for ( const [ side, { system, planets } ] of bridge.sides.entries() ) {
@@ -169,7 +177,8 @@ export function bridgeLayout( layout, bridge, distance, bodyFor ) {
             const body = bodyFor( planet, p, r * ( 1 - p[ 2 ] / distance ) );
             // Split the space left by a smaller world evenly. Its ID
             // stays nearer to its own limb than to the star behind it.
-            bodies.push( { ...body, tag: at( t, offset - ( radius - r ) / 2 ) } );
+            const tag = at( t, stagger ? offset + ( i % 2 ) * 16 : offset - ( radius - r ) / 2 );
+            bodies.push( { ...body, tag } );
         } );
     }
 }

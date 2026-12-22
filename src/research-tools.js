@@ -276,6 +276,13 @@ export function paperLines( paper, result, external ) {
         );
         for ( const review of reviews ) {
             lines.push( `- ${review.reviewer} (${review.result}) · ${review.notes} ${review.scope}` );
+            if ( review.sourceUrl ) lines.push( '  - Additional source · ' + review.sourceUrl );
+            if ( review.independentResult )
+                lines.push(
+                    '  - Independent result under additional assumptions · ' +
+                        review.independentResult,
+                );
+            for ( const step of review.calculation || [] ) lines.push( '  - ' + step );
             const fix = review.correction;
             if ( fix )
                 lines.push(

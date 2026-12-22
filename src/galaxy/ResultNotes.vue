@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive } from 'vue';
 import LeanStep from '../components/LeanStep.vue';
-import { reviewOutcome, rich, richList } from '../reading.js';
+import { reviewOutcome, reviewSupport, rich, richList } from '../reading.js';
 
 const { site } = defineProps( { site: Object } );
 const claim = computed( () => site.claim );
@@ -71,7 +71,10 @@ function toggle( id, event ) {
         class="result-note assessment"
         @toggle="toggle( review.id, $event )"
     >
-        <summary>AI assessment · {{ reviewOutcome( review ) }}</summary>
+        <summary>
+            {{ review.correction ? 'Original AI assessment' : 'AI assessment' }} ·
+            {{ reviewOutcome( review ) }}
+        </summary>
         <template v-if="opened.has( review.id )">
             <h4>
                 {{ review.correction ? 'Check of the original statement' : 'Scope of the check' }}
@@ -79,6 +82,7 @@ function toggle( id, event ) {
             <p v-html="rich( review.scope )"></p>
             <h4>Review notes</h4>
             <p v-html="rich( review.notes )"></p>
+            <div v-if="review.calculation || review.sourceUrl" v-html="reviewSupport( review )"></div>
             <p class="subtle">The AI assessment is provisional.</p>
         </template>
     </details>

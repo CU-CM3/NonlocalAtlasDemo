@@ -127,7 +127,13 @@ export function externalLink( url, label, accessibleLabel = '' ) {
 export function sourceReference( claim ) {
     if ( claim.extractionStatus === 'source_excerpt' )
         return externalLink( claim.sourceUrl, 'Open publisher page' );
-    return externalLink( claim.sourceUrl, 'Open original paper' );
+    // Keep the edition URL common to all claims for cross-references within a paper.
+    const page = claim.locator?.match( /\bPDF pp?\. (\d+)/ )?.[ 1 ];
+    const url =
+        page && claim.sourceUrl && !claim.sourceUrl.includes( '#' )
+            ? claim.sourceUrl + '#page=' + page
+            : claim.sourceUrl;
+    return externalLink( url, 'Open original paper' );
 }
 
 export function isInteriorExperiment( evidence ) {
@@ -184,7 +190,7 @@ function claimBody( claim, inlineReview ) {
             ${sourceReference( claim )}
             ${claim.sourceVersion ? `<details><summary>Version used</summary><small>${escapeText( claim.sourceVersion )}</small></details>` : ''}
         </div>
-        <p class="why">${rich( claim.importance || claim.scope )}</p>
+        ${claim.importance ? `<p class="why">${rich( claim.importance )}</p>` : ''}
         <h4>Statement</h4>
         <p>${rich( claim.statement )}</p>
         <h4>Assumptions and scope</h4>
@@ -313,6 +319,37 @@ export function reviewOutcome( review ) {
     return review.purpose === 'correctness' ? assessmentLabels[ review.result ] : review.result;
 }
 
+export function reviewSupport( review ) {
+    const link =
+        review.sourceUrl && externalLink( review.sourceUrl, 'Additional source for this check' );
+    const independent = review.independentResult
+        ? `<h4>Independent result under additional assumptions</h4><p>${rich( review.independentResult )}</p>`
+        : '';
+    const steps = review.calculation?.map( ( step ) => `<p>${rich( step )}</p>` ).join( '' );
+    return (
+        ( link ? `<p>${link}</p>` : '' ) +
+        independent +
+        ( steps ? `<details><summary>Supporting calculation</summary>${steps}</details>` : '' )
+    );
+}
+
+// Text-only readers have no separate correction panel.
+export function reviewDetails( review ) {
+    const support = reviewSupport( review );
+    const fix = review.correction;
+    if ( !fix ) return support;
+    return (
+        support +
+        `<details><summary>Proposed atlas correction</summary>
+        <p>${rich( fix.statement )}</p>
+        <h4>Revised assumptions</h4>${richList( fix.assumptions )}
+        <h4>Reasoning</h4><p>${rich( fix.reasoning )}</p>
+        <h4>AI check of the revision</h4><p>${rich( fix.check )}</p>
+        <small>${escapeText( fix.locator )}</small>
+    </details>`
+    );
+}
+
 export function readingReviews( data, claimIds ) {
     const papers = new Map( ( data.papers || [] ).map( ( paper ) => [ paper.id, paper ] ) );
     const corrections = new Map(
@@ -343,6 +380,7 @@ function paperEvidence( claims, data ) {
                     ( review ) =>
                         `<details><summary>${claimNumber( byId.get( review.claimId ) )} · ${escapeText( reviewOutcome( review ) )}</summary>
                 <p>${escapeText( review.reviewer )}</p><p>${rich( review.notes )}</p><p>${rich( review.scope )}</p>
+                ${reviewDetails( review )}
             </details>`,
                 )
                 .join( '' ) || '<p>No reviews recorded for this paper.</p>'

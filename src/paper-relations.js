@@ -58,7 +58,7 @@ const externalTopics = {
 // Keep record keys in the source and use topic names in reading text.
 export function paperText( text, papers ) {
     return text?.replace(
-        /\b([A-Z]\d+)\b(?! (?:functions?|elements?|spaces?)\b)( \([^)]+\))?/g,
+        /\b(?!H\d+\)|L1 (?:scheme|finite element|time)\b)([A-Z]\d+)\b(?! (?:functions?|elements?|spaces?|hypotheses)\b)( \([^)]+\))?/g,
         ( match, id, extra = '' ) => {
             const paper = papers.get( id );
             if ( !paper ) return externalTopics[ id ] ? externalTopics[ id ] + extra : match;

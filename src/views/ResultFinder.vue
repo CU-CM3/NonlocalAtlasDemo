@@ -15,6 +15,7 @@ import {
     emptyFilters,
     resultKey,
     searchHref,
+    theoremMatrixHref,
 } from '../search-location.js';
 import { rich, textTitle } from '../reading.js';
 import { comparisonHref, pathReaderHref } from '../router/index.js';
@@ -49,6 +50,7 @@ const statuses = computed( () =>
 );
 const hasExternal = rows.some( ( row ) => row.external.length );
 const filters = defineModel( 'filters', { type: Object, default: () => ( { ...emptyFilters } ) } );
+const theoryGrid = computed( () => matrix.value && filters.value.section === 'theory' );
 const connection = computed( {
     get: () => connectionChoice( filters.value ),
     set( choice ) {
@@ -99,9 +101,8 @@ function focusSearch() {
     input.value.select();
     input.value.scrollIntoView( { block: 'center' } );
 }
-// A star system opens its results directly. Keep the filters on screen
-// when there is room, and leave the on-screen keyboard closed.
-function showArea() {
+// Direct matrix links should show cells on small screens without opening the keyboard.
+function revealMatrix() {
     if ( document.activeElement !== total.value ) return;
     const tile = root.value.querySelector( '.result-tile' );
     if ( tile && tile.getBoundingClientRect().bottom > window.innerHeight - 48 )
@@ -110,9 +111,9 @@ function showArea() {
 function focusView() {
     if ( !matrix.value || !matches.length ) return focusSearch();
     if ( matrix.value.focus ) return grid.value?.reveal?.();
-    if ( !filters.value.area ) return focusSearch();
+    if ( !filters.value.area && href.value !== theoremMatrixHref ) return focusSearch();
     total.value.focus( { preventScroll: true } );
-    showArea();
+    revealMatrix();
 }
 defineExpose( { focusSearch, focusView } );
 
@@ -184,7 +185,9 @@ function open( event ) {
     >
         <header class="workflow-intro">
             <div class="finder-heading">
-                <h1 id="finder-title">Find results</h1>
+                <h1 id="finder-title">
+                    {{ theoryGrid ? 'Theorem matrix' : 'Find results' }}
+                </h1>
                 <a
                     class="path-reader-link"
                     :href="pathEntry?.href || '#paths'"
@@ -215,7 +218,11 @@ function open( event ) {
                     </button>
                 </div>
             </div>
-            <p>
+            <p v-if="theoryGrid">
+                Select a theorem or another theory result to read its review, evidence and any
+                proposed correction.
+            </p>
+            <p v-else>
                 Search {{ rows.length }} results across {{ data.papers.length }} papers.
                 <template v-if="matrix">
                     Select a cell to inspect its sources or compare results.
@@ -372,7 +379,7 @@ function open( event ) {
             :index="index"
             :focus="matrix.focus"
             :first="first"
-            @vue:mounted="showArea"
+            @vue:mounted="revealMatrix"
             @choose="matrix = { focus: $event }"
             @search="focusSearch"
             @compare="compare"

@@ -42,6 +42,9 @@ export function matrixHref( row, filters = emptyFilters ) {
     return searchHref( 'results', filters, { focus: row && resultKey( row ) } );
 }
 
+// All map views open the same theory grid, independent of the last search.
+export const theoremMatrixHref = matrixHref( null, { section: 'theory' } );
+
 export function searchHref( mode, filters = emptyFilters, matrix ) {
     const path = paths[ mode ];
     if ( !path ) return '';

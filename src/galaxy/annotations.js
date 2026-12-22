@@ -71,10 +71,10 @@ function labelSpot( layout, body, occupied, { w, h } ) {
             }
             return fits( box, layout, occupied );
         } );
-    if ( chosen || level !== 'system' ) return chosen;
+    if ( chosen || ( level !== 'system' && !body.system ) ) return chosen;
     // Check labels can need a diagonal leader on a small system map.
     // Search outward from the planet, leaving the other targets clear.
-    for ( let distance = r + h / 2 + 4; distance < 140; distance += 5 ) {
+    for ( let distance = r + h / 2 + 4; distance < 180; distance += 4 ) {
         for ( let i = 0; i < 32; i++ ) {
             const angle = ( Math.PI * i ) / 16;
             const box = {
@@ -105,7 +105,15 @@ function ringCaptions( layout, bodies, measure ) {
     const reserved = bodies.map( ( p ) => ( { x: p.x, y: p.y, r: clearance( p ) + 2 } ) );
     const small = Math.min( width, height ) < 470;
     const dense = layout.dense;
-    const tight = layout.rimSpacing < 16;
+    const tight = layout.stagger || layout.rimSpacing < 16;
+    // On a crowded rim, never move an ID closer to a different paper.
+    function available( spot, body ) {
+        if ( !fits( spot, layout, reserved ) ) return false;
+        if ( !layout.rimSpacing || layout.rimSpacing >= 13 ) return true;
+        const distance = ( p ) => ( p.x - spot.x ) ** 2 + ( p.y - spot.y ) ** 2;
+        const own = distance( body );
+        return bodies.every( ( p ) => p === body || distance( p ) > own );
+    }
     const offsets = tight
         ? [ 0, 0.055, -0.055, 0.11, -0.11, 0.205, -0.205, 0.315, -0.315, 0.46, -0.46 ]
         : [ 0, 0.26, -0.26, 0.51, -0.51, 0.9, -0.9 ];
@@ -124,22 +132,29 @@ function ringCaptions( layout, bodies, measure ) {
         const mono = !!layout.bridge || ( dense && !body.center );
         const name = body.letter || planet.id;
         const w = mono
-            ? Math.ceil( name.length * font * ( layout.rimSpacing < 13 ? 0.6 : 0.63 ) )
+            ? Math.ceil(
+                  name.length * font * ( layout.stagger || layout.rimSpacing < 13 ? 0.6 : 0.63 ),
+              )
             : Math.ceil( measure( name, font ) + ( small ? 5 : 12 ) );
-        const h = dense ? ( layout.rimSpacing ? font + 2 : 14 ) : small ? 19 : 24;
+        const h = dense ? ( layout.stagger || layout.rimSpacing ? font + 2 : 14 ) : small ? 19 : 24;
         const content = { name, body, compact: true, mono, w, h, font, line: '' };
         if ( body.center ) {
             labels.push( { ...content, x, y: y + 0.35 * r } );
             continue;
         }
-        const ideal = { x: body.tag.x, y: body.tag.y, w, h };
-        if ( fits( ideal, layout, reserved ) ) {
+        const ideal = {
+            x: clamp( body.tag.x, w / 2 + 4, width - w / 2 - 4 ),
+            y: clamp( body.tag.y, h / 2 + 4, height - h / 2 - 4 ),
+            w,
+            h,
+        };
+        if ( available( ideal, body ) ) {
             labels.push( { ...content, ...ideal } );
             reserved.push( ideal );
             continue;
         }
         const a = Math.atan2( body.tag.y - y, body.tag.x - x );
-        // Keep the codes outside the ring so they never cover the arrows.
+        // Try nearby positions on the same side of the rim.
         for ( const offset of offsets ) {
             const dx = Math.cos( a + offset );
             const dy = Math.sin( a + offset );
@@ -151,7 +166,7 @@ function ringCaptions( layout, bodies, measure ) {
                 w,
                 h,
             };
-            if ( !fits( spot, layout, reserved ) ) continue;
+            if ( !available( spot, body ) ) continue;
             labels.push( { ...content, ...spot } );
             reserved.push( spot );
             break;
@@ -197,10 +212,11 @@ export function captions( layout, bodies, hover, measure ) {
             spot = labelSpot( layout, body, reserved, content );
         }
         if ( !spot ) {
-            content = labelSize( shortName, 12, true, max, measure );
+            const size = level === 'system' && bodies.length > 16 && height < 230 ? 11 : 12;
+            content = labelSize( shortName, size, true, max, measure );
             if ( level === 'system' || level === 'linked' ) {
-                content.w = Math.ceil( measure( shortName, 12 ) + 5 );
-                content.h = 17;
+                content.w = Math.ceil( measure( shortName, size ) + 5 );
+                content.h = size + 5;
                 if ( level === 'linked' ) {
                     content.w = Math.max( 24, content.w );
                     content.h = 24;

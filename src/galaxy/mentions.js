@@ -49,6 +49,8 @@ export function textMentions( sites ) {
     const pairs = new Map();
     for ( const { site: from, key, text } of passages( sites ) ) {
         for ( const match of text.matchAll( reference ) ) {
+            // A bracketed citation such as [7, Theorem 1.1] names a different paper.
+            if ( /\[\d+,[^\]]*$/.test( text.slice( 0, match.index ) ) ) continue;
             for ( const value of [ match[ 2 ], match[ 3 ] ].filter( Boolean ) ) {
                 const number = match[ 1 ] + ' ' + value;
                 const to = labels.get( number );

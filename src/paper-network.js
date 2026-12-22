@@ -651,7 +651,10 @@ export function mountNetwork(
         const interactive = () => g.style.display !== 'none' && !g.classList.contains( 'inactive' );
 
         const brief = ( event ) => {
-            if ( drag || !interactive() ) return;
+            if ( drag || !interactive() ) {
+                tip.hidden = true;
+                return;
+            }
             showTip( label, hit, event );
         };
 

@@ -157,6 +157,10 @@ function reveal( event ) {
                         Press Tab to see a skip button. Press Enter to skip the map or Tab to
                         explore its items.
                     </dd>
+                    <dt>Theorem matrix</dt>
+                    <dd>
+                        Open the grid in the top bar to see all theory results and their reviews.
+                    </dd>
                     <dt>Help</dt>
                     <dd>Press ? for this guide. Press Escape to close a preview or go back.</dd>
                 </dl>
@@ -190,6 +194,11 @@ function reveal( event ) {
                 <p>
                     T marks theorems and other theoretical results, such as lemmas. N marks
                     numerical results and Atlas examples. The codes match the paper reader.
+                </p>
+                <p>
+                    In Orbit or Land, select a building to focus on it. Select it again or choose
+                    Exit focus to return to your previous view. Select another building to focus on
+                    it.
                 </p>
                 <p>
                     Two antennas mark a theorem record with two printed numbers. An octagonal roof
@@ -228,7 +237,8 @@ function reveal( event ) {
                     <p>
                         Select Measure in orbit. Select two buildings on the globe or in the list.
                         You can turn the globe between selections. If you already have a result
-                        open, select only the second building. Press Escape to cancel.
+                        open, select only the second building. To cancel the measurement, select the
+                        first building again or press Escape.
                     </p>
                     <p>
                         To open the pair in a preview, hold Shift and click the building or press

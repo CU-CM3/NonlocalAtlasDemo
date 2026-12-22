@@ -116,7 +116,7 @@ Select a numbered square to read the result, assumptions, and evidence. White me
 
 These colors describe the evidence recorded for each version. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. A Lean proof of a counterexample is recorded as evidence against the original estimate.
 
-The five core papers include provisional AI assessments of the recorded results. Each uses `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record.
+Provisional AI assessments use `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record. The N5 records include separate analytical reviews and an unchecked experiment.
 
 Paper pages count citations across the published map. The outgoing fraction compares mapped citations with the paper's recorded reference total. A preprint can differ from the published edition. Crossref can omit references. Other connections appear separately. Group pages retain the map filters that determined the count.
 

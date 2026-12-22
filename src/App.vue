@@ -26,6 +26,7 @@ import { galaxyTravel, historyWriter, requestedAddress } from './galaxy/travel.j
 import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
+import TheoremMatrixLink from '@/components/TheoremMatrixLink.vue';
 import {
     createPageIndex,
     groupHref,
@@ -84,6 +85,8 @@ const memory = shallowReactive( {} );
 const resultMemory = shallowRef( shallowReactive( {} ) );
 const mapMemory = computed( () => ( mappedResults.value ? resultMemory.value : memory ) );
 function resultTitle() {
+    if ( matrix.value && searches.results.section === 'theory' )
+        return 'Theorem matrix · ' + atlasTitle;
     return ( matrix.value ? 'Result matrix' : 'Find results' ) + ' · ' + atlasTitle;
 }
 watch(
@@ -363,6 +366,8 @@ function openPage( href, trigger = document.activeElement ) {
                 : 'Paper map';
         if ( page.value && !history.state?.origin )
             history.replaceState( { ...history.state, origin: mode.value }, '' );
+        if ( origin === 'Paper map' )
+            returnPoints.reading = { trigger, y: window.scrollY, hash: location.hash };
         history.pushState( { mode: 'results', resultOrigin: origin }, '', href );
         followLocation( { openSearch: true } );
         return;
@@ -511,9 +516,14 @@ async function followLocation( { openSearch = false } = {} ) {
             ? 'reading'
             : search?.mode || history.state?.mode || ( returning ? mode.value : 'reading' );
     const resume = returning && destination === mode.value && previousMap === mapHash.value;
+    const returnToMapControl =
+        mode.value === 'results' && destination === 'reading' && resultOrigin.value === 'Paper map';
     await showMode(
         destination,
-        !openSearch && ( resume || ( ( !!previousMap || leavingGalaxy ) && destination === 'results' ) ),
+        !openSearch &&
+            ( resume ||
+                returnToMapControl ||
+                ( ( !!previousMap || leavingGalaxy ) && destination === 'results' ) ),
     );
     if ( planetVisit.value && !returning && !page.value && !galaxyHash.value )
         return network.value?.locateFromGalaxy( planetVisit.value );
@@ -609,8 +619,17 @@ onBeforeUnmount( () => {
             >
                 <path d="M4 5h16M4 12h16M4 19h10" />
             </svg>
-            <span>{{ mappedResults ? '← Results' : 'Find results' }}</span>
+            <span v-if="mappedResults">
+                ←
+                <span class="return-label">Results</span>
+            </span>
+            <span v-else>Find results</span>
         </button>
+        <TheoremMatrixLink
+            v-if="data.claims.length && !galaxyHash"
+            :hidden="mode !== 'reading'"
+            @open="openPage"
+        />
         <button
             v-if="mode === 'reading' && data.papers.length"
             ref="browseButton"
@@ -636,7 +655,7 @@ onBeforeUnmount( () => {
             </span>
             <span v-else>
                 {{ count }}
-                <template v-if="!secondary">of {{ data.papers.length }}</template>
+                <span v-if="!secondary" class="count-total">of {{ data.papers.length }}</span>
                 {{ count === 1 ? 'paper' : 'papers' }}
             </span>
         </button>
@@ -747,7 +766,8 @@ onBeforeUnmount( () => {
                     quotes to search the text. Expand a match to see each term in context.
                 </p>
                 <p>
-                    Matrix groups results by area and paper. T means theory. N means numerical work.
+                    Theorem matrix opens all theory results directly from 2D, 3D or Galaxy. The
+                    matrix groups results by area and paper. T means theory. N means numerical work.
                     Use the arrow keys to select a result. Show on map highlights matching papers.
                 </p>
                 <h3>Follow connections</h3>

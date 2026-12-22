@@ -76,6 +76,9 @@ const publicFields = {
         'result',
         'scope',
         'notes',
+        'independentResult',
+        'calculation',
+        'sourceUrl',
         'evidenceIds',
     ],
     corrections: [
@@ -181,7 +184,7 @@ function validateImportanceScore( row ) {
 }
 
 function expectHttps( value, label ) {
-    const url = URL.canParse( value ) ? new URL( value ) : null;
+    const url = hasText( value ) && URL.canParse( value ) ? new URL( value ) : null;
     assertValid(
         url?.protocol === 'https:' && !url.username && !url.password,
         label + ': https URL required',
@@ -420,6 +423,17 @@ function validateEvidence( evidence, lookup ) {
 function validateReview( review, lookup ) {
     lookup( review.claimId, 'claims' );
     expectTextFields( review, [ 'reviewer', 'scope', 'notes' ] );
+    if ( review.sourceUrl !== undefined ) expectHttps( review.sourceUrl, review.id );
+    if ( review.calculation !== undefined )
+        assertValid(
+            isTextList( review.calculation ) && review.calculation.length > 0,
+            review.id + ': calculation needs at least one nonempty paragraph',
+        );
+    if ( review.independentResult !== undefined )
+        assertValid(
+            hasText( review.independentResult ) && review.calculation?.length,
+            review.id + ': independent result needs a statement and a supporting calculation',
+        );
     expectChoice(
         review.method,
         [ 'analytical', 'ai_review', 'experiment', 'formalization' ],
@@ -728,9 +742,37 @@ function exportRecord( collection, record ) {
     return row;
 }
 
+// A full-text theorem index can qualify a paper before any proof reviews exist.
+// Require a public statement from the selected edition for every listed theorem.
+function hasTheoremIndex( paper, claims ) {
+    if (
+        paper.status !== 'selected' ||
+        !paper.theoremIndex?.length ||
+        !paper.versionUrl ||
+        !paper.versionLabel
+    )
+        return false;
+    const extracted = new Set(
+        claims
+            .filter(
+                ( claim ) =>
+                    claim.paperId === paper.id &&
+                    claim.section === 'theory' &&
+                    claim.claimKind === 'theorem' &&
+                    claim.extractionStatus === 'full_text_statement' &&
+                    claim.sourceUrl === paper.versionUrl &&
+                    claim.sourceVersion === paper.versionLabel,
+            )
+            .map( ( claim ) => claim.number ),
+    );
+    return paper.theoremIndex.every( ( label ) => extracted.has( label ) );
+}
+
 // Only count distinct neighbors with a checked bibliography, in either direction.
 function selectConnectedPapers( data ) {
-    const original = new Set( data.scope.originalPaperIds );
+    const retained = new Set( data.scope.originalPaperIds );
+    for ( const paper of data.papers )
+        if ( hasTheoremIndex( paper, data.claims ) ) retained.add( paper.id );
     const minimum = data.scope.minimumCitationNeighbors;
     const neighbors = new Map( data.papers.map( ( paper ) => [ paper.id, new Set() ] ) );
     const checked = new Set(
@@ -747,7 +789,7 @@ function selectConnectedPapers( data ) {
     const pending = [ ...neighbors.keys() ];
     for ( const id of pending ) {
         const peers = neighbors.get( id );
-        if ( !peers || original.has( id ) || peers.size >= minimum ) continue;
+        if ( !peers || retained.has( id ) || peers.size >= minimum ) continue;
         neighbors.delete( id );
         for ( const peer of peers ) {
             const adjacent = neighbors.get( peer );

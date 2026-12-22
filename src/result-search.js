@@ -54,6 +54,9 @@ export function indexResults( data, index ) {
                 // Extraction reviews can repeat the claim's notes as one block.
                 if ( review.notes !== notes.join( '\n' ) ) add( 'Review', review.notes );
                 add( 'Review', review.scope, 'Review scope' );
+                add( 'Review', review.independentResult, 'Independent result' );
+                for ( const step of review.calculation || [] )
+                    add( 'Review', step, 'Supporting calculation' );
             }
             for ( const { correction } of reviews ) {
                 if ( !correction ) continue;
