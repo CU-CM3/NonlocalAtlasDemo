@@ -107,9 +107,6 @@ summary i {
 i.numerical {
     border-radius: 50%;
 }
-[data-status='fixed'] i {
-    border-bottom: 3px double #235744;
-}
 svg {
     margin-left: auto;
     width: 16px;

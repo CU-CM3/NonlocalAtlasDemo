@@ -106,7 +106,7 @@ The map opens in **2D** with **Bundled** lines. Select a thick line to see its l
 
 Select a paper, a connection, or a group count on a line to open its page. **Paper map** restores the diagram. Browser Back returns to the previous page. Each page has a shareable address, such as `#paper/N3` or `#link/N3-cites-N2`.
 
-Select a numbered square to read the result, assumptions, and evidence. White means there is no qualifying check. Dashed gray means a correctness review left a question open. Pale red marks a concern. Red marks a refuted statement with a negative review citing a verified counterexample for that version.
+Select a numbered square to read the result, assumptions, and evidence. White means there is no qualifying check. Gray means a correctness review left a question open. Pale red marks a concern. Red marks a refuted statement with a negative review citing a verified counterexample for that version.
 
 | Shade | Label | What the record supports |
 | --- | --- | --- |

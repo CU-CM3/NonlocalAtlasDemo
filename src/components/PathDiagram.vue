@@ -754,9 +754,6 @@ i {
 i.numerical {
     border-radius: 50%;
 }
-[data-status='fixed'] i {
-    border-bottom: 3px double #235744;
-}
 .endpoint i {
     outline: 1px solid #fff;
 }

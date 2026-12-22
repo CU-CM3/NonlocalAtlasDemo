@@ -318,10 +318,6 @@ h3,
     border-radius: 3px;
     border: 1px solid #778d82;
 }
-.matrix-key [data-status='fixed'] i,
-.result-tile[data-status='fixed'] {
-    border-bottom: 3px double #357453;
-}
 .matrix-key [data-status='reproducible'] i,
 .result-tile[data-status='reproducible'] {
     border-radius: 18px;
@@ -469,15 +465,12 @@ h3 small {
     background: var(--cell);
     scroll-margin-block: calc(var(--matrix-top) + 50px) 16px;
 }
-[data-status='inconclusive'] {
-    border-style: dashed;
-}
 .result-tile[data-status='supported'] {
     color: #fff;
     border-color: #145c40;
 }
 .result-tile[data-status='fixed'] {
-    border-color: #7eb69a #7eb69a #357453;
+    border-color: #7eb69a;
 }
 .result-tile[data-status='reproducible'] {
     border-color: #4989bc;
