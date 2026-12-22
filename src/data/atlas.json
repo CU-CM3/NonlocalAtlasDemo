@@ -32129,6 +32129,1706 @@
       "locator": "Theorem 11, arXiv v1, pp. 17–19, (50)–(57). Use Propositions 1 and 5 on the state and adjoint separately.",
       "check": "The squared norm comes from \\((\\alpha(z_h-z),z_h-z)\\). The state contribution for a control difference is \\(\\|S_h(z_h-z)\\|_2^2\\ge0\\). Only that difference cancels \\(f\\). At \\(s=1/2\\) the consistency exponent is \\(1-2\\eta\\), so the smaller loss parameter is necessary.",
       "result": "pass"
+    },
+    {
+      "id": "correction-I1-result-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-I1-result-6@1",
+      "statement": "For a consistent manufactured case B use $f(x)=\\epsilon^2+24x^2-24x+16$ with the analytic coefficient (54). Table 2 reports final orders $2.06$ and $2.00$ at $\\epsilon=2^{-4}$. These numbers describe its error columns. The load used in the run is unknown.",
+      "assumptions": [
+        "Use $u(x)=2.5x(1-x)$ on the body and the entire exterior collar. Use $\\vartheta(x,y)=2+0.4(x+y-1)^2$ on every interacting pair and kernel (55).",
+        "Distinguish this continuous coefficient from the linear extension of each discrete trial coefficient on p. 15. If the exact coefficient changes only at exterior midpoints, recompute the load within $\\epsilon/2$ of each endpoint."
+      ],
+      "reasoning": "Put $a=2x-1$ and $z=y-x$. The product of the state difference and coefficient is $2.5(az+z^2)(2+0.4(a+z)^2)$. Its even part is $(5+3a^2)z^2+z^4$. With the factor two in (4), integration against $1/(\\epsilon^2\\lvert z\\rvert)$ gives $10+6a^2+\\epsilon^2$. This fixes the constant in (56).",
+      "locator": "§5.1, pp. 16–17, Table 2, equations (54)–(56). See arXiv:1310.2558v2, PDF pp. 14–15 and 17, equations (54)–(56) and Table 2.",
+      "check": "At the midpoint the corrected value is $10+\\epsilon^2$. At either end the polynomial gives $16+\\epsilon^2$ by symmetry. The last table ratios give $\\log_2(8.01/1.92)=2.061$ and $\\log_2(7.59/1.90)=1.998$. A new run with the specified load would be necessary to attribute those rates to the revised problem.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M1-result-8@1",
+      "visibility": "public",
+      "reviewId": "assessment-M1-result-8@1",
+      "statement": "At $\\delta=0.1$ the profiles in Figure 5.2 sharpen as $\\epsilon$ decreases. The final energy drop occurs later as $\\epsilon$ decreases from $0.10$ to $0.08$ to $0.06$. This trend reverses between $0.25$ and $0.15$.",
+      "assumptions": [
+        "Keep the six SSI2 tests, grid, initial state and step of Section 5.2. Treat the final profiles as snapshots.",
+        "For this Atlas comparison, measure the last downward crossing of $E(T)+0.01$ on each energy curve. Use its own final plotted energy $E(T)$."
+      ],
+      "reasoning": "Read the plotted paths against the time and energy axes of each row. For $T=5$ the crossings occur near $2.8$ for $\\epsilon=0.25$ and near $1.8$ for both $0.20$ and $0.15$. For $T=100$ the estimated times are $5.7$, $12.6$ and $62.5$ for $\\epsilon=0.10$, $0.08$ and $0.06$, respectively.",
+      "locator": "Section 5.2, pp. 15–16, Figure 5.2. Compare panels (b) and (c) in both rows.",
+      "check": "Changing the absolute tolerance to $0.005$ or $0.02$ preserves both comparisons. For instance, the crossing for $0.25$ remains later than $2.7$ and that for $0.15$ earlier than $1.8$. These estimates describe the figure. A claim about equilibrium would require a check of the state residual.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t1-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t1-4@1",
+      "statement": "With Fourier kernel $e^{-2\\pi i x\\cdot\\xi}$, the symbol of $\\partial_j^s$ is $+(2\\pi)^s i\\xi_j\\lvert\\xi\\rvert^{s-1}$. Use this sign in (7), with value zero at $\\xi=0$.",
+      "assumptions": [
+        "Keep $0<s<1$ and Schwartz data. Use the same transform for all derivatives and the Riesz symbol $-i\\xi_j/\\lvert\\xi\\rvert$."
+      ],
+      "reasoning": "The distributional derivative of $I_{1-s}*u$ multiplies its transform by $2\\pi i\\xi_j$. The potential contributes $(2\\pi\\lvert\\xi\\rvert)^{s-1}$. Their product gives the stated multiplier.",
+      "locator": "Theorem 1.4, PDF p. 6. Equation (7), its proof on p. 14 and the reconstruction on p. 18.",
+      "check": "Compose each component with its Riesz transform and sum. The two imaginary factors multiply to $+1$, and $\\sum_j\\xi_j^2=\\lvert\\xi\\rvert^2$ gives $(2\\pi\\lvert\\xi\\rvert)^s$. Applying $I_s$ now recovers $u$ as required on p. 18.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t1-10@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t1-10@1",
+      "statement": "At $sp=N$, set $M=\\lVert u\\rVert_p+\\lVert D^su\\rVert_p$. For $M>0$ one has $\\lvert\\Omega\\rvert^{-1}\\int_\\Omega \\exp((\\lvert u\\rvert/(CM))^{p'})\\le C_\\Omega$ with $p'=p/(p-1)$.",
+      "assumptions": [
+        "Use the full Bessel potential norm on $\\mathbb R^N$ and $0<\\lvert\\Omega\\rvert<\\infty$. The constant for the mean can depend on the volume.",
+        "For $u=0$ take the integrand to be one."
+      ],
+      "reasoning": "Write $u=g_s*f$ with $\\lVert f\\rVert_p\\le C M$ by Theorem 1.7. For $q\\ge p$ set $1/r=1/p'+1/q$. The kernel on p. 11 is $O(\\lvert x\\rvert^{-N/p'})$ near zero and decays exponentially at infinity. Radial integration gives $\\lVert g_s\\rVert_r\\le C q^{1/r}\\le C' q^{1/p'}$. Young's inequality gives the same growth for $\\lVert u\\rVert_q/M$.",
+      "locator": "Theorem 1.10, PDF p. 7. Compare Theorem 1.7, the kernel on p. 11 and the argument on p. 18.",
+      "check": "For $q=kp'\\ge p$, the integrated $k$th term of the exponential series is at most $(C'/C)^{kp'}(kp')^k/k!$. Since $k!\\ge(k/e)^k$, a large $C$ gives a geometric bound. Hölder controls the finitely many lower powers on $\\Omega$. The added norm also controls the constant levels in the expanding cutoff example.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t1-17@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t1-17@1",
+      "statement": "On a bounded open set the functional $\\int f(x,D^su)-\\int_\\Omega gu$ has a minimizer in the class with exterior datum $\\varphi$.",
+      "assumptions": [
+        "Keep Definition 1.16 and the convexity and growth bounds. Require measurability in $x$.",
+        "For $g\\in L^q(\\Omega)$ take $q\\ge(p^*)'$ if $sp<N$, $q>1$ if $sp=N$ and $q\\ge1$ if $sp>N$."
+      ],
+      "reasoning": "For $w=u-\\varphi$ the zero exterior condition gives $\\lVert w\\rVert_p\\le C_\\Omega\\lVert D^sw\\rVert_p$. Otherwise normalized differences converge strongly in $L^p$ on a containing ball by local compactness. Their limit has zero fractional gradient and bounded support, hence is zero by the Fourier symbol. This contradicts normalization. The full Sobolev embeddings then control $\\int gu$ by $C(1+\\lVert D^su\\rVert_p)$. The lower growth bound absorbs this term.",
+      "locator": "Theorem 1.17, PDF p. 9. Definition 1.16 and the direct method on pp. 21–22.",
+      "check": "The class contains $\\varphi$ of finite energy and is weakly closed by exterior restriction. A bounded minimizing sequence has a weak limit by reflexivity. The convex integral is strongly lower semicontinuous by Fatou after subtracting $\\gamma_1$, hence weakly lower semicontinuous. The load is weakly continuous even at the subcritical dual endpoint.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t1-18@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t1-18@1",
+      "statement": "A minimizer with exterior value $\\varphi$ solves $\\int\\nabla_z f(x,D^su)\\cdot D^sv=\\int_\\Omega gv$ for every $v\\in C_c^\\infty(\\Omega)$.",
+      "assumptions": [
+        "Use a bounded open $\\Omega$ and the differentiability and growth assumptions of Theorem 1.18.",
+        "Require a bounded dual load. For $g\\in L^q$ use $q\\ge(p^*)'$ below $sp=N$, $q>1$ at equality and $q\\ge1$ above it."
+      ],
+      "reasoning": "Apply the bounded-domain version of Theorem 1.17. Put $M=\\lvert D^su\\rvert^{p-1}+\\lvert D^sv\\rvert^{p-1}$. For $\\lvert t\\rvert\\le1$ the derivative along $u+tv$ has majorant $(a+C'M)\\lvert D^sv\\rvert$. Hölder makes it integrable over the full space. Both signs of $t$ preserve the exterior values, so the derivative of the energy vanishes.",
+      "locator": "Theorem 1.18, PDF p. 10. First variation on p. 23 and the load pairing in Theorem 1.17.",
+      "check": "At $sp=N$ the test norm controls every finite $L^{q'}(\\Omega)$ norm. This pairs with the revised load and excludes the logarithmic $L^1$ example. The derivative term defines a bounded functional in the same energy norm by the $L^{p'}$ growth estimate.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t2-2@1",
+      "statement": "In part (e) use $0<s-N/p<1$. Then $L^{s,p}(\\mathbb R^N)$ embeds into bounded Hölder functions of exponent $s-N/p$ and all smaller positive exponents. At equality $s=N/p$ use finite $L^q$ bounds for $p\\le q<\\infty$.",
+      "assumptions": [
+        "Take $1<p<\\infty$. For the Hölder assertion require a strictly positive excess of smoothness over $N/p$. This revision concerns part (e)."
+      ],
+      "reasoning": "For $\\alpha=s-N/p\\in(0,1)$ write $u=g_s*f$. The kernel belongs to $L^{p'}$. For a shift of length $h<1$ its difference has $L^{p'}$ norm at most $Ch^\\alpha$. Near the two poles integrate the power singularity on balls of radius $2h$. Away from them use $Ch\\lvert x\\rvert^{s-N-1}$ up to radius one and exponential decay farther out. For $s=N$ the local logarithms cancel under rescaling. For $s>N$ subtract the common value $g_s(0)$ first. Hölder gives the bound.",
+      "locator": "Theorem 2.2, PDF p. 11. Part (e) and the Bessel kernel formula immediately above Definition 2.1.",
+      "check": "The outer radial power integrates as $h^{p'}\\int_h^1 r^{(\\alpha-1)p'-1}\\,dr=O(h^{\\alpha p'})$. At $\\alpha=0$ the kernel itself has logarithmically divergent $p'$ power. For finite $q\\ge p$ the required Young exponent satisfies $1/r=1/p'+1/q$ and stays below the divergent endpoint.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C9-t3-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-C9-t3-3@1",
+      "statement": "For bounded $\\Omega$ and $1/q>1/p-s/N$ one has $\\lVert u\\rVert_{L^q(\\Omega)}\\le C_\\Omega(\\lVert u\\rVert_p+\\lVert D^su\\rVert_p)$. The gradient alone suffices if $sp<N$ or if $u$ vanishes outside a fixed bounded set.",
+      "assumptions": [
+        "Keep $0<s<1$, $1<p<\\infty$ and $q\\ge1$. Use the full norm for unrestricted whole-space functions at and above the critical index."
+      ],
+      "reasoning": "For $q<p$ apply Hölder on $\\Omega$. For $q\\ge p$ write $u=g_s*f$ and use Young with $1/r=1+1/q-1/p$. The strict inequality gives $r<N/(N-s)$, precisely the local integrability condition on the kernel. The full norm controls $\\lVert f\\rVert_p$.",
+      "locator": "Theorem 3.3, PDF p. 19. See Theorems 1.7 and 1.8 and the argument on p. 19.",
+      "check": "Below the critical index Theorem 1.8 gives the homogeneous $p^*$ bound, followed by Hölder. With fixed bounded support, Poincaré on the zero exterior class absorbs the $L^p$ norm. For an expanding cutoff the added term scales as $R^{N/p}$, so the dilation objection no longer applies.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C13-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-C13-t2-2@1",
+      "statement": "For $sp<n$ keep the homogeneous estimate for $1\\le q\\le p^*$. For $sp\\ge n$ use $\\lVert u\\rVert_{L^q(\\Omega)}\\le C(\\lVert u\\rVert_p+\\lVert D^su\\rVert_p)$. Allow every finite $q\\ge1$ at equality and also $q=\\infty$ above it.",
+      "assumptions": [
+        "Use the whole-space norms in Proposition 2.1 and a bounded open $\\Omega$.",
+        "For functions zero off a fixed bounded set the gradient alone suffices in all three ranges."
+      ],
+      "reasoning": "Below the threshold apply the fractional Sobolev inequality and Hölder. Otherwise write $u=g_s*f$ using Proposition 2.1. The full norm controls $\\lVert f\\rVert_p$. For $q\\ge p$ use Young with $1/r=1+1/q-1/p$. The Bessel kernel belongs to $L^r$ since $1/r>1-s/n$. Hölder handles $q<p$ on the bounded set.",
+      "locator": "Theorem 2.2, PDF p. 5. Proposition 2.1, the compactness used in Theorem 2.3 and the exterior class (6).",
+      "check": "For bounded support, failure of Poincaré would give functions of unit $L^p$ norm with gradients tending to zero. Local compactness gives strong convergence on a ball containing all supports and hence globally. A limit with zero fractional gradient has Fourier support at zero. An $L^p$ polynomial must vanish, which contradicts the unit norm.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C13-t5-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-C13-t5-2@1",
+      "statement": "Keep parts (a) and (b). In part (c) a weak limit of determinants equals $\\det D^su$ if the cofactors converge weakly in $L^q$ for $p'\\le q<\\infty$, where $p'=p/(p-1)$. Local weak $L^1$ convergence of the determinants suffices.",
+      "assumptions": [
+        "Assume $n\\ge2$, $1<p<\\infty$, $p\\ge n-1$ and weak $H^{s,p}$ convergence with common data off a bounded set. If $sp\\ge n$ use $q=p/(n-1)$ automatically."
+      ],
+      "reasoning": "Local compactness and the common exterior values give strong $L^p$ convergence. For each order $2\\le k\\le n-1$ the preceding minors have exponent $p/(k-1)\\ge p'$. Start with the linear entries. Lemma 3.2 maps the preceding weak limits through $K_\\phi$ into weak $L^{p'}$ limits. Pair with the strong $L^p$ sequence in (45). This identifies each distributional limit. The $L^{p/k}$ bound gives weak convergence when $k\\le n-2$. Any given weak cofactor limit is therefore the actual cofactor.",
+      "locator": "Theorem 5.2, PDF p. 22. Lemma 5.1, equations (45) and (50). The weaker printed threshold does not ensure the hypothesis of (45).",
+      "check": "For the last step, $1/p+1/q\\le1$ allows Lemma 5.1 for the sequence and its limit. The same pairing in (50) gives convergence against each compact test. The assumed local limit thus equals the pointwise determinant. At $q=p'$ the strong factor still suffices. For $sp\\ge n$ one has $p>n$ and $p/(n-1)>p'$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-C13-t6-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-C13-t6-1@1",
+      "statement": "The integral (53) attains its minimum in the prescribed exterior class if the subcritical cofactor bound uses $q\\ge p/(p-1)$. For $sp\\ge n$ the original coercivity bound suffices.",
+      "assumptions": [
+        "Take $n\\ge2$, $p>1$, $p\\ge n-1$ and $0<s<1$. Keep (a)–(d), the bounded domain and a finite competitor.",
+        "For $sp<n$ take finite $q$ as revised and retain the superlinear determinant term."
+      ],
+      "reasoning": "Apply Poincaré to $u_j-u_0$, which has bounded support. Coercivity gives weak compactness in $H^{s,p}$ and strong $L^p$ convergence along a subsequence. For $sp<n$ the cofactor bound gives a global weak limit. Superlinear growth gives uniform integrability of determinants on each ball. Extract local weak $L^1$ limits by a diagonal choice. For $sp\\ge n$ use the bounds in $L^{p/(n-1)}$ and $L^{p/n}$. The revised Theorem 5.2 identifies all minors.",
+      "locator": "Theorem 6.1, PDF p. 23. Equations (54)–(57), Lemma 5.1 and the lower semicontinuity step on PDF p. 24.",
+      "check": "On each ball the minors converge weakly in $L^1$ and the deformations converge in measure. Apply the polyconvex lower semicontinuity result cited after (57) there. Subtract $a$ before increasing the radius. The integrand is then nonnegative, so monotone convergence gives the global lower bound. This avoids a tightness assumption at infinity. The exterior class stays closed.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F4-t8-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-F4-t8-7@1",
+      "statement": "Keep the cube estimates (i)–(v) and replace the set in (vi) by $\\{y\\in8\\sqrt n Q_j:u(y)\\ge\\Gamma(y)-CF_jd_j^2\\}$. Its measure is at least $\\mu\\lvert Q_j\\rvert$, also when $F_j=0$.",
+      "assumptions": [
+        "Use Lemma 8.1 with continuous $f\\ge0$ on a neighborhood containing the initial cubes.",
+        "Use the closed contact set in $\\overline B_1$.",
+        "Require the operator inequality there as well if contact reaches the boundary. The constants depend only on the dimension and ellipticity."
+      ],
+      "reasoning": "At a contact $x$ with $f(x)>0$ use (8.1) with $M=Cf(x)$ for large $C$. Except on a small fraction of the ring, $u$ lies within $Mr^2$ of the supporting plane. The convex hull of the good points contains $B_{r/2}(x)$, since each cap beyond distance $r/2$ has fixed positive relative volume. Thus the plane gap of $\\Gamma$ there is at most $Mr^2$. Supergradients in $\\overline B_{r/4}(x)$ differ from the plane slope by at most $4Mr$. For the dyadic diameter $d=r/4$, the enlarged cube contains $B_{3r/4}(x)$, enough for (vi) on the inner part of the ring.",
+      "locator": "Theorem 8.7, PDF p. 25. Lemma 8.1 on p. 22 and the stopping argument on pp. 25–26.",
+      "check": "If $f(x)=0$, all second differences at the contact are nonpositive. The operator bound in Lemma 8.1 forces them to vanish almost everywhere. This gives equality with the supporting plane almost everywhere in the ball and a single envelope slope there. Both estimates follow with the non-strict level. An infinite chain of subdivisions would have a limiting contact and a qualifying cube at that contact, a contradiction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F5-t6-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-F5-t6-3@1",
+      "statement": "If the classical minimizing boundary passes through the origin, there is a unit vector $\\nu$ with $\\lvert x\\cdot\\nu\\rvert\\le\\eta_0\\epsilon/2$ on $\\partial E\\cap B_{\\eta_0}$. The radius $\\eta_0\\in(0,1)$ depends only on dimension.",
+      "assumptions": [
+        "Take a classical perimeter minimizer in $B_1$ with the usual density representative.",
+        "Require $0\\in\\partial E$ and $\\lvert x_n\\rvert\\le\\epsilon\\le\\epsilon_0(n)$ on $\\partial E\\cap B_1$."
+      ],
+      "reasoning": "Apply Savin's centered improvement of flatness, Theorem 5.2. Its $r_0$ and $\\nu_1$ give $\\eta_0$ and $\\nu$. In the compactness argument the normalized heights approach a harmonic graph through zero. Its tangent approximation has error $O(r^2)$, which fits inside $r/2$ for a sufficiently small fixed radius with room for approximation.",
+      "locator": "Theorem 6.3, PDF p. 14. Section 6.1, the contradiction sequence on p. 14 and O. Savin, Phase transitions, minimal surfaces and a conjecture of De Giorgi, Theorem 5.2, p. 13.",
+      "check": "The extra condition removes the constant term of the limiting affine function. A tilted plane through zero satisfies the estimate with its own normal at every radius. The translated plane in the original assessment has no boundary point at the chosen center.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F5-t6-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-F5-t6-4@1",
+      "statement": "For some dimensional $\\nu\\in(0,1)$ one has $\\lvert x_n\\rvert\\le(1-\\nu)\\epsilon$ on $\\partial E\\cap B_1\\cap\\{\\lvert x'\\rvert\\le1/2\\}$. The cylinder only selects the local boundary patch.",
+      "assumptions": [
+        "Use the centered classical perimeter minimizer and the small slab hypothesis of Section 6.1. Choose $\\epsilon_0$ small enough for the interior graph estimate."
+      ],
+      "reasoning": "The centered flatness estimate and its iteration give a single minimal graph $x_n=h(x')$ over $B'_{2/3}$ with bounded slope. For small $\\epsilon$ the slab puts the entire selected patch inside that graph region. Freeze $a=(1+\\lvert\\nabla h\\rvert^2)^{-1/2}$. The two nonnegative functions $\\epsilon\\pm h$ solve $\\operatorname{div}(a\\nabla v)=0$ with uniform ellipticity. Both equal $\\epsilon$ at zero. Interior Harnack gives a lower bound $c\\epsilon$ for each on $B'_{1/2}$.",
+      "locator": "Theorem 6.4, PDF p. 14. Section 6.1, p. 14. See the graph estimate following Theorem 5.2 in Savin, Phase transitions, minimal surfaces and a conjecture of De Giorgi, pp. 13–14.",
+      "check": "The two lower bounds give $-(1-c)\\epsilon\\le h\\le(1-c)\\epsilon$ in the original coordinates. The height constraint puts the selected points in $B_{3/4}$ for small $\\epsilon$. A cap of radius three never enters this region, whatever its horizontal projection.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E1-t2-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-E1-t2-3@1",
+      "statement": "Minimizers exist for $1\\le p<\\infty$. For $p>1$ they are unique and solve (2.6), and every solution minimizes. At $p=1$ replace the flux in (2.6) by some measurable $z(x,y)\\in\\operatorname{Sign}(u(x)-u(y))$ with $\\operatorname{Sign}(0)=[-1,1]$. Existence of such a flux is equivalent to minimality.",
+      "assumptions": [
+        "Use bounded $\\Omega$, (2.1), $0<s<1$ and the fixed exterior class $\\mathcal K_g$ on p. 5.",
+        "Take $W^{s,p}_0(\\Omega)$ to mean whole-space functions in $W^{s,p}$ that vanish almost everywhere outside $\\Omega$.",
+        "At the endpoint use one flux for all variations in this space."
+      ],
+      "reasoning": "Exterior Poincaré bounds the norm of a minimizing sequence after subtraction of $g$. Compactness in $L^p$ on a containing ball and Fatou give a minimizer even at $p=1$. For $p>1$ use strict convexity and differentiate as on p. 6. For $p=1$ put $Dv=v(x)-v(y)$. Minimality says $Du$ has smallest norm modulo the variation differences in $L^1(K\\,dx\\,dy)$. Hahn–Banach gives a norming functional of norm at most one that annihilates those differences.",
+      "locator": "Theorem 2.3, PDF p. 6. Definitions 2.1–2.2 and the variation on pp. 5–6.",
+      "check": "The representing function $z$ satisfies $\\lvert z\\rvert\\le1$ and $\\int zDu\\,K=\\int\\lvert Du\\rvert K$. Equality forces the correct sign on every nonzero difference almost everywhere. For any variation $\\eta$, $\\int zD\\eta\\,K=0$. Since $zD(u+\\eta)\\le\\lvert D(u+\\eta)\\rvert$, integration proves minimality and allows nonzero flux on tied pairs.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E2-t1-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E2-t1-2@1",
+      "statement": "For $4r\\le R$ the mean $(\\lvert B_r\\rvert^{-1}\\int_{B_r}u^t)^{1/t}$ is bounded by $C(\\operatorname*{ess\\,inf}_{B_{2r}}u+T)$ with $T=(r/R)^{sp/(p-1)}\\operatorname{Tail}(u_-;x_0,R)$. The constant may depend on $t$.",
+      "assumptions": [
+        "Keep (2.1), $0<s<1$, $1<p<n/s$, $0<t<n(p-1)/(n-sp)$ and $u\\ge0$ on $B_R\\subset\\Omega$.",
+        "Test the supersolution with nonnegative variations supported inside $\\Omega$."
+      ],
+      "reasoning": "Use balls of radius $\\rho=r/256$ centered in $B_{2r}$ with outer radius $R/2$. In the level argument of Lemma 4.1 on $B_{2\\rho}$, the covering radii can be bounded by $2\\rho$. Even their triples satisfy $16(6\\rho)<R/4$, as required by Lemma 3.2 with recentered outer ball. Every shifted tail term is at most $CT$ by distance comparison outside $B_R$. Start with the resulting small positive exponent. Apply (5.10)–(5.14) between $B_{2\\rho}$ and $B_\\rho$ with shift $CT+\\varepsilon$. Each step multiplies an exponent below $p-1$ by $n/(n-sp)$. Let $\\varepsilon$ decrease to zero.",
+      "locator": "Theorem 1.2, PDF pp. 2–3. Lemma 3.2 on p. 11, Lemma 4.1 on pp. 15–17 and the iteration on pp. 23–24.",
+      "check": "Overlapping balls with center separation at most $\\rho$ share a fixed fraction of their volume. The mean on one thus controls the essential infimum on the next. Iterate the local inequality from a ball approaching the infimum on $B_{2r}$ to a finite cover of $B_r$. The number of steps is bounded independently of $r$. At $4r=R$ all centers still have distance at least $R/2$ from the outer boundary.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E2-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E2-t2-2@1",
+      "statement": "For $1<p<\\infty$ both truncations satisfy (2.11). The two terms use the symmetrized upper bound $\\bar K$. The constant depends only on $p$.",
+      "assumptions": [
+        "Use (2.1), $0<s<1$, an interior weak solution in $W^{s,p}(\\mathbb R^n)$ and $0\\le\\phi\\in C_c^\\infty(B_r)$. Define the flux at zero by continuity for $p>1$."
+      ],
+      "reasoning": "Test with $w_+\\phi^p$ and $-w_-\\phi^p$ in turn. On interior pairs the monotone truncation gives a positive multiple of the energy of $w_\\pm\\phi$. Put $M=\\max(w_\\pm(x),w_\\pm(y))$. Young's inequality bounds the cutoff error by $C_p M^p\\lvert\\phi(x)-\\phi(y)\\rvert^p$. For an exterior point $y$ the adverse term is bounded by $w_\\pm(x)\\phi(x)^p w_\\pm(y)^{p-1}$.",
+      "locator": "Theorem 2.2, PDF p. 7. Compare Di Castro, Kuusi and Palatucci, Local behavior of fractional p-minimizers, Theorem 1.4.",
+      "check": "Exchanging the pair variables adds the two orientations with weight at most $2\\bar K$. Taking the supremum over the cutoff support gives the second term of (2.11). The flux now vanishes at a tied pair and the conjugate exponent used in Young's inequality is finite.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E2-t2-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-E2-t2-4@1",
+      "statement": "For $1<p<\\infty$ and $0<\\delta\\le1$, the essential supremum on $B_{r/2}$ is at most $C(\\delta T+\\delta^{-(p-1)n/(sp^2)}M)$. Here $T=\\operatorname{Tail}(u_+;x_0,r/2)$ and $M=(\\lvert B_r\\rvert^{-1}\\int_{B_r}u_+^p)^{1/p}$.",
+      "assumptions": [
+        "Use (2.1), $0<s<1$ and an interior weak subsolution in $W^{s,p}(\\mathbb R^n)$. Require $B_r(x_0)\\subset\\Omega$."
+      ],
+      "reasoning": "First use the unit-weight bound on balls of radius $\\rho=r\\delta^{(p-1)/(sp)}/4$ centered in $B_{r/2}$. This bound follows by the upper truncation iteration in [7], equations (4.4)–(4.9). For $sp\\ge n$ use a fixed finite Sobolev exponent above $p$ on the rescaled unit ball. The iteration still has a power greater than one. For the tail beyond $B_r$ use distance comparison to get a factor $C(\\rho/r)^{sp/(p-1)}$.",
+      "locator": "Theorem 2.4, PDF p. 8. Compare [7], Local behavior of fractional p-minimizers, Section 4, and Remark 2.3 here.",
+      "check": "Inside $B_r$, sum the tail over annuli with radii $2^j\\rho/2$. Hölder gives a geometric sum bounded after taking the root by $C(r/\\rho)^{n/p}M$. This also bounds the local mean. The two factors reduce to a constant times $\\delta$ and $\\delta^{-(p-1)n/(sp^2)}$. Both require $p>1$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E3-t7-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E3-t7-1@1",
+      "statement": "With $4r\\le R$ the estimate holds with $\\operatorname*{ess\\,inf}_{B_{2r}}u$ on the right and the original negative tail. Allow the constant to depend on $\\gamma$ as well as $n,s,p,\\Lambda$.",
+      "assumptions": [
+        "Assume (1.3)–(1.4), $1<p<n/s$ and $0<\\gamma<n(p-1)/(n-sp)$. Use a homogeneous weak supersolution with $u\\ge0$ in $B_R(x_0)\\subset\\Omega$."
+      ],
+      "reasoning": "Freeze the coefficient at $u$ as in (1.33). Symmetrization preserves the weak inequality for nonnegative interior tests. The kernel lies between $\\Lambda^{-2}$ and $\\Lambda^2$ times $\\lvert x-y\\rvert^{-n-sp}$. Apply the interior version of [21, Theorem 1.2] on small balls and chain them inside $B_{2r}$. The proof uses [21, Lemmas 3.2 and 4.1] at radius at most $r/128$, followed by (5.14) there.",
+      "locator": "Theorem 7.1, PDF pp. 37–38. Equations (1.32)–(1.34) on pp. 9–10 and Di Castro, Kuusi and Palatucci, Nonlocal Harnack inequalities, Sections 3–5.",
+      "check": "For $z\\in B_{2r}$ and $y\\notin B_R$, $\\lvert y-z\\rvert\\ge\\lvert y-x_0\\rvert/2$. Inside $B_R$ the negative part vanishes. Thus each shifted tail with local scale at most $r$ costs at most $C(r/R)^{sp/(p-1)}\\operatorname{Tail}(u_-;x_0,R)$. The half-Laplacian example can no longer bring the infimum ball to the boundary.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t2-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t2-1@1",
+      "statement": "For each bounded integrable datum there is one bounded weak energy solution with $u\\in C([0,\\infty);L^1)$ and $\\nabla w\\in L^2(\\Omega\\times(0,T))$ for every finite $T$. Use the harmonic extension of the signed power $u^m$.",
+      "assumptions": [
+        "Take $m>0$. In Definition 2.2 use the energy space $X$ obtained by completing smooth compactly supported functions on the closed half-space in $\\lVert\\nabla w\\rVert_2+\\lVert\\operatorname{Tr}w\\rVert_{(m+1)/m}$.",
+        "Require $\\operatorname{Tr}w=u^m=\\lvert u\\rvert^{m-1}u$."
+      ],
+      "reasoning": "The step estimate (3.11) and the time sum in Section 3 control the Dirichlet integral. The trace norm to power $(m+1)/m$ equals $\\int\\lvert u\\rvert^{m+1}$, bounded by $\\lVert f\\rVert_\\infty^m\\lVert f\\rVert_1$. These bounds give the corrected extension class in the implicit scheme. The trace fixes the additive constant.",
+      "locator": "Theorem 2.1, PDF p. 6. Definition 2.2, Section 3 and the positive-time gradient condition in Definition 2.3.",
+      "check": "For equal initial data test the difference by $\\int_t^T(w_1-w_2)(s)\\,ds$, using energy approximation. Write $I$ for the integral of $(u_1-u_2)(u_1^m-u_2^m)$ over the boundary and time. The test gives $I+\\tfrac12\\lVert\\int_0^T\\nabla(w_1-w_2)\\,dt\\rVert_2^2=0$. Strict monotonicity gives equal traces. The harmonic extensions then agree. Neither term requires bulk $L^2$ control.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t2-2@1",
+      "statement": "Mass conservation, order preservation and $L^1$ contraction hold for nonnegative bounded integrable data. A positive initial mass gives strict positivity at every positive time. The zero datum gives the zero solution. Read Hölder continuity locally for $t>0$.",
+      "assumptions": [
+        "Use $m>(N-1)/N$ and the harmonic extension with finite Dirichlet integral on finite time intervals. Require $\\int f>0$ for the strict inequality in (ii)."
+      ],
+      "reasoning": "The step comparison gives the one-sided contraction. Adding the bound with the arguments reversed gives (2.5). The cutoff proof of (2.4) uses the decay factor $R^{-1+N(1-m)}$ for $m<1$ and boundedness times $R^{-1}$ for $m\\ge1$. Thus nonzero mass persists. Apply the nontrivial case of Theorem 5.2 and the interior regularity argument.",
+      "locator": "Theorem 2.2, PDF p. 6. Equations (2.4)–(2.5), Theorem 5.2 and the local estimate on p. 19.",
+      "check": "If $\\int f=0$, nonnegativity forces $f=0$ almost everywhere. Contraction with zero keeps the trace zero at every time. For positive mass the Poisson extension has positive integral on every interior ball. This is the missing input to the positivity argument.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t2-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t2-6@1",
+      "statement": "The order-preserving $L^1$ contraction semigroup retains mass and (2.7). Nonnegative solutions are strong and locally Hölder continuous for positive times. They are strictly positive there if and only if the initial mass is positive.",
+      "assumptions": [
+        "Take $m>(N-1)/N$, $f\\in L^1$ and the gradient condition of Definition 2.3. The positivity criterion applies to $f\\ge0$."
+      ],
+      "reasoning": "Truncate the data at levels $\\pm k$. Contraction bounds the distance between the evolutions on every time interval by the initial $L^1$ distance. The limit inherits mass, order and (2.7). At each $\\tau>0$ the bound (2.7) gives bounded data for a restart. The energy inequality from $\\tau$ controls the remaining Dirichlet integral. Apply the bounded-data strong solution and interior regularity results after restarting.",
+      "locator": "Theorem 2.6, PDF p. 7. Definition 2.3 and equations (2.7)–(2.8) on p. 7.",
+      "check": "For $t>0$ restart at $t/2$. The new datum has the same positive mass when $f\\ge0$ is nonzero, so Theorem 5.2 gives strict positivity at $t$. If $f=0$, every truncation is zero. Uniqueness follows by (2.8) and continuity at the initial time.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t3-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t3-1@1",
+      "statement": "Problem (3.6) has a unique solution of finite Dirichlet energy with $\\operatorname{Tr}w=u^m$ and $u\\in L^1\\cap L^\\infty$. The one-sided $L^1$ contraction, maximum bound and preservation of nonnegativity hold.",
+      "assumptions": [
+        "Use $m>0$, signed powers and $g\\in L^1\\cap L^\\infty$.",
+        "Complete smooth functions of compact support on the closed half-space in $\\lVert\\nabla w\\rVert_2+\\lVert\\operatorname{Tr}w\\rVert_q$ with $q=(m+1)/m$."
+      ],
+      "reasoning": "Minimize $\\lVert\\nabla w\\rVert_2^2/2+\\lVert v\\rVert_q^q/q-\\int gv$ with $v=\\operatorname{Tr}w$. Since $g\\in L^{m+1}$ the functional is coercive in this reflexive completion. Strict convexity gives uniqueness. Its variation gives (3.6) with $u=\\operatorname{sign}(v)\\lvert v\\rvert^{1/m}$. Clipping at $\\pm\\lVert g\\rVert_\\infty^m$ cannot increase either the gradient energy or the combined boundary term.",
+      "locator": "Theorem 3.1, PDF p. 10. Minimization on p. 10 and estimates (3.10)–(3.11).",
+      "check": "Test the difference by a bounded increasing Lipschitz approximation to the positive sign of $w-\\tilde w$ vanishing at zero. The gradient term is nonnegative. Fatou on the trace and dominated convergence on the data give (3.10) on the full boundary. Comparison with zero in both orders gives the $L^1$ bound. The linear Fourier example has exactly this finite energy.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t3-2@1",
+      "statement": "The implicit scheme gives a weak solution with $u\\in C([0,\\infty);L^1)\\cap L^\\infty$, $\\operatorname{Tr}w=u^m$ and $\\int_0^T\\int_\\Omega\\lvert\\nabla w\\rvert^2<\\infty$. The one-sided comparison (3.12) holds.",
+      "assumptions": [
+        "Take $m>0$, $f\\in L^1\\cap L^\\infty$ and the finite-energy elliptic steps in (3.2) with trace in $L^{(m+1)/m}$. Use signed powers."
+      ],
+      "reasoning": "Test step $k$ of length $h$ by $w_k$. Convexity for $B(a)=\\lvert a\\rvert^{m+1}/(m+1)$ gives $h\\lVert\\nabla w_k\\rVert_2^2\\le\\int(B(u_{k-1})-B(u_k))$. Summation bounds the gradients independently of $h$. The contractive resolvents on bounded integrable data extend by density to $L^1$. Data whose signed powers are smooth and compactly supported form a dense operator domain. The implicit semigroup limit is continuous in $L^1$.",
+      "locator": "Theorem 3.2, PDF p. 12. Equations (3.2)–(3.5) and the discrete estimates on pp. 12–13.",
+      "check": "The boundary solutions converge in $L^1$ and are uniformly bounded. Their signed powers therefore converge in $L^{(m+1)/m}$ on finite time intervals by uniform integrability. Thus the weak gradient limit has the required trace. Passing the discrete one-sided contraction to the limit gives (3.12). No step invokes Poincaré on the entire half-space.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t5-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t5-2@1",
+      "statement": "For bounded nonnegative integrable $f$ of positive mass the solution satisfies $u(x,t)>0$ for $t>0$. Its harmonic extension $w(x,y,t)$ is positive for $y\\ge0$. For zero mass both functions vanish.",
+      "assumptions": [
+        "Assume $m>(N-1)/N$. Use the solution with finite Dirichlet energy and take its continuous representative for pointwise values at positive times.",
+        "For the strict conclusion require $f\\not\\equiv0$."
+      ],
+      "reasoning": "Mass conservation and the positive Poisson kernel give positivity for $y>0$. For $m<1$ the reflected supersolution on pp. 18–19 has positive integral on each ball. Weak Harnack gives a positive local lower bound for the trace almost everywhere. Propagate this bound backward by (3.17) to obtain local continuity as in Theorem 5.3. For $m=1$ use the explicit kernel. For $m>1$ the regularity result [5] gives continuity. Compare from below with a nonzero compact truncation. A boundary zero would force the truncated solution to vanish on a fixed exterior ball at earlier times by reflection and (3.17).",
+      "locator": "Theorem 5.2, PDF p. 17. Equations (3.15) and (3.17), the reflection on p. 18 and weak Harnack on p. 19.",
+      "check": "On a zero patch persisting over a time interval the weak boundary equation also gives zero normal derivative there. Even reflection then gives a nonnegative harmonic function across that patch for almost every such time. Its interior zero forces it to vanish locally, contrary to positivity above the patch. For the zero datum both the integral and this contradiction disappear.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E5-t5-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-E5-t5-3@1",
+      "statement": "Each compact cylinder $K\\times[\\tau,T]$ with $0<\\tau<T<\\infty$ has a Hölder bound for $u$. The estimate may depend on the cylinder and the solution.",
+      "assumptions": [
+        "Use $(N-1)/N<m<1$ and the bounded nonnegative energy solution with integrable initial data. Use finite Dirichlet energy for the extension."
+      ],
+      "reasoning": "Zero data give a constant. Otherwise take a time $s\\in(2T,3T)$ at which the reflected supersolution estimate on p. 19 holds. Weak Harnack and the trace inequality give a positive essential lower bound for $u(\\cdot,s)$ on a neighborhood of $K$. This step only needs positive mass and the energy bounds. By (3.17), $u(x,t)\\ge(t/s)^{1/(1-m)}u(x,s)$ almost everywhere for $0<t<s$. This supplies a uniform lower bound on a larger cylinder starting at $\\tau/2$.",
+      "locator": "Theorem 5.3, PDF p. 19. Theorem 5.2 and the nondegeneracy requirement for [5] on p. 19.",
+      "check": "On the resulting range of $v=u^m$, the derivative of $\\beta(v)=v^{1/m}$ lies between positive finite constants. The interior estimate cited on p. 19 applies on a finite cover. The lower bound deteriorates as $\\tau$ decreases to zero, so the result allows discontinuous initial data.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E6-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E6-t2-2@1",
+      "statement": "Keep (i)–(v), including the smoothing estimate (2.1) for data with finite indicated norm. In (vi) require positive mass for strict positivity of nonnegative solutions. Read (vii) locally at positive times. In (viii) take convergence in $C([0,T];L^1)$ for every finite $T$.",
+      "assumptions": [
+        "Take $0<\\sigma<2$, $m>(N-\\sigma)_+/N$ and $f\\in L^1$.",
+        "For (vii) retain $m\\ge1$ or $f\\ge0$. Both the varying parameters and their limit must belong to the stated range."
+      ],
+      "reasoning": "Mass conservation excludes extinction for nonzero nonnegative data. Theorem 9.1 gives positivity and the local estimates apply away from zero time. For (viii), Proposition 10.1 gives resolvent convergence on bounded integrable data. Contraction extends it to $L^1$ by truncation. The nonlinear semigroup convergence theorem in Section 10 gives uniform convergence on each compact time interval for fixed data.",
+      "locator": "Theorem 2.2, PDF pp. 5–6. Items (vi)–(viii), Theorems 9.1–9.3 and the resolvent argument on pp. 35–36.",
+      "check": "Varying the datum adds at most $\\lVert f_j-f\\rVert_1$, uniformly in time. The multiplier example requires times tending to infinity, outside each fixed interval. Contraction forces the zero solution for zero data. The scaling check $1-(m-1)\\gamma_p=\\sigma p\\gamma_p/N$ leaves (2.1) unchanged.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E6-t9-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E6-t9-2@1",
+      "statement": "A nonnegative solution which survives at $T$ is locally Hölder continuous on $\\mathbb R^N\\times(0,T)$. Use a finite constant on each compact interior cylinder.",
+      "assumptions": [
+        "Use a solution with the positive-time smoothing and comparison properties of Section 9. Assume $u(\\cdot,T)\\not\\equiv0$. Fix $K$ compact and $0<a<b<T$."
+      ],
+      "reasoning": "Use Theorem 9.1 on a larger compact set. If $m>1$, propagate its positive lower bound from $a/2$ forward by (9.1). If $m<1$, propagate the bound from $T$ backward to times at least $a/2$. The linear case follows from the positive heat kernel. Smoothing gives the upper bound away from time zero.",
+      "locator": "Theorem 9.2, PDF p. 30. Theorems 9.1 and 9.2 and the scaling bound (9.1).",
+      "check": "On a slightly larger cylinder $v=u^m$ now ranges in a compact subset of $(0,\\infty)$. Both $\\beta'(v)$ and its reciprocal are bounded for $\\beta(v)=v^{1/m}$. This verifies the local hypothesis of [3]. Compactness gives a finite cover, with no estimate at $t=0$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E7-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E7-t4-1@1",
+      "statement": "Keep the mass and maximum bounds, exponential tail control and (4.3)–(4.4) on finite intervals. The constructed weak solution satisfies $\\nabla Hu\\in L^2(\\mathbb R^n\\times(0,T))$ for each $T<\\infty$.",
+      "assumptions": [
+        "Take $0<s<\\min(1,n/2)$ and the bounded nonnegative exponentially decaying initial datum (4.1). Allow the entropy bound to depend on $T$."
+      ],
+      "reasoning": "On a finite interval the tail estimate bounds $\\int\\lvert x\\rvert u(x,t)\\,dx$ by a constant $C_T$. For $z\\ge0$, minimizing $z\\log z+\\lvert x\\rvert z$ gives $z\\log z\\ge-\\lvert x\\rvert z-e^{-1-\\lvert x\\rvert}$. This controls the negative entropy uniformly up to $T$. Insert it in (4.3) after the approximation limit.",
+      "locator": "Theorem 4.1, PDF p. 12. The definition of the time cylinder below (4.4) and the tail estimates in Section 4.",
+      "check": "The time integral of $\\lVert\\nabla Hu\\rVert_2^2$ is bounded by the initial entropy plus $C_T+\\int e^{-1-\\lvert x\\rvert}dx$. This permits growth as $T$ increases. The pressure energy in (4.4) is nonnegative and controls a different integrand, $u\\lvert\\nabla Ku\\rvert^2$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E7-t6-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E7-t6-1@1",
+      "statement": "Persistence at $x_0$ holds under a local bound on outward drift. If $u_0\\ge c>0$ on $B_R(x_0)$, then $u(x_0,t)\\ge c\\exp(-n\\int_0^t L(s)\\,ds)$ at times when $x_0$ is a spatial Lebesgue point.",
+      "assumptions": [
+        "Use the weakly continuous time representative of the nonnegative solution. Set $b=-\\nabla Ku$.",
+        "Require $(x-x_0)\\cdot b(x,t)\\le L(t)\\lvert x-x_0\\rvert^2$ in $B_R(x_0)$ with $L\\ge0$ locally integrable from time zero. A locally Lipschitz drift vanishing at the center with integrable Lipschitz bound suffices. Spatial continuity of $u$ there gives the pointwise conclusion at all positive times."
+      ],
+      "reasoning": "Fix $t>0$ and $0<r<R$. Put $\\rho(s)=r\\exp(-\\int_s^t L)$ for $0\\le s\\le t$. Use a smooth nonnegative decreasing radial cutoff $\\psi_s(x)=\\eta(\\lvert x-x_0\\rvert/\\rho(s))$ supported in the moving ball. Since $\\rho'=L\\rho$, the drift bound gives $\\partial_s\\psi_s+b\\cdot\\nabla\\psi_s\\ge0$. Approximate the absolutely continuous time dependence in the weak equation. Thus $\\int u(s)\\psi_s$ is nondecreasing.",
+      "locator": "Theorem 6.1, PDF p. 26. Section 6, pp. 26–27. This conditional result replaces the pressure substitution at contact.",
+      "check": "The initial integral is at least $c\\rho(0)^n\\int\\eta(\\lvert z\\rvert)\\,dz$. Divide the final integral by $r^n\\int\\eta(\\lvert z\\rvert)\\,dz$ and let $r$ decrease to zero. The ratio gives the claimed exponential factor. This argument uses the full pressure. The drift bound is an extra assumption beyond Theorem 4.1.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t2-2@1",
+      "statement": "For general $u_0\\in H^*$ use the unique continuous contractive gradient flow, with the equation in $H^*$ at positive times. The estimates (12)–(13) and integrability of $u\\varphi(u)$ hold. The map at each $t>0$ is compact under the quadratic lower bound below. With finite initial energy the weak formulation extends to time zero with the initial trace term.",
+      "assumptions": [
+        "For the Dirichlet operators of Section 2 take continuous increasing $\\varphi$ with $\\varphi(0)=0$ and $\\varphi(\\pm\\infty)=\\pm\\infty$. The primitive $j(z)=\\int_0^z\\varphi(a)\\,da$ is then superlinear.",
+        "For compactness assume $j(z)\\ge c\\lvert z\\rvert^2-C$ with $c>0$. This includes the signed powers $m>1$."
+      ],
+      "reasoning": "The convex energy $E(v)=\\int_\\Omega j(v)$ has subgradient $\\mathcal L\\varphi(v)$ in $H^*$ as in Section 3. Pair the flow with $u$ at positive times. Then $-\\frac12\\frac d{dt}\\lVert u\\rVert_{H^*}^2=\\int_\\Omega u\\varphi(u)\\ge E(u)$. Integrate and pass to zero by continuity. Since $E$ decreases, $E(u(t))\\le\\lVert u_0\\rVert_{H^*}^2/(2t)$. Contraction makes the speed nonincreasing by comparison with time translates. Dissipation on $[t/2,t]$ gives $t\\lVert u_t(t)\\rVert_{H^*}=t\\lVert\\varphi(u(t))\\rVert_H\\le\\sqrt2\\lVert u_0\\rVert_{H^*}$ almost everywhere.",
+      "locator": "Theorem 2.2, PDF p. 5. Section 3, the subgradient construction and the spectral description of the energy norm.",
+      "check": "With the extra growth bound, each positive-time map sends bounded sets into bounded subsets of $L^2$. The inverse Dirichlet operator has eigenvalues tending to zero. Thus the $H^*$ norm squared of the tail after mode $k$ is at most $\\lambda_{k+1}^{-1}\\lVert u(t)\\rVert_2^2$. This proves compactness. For finite initial energy dissipation gives $\\int_0^T\\lVert\\varphi(u)\\rVert_H^2\\le E(u_0)$. The slow-growth example fails the quadratic lower bound.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t2-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t2-5@1",
+      "statement": "For a nonzero nonnegative solution in the range below, $\\lVert v(t)-S\\rVert_1=O(e^{-t})$ and $\\tau^{1/(m-1)}\\lVert u(\\tau)-U(\\tau)\\rVert_\\infty=O(\\tau^{-1})$.",
+      "assumptions": [
+        "Take $m>1$, $0<s<1$, $d>2s$ and a smooth bounded connected domain. Use the restricted operator or the spectral operator with $2sm>m-1$.",
+        "Take nonzero nonnegative initial data in $H^*\\cap L^1_{\\Phi_1}$."
+      ],
+      "reasoning": "In this range the boundary powers of the solution and profile agree. The relative estimate of Bonforte, Figalli and Vázquez, Theorem 7.2, gives $\\lvert\\tau^a u-S\\rvert\\le C S/\\tau$ with $a=1/(m-1)$. The profile is bounded, so this implies (20) directly.",
+      "locator": "Theorem 2.5, PDF p. 6. Equation (14) and Bonforte, Figalli and Vázquez, arXiv:1610.09881, Theorems 6.2 and 7.2, pp. 26–27.",
+      "check": "By (14), $v=(1+1/\\tau)^a\\tau^a u$ and $e^{-t}=1/(1+\\tau)$. The extra factor differs from one by $O(1/\\tau)$. Integration over the bounded domain gives (19). Both rates thus follow from relative control. The example $m=2$, $s=1/8$ fails the spectral restriction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t2-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t2-6@1",
+      "statement": "Let $U(t,x)=t^{-1/(m-1)}S(x)$. For $t\\ge t_0$ the relative error $\\lVert u(t)/U(t)-1\\rVert_\\infty$ is at most $2t_0/((m-1)(t+t_0))$. Take $t_0=C(\\int_\\Omega u_0\\Phi_1)^{1-m}$ with a fixed eigenfunction normalization and a domain-dependent constant.",
+      "assumptions": [
+        "Assume $m>1$, $0<s<1$, $d>2s$ on a smooth bounded connected domain. Take nonzero nonnegative $u_0\\in H^*\\cap L^1_{\\Phi_1}$.",
+        "Use the restricted operator, or require $2sm>m-1$ for the spectral operator."
+      ],
+      "reasoning": "The matching estimates of Bonforte, Figalli and Vázquez, Theorems 3.2 and 6.2, give $u(t_*)\\ge cU(t_*)$ after the waiting time. Choose $t_0\\ge t_*$ large enough that $U(t_*+t_0)\\le cU(t_*)$. Comparison propagates the lower bound $U(t+t_0)$. The monotone increase of $t^{1/(m-1)}u(t)$ to $S$ gives the upper bound $U(t)$.",
+      "locator": "Theorem 2.6, PDF p. 7. Equation (21), the time shift on p. 18 and Bonforte, Figalli and Vázquez, arXiv:1610.09881, Theorem 7.2.",
+      "check": "Set $a=1/(m-1)$ and $y=t_0/(t+t_0)\\le1/2$. The error is bounded by $1-(1-y)^a$. On this interval $a(1-y)^{a-1}\\le2a$, giving the claimed factor. The waiting time uses the domain geometry through the comparison constants.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t5-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t5-2@1",
+      "statement": "For $t\\ge C(\\int_\\Omega u_0\\Phi_1)^{1-m}$ the solution lies between two positive multiples of $t^{-1/(m-1)}\\Phi_1^{1/m}$ when $2sm>\\gamma(m-1)$. Use $\\gamma=s$ for the restricted operator and $\\gamma=1$ for the spectral operator.",
+      "assumptions": [
+        "Let $m>1$, $0<s<1$ and $d>2s$ on a smooth bounded connected domain. Fix the normalization of $\\Phi_1$.",
+        "Use a nonnegative weak dual solution with nonzero $u_0\\in L^1_{\\Phi_1}$."
+      ],
+      "reasoning": "In the later global Harnack theorem the exponent of $\\Phi_1$ is $\\sigma/m$ with $\\sigma=\\min(1,2sm/(\\gamma(m-1)))$. The strict inequality gives $\\sigma=1$ and excludes the logarithmic case. The first branch of Theorem 6.2 then supplies both bounds without a boundary lower bound on the datum.",
+      "locator": "Theorem 5.2, PDF p. 18. Equations (50)–(51) and Bonforte, Figalli and Vázquez, arXiv:1610.09881, Theorems 5.5 and 6.2.",
+      "check": "For the restricted operator $2sm-s(m-1)=s(m+1)>0$. For the spectral operator the same test becomes $2sm>m-1$. The failed example gives $1/2<1$. Changing the normalization of $\\Phi_1$ only rescales the waiting-time constant and the two profile constants.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t7-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t7-1@1",
+      "statement": "Every $u\\in W^{s,p}(\\Omega)$ admits an extension $Eu$ with $\\lVert Eu\\rVert_{W^{s,p}(\\mathbb R^d)}\\le C\\lVert u\\rVert_{W^{s,p}(\\Omega)}$. Take $p=2$ for the energy-space application.",
+      "assumptions": [
+        "Use a bounded smooth domain, $0<s\\le1$ and $1<p<\\infty$. Use the same exponent for the input, extension and both norms in (97)."
+      ],
+      "reasoning": "Flatten the boundary on finitely many charts and reflect the local pieces evenly across the flat face. For $0<s<1$ the distance of points on opposite sides is at least the distance after reflection. The cross term is thus bounded by the same-side seminorm. Bi-Lipschitz coordinate changes and the smooth partition preserve the bound.",
+      "locator": "Theorem 7.1, PDF p. 30. Equation (97) and the extension used in Section 7.",
+      "check": "At $s=1$ the two traces agree across the face, and reflection preserves the gradient norm on each side. Interior pieces extend by zero away from the boundary. For $x^{3/5}$ on the interval the revised $p=2$ assertion applies and the $p=4$ hypothesis fails.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t7-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t7-5@1",
+      "statement": "For $d>2s$ and $1\\le q\\le2d/(d-2s)$ the energy bound (123) and its dual (124) are equivalent with $1/q+1/q'=1$. For $0<q<1$ keep only (123). At $d=2s$ take finite $q$, and at $d<2s$ also allow $q=\\infty$.",
+      "assumptions": [
+        "Use the positive Dirichlet operator and energy space on the smooth bounded domain of Section 7. Use the dual estimate only in the Banach range."
+      ],
+      "reasoning": "The energy norm controls $W^{s,2}(\\Omega)$ by the Dirichlet form for the restricted operator and interpolation for the spectral operator. Extend at exponent two and use the Sobolev embedding, with the first eigenvalue controlling the $L^2$ term. For $q<1$ apply $\\lVert f\\rVert_q\\le\\lvert\\Omega\\rvert^{1/q-1}\\lVert f\\rVert_1$.",
+      "locator": "Theorem 7.5, PDF p. 35. Equations (123)–(125) and the description of the two energy spaces in Section 7.",
+      "check": "Write $f=\\mathcal L^{-1/2}h$. Dualizing $L^2\\to L^q$ on test functions gives $\\mathcal L^{-1/2}:L^{q'}\\to L^2$ by symmetry. Conversely pair against $L^{q'}$ tests. The squared norm is $\\langle g,\\mathcal L^{-1}g\\rangle$, so the critical whole-space comparison uses the quadratic form of $I_{2s}$ and has the correct scaling.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-E8-t8-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-E8-t8-2@1",
+      "statement": "The discrete norm in (134) is equivalent to the continuous $J$ norm on a two-sided geometric mesh. Require $1<a\\le\\mu_{k+1}/\\mu_k\\le b<\\infty$ for all $k\\in\\mathbb Z$. Sum over all these indices.",
+      "assumptions": [
+        "Use a Banach couple, $0<\\theta<1$ and $1\\le q\\le\\infty$. Also allow $\\theta=0,1$ for $q=1$. Take $u_k\\in X_0\\cap X_1$ and convergence in $X_0+X_1$."
+      ],
+      "reasoning": "Partition $(0,\\infty)$ into $I_k=[\\mu_k,\\mu_{k+1})$. Their logarithmic lengths $\\ell_k$ lie in $[\\log a,\\log b]$. On each interval $t^{-\\theta}J(t,z)$ is comparable to $\\mu_k^{-\\theta}J(\\mu_k,z)$. For a continuous representation take $u_k=\\int_{I_k}f(t)\\,dt/t$. Hölder and the upper length bound give the discrete estimate.",
+      "locator": "Theorem 8.2, PDF p. 39. Equations (131)–(139). Two-sided indexing also covers scales below the first positive node.",
+      "check": "Conversely put $f(t)=u_k/\\ell_k$ on $I_k$. Its integral there equals $u_k$. The $q$th powers acquire weights $\\ell_k^{1-q}$ for finite $q$, and the supremum uses $1/\\ell_k$. The lower length bound controls both. Geometric decay at each end gives absolute summability in the sum space, using $\\ell^1$ at the endpoints.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-A7-t1@1",
+      "visibility": "public",
+      "reviewId": "assessment-A7-t1@1",
+      "statement": "The scaled solution $t^{N/\\alpha}u(t^{1/\\alpha}y,t)$ converges uniformly to $M G_A(y)$ with $M=\\int_{\\mathbb R^N}u_0$. The comparison with the fractional heat flow and the $O(t^{-N/\\alpha})$ bound remain valid.",
+      "assumptions": [
+        "Keep (H), (2) with $A>0$, and $u_0,\\widehat u_0\\in L^1$. Allow signed data.",
+        "Use $\\widehat G_A(\\xi)=e^{-A\\lvert\\xi\\rvert^\\alpha}$ and the Fourier convention $\\widehat u_0(0)=M$."
+      ],
+      "reasoning": "In Fourier inversion put $\\eta=t^{1/\\alpha}\\xi$. At each fixed $\\eta$, $e^{t(\\widehat J(\\xi)-1)}\\widehat u_0(\\xi)$ tends to $Me^{-A\\lvert\\eta\\rvert^\\alpha}$. For small $\\xi$ it is bounded by $\\lVert u_0\\rVert_1e^{-A\\lvert\\eta\\rvert^\\alpha/2}$. Outside this region $\\widehat J\\le1-c$ by absolute continuity and decay at infinity. This costs at most $t^{N/\\alpha}e^{-ct}\\lVert\\widehat u_0\\rVert_1$.",
+      "locator": "Theorem 1, PDF p. 3. Expansion (2) and the Fourier representation in Section 2.",
+      "check": "The limiting multiplier also follows by scaling the comparison heat flow. The Fourier $L^1$ errors bound both uniform errors, proving the comparison. Reversing the sign of the initial function reverses $M$ and the solution. For nonnegative data $M=\\lVert u_0\\rVert_1$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-A7-t2@1",
+      "visibility": "public",
+      "reviewId": "assessment-A7-t2@1",
+      "statement": "The zero exterior problem has a unique $L^1$ evolution. For square-integrable data, $\\lVert u(t)\\rVert_2\\le e^{-\\lambda_1t}\\lVert u_0\\rVert_2$ with $\\lambda_1>0$. With $\\lVert\\phi_1\\rVert_2=1$, $e^{\\lambda_1t}u(t)$ converges uniformly to $\\langle u_0,\\phi_1\\rangle\\phi_1$ for continuous bounded data.",
+      "assumptions": [
+        "Keep (H) and take a bounded smooth connected domain. Assume $J$ is strictly positive on a ball about zero.",
+        "Use nonnegative nonzero data for a positive limiting coefficient."
+      ],
+      "reasoning": "The interior convolution $K$ is bounded on $L^1$, compact self-adjoint on $L^2$ and maps $L^2$ into continuous functions. Its largest eigenvalue $\\mu$ is positive by testing constants. Taking absolute values preserves a maximizing sign choice. The eigenvalue equation and chains of overlapping balls make every nonzero nonnegative eigenfunction strictly positive. An eigenfunction at $\\mu$ has strictly positive absolute value and hence constant sign by continuity. Orthogonality then gives simplicity.",
+      "locator": "Theorem 2, PDF pp. 3–4. Equations (3)–(4) and the positivity step of Proposition 3.2.",
+      "check": "The zero-extension energy vanishes only for a constant on all connected interaction balls, hence only for zero. Thus $\\lambda_1=1-\\mu>0$. On the orthogonal complement the spectral gap gives faster $L^2$ decay. Variation of constants and $\\lVert Kz\\rVert_\\infty\\le C\\lVert z\\rVert_2$ give uniform convergence since $\\lambda_1<1$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-A7-t3@1",
+      "visibility": "public",
+      "reviewId": "assessment-A7-t3@1",
+      "statement": "The restricted flow preserves mass and converges in $L^1$ to the mean $\\varphi$. For square-integrable data the $L^2$ error decays at least as fast as $e^{-\\beta_1 t}$ with $\\beta_1>0$. For bounded continuous data the uniform rate is $O(e^{-\\beta_1t})$ if $\\beta_1<\\min A$ and $O((1+t)e^{-\\beta_1t})$ at equality.",
+      "assumptions": [
+        "Take the connected smooth bounded domain and (H) with $J$ positive near zero. Put $A(x)=\\int_\\Omega J(x-y)\\,dy$ on the closure.",
+        "Keep $L^1$ data for the unique evolution and mass identity."
+      ],
+      "reasoning": "The bounded generator $K-A$ gives the evolution on $L^1$. Exchange $x,y$ to cancel its integral. Since $\\min A>0$ and $K$ is compact on $L^2$, zero lies below the essential spectrum of $A-K$. The energy of a null vector forces equality on neighboring balls, hence constancy. Thus zero is a simple isolated eigenvalue and (9) has a positive gap.",
+      "locator": "Theorem 3, PDF p. 4. Equations (8)–(9), Lemma 4.2 and the integral estimate for (30).",
+      "check": "The mean-zero component decays by the energy inequality. In the supremum norm, variation of constants gives the convolution of $e^{-t\\min A}$ with $e^{-\\beta_1t}$. Equal exponents contribute a factor $t$. For general $L^1$ data, approximate by bounded data and use the positive mass-preserving semigroup's $L^1$ contraction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-A7-t4-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-A7-t4-2@1",
+      "statement": "Keep (29). For bounded continuous data put $z=u-\\varphi$ and $a=\\min A$. Then $\\lVert z(t)\\rVert_\\infty\\le e^{-at}\\lVert z(0)\\rVert_\\infty+C\\lVert z(0)\\rVert_2 F(t)$, where $F(t)=(e^{-\\beta_1t}-e^{-at})/(a-\\beta_1)$ for $a>\\beta_1$ and $F(t)=te^{-at}$ at equality.",
+      "assumptions": [
+        "Use the restricted problem (8), the variational gap (27) and the continuous kernel in (H). For decay to zero require $\\beta_1>0$."
+      ],
+      "reasoning": "Symmetry gives $\\frac12(d/dt)\\lVert z\\rVert_2^2\\le-\\beta_1\\lVert z\\rVert_2^2$. Solve $z_t+A(x)z=Kz$ at each point. Since $\\sup_x\\lVert J(x-\\cdot)\\rVert_{L^2(\\Omega)}<\\infty$, the forcing is bounded by $Ce^{-\\beta_1t}\\lVert z(0)\\rVert_2$.",
+      "locator": "Theorem 4.2, PDF p. 19. Lemma 4.2 and equations (27)–(30) on pp. 18–19.",
+      "check": "Lemma 4.2 gives $\\beta_1\\le a$. Direct integration gives $F(t)=\\int_0^t e^{-a(t-s)}e^{-\\beta_1s}ds$. Its continuous limit as $a\\downarrow\\beta_1$ is $te^{-\\beta_1t}$. At a positive common rate this also implies a uniform exponential estimate at any strictly smaller rate.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-A7-t5-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-A7-t5-1@1",
+      "statement": "Require $c>0$. For $v_t=(c/2)\\Delta v$ with matching initial data one has $(t\\log t)^{N/2}\\lVert u(t)-v(t\\log t)\\rVert_\\infty\\to0$. Use the negative exponent $-c\\lvert\\xi\\rvert^2t\\log t/2$ in the heat multiplier.",
+      "assumptions": [
+        "Keep (H), the given logarithmic expansion and $u_0,\\widehat u_0\\in L^1$. Require a nonzero leading logarithmic term with positive coefficient."
+      ],
+      "reasoning": "Put $\\eta=\\sqrt{t\\log t}\\,\\xi$. Then $t(\\widehat J-1)\\to-c\\lvert\\eta\\rvert^2/2$. For $\\lvert\\xi\\rvert\\le t^{-1/4}$, the expansion bounds the multiplier by $\\exp(-c\\lvert\\eta\\rvert^2/8)$ for large $t$. This gives dominated convergence of the scaled difference on that region.",
+      "locator": "Theorem 5.1, PDF p. 20. The Fourier sketch directly after Theorem 5.1.",
+      "check": "Between $t^{-1/4}$ and a fixed small radius, $r^2\\log(1/r)$ is increasing. The multiplier is at most $\\exp(-c\\sqrt t\\log t/8)$. Beyond that radius there is a fixed Fourier gap. Both bounds beat the scaling factor against $\\lVert\\widehat u_0\\rVert_1$. The Gaussian tail also vanishes. The proof needs $c>0$ in each low-frequency bound.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H3-t4-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-H3-t4-3@1",
+      "statement": "For each $t>0$ the marginal of $M(t)$ fails to be operator stable. Use the modulus along a scaling orbit to prove the assertion for asymmetric jumps as well.",
+      "assumptions": [
+        "Keep the full strictly operator stable spatial limit with exponent $E$ and independent inverse $\\beta$-stable clock of Theorem 4.2.",
+        "Let $\\psi$ be the spatial characteristic exponent and $f_t$ the inverse clock density."
+      ],
+      "reasoning": "Choose $k\\ne0$ with $\\operatorname{Re}\\psi(k)>0$ and set $k_r=r^{E^*}k$. Strict scaling gives $\\psi(k_r)=r\\psi(k)$. Thus $r\\varphi_t(k_r)=\\int_0^\\infty e^{-v\\psi(k)}f_t(v/r)\\,dv$. The stable density asymptotic $g_\\beta(z)\\sim c z^{-1-\\beta}$ gives $f_t(0+)=ct^{-\\beta}/\\beta>0$ by (4.6). On $v\\le r\\delta$ use boundedness near zero. The remaining integral has modulus at most $r e^{-r\\delta\\operatorname{Re}\\psi(k)}$.",
+      "locator": "Theorem 4.3, PDF p. 11. Equations (4.6) and (4.8)–(4.10). Use the leading term of the stable density expansion cited before (4.10).",
+      "check": "The limit is $f_t(0+)/\\psi(k)\\ne0$, even when the phase oscillates. The marginal has a density, so a putative operator stable law would be full. Estimate (4.8) for that law forces stretched exponential decay of the modulus. The norm of $k_r$ grows at least as a positive power of $r$, contradicting the reciprocal decay.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H3-t5-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-H3-t5-1@1",
+      "statement": "If $\\mathbb E e^{-sD(u)}=e^{-uc s^\\beta}$, the mixed density solves $\\partial_t^\\beta h=c^{-1}Lh+\\delta_0t^{-\\beta}/\\Gamma(1-\\beta)$ in distributions. The unit clock gives (5.4).",
+      "assumptions": [
+        "Use $0<\\beta<1$, $c>0$, the spatial semigroup of Theorem 5.1 and an independent inverse clock.",
+        "Use the derivative with Laplace multiplier $s^\\beta$ on causal distributions."
+      ],
+      "reasoning": "Transform $\\mathbb P(E_t>u)=\\mathbb P(D(u)\\le t)$ in $t$ to obtain $e^{-uc s^\\beta}/s$. Differentiating the negative tail in $u$ gives $c s^{\\beta-1}e^{-uc s^\\beta}$. Integrate this against the transition density to get $\\tilde h=c s^{\\beta-1}(c s^\\beta-L)^{-1}\\delta_0$.",
+      "locator": "Theorem 5.1, PDF p. 15. Clock (2.3), mixture (4.7) and equation (5.4).",
+      "check": "Multiplying by the resolvent denominator and dividing by $c$ leaves the initial term $s^{\\beta-1}\\delta_0$. Its inverse is the displayed singular source. Integration in space gives $1/s$ for total transformed mass at every clock scale.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H5-t2-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-H5-t2-3@1",
+      "statement": "Use the diagonal and jump mixture of Theorem 2.3 for $t>\\tau$. At $t=\\tau$ assign the joint law $\\delta_{(\\chi,\\chi,0,0)}$, so the expectation is $f(\\chi,\\chi,0,0)$.",
+      "assumptions": [
+        "Keep the strictly increasing transient clock and the occupation-density assumptions of Section 2 for positive elapsed time.",
+        "Use the initial state for the left limits at the starting time."
+      ],
+      "reasoning": "At positive elapsed time Propositions 2.1 and 2.2 split the law into jump crossings and continuous passage. At the initial time strict increase gives $E_\\tau=0$. Right continuity and the prescribed starting state give $X_\\tau=Y_\\tau=\\chi$ and $V_\\tau=R_\\tau=0$.",
+      "locator": "Theorem 2.3, PDF p. 10. Propositions 2.1–2.2 and the last three sentences of the proof on p. 10.",
+      "check": "For $f=1$ the new initial term gives one, including for a driftless clock. Strict increase makes the occupation measure of the single time $\\tau$ zero. Thus an integral over the degenerate interval cannot supply the initial atom. The positive-time crossing formula stays unchanged.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H5-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-H5-t3-2@1",
+      "statement": "Keep (3.3) on admissible states. At $v>0$ with $K(x,s-v;\\mathbb R^d\\times[v,\\infty))=0$ define $P_{s,t}f(x,v)=f(x,v+t-s)$. The resulting operators preserve constants and satisfy Chapman–Kolmogorov. The pathwise conditional identity is unchanged.",
+      "assumptions": [
+        "Keep the hypotheses of Theorem 3.2. An admissible state has age zero or a positive finite denominator in (3.2) at the start time $s-v$ of its waiting interval. The extra transition is a convention on impossible states."
+      ],
+      "reasoning": "For an admissible positive age the survival event $w\\ge v+t-s$ and the renewal event $v\\le w<v+t-s$ partition the conditional law. Conditioning on survival to an intermediate time simply increases the lower truncation of this same kernel. After a renewal use the restart at age zero. This gives the composition in (3.3), including atoms at the terminal time.",
+      "locator": "Theorem 3.2, PDF p. 12. Equation (3.2) on p. 11, equation (3.3) and the conditioning argument in the Appendix.",
+      "check": "Along the added transition the start time stays $s-v$ and the age increases. A zero denominator therefore stays zero. Two such transitions add their elapsed times and have mass one. From an admissible state the probability of surviving to a zero-tail age is zero. The jump compensation formula excludes those states on actual paths at deterministic times.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H6-t2-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-H6-t2-3@1",
+      "statement": "In (ii) take the norm derivative of $\\kappa(u(t)-f)+I_t^w(u)$ equal to $Lu(t)$. With $u(0)=f$ and (i), the unique solution remains $u(t)=\\mathbb E[T_{E_t}f]$.",
+      "assumptions": [
+        "Keep the uniformly bounded strongly continuous semigroup, $f\\in D(L)$, infinite Lévy measure and drift $\\kappa\\ge0$. Use $I_t^w(u)=\\int_0^t w(t-s)(u(s)-f)\\,ds$."
+      ],
+      "reasoning": "Write $\\phi(\\lambda)=\\kappa\\lambda+\\lambda\\widehat w(\\lambda)$. The inverse clock transform gives $\\widehat u=(\\phi(\\lambda)/\\lambda)(\\phi(\\lambda)-L)^{-1}f$. The same transform holds with $Lf$ for $Lu$. The semigroup bounds and continuity of the inverse clock give (i). Local integrability of $w$ gives absolute convergence. The resolvent identity gives $\\kappa(u-f)+I_t^w(u)=\\int_0^t Lu(s)\\,ds$ by Laplace uniqueness.",
+      "locator": "Theorem 2.3, PDF pp. 6–7. Equation (2.8) and item (ii) on p. 7.",
+      "check": "The right side has norm derivative $Lu(t)$ by continuity. Conversely integration of the corrected condition and transformation recover the same resolvent and hence uniqueness. At $\\kappa=0$ the ordinary increment disappears. At $\\kappa=1$ the printed quotient already has the required coefficient.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N11-t9@1",
+      "visibility": "public",
+      "reviewId": "assessment-N11-t9@1",
+      "statement": "Keep the regularized touching estimates. For a disjoint triangle and edge at distance $d$, use the entry bound $C h_K^2 h_e d^{-1-2s}(R_K+R_e)$. For disjoint triangles use $C h_K^2h_L^2d^{-2-2s}(R_K+R_L)$. Set $\\rho_D=1+c\\min(1,d/h_D)$ and $R_D=\\rho_D^{-2k_D}/(1-\\rho_D^{-1})$.",
+      "assumptions": [
+        "Take affine shape-regular triangles, straight edges and linear basis functions in (23)–(24).",
+        "For separated pairs use tensor Gauss rules of order $k_D$ per reference coordinate, mapping a square to a triangle by the Duffy map. Choose fixed sufficiently small $c>0$."
+      ],
+      "reasoning": "Vary one reference coordinate at a time in its Bernstein ellipse. The complex displacement from a real point is at most $C h_D(\\rho_D-1)\\le d/4$ for small $c$. The squared distance without complex conjugation stays in the right half-plane with modulus comparable to the real squared distance. The continued kernel in (24) is bounded by $C d^{-1-2s}$ since its numerator is linear in the separation. Basis functions stay bounded. The Jacobians contribute $h_K^2 h_e$.",
+      "locator": "Theorem 9, PDF pp. 39–40. Equations (23)–(24) on p. 13 and Appendix B. These conservative bounds use a capped ellipse radius.",
+      "check": "Truncating the Chebyshev series at degree $2k_D-1$ costs at most a constant times $R_D$ times the ellipse bound. Gauss exactness and positive weights give the same error order. Telescope over coordinates. In (23) the second Jacobian contributes area and the numerator is bounded. With fixed distance and triangle, the edge bound now allows an error proportional to $h_e$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N11-t10@1",
+      "visibility": "public",
+      "reviewId": "assessment-N11-t10@1",
+      "statement": "Let $B_{KL}$ and $B_{Ke}$ bound the absolute entry errors for the respective pairs, using the corrected local bounds. Set $D_K=h_K^{-2}(\\sum_L(B_{KL}+B_{LK})+\\sum_e B_{Ke})$. Then the quadrature error $\\lvert a(u,v)-a_Q(u,v)\\rvert$ is at most $C(\\max_K D_K)\\lVert u\\rVert_2\\lVert v\\rVert_2$.",
+      "assumptions": [
+        "Use the two-dimensional shape-regular conforming mesh of Section 3, linear elements and the pair rules of Appendix B.",
+        "Count each assembled pair with its actual multiplicity. Bounds for unused pairs can be zero."
+      ],
+      "reasoning": "On each triangle the squared nodal coefficient norm is at most $C h_K^{-2}\\lVert u\\rVert_{L^2(K)}^2$ by the scaled mass matrix. Apply the coefficient estimate on p. 41 to each pair. Cauchy–Schwarz across pairs gives separate sums for $u$ and $v$, each weighted by the entry error. A triangle pair charges both cells. A boundary pair charges only its triangle.",
+      "locator": "Theorem 10, PDF p. 40. Appendix B, pp. 40–42. Split the sums into touching and disjoint pairs if separate tolerances are needed.",
+      "check": "Regroup the first sum by triangle. It is at most $C\\sum_K D_K\\lVert u\\rVert_{L^2(K)}^2$, and the other sum has the same form. This accounts for every edge on a graded boundary. Replacing the edge sum by its maximum would cost the actual edge count. A square-root count requires a separate mesh hypothesis.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N14-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-N14-t4-1@1",
+      "statement": "For fixed $0<\\alpha<2$ and sufficiently small $h$, $\\lVert e^h\\rVert_{D_h}\\le4\\lVert r^h\\rVert_{D_h}$. With Definition 4.1 the interior equation is $L_h e^h=-r^h$, where $L_h=(-\\Delta_h)^{\\alpha/2}$.",
+      "assumptions": [
+        "Use matching exterior data and the symmetric nonnegative consistent weights of (4.1).",
+        "Require convergence of the one-sided weighted sums in (4.5)–(4.6), also for the tail starting at two."
+      ],
+      "reasoning": "For the barrier of Lemma 5 sum the paired differences only for $j>0$. Use $2\\min(1,(jh)^2)$ and add four when $jh\\ge2$, since both neighbors are outside. The two contributions tend to $2C_{1,\\alpha}(1/\\alpha+1/(2-\\alpha))$ and $4C_{1,\\alpha}2^{-\\alpha}/\\alpha$. By the gamma recurrence their sum is $(2^\\alpha+2-\\alpha)G/\\sqrt\\pi$, where $G=\\Gamma((1+\\alpha)/2)/\\Gamma(2-\\alpha/2)$.",
+      "locator": "Theorem 4.1, PDF p. 15. Lemmas 5–7 on pp. 13–15 and the sign convention before (4.8).",
+      "check": "The minimum of $2^\\alpha+2-\\alpha$ occurs at $2^\\alpha=1/\\log 2$ and exceeds $2.9$. Log convexity gives $\\Gamma(2-\\alpha/2)\\le1$. The tangent of $\\log\\Gamma$ at one gives $\\Gamma((1+\\alpha)/2)\\ge e^{-\\gamma/2}>0.74$ with Euler's constant $\\gamma$. Thus the limit exceeds one. Apply the maximum principle to both signs of the error using the barrier of height at most four.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N18-t3-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-N18-t3-5@1",
+      "statement": "Keep (42) and (43). Replace (44) by $Q_E^\\beta=(k/C_\\beta)\\sum_{\\ell=-N}^{N}e^{2\\beta y_\\ell}T_1(e^{y_\\ell})$ with $y_\\ell=\\ell k$ and $k=N^{-1/2}$. The resulting exponential error has order $O(\\exp(-c_\\beta\\sqrt N))$.",
+      "assumptions": [
+        "Use the positive finite-dimensional operator of Section 3.4, $0<\\beta<1$ and $T_1(t)=(I+t^2L)^{-1}$.",
+        "Keep the normalization of (37) and the fixed Gaussian order for (43)."
+      ],
+      "reasoning": "On an eigenvector of $L$ with eigenvalue $\\lambda$, the revised rule has denominator $1+\\lambda e^{2y_\\ell}$. This is exactly (37), so the strip and tail estimates of Lemma 3.4 apply. Taking the maximum over the orthonormal eigenbasis gives the operator bound. The other two rules still use Lemmas 3.2 and 3.3.",
+      "locator": "Theorem 3.5, PDF p. 16. Compare (13), (37)–(38) and (44) on PDF p. 16.",
+      "check": "For $\\lambda=1$ and $\\beta=1/2$, the limiting normalized integral is $(2/\\pi)\\int_0^\\infty(1+t^2)^{-1}dt=1$. Direct summation at $N=144$ gives $0.9999925$ with the revised argument and $0.7071030$ with the printed argument. This test isolates the extra square in (44).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t2-9@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t2-9@1",
+      "statement": "Replace the right side of (2.42) by $C\\sum_k\\lambda_k^{1-s}\\lvert f_k\\rvert^2\\min(1,A_k)$. Here $A_k=\\lambda_k^{1-s}D_{1+\\alpha}+\\lambda_k^s D_{1-\\alpha}$ and $D_r=b^r-a^r$. Keep the bound $C D_\\delta\\lVert f\\rVert_2^2$ in (2.43).",
+      "assumptions": [
+        "Take $0<s<1$, $\\alpha=1-2s$, $0\\le a<b\\le1$ and $f\\in\\mathbb H^{1-s}$. Use the Dirichlet eigenpairs in (2.24) and $\\delta=\\beta-2\\alpha-1>0$."
+      ],
+      "reasoning": "For $\\psi_k(y)=c_s z^sK_s(z)$ with $z=\\sqrt{\\lambda_k}y$, the Bessel bounds give $\\lvert\\psi_k\\rvert\\le C$, $\\lvert\\psi'_k\\rvert\\le C\\lambda_k^s y^{-\\alpha}$ and $\\lvert\\psi''_k\\rvert\\le C\\lambda_k^s y^{-1-\\alpha}$. Insert $u_k=\\lambda_k^{-s}f_k$. Integrating the first two terms against $y^\\alpha$ gives the two layer powers. The total modal energy in (2.37) gives the cap by one.",
+      "locator": "Theorem 2.9, PDF p. 13. The expansion (2.24), Bessel estimates (2.28)–(2.31) and the modal integral preceding (2.42) on pp. 13–14.",
+      "check": "For the last derivative the weight is bounded after squaring by $C\\lvert f_k\\rvert^2y^{\\delta-1}$, giving (2.43). At $s=1/4$ the mixed term now permits $\\sqrt b$ for a fixed mode at $a=0$. The capped series tends to zero by dominated convergence as the layer shrinks.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t4-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t4-7@1",
+      "statement": "Keep (4.28)–(4.29). For $e=w-\\Pi w$ bound $\\lVert\\nabla_{x'}e\\rVert_T$ by $C(h_x\\lVert D_{x'}^2w\\rVert_{\\omega_T}+h_y\\lVert\\partial_y\\nabla_{x'}w\\rVert_{\\omega_T})$. Keep (4.30) for the vertical derivative.",
+      "assumptions": [
+        "Use interior product elements with shape-regular horizontal cells and comparable adjacent intervals.",
+        "Write $h_x,h_y$ for the two local sizes. Use the $y^\\alpha$ norms and the regularity hypotheses of Theorem 4.7."
+      ],
+      "reasoning": "Subtract an affine polynomial whose horizontal gradient is the weighted patch mean of $\\nabla_{x'}w$. Formula (4.11) reproduces this polynomial. Apply the horizontal stability (4.28) to the difference and use scaled weighted Poincaré on each component of the remaining gradient. This uses every horizontal second derivative. For $\\partial_y$ subtract an affine function with the mean vertical slope and use (4.29).",
+      "locator": "Theorem 4.7, PDF p. 25. Definition (4.11), stability (4.28)–(4.29) and the last step of the interior estimate.",
+      "check": "The paired nodal functionals on a product patch cancel functions independent of the differentiated group of variables. This gives separate horizontal and vertical stability. A shear can mix the horizontal coordinates. For $w=x_2^2$ the new right side includes $\\partial_{22}w=2$ and controls the induced first component.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t4-8@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t4-8@1",
+      "statement": "Keep the horizontal and vertical stability bounds on the patches below. For the horizontal gradient error use $C(h_x\\lVert D_{x'}^2w\\rVert_{\\omega_T}+h_y\\lVert\\partial_y\\nabla_{x'}w\\rVert_{\\omega_T})$. For the vertical error use the corresponding two derivatives of $\\partial_y w$ in (4.49).",
+      "assumptions": [
+        "Take a rectangular product patch with comparable neighboring sizes and a full flat lateral Dirichlet face.",
+        "Impose zero trace on every Dirichlet face of the patch, including the top if present.",
+        "Use the stated weighted $H^1$ or $H^2$ regularity."
+      ],
+      "reasoning": "Integrate the Taylor gradient in (4.11) by parts against the smooth kernel. Each free nodal average is bounded by the patch norm divided by the square root of its weighted volume by the $A_2$ inequality. Horizontal Poincaré from the lateral face offsets the horizontal inverse factor. At the top the vertical trace gives the corresponding vertical bound. Away from the top, subtract the vertical average at each horizontal point. The paired vertical differences annihilate it.",
+      "locator": "Theorem 4.8, PDF p. 31. Dirichlet nodal convention on p. 21 and the overlapping classes on pp. 30–31.",
+      "check": "For one face subtract a linear function vanishing on it with normal slope equal to the mean normal derivative. The interpolant reproduces this function. Tangential derivatives vanish on the face. Scaled Poincaré and stability give the two error bounds. With perpendicular faces each derivative is tangential to at least one, so use zero as the polynomial. For opposite lateral faces the normal derivative has zero horizontal mean by the two zero traces. The other derivatives have zero tangential trace there. The example $w=x$ violates the top trace.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t4-9@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t4-9@1",
+      "statement": "With zero trace on a full Dirichlet face, (4.52) holds. Use each directional mesh size with its corresponding first derivative norm on the patch.",
+      "assumptions": [
+        "Use product patches of uniformly controlled shape after directional scaling.",
+        "Require a Dirichlet face of uniformly positive relative area on the patch and the zero trace of $w$ on that face.",
+        "Include top and lateral faces where prescribed."
+      ],
+      "reasoning": "After scaling, weighted Poincaré with zero face trace gives $\\lVert w\\rVert_{\\omega_T}\\le C(h_x\\lVert\\nabla_{x'}w\\rVert_{\\omega_T}+h_y\\lVert\\partial_y w\\rVert_{\\omega_T})$. For a lateral face use horizontal Poincaré slice by slice. For a top face integrate vertically with the weights $y^\\alpha$ and $y^{-\\alpha}$. Use the usual finite chain of comparable cells for a patch.",
+      "locator": "Theorem 4.9, PDF p. 33. The classes on p. 30 and equation (4.52).",
+      "check": "Integration by parts in (4.11) bounds the absolute nodal average by $C\\lVert w\\rVert_{\\omega_T}/(\\int_{\\omega_T}y^\\alpha)^{1/2}$. Each shape function on $T$ has norm at most the denominator. Thus $\\Pi$ is locally bounded in weighted $L^2$. The triangle inequality gives (4.52). An isolated boundary edge no longer supplies the trace condition.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t5-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t5-4@1",
+      "statement": "The bound (5.10) holds with discretization term $C\\mathcal Y^s M^{-1}\\lVert f\\rVert_{\\mathbb H^{1-s}}$, where $N\\asymp M^{n+1}$. Keep the exponential truncation term. Use the global mixed energy in place of the width estimate (2.42).",
+      "assumptions": [
+        "Assume the spatial $H^2$ estimate of Remark 2.10 and a quasi-uniform horizontal grid of size $M^{-1}$ with an $H^1$-stable $L^2$ projection.",
+        "Use $y_j=\\mathcal Y(j/M)^\\gamma$, $\\gamma>3/(2s)$, $\\mathcal Y\\ge1$ and $y_1\\le1$."
+      ],
+      "reasoning": "Cut the extension off smoothly above $\\mathcal Y/2$, at the cost of the exponential tail by the modal estimates. Compare by Galerkin optimality with its horizontal projection followed by vertical linear interpolation. The projection error costs $CM^{-1}\\lVert f\\rVert_{\\mathbb H^{1-s}}$ by (2.37) and spatial regularity. The squared horizontal gradient interpolation error uses $\\sum_j h_j^2\\int_{I_j}y^\\alpha\\lVert\\partial_y\\nabla_{x'}U\\rVert_2^2dy$ by weighted interval Poincaré. Below height one use $h_j\\le C\\mathcal Y^{1/\\gamma}/M$ on these layers. Above it the extra factor $y^{2-2/\\gamma}$ is absorbed by exponential decay.",
+      "locator": "Theorem 5.4, PDF p. 36. Remark 2.10, equation (2.37), the truncation argument and the sums on pp. 36–37.",
+      "check": "For vertical slopes the interpolated derivative is the interval mean, bounded in weighted $L^2$ by $A_2$. The first layer costs $C y_1^{1-\\alpha}\\lVert f\\rVert_2^2$ in squared energy by the modal derivative bound. Elsewhere use $h_j\\le C\\mathcal Y^{1/\\gamma}M^{-1}y^{1-1/\\gamma}$ and $\\lVert U_{yy}\\rVert_2\\le C y^{-1-\\alpha}\\lVert f\\rVert_2$. The resulting integral of $y^{-\\alpha-2/\\gamma}$ gives $C\\mathcal Y^{1-\\alpha}M^{-2}$ after including the mesh factor. Here $\\gamma(1-\\alpha)>3$. The cutoff derivatives satisfy the same bounds by exponential decay.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N19-t7-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-N19-t7-1@1",
+      "statement": "The energy and trace errors are $O((\\log N)^s N^{-1/(n+1)}\\lVert f\\rVert_{\\mathbb H^{1-s}})$ under full spatial elliptic regularity. Use the spectral spaces of $\\mathcal L$.",
+      "assumptions": [
+        "Take the symmetric uniformly elliptic Dirichlet operator with bounded coefficients and nonnegative bounded reaction.",
+        "Require $\\lVert z\\rVert_{H^2(\\Omega)}\\le C\\lVert\\mathcal Lz\\rVert_2$ on its operator domain.",
+        "Use the quasi-uniform horizontal meshes of Section 5, vertical grading $\\gamma>3/(2s)$ and $\\mathcal Y=C_0\\log N$ with $C_0$ sufficiently large."
+      ],
+      "reasoning": "The expansion of (7.5) uses the eigenpairs of $\\mathcal L$. The form controls horizontal gradients and the added estimate controls horizontal Hessians through $\\mathcal L U$. The mixed energy follows by summing the modal derivatives as in (2.37). Apply the tensor projection and interval estimates of the corrected Theorem 5.4, with the reaction term controlled by Poincaré.",
+      "locator": "Theorem 7.1, PDF p. 43. Remark 2.10 and equations (7.5)–(7.8) on p. 43.",
+      "check": "Choose $C_0\\sqrt{\\lambda_1}/4\\ge1/(n+1)$ to bound (7.7) by the spatial order. The trace inequality gives the same rate for (4.5). A reentrant-corner eigenfunction outside $H^2$ violates the added operator-domain estimate and is therefore excluded.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N20-t3-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-N20-t3-1@1",
+      "statement": "The graded tensor approximation has weighted gradient error at most $C(\\log N)^sN^{-1/(n+1)}\\lVert f\\rVert_{\\mathbb H^{1-s}}$ under full spatial elliptic regularity and a sufficiently large logarithmic height.",
+      "assumptions": [
+        "Require $\\lVert z\\rVert_{H^2}\\le C\\lVert\\Delta z\\rVert_2$ for the Dirichlet Laplacian domain.",
+        "Take quasi-uniform horizontal meshes with $H^1$-stable $L^2$ projection, $M$ vertical cells as in (3.16), $\\gamma>3/(2s)$ and $\\mathcal Y=C_0\\log N$."
+      ],
+      "reasoning": "The added hypothesis turns the weighted Laplacian bound of [44] into a horizontal Hessian bound. Use the global mixed derivative estimate of [44, (2.37)] below height one with $h_j\\le C\\mathcal Y^{1/\\gamma}M^{-1}$. Above that height the exponential decay absorbs the extra power of $y$. The vertical second derivative contributes at most $C\\mathcal Y^{2s}M^{-2}\\lVert f\\rVert_2^2$ in squared error by (3.14) and grading, using a first-layer stability bound.",
+      "locator": "Theorem 3.1, PDF p. 10. Equation (3.16) and [44], Remark 2.10, Theorem 5.4 and Remark 5.5.",
+      "check": "Since $N\\asymp M^{n+1}$ and $1/\\gamma<s$, the discretization term is $O(\\mathcal Y^s N^{-1/(n+1)})$ times the data norm. Choose $C_0\\sqrt{\\lambda_1}/4\\ge1/(n+1)$ for the exponential truncation term. Spatial regularity now excludes the reentrant-corner example.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N20-t5-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-N20-t5-3@1",
+      "statement": "The symmetric point smoother retains the bound $\\delta\\le1-1/(1+CJ)$ for $J\\ge1$. In (5.4) take $v_J=v-\\Pi_{J-1}v$ and keep the coarser differences.",
+      "assumptions": [
+        "Use the nested quasi-uniform hierarchy with bounded refinement ratios and fixed coarse mesh.",
+        "Use the weighted stability, approximation and inverse bounds of Sections 3 and 5 for $\\omega\\in A_2$."
+      ],
+      "reasoning": "Define $Q_{-1}=0$, $Q_k=\\Pi_k$ for $0\\le k<J$ and $Q_J=I$ on $V_J$. The sum of $(Q_k-Q_{k-1})v$ now equals $v$. At each level the remaining finer sum is $v-Q_kv$, with zero remainder at the finest level. Thus the overlap estimate after (5.4) applies without a projection identity for the Taylor averages.",
+      "locator": "Theorem 5.3, PDF p. 14. Equations (5.3)–(5.4) and the overlap argument on p. 15.",
+      "check": "At the last level $\\lVert v_J\\rVert_{L^2(\\omega)}\\le C h_{J-1}\\lVert\\nabla v\\rVert_{L^2(\\omega)}$. Multiplication by $h_J^{-1}$ stays bounded by the refinement ratio. Lemmas 5.1–5.2 bound the nodal term. Summing the level bounds in (5.3) costs $C(J+1)\\le2CJ$. Theorem 4.1 gives the contraction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-N20-t6-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-N20-t6-3@1",
+      "statement": "For a fixed graded hierarchy the line smoother gives $\\delta\\le1-1/(1+C_*J)$ for $J\\ge1$. Allow $C_*=C_{\\rm mesh}(1+\\gamma^2\\mathcal Y^2)$, where the mesh constant can also depend on grading through local comparability.",
+      "assumptions": [
+        "Use exact line solves, a common height $\\mathcal Y$ on all levels, bounded refinement ratios and $h'_k\\asymp M_k^{-1}$.",
+        "Keep the weighted stability and approximation bounds of Section 3.",
+        "Use the identity at the finest level in (6.4)."
+      ],
+      "reasoning": "The largest vertical interval has length $\\mathcal Y[1-(1-1/M_k)^\\gamma]\\le\\gamma\\mathcal Y/M_k$. Thus the level difference divided by $h'_k$ costs at most $C(\\lVert\\nabla_{x'}v\\rVert+\\gamma\\mathcal Y\\lVert\\partial_yv\\rVert)$ in the weighted norm. The same bound holds for the final residual $v-\\Pi_{J-1}v$. Squaring in (6.8) gives the stated dependence in the horizontal estimate.",
+      "locator": "Theorem 6.3, PDF p. 17. Equations (6.4)–(6.10) and Remark 6.4 on pp. 17–18.",
+      "check": "Lemma 6.2 and gradient stability bound the vertical part of (6.7) and the residual in (6.5). Sum over the levels and use the XZ identity. With fixed height and grading the resulting constant is independent of the unknown count. The estimate retains the height if the cylinder grows and gives no linear bound in $\\gamma$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M5-t2-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-M5-t2-5@1",
+      "statement": "The scheme (8)–(9) converges in the grid maximum norm with error $O(\\Delta t+\\Delta x^2+\\Delta y^2)$ on a fixed time interval for smooth convolution data.",
+      "assumptions": [
+        "On the rectangle assume $J\\in C^2(\\overline\\Omega-\\overline\\Omega)$, exact initial samples and the cubic reaction of (9).",
+        "Require bounded continuous first and second time derivatives and spatial derivatives through order two on the closed cylinder."
+      ],
+      "reasoning": "At each grid point both $J(z-\\cdot)u(t,\\cdot)$ and $J(z-\\cdot)$ have uniformly bounded pure second spatial derivatives. Successive one-dimensional trapezoidal estimates give an error $C(\\Delta x^2+\\Delta y^2)$ for both terms. Taylor expansion in time and replacing one cubic factor by its next value cost $O(\\Delta t)$ in the residual.",
+      "locator": "Theorem 2.5, PDF p. 4. Lemma 2.4 and the two quadrature errors in (17)–(18).",
+      "check": "The absolute row sums of the sampled convolution are uniformly bounded by the area times $\\lVert J\\rVert_\\infty$. The update denominator $1+\\Delta t(u^k)^2$ is at least one. Set $d=\\Delta t+\\Delta x^2+\\Delta y^2$. Boundedness of the solutions gives $E_{k+1}\\le(1+C\\Delta t)E_k+C\\Delta t\\,d$ for the maximum error. Iteration from zero proves the rate. The oscillatory kernel lacks the required second derivatives.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M5-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-M5-t3-2@1",
+      "statement": "For the reflected Neumann scheme the uniform error is $O(\\Delta t+\\Delta x^2+\\Delta y^2)$ along refinements with $r_x+r_y\\le1/2$, where $r_i=\\Delta t/\\Delta i^2$ for $i=x,y$.",
+      "assumptions": [
+        "Take exact initial samples. Require bounded second time derivatives and a spatial $C^4$ extension by even reflection across the rectangle sides, uniformly up to time zero. Use (34) from the first time step."
+      ],
+      "reasoning": "Even reflection gives the boundary and corner rows of (36)–(44). The fourth derivatives bound the centered second difference error by $C(\\Delta x^2+\\Delta y^2)$ there as well as in the interior. Time differencing and lagging the two cubic factors cost $O(\\Delta t)$ in the residual.",
+      "locator": "Theorem 3.2, PDF p. 8. Theorem 3.1, truncation estimates (50)–(54) and the step from (58) to (59).",
+      "check": "Under the step restriction every diffusion row has nonnegative coefficients summing to one, even when a neighbor has double weight. Theorem 3.1 bounds the numerical solution. Subtract the updates, divide by $1+\\Delta t(u^k)^2$ and use the bounded cubic factors. This gives (59) with an error multiplier $1+C\\Delta t$. Discrete Gronwall proves the stated order.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H7-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-H7-t4-1@1",
+      "statement": "Set $r=\\beta-2+2\\delta$. The cited argument gives $L^2$ error at most $C(\\tau t_n^{\\alpha-1}+h^r)\\lVert Av\\rVert_2$ for Ritz data and $C(\\tau t_n^{-1}+h^r t_n^{-\\alpha})\\lVert v\\rVert_2$ for projected $L^2$ data.",
+      "assumptions": [
+        "Use $3/2<\\beta<2$, $0<\\alpha<1$, $1-\\beta/2<\\delta<1/2$ and zero forcing. Use the uniform linear elements and L1 derivative (1.3).",
+        "In (4.6) use $b_0 I+\\tau^\\alpha A_h$ on the left with the weights of (1.3)."
+      ],
+      "reasoning": "Primal approximation in the energy norm costs $h^{\\beta/2-1+\\delta}$. The reflected adjoint gives the same power. The resolvent estimate (4.3) of Jin et al. therefore gives $h^r$. With $R(z)=(z^\\alpha+A)^{-1}$ and its discrete analogue, the difference is uniformly $O(h^r)$ on the inversion contour by the sector estimates. Integrating with $z^{\\alpha-1}e^{zt}$ gives $h^r t^{-\\alpha}$ for rough data.",
+      "locator": "Theorem 4.1, PDF p. 19. Equations (1.3), (2.6)–(2.7) and (4.6). See Jin et al., Error Analysis of a Finite Element Method for the Space-Fractional Parabolic Equation, Lemma 4.2 and Theorem 4.3.",
+      "check": "For smooth data use $A_hR_hv=P_hAv$ in the representation of the solution minus its initial value. The contour factor becomes $z^{-1}e^{zt}$, bounded in integral on the contour with radius $1/t$. The Ritz error also has order $h^r$. Theorems 3.1–3.2 supply the time terms. For $\\beta=1.8$ and $\\delta=0.4$ this proves $r=0.6$. It leaves the sharper power open.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-H8-t2-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-H8-t2-1@1",
+      "statement": "With twice continuously differentiable reaction coefficient, the unique pointwise solution has bounded spatial derivatives through order four and $\\lvert\\partial_t^\\ell u\\rvert\\le C(1+t^{\\alpha-\\ell})$ for $\\ell=0,1,2$ and $0<t\\le T$.",
+      "assumptions": [
+        "Require $c\\in C^2([0,l])$, $c\\ge0$ and constant $p>0$. Keep the spectral assumptions on $\\phi,f,f_t,t^\\rho f_{tt}$ with $\\rho<1$.",
+        "Use the continuous initial value of $f$ and its indicated strong derivatives."
+      ],
+      "reasoning": "From (2.2)–(2.3) the $D(L^{5/2})$ norm of $u(t)$ is bounded by $C(\\lVert L^{5/2}\\phi\\rVert_2+t^\\alpha\\sup_s\\lVert L^{5/2}f(s)\\rVert_2)$. Thus $u,Lu,L^2u$ have uniformly bounded $H^1$ norms and continuous representatives in one dimension. Use $p u''=cu-Lu$ and $p(Lu)''=cLu-L^2u$ to obtain bounded continuous second derivatives of both $u$ and $Lu$. Differentiating the first identity twice now bounds $u^{(4)}$.",
+      "locator": "Theorem 2.1, PDF p. 5. Series (2.2), bound (2.3) and the derivative argument on pp. 4–5.",
+      "check": "The series argument for time derivatives uses $\\sum_i\\lambda_i^{-1}<\\infty$. After two differentiations the initial and endpoint terms cost at most $C(t^{\\alpha-2}+t^{\\alpha-1})$. The remaining integral is bounded by $C\\int_0^t s^{\\alpha-1}(t-s)^{-\\rho}ds=C' t^{\\alpha-\\rho}$. This fits (2.9b). The coefficient cusp in the original example is excluded.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-B8-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-B8-t4-1@1",
+      "statement": "For the derivatives defined on p. 8, use $\\partial_t p=-\\tfrac12(D_x^\\alpha+D_{-x}^\\alpha)p=Lp$ in $D$. With zero exterior values there is a unique solution in $L^\\infty(0,T;V_c)\\cap H^1(0,T;L^2(\\mathbb R))$.",
+      "assumptions": [
+        "Use $0<\\alpha<1$, $p_0\\in V_c$ and the symmetric infinite-range intensity in (4.2). Interpret the equation by the closed form on zero extensions."
+      ],
+      "reasoning": "Each Marchaud difference is $p(x)-p(y)$. Reversing its sign gives (4.4). Let $A=-L$ on the interval with the zero exterior form. Symmetrization gives the nonnegative form $Q(p)=\\langle Ap,p\\rangle$, equal to $\\tfrac12\\iint(p(x)-p(y))^2\\varphi(x-y)\\,dx\\,dy$. The associated positive self-adjoint operator gives $p(t)=e^{-tA}p_0$.",
+      "locator": "Theorem 4.1, PDF p. 10. Marchaud definitions on p. 8 and equations (4.1)–(4.5).",
+      "check": "Testing finite spectral approximations by $p_t$ gives $2\\int_0^T\\lVert p_t\\rVert_2^2dt+Q(p(T))=Q(p_0)$. Passage to the limit gives the stated regularity and testing differences by themselves gives uniqueness. Every eigenmode now decays.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F2-t5-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-F2-t5-3@1",
+      "statement": "Let $D=\\Omega\\cap B_1(x_0)$ and $A=D\\cap B_{1/2}(x_0)$. For fixed $0<s<1$, $\\sup_A f/g\\le C(n,s)\\inf_A f/g$.",
+      "assumptions": [
+        "Use nonnegative regular fractional harmonic functions represented in $D$ by its Poisson kernel acting on exterior data supported outside $B_1(x_0)$.",
+        "Require finite values and nonzero denominator data on a set of positive measure. Keep the local graph assumption."
+      ],
+      "reasoning": "Apply the uniform boundary Harnack kernel estimate of Bogdan, Kulczycki and Kwaśnicki with index $2s$ and radius one. Take $x,z\\in A$ and $y,w$ outside the unit ball. The estimate bounds $P_D(x,y)P_D(z,w)$ by $C(n,s)P_D(x,w)P_D(z,y)$. Integrate against $f(y)g(w)$ using nonnegativity.",
+      "locator": "Theorem 5.3, PDF p. 11. Equation (5.1) and Bogdan, Kulczycki and Kwaśnicki, Estimates and structure of alpha-harmonic functions, arXiv:math/0607561, Theorem 1, equation (4).",
+      "check": "The result is $f(x)g(z)\\le C f(z)g(x)$. Positivity of the Poisson kernel gives $g(x)g(z)>0$. Division and variation of the two points give (5.1). This proof avoids the angle map and makes no uniform claim as $s$ approaches an endpoint.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F2-t6-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-F2-t6-1@1",
+      "statement": "For the mixed variational problem on a conical boundary partition centered at the frequency origin, $\\Phi(R)$ is nondecreasing wherever the spherical mass is positive. Constancy on a range of radii is equivalent to homogeneity on that annulus.",
+      "assumptions": [
+        "Take $-1<a<1$ and a nonzero local minimizer of the weighted Dirichlet energy in the upper half-ball.",
+        "Prescribe zero trace on a dilation-invariant portion of its flat face and natural zero flux on the rest.",
+        "Use the curved hemisphere for the denominator."
+      ],
+      "reasoning": "Write $D=\\int_{B_R^+}y^a\\lvert\\nabla u\\rvert^2$ and $H=\\int_{S_R^+}y^au^2$. Testing with a radial cutoff times $u$ gives $D=\\int_{S_R^+}y^a u u_r$. Radial domain variations preserve both boundary portions by dilation invariance. Differentiating the energy under $X\\mapsto(1+\\epsilon\\eta(\\lvert X\\rvert))X$ and approximating a radial step gives $RD'=(n+a-1)D+2R\\int_{S_R^+}y^a u_r^2$.",
+      "locator": "Theorem 6.1, PDF p. 13. Theorem 6.1 and the Rellich identity (6.1). The variational hypothesis controls the interface term.",
+      "check": "Since $H'=(n+a)H/R+2D$, the derivative of $RD/H$ is $(2R/H)\\int_{S_R^+}y^a(u_r-Du/H)^2$. Equality gives $Ru_r=\\Phi u$ and integration along rays gives homogeneity. The shifted switch in the original example moves under radial variations and fails the new hypothesis.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F3-t5-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-F3-t5-7@1",
+      "statement": "For regular homogeneous free boundary profiles the alternatives of Theorem 5.7 hold. A contact cone of positive measure gives degree $1+s$ and a two-variable half-space profile. Otherwise the profile is a polynomial of integer degree at least two.",
+      "assumptions": [
+        "Keep (5.1)–(5.6) with $0$ on the boundary of the thin contact set $\\Lambda$ and a nonzero trace.",
+        "Assume continuous tangential gradients and continuous upper flux $z=-y^au_y$ up to the thin plane.",
+        "Require local weighted energy for these derivatives with weights $y^a$ and $y^{-a}$ respectively and classical boundary conditions on the open phases."
+      ],
+      "reasoning": "If the flux vanishes, Lemma 5.3 gives an even polynomial. Its nonzero nonnegative trace vanishes at zero, hence its degree is at least two and its zero set has measure zero. Otherwise the flux is positive on an open part of $\\Lambda$. Choose $e$ in that open cone. Homogeneity and the strict flux sign give $u(X+te)\\le0$ for large $t$. Convexity gives $-\\partial_e u\\ge0$. Invariance along $e$ would force the entire trace to vanish. The derivative is thus nontrivial and has positive degree by continuity at zero. Its spherical part is the positive first mode with zero trace on $\\Lambda$. The proper convex cone lies in a half-space. Comparing with the half-slit mode of degree $s$ gives $k-1\\le s$.",
+      "locator": "Theorem 5.7, PDF p. 19. Lemmas 2.7 and 5.3, the dual equation on p. 15, and the spherical comparison on pp. 17–18.",
+      "check": "The flux solves the dual equation with weight $y^{-a}$. It vanishes off $\\Lambda$ on the plane and has zero dual normal derivative inside $\\Lambda$ since $\\Delta_x u(x,0)=0$ there. Its degree $k-2s$ is positive by continuity at zero. Its Dirichlet set contains the opposite half-space. The dual half-slit mode has degree $1-s$, so the Rayleigh quotient gives $k-2s\\ge1-s$. Testing the spherical equations with truncations away from zero justifies the comparison at the interface. Equality forces a half-space by positivity of the first mode. Proposition 5.5 then gives the two-variable profile.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F3-t6-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-F3-t6-7@1",
+      "statement": "At a free boundary point taken as the origin, $u(X)\\le C(\\lVert u\\rVert_{L^\\infty(B_1)}+\\lVert g\\rVert_{C^{0,1}})\\lvert X\\rvert^{1+s}$ in $B_{1/2}$. Use the obstacle normalization of Section 2.",
+      "assumptions": [
+        "Take a solution of (2.2)–(2.5) with $g(0)=0$ in the free boundary setting of Section 6.",
+        "Require the hypotheses of the frequency formula for the normalized function. When $\\liminf_{r\\downarrow0}d_r/r^2=\\infty$, require the limit in Lemma 6.2 to satisfy the hypotheses of the revised Theorem 5.7."
+      ],
+      "reasoning": "Divide $u$ and $g$ by $M=\\lVert u\\rVert_\\infty+\\lVert g\\rVert_{C^{0,1}}$ when $M>0$. The obstacle conditions and contact set persist. Both normalized norms are bounded by one. Lemma 6.1 gives a lower bound $\\mu_*=n+a+2(1+s)$ for the limiting frequency. In Lemma 6.6 integrate $(\\log\\widetilde F)'\\ge\\mu_*/(r+C_0r^2)$ up to a fixed small radius allowed by Theorem 3.1. The normalized surface mass is bounded there. This gives $F(r)\\le Cr^{\\mu_*}$.",
+      "locator": "Theorem 6.7, PDF p. 26. Free boundary normalization on p. 4 and Lemmas 6.1, 6.5 and 6.6.",
+      "check": "Lemma 6.5 converts this surface decay to the pointwise bound at small radii. The normalized supremum controls larger radii. Multiplying by $M$ restores the source term. If $M=0$ the bound is immediate. For the bump of width $\\epsilon$ the Lipschitz norm stays of order one, and $\\epsilon^3\\le\\epsilon^{1+s}$, as required.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-F10-t3-9@1",
+      "visibility": "public",
+      "reviewId": "assessment-F10-t3-9@1",
+      "statement": "For a bounded smooth lift, problem (3.9) has a finite-energy weak solution exactly when $\\int_\\Omega f+\\int_{\\Omega^c}g=0$. Solutions differ by a constant.",
+      "assumptions": [
+        "Use the bounded Lipschitz domain, $0<s<1$, $f\\in L^2(\\Omega)$ and $g\\in L^1(\\Omega^c)$.",
+        "Require $\\psi\\in C_b^2(\\mathbb R^n)$ with $\\mathcal N_s\\psi=g$ on the exterior. Use the test space in Definition 3.6."
+      ],
+      "reasoning": "Bounded first derivatives give a near-diagonal radial energy integral controlled by $\\int_0^1 r^{1-2s}dr$. Boundedness gives the tail $\\int_1^\\infty r^{-1-2s}dr$. Since each interacting pair meets the bounded domain, the lift has finite energy. Bounded second derivatives control the principal value on $\\Omega$. Subtract the lift and solve Case 1 for $f-(-\\Delta)^s\\psi$.",
+      "locator": "Theorem 3.9, PDF p. 15. Definition 3.6, Lemmas 3.2–3.3 and Case 2 on p. 18.",
+      "check": "The constant test gives necessity. Lemma 3.2 yields $\\int_\\Omega(-\\Delta)^s\\psi=-\\int_{\\Omega^c}g$, so the reduced source has zero mean precisely under (3.11). Adding the lift gives (3.10). Bounded truncations of a solution difference are admissible tests and force its energy to vanish by monotonicity and passage to the limit.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M10-t2-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-M10-t2-1@1",
+      "statement": "For sufficiently small $\\varepsilon$ a triple exists. The phase $u_\\varepsilon$ is unique and obeys the stated stability estimate for equal initial means. The chemical potential gradient is unique. The whole triple is unique if $\\gamma$ is single-valued on the phase range.",
+      "assumptions": [
+        "Keep (H1)–(H4), (2.15) and the periodic geometry. Use Definition 1 and allow a multivalued maximal monotone graph for the phase estimate."
+      ],
+      "reasoning": "In the difference argument the two graph values give a nonnegative pairing with the phase difference by monotonicity. Thus the estimate in Theorem 2.1 controls the phase independently of the selections. Equal data give equal phases. Subtracting (2.13) for fixed phase gives a periodic harmonic difference of potentials. Testing by that difference forces its gradient to vanish.",
+      "locator": "Theorem 2.1, PDF p. 9. Definition 1, equation (2.13) and the phase comparison in Section 3.",
+      "check": "The potentials may still differ by a function of time. The constitutive relation transfers exactly this difference to the graph selections. If the graph value is unique at the phase, both differences vanish. With $\\gamma=\\partial\\lvert\\cdot\\rvert$ at zero, the interval of constant selections survives, as allowed by the revision.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M10-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-M10-t2-2@1",
+      "statement": "The phases converge strongly in $C([0,T];L^2)\\cap L^2(0,T;H^1)$ and their time derivatives converge weakly in $L^2(0,T;(H^1)^*)$. The weak limits of $\\mu_\\varepsilon$ in $L^2_tH^1_x$ and $\\xi_\\varepsilon$ in $L^2_tL^2_x$ hold along a common subsequence.",
+      "assumptions": [
+        "Keep (H1)–(H4) and (2.15)–(2.18). Choose any solution triple at each radius. Full convergence of both auxiliary fields follows if the limiting graph is single-valued on the limiting phase range."
+      ],
+      "reasoning": "The compactness argument identifies a limiting triple from each sequence of radii after extraction. Strong phase convergence and weak convergence of the graph values allow the maximal monotone graph to pass to the limit. Phase uniqueness fixes the same phase on every subsequence. Its distributional time derivative is then fixed as well.",
+      "locator": "Theorem 2.2, PDF p. 9. Theorem 2.2, Definitions 1–2 and the compactness argument for (2.4)–(2.6).",
+      "check": "Two possible limiting potentials differ by a spatial constant at almost every time by (2.14). Their gradients have the same weak limit. Single-valuedness fixes the graph selection, and the local constitutive equation then fixes the potential. Without this extra condition the alternating constant example passes both subsequence tests.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M10-t2-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-M10-t2-4@1",
+      "statement": "Keep the full phase limits, weak star in $W^{1,\\infty}_t(H^1)^*$ and weak in $H^1_tL^2_x$. Under (2.21) take the auxiliary weak star limits in $L^\\infty_tH^1_x$ and $L^\\infty_tL^2_x$ along one subsequence. With (2.22) take the weak $L^2_tH^2_x$ potential limit along it too.",
+      "assumptions": [
+        "Retain (H1)–(H4), (2.15)–(2.20) and (2.23).",
+        "For full convergence of the auxiliary fields require uniqueness of the limiting selection, for example a single-valued graph."
+      ],
+      "reasoning": "The stronger estimates bound each field in the indicated spaces. Extract a common subsequence using weak compactness and weak star compactness with separable preduals. Testing by smooth functions identifies these limits with those of the subsequence in the revised Theorem 2.2. Uniqueness of the phase identifies every phase cluster point and its derivative.",
+      "locator": "Theorem 2.4, PDF p. 10. Theorems 2.2–2.4 and estimates (2.21)–(2.23).",
+      "check": "The spatially constant potentials in the original check are bounded even in $L^2_tH^2_x$. Their distinct time integrals survive stronger spatial bounds. If the limiting graph is single-valued the constitutive relation determines both fields. The subsequence argument then gives the full limits in each of the stronger topologies.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M11-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-M11-t3-2@1",
+      "statement": "Keep existence and the stated uniqueness conclusions for fixed positive viscosity. In the continuous dependence estimate replace the squared forcing difference by $\\lVert g_1-g_2\\rVert_{L^2(0,T;H)}^2$. The bound can depend on $\\tau_\\varepsilon$.",
+      "assumptions": [
+        "Use (3.9)–(3.10), equal initial means and fixed $\\varepsilon,\\tau_\\varepsilon>0$.",
+        "Let $w=u_1-u_2$, $G=g_1-g_2$ and use the inverse Neumann norm $\\lVert\\cdot\\rVert_*$ on mean-zero differences."
+      ],
+      "reasoning": "Test the balance difference by the inverse Neumann Laplacian of $w$ and the potential relation by $w$. Monotonicity drops the graph term and the nonlocal quadratic form gives $2E_\\varepsilon(w)$. Let $Y=\\lVert w\\rVert_*^2+\\tau_\\varepsilon\\lVert w\\rVert_H^2$. Young's inequality bounds $Y'/2+2E_\\varepsilon(w)$ by $(\\operatorname{Lip}\\Pi+1/2)\\lVert w\\rVert_H^2+\\lVert G\\rVert_H^2/2$.",
+      "locator": "Theorem 3.2, PDF p. 14. Equations (3.14)–(3.16) and the dependence estimate on p. 14.",
+      "check": "Use $\\lVert w\\rVert_H^2\\le Y/\\tau_\\varepsilon$ and integrate by Gronwall. This controls the supremum of $Y$ and the time integral of the energy with exactly the revised forcing norm. Equal data force $w=0$. A single-valued graph then fixes both $\\xi$ and $\\mu$ in (3.15).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-M11-t3-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-M11-t3-3@1",
+      "statement": "The phase and its stated time derivative limits hold for the whole family. Take the weak limits of $\\mu_\\varepsilon$ in $L^2_tV$ and $\\xi_\\varepsilon$ in $L^2_tH$ along a common subsequence. For $\\tau>0$ use that subsequence also for $\\mu_\\varepsilon$ in $L^2_tW$.",
+      "assumptions": [
+        "Keep the data bounds and convergence (3.17)–(3.20), including the extra forcing assumption when $\\tau=0$. Single-valuedness on the limiting phase range suffices for full auxiliary convergence."
+      ],
+      "reasoning": "Compactness in (5.10)–(5.15) gives a limiting triple along a subsequence. Theorem 3.1 gives uniqueness of its phase. Thus all convergent phase subsequences agree, and the strong $C([0,T];H)$ limit is unique. Distributional differentiation identifies every weak time derivative limit. For $\\tau>0$ the positive viscosity bound also gives weak convergence in $L^2_tH$.",
+      "locator": "Theorem 3.3, PDF p. 15. Theorem 3.1, (3.6)–(3.7) and the extraction in (5.10)–(5.15).",
+      "check": "At $\\tau=0$ the estimate $\\lVert\\tau_\\varepsilon\\partial_tu_\\varepsilon\\rVert_{L^2_tH}\\le C\\sqrt{\\tau_\\varepsilon}$ needs no extraction. The balance fixes the potential gradient, leaving a possible time-dependent constant. The graph and (3.7) remove this freedom when the limiting selection is unique. Otherwise the two constant choices at phase zero remain admissible.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P3-t2-24@1",
+      "visibility": "public",
+      "reviewId": "assessment-P3-t2-24@1",
+      "statement": "For a positive spectral multiplier $P=p(A)$ of $A=-L_\\delta$, the equation has a unique solution in the corresponding weighted energy scale. One has $Pu\\in C([0,T];\\mathcal M_\\sigma)\\cap H^1(0,T;L^2)$. The inverse square root choice gives the stated weak solution.",
+      "assumptions": [
+        "Assume (2.1) and take a measurable multiplier with $0<p(\\lambda)<\\infty$ on the spectrum.",
+        "Use the completions in the norms $\\lVert(I+A)^{1/2}P g\\rVert_2$ for displacement and $\\lVert Ph\\rVert_2$ for velocity.",
+        "Use the velocity space in $L^2$ time for $b$."
+      ],
+      "reasoning": "In the spectral representation $P$ is an isometry from the weighted spaces onto the usual energy and velocity spaces. Truncating to bounded spectral intervals with $1/j\\le p\\le j$ gives the dense core for this assertion. Solve the energy equation for $Pu$ and apply the inverse isometry. The cosine propagator and the continuous multiplier $\\sin(t\\sqrt\\lambda)/\\sqrt\\lambda$ commute with $p$ on the core and preserve the weighted solution class.",
+      "locator": "Theorem 2.24, PDF p. 16. Equation (1.2), the norm (2.5) and the example following Theorem 2.24.",
+      "check": "For $p(\\lambda)=(1+\\lambda)^{-1/2}$ the displacement weight is one and the velocity weight is $(1+\\lambda)^{-1/2}$. Formula (2.5) identifies these spaces as $L^2$ and $\\mathcal M_\\sigma^{-1}$. Uniqueness follows by applying the isometry to the difference. An arbitrary restricted domain of algebraic commutation would lack this step.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P9-t2-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-P9-t2-2@1",
+      "statement": "The unique solution is $C^1$ in time with values in $L^\\infty$. For $R=\\lVert1/\\rho\\rVert_\\infty$ and $a=\\max(1,2R\\sigma_d\\ell^{\\rm abs}_{d,\\delta})$, the sum of the two time supremum norms is bounded by $2e^{aT}(\\lVert u_0\\rVert_\\infty+\\lVert\\dot u_0\\rVert_\\infty+R\\lVert b\\rVert_{L^1_tL^\\infty_x})$.",
+      "assumptions": [
+        "Take a positive time-independent density with bounded reciprocal. Use the absolute moment on p. 4 and the data of Theorem 2.2.",
+        "For $C^2$ regularity take a continuous load."
+      ],
+      "reasoning": "Divide (2.8) by the density before forming the block evolution. The generator maps $(u,v)$ to $(v,\\rho^{-1}L_{d,\\delta}u)$. Proposition 2.1 bounds its norm by $a$ in the sum norm. Variation of constants with forcing $(0,\\rho^{-1}b)$ gives the estimate and uniqueness.",
+      "locator": "Theorem 2.2, PDF p. 5. Equations (2.8) and (2.11)–(2.14).",
+      "check": "Integration of the velocity gives continuous differentiability of the displacement. A continuous load gives continuous acceleration. For constant density and constant forcing the free translation has velocity $t b/\\rho$ with zero initial data. The revised bound includes exactly this inverse density factor.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P9-t2-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-P9-t2-4@1",
+      "statement": "The unique mild displacement satisfies $\\lVert u\\rVert_{C^1_tL^2_x}\\le2e^{aT}(D+R\\lVert b\\rVert_{L^1_tL^2_x})$. Here $D=\\lVert u_0\\rVert_2+\\lVert\\dot u_0\\rVert_2$ and $a=\\max(1,2R\\sigma_d\\ell^{\\rm abs}_{d,\\delta})$.",
+      "assumptions": [
+        "Use a positive time-independent density with $R=\\lVert1/\\rho\\rVert_\\infty<\\infty$ and the finite absolute radial moment.",
+        "Use the square-integrable initial fields of Theorem 2.4 and $b\\in L^1(0,T;L^2)$."
+      ],
+      "reasoning": "The absolute row and column integrals of the matrix kernel are bounded by $\\sigma_d\\ell^{\\rm abs}_{d,\\delta}$. Schur's bound for the integral term and the same bound for the diagonal term give $\\lVert\\rho^{-1}L_{d,\\delta}\\rVert_{2\\to2}\\le2R\\sigma_d\\ell^{\\rm abs}_{d,\\delta}$. The first-order system therefore has a bounded generator on the product Hilbert space.",
+      "locator": "Theorem 2.4, PDF p. 6. Proposition 2.3, (2.8) and the estimate transferred from (2.12).",
+      "check": "The exponential series bounds the evolution by $e^{at}$. Duhamel's integral multiplies the force norm by $R$ as well. A continuous load gives $C^2$ time regularity by (2.8). This also covers a normalized rigid translation, whose velocity grows as $t/\\rho$ for constant density and unit forcing.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P9-t2-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-P9-t2-6@1",
+      "statement": "The horizon-independent estimate (2.18) holds with a constant depending also on uniform positive lower and finite upper density bounds.",
+      "assumptions": [
+        "Take $0<\\rho_*\\le\\rho(x)\\le\\rho^*<\\infty$ independent of $\\delta$ and time.",
+        "Keep the nonnegative kernel, finite absolute moment, (2.10), $H^1$ displacement, $L^2$ velocity and continuous $L^2$ load. Use the domain of (2.17)."
+      ],
+      "reasoning": "Use $2E=\\int_V\\rho\\lvert u_t\\rvert^2-\\langle L_{d,\\delta}u,u\\rangle$. Symmetry gives $E'=\\langle b,u_t\\rangle$. Nonnegativity of the elastic energy gives $\\lVert u_t\\rVert_2^2\\le2E/\\rho_*$. Young's inequality and Gronwall bound the velocity by the initial energy and squared load integral.",
+      "locator": "Theorem 2.6, PDF pp. 7–8. Equations (2.10), (2.17) and the energy calculation on p. 8.",
+      "check": "The initial kinetic term is at most $\\rho^*\\lVert\\dot u_0\\rVert_2^2/2$. Equation (2.17) and the fixed moment (2.10) bound the initial elastic energy by $C\\lVert u_0\\rVert_{H^1}^2$. Integrating velocity bounds displacement with the same horizon independence. The unbounded density example fails the upper bound.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t1@1",
+      "statement": "The vector field on $X$ is Lipschitz on bounded sets and has at most linear growth. The bounds (11)–(12) use the factor $\\epsilon^{-2-\\max(0,1/2-\\gamma)}$ with explicit dependence on the Hölder norm of $\\omega$.",
+      "assumptions": [
+        "Keep Section 2 with $d=2,3$, $0<\\gamma\\le1$, $0<\\epsilon\\le1$, bounded influence $J$ and the zero extensions.",
+        "For $F_1(r)=f(r^2)$ assume $C_j=\\sup_{\\mathbb R}\\lvert F_1^{(j)}\\rvert<\\infty$ for $j=1,2,3$.",
+        "Use a bounded load in the stated Hölder space."
+      ],
+      "reasoning": "In (75) set $s=\\epsilon\\lvert\\xi\\rvert$. The mean value theorem bounds the force difference with $C_2$. Taking a spatial Hölder difference also differentiates the averaged slope. This costs $C_3$, a bond increment bounded by $s^\\gamma$ times the displacement norm, and one additional factor $s^{-1/2}$. The resulting moments are $\\bar J_1,\\bar J_{1-\\gamma},\\bar J_{3/2-\\gamma}$ in (74). All are finite in the stated dimensions.",
+      "locator": "Theorem 1, PDF p. 6. Equations (70)–(75) and (87)–(88). The derivative bounds are additional hypotheses.",
+      "check": "The powers in (87) are $\\epsilon^{-2}$, $\\epsilon^{-2+\\gamma}$ and $\\epsilon^{-5/2+\\gamma}$. Their maximum is the claimed factor. For growth of a single force, use $F_1'(0)=0$ and the $C_2$ bound directly in both the value and spatial difference. This avoids a quadratic dependence on the state. The example $f(q)=1-e^{-q}$ has all three bounds.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t2@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t2@1",
+      "statement": "For fixed horizon and bounded continuous load the solution of (10) is unique and $C^1$ on $(-T,T)$ with Lipschitz state. The derivative is Lipschitz if the load is Lipschitz in time.",
+      "assumptions": [
+        "Use $x_0\\in X$, continuity of $b$ in $C_0^{0,\\gamma}$ and the bounded profile derivatives in the revised Theorem 1.",
+        "For the derivative estimate impose a finite time Lipschitz constant in the same space."
+      ],
+      "reasoning": "The local contraction gives a solution in both time directions. The linear growth bound and Gronwall keep it in a fixed ball on any interval of length at most $T$. A uniform bound on $F^\\epsilon$ there makes the state Lipschitz, so it extends to any finite interior endpoint. Local uniqueness permits continuation throughout the interval.",
+      "locator": "Theorem 2, PDF pp. 6–7. Equations (8)–(12) and the continuation following Theorem 6.",
+      "check": "Let $M=\\sup\\lVert y'\\rVert_X$ and let $L$ be the spatial Lipschitz constant on the solution ball. Then $\\lVert y'(t)-y'(s)\\rVert_X$ is bounded by $LM\\lvert t-s\\rvert+\\lVert b(t)-b(s)\\rVert$. The last term carries the time modulus of the data. For a square-root load it need only have order $\\lvert t-s\\rvert^{1/2}$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t3@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t3@1",
+      "statement": "For (14)–(15) the piecewise constant fields converge uniformly in time at the grid times in $L^2$ with error at most $C_{\\epsilon,T}(\\Delta t+h^\\gamma/\\epsilon^2)$ at fixed horizon.",
+      "assumptions": [
+        "Keep the $C^2$ time regularity in the Hölder space, exact initial samples and $0<\\epsilon\\le1$.",
+        "Require $C_2=\\sup\\lvert F_1''\\rvert<\\infty$ and the finite moment (35).",
+        "Use exact load samples and the zero exterior extension."
+      ],
+      "reasoning": "Compare with point samples of the exact trajectory. Their cell reconstruction has uniform error $O(h^\\gamma)$. In (34) each bond difference then contributes at most twice this error. The integrated force defect is at most $4\\bar C$ times the error divided by $\\epsilon^2$. The forward velocity quotient and the displacement quotient using the next velocity each have defect $O(\\Delta t)$.",
+      "locator": "Theorem 3, PDF p. 8. Equations (14)–(16), (34)–(35) and (40).",
+      "check": "The same bond estimate gives a maximum-norm force Lipschitz constant $4\\bar C/\\epsilon^2$ for the reconstructed samples. First update the velocity and then the displacement. The sum of grid errors grows by a factor at most $1+C_\\epsilon\\Delta t$ per step plus the defect times $C\\Delta t$. Iteration and the finite volume of $D$ give the stated bound after reconstruction.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t4@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t4@1",
+      "statement": "For (18)–(19) the uniform $L^2$ error at grid times is $O(\\Delta t+h^\\gamma/\\epsilon^2)$ at fixed horizon. For $\\theta=1/2$ and $C^3$ time regularity replace the time term by $\\Delta t^2$.",
+      "assumptions": [
+        "Use the regularity, finite moment and exact initial and load samples of the revised Theorem 3.",
+        "Set $L=\\max(1,6\\bar C/\\epsilon^2)$ with $\\bar C$ from (35).",
+        "Use $0\\le\\theta\\le1$ and $\\theta\\Delta t L\\le1/2$."
+      ],
+      "reasoning": "Let $E_k$ be the sum of the grid maximum errors in displacement and velocity. The force bound $4\\bar C/\\epsilon^2$ from (34) permits the larger constant in (40). The implicit map contracts by at most $q=\\theta\\Delta t L$. For combined defect $d_k$, subtraction bounds $(1-q)E_{k+1}$ by $(1-q+L\\Delta t)E_k+\\Delta t\\,d_k$. Division gives growth at most $1+2L\\Delta t$ and a defect multiplier at most $2\\Delta t$.",
+      "locator": "Theorem 4, PDF p. 9. Equations (18)–(19), (35), (40) and (50)–(53).",
+      "check": "The spatial defect is $O(h^\\gamma/\\epsilon^2)$ at both endpoints. The derivative quadrature on a single step has error $O(\\Delta t)$ after division by the step. At $\\theta=1/2$ the trapezoidal remainder after division is at most $\\Delta t^2\\sup\\lVert y'''\\rVert/12$. Iteration gives both rates. Reconstruction adds $O(h^\\gamma)$, and the finite volume of $D$ gives the $L^2$ bound.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t5@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t5@1",
+      "statement": "In (58) use $\\mathcal E^\\epsilon=\\lVert\\dot{\\hat u}\\rVert_2^2/2+PD^\\epsilon(\\hat u)$ with the bond energy density $\\lvert y-x\\rvert W^\\epsilon$ of p. 3. Then $\\sqrt{\\mathcal E^\\epsilon(t)}-\\sqrt{\\mathcal E^\\epsilon(0)}$ is bounded above by $TC/\\epsilon^{3/2}+\\int_0^T\\lVert\\hat b\\rVert_2\\,ds$.",
+      "assumptions": [
+        "Take unit density, the piecewise constant extension of (56), nonnegative potential and the symmetric weights in (6).",
+        "Assume bounded $F_1'$ and finite $\\bar J_{1/2}$ in (74).",
+        "Use the same bond energy in the force and total energy."
+      ],
+      "reasoning": "In the first variation the bond length cancels the denominator from the strain derivative. Exchanging endpoints gives the factor two in the force on p. 3. The squared velocity term differentiates to $\\langle\\ddot{\\hat u},\\dot{\\hat u}\\rangle$. Substituting (61) cancels the internal work and leaves $\\langle\\hat b+\\sigma,\\dot{\\hat u}\\rangle$.",
+      "locator": "Theorem 5, PDF p. 19. Compare the energy density and force on p. 3 with (4)–(6) on p. 4 and (58)–(61) on pp. 19–20.",
+      "check": "By (75) each force is bounded by $2\\sup\\lvert F_1'\\rvert\\bar J_{1/2}\\epsilon^{-3/2}$. This gives (60) for a constant independent of $h,\\epsilon$. Use $\\lVert\\dot{\\hat u}\\rVert_2\\le\\sqrt{2\\mathcal E^\\epsilon}$ and integrate the derivative of $\\sqrt{\\mathcal E^\\epsilon+\\delta}$ before letting $\\delta$ decrease to zero. A free unit load now gives kinetic energy $t^2/2$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P12-t6@1",
+      "visibility": "public",
+      "reviewId": "assessment-P12-t6@1",
+      "statement": "The local solution of (89) belongs to $C^1(I';X)$ and is Lipschitz on a sufficiently short interval. Its derivative has the time modulus of the load plus a Lipschitz term. In particular a Lipschitz load gives a Lipschitz derivative.",
+      "assumptions": [
+        "Take $x_0\\in X$, bounded continuous $b$ in $C_0^{0,\\gamma}$ and finite bounds (70)–(72) for the profile derivatives.",
+        "Keep the geometry and influence function of Section 2."
+      ],
+      "reasoning": "On a closed state ball of radius $r$ about $x_0$ use the bounds $M,L$ for the vector field and its state Lipschitz constant. Choose $0<T'<T$ with $T'M\\le r$ and $T'L<1$. The integral map in (89) preserves the ball of continuous paths and contracts in the supremum norm. Its fixed point has derivative $F^\\epsilon(y(t),t)$ bounded by $M$.",
+      "locator": "Theorem 6, PDF p. 30. Equation (89), the contraction on pp. 30–31 and bounds (70)–(72).",
+      "check": "For two times the internal term varies by at most $LM\\lvert t-s\\rvert$. The remaining difference is exactly the load increment in the velocity equation. Setting $J=0$ recovers $y_2'=b$ for any interval length, which verifies the need to retain the load modulus.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P18-t2-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P18-t2-1@1",
+      "statement": "For each fixed horizon there is a unique $C^2([0,T];L^2_0(D))$ evolution. Use the vector field $(v,(b(t)-\\nabla P_\\epsilon(u))/\\rho)$, with the gradient of the chosen bond energy.",
+      "assumptions": [
+        "Take $\\rho>0$, the data of (2.7), $b\\in C^1_tL^2_x$, bounded radial $J$ and $g(q)=f(q^2)$ with bounded $g''$. To use the full difference in (1.13), define $P_\\epsilon$ by integrating (1.5) over all centers with zero extension.",
+        "If centers are restricted to $D$, count a crossing bond only once in the variation."
+      ],
+      "reasoning": "For $h=\\epsilon\\lvert\\xi\\rvert$ take the difference of two bond forces. The mean value theorem bounds it by $\\lVert g''\\rVert_\\infty$ times the absolute displacement increment difference divided by $\\epsilon h$, with weight $J$. Translation of zero extensions preserves the full $L^2$ norm. Integration and bond reversal give a Lipschitz bound $4\\lVert g''\\rVert_\\infty\\epsilon^{-2}\\int_{B_1}J/\\lvert\\xi\\rvert\\,d\\xi$.",
+      "locator": "Theorem 2.1, PDF p. 8. Equations (1.5), (1.13), (2.9) and (4.1)–(4.3).",
+      "check": "The moment is finite in two dimensions. The same load cancels in $F(y,t)-F(z,t)$, so equality of states gives zero difference. The bounded linear growth and Lipschitz constant at fixed horizon give a unique first-order solution on the finite interval. Its first component has continuous second derivative by the second equation.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P18-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-P18-t3-2@1",
+      "statement": "The energy inequality (3.7) holds at every time for the weakly continuous velocity representative with the following energy convention. Count both orientations of exterior bonds and use the fracture energy of the zero extension. For the normalization (1.5) take $\\mu=\\pi f'(0)M$ and $G_c=4f_\\infty M$ with $M=\\int_0^1r^2J(r)\\,dr$.",
+      "assumptions": [
+        "Use a bounded Lipschitz body, a nontrivial bounded radial influence and the bounded limit sequence of Theorem 3.1.",
+        "Assume finite initial fracture energy after zero extension.",
+        "Require a convex-concave profile $g(q)=f(q^2)$ on $q\\ge0$ with bounded second derivative.",
+        "Use the dynamics generated by the full bond energy $P_\\epsilon$."
+      ],
+      "reasoning": "Concavity gives $\\lvert g'(q)\\rvert^2\\le4f'(0)g(q)$. Differentiate the energy in a compact smooth direction $\\phi$. Cauchy–Schwarz and the difference quotient bound give $\\lvert P_\\epsilon'(u)[\\phi]\\rvert\\le C\\sqrt{P_\\epsilon(u)}\\lVert\\nabla\\phi\\rVert_2$. Thus velocity pairings are uniformly Lipschitz in time. The common kinetic bound and a countable dense family of tests give a weakly continuous limit at every time. Integration identifies it as the velocity, with initial value $v_0$.",
+      "locator": "Theorem 3.2, PDF p. 13. Equations (2.8), (2.11) and (4.22)–(4.25). For the scalar slice bound see Gobbino and Mora, arXiv:math/0006059, Section 3.",
+      "check": "Apply the one-dimensional lower bound along lines to the zero extensions and use Fatou over directions. The fixed initial field has the matching upper bound by splitting segments at jumps. The angular integrals are $\\int_{S^1}(e\\cdot\\nu)^2\\,de=\\pi$ and $\\int_{S^1}\\lvert e\\cdot\\nu\\rvert\\,de=4$. The second counts crossings and changes the coefficient in (2.8). Weak kinetic lower semicontinuity at each time and strong convergence in the load terms of (2.11) now give the inequality.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P18-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P18-t4-1@1",
+      "statement": "The uniform bound (4.4) holds when the initial energy estimate includes boundary jumps of the zero extension. With $M=\\int_0^1 r^2J(r)\\,dr$ a sufficient initial bound is $\\pi f'(0)M\\lVert\\nabla u_0\\rVert_2^2+4f_\\infty M\\mathcal H^1(S_{\\bar u_0})$, where $\\bar u_0$ denotes the zero extension.",
+      "assumptions": [
+        "Take a bounded Lipschitz body and the bounded finite-energy data of (2.7).",
+        "Use the work identity for the same potential as the force. The upper bound covers both the body integral and the larger integral over all centers."
+      ],
+      "reasoning": "On almost every line, split forward segments of length $h=\\epsilon\\lvert\\xi\\rvert$ into those meeting a jump of $\\bar u_0$ and the rest. The first set has length at most $h$ times the jump count. Saturation bounds its contribution. On the remaining segments use $f(q)\\le f'(0)q$ and Jensen on the derivative. Integrate over base points and directions. The bulk and projected jump factors are $\\pi$ and $4$ respectively.",
+      "locator": "Theorem 4.1, PDF p. 16. Equations (1.5), (2.6) and (4.4)–(4.7).",
+      "check": "The added boundary cost is at most $4f_\\infty M\\mathcal H^1(\\partial D)$, independent of the horizon. A rigid shift can give positive initial bond energy. The work estimate (4.5) bounds the time derivative of mechanical energy by the energy plus $\\lVert b\\rVert_2^2/(2\\rho)$. Gronwall gives (4.4).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P18-t4-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-P18-t4-4@1",
+      "statement": "The pairing in (4.40) tends to $2\\mu\\int_D\\nabla\\phi\\cdot\\nabla u^0\\,dx$ if every interior accumulation point of the failed centers belongs to the closed crack.",
+      "assumptions": [
+        "Keep the energy and displacement bounds, Hypotheses 3.2 and 3.4 and smooth compactly supported tests. Strengthen Hypothesis 3.3 at each time to $D\\cap\\bigcap_{\\delta>0}\\overline{C^0_{\\delta,t}}\\subset S_{u^0(t)}$, with a relatively closed crack of finite length."
+      ],
+      "reasoning": "Every compact set away from the crack then has positive distance from the failed centers for all small $\\delta$. Otherwise a converging sequence in that compact set would give a point in all the closures by nesting. The enlarged sets and horizons shrink too. Thus (4.77) holds locally, and moving differences to the test function in (4.78) identifies the weak limit of the truncated quotients with $e\\cdot\\nabla u^0$.",
+      "locator": "Theorem 4.4, PDF p. 21. Hypotheses 3.2–3.4 and equations (4.76)–(4.78) on p. 27.",
+      "check": "The crack has planar measure zero, so the bounded weighted $L^2$ limit is identified almost everywhere. The supercritical contribution is $O(\\sqrt\\epsilon)$ by (4.51)–(4.52). On the truncated set the coefficient tends to $f'(0)$ in the weighted square norm by (4.76). The second angular moment in (4.49) gives $\\mu$ and the derivative in (4.36) supplies the factor two.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t2-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t2-1@1",
+      "statement": "Let $\\bar u$ be the zero extension and $P_*$ the potential (1.3) integrated over all centers in $\\mathbb R^d$. Then $PD^\\epsilon(u)\\le P_*(u)\\le\\operatorname{LEFM}(\\bar u,\\mathbb R^d)$ at every horizon. The interior comparison follows for zero trace.",
+      "assumptions": [
+        "Assume a bounded Lipschitz body, $d=2,3$, the radial kernel and concave saturating potential of Section 1.",
+        "Require finite Griffith energy of the zero extension for a finite upper bound.",
+        "Count a nonzero trace as a jump to the exterior value."
+      ],
+      "reasoning": "Use (6.115)–(6.120) on the extended field. A projected slice segment that meets a jump costs at most $f_\\infty/h$ per starting point, where $h=\\epsilon\\lvert\\xi\\rvert$. For each jump these points have length at most $h$. On every other segment Jensen bounds the squared slope by its mean squared derivative. Integration gives the slice upper bound with all jumps included.",
+      "locator": "Theorem 2.1, PDF p. 9. Equations (1.2)–(1.5), (5.7)–(5.8) and the slicing argument of Section 6.8.",
+      "check": "Bond energies are nonnegative and vanish between exterior points. Extending the center integral therefore adds exactly the reverse crossing bonds. The fourth angular moment gives (5.7) and $\\int_{S^{d-1}}\\lvert e\\cdot\\nu\\rvert\\,de=2\\omega_{d-1}$ gives (5.8) with the factor $1/\\omega_d$. A translated body now has a positive boundary cost.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t2-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t2-4@1",
+      "statement": "For the force (2.13), set $P_*$ equal to the center integral (1.3) on the entire zero extension. The energy $\\rho\\lVert u_t\\rVert_2^2/2+P_*(u)-\\langle b,u\\rangle$ equals its initial value minus $\\int_0^t\\langle b_\\tau,u\\rangle\\,d\\tau$.",
+      "assumptions": [
+        "Use the fixed-horizon solution, positive constant density, the data (2.8) and $C^1_tL^2_x$ loading.",
+        "Use (1.4) for the bond energy and bounded second derivative of $q\\mapsto f(q^2)$ for differentiation in $L^2$."
+      ],
+      "reasoning": "Vary the zero extension in a direction vanishing outside $D$. The bond length in (1.4) cancels the strain denominator. Exchanging the endpoints turns the two virtual displacement terms into equal integrals. The resulting first variation is exactly (2.13), including bonds across the boundary. Pair (2.12) with velocity to obtain mechanical power $\\langle b,u_t\\rangle$.",
+      "locator": "Theorem 2.4, PDF p. 10. Equations (1.3)–(1.5), (2.12)–(2.13) and the work identity (2.18).",
+      "check": "The derivative of the load potential cancels this power and leaves $-\\langle b_t,u\\rangle$. A crossing pair now occurs twice, including for constant translations. If (1.3) is kept with centers only in $D$, its own first variation instead uses coefficient one on crossings and two on interior pairs.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t4-1@1",
+      "statement": "Write $G_0=\\operatorname{LEFM}(\\bar u_0,\\mathbb R^d)$ for the energy of the zero extension. Set $E_0=G_0+\\rho\\lVert v_0\\rVert_2^2/2$ and $B(t)=(\\sqrt{E_0}+(2\\rho)^{-1/2}\\int_0^t\\lVert b\\rVert_2\\,ds)^2$. Then $\\lvert PZ^\\epsilon(\\bar\\theta,t)\\rvert\\le\\epsilon\\omega_d B(t)/(\\bar\\theta m f(\\bar r^2))$.",
+      "assumptions": [
+        "Use the dynamics (2.12)–(2.13) with both orientations of crossing bonds in its stored energy.",
+        "Take the data (2.8) with finite $G_0$, $m=\\int_{B_1}J>0$, $0<\\bar\\theta\\le1$ and the threshold of Definition 4.1."
+      ],
+      "reasoning": "The work identity and the initial slice bound give mechanical energy at most $B(t)$ by differentiating its square root with a positive regularization. For each supercritical bond $f(\\epsilon\\lvert\\xi\\rvert S^2)\\ge f(\\bar r^2)$. The body part of the potential has prefactor $1/(\\epsilon\\omega_d)$ after rescaling. Thus the $J$-weighted measure of supercritical pairs with centers in $D$ is at most $\\epsilon\\omega_d B(t)/f(\\bar r^2)$.",
+      "locator": "Theorem 4.1, PDF p. 14. Equations (1.2)–(1.5), (4.2)–(4.5) and (6.109)–(6.113).",
+      "check": "Divide by $m$ to obtain the integral of the local fraction. On the process zone the fraction exceeds $\\bar\\theta$, which gives the estimate. For an initial rigid translation the boundary contributes to $G_0$ even when the interior strain and jump measure vanish. The factor $\\omega_d$ comes from the horizon volume.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t5-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t5-1@1",
+      "statement": "Along a subsequence $u^\\epsilon\\to u^0$ in $C([0,T];L^2_0)$ with $u^0(0)=u_0$. The limiting velocity has a weakly continuous $L^2$ representative with value $v_0$ at zero. In particular the right difference quotient at zero converges weakly to $v_0$.",
+      "assumptions": [
+        "Keep Hypothesis 5.1, common data and the bounded body.",
+        "For the force (2.13) count both orientations in $P_*$, the potential on the zero extension.",
+        "Assume finite extended initial fracture energy, a nontrivial bounded radial kernel, the concavity in (1.6) and bounded second derivative of $g(q)=f(q^2)$."
+      ],
+      "reasoning": "The corrected work and initial estimates uniformly bound $P_*$ and kinetic energy. Apply the spatial compactness argument (6.27)–(6.30) and time equicontinuity. For general horizons use an integer multiple $m\\epsilon\\in[\\delta/2,\\delta]$ in (6.26). Splitting increments into $m$ steps, Cauchy–Schwarz and subadditivity of $f$ give $P_*^{m\\epsilon}\\le P_*^\\epsilon$. The projected increment bound then controls the Fourier tail above $2/\\delta$ by $C\\delta$. The symbol $\\int J(1-\\cos(\\xi\\cdot p))e\\otimes e\\,d\\xi$ is uniformly positive for $\\lvert p\\rvert\\ge1$ by continuity, radiality and its positive limit at infinity.",
+      "locator": "Theorem 5.1, PDF p. 16. Equations (2.12)–(2.13), (6.19) and (6.26)–(6.30). The acceleration estimate supplies the extra time information.",
+      "check": "For any smooth interior test $\\phi$, $\\lvert g'(q)\\rvert^2\\le4f'(0)g(q)$ gives $\\lvert P_*'(u)[\\phi]\\rvert\\le C\\sqrt{P_*(u)}\\lVert\\nabla\\phi\\rVert_2$ by Cauchy–Schwarz. The equation makes the tested velocities equi-Lipschitz. Extract on a countable dense set and extend by the kinetic bound. Integrating identifies the weakly continuous limit with the distributional velocity, including the prescribed initial trace.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t5-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t5-3@1",
+      "statement": "Use the Griffith energy of the zero extension in (5.11), including jumps across the boundary. With both orientations in the approximating bond energy, the inequality holds for almost every time. With the weakly continuous velocity from the revised Theorem 5.1 it holds at every time.",
+      "assumptions": [
+        "Keep the convergence and data of Theorem 5.1 with finite extended initial fracture energy.",
+        "Use the all-center potential $P_*$ for (2.13), a radial kernel and an increasing convex-concave profile $q\\mapsto f(q^2)$ on $q\\ge0$ with bounded second derivative."
+      ],
+      "reasoning": "Multiply the corrected work identity by a nonnegative smooth time weight and integrate. The weighted kinetic norm is weakly lower semicontinuous after multiplication of velocity by the square root of the weight. Use the slice lower bound for the extended potential at each time and Fatou for its weighted integral. The fixed initial field has the matching slice upper bound. The load terms converge by strong displacement convergence.",
+      "locator": "Theorem 5.3, PDF p. 18. Equations (2.18), (5.11) and (6.41)–(6.43), with slicing on the zero extension.",
+      "check": "Localization gives (5.11) almost everywhere with the stated energy. At a fixed time the acceleration estimate of the revised Theorem 5.1 also gives weak convergence of velocities. Apply the kinetic lower bound at that time together with the static potential lower bound directly to the work identity. Neither argument interchanges a lower limit with a time integral.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t5-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t5-4@1",
+      "statement": "With the normalization (1.2)–(1.5) and the moduli (5.7), the interior equation is $\\rho u^0_{tt}=\\operatorname{div}\\sigma_*+b$ with $\\sigma_*=2\\lambda I\\operatorname{tr}(Eu^0)+4\\mu Eu^0$. It holds in distributions on $(0,T)\\times D'$.",
+      "assumptions": [
+        "Keep the convergent trajectories and uniform energy bounds, the open subcritical region in (5.12) and compactly supported interior tests.",
+        "Use the force (2.13) and both orientations of crossing bonds for the energy balance."
+      ],
+      "reasoning": "The limiting stored density in (5.6) is $Q(E)=2\\mu E:E+\\lambda(\\operatorname{tr}E)^2$. Its derivative is $DQ(E)[H]=4\\mu E:H+2\\lambda\\operatorname{tr}(E)\\operatorname{tr}(H)$. The corrected pairing of Theorem 6.7 gives precisely this expression against the symmetric test gradient. The uniform estimate (6.56) permits time integration in (6.54).",
+      "locator": "Theorem 5.4, PDF p. 18. Equations (5.6)–(5.7), (6.51), (6.54)–(6.58) and (6.104).",
+      "check": "For $H=E$, the stress work equals $2Q(E)$ as required for a quadratic energy. The trial fields vanish near the body boundary, so exterior bond counting cannot remove the factor two. The remaining inertial and load pairings have their original coefficients.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t6-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t6-1@1",
+      "statement": "System (6.1) has a unique $C^1$ state on $[0,T]$ for each fixed $\\epsilon>0$. Replace the Lipschitz bound (6.3) by $1+C/(\\rho\\epsilon^2)$ when the acceleration is divided by the constant density $\\rho>0$. Set $\\rho=1$ in the printed system.",
+      "assumptions": [
+        "Use the stated $L^2_0$ data, continuous $L^2_0$ load and zero exterior displacements.",
+        "Take $d=2,3$, bounded nonnegative $J$ and $g(q)=f(q^2)$ with bounded second derivative."
+      ],
+      "reasoning": "Set $h=\\epsilon\\lvert\\xi\\rvert$, $e=\\xi/\\lvert\\xi\\rvert$ and $q=(u(x+\\epsilon\\xi)-u(x))\\cdot e/\\sqrt h$. The force in (2.13) uses $2Jg'(q)/(\\epsilon\\omega_d\\sqrt h)$ up to sign and direction. Differencing $g'$ gives another factor $1/\\sqrt h$. The translation difference has operator norm at most two on the zero extensions.",
+      "locator": "Theorem 6.1, PDF p. 19. Equations (1.5), (2.13) and (6.1)–(6.3).",
+      "check": "Write $M=\\int_{B_1}J(\\lvert\\xi\\rvert)/\\lvert\\xi\\rvert\\,d\\xi$, finite in both dimensions. Minkowski gives $C=4\\lVert g''\\rVert_\\infty M/\\omega_d$. The first component of the vector field has Lipschitz constant one. The global bound gives existence and uniqueness by the Banach space ODE theorem. Linearization on wavelengths comparable to $\\epsilon$ has the same inverse square scaling.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t6-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t6-5@1",
+      "statement": "For the center integral (1.3), $PD^\\epsilon(u)\\to(G_D+G_*)/2$. Write $G_D=\\operatorname{LEFM}(u,D)$ and $G_*=\\operatorname{LEFM}(\\bar u,\\mathbb R^d)$ for the zero extension $\\bar u$. The difference from $G_D$ is half the Griffith cost of the nonzero boundary trace.",
+      "assumptions": [
+        "Take a bounded convex open body and a bounded $SBD$ field of finite extended Griffith energy.",
+        "Use the radial kernel, increasing concave $f$ and saturation in (1.5)–(1.6)."
+      ],
+      "reasoning": "Let $P_i$ count only bonds with both endpoints inside and $P_*$ integrate over all centers on the zero extension. Reversal gives $2PD^\\epsilon=P_i+P_*$. On almost every longitudinal slice, the interior is an interval. Away from jumps the difference quotient converges almost everywhere to the derivative. Fatou gives the elastic lower bound. Each jump has a disjoint interval of starting points of length $h=\\epsilon\\lvert\\xi\\rvert$ for small $h$. The two traces differ, so the integral there tends to $f_\\infty$ by saturation.",
+      "locator": "Theorem 6.5, PDF p. 24. Equations (6.32), (6.115)–(6.123) and (6.149), with moduli (5.7)–(5.8).",
+      "check": "The revised slice bound in Theorem 6.9 supplies the upper bound and an integrable majorant. Integrate with weight $\\lvert\\xi\\rvert J(\\lvert\\xi\\rvert)/\\omega_d$ to obtain $P_i\\to G_D$ and $P_*\\to G_*$. The extended slices count endpoint jumps. Thus a constant translation costs $G_c\\mathcal H^{d-1}(\\partial D)/2$, and the printed limit holds for zero trace.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t6-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t6-7@1",
+      "statement": "The pairing on the left of (6.55) tends to $2\\int_{D'}\\mathbb C Eu^0:E\\phi\\,dx$ with the tensor and moduli in (5.7) and (6.55).",
+      "assumptions": [
+        "Keep strong displacement convergence, the uniform energy bound and the subcritical region of Theorem 5.4.",
+        "Use smooth tests compactly supported in $D'$ and the normalization (1.2)–(1.5)."
+      ],
+      "reasoning": "Write $S$ for the projected difference quotient over $h=\\epsilon\\lvert\\xi\\rvert$. On the subcritical range $f(hS^2)/h\\ge cS^2$. Hence $S$ is bounded locally in $L^2$ with weight $\\lvert\\xi\\rvert J/\\omega_d$. Moving differences to smooth tests identifies its weak limit as $e\\cdot Eu^0e$. Since $hS^2\\to0$ in weighted measure, bounded $f'(hS^2)$ times the test quotient converges strongly to $f'(0)e\\cdot E\\phi e$ in this space.",
+      "locator": "Theorem 6.7, PDF p. 28. Equations (6.51), (6.55) and (6.61)–(6.64).",
+      "check": "Equation (6.51) pairs $S$ with twice that multiplier. The mixed fourth angular moment divided by $\\omega_d$ is $1/(d+2)$. Multiplying by $f'(0)\\int_0^1r^dJ(r)\\,dr$ gives (5.7) before the factor two. This agrees with the derivative of the quadratic density in (5.6).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t6-9@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t6-9@1",
+      "statement": "If the slice is an interval $I$, restrict (6.119) to $[t,t+h]\\subset I$ for the bound by $F_0(v,I)$. For unrestricted forward increments use $F_h(\\bar v,\\mathbb R)\\le F_0(\\bar v,\\mathbb R)$ on the zero extension. This also bounds the integral with centers in $I$.",
+      "assumptions": [
+        "Take a longitudinal $SBV$ slice $v$ on a bounded interval and $h>0$.",
+        "For the extended bound include both endpoint jumps when the corresponding traces are nonzero. Use (6.122)."
+      ],
+      "reasoning": "For a finite right side the slice has finitely many jumps and its derivative is square integrable. The set of admitted starting points that see a jump has length at most $h$ times the jump count. Its energy costs at most $f_\\infty$ per jump. On every other segment the squared quotient is at most the average of $\\lvert v'\\rvert^2$. Integrate the averages by Fubini and multiply by $f'(0)$.",
+      "locator": "Theorem 6.9, PDF p. 38. Equations (6.119)–(6.125).",
+      "check": "For $v=1$ on $(0,1)$ and $0<h<1$, interior segments give zero. The extended integral is $2f(1/h)\\le2f_\\infty$ and the center integral is $f(1/h)$. This accounts for both possible orientations of a boundary crossing.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P19-t7-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P19-t7-1@1",
+      "statement": "On bounded fields with the $L^2$ topology, the Gamma limit of (1.3) is $(\\operatorname{LEFM}(u,D)+\\operatorname{LEFM}(\\bar u,\\mathbb R^d))/2$ on $SBD$, with value $+\\infty$ elsewhere. Here $\\bar u$ is the zero extension. The all-center potential has the full extended energy as its limit.",
+      "assumptions": [
+        "Take a bounded convex open body in dimension two or three.",
+        "Use a bounded nonnegative radial kernel with positive radial moment and the increasing saturating potential (1.6).",
+        "Assume $q\\mapsto f(q^2)$ is convex then concave for $q\\ge0$. Only the limit needs a prescribed amplitude bound."
+      ],
+      "reasoning": "Use the bond identity $2PD^\\epsilon=P_i+P_*$ from the revised Theorem 6.5. Along a subsequence attaining the lower limit take summable squared displacement errors. Fubini gives longitudinal $L^2$ convergence on almost every slice. Clip each scalar projection to $[-M,M]$ with $M>\\lVert u\\rVert_\\infty$. This preserves the limit and cannot increase absolute increments. For each finite slice lower limit take a subsequence attaining it. Apply the one-dimensional lower bound on a larger interval to the extensions. For $P_i$ use grid cells compactly inside the slice, then exhaust the interval. For small steps their forward bonds lie inside.",
+      "locator": "Theorem 7.1, PDF p. 43. Equations (6.135)–(6.149), Theorems 6.8 and 6.11, and Gobbino and Mora, arXiv:math/0006059, Section 3, Lemma 3.5.",
+      "check": "Fatou gives the sum of the two slice lower bounds. For a finite integral the slices are $SBV$ with integrable variation, since $\\lvert Dv\\rvert(I)\\le\\sqrt{\\lvert I\\rvert}\\lVert v'\\rVert_2+2M\\#J_v$. Almost every rotation puts the finitely many directions of Theorem 6.8 in this full-measure set. Thus the limit is $SBD$ and (6.149) gives both Griffith terms. The fixed field in the revised Theorem 6.5 attains the bound whenever finite.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-P20-t1@1",
+      "visibility": "public",
+      "reviewId": "assessment-P20-t1@1",
+      "statement": "The unique state $y$ is $C^1$ and Lipschitz in time on $I_0$. Its derivative is Lipschitz in time if and only if the load is Lipschitz in the spatial Hölder norm.",
+      "assumptions": [
+        "Use the potentials and boundary weight of Proposition 1 at fixed horizon.",
+        "Take the given initial state in $X$ and bounded continuous $b:I_0\\to C_0^{0,\\gamma}(D;\\mathbb R^d)$."
+      ],
+      "reasoning": "Write $y'=A(y)+(0,b(t))$. Equation (21) makes $A$ locally Lipschitz. Local existence and uniqueness follow in $X$. Linear growth in (22) and Gronwall bound the state in both time directions on the finite interval. The derivative is then bounded by some $M$, so continuation gives the full interval and $y$ is $M$-Lipschitz.",
+      "locator": "Theorem 1, PDF pp. 7–8. Proposition 1 and equations (18)–(24).",
+      "check": "Let $L$ be the Lipschitz constant of $A$ on a ball containing the solution. Then $\\lVert y'(t)-y'(s)\\rVert$ is at most $LM\\lvert t-s\\rvert+\\lVert b(t)-b(s)\\rVert$. Conversely $(0,b)=y'-A(y)$ is Lipschitz whenever $y'$ is. The load $\\sqrt{\\lvert t\\rvert}\\phi$ retains only its half-Hölder time regularity near zero.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-I4-t1@1",
+      "visibility": "public",
+      "reviewId": "assessment-I4-t1@1",
+      "statement": "The single measurement determines $q$. In both cases of Section 4 use $q=-(-\\Delta)^su/u$ almost everywhere on $\\{u\\ne0\\}$. For continuous potentials extend these values by continuity.",
+      "assumptions": [
+        "Use the hypotheses of Theorem 1 with a nonempty open measurement set $W_2$ and the exterior fractional Laplacian definition of $\\Lambda_q$.",
+        "Keep the nonzero input, the separation of $W_1$ and the exclusion of zero Dirichlet eigenvalues."
+      ],
+      "reasoning": "Choose an open ball $W$ with closure inside $W_2$. Subtract $(-\\Delta)^sf$ from the measurement on $W$. The result is $(-\\Delta)^sv$ there for $v=u-f\\in\\widetilde H^s(\\Omega)$. The regularization of Theorem 2 on that space recovers $v$, hence $u$. Equation (1) gives $(-\\Delta)^su=-qu$ in $\\Omega$.",
+      "locator": "Theorem 1, PDF p. 4. Equation (1), Theorem 3, Lemmas 2.1–2.2 and Steps 2a–2b on PDF pp. 13–14.",
+      "check": "For bounded $q$ and $s\\ge1/4$, Theorem 3 makes the nodal set null. For continuous $q$, vanishing almost everywhere on any interior ball would also annihilate the fractional Laplacian there. Strong uniqueness would give $u=0$ globally, contradicting the input. Thus the quotient determines the continuous representative on a dense set. The sign agrees with step (4) on PDF p. 5 and returns $1$ when $q=1$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-I4-t2@1",
+      "visibility": "public",
+      "reviewId": "assessment-I4-t2@1",
+      "statement": "For a target supported in $\\overline\\Omega$, minimize over $V=\\{w\\in H^s(\\mathbb R^n):\\operatorname{supp}w\\subset\\overline\\Omega\\}$. Alternatively keep the printed minimization space and require $v\\in\\widetilde H^s(\\Omega)$. In either case the minimizers are unique and converge strongly to $v$ in $H^s$.",
+      "assumptions": [
+        "Let $\\Omega$ be bounded and open, $0<s<1$ and $W$ nonempty and open with $\\overline W\\cap\\overline\\Omega=\\varnothing$.",
+        "Use exact data $h=Lv$ for $Lw=(-\\Delta)^sw\\vert_W$ and $\\alpha>0$."
+      ],
+      "reasoning": "Both spaces are closed in $H^s$. The observation map is bounded into $H^{-s}(W)$ and injective on either space. Indeed a null vector and its fractional Laplacian vanish on $W$, so strong uniqueness applies. The penalty gives coercivity and strict convexity. Comparing the minimizer $v_\\alpha$ with the admissible target gives $\\lVert Lv_\\alpha-h\\rVert^2+\\alpha\\lVert v_\\alpha\\rVert^2\\le\\alpha\\lVert v\\rVert^2$.",
+      "locator": "Theorem 2, PDF p. 4. Section 3.2 and the strong uniqueness argument in Lemma 2.2.",
+      "check": "Every weak cluster point solves the exact equation and equals $v$. Weak lower semicontinuity and the upper norm bound give convergence of norms, hence strong convergence. On a punctured interval a supported smooth target with nonzero value at the puncture is admissible in $V$ even for $s>1/2$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-L12-t3-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-L12-t3-1@1",
+      "statement": "With $\\rho=\\rho_T^1$, the coercivity bound is $(N-1)(1+(N-2)c_{\\mathcal H})/N^2$. One can take $c_{\\mathcal H}>0$ if the normalized directions $rg/\\lVert rg\\rVert_{L^2(\\rho)}$ have compact closure in $L^2(\\rho)$. On the full weighted space the best cross term constant is zero.",
+      "assumptions": [
+        "Use the stated exchangeable Gaussian observation with fixed $d,\\lambda>0$ and $N>1$.",
+        "Consider laws with $rg\\in L^2(\\rho)$ and omit zero directions when normalizing.",
+        "Use the actual distance distribution of a Gaussian difference with covariance $2\\lambda I_d$."
+      ],
+      "reasoning": "For distinct neighbors the differences $U,V$ from the same agent have cross covariance $\\lambda I_d$. After standardization the componentwise correlation is $1/2$. Expand $F(U)=g(\\lvert U\\rvert)U$ in orthonormal Gaussian Hermite polynomials with vector coefficients $a_\\alpha$. The Gaussian generating function gives $\\mathbb E[F(U)\\cdot F(V)]=\\sum_\\alpha 2^{-\\lvert\\alpha\\rvert}\\lvert a_\\alpha\\rvert^2$. This continuous quadratic form is positive for every unit direction, so compactness gives a positive minimum.",
+      "locator": "Theorem 3.1, PDF pp. 4–5. Definition 3.1, equation (6) and the cross expectation in Lemma 3.2.",
+      "check": "Expansion of (6) gives $N-1$ diagonal terms and $(N-1)(N-2)$ ordered cross terms per agent. For $N=2$ only the diagonal remains. On the full space choose orthonormal radial directions supported on $1<r<2$. Their vector images are orthonormal, so each fixed coefficient tends to zero. The remaining high degrees have uniformly vanishing weights. Scaling the laws toward zero preserves these ratios and explains why ordinary compactness fails.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-L12-t3-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-L12-t3-3@1",
+      "statement": "For bounded least squares fits with noiseless velocities, the expected error $\\mathbb E\\lVert r(\\widehat\\phi-\\phi)\\rVert_{L^2(\\rho_T^L)}$ is at most $C c^{-1/2}(\\log M/M)^{s/(2s+1)}$. Use $n=\\lceil(M/\\log M)^{1/(2s+1)}\\rceil$ and $M\\ge3$.",
+      "assumptions": [
+        "Use independent identically distributed trajectories and the true law in $\\mathcal K_{R,S}$.",
+        "Fit over compact subsets of spaces of dimension at most $c_0n$ with a common supremum bound $B$, support in $[0,R]$ and pointwise defined measurable laws.",
+        "Require a uniform approximation error at most $c_1n^{-s}$ within these sets and coercivity (6) with constant $c>0$ on all differences from $\\phi$. Take a measurable minimizer."
+      ],
+      "reasoning": "Each trajectory loss is in $[0,K]$ for $K=R^2(B+S)^2$. It is uniformly Lipschitz in the supremum norm and its variance is at most $K$ times its mean. A supremum norm net of radius $1/M$ has at most $(1+2BM)^{c_0n}$ points. Bernstein and a union bound give population loss at most twice empirical loss plus $C(n\\log M+t)/M$ simultaneously, with probability at least $1-e^{-t}$. The Lipschitz bound absorbs the net error.",
+      "locator": "Theorem 3.3, PDF p. 5. Equations (3), (5)–(7) and Definition 3.1.",
+      "check": "The approximant has empirical loss at most $R^2c_1^2n^{-2s}$ on every sample. Minimality and integration of the tail bound give expected population loss at most $C(n^{-2s}+n\\log M/M)$. Apply coercivity to the fitted difference, then Jensen and the stated choice of $n$. The constant can depend on the common bound. Only the $M$ trajectories enter the independence argument.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t2-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t2-5@1",
+      "statement": "For $w=\\operatorname{TVF}_\\lambda(u)$ the residual satisfies $2\\lambda(u-w)\\in\\partial_{L^2}\\operatorname{TV}(w)$. On open sets where $w$ is smooth and $\\nabla w\\ne0$, this gives $u-w=-\\operatorname{div}(\\nabla w/\\lvert\\nabla w\\rvert)/(2\\lambda)$.",
+      "assumptions": [
+        "Use $u\\in L^2$ on a bounded Lipschitz image domain, $\\lambda>0$ and the unconstrained functional (2.2).",
+        "Take total variation on $BV\\cap L^2$ with value $+\\infty$ outside that space."
+      ],
+      "reasoning": "The derivative of the fidelity term at $w$ is $2\\lambda(w-u)$. The convex minimum condition gives the subgradient inclusion. In the indicated smooth region take compactly supported variations. Integrating the first variation of total variation by parts gives the negative divergence there.",
+      "locator": "Theorem 2.5, PDF p. 9. Equation (2.2) and the curvature definition in Section 2.",
+      "check": "For a constant input $w=u$ gives zero energy and the zero subgradient works. No normalized gradient is required on a facet. Constant variations also give $\\int(u-w)=0$, which checks the boundary convention in (2.2).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t3-2@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t3-2@1",
+      "statement": "Use $DV=\\sum_\\alpha a_\\alpha V_B(\\alpha)g_\\alpha/s_\\alpha$ with $s_\\alpha=\\lVert g_\\alpha\\rVert^2$. Write $b_\\alpha=\\lvert u_B(\\alpha)\\rvert^2$. The oracle has $a_\\alpha=b_\\alpha/(b_\\alpha+\\sigma^2s_\\alpha)$ and risk $\\sum_\\alpha b_\\alpha\\sigma^2/(b_\\alpha+\\sigma^2s_\\alpha)$.",
+      "assumptions": [
+        "Use a finite orthogonal basis, inner products as in (3.3), centered noise with covariance $\\sigma^2 I$ and $\\sigma>0$.",
+        "Minimize over deterministic diagonal linear filters for each fixed clean image."
+      ],
+      "reasoning": "Orthogonal synthesis requires the divisor $s_\\alpha$. The risk per coordinate is $[(1-a_\\alpha)^2b_\\alpha+a_\\alpha^2\\sigma^2s_\\alpha]/s_\\alpha$. Its second derivative is positive. Setting the first derivative to zero and substituting the optimizer gives the two expressions.",
+      "locator": "Theorem 3.2, PDF pp. 15–16. Equations (3.3)–(3.7).",
+      "check": "Rescaling a basis vector multiplies both $s_\\alpha$ and $b_\\alpha$ by the same factor, leaving risk and prediction unchanged. For $g=2$, $u=1$ and $\\sigma=1$ the estimate is $V/2$ and the risk is $1/2$. Data-dependent multipliers require a separate analysis.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t3-3@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t3-3@1",
+      "statement": "Write $v_\\alpha=v_{B,W}(\\alpha)$ for the observed coefficients. Then $v(i)-\\operatorname{EWF}_\\mu(v)(i)=\\sum_\\alpha b_\\alpha g_\\alpha(i)$. Set $b_\\alpha=v_\\alpha$ for $\\lvert v_\\alpha\\rvert\\le\\mu$ and $b_\\alpha=\\mu^2v_\\alpha/\\lvert v_\\alpha\\rvert^2$ otherwise.",
+      "assumptions": [
+        "Use the real orthonormal transform of the observed window $W(i)$ and $\\mu>0$. Set the filtered coefficient to zero when the observed coefficient is zero."
+      ],
+      "reasoning": "Subtract the multiplier output from the observed coefficient. The gain is zero below or at the threshold. Above it the gain is $1-\\mu^2/\\lvert v_\\alpha\\rvert^2$. Synthesis at the center gives the residual of that same observed window.",
+      "locator": "Theorem 3.3, PDF p. 17. Equations (3.1)–(3.3) and the empirical multiplier in Section 3.1.",
+      "check": "Both expressions agree at equality. A single observed coefficient of two with $\\mu=1$ gives output $3/2$ and residual $1/2$. A clean-image error would also contain $u(i)-v(i)$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t3-4@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t3-4@1",
+      "statement": "For the strict retention rule, $u-\\operatorname{HWT}_\\mu(u)=\\sum_{\\lvert u_B(\\alpha)\\rvert\\le\\mu}u_B(\\alpha)g_\\alpha$.",
+      "assumptions": [
+        "Take a grid image, an orthonormal wavelet basis and $\\mu\\ge0$. Keep a coefficient only when its absolute value is strictly greater than $\\mu$."
+      ],
+      "reasoning": "The gain is the indicator of the open retention set. Subtracting this gain from one gives the indicator of its closed complement. Apply the inverse transform to the removed coefficients.",
+      "locator": "Theorem 3.4, PDF p. 18. Hard rule at the end of PDF p. 17.",
+      "check": "For $u=\\mu g_\\alpha$ the hard output is zero and the residual is the whole image. A coefficient just above the threshold is retained in full.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t3-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t3-5@1",
+      "statement": "Let $a_\\alpha=u_B(\\alpha)$. The residual $u-\\operatorname{SWT}_\\mu(u)$ equals $\\sum_\\alpha r_\\alpha g_\\alpha$ with $r_\\alpha=\\operatorname{sgn}(a_\\alpha)\\min\\{\\lvert a_\\alpha\\rvert,\\mu\\}$.",
+      "assumptions": [
+        "Take a real grid image and an orthonormal wavelet basis. Use threshold $\\mu\\ge0$ and $\\operatorname{sgn}(0)=0$."
+      ],
+      "reasoning": "The filtered coefficient is $\\operatorname{sgn}(a)(\\lvert a\\rvert-\\mu)_+$. Subtract it from $a$. The result equals the full coefficient for $\\lvert a\\rvert\\le\\mu$ and the signed threshold for larger magnitudes.",
+      "locator": "Theorem 3.5, PDF p. 18. Soft rule above Theorem 3.5.",
+      "check": "At $a=-\\mu$ and $a=\\mu$ the residuals are $-\\mu$ and $\\mu$, respectively. Each belongs to exactly one branch and both one-sided limits agree.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t3-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t3-6@1",
+      "statement": "For independent Gaussian pixel noise, (3.8) holds for hard and soft thresholding with $t=\\sqrt{2\\log m}$ and $\\mu=\\sigma t$. The normalized minimax limit in (3.9) is one for diagonal rules allowed to depend on the observations.",
+      "assumptions": [
+        "Take $m\\ge4$, an orthonormal basis and noise $N(0,\\sigma^2 I)$ with $\\sigma>0$.",
+        "Use $r_p=\\sum_\\alpha\\min(\\lvert u_B(\\alpha)\\rvert^2,\\sigma^2)$. The competing rules use no clean coefficients."
+      ],
+      "reasoning": "Scale by $\\sigma$ and take a true coefficient $a\\ge0$. For $Z$ standard normal put $G(a)=\\mathbb E[Z^2\\mathbf{1}_{\\{\\lvert Z+a\\rvert>t\\}}]$. Gaussian tails give $G(0)\\le(1+t^2)/m$. With normal density $\\varphi$, $q(x)=x^2\\varphi(x)$ has $\\sup\\lvert q'\\rvert\\le1$, so $G'(a)=q(t-a)-q(t+a)\\le2a$. Hard risk is $G(a)+a^2\\Pr(\\lvert Z+a\\rvert\\le t)$. For $a\\le1$ it is at most $G(0)+2a^2$. For $1\\le a\\le t$ it is at most $1+t^2$. For $a=t+d$, $d>0$, the discard term is at most $(t+d)^2e^{-d^2/2}/2\\le(t^2+1)/\\sqrt e\\le t^2$. Soft risk starts below $G(0)$, has derivative $2a\\Pr(\\lvert Z+a\\rvert\\le t)$ and tends to $1+t^2$. Summing proves (3.8).",
+      "locator": "Theorem 3.6, PDF p. 18. Equations (3.8)–(3.9), with an explicit Gaussian sequence argument.",
+      "check": "For the lower bound take independent coefficients equal to $A=(1-\\delta)t$ with probability $p=\\log(m)/m$ and zero otherwise, $0<\\delta<1$. Under a signal the posterior log odds $\\log(p/(1-p))+A^2/2+AZ$ tend to $-\\infty$ in probability. The posterior signal probability $\\pi$ therefore tends to zero there. Bayes risk is $mpA^2\\mathbb E[1-\\pi\\mid\\text{signal}]$ by conditional variance. Divide by the expected oracle denominator $1+mp$ for large $m$, then by $t^2$ and send $\\delta$ to zero. This lower bound and (3.8) give (3.9).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t5-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t5-5@1",
+      "statement": "One sufficient schedule in (5.2) is $h_n=1/(1+\\lfloor\\log_2 n\\rfloor)$. Then $\\lVert r_n-r\\rVert_{\\infty,J}=O(1/\\log n)$ almost surely. Any positive $\\psi_n=o(\\log n)$ gives the stated normalized limit.",
+      "assumptions": [
+        "Assume strict stationarity, summable mixing coefficients as in Definition 5.4 and $\\mathbb E\\lvert\\phi(Y)\\rvert^s<\\infty$ for some $s>1$.",
+        "Use a bounded Lipschitz probability kernel with finite first absolute moment.",
+        "Take $f_X$ and $rf_X$ bounded and Lipschitz, with $\\inf_J f_X>0$ on compact $J\\subset\\mathbb R^p$."
+      ],
+      "reasoning": "On $N=2^k\\le n<2N$ the bandwidth $h$ is constant. Truncate responses at magnitude $N^{1/4}$. For the unscaled kernel summands in either estimate, summable mixing bounds the variance of each block of length $l$ by $ClN^{1/2}$. Decompose prefixes into dyadic blocks and use Cauchy–Schwarz over levels. The expected squared maximum of centered prefix sums is at most $C(k+1)^2N^{3/2}$. A mesh of spacing $h^{p+2}$ has polynomially many points in $k$. Chebyshev at $Nh^{p+1}$ and a union bound give summable probabilities over $k$.",
+      "locator": "Theorem 5.5, PDF p. 25. Equations (5.1)–(5.2), Definition 5.4 and Appendix H1–H8. The schedule is sufficient and need not be optimal.",
+      "check": "The expected discarded absolute sum through $2N$ is $O(N^{1-(s-1)/4})$, also summable after division by $Nh^{p+1}$ over dyadic $N$. Borel–Cantelli gives uniform grid errors $O(h)$ after normalization. Kernel Lipschitz continuity and the almost surely bounded sample averages of $\\lvert\\phi(Y)\\rvert$ extend this to $J$ by ergodicity. Both convolution biases are $O(h)$, so the denominator stays positive and the ratio has the same rate. A fixed bandwidth can retain bias.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t5-6@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t5-6@1",
+      "statement": "For $X=V(\\widetilde N_i)$, $\\mathbb E[V(i)\\mid X]=\\mathbb E[U(i)\\mid X]$ almost surely. This common conditional mean uniquely minimizes square loss up to null sets, both conditionally and among square-integrable predictors based on $X$.",
+      "assumptions": [
+        "Use $V=U+N_1+g(U)N_2$ with the center excluded from the patch.",
+        "Assume square-integrable terms and centered noises independent across pixels, independent of one another and jointly independent of the clean field."
+      ],
+      "reasoning": "Condition first on the entire clean field and both noise fields away from $i$. The patch and the multiplier $g(U(i))$ are then known. Both center noises have conditional mean zero. Conditioning again on $X$ gives the identity.",
+      "locator": "Theorem 5.6, PDF p. 25. Equations (5.3)–(5.4) and the definition of the punctured patch on PDF p. 24.",
+      "check": "Write $m=\\mathbb E[U(i)\\mid X]$. The conditional risk of $a(X)$ equals $\\operatorname{Var}(U(i)\\mid X)+(m-a(X))^2$. Minimization and integration give both assertions. This argument specifies values only for almost every observed patch.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G1-t5-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-G1-t5-7@1",
+      "statement": "The optimal affine predictor is $\\widehat Y=\\mathbb E Y+b(X-\\mathbb E X)$ with $b=\\operatorname{Cov}(X,Y)/\\operatorname{Var}(X)$. If $X$ is constant almost surely, the optimal fitted value is $\\mathbb E Y$.",
+      "assumptions": [
+        "Take real $X,Y$ with finite second moments. Use the quotient only when $\\operatorname{Var}(X)>0$."
+      ],
+      "reasoning": "For fixed slope $b$, the intercept equation gives $a=\\mathbb E Y-b\\mathbb E X$. The remaining risk is $\\operatorname{Var}(Y)-2b\\operatorname{Cov}(X,Y)+b^2\\operatorname{Var}(X)$. Completing the square gives the slope. When the variance vanishes, all attainable predictions are constant.",
+      "locator": "Theorem 5.7, PDF p. 28. Normal equations for the mean squared error.",
+      "check": "The residual has zero mean and zero covariance with $X$. For $Y=X+1$ this gives exact recovery. The application $X=Y+N$ with centered independent noise has equal means, so its centering is unchanged.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G2-t5-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-G2-t5-1@1",
+      "statement": "Let $D=\\operatorname{div}_{wd}$, $G=-D^*(Dp-2\\lambda f)$ and $s_i=\\lVert G_{i,\\cdot}\\rVert_2$. Update each row by $p_i^+=(p_i+\\tau G_i)/(1+\\tau s_i)$. Then $f-Dp/(2\\lambda)$ converges to the unique discrete isotropic ROF minimizer.",
+      "assumptions": [
+        "Use a finite graph, symmetric nonnegative fixed weights, $\\lambda>0$, $p^0=0$ and $0<\\tau$ with $\\tau\\lVert D\\rVert^2\\le1$.",
+        "Use the row norms and inner products after (5.2)."
+      ],
+      "reasoning": "Every row stays in the unit ball by the triangle inequality. For $d_i=p_i^+-p_i$, $\\lVert G_i-s_ip_i\\rVert^2\\le2G_i\\cdot(G_i-s_ip_i)$ gives $2G_i\\cdot d_i\\ge(1/\\tau+s_i)\\lVert d_i\\rVert^2$. Thus $\\lVert Dp-2\\lambda f\\rVert^2$ decreases by at least $\\sum_i s_i\\lVert d_i\\rVert^2$, strictly for any nonzero update. Compactness and continuity make every cluster point fixed.",
+      "locator": "Theorem 5.1, PDF p. 11. Equations (4.1), (5.1)–(5.3) and the row magnitude on PDF p. 10.",
+      "check": "At a fixed point $G_i=s_ip_i$, the optimality condition for projecting $2\\lambda f$ onto the image under $D$ of the row balls. The projection $Dp$ is unique. The support function of this image is $\\sum_i\\lVert(\\nabla_{wd}u)_i\\rVert_2$ by (5.1)–(5.2), so the recovered image satisfies the primal minimum condition. Equal active components in a two-edge row have magnitude $1/\\sqrt2$.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G7-t1@1",
+      "visibility": "public",
+      "reviewId": "assessment-G7-t1@1",
+      "statement": "For $2\\le d<p<\\infty$, the solutions of (19) converge almost surely and uniformly on the vertices to the unique viscosity solution of (22). Its Hölder exponent can be taken to be $\\beta=(p-d)/(p-1)$.",
+      "assumptions": [
+        "Use a nonempty finite set of fixed labels, independent samples from the positive $C^2$ torus density and (11)–(12).",
+        "Require $h_n\\to0$ and $nh_n^{\\max\\{d+4,3d/2\\}}/\\log n\\to\\infty$."
+      ],
+      "reasoning": "The revised estimate (23) has summable failure probabilities. The covering bound on PDF p. 19 gives fill distance $o(h_n^{3/2})$ almost surely. Nearest-vertex extensions are uniformly bounded and have a common modulus up to a vanishing error. Extract a uniform limit on a dense set and extend by that modulus. Labels persist. At a strict test contact off the labels use nearby graph extrema, monotonicity and (35)–(44). These give the viscosity inequalities for nonzero gradients. At zero gradient the continuous operator of Definition 2 vanishes since $p>2$. Theorem 7 identifies every limit.",
+      "locator": "Theorem 1, PDF p. 7. Theorems 2 and 5–7, Definition 2 and equations (64)–(65).",
+      "check": "For the endpoint exponent use $w(r)=\\int_0^r t^{\\beta-1}e^{-At}\\,dt$. The weighted radial flux $r^{d-1}f^2(w')^{p-1}=f^2e^{-(p-1)Ar}$ decreases on each ray for $(p-1)A>2\\lVert\\nabla\\log f\\rVert_\\infty$. Compare on small punctured balls with the center value plus or minus $Cw$. First center at labels, then use these bounds at any labels inside a ball about an arbitrary center. The range of the data controls the outer sphere. Since $w(r)\\le r^\\beta/\\beta$, this gives the endpoint estimate independently of the discrete exponent.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G7-t2@1",
+      "visibility": "public",
+      "reviewId": "assessment-G7-t2@1",
+      "statement": "For $2\\le d<p<\\infty$ and $0<\\alpha<(p-d)/(p-1)$, the estimate $\\lvert u_n(x)-u_n(y)\\rvert\\le C(\\lvert x-y\\rvert^\\alpha+h_n^\\alpha)$ holds for all vertices with probability at least $1-\\exp(-\\delta nh_n^q+C\\log n)$, where $q=\\max\\{d+4,3d/2\\}$.",
+      "assumptions": [
+        "Take the sampling law and kernel of (10)–(12), a fixed nonempty finite label set and fixed values.",
+        "Use sufficiently small $h_n$ in the regime (20). Constants may depend on these data and $\\alpha$."
+      ],
+      "reasoning": "Lemma 3 with $\\sigma=1$ gives the outer barrier because $\\alpha(p-1)+d-p<0$. In (53) choose the geometric ratio of Lemma 4. The inward jump then supplies a negative term proportional to $(p-2)M\\beta^k h_n^\\alpha$. Choose $M$ for every ring $k\\le\\lceil2(c+4)\\rceil$. The inward neighbor exists except on a set of probability at most $Cn^2e^{-c'nh_n^d}$ by the volume bound. The positive coefficient $p-2$ is essential.",
+      "locator": "Theorem 2, PDF p. 8. Theorems 3–4, Lemmas 3–4 and (51)–(57).",
+      "check": "Patch the two barriers by their minimum as on PDF p. 22. On the covering event the graph is connected. Enlarge the comparison constant to dominate the data range outside the fixed local radius and at distinct labels. Compare first about each label, then about each sample using symmetry. The geometric sum costs $O(h_n^\\alpha)$. Combining the covering and barrier probabilities yields (23).",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G7-t8@1",
+      "visibility": "public",
+      "reviewId": "assessment-G7-t8@1",
+      "statement": "Set $V=f^2\\lvert\\nabla\\phi\\rvert^{p-2}\\nabla\\phi$ and $c_\\Phi=\\int\\Phi(\\lvert z\\rvert)\\lvert z_1\\rvert^p\\,dz$. The expectation of the sample sum in (66) is $-nh^{d+p}c_\\Phi\\operatorname{div}(V)/(2f)$ up to an error $O(nh^{d+p+1})$. If labels are included, add their exact deterministic summands.",
+      "assumptions": [
+        "Use a fixed center, $n$ independent neighbors with positive $C^2$ density, $p\\ge3$, a $C^3$ test and the radial compactly supported kernel of (13).",
+        "Work on full kernel balls in a local chart with bounded derivatives.",
+        "At a sampled center condition on its location and use $n-1$ other random points."
+      ],
+      "reasoning": "Set $\\Psi(t)=\\lvert t\\rvert^{p-2}t$, $q=\\nabla\\phi(x)$ and $H=D^2\\phi(x)$. Substitution $y=x+hz$ gives a minus sign by oddness and a single factor $\\Phi$. After taking out $h^{p-1}$ expand at $a=q\\cdot z$ with increment $b=hz^THz/2+O(h^2)$. The remainder is bounded by $C_p(\\lvert a\\rvert+\\lvert b\\rvert)^{p-3}b^2$ since $\\Psi'$ is locally Lipschitz. The constant term integrates to zero by symmetry.",
+      "locator": "Theorem 8, PDF p. 32. Appendix A, equations (66)–(76).",
+      "check": "Set $F(q)=\\int\\Phi(\\lvert z\\rvert)z\\Psi(q\\cdot z)\\,dz$. Radial symmetry gives $F(q)=c_\\Phi\\lvert q\\rvert^{p-2}q$. The first-order integral is $f\\,DF(q):H/2+\\nabla f\\cdot F(q)$ before the minus sign. The next order contributes at most $Cnh^{d+p+1}$, including at $q=0$. At $p=3$ a positive quadratic test perturbation gives a quadratic scalar remainder, as required.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G8-t2-7@1",
+      "visibility": "public",
+      "reviewId": "assessment-G8-t2-7@1",
+      "statement": "Problem (20) has a unique minimizer if every connected component of $\\Omega$ contains a label. In general minimizers exist and are unique up to an additive constant on each unlabeled component.",
+      "assumptions": [
+        "Keep the bounded Lipschitz set, finite interior labels, $\\alpha>d-2$, (11), $\\gamma\\ge1$ and a continuous density bounded above and away from zero. Use the trace (33)."
+      ],
+      "reasoning": "Choose a smooth competitor constant near each label. Clip a minimizing sequence to the range of the finitely many values, including zero in that range. Clipping preserves the prescribed traces at their Lebesgue points. It cannot increase the energy. The $L^2$ and weighted gradient bounds give weak compactness in the Hilbert space (25). The bounded linear trace from Theorem 2.2 preserves the constraints. Lower semicontinuity gives a minimizer.",
+      "locator": "Theorem 2.7, PDF p. 11. Equations (20)–(25), (33)–(34) and Theorem 2.2.",
+      "check": "Equality in the midpoint convexity inequality for two minimizers forces their gradients to coincide almost everywhere. Their difference is constant on each component. Each prescribed trace fixes that constant to zero, while adding a constant on an unlabeled component leaves both constraints and energy unchanged.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G8-t2-10@1",
+      "visibility": "public",
+      "reviewId": "assessment-G8-t2-10@1",
+      "statement": "Problem (22) has a unique weak solution in $H^1_\\gamma$ if each component has a prescribed label. It is continuous, locally $C^{2,\\sigma}$ off $\\Gamma$, and satisfies (40) for every $0<\\beta<\\alpha+2-d$.",
+      "assumptions": [
+        "Use a bounded open set with $C^{2,\\sigma}$ boundary, $0<\\sigma<1$, and a positive $C^{1,\\sigma}$ density bounded away from zero.",
+        "Use (11), $\\alpha>\\max(0,d-2)$ and $\\gamma\\ge1$ smooth up to the boundary away from the labels.",
+        "Allow several components, each with an interior label."
+      ],
+      "reasoning": "Solve (41) outside disjoint balls of radius $\\epsilon$ and extend by the corresponding label constants inside. A competitor flat near every label gives (43) uniformly. The maximum principle bounds the range. With $r$ the distance to one label, the leading term of $\\operatorname{div}(\\gamma\\rho^2\\nabla r^\\beta)$ is $r_0^\\alpha\\rho^2\\beta(\\beta+d-2-\\alpha)r^{\\beta-\\alpha-2}$. Its negative sign gives both barriers in (45) by comparison on an annulus with fixed outer radius and inner radius $\\epsilon$.",
+      "locator": "Theorem 2.10, PDF p. 12. Definition 2.8, Proposition 2.9 and equations (38)–(45).",
+      "check": "A weakly convergent subsequence in $H^1_\\gamma$ retains the traces. Tests vanishing near all labels pass to the limit in (38), then density gives every admissible test. Local elliptic estimates give the stated regularity away from labels. Bound (45) passes to the limit and gives continuity at each label. Testing the difference of two solutions against itself gives a constant on each component, fixed by the label there.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G8-t4-1@1",
+      "visibility": "public",
+      "reviewId": "assessment-G8-t4-1@1",
+      "statement": "For each fixed label $z$, with probability at least $1-C\\exp(-cn\\varepsilon^{d+4}+\\log n)$ the error $\\lvert u(x_i)-u(z)\\rvert$ is at most $C\\lvert x_i-z\\rvert^\\beta+C\\sqrt n\\,\\varepsilon^{1+\\alpha/2}$ at every sample.",
+      "assumptions": [
+        "Use a bounded connected Lipschitz domain, fixed separated interior labels, (8)–(15), $\\alpha>d-2$, $\\alpha>0$ and $0<\\beta<\\alpha+2-d$.",
+        "Assume $\\gamma$ is bounded outside the label neighborhoods. Keep the positive $C^{1,\\sigma}$ density with the stated bounds.",
+        "Use $n\\varepsilon^d\\ge1$, sufficiently small $\\varepsilon$ and finite $\\zeta\\ge1+\\varepsilon^{-\\alpha}$."
+      ],
+      "reasoning": "Cover by balls of radius $\\varepsilon/16$ with centers in the domain. The Lipschitz volume bound and binomial concentration give order $n\\varepsilon^d$ samples per ball except with probability $Cn\\exp(-cn\\varepsilon^d)$. Use a separated net so the cover has bounded overlap. This gives connectivity, local chains and a uniform energy bound by comparison with a smooth extension flat near labels. For vertices at distance at most $\\varepsilon$ near $z$, there are at least $cn\\varepsilon^d$ common neighbors. For any such neighbor of value $b$, $(a-b)^2+(a'-b)^2\\ge(a-a')^2/2$ for the two endpoint values. Summing yields (79).",
+      "locator": "Theorem 4.1, PDF p. 23. Equations (39), (60), (65)–(71) and (75)–(82), with the sum of squares in Proposition 4.8.",
+      "check": "In $B(z,K\\varepsilon)$ the weights are at least $c_K\\varepsilon^{-\\alpha}$. A bounded chain gives the second term of (60). Choose $K$ large so all kernel balls on $K\\varepsilon<r=\\lvert x-z\\rvert<c_0$ are interior and uncapped. With $\\delta=\\varepsilon$, the revised (65) has error relative to the barrier scale bounded by $C(\\varepsilon/r+\\varepsilon^\\sigma r)$. Thus (39) gives a strict supersolution there. Compare above and below using the local bound and the data range outside $c_0$. Combining the two probability bounds proves the estimate.",
+      "result": "pass"
+    },
+    {
+      "id": "correction-G8-t4-5@1",
+      "visibility": "public",
+      "reviewId": "assessment-G8-t4-5@1",
+      "statement": "Restrict (65) to samples with $\\overline B(x_i,2\\varepsilon)\\subset\\Omega$. For $\\rho\\in C^{1,\\sigma}$, $0<\\sigma\\le1$, add $C\\varepsilon^\\sigma\\beta_1 M^{-\\alpha}$ to the right side. The probability bound (66) still applies. A Lipschitz density gradient allows the original right side on these interior balls.",
+      "assumptions": [
+        "Keep $\\varepsilon\\le\\delta\\le1$, $2\\varepsilon<\\operatorname{dist}(x_i,\\Gamma)\\le R/4$, $M=\\operatorname{dist}(x_i,\\Gamma)-2\\varepsilon$, the uncapped weight and the radial kernel (8)–(9).",
+        "Require the positive density bounds and $\\lVert D^j\\gamma\\rVert_\\infty\\le CM^{-\\alpha-j}$ on each ball for $0\\le j\\le2$.",
+        "Use $\\beta_k=\\lVert\\phi\\rVert_{C^k}$ there."
+      ],
+      "reasoning": "Condition on $x_i$. The other $n-1$ points are independent and the self increment is zero. Apply Lemma 4.4 to the degree and the finitely many first and second moments in (67). At relative scale $\\delta\\varepsilon$ for the moments, concentration and the cubic test remainder cost $C\\delta\\beta_3M^{-\\alpha}$. Replacing $(n-1)/n$ by one costs at most $C\\beta_1 M^{-\\alpha}/(n\\varepsilon)$, absorbed when (66) is nonvacuous. These moment events work for all tests at once.",
+      "locator": "Theorem 4.5, PDF p. 24. Lemma 4.4 and equations (64)–(68).",
+      "check": "On the full ball the odd leading term in (68) vanishes. The first-order density and weight terms give the drift in (64). The density remainder is $O(\\varepsilon^{1+\\sigma})$ and the linear test term costs $1/\\varepsilon$, giving the added error. The second weight derivative gives the $M^{-\\alpha-2}$ terms in (65). A union bound over centers gives (66). For $\\sigma=1$ use $\\varepsilon\\le\\delta$ and $\\beta_1\\le\\beta_3$.",
+      "result": "pass"
     }
   ],
   "evidence": [
