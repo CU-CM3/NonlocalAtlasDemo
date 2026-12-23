@@ -2,6 +2,7 @@ module
 
 public import NonlocalKernel.Convergence
 public import NonlocalKernel.Variational
+public import NonlocalKernel.Regional
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -235,5 +236,69 @@ theorem vectorP1 {ι : Type*} [Fintype ι]
   exact ⟨fun n i => t i n, fun n => enrich n _ (fun i => ht i n), tendsto_pi_nhds.mpr lim⟩
 
 #print axioms vectorP1
+
+section SmoothTests
+
+open MeasureTheory Module Laplacian Isotropic
+open scoped ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    {Ω : Set E} {k : ℝ → ℝ} {v : E → ℝ}
+
+-- claim: N2-proposition-3-4@1
+/-- Proposition 3.4, p. 1652. For the regional integral in (3.2) prove
+the principal value with scaling (3.4), the pointwise negative-Laplacian
+limit and a horizon-independent bound. Tests are smooth functions on
+the ambient space with compact support inside Ω. The profile assumes
+measurability and the normalized second moment. Identifying any other
+weak realization with this operator is outside this statement. -/
+theorem smoothConsistency (o : IsOpen Ω) (p : Profile E k)
+    (smooth : ContDiff ℝ ∞ v) (compact : HasCompactSupport v) (inside : tsupport v ⊆ Ω) :
+    (∀ h > 0, ∀ x, Tendsto (Regional.truncated Ω k v h x)
+      (𝓝[>] 0) (𝓝 (Regional.action Ω k v h x))) ∧
+    (∀ x, Tendsto (fun h => Regional.action Ω k v h x) (𝓝[>] 0) (𝓝 (-(Δ v) x))) ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ h ∈ Set.Ioc (0 : ℝ) 1, ∀ x, |Regional.action Ω k v h x| ≤ C := by
+  obtain ⟨σ, m⟩ := Regional.margin o compact inside
+  obtain ⟨M, b⟩ := Horizon.bounds smooth compact
+  refine ⟨fun _ hh => Regional.principal_value o.measurableSet p b m hh, ?_, ?_⟩
+  · intro x
+    have idlim : Tendsto (fun h : ℝ => h) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+    apply (Horizon.limit p b (tendsto_const_nhds (x := x)) self_mem_nhdsWithin idlim).congr'
+    filter_upwards [Ioo_mem_nhdsGT m.pos] with h hh
+    rw [Regional.coincide p m hh.1 hh.2]
+  · refine ⟨max 1 ((2 * M + 4 * M / σ ^ 2) * finrank ℝ E),
+      zero_lt_one.trans_le (le_max_left _ _), fun h hh x => ?_⟩
+    exact (Regional.uniform p b m hh.1 hh.2 x).trans (le_max_right _ _)
+
+#print axioms smoothConsistency
+
+-- claim: N2-lemma-3-5@1
+/-- Lemma 3.5, p. 1652. On a bounded open set, the physical regional
+principal value from Proposition 3.4 agrees with the centered operator
+for all sufficiently small horizons. Prove eventual L² membership of
+the error and convergence in the L² norm for smooth ambient tests
+compactly supported inside Ω. No solution convergence is inferred. -/
+theorem smoothL2 (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω) (p : Profile E k)
+    (smooth : ContDiff ℝ ∞ v) (compact : HasCompactSupport v) (inside : tsupport v ⊆ Ω) :
+    (∀ᶠ h in 𝓝[>] (0 : ℝ), MemLp (fun x => Regional.action Ω k v h x - (-(Δ v) x))
+      2 (volume.restrict Ω)) ∧
+    Tendsto (fun h => lpNorm (fun x => Regional.action Ω k v h x - (-(Δ v) x))
+      2 (volume.restrict Ω)) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  have : IsFiniteMeasure (volume.restrict Ω) :=
+    isFiniteMeasure_restrict.mpr bounded.measure_lt_top.ne
+  obtain ⟨σ, m⟩ := Regional.margin o compact inside
+  obtain ⟨M, b⟩ := Horizon.bounds smooth compact
+  constructor
+  · filter_upwards [Ioo_mem_nhdsGT m.pos] with h hh
+    rw [Regional.coincide p m hh.1 hh.2]
+    exact (Horizon.lp_rate p b hh.1 (volume.restrict Ω) (q := 2) (by norm_num) (by simp)).1
+  · apply (Horizon.lp_limit p b (volume.restrict Ω) (q := 2) (by norm_num) (by simp)).congr'
+    filter_upwards [Ioo_mem_nhdsGT m.pos] with h hh
+    rw [Regional.coincide p m hh.1 hh.2]
+
+#print axioms smoothL2
+
+end SmoothTests
 
 end Applications.N2

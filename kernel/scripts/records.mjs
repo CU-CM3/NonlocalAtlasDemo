@@ -53,7 +53,9 @@ export function bindTarget(atlas, id) {
   // Explicitly separate applications whose source edition could not
   // be rechecked from an identified full-text step.
   const indexedOnly = new Set(['A7', 'G8', 'H3', 'H4', 'H5', 'H10', 'I4', 'N11', 'S10'])
+  const differentEdition = new Set(['N5-Eq2.5@1', 'N5-R2@1'])
   const kind = id === 'N5-T2.1@1' ? 'counterexample'
+    : differentEdition.has(id) ? 'model'
     : c.extractionStatus === 'derived_example' ? 'experiment'
     : c.extractionStatus === 'full_text_statement' && !indexedOnly.has(p.id) ? 'step' : 'model'
   return { paperId: p.id, year: p.versionYear, kind, fingerprint: hash(JSON.stringify(basis)) }

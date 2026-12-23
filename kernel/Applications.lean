@@ -2,6 +2,7 @@ module
 
 public import Applications.A7
 public import Applications.A7Domain
+public import Applications.B2
 public import Applications.B7
 public import Applications.B8
 public import Applications.C10
@@ -10,14 +11,18 @@ public import Applications.C2
 public import Applications.C2More
 public import Applications.C7
 public import Applications.C9
+public import Applications.E1
+public import Applications.E2
 public import Applications.F10
 public import Applications.F2
 public import Applications.F3
 public import Applications.F5
+public import Applications.F7
 public import Applications.G1
 public import Applications.G2
 public import Applications.G5
 public import Applications.G6
+public import Applications.G6Centers
 public import Applications.G7
 public import Applications.G8
 public import Applications.H1
@@ -58,6 +63,7 @@ public import Applications.N3
 public import Applications.N3Interior
 public import Applications.N4
 public import Applications.N5
+public import Applications.N5MinimumNorm
 public import Applications.N5Weights
 public import Applications.N7
 public import Applications.N9
@@ -81,11 +87,13 @@ public import Applications.S02Fourier
 public import Applications.S02Spatial
 public import Applications.S02Steady
 public import Applications.S03
+public import Applications.S04
 public import Applications.S05
 public import Applications.S06
 public import Applications.S08
 public import Applications.S09
 public import Applications.S10
+public import Applications.S10Limit
 public import Applications.S12
 public import Applications.S12Consistency
 public import Applications.S13
