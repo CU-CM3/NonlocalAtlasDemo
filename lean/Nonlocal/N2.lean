@@ -25,7 +25,7 @@ def CompactAlong (u : ℕ → H) (D : Set H) : Prop :=
     ∃ (ψ : ℕ → ℕ) (w : H), Tendsto ψ atTop atTop ∧ w ∈ D ∧
       Tendsto (u ∘ φ ∘ ψ) atTop (𝓝 w)
 
--- claim: N2-theorem-2-5@1
+-- claim: N2-theorem-2-5@2
 /-- Compactness and identification of the limit, p. 1645.
     The limit weak equation has at most one admissible solution.
     以极限弱方程识别聚点，紧性与检验函数上的极限传递仍为前提。 -/
@@ -117,7 +117,7 @@ theorem cea (a : H →ₗ[ℝ] H →ₗ[ℝ] ℝ) (rhs : H → ℝ)
 
 #print axioms cea
 
--- claim: N2-theorem-2-7@1
+-- claim: N2-theorem-2-7@2
 /-- Fixed mesh, pp. 1646–1647. Split the tested form into the
     value at a cluster point and a remainder as in (2.12)–(2.13).
     此处显式要求聚点落在局部离散空间。 -/
@@ -146,7 +146,7 @@ end Energy
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
--- claim: N2-theorem-2-9@1
+-- claim: N2-theorem-2-9@2
 /-- Joint limit along the given path, pp. 1647–1648. Bound the cost of
     replacing each fixed test by discrete tests, then identify all
     cluster points. The test bound packages stability and embedding.
@@ -176,7 +176,7 @@ theorem jointLimit (u : ℕ → H) (target : H) (D : Set H)
     sub_sub_cancel, sub_zero] using step
 
 #print axioms jointLimit
--- claim: N2-theorem-3-8@1
+-- claim: N2-theorem-3-8@2
 /-- Scalar P1 route, p. 1652. Assume interpolation on a sufficient
     set of smooth tests. Extra discrete functions do not obstruct this
     argument provided the enlarged method retains compactness and stability.
@@ -219,7 +219,7 @@ theorem energyOnFixedSpace [NormedSpace ℝ H] [FiniteDimensional ℝ H]
 
 #print axioms energyOnFixedSpace
 
--- claim: N2-theorem-3-12@1
+-- claim: N2-theorem-3-12@2
 /-- Admissibility on a fixed mesh, pp. 1654–1656. In the special
     case of eventual membership in each fixed trial space, every
     compactness limit belongs to the intersection. This extra condition
@@ -240,7 +240,7 @@ theorem intersectionLimit [NormedSpace ℝ H] {I : Type*}
 
 #print axioms intersectionLimit
 
--- claim: N2-theorem-3-13@1
+-- claim: N2-theorem-3-13@2
 /-- Piecewise constants, p. 1656. A positive-power residual estimate
     on fixed tests suffices on paths with h/δ → 0. Its derivation from
     fractional projection and kernel moment bounds remains open here.
@@ -267,7 +267,7 @@ theorem cellRatio {T : Type*} (u : ℕ → H) (target : H) (D : Set H)
 
 #print axioms cellRatio
 
--- claim: N2-theorem-4-5@1
+-- claim: N2-theorem-4-5@2
 /-- Vector P1 route, p. 1659. Assemble scalar test approximations
     in every coordinate, then pass to the joint limit for the coupled
     form. No decoupling of the displacement equation is assumed.

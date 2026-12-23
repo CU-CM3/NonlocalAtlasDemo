@@ -916,6 +916,14 @@ export function publicData( source ) {
         'H8-t2-1@1',
         'H8-t5-3@1',
         'N3-l3-8@1',
+        'N2-theorem-2-5@1',
+        'N2-theorem-2-7@1',
+        'N2-theorem-2-9@1',
+        'N2-theorem-3-12@1',
+        'N2-theorem-4-5@1',
+        'N2-lemma-3-3@1',
+        'N2-theorem-3-8@1',
+        'N2-theorem-3-13@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),

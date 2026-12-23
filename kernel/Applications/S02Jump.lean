@@ -23,7 +23,7 @@ difference. Monotonicity is required only on the open δ-neighborhood.
 The sign intervals extend to 2δ. The steady equation is pointwise. -/
 theorem jump_amplitude {α δ ε a B : ℝ} {u : ℝ → ℝ}
     (ha : 0 ≤ α) (ha' : α < 1) (hd : 0 < δ)
-    (hu : Measurable u) (hb : ∀ y, |u y| ≤ B)
+    (hu : AEStronglyMeasurable u volume) (hb : ∀ᵐ y ∂volume, |u y| ≤ B)
     (cross : Crossing u a δ) (h0 : u a = 0)
     (hm : ε ^ 2 * (∫ t, density α δ t) < 1)
     (he : ∀ x, steady (density α δ) u ε x) :
@@ -33,15 +33,15 @@ theorem jump_amplitude {α δ ε a B : ℝ} {u : ℝ → ℝ}
     ¬ContinuousAt u a := by
   let D := 1 - ε ^ 2 * (∫ s, density α δ s)
   let F := fun x => ε ^ 2 * average (density α δ) u x
-  have bound : ∀ᵐ y ∂volume, ‖u y‖ ≤ B := .of_forall fun y => by
-    simpa only [Real.norm_eq_abs] using hb y
+  have bound : ∀ᵐ y ∂volume, ‖u y‖ ≤ B := by
+    simpa only [Real.norm_eq_abs] using hb
   have hi := density_integrable ha' hd
   have hD : 0 < D := sub_pos.mpr hm
   have eq (x : ℝ) : u x ^ 3 - D * u x = F x := by
     unfold D F
-    linarith only [physical hi hu.aestronglyMeasurable bound x (he x)]
+    linarith only [physical hi hu bound x (he x)]
   have hF : Continuous F := continuous_const.mul
-    (continuous_average hi (density_continuous _ _) hu.aestronglyMeasurable bound)
+    (continuous_average hi (density_continuous _ _) hu bound)
   have hZ : F a = 0 := by rw [← eq, h0]; ring
   have ht := hF.tendsto a
   rw [hZ] at ht

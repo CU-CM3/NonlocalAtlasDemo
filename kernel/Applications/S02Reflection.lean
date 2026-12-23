@@ -53,7 +53,7 @@ theorem reflect_pair (ha : 0 ≤ α) (ha' : α < 1) (hd : 0 < δ)
   linarith only [mul_nonneg (sub_nonneg.mpr key) (sub_nonneg.mpr order)]
 
 theorem average_sign (ha : 0 ≤ α) (ha' : α < 1) (hd : 0 < δ) (h : Crossing u a δ)
-    (hu : Measurable u) (hb : ∀ x, |u x| ≤ B) {x y : ℝ}
+    (hu : AEStronglyMeasurable u volume) (hb : ∀ᵐ x ∂volume, |u x| ≤ B) {x y : ℝ}
     (hx : x ≤ a) (hy : a ≤ y) (hw : y-x < δ) :
     average (density α δ) u x ≤ average (density α δ) u y := by
   let k := density α δ
@@ -61,8 +61,8 @@ theorem average_sign (ha : 0 ≤ α) (ha' : α < 1) (hd : 0 < δ) (h : Crossing 
   let r := (y-x)/2
   let f := sample k u
   have hi (z : ℝ) : Integrable (f z) :=
-    ((density_integrable ha' hd).comp_sub_right z).mul_bdd hu.aestronglyMeasurable
-      (c := B) (.of_forall fun s => by simpa only [Real.norm_eq_abs] using hb s)
+    ((density_integrable ha' hd).comp_sub_right z).mul_bdd hu
+      (c := B) (by simpa only [Real.norm_eq_abs] using hb)
   have replace (z : ℝ) :
       (∫ t, f z (m+t) + f z (m-t)) = 2 * average k u z := by
     rw [integral_add ((hi z).comp_add_left m) ((hi z).comp_sub_left m),

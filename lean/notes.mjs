@@ -15,7 +15,7 @@ export const notes = {
     'Justify the restricted measures and the interaction support for each field.',
     '内部点对抵消，只留下内域对交互域的通量。',
     '验证限制测度、各场的支撑和积分条件。'],
-  'N2-theorem-2-5@1': [
+  'N2-theorem-2-5@2': [
     'Compactness and uniqueness turn weak identification of cluster points into convergence.',
     'Establish compactness and passage to the limit for the parameter-dependent spaces.',
     '由紧性和极限方程唯一性，从聚点识别推出全列收敛。',
@@ -25,17 +25,17 @@ export const notes = {
     'Construct both solutions and establish approximation in the energy space for each fixed parameter.',
     '由两个变分方程推出 Galerkin 正交、Céa 最佳逼近界与收敛。',
     '构造两类解，验证固定参数能量空间中的逼近性。'],
-  'N2-theorem-2-7@1': [
+  'N2-theorem-2-7@2': [
     'On a fixed mesh, split the form at the cluster point and control the remainder.',
     'Verify admissibility of limits and the three compatibility hypotheses.',
     '固定网格，在聚点处拆分双线性型，并控制余项。',
     '验证聚点的空间归属和三项相容条件。'],
-  'N2-theorem-2-9@1': [
+  'N2-theorem-2-9@2': [
     'Approximate fixed tests by discrete ones and identify the limit along a joint path.',
-    'Derive the uniform test bound, compactness and consistency from Assumptions 2.1–2.4.',
+    'Derive the uniform test bound, compactness and consistency under the path hypotheses in the revision.',
     '用离散函数逼近固定检验函数，沿联合路径识别极限。',
-    '从假设 2.1–2.4 推出统一测试界、紧性与一致性。'],
-  'N2-theorem-3-8@1': [
+    '从修订版的逐路径假设 推出统一测试界、紧性与一致性。'],
+  'N2-theorem-3-8@2': [
     'Inclusion transfers the scalar P1 test approximation to a larger trial space.',
     'Prove the interpolation bound and compactness for the specified nonlocal norm.',
     '通过子空间包含关系，传递标量 P1 检验函数的逼近性。',
@@ -45,17 +45,17 @@ export const notes = {
     'Establish convergence in the first norm on the actual common mesh.',
     '由有限维空间同构的连续性，把收敛提升至能量范数。',
     '证明共同网格空间中原先范数的收敛。'],
-  'N2-theorem-3-12@1': [
+  'N2-theorem-3-12@2': [
     'Closed trial spaces retain cluster points under an extra eventual membership condition.',
-    'This special case assumes more than the paper. Derive membership under the original conditions.',
+    'Verify the limit with the fixed polynomial space used by the revision.',
     '在加强条件下，利用闭子空间确定聚点归属。',
-    '额外要求序列最终属于每个固定试验空间。仍需处理原条件。'],
-  'N2-theorem-3-13@1': [
+    '额外要求序列最终属于每个固定试验空间。仍需核对修订版的固定多项式空间。'],
+  'N2-theorem-3-13@2': [
     'The positive-power residual vanishes when h/δ tends to zero, giving the limit.',
     'Prove the residual bound from the singular kernel and cell projection estimates.',
     '在给定正幂残差界下，用 h/δ 趋零推出收敛。',
     '从奇异核矩与分片常数投影估计建立残差界。'],
-  'N2-theorem-4-5@1': [
+  'N2-theorem-4-5@2': [
     'Combine componentwise P1 approximants for tests of the coupled form.',
     'Prove vector compactness, material stability and interpolation estimates.',
     '将分量 P1 逼近组合成耦合型的向量检验函数。',

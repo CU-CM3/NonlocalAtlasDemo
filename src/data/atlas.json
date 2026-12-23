@@ -20534,6 +20534,318 @@
       "reviewNotes": [
         "Reconstruct the particles, horizon sequence and broken bonds before comparing both error norms."
       ]
+    },
+    {
+      "id": "N2-theorem-2-5@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Parameter limit with compactness along every path",
+      "number": "Theorem 2.5",
+      "statement": "With compactness along all diverging real parameter sequences, the continuous solutions of (2.7) satisfy \\(\\|u_\\sigma-u_\\infty\\|_{T_0}\\to0\\) as \\(\\sigma\\to\\infty\\).",
+      "assumptions": [
+        "The spaces decrease as the parameter increases, with dense embeddings. Specifically, \\(T_{\\sigma_2}\\) is dense in \\(T_{\\sigma_1}\\) for \\(0\\le\\sigma_1\\le\\sigma_2\\le\\infty\\).",
+        "Assumption 2.1(i). Independently of \\(\\sigma\\), there exist constants \\(M_1,M_2>0\\) such that \\(M_1\\|u\\|_{T_0}\\le\\|u\\|_{T_\\sigma}\\) for \\(u\\in T_\\sigma\\) and \\(\\|v\\|_{T_\\sigma}\\le M_2\\|v\\|_{T_\\infty}\\) for \\(v\\in T_\\infty\\).",
+        "If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\).",
+        "Assumption 2.2. The form \\(a_\\sigma\\) is symmetric and satisfies \\(|a_\\sigma(u,v)|\\le C_2\\|u\\|_{T_\\sigma}\\|v\\|_{T_\\sigma}\\) and \\(a_\\sigma(u,u)\\ge C_1\\|u\\|_{T_\\sigma}^2\\), with \\(C_1,C_2>0\\) independent of the parameter.",
+        "Assumption 2.3. The spaces \\(T_\\sigma\\), including \\(T_\\infty\\), have a common dense subspace \\(T_*\\). For \\(v\\in T_*\\), one has \\(A_\\sigma v\\in T_0\\) and \\(\\|A_\\sigma v-A_\\infty v\\|_{T_{-\\sigma}}\\to0\\).",
+        "The right-hand side \\(f\\in T_0\\) is fixed independently of the parameter."
+      ],
+      "notation": [
+        "The model parameter is \\(\\sigma\\in[0,\\infty]\\). The nonlocal application takes \\(\\sigma=1/\\delta\\), with \\(h>0\\) the discretization scale.",
+        "The spaces \\(T_\\sigma\\) are real Hilbert spaces, with \\(T_{-\\sigma}=T_\\sigma^*\\) and common pivot space \\(T_0=T_0^*\\). The pairing satisfies \\(\\langle w,v\\rangle=(w,v)_{T_0}\\) for \\(w\\in T_0\\).",
+        "The operator satisfies \\(\\langle A_\\sigma u,v\\rangle=a_\\sigma(u,v)\\). The continuous solution \\(u_\\sigma\\in T_\\sigma\\) satisfies \\(a_\\sigma(u_\\sigma,v)=(f,v)_{T_0}\\) by (2.7).",
+        "The discrete solution \\(u_{\\sigma,h}\\in W_{\\sigma,h}\\) satisfies \\(a_\\sigma(u_{\\sigma,h},v)=(f,v)_{T_0}\\) for all \\(v\\in W_{\\sigma,h}\\) by (2.8). The continuous solution \\(u_\\infty\\) corresponds to \\(\\sigma=\\infty\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.5. Printed pp. 1645, PDF pp. 5.",
+      "scope": "The parameter ranges over the nonnegative reals. The result concerns strong convergence in the pivot space.",
+      "importance": "The continuous-model side of the four-sided convergence diagram first establishes the correct parameter limit for the model itself.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The compactness assumption now covers every sequence tending to infinity, extending the integer-indexed formulation on p. 1643."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-2-7@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Fixed-mesh convergence with admissible limits",
+      "number": "Theorem 2.7",
+      "statement": "For the fixed mesh and the trial-limit condition stated here, \\(\\|u_{\\sigma,h}-u_{\\infty,h}\\|_{T_0}\\to0\\) as \\(\\sigma\\to\\infty\\).",
+      "assumptions": [
+        "The spaces decrease as the parameter increases, with dense embeddings. Specifically, \\(T_{\\sigma_2}\\) is dense in \\(T_{\\sigma_1}\\) for \\(0\\le\\sigma_1\\le\\sigma_2\\le\\infty\\).",
+        "Assumption 2.1(i). Independently of \\(\\sigma\\), there exist constants \\(M_1,M_2>0\\) such that \\(M_1\\|u\\|_{T_0}\\le\\|u\\|_{T_\\sigma}\\) for \\(u\\in T_\\sigma\\) and \\(\\|v\\|_{T_\\sigma}\\le M_2\\|v\\|_{T_\\infty}\\) for \\(v\\in T_\\infty\\).",
+        "If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\).",
+        "Assumption 2.2. The form \\(a_\\sigma\\) is symmetric and satisfies \\(|a_\\sigma(u,v)|\\le C_2\\|u\\|_{T_\\sigma}\\|v\\|_{T_\\sigma}\\) and \\(a_\\sigma(u,u)\\ge C_1\\|u\\|_{T_\\sigma}^2\\), with \\(C_1,C_2>0\\) independent of the parameter.",
+        "Assumption 2.3. The spaces \\(T_\\sigma\\), including \\(T_\\infty\\), have a common dense subspace \\(T_*\\). For \\(v\\in T_*\\), one has \\(A_\\sigma v\\in T_0\\) and \\(\\|A_\\sigma v-A_\\infty v\\|_{T_{-\\sigma}}\\to0\\).",
+        "The right-hand side \\(f\\in T_0\\) is fixed independently of the parameter.",
+        "Take \\(W_{\\sigma,h}\\subset T_\\sigma\\) to be a closed subspace for conforming Galerkin approximation. Assumption 2.4(i) requires that, for fixed \\(\\sigma\\), the family becomes dense as \\(h\\to0\\) in the \\(T_\\sigma\\) norm.",
+        "Asymptotic density in Assumption 2.4(ii). For \\(v\\in T_\\infty\\), the spaces \\(W_{\\sigma_n,h_n}\\) along the joint limit admit approximants \\(v_n\\) such that \\(\\|v-v_n\\|_{T_\\infty}\\to0\\).",
+        "(2.11)\\(W_{\\infty,h}=T_\\infty\\cap\\bigcap_{\\sigma\\ge0}W_{\\sigma,h}\\).",
+        "Condition (2.12) requires that for every \\(u_h,v_h\\in W_{\\infty,h}\\), \\(a_\\sigma(u_h,v_h)\\to a_\\infty(u_h,v_h)\\).",
+        "Condition (2.13). Suppose \\(w_{\\sigma,h}\\in W_{\\sigma,h}\\) has uniformly bounded \\(T_\\sigma\\) norm and \\(w_{\\sigma,h}\\to0\\) in \\(T_0\\). Then for every \\(v_h\\in W_{\\infty,h}\\), one has \\(a_\\sigma(w_{\\sigma,h},v_h)\\to0\\).",
+        "If \\(\\sigma_n\\to\\infty\\), \\(w_n\\in W_{\\sigma_n,h}\\) have bounded \\(T_{\\sigma_n}\\) norms and \\(w_n\\to w\\) in \\(T_0\\), require \\(w\\in W_{\\infty,h}\\). For example, this holds if \\(W_{\\sigma,h}=D_h\\cap T_\\sigma\\) for all \\(\\sigma\\), with \\(D_h\\) closed in \\(T_0\\)."
+      ],
+      "notation": [
+        "The model parameter is \\(\\sigma\\in[0,\\infty]\\). The nonlocal application takes \\(\\sigma=1/\\delta\\), with \\(h>0\\) the discretization scale.",
+        "The spaces \\(T_\\sigma\\) are real Hilbert spaces, with \\(T_{-\\sigma}=T_\\sigma^*\\) and common pivot space \\(T_0=T_0^*\\). The pairing satisfies \\(\\langle w,v\\rangle=(w,v)_{T_0}\\) for \\(w\\in T_0\\).",
+        "The operator satisfies \\(\\langle A_\\sigma u,v\\rangle=a_\\sigma(u,v)\\). The continuous solution \\(u_\\sigma\\in T_\\sigma\\) satisfies \\(a_\\sigma(u_\\sigma,v)=(f,v)_{T_0}\\) by (2.7).",
+        "The discrete solution \\(u_{\\sigma,h}\\in W_{\\sigma,h}\\) satisfies \\(a_\\sigma(u_{\\sigma,h},v)=(f,v)_{T_0}\\) for all \\(v\\in W_{\\sigma,h}\\) by (2.8). The continuous solution \\(u_\\infty\\) corresponds to \\(\\sigma=\\infty\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.7. Printed pp. 1646–1647, PDF pp. 6–7.",
+      "scope": "At a fixed mesh, convergence is to the terminal discrete solution.",
+      "importance": "Gives the top edge of the commuting convergence diagram. Theorems 3.11 and 3.12 apply it to finite elements.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Require every pivot limit of a sequence of trial vectors with bounded energy to lie in the terminal trial space. The intersection in (2.11) still supplies common test vectors. Compactness is required along every diverging path."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-2-9@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Asymptotic compatibility on every prescribed path",
+      "number": "Theorem 2.9",
+      "statement": "Require compactness and approximation along each prescribed joint path. For every \\(\\sigma_n\\to\\infty\\) and \\(h_n\\to0\\), the Galerkin solutions then satisfy \\(\\|u_{\\sigma_n,h_n}-u_\\infty\\|_{T_0}\\to0\\). No relation between the two rates is needed.",
+      "assumptions": [
+        "The spaces decrease as the parameter increases, with dense embeddings. Specifically, \\(T_{\\sigma_2}\\) is dense in \\(T_{\\sigma_1}\\) for \\(0\\le\\sigma_1\\le\\sigma_2\\le\\infty\\).",
+        "Assumption 2.1(i). Independently of \\(\\sigma\\), there exist constants \\(M_1,M_2>0\\) such that \\(M_1\\|u\\|_{T_0}\\le\\|u\\|_{T_\\sigma}\\) for \\(u\\in T_\\sigma\\) and \\(\\|v\\|_{T_\\sigma}\\le M_2\\|v\\|_{T_\\infty}\\) for \\(v\\in T_\\infty\\).",
+        "If \\(w_n\\in T_{\\sigma_n}\\) and \\(\\sup_n\\|w_n\\|_{T_{\\sigma_n}}<\\infty\\), then \\((w_n)\\) is relatively compact in \\(T_0\\) and all its limit points belong to \\(T_\\infty\\).",
+        "Assumption 2.2. The form \\(a_\\sigma\\) is symmetric and satisfies \\(|a_\\sigma(u,v)|\\le C_2\\|u\\|_{T_\\sigma}\\|v\\|_{T_\\sigma}\\) and \\(a_\\sigma(u,u)\\ge C_1\\|u\\|_{T_\\sigma}^2\\), with \\(C_1,C_2>0\\) independent of the parameter.",
+        "Assumption 2.3. The spaces \\(T_\\sigma\\), including \\(T_\\infty\\), have a common dense subspace \\(T_*\\). For \\(v\\in T_*\\), one has \\(A_\\sigma v\\in T_0\\) and \\(\\|A_\\sigma v-A_\\infty v\\|_{T_{-\\sigma}}\\to0\\).",
+        "The right-hand side \\(f\\in T_0\\) is fixed independently of the parameter.",
+        "Take \\(W_{\\sigma,h}\\subset T_\\sigma\\) to be a closed subspace for conforming Galerkin approximation. Assumption 2.4(i) requires that, for fixed \\(\\sigma\\), the family becomes dense as \\(h\\to0\\) in the \\(T_\\sigma\\) norm.",
+        "For each prescribed path with \\(\\sigma_n\\to\\infty\\) and \\(h_n\\to0\\), and every \\(v\\in T_\\infty\\), choose \\(v_n\\in W_{\\sigma_n,h_n}\\cap T_\\infty\\) such that \\(\\|v-v_n\\|_{T_\\infty}\\to0\\)."
+      ],
+      "notation": [
+        "The model parameter is \\(\\sigma\\in[0,\\infty]\\). The nonlocal application takes \\(\\sigma=1/\\delta\\), with \\(h>0\\) the discretization scale.",
+        "The spaces \\(T_\\sigma\\) are real Hilbert spaces, with \\(T_{-\\sigma}=T_\\sigma^*\\) and common pivot space \\(T_0=T_0^*\\). The pairing satisfies \\(\\langle w,v\\rangle=(w,v)_{T_0}\\) for \\(w\\in T_0\\).",
+        "The operator satisfies \\(\\langle A_\\sigma u,v\\rangle=a_\\sigma(u,v)\\). The continuous solution \\(u_\\sigma\\in T_\\sigma\\) satisfies \\(a_\\sigma(u_\\sigma,v)=(f,v)_{T_0}\\) by (2.7).",
+        "The discrete solution \\(u_{\\sigma,h}\\in W_{\\sigma,h}\\) satisfies \\(a_\\sigma(u_{\\sigma,h},v)=(f,v)_{T_0}\\) for all \\(v\\in W_{\\sigma,h}\\) by (2.8). The continuous solution \\(u_\\infty\\) corresponds to \\(\\sigma=\\infty\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.9. Printed pp. 1647–1648, PDF pp. 7–8.",
+      "scope": "Joint convergence holds with no prescribed ratio between the mesh size and the model parameter.",
+      "importance": "The paper's central abstract result. Theorems 3.8 and 4.5 apply it to diffusion and state-based peridynamics, respectively.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Choose the two parameter sequences first. Require compactness and approximants along that path. An approximant on a different mesh sequence cannot replace it."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-3-12@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Fixed-mesh convergence with a common polynomial space",
+      "number": "Theorem 3.12",
+      "statement": "On a fixed mesh, keep the ambient polynomial space fixed as in the construction before (3.9). Even when it allows jumps, \\(\\|u_{\\delta,h}-u_{0,h}\\|_{L^2(\\Omega)}\\to0\\) as \\(\\delta\\downarrow0\\), where the local Galerkin space is \\(V_{0,h}=D_h\\cap H_0^1(\\Omega)\\).",
+      "assumptions": [
+        "The set \\(\\Omega\\subset\\mathbb R^d\\) is bounded and open, with piecewise planar boundary. Assume \\(0<\\delta\\le1\\) and \\(\\Omega_{I_\\delta}=\\{y\\notin\\Omega:\\operatorname{dist}(y,\\partial\\Omega)\\le\\delta\\}\\), with a homogeneous exterior volume constraint. Extend functions by zero to a common domain.",
+        "The radial kernel \\(\\gamma(|\\xi|)\\) is nonnegative and nonincreasing. Its support contains a ball about the origin and lies within the unit ball. Assume \\(|\\xi|^2\\gamma(|\\xi|)\\in L^1\\) and the normalization \\(\\int_{B_1}|\\xi|^2\\gamma(|\\xi|)d\\xi=d\\) in (3.3).",
+        "Use the scaling \\(\\gamma_\\delta(r)=\\delta^{-d-2}\\gamma(r/\\delta)\\) from (3.4) and a fixed right-hand side \\(f\\in L^2(\\Omega)\\).",
+        "The conforming finite element spaces \\(V_{\\delta,h}\\subset S_\\delta\\) are dense in the energy norm for fixed \\(\\delta\\), as in (3.9). The mesh family has the standard finite element approximation properties used in the paper.",
+        "The space \\(V_{\\delta,h}\\) contains all corresponding continuous piecewise linear functions with zero boundary values.",
+        "Take the local space to be \\(V_{0,h}=S_0\\cap\\bigcap_{\\delta>0}V_{\\delta,h}\\). Keep the mesh and \\(h\\) fixed.",
+        "Take \\(\\Omega\\) to be a bounded Lipschitz polyhedral domain. Then an \\(H^1(\\mathbb R^d)\\) function that vanishes almost everywhere outside \\(\\Omega\\) restricts to \\(H_0^1(\\Omega)\\).",
+        "Use one finite-dimensional space \\(D_h\\subset L^2(\\Omega)\\) of elementwise polynomials, extended by zero, with the same degrees and constraints for every horizon. Set \\(V_{\\delta,h}=D_h\\cap S_\\delta\\) for \\(0<\\delta\\le1\\).",
+        "Use the bilinear local form \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\,dx\\) defined by the \\(S_0\\) inner product on p. 1649."
+      ],
+      "notation": [
+        "The space \\(S_\\delta\\) consists of functions that vanish in the exterior interaction domain and have finite energy \\(\\|u\\|_{S_\\delta}^2=\\int_\\Omega\\int_{B_\\delta(x)}\\gamma_\\delta(|y-x|)(u(y)-u(x))^2\\,dy\\,dx<\\infty\\) as well as finite \\(L^2\\) norm. In the local limit, \\(S_0=H_0^1(\\Omega)\\) and \\(\\|u\\|_{S_0}=\\|\\nabla u\\|_{L^2}\\).",
+        "The form \\(b_\\delta(u,v)\\) is the polarization of the energy in (3.7), and \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\).",
+        "The solution \\(u_\\delta\\in S_\\delta\\) satisfies \\(b_\\delta(u_\\delta,v)=(f,v)_{L^2}\\) in (3.8). The finite element solution \\(u_{\\delta,h}\\in V_{\\delta,h}\\) satisfies the same equation for every finite element test function, as in (3.10).",
+        "The function \\(u_0\\in H_0^1(\\Omega)\\) is the weak solution of the local Poisson problem \\(-\\Delta u_0=f\\). On the same mesh, \\(\\widetilde V_{\\delta,h}\\) is the space of continuous piecewise linear functions with zero boundary values (Definition 3.6).",
+        "The local Galerkin solution \\(u_{0,h}\\) is computed in \\(V_{0,h}=D_h\\cap H_0^1(\\Omega)\\)."
+      ],
+      "locator": "Atlas revision of Theorem 3.12. Printed pp. 1654–1656, PDF pp. 14–16.",
+      "scope": "The ambient polynomial space may allow jumps. Its intersection with each energy space selects the admissible functions for that horizon.",
+      "importance": "Extends Theorem 3.11 to a wider class of nonlocal finite element spaces.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Keep the polynomial degrees and constraints fixed across horizons as in the construction before (3.9). Limits of trial functions stay in the same closed ambient space. The local trial space is its intersection with the zero-trace energy space."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-4-5@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Full-neighborhood elasticity with normalized Lamé coefficients",
+      "number": "Theorem 4.5",
+      "statement": "For the full-neighborhood form specified here, with the second moment \\(d\\) in (3.3), the Galerkin displacements converge in \\(L^2(\\Omega;\\mathbb R^d)\\) along every path \\(\\delta,h\\to0\\) to the zero-trace weak solution of \\(-\\operatorname{div}(2\\mu E(u)+\\lambda\\,\\operatorname{div}(u)I)=\\mathbf f\\). Here \\(E(u)=(\\nabla u+\\nabla u^T)/2\\), \\(\\mu=\\alpha/(d+2)\\) and \\(\\lambda=k-2\\alpha/[d(d+2)]\\).",
+      "assumptions": [
+        "The set \\(\\Omega\\subset\\mathbb R^d\\) is bounded and open, with piecewise planar boundary. Assume \\(0<\\delta\\le1\\) and \\(\\Omega_{I_\\delta}=\\{y\\notin\\Omega:\\operatorname{dist}(y,\\partial\\Omega)\\le\\delta\\}\\), with a homogeneous exterior volume constraint. Extend functions by zero to a common domain.",
+        "The radial kernel \\(\\gamma(|\\xi|)\\) is nonnegative and nonincreasing. Its support contains a ball about the origin and lies within the unit ball. Assume \\(|\\xi|^2\\gamma(|\\xi|)\\in L^1\\) and the normalization \\(\\int_{B_1}|\\xi|^2\\gamma(|\\xi|)d\\xi=d\\) in (3.3).",
+        "Use the scaling \\(\\gamma_\\delta(r)=\\delta^{-d-2}\\gamma(r/\\delta)\\) from (3.4).",
+        "Use the full-neighborhood variant of the linear isotropic form specified below. The material functions \\(k,\\alpha\\) are \\(C^1\\). The nonlocal forms are bounded and coercive uniformly in the horizon in the corresponding energy norms. The local form is bounded and coercive.",
+        "Fix \\(\\mathbf f\\in L^2(\\Omega;\\mathbb R^d)\\). The conforming subspaces \\(V_{\\delta,h}\\subset S_\\delta\\) are dense in the energy norm for each fixed \\(\\delta\\).",
+        "The subspace \\(\\widetilde V_{\\delta,h}\\) consists of continuous vector-valued piecewise linear functions with zero boundary values. It approximates \\(H_0^1(\\Omega;\\mathbb R^d)\\) as \\(h\\) tends to zero and is contained in \\(V_{\\delta,h}\\).",
+        "Take \\(\\Omega\\) to be a bounded Lipschitz polyhedral domain. Then an \\(H^1(\\mathbb R^d)\\) function that vanishes almost everywhere outside \\(\\Omega\\) restricts to \\(H_0^1(\\Omega)\\).",
+        "In (4.1), \\(m\\) and \\(D_\\omega^*\\), integrate each neighbor variable over \\(B_\\delta(x)\\) using zero exterior values. Keep the outer integral over \\(\\Omega\\). Thus \\(m=d\\), and bonds crossing the boundary contribute to the energy.",
+        "Take \\(k,\\alpha\\) bounded above and bounded away from zero. Require the continuous linear subspaces to approximate every \\(H_0^1\\) test in \\(H^1\\) along each joint path."
+      ],
+      "notation": [
+        "Set \\(e=z/|z|\\), \\(d\\rho=|z|^2\\gamma(|z|)\\,dz\\) on the unit ball, and \\(q_u=(u(x+\\delta z)-u(x))\\cdot e/(\\delta|z|)\\) for the zero extension of \\(u\\). Write \\(D_u=\\int q_u\\,d\\rho\\).",
+        "The revised form integrates \\(\\alpha\\int(q_u-D_u/d)(q_v-D_v/d)\\,d\\rho + kD_uD_v\\) over \\(x\\in\\Omega\\). Its Galerkin solution satisfies \\(B_\\delta(u_{\\delta,h},v)=(\\mathbf f,v)_{L^2}\\) for each trial test.",
+        "The vector-valued space \\(S_\\delta\\) has energy \\(\\int_\\Omega\\int_{B_\\delta(x)}\\gamma_\\delta(|x'-x|)|\\operatorname{Tr}(D^*\\mathbf u)(x',x)|^2dx'dx\\) and a homogeneous exterior volume constraint. The local space \\(S_0=H_0^1(\\Omega;\\mathbb R^d)\\) uses the equivalent symmetric-gradient energy.",
+        "The limiting weak form integrates \\(2\\mu E(u):E(v)+\\lambda\\,\\operatorname{div}(u)\\operatorname{div}(v)\\) on \\(\\Omega\\)."
+      ],
+      "locator": "Atlas revision of Theorem 4.5. Printed pp. 1659, PDF pp. 19.",
+      "scope": "A linear, isotropic, state-based model with zero extension. The local weak form uses the symmetric strain.",
+      "importance": "Shows how Theorem 2.9 treats discretization and the local limit for vector elasticity as well as scalar diffusion.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Use the full interaction ball, including the exterior zero values. With mass d in the second moment, the fourth angular moment gives a factor 1/(d+2). The coefficients and the neighborhood are both specified in this revision."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-lemma-3-3@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Compactness on domains with a locally graphical boundary",
+      "number": "Lemma 3.3",
+      "statement": "If \\(\\delta_n\\to0\\), \\(u_n\\in S_{\\delta_n}\\), and \\(\\sup_n\\|u_n\\|_{S_{\\delta_n}}^2<\\infty\\), then \\(u_n\\) is precompact in \\(L^2\\) after zero extension. Every limit point belongs to \\(S_0=H_0^1(\\Omega)\\).",
+      "assumptions": [
+        "The set \\(\\Omega\\subset\\mathbb R^d\\) is bounded and open, with piecewise planar boundary. Assume \\(0<\\delta\\le1\\) and \\(\\Omega_{I_\\delta}=\\{y\\notin\\Omega:\\operatorname{dist}(y,\\partial\\Omega)\\le\\delta\\}\\), with a homogeneous exterior volume constraint. Extend functions by zero to a common domain.",
+        "The radial kernel \\(\\gamma(|\\xi|)\\) is nonnegative and nonincreasing. Its support contains a ball about the origin and lies within the unit ball. Assume \\(|\\xi|^2\\gamma(|\\xi|)\\in L^1\\) and the normalization \\(\\int_{B_1}|\\xi|^2\\gamma(|\\xi|)d\\xi=d\\) in (3.3).",
+        "Use the scaling \\(\\gamma_\\delta(r)=\\delta^{-d-2}\\gamma(r/\\delta)\\) from (3.4) and a fixed right-hand side \\(f\\in L^2(\\Omega)\\).",
+        "At each boundary point the domain lies locally on one side of the continuous graph that describes its boundary. This includes bounded Lipschitz polyhedral domains and rules out internal slits."
+      ],
+      "notation": [
+        "The space \\(S_\\delta\\) consists of functions that vanish in the exterior interaction domain and have finite energy \\(\\|u\\|_{S_\\delta}^2=\\int_\\Omega\\int_{B_\\delta(x)}\\gamma_\\delta(|y-x|)(u(y)-u(x))^2\\,dy\\,dx<\\infty\\) as well as finite \\(L^2\\) norm. In the local limit, \\(S_0=H_0^1(\\Omega)\\) and \\(\\|u\\|_{S_0}=\\|\\nabla u\\|_{L^2}\\).",
+        "The form \\(b_\\delta(u,v)\\) is the polarization of the energy in (3.7), and \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\).",
+        "The solution \\(u_\\delta\\in S_\\delta\\) satisfies \\(b_\\delta(u_\\delta,v)=(f,v)_{L^2}\\) in (3.8). The finite element solution \\(u_{\\delta,h}\\in V_{\\delta,h}\\) satisfies the same equation for every finite element test function, as in (3.10).",
+        "The function \\(u_0\\in H_0^1(\\Omega)\\) is the weak solution of the local Poisson problem \\(-\\Delta u_0=f\\). On the same mesh, \\(\\widetilde V_{\\delta,h}\\) is the space of continuous piecewise linear functions with zero boundary values (Definition 3.6)."
+      ],
+      "locator": "Atlas revision of Lemma 3.3. Printed pp. 1651, PDF pp. 11.",
+      "scope": "A supporting result for nonlocal diffusion theory.",
+      "importance": "The uniform energy bound yields a strongly convergent \\(L^2\\) subsequence, supporting Theorem 3.8.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The boundary is locally a one-sided graph. This is used when identifying the zero-extended limit with a function of zero trace on the original domain. The energy bound in this version is finite."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-3-8@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Joint Galerkin limit with a common continuous linear subspace",
+      "number": "Theorem 3.8",
+      "statement": "If each \\(V_{\\delta,h}\\) contains \\(\\widetilde V_{\\delta,h}\\) on the same mesh, then \\[\\|u_{\\delta,h}-u_0\\|_{L^2(\\Omega)}\\to0\\qquad(\\delta\\to0,\\ h\\to0).\\] No particular ratio \\(\\delta/h\\) is required.",
+      "assumptions": [
+        "The set \\(\\Omega\\subset\\mathbb R^d\\) is bounded and open, with piecewise planar boundary. Assume \\(0<\\delta\\le1\\) and \\(\\Omega_{I_\\delta}=\\{y\\notin\\Omega:\\operatorname{dist}(y,\\partial\\Omega)\\le\\delta\\}\\), with a homogeneous exterior volume constraint. Extend functions by zero to a common domain.",
+        "The radial kernel \\(\\gamma(|\\xi|)\\) is nonnegative and nonincreasing. Its support contains a ball about the origin and lies within the unit ball. Assume \\(|\\xi|^2\\gamma(|\\xi|)\\in L^1\\) and the normalization \\(\\int_{B_1}|\\xi|^2\\gamma(|\\xi|)d\\xi=d\\) in (3.3).",
+        "Use the scaling \\(\\gamma_\\delta(r)=\\delta^{-d-2}\\gamma(r/\\delta)\\) from (3.4) and a fixed right-hand side \\(f\\in L^2(\\Omega)\\).",
+        "The conforming finite element spaces \\(V_{\\delta,h}\\subset S_\\delta\\) are dense in the energy norm for fixed \\(\\delta\\), as in (3.9). The mesh family has the standard finite element approximation properties used in the paper.",
+        "Assume \\(\\widetilde V_{\\delta,h}\\subset V_{\\delta,h}\\). The continuous piecewise linear spaces become dense in \\(H_0^1(\\Omega)\\) under mesh refinement.",
+        "At each boundary point the domain lies locally on one side of the continuous graph that describes its boundary. This includes bounded Lipschitz polyhedral domains and rules out internal slits.",
+        "On each mesh the continuous piecewise linear comparison space is independent of the horizon. Every zero-trace \\(H^1\\) function can be approximated in \\(H^1\\) along any prescribed sequence of refined meshes."
+      ],
+      "notation": [
+        "The space \\(S_\\delta\\) consists of functions that vanish in the exterior interaction domain and have finite energy \\(\\|u\\|_{S_\\delta}^2=\\int_\\Omega\\int_{B_\\delta(x)}\\gamma_\\delta(|y-x|)(u(y)-u(x))^2\\,dy\\,dx<\\infty\\) as well as finite \\(L^2\\) norm. In the local limit, \\(S_0=H_0^1(\\Omega)\\) and \\(\\|u\\|_{S_0}=\\|\\nabla u\\|_{L^2}\\).",
+        "The form \\(b_\\delta(u,v)\\) is the polarization of the energy in (3.7), and \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\).",
+        "The solution \\(u_\\delta\\in S_\\delta\\) satisfies \\(b_\\delta(u_\\delta,v)=(f,v)_{L^2}\\) in (3.8). The finite element solution \\(u_{\\delta,h}\\in V_{\\delta,h}\\) satisfies the same equation for every finite element test function, as in (3.10).",
+        "The function \\(u_0\\in H_0^1(\\Omega)\\) is the weak solution of the local Poisson problem \\(-\\Delta u_0=f\\). On the same mesh, \\(\\widetilde V_{\\delta,h}\\) is the space of continuous piecewise linear functions with zero boundary values (Definition 3.6)."
+      ],
+      "locator": "Atlas revision of Theorem 3.8. Printed pp. 1652, PDF pp. 12.",
+      "scope": "Homogeneous Dirichlet volume constraints, a radial kernel, and conforming Galerkin approximation. Suitable discontinuous elements are admissible if they belong to the nonlocal energy space.",
+      "importance": "Turns the abstract Theorem 2.9 into a criterion for designing finite element spaces.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Specify a one-sided boundary chart for the zero-trace step and a fixed comparison space on each mesh. The mesh path can be chosen independently of the horizon."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "N2-theorem-3-13@2",
+      "visibility": "public",
+      "paperId": "N2",
+      "version": 2,
+      "title": "Conforming cellwise constants on shape-regular convex partitions",
+      "number": "Theorem 3.13",
+      "statement": "If \\(V_{\\delta,h}\\) is a conforming space of piecewise constants and \\(h=o(\\delta)\\), equivalently \\(h/\\delta\\to0\\), then \\(\\|u_{\\delta,h}-u_0\\|_{L^2}\\to0\\) as \\(\\delta\\to0\\).",
+      "assumptions": [
+        "The set \\(\\Omega\\subset\\mathbb R^d\\) is bounded and open, with piecewise planar boundary. Assume \\(0<\\delta\\le1\\) and \\(\\Omega_{I_\\delta}=\\{y\\notin\\Omega:\\operatorname{dist}(y,\\partial\\Omega)\\le\\delta\\}\\), with a homogeneous exterior volume constraint. Extend functions by zero to a common domain.",
+        "The radial kernel \\(\\gamma(|\\xi|)\\) is nonnegative and nonincreasing. Its support contains a ball about the origin and lies within the unit ball. Assume \\(|\\xi|^2\\gamma(|\\xi|)\\in L^1\\) and the normalization \\(\\int_{B_1}|\\xi|^2\\gamma(|\\xi|)d\\xi=d\\) in (3.3).",
+        "Use the scaling \\(\\gamma_\\delta(r)=\\delta^{-d-2}\\gamma(r/\\delta)\\) from (3.4) and a fixed right-hand side \\(f\\in L^2(\\Omega)\\).",
+        "The conforming finite element spaces \\(V_{\\delta,h}\\subset S_\\delta\\) are dense in the energy norm for fixed \\(\\delta\\), as in (3.9). The mesh family has the standard finite element approximation properties used in the paper.",
+        "The piecewise constant elements must belong to \\(S_\\delta\\) and satisfy the \\(L^2\\) projection approximation property used in the paper.",
+        "The mesh-to-horizon ratio must satisfy \\(h/\\delta\\to0\\).",
+        "At each boundary point the domain lies locally on one side of the continuous graph that describes its boundary. This includes bounded Lipschitz polyhedral domains and rules out internal slits.",
+        "Use a finite convex partition of \\(\\Omega\\) up to null sets. Every cell has diameter at most \\(h\\) and contains a ball of radius at least its diameter divided by a fixed positive constant. The trial space contains every cellwise constant function with zero exterior extension, including the indicator of each cell."
+      ],
+      "notation": [
+        "The space \\(S_\\delta\\) consists of functions that vanish in the exterior interaction domain and have finite energy \\(\\|u\\|_{S_\\delta}^2=\\int_\\Omega\\int_{B_\\delta(x)}\\gamma_\\delta(|y-x|)(u(y)-u(x))^2\\,dy\\,dx<\\infty\\) as well as finite \\(L^2\\) norm. In the local limit, \\(S_0=H_0^1(\\Omega)\\) and \\(\\|u\\|_{S_0}=\\|\\nabla u\\|_{L^2}\\).",
+        "The form \\(b_\\delta(u,v)\\) is the polarization of the energy in (3.7), and \\(b_0(u,v)=\\int_\\Omega\\nabla u\\cdot\\nabla v\\).",
+        "The solution \\(u_\\delta\\in S_\\delta\\) satisfies \\(b_\\delta(u_\\delta,v)=(f,v)_{L^2}\\) in (3.8). The finite element solution \\(u_{\\delta,h}\\in V_{\\delta,h}\\) satisfies the same equation for every finite element test function, as in (3.10).",
+        "The function \\(u_0\\in H_0^1(\\Omega)\\) is the weak solution of the local Poisson problem \\(-\\Delta u_0=f\\). On the same mesh, \\(\\widetilde V_{\\delta,h}\\) is the space of continuous piecewise linear functions with zero boundary values (Definition 3.6)."
+      ],
+      "locator": "Atlas revision of Theorem 3.13. Printed pp. 1656, PDF pp. 16.",
+      "scope": "A sufficient condition for the piecewise constant method. It does not establish the correct limit for a fixed nonzero ratio \\(h/\\delta\\).",
+      "importance": "Provides a conditional remedy for the incorrect local limit identified in N1. The example allows different two-parameter paths to be compared.",
+      "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "sourceVersion": "Published in 2014 in SIAM Journal on Numerical Analysis 52(4), 1641–1665. Author qd2125 uploaded this version to Tsinghua MathSciDoc on 2017-03-14. The 2020 SIGEST version is an extension.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Specify the one-sided boundary charts, the shape of the cells, and conformity of the entire space of cellwise constants. Conformity is a substantive restriction for kernels singular at zero."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
     }
   ],
   "reviews": [
@@ -39145,6 +39457,94 @@
       "evidenceIds": [],
       "visibility": "public",
       "importanceScore": 1
+    },
+    {
+      "id": "repair-N2-theorem-2-5-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-2-5@2",
+      "to": "N2-theorem-2-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.5. Printed pp. 1645, PDF pp. 5.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "The compactness assumption now covers every sequence tending to infinity, extending the integer-indexed formulation on p. 1643.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-2-7-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-2-7@2",
+      "to": "N2-theorem-2-7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.7. Printed pp. 1646–1647, PDF pp. 6–7.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Require every pivot limit of a sequence of trial vectors with bounded energy to lie in the terminal trial space. The intersection in (2.11) still supplies common test vectors. Compactness is required along every diverging path.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-2-9-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-2-9@2",
+      "to": "N2-theorem-2-9@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.9. Printed pp. 1647–1648, PDF pp. 7–8.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Choose the two parameter sequences first. Require compactness and approximants along that path. An approximant on a different mesh sequence cannot replace it.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-3-12-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-3-12@2",
+      "to": "N2-theorem-3-12@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.12. Printed pp. 1654–1656, PDF pp. 14–16.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Keep the polynomial degrees and constraints fixed across horizons as in the construction before (3.9). Limits of trial functions stay in the same closed ambient space. The local trial space is its intersection with the zero-trace energy space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-4-5-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-4-5@2",
+      "to": "N2-theorem-4-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.5. Printed pp. 1659, PDF pp. 19.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Use the full interaction ball, including the exterior zero values. With mass d in the second moment, the fourth angular moment gives a factor 1/(d+2). The coefficients and the neighborhood are both specified in this revision.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-lemma-3-3-v2",
+      "kind": "repairs",
+      "from": "N2-lemma-3-3@2",
+      "to": "N2-lemma-3-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 3.3. Printed pp. 1651, PDF pp. 11.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "The boundary is locally a one-sided graph. This is used when identifying the zero-extended limit with a function of zero trace on the original domain. The energy bound in this version is finite.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-3-8-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-3-8@2",
+      "to": "N2-theorem-3-8@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.8. Printed pp. 1652, PDF pp. 12.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Specify a one-sided boundary chart for the zero-trace step and a fixed comparison space on each mesh. The mesh path can be chosen independently of the horizon.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N2-theorem-3-13-v2",
+      "kind": "repairs",
+      "from": "N2-theorem-3-13@2",
+      "to": "N2-theorem-3-13@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.13. Printed pp. 1656, PDF pp. 16.",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
+      "rationale": "Specify the one-sided boundary charts, the shape of the cells, and conformity of the entire space of cellwise constants. Conformity is a substantive restriction for kernels singular at zero.",
+      "evidenceIds": []
     }
   ],
   "groupNotes": [

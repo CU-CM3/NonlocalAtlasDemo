@@ -29,6 +29,14 @@ test( 'The release omits withheld versions, stale references, old links and down
         'H8-t2-1@1',
         'H8-t5-3@1',
         'N3-l3-8@1',
+        'N2-theorem-2-5@1',
+        'N2-theorem-2-7@1',
+        'N2-theorem-2-9@1',
+        'N2-theorem-3-12@1',
+        'N2-theorem-4-5@1',
+        'N2-lemma-3-3@1',
+        'N2-theorem-3-8@1',
+        'N2-theorem-3-13@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -48,7 +56,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -81,11 +89,22 @@ test( 'Printed premises and Atlas additions have separate records and no inherit
     const layer = site.claims.find( ( c ) => c.id === 'N3-l3-8@2' );
     assert( fixed.statement.includes( 'C_T' ) && fixed.title.includes( 'fixed' ) );
     assert( layer.statement.includes( '19 A' ) && layer.scope.includes( 'half' ) );
-    for ( const c of [ time, fixed, layer ] ) {
+    const paths = [ '2-5', '2-7', '2-9', '3-12', '4-5', '3-8', '3-13' ].map( ( suffix ) =>
+        site.claims.find( ( c ) => c.id === 'N2-theorem-' + suffix + '@2' ),
+    );
+    assert( paths[ 0 ].assumptions.some( ( a ) => a.includes( 'relatively compact' ) ) );
+    assert( paths[ 1 ].assumptions.some( ( a ) => a.includes( 'closed in' ) ) );
+    assert( paths[ 2 ].assumptions.some( ( a ) => a.includes( 'each prescribed path' ) ) );
+    assert( paths[ 3 ].assumptions.some( ( a ) => a.includes( 'same degrees' ) ) );
+    assert( paths[ 4 ].statement.includes( 'd+2' ) );
+    paths.push( site.claims.find( ( c ) => c.id === 'N2-lemma-3-3@2' ) );
+    for ( const c of paths.slice( 5 ) )
+        assert( c.assumptions.some( ( a ) => a.includes( 'continuous graph' ) ) );
+    for ( const c of [ time, fixed, layer, ...paths ] ) {
         assert.equal( c.extractionStatus, 'repaired_statement' );
         assert( !site.kernel.byClaim[ c.id.replace( '@2', '@1' ) ] );
     }
-    for ( const c of [ printed, revised, time, fixed, layer ] ) {
+    for ( const c of [ printed, revised, time, fixed, layer, ...paths ] ) {
         assert(
             archived.edges.some(
                 ( e ) => e.kind === 'repairs' && e.from === c.id && e.to === c.id.replace( '@2', '@1' ),

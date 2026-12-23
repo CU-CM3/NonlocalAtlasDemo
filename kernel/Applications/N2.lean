@@ -27,7 +27,7 @@ namespace Applications.N2
 
 variable {H V : Type*} [NormedAddCommGroup H]
 
--- claim: N2-theorem-2-5@1
+-- claim: N2-theorem-2-5@2
 /-- Compactness and identification of the limit, p. 1645.
     The limit weak equation has at most one admissible solution.
     Compactness and consistency on each admissible path are inputs. -/
@@ -69,7 +69,7 @@ theorem cea (a : H →ₗ[ℝ] H →ₗ[ℝ] ℝ) (rhs : H → ℝ)
 
 #print axioms cea
 
--- claim: N2-theorem-2-7@1
+-- claim: N2-theorem-2-7@2
 /-- Fixed mesh, pp. 1646–1647. Split the tested form into the
     value at a cluster point and a remainder as in (2.12)–(2.13).
     Admissibility of cluster points in the local trial space and
@@ -99,7 +99,7 @@ end Energy
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
--- claim: N2-theorem-2-9@1
+-- claim: N2-theorem-2-9@2
 /-- Joint limit along the given path, pp. 1647–1648. Bound the cost of
     replacing each fixed test by discrete tests, then identify all
     cluster points. The test bound packages stability and embedding.
@@ -126,7 +126,7 @@ theorem jointLimit (u : ℕ → H) (target : H) (D : Set H)
 
 #print axioms jointLimit
 
--- claim: N2-theorem-3-8@1
+-- claim: N2-theorem-3-8@2
 /-- Scalar P1 route, p. 1652. Assume interpolation on a sufficient
     set of smooth tests. Extra discrete functions do not obstruct this
     argument provided the enlarged method retains compactness and stability.
@@ -169,7 +169,7 @@ theorem energyOnFixedSpace [NormedSpace ℝ H] [FiniteDimensional ℝ H]
 
 #print axioms energyOnFixedSpace
 
--- claim: N2-theorem-3-12@1
+-- claim: N2-theorem-3-12@2
 /-- Admissibility on a fixed mesh, pp. 1654–1656. In the special
     case of eventual membership in each fixed trial space, every
     compactness limit belongs to the intersection. This extra condition
@@ -186,7 +186,7 @@ theorem intersectionLimit [NormedSpace ℝ H] {I : Type*}
 
 #print axioms intersectionLimit
 
--- claim: N2-theorem-3-13@1
+-- claim: N2-theorem-3-13@2
 /-- Piecewise constants, p. 1656. A positive-power residual estimate
     on fixed tests suffices on paths with h/δ → 0. Its derivation from
     fractional projection and kernel moment bounds remains open here.
@@ -213,7 +213,7 @@ theorem cellRatio {T : Type*} (u : ℕ → H) (target : H) (D : Set H)
 
 #print axioms cellRatio
 
--- claim: N2-theorem-4-5@1
+-- claim: N2-theorem-4-5@2
 /-- Vector P1 route, p. 1659. Assemble scalar test approximations
     in every coordinate, then pass to the joint limit for the coupled
     form. No decoupling of the displacement equation is assumed.
@@ -332,7 +332,7 @@ theorem volumePoincare (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
 
 #print axioms volumePoincare
 
--- claim: N2-lemma-3-3@1
+-- claim: N2-lemma-3-3@2
 /-- Lemma 3.3, p. 1651. Under a common finite energy bound prove compact
 L² closure and classify every cluster point by vanishing outside Ω and
 global L² weak first derivatives. The common bound is finite, stronger
@@ -376,7 +376,7 @@ variable {X Y : Type*} {E : ℕ → Type*}
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℝ (E n)]
 
--- claim: N2-theorem-2-5@1
+-- claim: N2-theorem-2-5@2
 /-- Theorem 2.5, p. 1645. Construct both weak solutions by Lax–Milgram
 and prove the uniform energy bound and strong pivot limit. A path
 supplies the embeddings, form bounds, symmetric test representation,
@@ -415,7 +415,7 @@ theorem fixedModel [CompleteSpace X] (B : X →L[ℝ] X →L[ℝ] ℝ) (co : IsC
 
 #print axioms fixedModel
 
--- claim: N2-theorem-2-7@1
+-- claim: N2-theorem-2-7@2
 /-- Theorem 2.7, pp. 1646–1647. Construct Galerkin solutions in varying
 trial spaces and pass to the fixed-mesh limit using (2.12) and (2.13).
 This proof additionally assumes sequential membership of bounded
@@ -435,7 +435,7 @@ theorem fixedTrialLimit (P : VariationalPath X Y E)
 
 #print axioms fixedTrialLimit
 
--- claim: N2-theorem-2-9@1
+-- claim: N2-theorem-2-9@2
 /-- Theorem 2.9, pp. 1647–1648. On a prescribed simultaneous path,
 construct the Galerkin solutions and prove convergence directly from
 the path hypotheses and (2.6) for its dense tests. This uses

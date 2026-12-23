@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 local notation "X" => Lp ℝ 2 (volume : Measure E)
 
--- claim: N2-theorem-3-8@1
+-- claim: N2-theorem-3-8@2
 /-- Theorem 3.8, p. 1652, for subspaces satisfying an explicit affine
 interpolation criterion. Each segment splits into finitely many pieces
 with exact nodal increments, affine reproduction and uniformly controlled

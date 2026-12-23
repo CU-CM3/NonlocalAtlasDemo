@@ -48,7 +48,7 @@ theorem volumeInverse (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
 
 #print axioms volumeInverse
 
--- claim: N2-lemma-3-3@1
+-- claim: N2-lemma-3-3@2
 /-- Applying Lemma 3.3, p. 1651, to the solutions of (3.10), construct
 the unique conforming Galerkin solution up to null sets on every complete
 trial subspace and derive relative compactness as the horizon shrinks.

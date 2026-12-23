@@ -82,6 +82,7 @@ public import NonlocalKernel.FiniteDiffusion
 public import NonlocalKernel.FixedTrial
 public import NonlocalKernel.Flow
 public import NonlocalKernel.FourierWeight
+public import NonlocalKernel.FourthMoments
 public import NonlocalKernel.Fractional
 public import NonlocalKernel.FractionalFourier
 public import NonlocalKernel.FractionalInversion

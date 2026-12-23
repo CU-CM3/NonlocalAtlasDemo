@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 local notation "X" => Lp ℝ 2 (volume : Measure E)
 
--- claim: N2-theorem-3-8@1
+-- claim: N2-theorem-3-8@2
 /-- Theorem 3.8, p. 1652, identification step. Along a given path, construct
 the conforming Galerkin solutions of (3.10) and prove that all their L²
 cluster points solve the distributional Poisson equation, possess global
@@ -51,7 +51,7 @@ theorem volumeWeak (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
 
 #print axioms volumeWeak
 
--- claim: N2-theorem-3-8@1
+-- claim: N2-theorem-3-8@2
 /-- Theorem 3.8, p. 1652, strong limit for (3.7) and (3.10) along an
 arbitrary shrinking path satisfying the two stated density hypotheses.
 Smooth interior functions must be approximable in physical energy along
