@@ -63,14 +63,14 @@ const selectedSection =
         </details>
         <ContributionMatrix
             :prefix="prefix"
-            @select="emit( 'select', $event )"
+            @select="emit( 'select', $event, 'theory' )"
             section="theory"
             :results="theory"
             :initial-id="selectedSection === 'theory' ? claimId : undefined"
         />
         <ContributionMatrix
             :prefix="prefix"
-            @select="emit( 'select', $event )"
+            @select="emit( 'select', $event, 'numerical' )"
             section="numerical"
             :results="numerical"
             :initial-id="selectedSection === 'numerical' ? claimId : undefined"

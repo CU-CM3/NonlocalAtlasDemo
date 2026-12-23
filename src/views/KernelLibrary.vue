@@ -3,9 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import KernelProof from '../components/KernelProof.vue';
 import { rich, textTitle } from '../reading.js';
 import { paperHref } from '../router/index.js';
+import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
 import {
+    addressMatches,
     downloadPackage,
     kernelHref,
+    matchDeclaration,
     loadCatalog,
     proofScopes,
     scopeNote,
@@ -20,17 +23,17 @@ const search = ref( '' );
 const section = ref( 'proofs' );
 const scope = ref( '' );
 const selection = ref( '' );
+const requested = ref( '' );
 const list = ref( null );
 const heading = ref( null );
 const query = ref( null );
+const proofViewer = ref( null );
 const failed = ref( false );
 const downloadState = ref( '' );
 const missing = ref( '' );
 const counts = kernel.counts;
 const steps = new Set(
-    data.claims
-        .filter( ( c ) => targetProof( kernel, c.id )?.kind === 'step' )
-        .map( ( c ) => c.paperId ),
+    data.claims.filter( ( c ) => targetProof( kernel, c.id )?.kind === 'step' ).map( ( c ) => c.paperId ),
 );
 const lean = kernel.toolchain.split( ':v' ).at( -1 );
 const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format(
@@ -122,6 +125,47 @@ const result = computed( () => {
 const current = computed(
     () => result.value.find( ( row ) => row.id === selection.value ) || result.value[ 0 ],
 );
+function picked( row ) {
+    if ( !row?.proof ) return '';
+    if ( row.id === selection.value && row.proof.names.includes( requested.value ) )
+        return requested.value;
+    return matchDeclaration( row.proof, search.value );
+}
+
+const activeProof = computed( () => picked( current.value ) );
+
+function hrefFor( row ) {
+    return row?.proof?.names.length > 1
+        ? kernelHref( row.id, picked( row ) )
+        : row?.href || kernelHref();
+}
+
+function chooseProof( name ) {
+    const row = current.value;
+    if ( !row?.proof?.names.includes( name ) ) return;
+    selection.value = row.id;
+    requested.value = name;
+    const url = hrefFor( row );
+    if ( location.search !== url.slice( 2 ) ) history.pushState( {}, '', url );
+}
+
+const assessments = computed( () => {
+    const row = current.value;
+    if ( !row?.claim ) return [];
+    const sections = contributions( data, row.paper.id );
+    return Object.entries( sections ).flatMap( ( [ area, items ] ) =>
+        items
+            .filter( ( item ) => item.claim.id === row.id )
+            .map( ( item ) => ( {
+                area,
+                label: confidenceLabels[ item.status ],
+                reason: confidenceReason( item ),
+                correction: item.assessments.some( ( review ) => review.correction ),
+                href: './' + paperHref( row.paper.id, row.id, area ),
+            } ) ),
+    );
+} );
+
 const usages = computed( () => {
     if ( !current.value?.d ) return [];
     const names = catalog.value.children.get( current.value.id ) || [];
@@ -131,15 +175,15 @@ const usages = computed( () => {
             name,
             id: d.claim || name,
             claim: d.claim,
-            href: d.claim ? kernelHref( d.claim ) : kernelHref( '', name ),
+            href: kernelHref( d.claim || '', name ),
         };
     } );
 } );
 
-function jump( id, push = true ) {
+function jump( id, push = true, name = '' ) {
     const row = claims.value.find( ( c ) => c.id === id ) || libraryRows.value.find( ( d ) => d.id === id );
-    if ( !row ) {
-        missing.value = id;
+    if ( !row || ( name && !addressMatches( kernel, id, name ) ) ) {
+        missing.value = [ id, name ].filter( Boolean ).join( ' · ' );
         return;
     }
     missing.value = '';
@@ -150,8 +194,11 @@ function jump( id, push = true ) {
         scope.value = row.kind || '';
     }
     selection.value = row.id;
-    if ( push && location.search !== row.href.slice( 2 ) ) history.pushState( {}, '', row.href );
+    requested.value = name;
+    const url = hrefFor( row );
+    if ( push && location.search !== url.slice( 2 ) ) history.pushState( {}, '', url );
     nextTick( () => {
+        if ( push ) proofViewer.value?.showRoot();
         const active = list.value?.querySelector( '[aria-current=true]' );
         if (
             active &&
@@ -168,7 +215,9 @@ function jump( id, push = true ) {
     } );
 }
 
-function switchTab( id ) {
+function switchTab( id, push = true ) {
+    if ( push && id !== section.value ) history.pushState( {}, '', kernelHref() );
+    requested.value = '';
     missing.value = '';
     section.value = id;
     search.value = '';
@@ -178,6 +227,8 @@ function switchTab( id ) {
 }
 
 function changeFilter() {
+    proofViewer.value?.showRoot();
+    requested.value = '';
     missing.value = '';
     selection.value = '';
     if ( list.value ) list.value.scrollTop = 0;
@@ -187,14 +238,30 @@ function readAddress() {
     const params = new URLSearchParams( location.search );
     const name = params.get( 'declaration' );
     const id = params.get( 'lean' );
-    if ( id || name ) jump( id || name, false );
-    else switchTab( 'proofs' );
+    const saved = history.state?.library;
+    if ( saved?.release === kernel.digest ) {
+        section.value = saved.section;
+        scope.value = saved.scope;
+        search.value = saved.search;
+        selection.value = '';
+        requested.value = '';
+        missing.value = '';
+    } else {
+        switchTab( 'proofs', false );
+    }
+    if ( id || name ) jump( id || name, false, id && name ? name : '' );
 }
 
-watch( current, ( row ) => {
+watch( [ current, activeProof, missing, scope, section, search ], ( [ row ] ) => {
     if ( !catalog.value || missing.value ) return;
-    const url = row?.href || kernelHref();
-    if ( location.search !== url.slice( 2 ) ) history.replaceState( {}, '', url );
+    const url = hrefFor( row );
+    const library = {
+        release: kernel.digest,
+        section: section.value,
+        scope: scope.value,
+        search: search.value,
+    };
+    history.replaceState( { ...history.state, library }, '', url );
     document.title = ( row?.caption || 'Coverage' ) + ' · Lean library · Nonlocal Atlas';
 } );
 async function load() {
@@ -278,8 +345,8 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                 <summary>Coverage and build instructions</summary>
                 <p>
                     {{ steps.size }} papers have at least one proof step tied to a full-text
-                    statement. The other {{ counts.papers - steps.size }} linked papers have
-                    related models, examples or counterexamples only.
+                    statement. The other {{ counts.papers - steps.size }} linked papers have related
+                    models, examples or counterexamples only.
                 </p>
                 <p>
                     {{ counts.mappedTheorems }} checked Lean declarations correspond to
@@ -374,9 +441,9 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                         <a
                             v-for="row in result"
                             :key="row.id"
-                            :href="row.href"
-                            :aria-current="current?.id === row.id ? 'true' : undefined"
-                            @click.left.exact.prevent="jump( row.id )"
+                            :href="hrefFor( row )"
+                            :aria-current="!missing && current?.id === row.id ? 'true' : undefined"
+                            @click.left.exact.prevent="jump( row.id, true, picked( row ) )"
                         >
                             <span>{{ row.caption }}</span>
                             <strong>{{ row.label }}</strong>
@@ -412,7 +479,23 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                             <p class="locator">
                                 {{ current.claim.sourceVersion }} · {{ current.claim.locator }}
                             </p>
-                            <details class="original">
+                            <div :key="current.id" class="review">
+                                <p v-for="review in assessments" :key="review.area">
+                                    <strong>
+                                        Atlas review{{
+                                            assessments.length > 1 ? ' · ' + review.area : ''
+                                        }}
+                                        · {{ review.label }}.
+                                    </strong>
+                                    {{ review.reason }}
+                                    <template v-if="review.correction">
+                                        The proposed correction needs a separate statement
+                                        comparison.
+                                    </template>
+                                    <a :href="review.href">See review and conditions ↗</a>
+                                </p>
+                            </div>
+                            <details :key="current.id + '-statement'" class="original">
                                 <summary>Atlas statement and assumptions</summary>
                                 <p v-html="rich( current.claim.statement )"></p>
                                 <ul>
@@ -453,8 +536,10 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                             </h2>
                             <p v-if="current.d.claim">
                                 <a
-                                    :href="kernelHref( current.d.claim )"
-                                    @click.left.exact.prevent="jump( current.d.claim )"
+                                    :href="kernelHref( current.d.claim, current.d.name )"
+                                    @click.left.exact.prevent="
+                                        jump( current.d.claim, true, current.d.name )
+                                    "
                                 >
                                     Open {{ current.d.claim }} and its scope ↗
                                 </a>
@@ -469,9 +554,11 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                         </template>
                         <KernelProof
                             v-if="current.proof || current.d"
+                            ref="proofViewer"
                             :key="current.id"
                             :claim="current.claim"
-                            :declaration="current.d?.name"
+                            :declaration="current.d?.name || activeProof"
+                            @choose="chooseProof"
                         />
                         <details v-if="usages.length" class="callers">
                             <summary>
@@ -482,7 +569,9 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                                 <li v-for="usage in usages" :key="usage.name">
                                     <a
                                         :href="usage.href"
-                                        @click.left.exact.prevent="jump( usage.id )"
+                                        @click.left.exact.prevent="
+                                            jump( usage.id, true, usage.claim ? usage.name : '' )
+                                        "
                                     >
                                         {{ usage.name }}
                                     </a>
@@ -821,6 +910,18 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
     margin: 6px 0 16px;
     font-size: 13px;
     color: var(--sub);
+}
+.review {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #495d56;
+}
+.review p {
+    margin: 10px 0;
+}
+.review strong {
+    font-weight: 600;
+    color: #30473e;
 }
 .original {
     padding: 10px 0;

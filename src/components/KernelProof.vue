@@ -24,8 +24,10 @@ const props = defineProps( {
     declaration: String,
     embedded: Boolean,
 } );
+const emit = defineEmits( [ 'choose' ] );
 const kernel = inject( 'kernel' );
 const memory = inject( 'leanReading' );
+const byId = inject( 'kernelClaims' );
 const library = shallowRef( null );
 const viewer = ref( null );
 const choice = ref( null );
@@ -39,6 +41,7 @@ const entry = computed( () => targetProof( kernel, props.claim?.id ) );
 const choices = computed( () => entry.value?.names || [ props.declaration ].filter( Boolean ) );
 const current = computed( () => path.value.at( -1 ) || choice.value || choices.value[ 0 ] );
 const item = computed( () => library.value?.declarations.get( current.value ) );
+const linked = computed( () => byId.get( item.value?.claim ) );
 const moduleFile = computed( () => library.value.modules.get( item.value.module ) );
 const intro = computed( () => scopeNote( library.value, item.value ) );
 const source = computed( () => excerpt( library.value, item.value, full.value ) );
@@ -46,23 +49,60 @@ const rows = computed( () => sourceLines( source.value, full.value ? 1 : item.va
 const origin = computed(
     () => ( props.embedded ? 'inline:' : 'page:' ) + ( props.claim?.id || props.declaration ),
 );
-const state = memory.get( origin.value ) || { positions: new Map() };
+const saved = history.state?.leanPosition;
+const resume =
+    saved?.digest === kernel.digest && saved.origin === origin.value && saved.url === location.href
+        ? saved
+        : null;
+const state = memory.get( origin.value ) || resume?.state || { positions: new Map() };
+state.modes ??= new Map();
+let observer;
+let lastWidth;
 let active = true;
 let timer;
 
-if ( state.name && choices.value.includes( state.name ) ) {
+if ( props.declaration && choices.value.includes( props.declaration ) )
+    choice.value = props.declaration;
+if (
+    state.name &&
+    ( !choice.value || choice.value === state.name ) &&
+    choices.value.includes( state.name )
+) {
     choice.value = state.name;
-    path.value = state.path || [];
+    if ( resume?.state === state ) path.value = state.path || [];
     wrapped.value = state.wrapped;
-    full.value = state.full;
+    full.value = Boolean( state.modes.get( current.value ) );
+}
+
+// Store a line and its screen offset. Raw scrollTop points at a different theorem
+// after text wrapping or a change of width.
+function anchor( pane ) {
+    const lines = pane.firstElementChild.children;
+    const top = pane.scrollTop;
+    let start = 0;
+    let end = lines.length;
+    while ( start < end ) {
+        const mid = Math.floor( ( start + end ) / 2 );
+        if ( lines[ mid ].offsetTop < top + 3 ) start = mid + 1;
+        else end = mid;
+    }
+    const target = pane.querySelector( '[data-start]' );
+    const line =
+        target && Math.abs( target.offsetTop - top - 24 ) <= 2
+            ? target
+            : lines[ Math.min( start, lines.length - 1 ) ];
+    return { number: line.dataset.line, y: line.offsetTop - top, x: pane.scrollLeft };
 }
 
 function remember() {
     if ( !item.value ) return;
     const pane = viewer.value;
-    if ( pane?.clientHeight ) {
-        state.positions.set( current.value + ':' + full.value, [ pane.scrollLeft, pane.scrollTop ] );
+    // Browser layout can fire a scroll before ResizeObserver. Preserve the
+    // pre-resize anchor until restore() sees the new width.
+    if ( pane?.clientHeight && pane.clientWidth === lastWidth ) {
+        state.positions.set( current.value + ':' + full.value, anchor( pane ) );
     }
+    state.modes.set( current.value, full.value );
     Object.assign( state, {
         name: choice.value || choices.value[ 0 ],
         path: [ ...path.value ],
@@ -75,9 +115,26 @@ function remember() {
 function restore() {
     const pane = viewer.value;
     if ( !pane?.clientHeight || !item.value ) return;
+    lastWidth = pane.clientWidth;
     const line = pane.querySelector( '[data-start]' );
     const offset = full.value && line ? Math.max( 0, line.offsetTop - 24 ) : 0;
-    pane.scrollTo( ...( state.positions.get( current.value + ':' + full.value ) || [ 0, offset ] ) );
+    const saved = state.positions.get( current.value + ':' + full.value );
+    const anchor = saved && pane.querySelector( '[data-line="' + saved.number + '"]' );
+    pane.scrollTo( saved?.x || 0, anchor ? anchor.offsetTop - saved.y : offset );
+}
+
+function rememberPage() {
+    if ( !viewer.value?.clientHeight || !root.value?.isConnected ) return;
+    if ( props.embedded && !location.hash.includes( encodeURIComponent( props.claim.id ) ) ) return;
+    remember();
+    const leanPosition = {
+        digest: kernel.digest,
+        origin: origin.value,
+        url: location.href,
+        y: root.value.getBoundingClientRect().top,
+        state,
+    };
+    history.replaceState( { ...history.state, leanPosition }, '' );
 }
 
 async function load() {
@@ -85,10 +142,25 @@ async function load() {
     try {
         const catalog = await loadCatalog( kernel );
         if ( !active ) return;
+        let parent = choice.value || choices.value[ 0 ];
+        for ( const child of path.value ) {
+            if ( !catalog.declarations.get( parent )?.requires.includes( child ) ) {
+                path.value = [];
+                break;
+            }
+            parent = child;
+        }
         library.value = catalog;
         if ( !item.value ) throw new Error( 'Unknown declaration' );
         await nextTick();
+        if ( !active ) return;
         restore();
+        observer = new ResizeObserver( () => {
+            if ( viewer.value?.clientWidth !== lastWidth ) restore();
+        } );
+        observer.observe( viewer.value );
+        if ( resume && resume.state === state && viewer.value?.clientHeight )
+            window.scrollBy( 0, root.value.getBoundingClientRect().top - resume.y );
     } catch {
         if ( active ) failed.value = true;
     }
@@ -97,15 +169,17 @@ async function load() {
 async function select( name, mode ) {
     remember();
     copying.value = '';
-    if ( mode === 'file' ) full.value = !full.value;
+    if ( mode === 'wrap' ) wrapped.value = !wrapped.value;
+    else if ( mode === 'file' ) full.value = !full.value;
     else {
-        full.value = false;
         if ( mode === 'up' ) path.value = path.value.slice( 0, -1 );
         else if ( mode === 'child' ) path.value = [ ...path.value, name ];
         else {
             path.value = [];
             choice.value = name;
+            if ( mode === 'choice' ) emit( 'choose', name );
         }
+        full.value = Boolean( state.modes.get( current.value ) );
     }
     await nextTick();
     restore();
@@ -128,20 +202,33 @@ async function copy() {
     }, 3500 );
 }
 
-onMounted( load );
+onMounted( () => {
+    load();
+    window.addEventListener( 'pagehide', rememberPage );
+} );
 onBeforeUnmount( () => {
     active = false;
+    observer?.disconnect();
+    window.removeEventListener( 'pagehide', rememberPage );
     clearTimeout( timer );
     remember();
 } );
 watch(
     () => props.declaration,
     () => {
-        if ( props.declaration && choices.value.includes( props.declaration ) )
+        if (
+            props.declaration &&
+            choices.value.includes( props.declaration ) &&
+            props.declaration !== current.value
+        )
             select( props.declaration );
     },
 );
-defineExpose( { restore, remember } );
+function showRoot() {
+    if ( path.value.length ) select( choice.value || choices.value[ 0 ] );
+}
+
+defineExpose( { restore, remember, showRoot } );
 </script>
 
 <template>
@@ -164,7 +251,7 @@ defineExpose( { restore, remember } );
                     :key="name"
                     type="button"
                     :aria-pressed="!path.length && name === current"
-                    @click="select( name )"
+                    @click="select( name, 'choice' )"
                 >
                     {{ i + 1 }} · {{ name.split( '.' ).at( -1 ) }}
                 </button>
@@ -174,10 +261,16 @@ defineExpose( { restore, remember } );
                 <button v-if="path.length > 1" type="button" @click="select( choice || choices[ 0 ] )">
                     Original declaration
                 </button>
-                <span>Dependency · depth {{ path.length }}</span>
+                <span>Dependency of {{ choice || choices[ 0 ] }} · depth {{ path.length }}</span>
             </div>
             <p class="decl">
                 <code>{{ item.name }}</code>
+            </p>
+            <p v-if="path.length" class="dependency-scope">
+                <a v-if="linked" :href="kernelHref( linked.id, current )">
+                    {{ linked.id }} · {{ linked.locator }} ↗
+                </a>
+                <span v-else>Supporting declaration · no direct Atlas result link.</span>
             </p>
             <p v-if="intro" class="scope-copy">{{ intro }}</p>
             <details class="checked-type" :key="item.name">
@@ -186,7 +279,10 @@ defineExpose( { restore, remember } );
                     Lean includes variables and assumptions introduced above the excerpt. Its
                     standard display can abbreviate proof terms.
                 </p>
-                <pre tabindex="0" :aria-label="item.name + ' type'"><code>{{ item.signature }}</code></pre>
+                <pre
+                    tabindex="0"
+                    :aria-label="item.name + ' type'"
+                ><code>{{ item.signature }}</code></pre>
             </details>
             <div class="source-header">
                 <span>{{ moduleFile.filename }} · {{ item.start }}–{{ item.end }}</span>
@@ -194,7 +290,7 @@ defineExpose( { restore, remember } );
                     <button type="button" :aria-pressed="full" @click="select( null, 'file' )">
                         {{ full ? 'Excerpt' : 'Full file' }}
                     </button>
-                    <button type="button" :aria-pressed="wrapped" @click="wrapped = !wrapped">
+                    <button type="button" :aria-pressed="wrapped" @click="select( null, 'wrap' )">
                         Wrap
                     </button>
                     <button type="button" @click="copy">Copy</button>
@@ -237,9 +333,13 @@ defineExpose( { restore, remember } );
             <details class="receipt">
                 <summary>Reproduce and inspect</summary>
                 <dl>
-                    <template v-if="claim">
+                    <template v-if="linked">
                         <dt>Atlas version</dt>
-                        <dd>{{ claim.id }} · {{ claim.sourceVersion }} · {{ claim.locator }}</dd>
+                        <dd>{{ linked.id }} · {{ linked.sourceVersion }} · {{ linked.locator }}</dd>
+                    </template>
+                    <template v-else>
+                        <dt>Atlas version</dt>
+                        <dd>No direct result link for this declaration.</dd>
                     </template>
                     <dt>Build module</dt>
                     <dd>
@@ -262,8 +362,17 @@ defineExpose( { restore, remember } );
                     <dd>{{ kernel.digest }}</dd>
                 </dl>
             </details>
-            <a v-if="embedded" :href="kernelHref( claim.id )" class="explore">
-                Open in Lean library and download project ↗
+            <a
+                v-if="embedded || path.length"
+                :href="kernelHref( linked?.id || '', current )"
+                class="explore"
+            >
+                {{
+                    path.length
+                        ? 'Open this dependency'
+                        : 'Open in Lean library and download project'
+                }}
+                ↗
             </a>
         </template>
     </div>
@@ -372,6 +481,7 @@ defineExpose( { restore, remember } );
     max-width: 100%;
     overflow: auto;
     overscroll-behavior: contain;
+    overflow-anchor: none;
     padding: 14px 0;
     margin: 0 0 14px;
     position: relative;
@@ -454,7 +564,11 @@ defineExpose( { restore, remember } );
     color: #163b36;
     border-radius: 6px;
     text-align: left;
-    font: 13px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font:
+        13px/1.6 ui-monospace,
+        'Cascadia Mono',
+        Consolas,
+        monospace;
 }
 .checked-type code {
     padding: 0;

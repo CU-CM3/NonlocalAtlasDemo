@@ -27,6 +27,24 @@ export function targetProof( kernel, id ) {
     return Object.hasOwn( kernel?.byClaim || {}, id ) ? kernel.byClaim[ id ] : null;
 }
 
+// A claim may have more than one checked declaration. Only an unambiguous
+// name match can override the default when searching the claim list.
+export function matchDeclaration( proof, query = '' ) {
+    if ( !proof ) return '';
+    const names = proof.names;
+    for ( const token of query.toLowerCase().split( /\s+/ ).filter( Boolean ) ) {
+        const exact = names.find( ( name ) => name.toLowerCase() === token );
+        if ( exact ) return exact;
+        const partial = names.filter( ( name ) => name.toLowerCase().includes( token ) );
+        if ( partial.length === 1 ) return partial[ 0 ];
+    }
+    return names[ 0 ];
+}
+
+export function addressMatches( kernel, id, name ) {
+    return !id || !name || Boolean( targetProof( kernel, id )?.names.includes( name ) );
+}
+
 async function verifiedBytes( url, digest ) {
     const response = await fetch( url, { cache: 'no-cache' } );
     if ( !response.ok ) throw new Error( 'Download failed' );

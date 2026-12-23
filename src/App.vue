@@ -459,8 +459,8 @@ async function followLocation( { openSearch = false } = {} ) {
     if ( help.value.open ) help.value.close();
     article.value?.remember?.();
     if ( record ) {
-        // A pasted link also needs its own position in the cached reader.
-        if ( [ 'reader', 'paths' ].includes( record.kind ) && history.state?.entry == null )
+        // Keep an independent entry when a paper updates the selected result in place.
+        if ( [ 'reader', 'paths', 'paper' ].includes( record.kind ) && history.state?.entry == null )
             history.replaceState( { ...history.state, entry: ++entry }, '' );
         if ( history.state?.origin ) mode.value = history.state.origin;
         else if ( record.kind === 'comparison' || record.kind === 'paths' ) mode.value = 'results';
@@ -479,7 +479,11 @@ async function followLocation( { openSearch = false } = {} ) {
             galaxyOrigin: history.state?.galaxyOrigin,
             // The reader and the path controls update a bookmark in place.
             key:
-                ( [ 'reader', 'paths' ].includes( record.kind ) ? '#' + record.kind : location.hash ) +
+                ( record.kind === 'paper'
+                    ? paperHref( record.paper.id )
+                    : [ 'reader', 'paths' ].includes( record.kind )
+                      ? '#' + record.kind
+                      : location.hash ) +
                 ':' +
                 ( history.state?.entry ?? 0 ),
             previous: history.state?.previous,
@@ -625,8 +629,13 @@ onBeforeUnmount( () => {
             </span>
             <span v-else>Find results</span>
         </button>
-        <a v-if="mode === 'reading' && data.kernel" class="lean-library-link"
-            href="./?lean=" title="Lean library" aria-label="Lean library">
+        <a
+            v-if="mode === 'reading' && data.kernel"
+            class="lean-library-link"
+            href="./?lean="
+            title="Lean library"
+            aria-label="Lean library"
+        >
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
             </svg>

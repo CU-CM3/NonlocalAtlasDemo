@@ -3,19 +3,44 @@ import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
 import { kernelHref, proofScopes, targetProof } from '../kernel.js';
 import KernelProof from './KernelProof.vue';
 
-const { claim } = defineProps( { claim: { type: Object, required: true } } );
+const { claim, section } = defineProps( {
+    claim: { type: Object, required: true },
+    section: String,
+} );
 const modules = inject( 'leanModules', {} );
 const kernel = inject( 'kernel', null );
 const proof = computed( () => targetProof( kernel, claim.id ) );
-const opened = ref( false );
+const bookmark = inject( 'paperBookmark', null );
+const address = new URLSearchParams( location.hash.split( '?' )[ 1 ] );
+const request = bookmark && address.get( 'section' ) === section ? address.get( 'proof' ) : null;
+const selected = ref( proof.value?.names.includes( request ) ? request : '' );
+const opened = ref( Boolean( selected.value ) );
+const expanded = ref( opened.value );
+
+function choose( name ) {
+    if ( !proof.value.names.includes( name ) ) return;
+    selected.value = name;
+    bookmark?.( { id: claim.id, section }, name );
+}
 const panel = ref( null );
+function bookmarkOpenProof() {
+    if ( !proof.value ) return;
+    const names = proof.value.names;
+    choose( names.includes( selected.value ) ? selected.value : names[ 0 ] );
+}
+defineExpose( { bookmarkOpenProof } );
+
 async function toggleProof( event ) {
-    if ( event.currentTarget.open ) {
+    if ( !event.currentTarget.isConnected ) return;
+    expanded.value = event.currentTarget.open;
+    if ( expanded.value ) {
         opened.value = true;
+        bookmarkOpenProof();
         await nextTick();
         panel.value?.restore();
     } else {
         panel.value?.remember();
+        bookmark?.( { id: claim.id, section }, undefined, true );
     }
 }
 const file = computed( () => modules[ claim.paperId ] );
@@ -69,13 +94,28 @@ function download() {
 </script>
 
 <template>
-    <details v-if="proof" class="lean-step release-step" :data-lean="claim.id"
-        :data-scope="proof.kind" @toggle="toggleProof">
-        <summary>Lean verification · {{ proofScopes[ proof.kind ].label }}
-            <span v-if="proof.names.length > 1"> · {{ proof.names.length }} declarations</span>
+    <details
+        v-if="proof"
+        class="lean-step release-step"
+        :data-lean="claim.id"
+        :data-scope="proof.kind"
+        :open="expanded"
+        @toggle="toggleProof"
+    >
+        <summary>
+            Lean verification · {{ proofScopes[ proof.kind ].label }}
+            <span v-if="proof.names.length > 1">· {{ proof.names.length }} declarations</span>
         </summary>
         <p>{{ proofScopes[ proof.kind ].note }}</p>
-        <KernelProof v-if="opened" ref="panel" :key="claim.id" :claim="claim" embedded />
+        <KernelProof
+            v-if="opened"
+            ref="panel"
+            :key="claim.id"
+            :claim="claim"
+            :declaration="selected"
+            embedded
+            @choose="choose"
+        />
     </details>
     <p v-else-if="kernel && !step" class="no-lean">
         No Lean verification for this result version.
@@ -169,22 +209,27 @@ function download() {
 
 <style scoped>
 .no-lean {
-    font: 13px/1.55 system-ui, sans-serif;
+    font:
+        13px/1.55 system-ui,
+        sans-serif;
     color: #536262;
     margin: 12px 0;
 }
-.no-lean a { color: #255e52; }
+.no-lean a {
+    color: #255e52;
+}
 .lean-step.release-step {
     background: #f7fbfa;
     border-color: #abc9bf;
     padding: 13px 15px;
     text-align: left;
 }
-.release-step[data-scope=counterexample] {
+.release-step[data-scope='counterexample'] {
     border-color: #d7bdaa;
     background: #fffaf5;
 }
-.release-step[data-scope=model], .release-step[data-scope=experiment] {
+.release-step[data-scope='model'],
+.release-step[data-scope='experiment'] {
     border-color: #bdcbda;
     background: #f7f9fd;
 }

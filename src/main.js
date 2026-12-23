@@ -15,6 +15,7 @@ async function start() {
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )
         .provide( 'kernel', data.kernel )
+        .provide( 'kernelClaims', new Map( data.claims.map( ( claim ) => [ claim.id, claim ] ) ) )
         .provide( 'leanModules', data.leanModules )
         .provide( 'leanReading', new Map() )
         .mount( '#app' );

@@ -12,8 +12,10 @@ import {
 } from '../scripts/kernel.mjs';
 import { hash } from '../kernel/scripts/records.mjs';
 import {
+    addressMatches,
     excerpt,
     indexCatalog,
+    matchDeclaration,
     kernelHref,
     proofScopes,
     scopeNote,
@@ -92,6 +94,27 @@ test( 'Lean metadata never grants an Atlas verdict or changes its evidence', () 
     const changed = structuredClone( atlas );
     changed.claims.find( ( c ) => c.id === 'C2-T3.1@1' ).assumptions.push( 'Additional assumption' );
     assert.throws( () => kernelBundle( changed ), /changed for/ );
+} );
+
+test( 'Target and declaration stay paired across search and addresses', () => {
+    const pair = targetProof( kernel, 'S02-lemma-1@1' );
+    const name = 'Applications.S02.uniformSpectralError';
+    assert.equal( matchDeclaration( pair, name ), name );
+    assert.equal( matchDeclaration( pair, 'S02 uniformspectral' ), name );
+    assert.equal( matchDeclaration( pair, '' ), pair.names[ 0 ] );
+    assert( addressMatches( kernel, 'S02-lemma-1@1', name ) );
+    assert( !addressMatches( kernel, 'N5-T2.1@1', name ) );
+    assert( !addressMatches( kernel, 'S02-lemma-1@2', name ) );
+    assert( !addressMatches( kernel, 'S02-lemma-1@1', 'Unknown' ) );
+    for ( const [ id, row ] of Object.entries( kernel.byClaim ) ) {
+        for ( const choice of row.names ) {
+            const url = new URL( kernelHref( id, choice ), 'https://example.org/' );
+            const params = url.searchParams;
+            assert.equal( params.get( 'declaration' ), choice );
+            assert.equal( params.get( 'lean' ), id );
+            assert( addressMatches( kernel, params.get( 'lean' ), params.get( 'declaration' ) ) );
+        }
+    }
 } );
 
 test( 'Types include binders outside the displayed proof excerpt', () => {

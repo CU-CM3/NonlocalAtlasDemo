@@ -34,8 +34,8 @@ const selected = shallowRef( results.find( ( item ) => item.claim.id === initial
 const catalog = inject( resultRowsKey );
 const modules = inject( 'leanModules', {} );
 const kernel = inject( 'kernel', null );
-const proofs = results.filter( ( { claim } ) =>
-    targetProof( kernel, claim.id ) || modules[ claim.paperId ]?.steps[ claim.id ],
+const proofs = results.filter(
+    ( { claim } ) => targetProof( kernel, claim.id ) || modules[ claim.paperId ]?.steps[ claim.id ],
 );
 function scopeLabel( item ) {
     const proof = targetProof( kernel, item.claim.id );
@@ -54,6 +54,7 @@ const current = computed( () => preview.value || selected.value || results[ 0 ] 
 const sectionId = prefix + section;
 const panelId = sectionId + '-detail';
 const panel = ref( null );
+const step = ref( null );
 let settings = {};
 
 async function toggle( item ) {
@@ -70,7 +71,9 @@ async function showLean( item ) {
     if ( selected.value !== item ) await toggle( item );
     const details = panel.value?.querySelector( 'details.lean-step' );
     if ( !details || details.dataset.lean !== item.claim.id ) return;
-    details.open = true;
+    if ( details.open && details.classList.contains( 'release-step' ) ) {
+        step.value?.bookmarkOpenProof();
+    } else details.open = true;
     details.querySelector( 'summary' ).focus( { preventScroll: true } );
     details.scrollIntoView( { block: 'start' } );
 }
@@ -134,18 +137,28 @@ function mountDemo( element ) {
                 </p>
             </details>
             <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean checks">
-                <strong>Lean verification · {{ proofs.length }} of {{ results.length }} results</strong>
+                <strong>
+                    Lean evidence linked · {{ proofs.length }} of {{ results.length }} results
+                </strong>
                 <button
                     v-for="item in proofs"
                     :key="item.claim.id"
                     type="button"
                     :aria-controls="panelId"
                     :aria-current="selected === item ? 'true' : undefined"
-                    :title="scopeLabel( item )"
-                    :aria-label="'Open ' + scopeLabel( item ) + ' for ' + item.claim.number"
+                    :title="textTitle( item.claim.title )"
+                    :aria-label="
+                        item.code +
+                        ' · ' +
+                        item.claim.number +
+                        ' · ' +
+                        scopeLabel( item ) +
+                        ' · ' +
+                        textTitle( item.claim.title )
+                    "
                     @click="showLean( item )"
                 >
-                    {{ item.claim.number }}
+                    {{ item.code }} · {{ item.claim.number }} · {{ scopeLabel( item ) }}
                 </button>
             </nav>
             <div class="matrix-row" @pointerleave="preview = null">
@@ -202,6 +215,13 @@ function mountDemo( element ) {
             </div>
             <div :id="panelId" ref="panel" class="result-detail" :hidden="!selected">
                 <template v-if="selected" :key="selected.claim.id">
+                    <p class="selected-heading">
+                        <span>
+                            {{ selected.code }} · {{ selected.claim.number }} ·
+                            {{ selected.claim.id }}
+                        </span>
+                        <strong v-html="rich( selected.claim.title )"></strong>
+                    </p>
                     <div class="result-actions">
                         <SaveResult :row="{ claim: selected.claim, section }" />
                         <a :href="matrixHref( { claim: selected.claim, section } )">Result matrix</a>
@@ -223,7 +243,12 @@ function mountDemo( element ) {
                         <strong>{{ labels[ selected.status ] }}</strong>
                         {{ confidenceReason( selected ) }}
                     </p>
-                    <LeanStep :claim="selected.claim" />
+                    <LeanStep
+                        ref="step"
+                        :key="selected.claim.id"
+                        :claim="selected.claim"
+                        :section="section"
+                    />
                     <template v-for="assessment in selected.assessments" :key="assessment.id">
                         <div
                             v-if="assessment.correction"

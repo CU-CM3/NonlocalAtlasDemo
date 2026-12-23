@@ -518,6 +518,10 @@
 }
 
 .lean-jumps button {
+    max-width: 100%;
+    min-height: 38px;
+    overflow-wrap: anywhere;
+    text-align: start;
     color: var(--green);
     font: inherit;
     padding: 4px 8px;
@@ -529,6 +533,18 @@
 .lean-jumps button:hover,
 .lean-jumps button[aria-current='true'] {
     background: #e5eee6;
+}
+
+.selected-heading {
+    display: grid;
+    gap: 5px;
+    margin: 6px 0 15px;
+    overflow-wrap: anywhere;
+}
+.selected-heading span {
+    font-size: 13px;
+    letter-spacing: 0.015em;
+    color: var(--muted);
 }
 
 .assessment-summary {

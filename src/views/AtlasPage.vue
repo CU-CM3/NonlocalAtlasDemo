@@ -69,6 +69,12 @@ onActivated( () => {
         return;
     }
     const selected = root.value.querySelector( '.result-cell[aria-expanded="true"]' );
+    const proof = root.value.querySelector( 'details.release-step[open] > summary' );
+    if ( !position && proof ) {
+        proof.focus( { preventScroll: true } );
+        proof.scrollIntoView( { block: 'center' } );
+        return;
+    }
     const stop = root.value.querySelector( '.path-sources [aria-current="step"] .result-title' );
     const target = position?.target;
     if (
