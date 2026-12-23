@@ -1,3 +1,5 @@
+import { isStudyRecord, recordedStudy } from './numerical.js';
+
 // Tile fill is the historical assessment. A second, independent blue mark
 // indicates exactly how much the identified check establishes.
 export const marks = {
@@ -44,9 +46,15 @@ export function numericalMark( { claim, evidence = [], section } ) {
     if ( section !== 'numerical' ) return null;
     const runs = evidence.filter( ( e ) => e.claimId === claim.id && e.kind === 'numerical' );
     if ( runs.some( ( r ) => r.status === 'failed' ) ) return null;
+    if ( runs.some( ( r ) => isStudyRecord( r ) && !recordedStudy( r ) ) ) return null;
     const passed = runs.filter(
         ( r ) => r.status === 'passed' && r.scope?.trim() && /^[a-f0-9]{64}$/.test( r.artifactSha256 ),
     );
+    const logged = passed.filter( isStudyRecord );
+    if ( logged.length )
+        return logged.length === 1 && claim.extractionStatus === 'full_text_statement'
+            ? recordedStudy( logged[ 0 ] ).grade
+            : null;
     if (
         passed.some(
             ( r ) =>

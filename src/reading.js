@@ -1,5 +1,6 @@
 import { texToMathML } from './vendor/mathjax/tex-mml.mjs';
 import { paperText } from './paper-relations.js';
+import { studyUrl } from './numerical.js';
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export function escapeText( value ) {
@@ -141,6 +142,8 @@ export function isInteriorExperiment( evidence ) {
 }
 
 export function evidenceLink( url, kind ) {
+    if ( url === studyUrl )
+        return '<a href="./data/replications.json" download>Numerical results and code (JSON)</a>';
     if ( url === './data/experiment.json' ) {
         return '<a href="./data/experiment.json" target="_blank" rel="noopener">Experiment results (JSON)</a>';
     }

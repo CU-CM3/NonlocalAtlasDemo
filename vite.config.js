@@ -8,6 +8,8 @@ import { readCatalog } from './scripts/catalog.mjs';
 import { readExternalChecks } from './scripts/external-checks.mjs';
 import { leanModules } from './lean/atlas.mjs';
 import { kernelBundle, catalogName, archiveName } from './scripts/kernel.mjs';
+import { replayBundle } from './scripts/replications.mjs';
+import { studyFile } from './src/numerical.js';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
 const lean = normalizePath( fileURLToPath( new URL( './lean', import.meta.url ) ) );
@@ -28,7 +30,9 @@ async function loadAtlas() {
     atlas.leanModules = await leanModules( atlas );
     const files = new Map();
     const bundle = kernelBundle( atlas );
-    atlas.evidence.push( ...bundle.evidence );
+    const replays = replayBundle( atlas );
+    atlas.evidence.push( ...bundle.evidence, ...replays.evidence );
+    files.set( studyFile, replays.body );
     validate( atlas );
     atlas.kernel = bundle.index;
     files.set( catalogName, bundle.catalog );

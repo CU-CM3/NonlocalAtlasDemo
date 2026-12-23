@@ -10,12 +10,19 @@ import {
 import { safeExternalUrl } from '../reading.js';
 import { marks } from '../verification.js';
 import KernelProof from './KernelProof.vue';
+import NumericalReplay from './NumericalReplay.vue';
+import { studies } from '../numerical.js';
 
 const { claim, section } = defineProps( {
     claim: { type: Object, required: true },
     section: String,
 } );
 const modules = inject( 'leanModules', {} );
+const replications = inject( 'replications', null );
+const replay = ref( null );
+const hasStudy = computed(
+    () => Object.hasOwn( studies, claim.id ) && ( section ?? claim.section ) === 'numerical',
+);
 const kernel = inject( 'kernel', null );
 const proof = computed( () => targetProof( kernel, claim.id ) );
 const bookmark = inject( 'paperBookmark', null );
@@ -114,6 +121,14 @@ function download() {
 </script>
 
 <template>
+    <button
+        v-if="hasStudy && replications?.results[ claim.id ]"
+        class="jump-replay"
+        type="button"
+        @click="replay?.show()"
+    >
+        View numerical run ↓
+    </button>
     <details
         v-if="proof"
         class="lean-step release-step"
@@ -158,6 +173,7 @@ function download() {
         <p>No checked proof or draft is linked to this result version.</p>
         <a :href="kernelHref( claim.id )">View statement and coverage ↗</a>
     </div>
+    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim" ref="replay" />
     <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
         <summary>
             {{ proof ? 'Earlier Lean version' : 'Lean 4' }} · Checked lemma for {{ claim.number }}
@@ -212,6 +228,22 @@ function download() {
 </template>
 
 <style scoped>
+.jump-replay {
+    color: #1d5379;
+    font:
+        600 13px/1.3 system-ui,
+        sans-serif;
+    padding: 6px 10px;
+    margin-block-start: 6px;
+    border: 1px solid #afcbdf;
+    border-radius: 5px;
+    background: #f3f9ff;
+    cursor: pointer;
+}
+.jump-replay:hover,
+.jump-replay:focus-visible {
+    background: #dfedfa;
+}
 .no-lean {
     font:
         13px/1.55 system-ui,

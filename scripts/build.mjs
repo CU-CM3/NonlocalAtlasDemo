@@ -3,6 +3,7 @@ import { lstat, mkdir, mkdtemp, readdir, readFile, rename, rm } from 'node:fs/pr
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build as buildVue } from 'vite';
+import { studyFile, recordedStudy, isStudyRecord } from '../src/numerical.js';
 
 export const root = fileURLToPath( new URL( '../', import.meta.url ) );
 export const dist = path.join( root, 'dist' );
@@ -64,6 +65,7 @@ export const outputFiles = [
     'data/kernel.json',
     'data/NonlocalKernel.zip',
     'data/discovery.json',
+    studyFile,
     experimentFile,
 ].sort();
 
@@ -121,6 +123,21 @@ export async function checkOutput( directory = dist ) {
                 ? atlas.kernel.archiveSha256
                 : atlas.kernel.catalogSha256;
             if ( expectedHash !== digest ) throw new Error( 'Kernel output mismatch: ' + name );
+        }
+        if ( name === studyFile ) {
+            const digest = createHash( 'sha256' ).update( bytes ).digest( 'hex' );
+            const results = JSON.parse( bytes.toString( 'utf8' ) ).results;
+            const evidence = atlas.evidence.filter( isStudyRecord );
+            if (
+                evidence.length !== Object.keys( results ).length ||
+                evidence.some(
+                    ( e ) =>
+                        !recordedStudy( e ) ||
+                        e.artifactSha256 !== digest ||
+                        results[ e.claimId ]?.grade !== recordedStudy( e ).grade,
+                )
+            )
+                throw new Error( 'Numerical output mismatch' );
         }
         const source = bytes.toString( 'utf8' );
         if ( privateMarker.test( source ) ) throw new Error( 'Private marker in output: ' + name );

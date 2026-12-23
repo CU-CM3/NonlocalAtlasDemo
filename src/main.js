@@ -1,6 +1,7 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 import { matchesDigest, validIndex } from './kernel.js';
+import { isStudyRecord, readStudies } from './numerical.js';
 import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
@@ -40,12 +41,22 @@ async function start() {
             ( item ) => item.kind !== 'formal' && item.kind !== 'numerical',
         );
     }
+    let replications = null;
+    if ( !isLibrary && canCheck && data.kernel ) {
+        try {
+            replications = await readStudies( data, matchesDigest );
+        } catch {
+            data.evidence = data.evidence.filter( ( e ) => !isStudyRecord( e ) );
+        }
+    }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )
         .provide( 'kernel', data.kernel )
         .provide( 'kernelClaims', new Map( data.claims.map( ( claim ) => [ claim.id, claim ] ) ) )
         .provide( 'leanModules', data.leanModules )
         .provide( 'leanReading', new Map() )
+        .provide( 'replications', replications )
+        .provide( 'replayReading', new Map() )
         .mount( '#app' );
 }
 

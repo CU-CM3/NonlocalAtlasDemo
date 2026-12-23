@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { isStudyRecord, recordedStudy, studyUrl } from '../src/numerical.js';
 import { paperGroupName } from '../src/paper-groups.js';
 import { importanceLevels, importanceScore } from '../src/paper-relations.js';
 
@@ -395,7 +396,13 @@ function validateClaim( claim, lookup, schemaVersion ) {
 function validateEvidence( evidence, lookup ) {
     lookup( evidence.claimId, 'claims' );
     expectTextFields( evidence, [ 'scope', 'summary' ] );
-    if ( evidence.url !== './data/experiment.json' ) expectHttps( evidence.url, evidence.id );
+    if ( ![ './data/experiment.json', studyUrl ].includes( evidence.url ) )
+        expectHttps( evidence.url, evidence.id );
+    if ( isStudyRecord( evidence ) )
+        assertValid(
+            recordedStudy( evidence ) && lookup( evidence.claimId, 'claims' ).section === 'numerical',
+            evidence.id + ': mismatched study or release scope',
+        );
     expectChoice(
         evidence.kind,
         [ 'numerical', 'formal', 'counterexample', 'analytical' ],
@@ -404,8 +411,12 @@ function validateEvidence( evidence, lookup ) {
     expectChoice( evidence.status, [ 'planned', 'passed', 'failed' ], evidence.id );
     if ( evidence.widget !== undefined )
         assertValid(
-            evidence.widget === 'interior-midpoint' && evidence.kind === 'numerical',
-            evidence.id + '.widget must be interior-midpoint on numerical evidence',
+            ( evidence.widget === 'interior-midpoint' &&
+                evidence.kind === 'numerical' &&
+                evidence.claimId === 'N3-interior-demo@1' &&
+                evidence.url === './data/experiment.json' ) ||
+                recordedStudy( evidence ),
+            evidence.id + ': unsupported numerical widget',
         );
     if ( evidence.status === 'passed' && [ 'numerical', 'formal' ].includes( evidence.kind ) ) {
         expectTextFields( evidence, [ 'environment' ] );

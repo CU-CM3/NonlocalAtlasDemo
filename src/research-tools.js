@@ -1,5 +1,6 @@
 import { confidenceLabels } from './contributions.js';
 import { relationTypes } from './paper-relations.js';
+import { studyUrl } from './numerical.js';
 import { comparisonHref, paperHref } from './router/index.js';
 import { searchHref } from './search-location.js';
 
@@ -172,7 +173,9 @@ export function resultRecord( result, base ) {
         reviews,
         evidence: evidence.map( ( item ) => ( {
             ...item,
-            url: item.url === './data/experiment.json' ? new URL( item.url, base ).href : item.url,
+            url: [ './data/experiment.json', studyUrl ].includes( item.url )
+                ? new URL( item.url, base ).href
+                : item.url,
         } ) ),
     };
 }

@@ -1,5 +1,6 @@
 import { resultRecord } from './research-tools.js';
 import { resultKey } from './search-location.js';
+import { studyUrl } from './numerical.js';
 import {
     fullPathOption,
     pathAddress,
@@ -62,11 +63,14 @@ function recordsEqual( saved, current, key ) {
 }
 
 function evidenceAtSite( saved, row, base ) {
-    const local = row.evidence.find( ( item ) => item.url === './data/experiment.json' );
-    if ( !local ) return saved;
-    const target = new URL( local.url, base );
+    const local = new Map(
+        row.evidence
+            .filter( ( item ) => [ './data/experiment.json', studyUrl ].includes( item.url ) )
+            .map( ( item ) => [ item.id, new URL( item.url, base ) ] ),
+    );
     return saved.map( ( entry ) => {
-        if ( entry.id !== local.id || typeof entry.url !== 'string' ) return entry;
+        const target = local.get( entry.id );
+        if ( !target || typeof entry.url !== 'string' ) return entry;
         try {
             const url = new URL( entry.url, base );
             if (
