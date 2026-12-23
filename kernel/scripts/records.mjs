@@ -75,6 +75,22 @@ export function registeredKind(id) {
   return entry.counterexample === id ? 'counterexample' : 'step'
 }
 
+// Only the named theorem discharges a complete result. A second
+// declaration linked to the same version keeps its own step status.
+export function declarationScope(id, name) {
+  const kind = registeredKind(id)
+  return kind === 'full' && completeReview(id).name !== name ? 'step' : kind
+}
+
+export function proofIndex(id, names) {
+  const kind = registeredKind(id)
+  assert(names.length && new Set(names).size === names.length, 'Expected distinct proofs ' + id)
+  if (kind !== 'full') return { kind, names }
+  const primary = completeReview(id).name
+  assert(names.includes(primary), 'Missing complete proof ' + id)
+  return { kind, primary, names: [primary, ...names.filter(name => name !== primary)] }
+}
+
 export function checkRegistrations(targets) {
   for (const id of reviewed.keys()) assert(Object.hasOwn(targets, id), 'Unbound source registration ' + id)
   for (const [id, t] of Object.entries(targets)) {

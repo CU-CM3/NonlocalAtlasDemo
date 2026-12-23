@@ -200,8 +200,8 @@ export function verifyCoverage(report, targets) {
       continue
     }
     assert(review && review.target === target.fingerprint, 'No matching coverage review ' + id)
-    const rows = report.declarations.filter(d => d.claim === id)
-    assert(rows.length === 1 && rows[0].name === review.name && rows[0].kind === 'theorem',
+    const rows = report.declarations.filter(d => d.claim === id && d.name === review.name)
+    assert(rows.length === 1 && rows[0].kind === 'theorem',
       'Full proof uses a different declaration ' + id)
     assert.equal(coverageDigest(report, rows[0]), review.proof, 'Reviewed proof changed ' + id)
   }

@@ -46,6 +46,26 @@ export function targetProof( kernel, id ) {
     return Object.hasOwn( kernel?.byClaim || {}, id ) ? kernel.byClaim[ id ] : null;
 }
 
+// The result badge stays attached to the version. Each declaration has
+// its own label so a supporting calculation cannot inherit full credit.
+export function declarationKind( proof, name ) {
+    if ( !proof ) return null;
+    if ( proof.kind !== 'full' ) return proof.kind;
+    return !name || name === proof.primary ? 'full' : 'step';
+}
+
+export function scopeDescription( claim, proof, name ) {
+    const kind = declarationKind( proof, name );
+    if ( !kind ) return '';
+    if ( proof.kind === 'full' && kind === 'step' )
+        return 'Supporting step. Choose the full proof to see the declaration that establishes the complete result.';
+    if ( claim?.extractionStatus === 'repaired_statement' )
+        return kind === 'full'
+            ? 'Atlas revision · Lean verified the revised statement with its added assumptions. The original version is separate.'
+            : 'Atlas revision · This proof step uses the assumptions of the revised statement.';
+    return proofScopes[ kind ].note;
+}
+
 // Export only portable fields from the public build. This link is independent
 // of the review status and of older formal, analytical or numerical evidence.
 export function proofRecord( kernel, id ) {
@@ -56,11 +76,13 @@ export function proofRecord( kernel, id ) {
         claimId: id,
         receipt: kernel.digest,
         kind: proof?.kind || null,
+        ...( proof?.primary ? { primary: proof.primary } : {} ),
         label: scope?.label || 'No Lean verification',
         scope: scope?.note || 'No checked Lean declaration is linked to this version.',
         href: kernelHref( id ),
         declarations: ( proof?.names || [] ).map( ( name ) => ( {
             name,
+            kind: declarationKind( proof, name ),
             href: kernelHref( id, name ),
         } ) ),
     };
@@ -195,12 +217,14 @@ export function validIndex( data ) {
             const match = full.get( id );
             if (
                 !match ||
-                proof.names.length !== 1 ||
+                typeof proof.primary !== 'string' ||
+                !proof.primary ||
+                proof.primary !== proof.names[ 0 ] ||
                 match.id !== 'proof-' + id.replace( '@', '-v' ) ||
-                !match.summary?.includes( proof.names[ 0 ] )
+                !match.summary?.startsWith( 'Lean checked ' + proof.primary + '. ' )
             )
                 return false;
-        }
+        } else if ( Object.hasOwn( proof, 'primary' ) ) return false;
         scopes[ proof.kind ] = ( scopes[ proof.kind ] || 0 ) + 1;
         papers.add( claims.get( id ) );
         for ( const name of proof.names ) {
@@ -252,10 +276,12 @@ export function indexCatalog( kernel, catalog ) {
     for ( const [ id, row ] of Object.entries( kernel.byClaim ) ) {
         if ( !Object.hasOwn( proofScopes, row.kind ) || !row.names.length )
             throw new Error( 'Missing scope' );
+        if ( row.kind === 'full' ? row.primary !== row.names[ 0 ] : Object.hasOwn( row, 'primary' ) )
+            throw new Error( 'Proof scope mismatch' );
         for ( const name of row.names ) {
             const d = declarations.get( name );
             if ( !d || d.kind !== 'theorem' || d.claim !== id ) throw new Error( 'Unknown proof' );
-            if ( d.scope !== row.kind ) throw new Error( 'Proof scope mismatch' );
+            if ( d.scope !== declarationKind( row, name ) ) throw new Error( 'Proof scope mismatch' );
             proofs++;
         }
     }

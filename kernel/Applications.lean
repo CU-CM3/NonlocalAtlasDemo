@@ -12,7 +12,10 @@ public import Applications.B7Maximum
 public import Applications.B7Parabolic
 public import Applications.B8
 public import Applications.C10
+public import Applications.C10Average
+public import Applications.C10BVApproximation
 public import Applications.C10MeasuresComplete
+public import Applications.C10MeasuresOpen
 public import Applications.C10MeasuresRepresentation
 public import Applications.C10MeasuresSigned
 public import Applications.C10RoundTwo
@@ -146,10 +149,12 @@ public import Applications.H7
 public import Applications.H7Kernels
 public import Applications.H8
 public import Applications.H8Complete
+public import Applications.H8CompleteBarrier
 public import Applications.H8CompleteGrid
 public import Applications.H8CompleteProblem
 public import Applications.H8CompleteSpace
 public import Applications.H8CompleteTime
+public import Applications.H8CompleteUniform
 public import Applications.H8Series
 public import Applications.H8Uniform
 public import Applications.H9
@@ -194,7 +199,11 @@ public import Applications.M7Minimum
 public import Applications.M7Nodal
 public import Applications.M7Time
 public import Applications.N10
+public import Applications.N10Cylinder
+public import Applications.N10Diagonal
+public import Applications.N10Models
 public import Applications.N10PowerLimits
+public import Applications.N10Scaling
 public import Applications.N11
 public import Applications.N12
 public import Applications.N14
@@ -214,6 +223,7 @@ public import Applications.N2Interpolation
 public import Applications.N2Volume
 public import Applications.N2Weak
 public import Applications.N3
+public import Applications.N3Horizon
 public import Applications.N3Interior
 public import Applications.N3Mixed
 public import Applications.N4

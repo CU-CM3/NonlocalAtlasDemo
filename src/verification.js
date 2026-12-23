@@ -23,6 +23,16 @@ export function leanMark( record, id ) {
         !/^[a-f0-9]{64}$/.test( record.receipt )
     )
         return null;
+    if (
+        record.kind === 'full' &&
+        ( !record.primary ||
+            record.declarations[ 0 ].name !== record.primary ||
+            record.declarations.some(
+                ( d ) => d.kind !== ( d.name === record.primary ? 'full' : 'step' ),
+            ) ||
+            record.declarations.filter( ( d ) => d.name === record.primary ).length !== 1 )
+    )
+        return null;
     return [ 'full', 'step', 'model', 'experiment', 'counterexample' ].includes( record.kind )
         ? record.kind
         : null;
@@ -65,6 +75,7 @@ export function resultMarks( row ) {
                 item.kind === 'formal' &&
                 item.status === 'passed' &&
                 item.fidelity === 'checked' &&
+                item.summary?.startsWith( 'Lean checked ' + row.lean.primary + '. ' ) &&
                 item.noSorry === true &&
                 /^[a-f0-9]{64}$/.test( item.artifactSha256 ) &&
                 Array.isArray( item.axioms ) &&

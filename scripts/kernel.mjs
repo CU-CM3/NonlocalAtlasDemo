@@ -3,7 +3,13 @@ import { lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import { crc32 } from 'node:zlib';
 import { read, root, syncEntries } from '../kernel/scripts/modules.mjs';
-import { hash, modulePath, completeReview } from '../kernel/scripts/records.mjs';
+import {
+    hash,
+    modulePath,
+    completeReview,
+    declarationScope,
+    proofIndex,
+} from '../kernel/scripts/records.mjs';
 import { inputs, verifyReport, sources } from '../kernel/scripts/report.mjs';
 
 export const catalogName = 'data/kernel.json';
@@ -114,12 +120,15 @@ export function kernelBundle( atlas ) {
                 axioms,
                 claim,
                 signature,
-                scope: claim ? targets[ claim ].kind : undefined,
+                scope: claim ? declarationScope( claim, name ) : undefined,
             };
         },
     );
     assert.equal( Object.keys( byClaim ).length, counts.targets );
-    assert( Object.values( byClaim ).every( ( row ) => row.names.length ) );
+    for ( const [ id, row ] of Object.entries( byClaim ) ) {
+        byClaim[ id ] = proofIndex( id, row.names );
+        assert.equal( byClaim[ id ].kind, row.kind );
+    }
     const modules = Object.fromEntries(
         Object.entries( sources() ).map( ( [ name, source ] ) => {
             const filename = modulePath( name );

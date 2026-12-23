@@ -15,6 +15,8 @@ import {
     matchDeclaration,
     loadCatalog,
     proofScopes,
+    scopeDescription,
+    declarationKind,
     scopeNote,
     targetProof,
 } from '../kernel.js';
@@ -150,6 +152,10 @@ function picked( row ) {
 }
 
 const activeProof = computed( () => picked( current.value ) );
+const currentClaimForDeclaration = computed( () =>
+    data.claims.find( ( c ) => c.id === current.value?.d?.claim ),
+);
+const activeKind = computed( () => declarationKind( current.value?.proof, activeProof.value ) );
 
 function hrefFor( row, path = [] ) {
     if ( path.length && row )
@@ -523,9 +529,9 @@ onBeforeUnmount( () => {
                                 <span
                                     v-if="current.proof"
                                     class="check-tag"
-                                    :data-check="current.proof.kind"
+                                    :data-check="activeKind"
                                 >
-                                    {{ marks[ current.proof.kind ].label }}
+                                    {{ marks[ activeKind ].label }}
                                 </span>
                                 <span v-else class="pending">No Lean verification</span>
                             </div>
@@ -578,12 +584,8 @@ onBeforeUnmount( () => {
                                     Open cited edition ↗
                                 </a>
                             </details>
-                            <p
-                                v-if="current.proof"
-                                class="scope-note"
-                                :data-kind="current.proof.kind"
-                            >
-                                {{ proofScopes[ current.proof.kind ].note }}
+                            <p v-if="current.proof" class="scope-note" :data-kind="activeKind">
+                                {{ scopeDescription( current.claim, current.proof, activeProof ) }}
                             </p>
                             <p v-else class="scope-note">
                                 This release has no checked Lean declaration linked to this version.
@@ -601,12 +603,16 @@ onBeforeUnmount( () => {
                             <p
                                 v-if="current.d.claim"
                                 class="scope-note"
-                                :data-kind="kernel.byClaim[ current.d.claim ].kind"
+                                :data-kind="current.d.scope"
                             >
-                                <strong>
-                                    {{ proofScopes[ kernel.byClaim[ current.d.claim ].kind ].label }}.
-                                </strong>
-                                {{ proofScopes[ kernel.byClaim[ current.d.claim ].kind ].note }}
+                                <strong>{{ proofScopes[ current.d.scope ].label }}.</strong>
+                                {{
+                                    scopeDescription(
+                                        currentClaimForDeclaration,
+                                        kernel.byClaim[ current.d.claim ],
+                                        current.d.name,
+                                    )
+                                }}
                                 <a
                                     :href="kernelHref( current.d.claim, current.d.name )"
                                     @click.left.exact.prevent="

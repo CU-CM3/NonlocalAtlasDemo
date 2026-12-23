@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { read } from '../scripts/modules.mjs'
-import { modulePath, hash, bindTarget, verifyTargets, entryNames } from '../scripts/records.mjs'
+import { modulePath, hash, bindTarget, verifyTargets, entryNames, completeReview, proofIndex, declarationScope } from '../scripts/records.mjs'
 import { verifyReport, closure, counts, sourceHashes, collect, verifyCoverage } from '../scripts/report.mjs'
 
 const audit = JSON.parse(read('audit.json'))
@@ -182,7 +182,7 @@ test('Full coverage is bound to the exact statement, compiled type and transitiv
   const full = Object.keys(targets).filter(key => targets[key].kind === 'full')
   assert(full.length)
   const key = full[0]
-  const proof = audit.declarations.find(d => d.claim === key)
+  const proof = audit.declarations.find(d => d.claim === key && d.name === completeReview(key).name)
   const fraud = structuredClone(targets)
   const other = Object.keys(fraud).find(k => fraud[k].kind === 'step')
   fraud[other].kind = 'full'
@@ -196,8 +196,30 @@ test('Full coverage is bound to the exact statement, compiled type and transitiv
     r => { r.files['lake-manifest.json'] = '0'.repeat(64) },
   ]) {
     const copy = structuredClone(audit)
-    edit(copy, copy.declarations.find(d => d.claim === key))
+    edit(copy, copy.declarations.find(d => d.name === proof.name))
     assert.throws(() => verifyCoverage(copy, targets), /Reviewed proof changed|different declaration/)
+  }
+})
+
+test('Only the named primary theorem can carry a full proof among supporting steps', () => {
+  const id = 'N3-t3-3@1'
+  const names = audit.declarations.filter(d => d.claim === id).map(d => d.name)
+  const primary = 'Applications.N3.intervalInverse'
+  const secondary = 'Applications.N3.inverseBound'
+  assert(names.includes(primary) && names.includes(secondary))
+  const row = proofIndex(id, [secondary, primary])
+  assert.deepEqual(row, {kind: 'full', primary, names: [primary, secondary]})
+  assert.equal(declarationScope(id, primary), 'full')
+  assert.equal(declarationScope(id, secondary), 'step')
+  assert.throws(() => proofIndex(id, [secondary]), /Missing complete proof/)
+  assert.throws(() => proofIndex(id, [primary, primary]), /distinct proofs/)
+  for (const change of ['removed', 'duplicated', 'moved']) {
+    const r = structuredClone(audit)
+    const p = r.declarations.find(d => d.name === primary)
+    if (change === 'removed') r.declarations = r.declarations.filter(d => d !== p)
+    if (change === 'duplicated') r.declarations.push(p)
+    if (change === 'moved') p.claim = 'N3-t3-5@1'
+    assert.throws(() => verifyCoverage(r, targets), /different declaration/)
   }
 })
 
@@ -206,7 +228,7 @@ test('Even a recomputed digest cannot upgrade scope or hide an invalid source ra
   stale.counts.targets++
   assert.throws(() => verifyReport(stale, targets), /digest/)
   const changed = structuredClone(targets)
-  changed[first.claim].kind = 'full'
+  changed[first.claim].kind = changed[first.claim].kind === 'full' ? 'step' : 'full'
   assert.throws(() => verifyReport(audit, changed), /Targets differ/)
   const edits = [
     r => { r.files['lake-manifest.json'] = '0'.repeat(64) },

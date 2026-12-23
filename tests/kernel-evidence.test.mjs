@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import {
     claimQuery,
     exactFirst,
+    declarationKind,
+    scopeDescription,
     matchesDigest,
     paperProof,
     followsDependencies,
@@ -75,8 +77,12 @@ test( 'A full proof has a matching evidence record for one checked source and ed
     for ( const item of proofs ) {
         const b = kernel.byClaim[ item.claimId ];
         assert.equal( b.kind, 'full' );
-        assert.equal( b.names.length, 1 );
-        const d = catalog.declarations.get( b.names[ 0 ] );
+        assert.equal( b.primary, b.names[ 0 ] );
+        assert.deepEqual(
+            b.names.filter( ( name ) => catalog.declarations.get( name ).scope === 'full' ),
+            [ b.primary ],
+        );
+        const d = catalog.declarations.get( b.primary );
         assert.equal( item.artifactSha256, catalog.modules.get( d.module ).sha256 );
         assert.deepEqual( item.axioms, d.axioms );
         assert( item.summary.includes( d.name ) );
@@ -105,6 +111,44 @@ test( 'A full proof has a matching evidence record for one checked source and ed
         { artifactSha256: '-' },
     ] )
         assert( !validIndex( { ...atlas, evidence: [ ...rest, { ...original, ...fields } ] } ) );
+} );
+
+test( 'The primary theorem and the other steps retain different scopes in every export', () => {
+    const key = 'N3-t3-3@1';
+    const b = kernel.byClaim[ key ];
+    assert.equal( b.primary, 'Applications.N3.intervalInverse' );
+    const secondary = 'Applications.N3.inverseBound';
+    assert( b.names.includes( secondary ) );
+    assert.equal( declarationKind( b, secondary ), 'step' );
+    assert.equal( declarationKind( b, '' ), 'full' );
+    const claim = atlas.claims.find( ( c ) => c.id === key );
+    assert.match( scopeDescription( claim, b, secondary ), /Supporting step/ );
+    const record = proofRecord( kernel, key );
+    assert.equal( record.primary, b.primary );
+    for ( const d of record.declarations )
+        assert.equal( d.kind, d.name === b.primary ? 'full' : 'step' );
+    for ( const tamper of [
+        ( row ) => delete row.primary,
+        ( row ) => ( row.primary = secondary ),
+        ( row ) => row.names.reverse(),
+        ( row ) => {
+            row.primary = secondary;
+            row.names.reverse();
+        },
+    ] ) {
+        const k = structuredClone( kernel );
+        tamper( k.byClaim[ key ] );
+        assert( !validIndex( { ...atlas, kernel: k } ) );
+    }
+    const catalogCopy = read( 'kernel.json' );
+    catalogCopy.declarations.find( ( d ) => d.name === secondary ).scope = 'full';
+    assert.throws( () => indexCatalog( kernel, catalogCopy ), /scope mismatch/ );
+    const revised = atlas.claims.find( ( c ) => c.id === 'C2-P7.2@2' );
+    assert.match( scopeDescription( revised, kernel.byClaim[ revised.id ], '' ), /Atlas revision/ );
+    assert.match(
+        atlas.evidence.find( ( e ) => e.claimId === revised.id && e.kind === 'formal' ).summary,
+        /Atlas revision/,
+    );
 } );
 
 test( 'Old or malformed evidence indexes cannot look like an empty set of proofs', () => {

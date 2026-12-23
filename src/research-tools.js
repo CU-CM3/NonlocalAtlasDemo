@@ -299,8 +299,18 @@ export function paperLines( paper, result, external ) {
             lines.push( '- Lean · ' + label + '. ' + scope );
             if ( declarations.length ) {
                 lines.push( '  - Receipt · ' + receipt );
-                for ( const d of declarations )
-                    lines.push( '  - ' + d.name + ' · ' + new URL( d.href, paper.atlasUrl ).href );
+                for ( const d of declarations ) {
+                    const coverage =
+                        d.kind === 'full' ? 'Full proof' : d.kind === 'step' ? 'Proof step' : label;
+                    lines.push(
+                        '  - ' +
+                            coverage +
+                            ' · ' +
+                            d.name +
+                            ' · ' +
+                            new URL( d.href, paper.atlasUrl ).href,
+                    );
+                }
             }
         }
         for ( const record of evidence ) {

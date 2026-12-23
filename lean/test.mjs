@@ -8,7 +8,12 @@ const atlas = JSON.parse(await readFile(new URL('../dist/data/public.json', impo
 const first = 'C2-T3.1@1';
 
 test('23 versioned proof steps have distinct declarations and do not grant a verdict', async () => {
+    const original = structuredClone(atlas.evidence);
     const modules = await leanModules(atlas);
+    assert.deepEqual(atlas.evidence, original);
+    const standalone = { ...atlas, evidence: [] };
+    assert.deepEqual(await leanModules(standalone), modules);
+    assert.deepEqual(standalone.evidence, []);
     assert.deepEqual(modules, atlas.leanModules);
     const mapped = [];
     for (const id of papers) {
@@ -28,7 +33,21 @@ test('23 versioned proof steps have distinct declarations and do not grant a ver
     assert.equal(mapped.length, 23);
     const expected = atlas.claims.filter(c => papers.includes(c.paperId) && c.claimKind === 'theorem');
     assert.deepEqual(mapped.sort(), expected.map(c => c.id).sort());
-    assert(!atlas.evidence.some(e => e.kind === 'formal' && mapped.includes(e.claimId)));
+    // The five earlier modules must never grant a full verdict. The
+    // separate kernel may prove the same version with a different source.
+    for (const id of mapped) {
+        const formal = atlas.evidence.filter(e => e.kind === 'formal' && e.claimId === id);
+        const proof = atlas.kernel?.byClaim?.[id];
+        assert.equal(formal.length, proof?.kind === 'full' ? 1 : 0);
+        for (const e of formal) {
+            assert.match(e.url, /\/kernel\/Applications\/[^/]+\.lean#L\d+-L\d+$/);
+            assert.match(proof.primary, /^Applications\./);
+            assert(e.summary.startsWith('Lean checked ' + proof.primary + '. '));
+            assert.equal(e.fidelity, 'checked');
+            assert.equal(e.noSorry, true);
+            assert.equal(e.status, 'passed');
+        }
+    }
     assert(!mapped.includes('N3-interior-demo@1'));
     assert(!JSON.stringify(modules).includes('PRIVATE_CANARY'));
 });

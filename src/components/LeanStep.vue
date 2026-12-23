@@ -1,6 +1,12 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
-import { kernelHref, paperProof, proofScopes, targetProof } from '../kernel.js';
+import {
+    kernelHref,
+    paperProof,
+    declarationKind,
+    scopeDescription,
+    targetProof,
+} from '../kernel.js';
 import { safeExternalUrl } from '../reading.js';
 import { marks } from '../verification.js';
 import KernelProof from './KernelProof.vue';
@@ -30,6 +36,7 @@ const selected = ref(
         ( name ) => proof.value?.names.includes( name ),
     ) || '',
 );
+const shownKind = computed( () => declarationKind( proof.value, selected.value ) );
 if ( matrixDeclaration ) matrixDeclaration.value = selected.value;
 // A result selection is already the reader's request to see its code.
 const expanded = ref( true );
@@ -111,22 +118,18 @@ function download() {
         v-if="proof"
         class="lean-step release-step"
         :data-lean="claim.id"
-        :data-scope="proof.kind"
+        :data-scope="shownKind"
         :open="expanded"
         @toggle="toggleProof"
     >
         <summary>
-            <span class="check-tag" :data-check="proof.kind">{{ marks[ proof.kind ].label }}</span>
+            <span class="check-tag" :data-check="shownKind">{{ marks[ shownKind ].label }}</span>
             <span class="proof-count">
                 Checked code · {{ proof.names.length }}
                 {{ proof.names.length === 1 ? 'declaration' : 'declarations' }}
             </span>
         </summary>
-        <p v-if="claim.extractionStatus === 'repaired_statement'" class="scope-reminder">
-            Atlas revision · The proof uses the added assumptions shown above. It covers only this
-            revised statement.
-        </p>
-        <p v-else class="scope-reminder">{{ proofScopes[ proof.kind ].note }}</p>
+        <p class="scope-reminder">{{ scopeDescription( claim, proof, selected ) }}</p>
         <KernelProof
             ref="panel"
             :key="claim.id"
@@ -168,8 +171,8 @@ function download() {
             · {{ step.pending }}
         </p>
         <p class="limits">
-            Lean checked this lemma under its stated assumptions. The full paper theorem has not
-            been verified here.
+            This earlier file checks a supporting lemma only. For the coverage of this result, see
+            the current verification label.
         </p>
         <div class="tools">
             <button type="button" @click="switchView">

@@ -267,7 +267,11 @@ defineExpose( { restore, remember, showRoot } );
                     :aria-pressed="!path.length && name === current"
                     @click="select( name, 'choice' )"
                 >
-                    {{ i + 1 }} · {{ name.split( '.' ).at( -1 ) }}
+                    <template v-if="entry.primary">
+                        {{ name === entry.primary ? 'Full proof' : 'Step' }}
+                    </template>
+                    <template v-else>{{ i + 1 }}</template>
+                    · {{ name.split( '.' ).at( -1 ) }}
                 </button>
             </div>
             <div v-if="path.length" class="return">
@@ -282,8 +286,7 @@ defineExpose( { restore, remember, showRoot } );
             </p>
             <p v-if="path.length" class="dependency-scope">
                 <a v-if="linked" :href="kernelHref( linked.id, current )">
-                    {{ linked.id }} · {{ proofScopes[ targetProof( kernel, linked.id ).kind ].label }} ·
-                    {{ linked.locator }} ↗
+                    {{ linked.id }} · {{ proofScopes[ item.scope ].label }} · {{ linked.locator }} ↗
                 </a>
                 <span v-else>Supporting declaration · no direct Atlas result link.</span>
             </p>
