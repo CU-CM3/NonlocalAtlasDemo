@@ -25,8 +25,9 @@ Specialize (2.2) to x = 0, d = 2, δ = 1, K = 1 on the ball, α = 0,
 m = n = 1 and p = 2. Both reproduction families reduce to all affine
 functions. The factor δ^(n+1−α+d) is 1. No sign constraint occurs in (2.2).
 
-只检验原文中的排布无关常数。固定单位圆盘、常数核与同一二次函数，
-改变三个求积点的位置。这里不涉及受额外稳定性条件约束的网格族。
+The unit disk, constant kernel and quadratic test are fixed. Only the locations
+of the three points vary. Families with additional stability constraints
+are outside the scope of this construction.
 -/
 
 noncomputable section
@@ -205,7 +206,7 @@ lemma sample_test (t : ℝ) :
     arrangement whose unique optimizer exceeds the claimed error bound.
     The kernel and smooth test function stay fixed. The disk integral is
     a fixed real number, so no formula for its value is required.
-    对每个常数构造使误差越界的三点排布，使用原优化问题的唯一解。 -/
+    The construction uses the unique solution of the constrained optimization problem. -/
 theorem noUniformBound :
     ContDiff ℝ 2 test ∧ IntegrableOn test disk volume ∧
     (∀ a b c : ℝ, IntegrableOn (affine a b c) disk volume) ∧

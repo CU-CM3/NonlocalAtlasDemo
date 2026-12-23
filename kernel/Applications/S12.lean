@@ -10,7 +10,8 @@ public section
 /-! Leng–Tian–Trask–Foster, arXiv:2001.00649v2, §§2,4,5.
     Abstract energy, symbol and error arguments. Uniform constants, moments,
     interpolation and residual estimates for the specified RK space remain inputs.
-    先分离稳定性和一致性。固定比例条件只用于准离散求积分支。 -/
+    Stability and consistency are separate. Only the quasi-discrete
+    quadrature branch uses a fixed ratio. -/
 namespace Applications.S12
 open Real NonlocalKernel.Stability
 
@@ -26,7 +27,8 @@ theorem lameLowerBound {μ lam bond dil c n : ℝ}
 -- claim: S12-T4.1@1
 /-- Transfer a Galerkin energy bound to a collocation residual by comparison
     and duality. n measures the reconstructed displacement, r the sampled load.
-    原文的符号比较、网格范数等价与统一常数仍需证明。 -/
+    The symbol comparison, grid norm equivalence and uniform constants
+    in the paper require separate proofs. -/
 theorem collocationStability {g p c k n r : ℝ}
     (hn : 0 ≤ n) (hr : 0 ≤ r) (hk : 0 < k)
     (galerkin : c * n ^ 2 ≤ g) (compare : g ≤ k * p) (dual : p ≤ n * r) :
@@ -49,7 +51,8 @@ theorem fixedHorizon (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
 
 -- claim: S12-T4.10@1
 /-- Split the defect at the nonlocal load g before taking the two-parameter limit.
-    不限制 h 和 δ 的比例。离散误差和局部化误差必须具有统一界。 -/
+    No ratio restriction on h and δ. Both the discrete error and the
+    localization error require uniform bounds. -/
 theorem localRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f g : Y)
     {c I J h δ : ℝ} (hc : 0 < c) (hI : 0 ≤ I) (stable : ∀ w, c * ‖R w‖ ≤ ‖A w‖)
     (solve : A z = f) (interp : ‖u - R p‖ ≤ I * h ^ 2)
@@ -62,7 +65,7 @@ theorem localRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f g : Y)
 -- claim: S12-T5.1@1
 /-- Strict positivity of a directional symbol at a fixed frequency.
     A single active node must have a nonzero projection and a non-resonant phase.
-    只给逐频正性，尚无对整个频域一致的下界。 -/
+    A uniform lower bound over the entire frequency domain remains open. -/
 theorem nonresonantSymbol {ι : Type*} (s : Finset ι) (w phase proj : ι → ℝ)
     (positive : ∀ i ∈ s, 0 < w i)
     (active : ∃ i ∈ s, cos (phase i) < 1 ∧ proj i ≠ 0) :
@@ -85,7 +88,8 @@ theorem principalStencil {ι Ω : Type*} {t s : Finset ι} (ht : t ⊆ s)
 
 -- claim: S12-T5.6@1
 /-- Quasi-discrete branch, δ = M h. Constants may depend on M and the node family.
-    需另外验证归一化点族的矩、非共振、光滑延拓与同一载荷的相容性。 -/
+    Check the normalized stencil moments, non-resonance, smooth extension
+    and compatibility of the load separately. -/
 theorem quadratureRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
     {c I J M h : ℝ} (hc : 0 < c) (hI : 0 ≤ I) (hM : 0 < M) (hh : 0 < h)
     (stable : ∀ w, c * ‖R w‖ ≤ ‖A w‖) (solve : A z = f)

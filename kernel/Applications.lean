@@ -2,10 +2,13 @@ module
 
 public import Applications.B7
 public import Applications.C10
+public import Applications.C13
 public import Applications.C2
 public import Applications.C7
 public import Applications.C9
 public import Applications.F10
+public import Applications.H7
+public import Applications.H8
 public import Applications.I1
 public import Applications.I3
 public import Applications.I6
@@ -14,9 +17,12 @@ public import Applications.I8
 public import Applications.L1
 public import Applications.M1
 public import Applications.M5
+public import Applications.N10
 public import Applications.N12
 public import Applications.N14
+public import Applications.N15
 public import Applications.N18
+public import Applications.N19
 public import Applications.N2
 public import Applications.N3
 public import Applications.N3Interior
@@ -25,13 +31,19 @@ public import Applications.N5
 public import Applications.N5Weights
 public import Applications.N7
 public import Applications.N9
+public import Applications.P12
+public import Applications.P18
+public import Applications.P19
 public import Applications.P2
+public import Applications.P20
 public import Applications.P4
 public import Applications.P6
 public import Applications.S02
 public import Applications.S02Fourier
 public import Applications.S02Spatial
 public import Applications.S02Steady
+public import Applications.S08
+public import Applications.S09
 public import Applications.S10
 public import Applications.S12
 public import Applications.S12Consistency
