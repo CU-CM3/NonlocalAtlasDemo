@@ -27,6 +27,11 @@ const failed = ref( false );
 const downloadState = ref( '' );
 const missing = ref( '' );
 const counts = kernel.counts;
+const steps = new Set(
+    data.claims
+        .filter( ( c ) => targetProof( kernel, c.id )?.kind === 'step' )
+        .map( ( c ) => c.paperId ),
+);
 const lean = kernel.toolchain.split( ':v' ).at( -1 );
 const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format(
     kernel.archiveBytes / 1e6,
@@ -257,11 +262,11 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                         <dd>{{ counts.kernelTheorems }}</dd>
                     </div>
                     <div>
-                        <dt>Linked steps</dt>
+                        <dt>Linked proofs</dt>
                         <dd>{{ counts.mappedTheorems }}</dd>
                     </div>
                     <div>
-                        <dt>Papers with steps</dt>
+                        <dt>Papers linked</dt>
                         <dd>
                             {{ counts.papers }}
                             <small>/ {{ data.papers.length }}</small>
@@ -271,6 +276,11 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
             </section>
             <details class="release">
                 <summary>Coverage and build instructions</summary>
+                <p>
+                    {{ steps.size }} papers have at least one proof step tied to a full-text
+                    statement. The other {{ counts.papers - steps.size }} linked papers have
+                    related models, examples or counterexamples only.
+                </p>
                 <p>
                     {{ counts.mappedTheorems }} checked Lean declarations correspond to
                     {{ counts.targets }} of {{ data.claims.length }} Atlas result versions.

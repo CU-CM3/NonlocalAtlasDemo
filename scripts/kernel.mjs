@@ -102,9 +102,9 @@ export function kernelBundle( atlas ) {
         scopes[ target.kind ]++;
     }
     const declarations = receipt.declarations.map(
-        ( { name, module, kind, start, end, requires, axioms, claim } ) => {
+        ( { name, module, kind, start, end, requires, axioms, claim, signature } ) => {
             if ( claim ) byClaim[ claim ].names.push( name );
-            return { name, module, kind, start, end, requires, axioms, claim };
+            return { name, module, kind, start, end, requires, axioms, claim, signature };
         },
     );
     assert.equal( Object.keys( byClaim ).length, counts.targets );

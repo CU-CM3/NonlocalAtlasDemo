@@ -13,11 +13,14 @@ public import Applications.C7
 public import Applications.C9
 public import Applications.E1
 public import Applications.E2
+public import Applications.E3
+public import Applications.E4
 public import Applications.F10
 public import Applications.F2
 public import Applications.F3
 public import Applications.F5
 public import Applications.F7
+public import Applications.F8
 public import Applications.G1
 public import Applications.G2
 public import Applications.G5

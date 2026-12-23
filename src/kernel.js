@@ -63,6 +63,8 @@ export function indexCatalog( kernel, catalog ) {
     const modules = new Map( Object.entries( catalog.modules ) );
     const lines = new Map( Array.from( modules, ( [ name, file ] ) => [ name, file.source.split( '\n' ) ] ) );
     for ( const d of catalog.declarations ) {
+        if ( typeof d.signature !== 'string' || !d.signature.trim() )
+            throw new Error( 'Missing checked type' );
         const source = lines.get( d.module );
         if (
             !source ||

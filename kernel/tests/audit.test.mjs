@@ -45,6 +45,18 @@ test('The checked receipt and the sources agree', () => {
   }
 })
 
+test('Lean reports the instantiated section variables and the local hypotheses', () => {
+  for (const d of audit.declarations) assert(d.signature?.trim(), d.name)
+  const d = audit.declarations.find(row => row.name === 'Applications.E3.signedEnergy')
+  for (const term of ['MeasurableSpace X', 'MeasureTheory.SFinite μ', '1 < p',
+    'EffectiveWeight.Law Φ p L', 'SignedTest.FiniteTest']) assert(d.signature.includes(term), term)
+  const localUrl = new URL('file:/fixture.lean').href
+  for (const value of ['', undefined, localUrl]) {
+    const report = edited((_, row) => { row.signature = value })
+    assert.throws(() => verifyReport(report, targets))
+  }
+})
+
 test('Declaration ranges point to an exact marker and a theorem with a scope note', () => {
   for (const d of audit.declarations.filter(d => d.claim)) {
     const lines = read(modulePath(d.module)).split('\n')

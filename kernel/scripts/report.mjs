@@ -93,7 +93,7 @@ export function collect(raw, src, targets) {
     const [start, end] = d.lines
     const text = lines[d.module]
     assert(start > 0 && start <= end && end <= text.length)
-    const r = { name, module: d.module, kind: d.kind, start, end,
+    const r = { name, module: d.module, kind: d.kind, start, end, signature: d.signature,
       axioms: unique(d.axioms), requires: direct(d) }
     const id = [...(text[start - 2] ?? '').matchAll(claimPattern)][0]?.[1]
     if (id) {
@@ -178,6 +178,8 @@ export function verifyReport(report, targets, atlas) {
   for (const d of report.declarations) {
     assert(!seen.has(d.name) && d.axioms.every(a => standard.includes(a)), 'Invalid record ' + d.name)
     seen.add(d.name)
+    assert(typeof d.signature === 'string' && d.signature.trim(), 'Missing Lean type for ' + d.name)
+    assert.doesNotMatch(d.signature, /[\u0000-\u0008\u000b-\u001f]|file:\/\/|[a-zA-Z]:[\\/](?:Users|Documents)|\/(?:home|Users)\//i)
     const lines = src[d.module]?.split('\n')
     assert(lines && Number.isInteger(d.start) && Number.isInteger(d.end) &&
       d.start >= 1 && d.end <= lines.length && d.start <= d.end && declared({ ...d,

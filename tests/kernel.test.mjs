@@ -94,6 +94,15 @@ test( 'Lean metadata never grants an Atlas verdict or changes its evidence', () 
     assert.throws( () => kernelBundle( changed ), /changed for/ );
 } );
 
+test( 'Types include binders outside the displayed proof excerpt', () => {
+    for ( const d of receipt.declarations ) {
+        assert.equal( catalog.declarations.get( d.name ).signature, d.signature );
+    }
+    const incomplete = structuredClone( content );
+    delete incomplete.declarations[ 0 ].signature;
+    assert.throws( () => indexCatalog( kernel, incomplete ), /checked type/ );
+} );
+
 test( 'The public bundle and the release cannot silently disagree', () => {
     assert.equal( hash( bytes( 'dist/' + catalogName ) ), kernel.catalogSha256 );
     assert.equal( hash( bytes( 'dist/' + archiveName ) ), kernel.archiveSha256 );

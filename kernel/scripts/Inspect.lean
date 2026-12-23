@@ -24,7 +24,7 @@ private def kindOf (c : ConstantInfo) : String :=
   | .recInfo _ => "recursor"
   | .quotInfo _ => "quotient"
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 16000000 in
 run_cmd do
   let env ← getEnv
   let mut rows : Array Json := #[]
@@ -69,9 +69,16 @@ run_cmd do
         generated := generated.insert n c
       let loc := pos.map fun r => #[r.range.pos.line, r.range.endPos.line]
       let pub := !isPrivateName n && !n.isInternal
+      -- Section variables and "include" binders need not appear in the
+      -- original source range. Print the type Lean actually checked.
+      let mut signature := ""
+      if pub && pos.isSome then
+        let fmt ← Lean.Elab.Command.liftTermElabM <| Meta.ppExpr c.type
+        signature := fmt.pretty 90
       rows := rows.push <| Json.mkObj [
         ("name", toJson n.toString), ("module", toJson modName.toString),
         ("kind", toJson kind), ("public", toJson pub), ("lines", toJson loc),
+        ("signature", toJson signature),
         ("axioms", toJson (axs.map (·.toString))),
         ("requires", toJson ((deps.toArray.qsort Name.lt).map (·.toString)))]
   let report := Json.mkObj [

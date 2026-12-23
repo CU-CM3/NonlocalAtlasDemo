@@ -3,6 +3,7 @@ module
 public import NonlocalKernel.ACGrowth
 public import NonlocalKernel.Angular
 public import NonlocalKernel.AngularTransform
+public import NonlocalKernel.Balance
 public import NonlocalKernel.BarrierStep
 public import NonlocalKernel.BondHistory
 public import NonlocalKernel.BondModel
@@ -10,6 +11,7 @@ public import NonlocalKernel.Boundary
 public import NonlocalKernel.BoundedJumps
 public import NonlocalKernel.Caccioppoli
 public import NonlocalKernel.Calculus
+public import NonlocalKernel.Campanato
 public import NonlocalKernel.CircleQuadrature
 public import NonlocalKernel.ClusterCost
 public import NonlocalKernel.Coercivity
@@ -27,6 +29,7 @@ public import NonlocalKernel.DiscreteComparison
 public import NonlocalKernel.DoubleWell
 public import NonlocalKernel.DualBall
 public import NonlocalKernel.DualProduct
+public import NonlocalKernel.EffectiveWeight
 public import NonlocalKernel.Energy
 public import NonlocalKernel.Evolution
 public import NonlocalKernel.FiniteDiffusion
@@ -58,6 +61,7 @@ public import NonlocalKernel.L1Formula
 public import NonlocalKernel.LeastSquares
 public import NonlocalKernel.Lifting
 public import NonlocalKernel.LinearEvolution
+public import NonlocalKernel.LocalFatou
 public import NonlocalKernel.LocalPairing
 public import NonlocalKernel.MemoryStep
 public import NonlocalKernel.MildEvolution
@@ -68,8 +72,11 @@ public import NonlocalKernel.Obstacle
 public import NonlocalKernel.OddProfile
 public import NonlocalKernel.Optimality
 public import NonlocalKernel.OptimalityStability
+public import NonlocalKernel.Oscillation
 public import NonlocalKernel.PairEnergy
+public import NonlocalKernel.Penalty
 public import NonlocalKernel.Periodic
+public import NonlocalKernel.PhaseLimit
 public import NonlocalKernel.PhaseStep
 public import NonlocalKernel.PowerTest
 public import NonlocalKernel.PrincipalValue
@@ -82,6 +89,8 @@ public import NonlocalKernel.Resolvent
 public import NonlocalKernel.SecondOrder
 public import NonlocalKernel.SectorIntegral
 public import NonlocalKernel.Semigroup
+public import NonlocalKernel.SignedEnergy
+public import NonlocalKernel.SignedTest
 public import NonlocalKernel.Smoothing
 public import NonlocalKernel.Softening
 public import NonlocalKernel.Spectral

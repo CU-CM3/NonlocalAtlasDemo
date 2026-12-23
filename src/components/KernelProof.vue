@@ -180,6 +180,14 @@ defineExpose( { restore, remember } );
                 <code>{{ item.name }}</code>
             </p>
             <p v-if="intro" class="scope-copy">{{ intro }}</p>
+            <details class="checked-type" :key="item.name">
+                <summary>Type checked by Lean</summary>
+                <p>
+                    Lean includes variables and assumptions introduced above the excerpt. Its
+                    standard display can abbreviate proof terms.
+                </p>
+                <pre tabindex="0" :aria-label="item.name + ' type'"><code>{{ item.signature }}</code></pre>
+            </details>
             <div class="source-header">
                 <span>{{ moduleFile.filename }} · {{ item.start }}–{{ item.end }}</span>
                 <div class="switch">
@@ -433,6 +441,27 @@ defineExpose( { restore, remember } );
     font-weight: 600;
     cursor: pointer;
     color: #275248;
+}
+.checked-type pre {
+    max-height: 48vh;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ccdfd7;
+    background: #eef5f0;
+    color: #163b36;
+    border-radius: 6px;
+    text-align: left;
+    font: 13px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.checked-type code {
+    padding: 0;
+    font: inherit;
+    white-space: inherit;
+    color: inherit;
+    background: transparent;
 }
 .deps button {
     font:
