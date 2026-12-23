@@ -11,7 +11,10 @@ async function start() {
     const response = await fetch( './data/public.json' );
     if ( !response.ok ) throw new Error( 'Cannot load the atlas data.' );
     const data = await response.json();
-    createApp( App, { data } )
+    const isLibrary = new URLSearchParams( location.search ).has( 'lean' );
+    const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
+    createApp( Page, { data } )
+        .provide( 'kernel', data.kernel )
         .provide( 'leanModules', data.leanModules )
         .provide( 'leanReading', new Map() )
         .mount( '#app' );

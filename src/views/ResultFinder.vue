@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
+import { kernelHref, proofScopes, targetProof } from '../kernel.js';
 import { packetKey } from '../packet-selection.js';
 import SaveResult from '../components/SaveResult.vue';
 import { confidenceExplanations, confidenceLabels } from '../contributions.js';
@@ -427,6 +428,10 @@ function open( event ) {
                     <p v-html="rich( row.claim.scope )"></p>
                 </div>
                 <div class="match-actions">
+                    <a v-if="targetProof( data.kernel, row.claim.id )" class="lean-result"
+                        :href="kernelHref( row.claim.id )">
+                        Lean · {{ proofScopes[ data.kernel.byClaim[ row.claim.id ].kind ].label }}
+                    </a>
                     <button
                         type="button"
                         class="compare"

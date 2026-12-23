@@ -625,6 +625,13 @@ onBeforeUnmount( () => {
             </span>
             <span v-else>Find results</span>
         </button>
+        <a v-if="mode === 'reading' && data.kernel" class="lean-library-link"
+            href="./?lean=" title="Lean library" aria-label="Lean library">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+            </svg>
+            <span>Lean</span>
+        </a>
         <TheoremMatrixLink
             v-if="data.claims.length && !galaxyHash"
             :hidden="mode !== 'reading'"

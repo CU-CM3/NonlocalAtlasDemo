@@ -189,6 +189,49 @@ button:focus-visible {
     pointer-events: auto;
 }
 
+.lean-library-link {
+    flex: none;
+    display: inline-flex;
+    min-height: 44px;
+    gap: 7px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #bad1ca;
+    background: #f5faf8;
+    color: #164e43;
+    font-size: 14px;
+    font-weight: 600;
+    padding-inline: 12px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px #1533220d;
+}
+.lean-library-link:hover {
+    background: #e6f1ec;
+}
+.lean-library-link svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+@media (max-width: 1080px) {
+    .lean-library-link {
+        padding-inline: 8px;
+    }
+    .lean-library-link svg {
+        display: none;
+    }
+}
+@media (max-width: 590px) {
+    .lean-library-link {
+        min-height: 36px;
+        padding-inline: 5px;
+        font-size: 12px;
+    }
+}
+
 .find-paper,
 .find-results,
 .masthead .theorem-matrix,

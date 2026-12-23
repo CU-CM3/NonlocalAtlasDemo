@@ -1,8 +1,23 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
+import { kernelHref, proofScopes, targetProof } from '../kernel.js';
+import KernelProof from './KernelProof.vue';
 
 const { claim } = defineProps( { claim: { type: Object, required: true } } );
 const modules = inject( 'leanModules', {} );
+const kernel = inject( 'kernel', null );
+const proof = computed( () => targetProof( kernel, claim.id ) );
+const opened = ref( false );
+const panel = ref( null );
+async function toggleProof( event ) {
+    if ( event.currentTarget.open ) {
+        opened.value = true;
+        await nextTick();
+        panel.value?.restore();
+    } else {
+        panel.value?.remember();
+    }
+}
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
 const counterexample = computed( () => claim.id === 'N5-T2.1@1' && claim.verdict === 'refuted' );
@@ -54,6 +69,18 @@ function download() {
 </script>
 
 <template>
+    <details v-if="proof" class="lean-step release-step" :data-lean="claim.id"
+        :data-scope="proof.kind" @toggle="toggleProof">
+        <summary>Lean verification · {{ proofScopes[ proof.kind ].label }}
+            <span v-if="proof.names.length > 1"> · {{ proof.names.length }} declarations</span>
+        </summary>
+        <p>{{ proofScopes[ proof.kind ].note }}</p>
+        <KernelProof v-if="opened" ref="panel" :key="claim.id" :claim="claim" embedded />
+    </details>
+    <p v-else-if="kernel && !step" class="no-lean">
+        No Lean verification for this result version.
+        <a :href="kernelHref( claim.id )">View coverage</a>
+    </p>
     <details
         v-if="step"
         class="lean-step"
@@ -62,7 +89,8 @@ function download() {
         @toggle="restore"
     >
         <summary>
-            Lean 4 · {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }}
+            {{ proof ? 'Earlier Lean version' : 'Lean 4' }} ·
+            {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }}
             {{ claim.number }}
         </summary>
         <p>
@@ -140,6 +168,26 @@ function download() {
 </template>
 
 <style scoped>
+.no-lean {
+    font: 13px/1.55 system-ui, sans-serif;
+    color: #536262;
+    margin: 12px 0;
+}
+.no-lean a { color: #255e52; }
+.lean-step.release-step {
+    background: #f7fbfa;
+    border-color: #abc9bf;
+    padding: 13px 15px;
+    text-align: left;
+}
+.release-step[data-scope=counterexample] {
+    border-color: #d7bdaa;
+    background: #fffaf5;
+}
+.release-step[data-scope=model], .release-step[data-scope=experiment] {
+    border-color: #bdcbda;
+    background: #f7f9fd;
+}
 .lean-step {
     scroll-margin-top: 86px;
     min-width: 0;

@@ -18,6 +18,7 @@ import { mountExperiment } from '../experiment.js';
 import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
+import { proofScopes, targetProof } from '../kernel.js';
 
 const { section, results, initialId, prefix } = defineProps( {
     section: String,
@@ -32,8 +33,14 @@ for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]
 const selected = shallowRef( results.find( ( item ) => item.claim.id === initialId ) );
 const catalog = inject( resultRowsKey );
 const modules = inject( 'leanModules', {} );
-const proofs = results.filter( ( { claim } ) => modules[ claim.paperId ]?.steps[ claim.id ] );
-const counterexample = proofs.some( ( item ) => item.status === 'refuted' );
+const kernel = inject( 'kernel', null );
+const proofs = results.filter( ( { claim } ) =>
+    targetProof( kernel, claim.id ) || modules[ claim.paperId ]?.steps[ claim.id ],
+);
+function scopeLabel( item ) {
+    const proof = targetProof( kernel, item.claim.id );
+    return proof ? proofScopes[ proof.kind ].label : 'Earlier Lean version';
+}
 const paths = computed(
     () =>
         selected.value &&
@@ -127,13 +134,15 @@ function mountDemo( element ) {
                 </p>
             </details>
             <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean checks">
-                <strong>Lean 4 · {{ counterexample ? 'Counterexample' : 'Partial proofs' }}</strong>
+                <strong>Lean verification · {{ proofs.length }} of {{ results.length }} results</strong>
                 <button
                     v-for="item in proofs"
                     :key="item.claim.id"
                     type="button"
                     :aria-controls="panelId"
                     :aria-current="selected === item ? 'true' : undefined"
+                    :title="scopeLabel( item )"
+                    :aria-label="'Open ' + scopeLabel( item ) + ' for ' + item.claim.number"
                     @click="showLean( item )"
                 >
                     {{ item.claim.number }}
