@@ -236,7 +236,17 @@ function mountDemo( element ) {
                     </p>
                     <div class="result-actions">
                         <SaveResult :row="{ claim: selected.claim, section }" />
-                        <a :href="matrixHref( { claim: selected.claim, section } )">Result matrix</a>
+                        <a
+                            :href="
+                                matrixHref(
+                                    { claim: selected.claim, section },
+                                    undefined,
+                                    step?.selected,
+                                )
+                            "
+                        >
+                            Result matrix
+                        </a>
                         <a v-if="paths" :href="paths.href">Result paths ({{ paths.count }})</a>
                         <a
                             :href="

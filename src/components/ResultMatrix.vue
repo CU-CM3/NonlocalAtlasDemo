@@ -11,15 +11,16 @@ import VerificationKey from './VerificationKey.vue';
 import { markDescription, resultMarks } from '../verification.js';
 import { resultDeclaration } from '../kernel.js';
 
-const { rows, matches, index, focus, first, query } = defineProps( {
+const { rows, matches, index, focus, first, query, proof } = defineProps( {
     query: String,
     rows: Array,
     matches: Array,
     index: Object,
     focus: String,
+    proof: String,
     first: Object,
 } );
-const emit = defineEmits( [ 'choose', 'open', 'compare', 'search' ] );
+const emit = defineEmits( [ 'choose', 'open', 'compare', 'search', 'proof' ] );
 const root = ref( null );
 const compact = ref( false );
 const catalog = new Map( rows.map( ( row ) => [ resultKey( row ), row ] ) );
@@ -27,13 +28,18 @@ const layout = computed( () => matrixLayout( matches, index.tones ) );
 const sections = computed( () =>
     Object.keys( layout.value.counts ).filter( ( key ) => layout.value.counts[ key ] ),
 );
-const unavailable = computed( () => focus && !layout.value.cells.has( focus ) );
+const badProof = computed(
+    () => proof && !catalog.get( focus )?.lean?.declarations?.some( ( item ) => item.name === proof ),
+);
+const unavailable = computed( () => badProof.value || ( focus && !layout.value.cells.has( focus ) ) );
 const active = computed( () =>
-    focus
-        ? layout.value.cells.get( focus )
-        : compact.value
-          ? null
-          : layout.value.lines[ 0 ]?.results[ 0 ],
+    badProof.value
+        ? null
+        : focus
+          ? layout.value.cells.get( focus )
+          : compact.value
+            ? null
+            : layout.value.lines[ 0 ]?.results[ 0 ],
 );
 const last = ref( '' );
 const cursor = computed(
@@ -46,7 +52,9 @@ const linkedCount = computed( () => matches.filter( ( row ) => row.related?.leng
 const pairCount = computed( () => resultPairs( matches ).length );
 const paths = computed( () => active.value && pathFrom( readingGraph( rows ), active.value ) );
 const pathEntry = computed( () => focus && paths.value );
-const requested = computed( () => resultDeclaration( active.value, query ) );
+const requested = computed(
+    () => ( badProof.value ? '' : proof ) || resultDeclaration( active.value, query ),
+);
 const detail = computed( () => ( {
     requested: requested.value,
     row: active.value,
@@ -58,6 +66,7 @@ const detail = computed( () => ( {
 } ) );
 const actions = {
     open: ( event ) => emit( 'open', event ),
+    proof: ( request ) => emit( 'proof', request ),
     compare: ( row, event ) => emit( 'compare', row, event ),
     choose: ( key ) => select( key, true ),
     close: () => select( '', true ),
@@ -177,9 +186,11 @@ defineExpose( { reveal, inspect, pathEntry } );
         <VerificationKey :rows="matches" />
         <p v-if="unavailable" role="status" tabindex="-1" class="matrix-notice">
             {{
-                catalog.has( focus )
-                    ? 'The filters hide the selected result.'
-                    : 'This result version is unavailable.'
+                badProof
+                    ? 'This Lean declaration does not match the selected result version.'
+                    : catalog.has( focus )
+                      ? 'The filters hide the selected result.'
+                      : 'This result version is unavailable.'
             }}
             Select another result in the matrix.
         </p>
@@ -286,7 +297,7 @@ defineExpose( { reveal, inspect, pathEntry } );
                         </div>
                         <MatrixDetail
                             v-if="compact && active?.paper.id === line.paper.id"
-                            :key="resultKey( active ) + requested"
+                            :key="resultKey( active )"
                             v-bind="detail"
                             inline
                             v-on="actions"
@@ -296,7 +307,7 @@ defineExpose( { reveal, inspect, pathEntry } );
             </div>
             <MatrixDetail
                 v-if="!compact && active"
-                :key="resultKey( active ) + requested"
+                :key="resultKey( active )"
                 v-bind="detail"
                 v-on="actions"
             />

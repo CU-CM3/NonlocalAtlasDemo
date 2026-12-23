@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 import { matchesDigest, validIndex } from './kernel.js';
-import { isStudyRecord, readStudies } from './numerical.js';
+import { checkInterior, isInteriorRecord, isStudyRecord, readStudies } from './numerical.js';
 import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
@@ -42,12 +42,16 @@ async function start() {
         );
     }
     let replications = null;
+    let interiorAvailable = false;
     if ( !isLibrary && canCheck && data.kernel ) {
-        try {
-            replications = await readStudies( data, matchesDigest );
-        } catch {
-            data.evidence = data.evidence.filter( ( e ) => !isStudyRecord( e ) );
-        }
+        [ replications, interiorAvailable ] = await Promise.all( [
+            readStudies( data, matchesDigest ).catch( () => null ),
+            checkInterior( data, matchesDigest ).catch( () => false ),
+        ] );
+        data.evidence = data.evidence.filter(
+            ( e ) =>
+                ( replications || !isStudyRecord( e ) ) && ( interiorAvailable || !isInteriorRecord( e ) ),
+        );
     }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )
@@ -56,6 +60,7 @@ async function start() {
         .provide( 'leanModules', data.leanModules )
         .provide( 'leanReading', new Map() )
         .provide( 'replications', replications )
+        .provide( 'interiorAvailable', interiorAvailable )
         .provide( 'replayReading', new Map() )
         .mount( '#app' );
 }

@@ -11,7 +11,7 @@ import { safeExternalUrl } from '../reading.js';
 import { marks } from '../verification.js';
 import KernelProof from './KernelProof.vue';
 import NumericalReplay from './NumericalReplay.vue';
-import { studies } from '../numerical.js';
+import { interiorId, studies } from '../numerical.js';
 
 const { claim, section } = defineProps( {
     claim: { type: Object, required: true },
@@ -19,6 +19,7 @@ const { claim, section } = defineProps( {
 } );
 const modules = inject( 'leanModules', {} );
 const replications = inject( 'replications', null );
+const interiorAvailable = inject( 'interiorAvailable', false );
 const replay = ref( null );
 const hasStudy = computed(
     () => Object.hasOwn( studies, claim.id ) && ( section ?? claim.section ) === 'numerical',
@@ -61,7 +62,7 @@ function bookmarkOpenProof() {
     const names = proof.value.names;
     choose( names.includes( selected.value ) ? selected.value : names[ 0 ] );
 }
-defineExpose( { bookmarkOpenProof } );
+defineExpose( { bookmarkOpenProof, selected } );
 
 async function toggleProof( event ) {
     // The browser emits an initial toggle for an open details element.
@@ -174,6 +175,9 @@ function download() {
         <a :href="kernelHref( claim.id )">View statement and coverage ↗</a>
     </div>
     <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim" ref="replay" />
+    <p v-if="claim.id === interiorId && !interiorAvailable" class="no-lean" role="status">
+        The interior experiment file is unavailable or out of date. Reload to check this result.
+    </p>
     <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
         <summary>
             {{ proof ? 'Earlier Lean version' : 'Lean 4' }} · Checked lemma for {{ claim.number }}
@@ -183,7 +187,7 @@ function download() {
             · {{ step.summary }}
         </p>
         <p>
-            <strong>Still open</strong>
+            <strong>Outside the scope of this earlier file</strong>
             · {{ step.pending }}
         </p>
         <p class="limits">
@@ -367,6 +371,7 @@ function download() {
 .paper-galaxy .lean-step.release-step .cited-edition {
     color: var(--star-ink, #e5f3ff);
 }
+.paper-galaxy .lean-step .tools button,
 .paper-galaxy .lean-step.release-step .cited-edition a,
 .paper-galaxy .no-lean a {
     color: var(--star-accent, #a3e9ff);

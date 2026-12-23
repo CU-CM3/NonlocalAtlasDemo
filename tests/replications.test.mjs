@@ -9,6 +9,10 @@ import {
     studyFile,
     studyUrl,
     readStudies,
+    checkInterior,
+    interiorId,
+    interiorUrl,
+    archiveHref,
     recordedStudy,
     isStudyRecord,
 } from '../src/numerical.js';
@@ -133,6 +137,39 @@ test( 'Changed statements, replay forgeries and incomplete scope never grant ful
     assert.equal( numericalMark( later ), null );
     assert.equal( numericalMark( { ...r, evidence: [ e, e ] } ), null );
     assert.equal( numericalMark( { ...r, section: 'theory' } ), null );
+} );
+
+test( 'The interior run is independently pinned to verified JSON and one result version', async ( t ) => {
+    let payload = read( 'data/experiment.json' );
+    const nativeFetch = globalThis.fetch;
+    t.mock.method( globalThis, 'fetch', async ( url ) => {
+        assert.equal( url, interiorUrl );
+        return new Response( payload );
+    } );
+    assert.equal( await checkInterior( site, matchesDigest ), true );
+    const checked = archiveHref( interiorUrl );
+    assert.match( checked, /^blob:/ );
+    const original = payload;
+    payload = '{"stale":true}';
+    assert.equal( await checkInterior( site, matchesDigest ), false );
+    assert.equal( await ( await nativeFetch( checked ) ).text(), original );
+    payload = original;
+    const e = site.evidence.find( ( r ) => r.claimId === interiorId && r.kind === 'numerical' );
+    assert.equal( await checkInterior( { ...site, evidence: [ e, e ] }, matchesDigest ), false );
+    assert.equal(
+        await checkInterior(
+            { ...site, evidence: [ { ...e, claimId: 'N3-interior-demo@2' } ] },
+            matchesDigest,
+        ),
+        false,
+    );
+    assert.equal(
+        await checkInterior(
+            { ...site, evidence: [ { ...e, artifactSha256: 'a'.repeat( 64 ) } ] },
+            matchesDigest,
+        ),
+        false,
+    );
 } );
 
 test( 'Browser rejects stale numerical bytes, changed source and duplicate receipts', async ( t ) => {

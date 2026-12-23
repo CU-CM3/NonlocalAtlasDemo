@@ -1,7 +1,13 @@
 <script setup>
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
-import { kernelHref, matchDeclaration, resultDeclaration, targetProof } from '../kernel.js';
+import {
+    declarationKind,
+    kernelHref,
+    matchDeclaration,
+    resultDeclaration,
+    targetProof,
+} from '../kernel.js';
 import { marks, numericalMark } from '../verification.js';
 import { packetKey } from '../packet-selection.js';
 import SaveResult from '../components/SaveResult.vue';
@@ -72,6 +78,10 @@ const batch = 12;
 const limit = ref( batch );
 let listed = '';
 const first = shallowRef( null );
+function matchedKind( row ) {
+    const proof = targetProof( data.kernel, row.claim.id );
+    return declarationKind( proof, matchDeclaration( proof, filters.value.query ) );
+}
 function selected( row ) {
     return first.value?.claim.id === row.claim.id && first.value.section === row.section;
 }
@@ -397,10 +407,12 @@ function open( event ) {
             :matches="matches"
             :index="index"
             :focus="matrix.focus"
+            :proof="matrix.proof"
             :query="filters.query"
             :first="first"
             @vue:mounted="revealMatrix"
             @choose="matrix = { focus: $event }"
+            @proof="matrix = $event"
             @search="focusSearch"
             @compare="compare"
             @open="open"
@@ -463,7 +475,7 @@ function open( event ) {
                     <a
                         v-if="targetProof( data.kernel, row.claim.id )"
                         class="lean-result check-tag"
-                        :data-check="data.kernel.byClaim[ row.claim.id ].kind"
+                        :data-check="matchedKind( row )"
                         :href="
                             kernelHref(
                                 row.claim.id,
@@ -474,7 +486,7 @@ function open( event ) {
                             )
                         "
                     >
-                        {{ marks[ data.kernel.byClaim[ row.claim.id ].kind ].label }}
+                        {{ marks[ matchedKind( row ) ].label }}
                     </a>
                     <button
                         type="button"

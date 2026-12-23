@@ -39,8 +39,8 @@ export function resultKey( { section, claim } ) {
     return section + '/' + claim.id;
 }
 
-export function matrixHref( row, filters = emptyFilters ) {
-    return searchHref( 'results', filters, { focus: row && resultKey( row ) } );
+export function matrixHref( row, filters = emptyFilters, proof = '' ) {
+    return searchHref( 'results', filters, { focus: row && resultKey( row ), proof } );
 }
 
 // All map views open the same theory grid, independent of the last search.
@@ -66,6 +66,7 @@ export function searchHref( mode, filters = emptyFilters, matrix ) {
     if ( mode === 'results' && matrix ) {
         params.set( 'view', 'matrix' );
         if ( matrix.focus ) params.set( 'focus', matrix.focus );
+        if ( matrix.proof ) params.set( 'proof', matrix.proof );
     }
     return path + ( params.size ? '?' + params : '' );
 }
@@ -83,7 +84,20 @@ export function readSearchLocation( hash ) {
     return {
         mode,
         ...( mode === 'results' && params.get( 'view' ) === 'matrix'
-            ? { matrix: { focus: params.get( 'focus' ) || '' } }
+            ? {
+                  matrix: {
+                      focus: params.get( 'focus' ) || '',
+                      ...( params.has( 'proof' )
+                          ? {
+                                proof:
+                                    ( params.getAll( 'proof' ).length === 1 &&
+                                        params.getAll( 'focus' ).length === 1 &&
+                                        params.get( 'proof' ) ) ||
+                                    '-',
+                            }
+                          : {} ),
+                  },
+              }
             : {} ),
         filters: {
             ...( area ? { area } : {} ),

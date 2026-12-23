@@ -10,7 +10,16 @@ defineProps( { record: Object } );
         </strong>
         <strong v-else>{{ record.label }}</strong>
         <span>{{ record.scope }}</span>
-        <a v-for="d in record.declarations" :key="d.name" :href="d.href">{{ d.name }} ↗</a>
+        <div v-for="d in record.declarations" :key="d.name">
+            <span
+                v-if="d.kind && record.declarations.length > 1"
+                class="check-tag"
+                :data-check="d.kind"
+            >
+                {{ marks[ d.kind ].label }}
+            </span>
+            <a :href="d.href">{{ d.name }} ↗</a>
+        </div>
         <a v-if="!record.kind" :href="record.href">View coverage ↗</a>
     </div>
     <p v-else role="status">Lean index unavailable. Reload to check this result version.</p>

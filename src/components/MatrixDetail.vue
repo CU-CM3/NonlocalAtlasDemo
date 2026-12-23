@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, provide } from 'vue';
+import { computed, ref, provide, watch } from 'vue';
 import { confidenceReason, confidenceLabels } from '../contributions.js';
 import {
     comparisonHref,
@@ -30,10 +30,23 @@ const { row, catalog, visible, first, requested } = defineProps( {
     first: Object,
     inline: Boolean,
 } );
-const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal' ] );
+const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal', 'proof' ] );
 const { paper, claim, code, section, status } = row;
 const declaration = ref( requested || '' );
 provide( 'matrixDeclaration', declaration );
+const selectionKey = ref( 0 );
+watch(
+    () => requested,
+    ( name ) => {
+        if ( declaration.value === name ) return;
+        declaration.value = name || '';
+        selectionKey.value++;
+    },
+);
+watch( declaration, ( name ) => {
+    if ( name && name !== requested && row.lean?.declarations.some( ( item ) => item.name === name ) )
+        emit( 'proof', { focus: resultKey( row ), proof: name } );
+} );
 const area = paperGroupName( paper );
 const assessments = row.reviews.filter( ( review ) => review.purpose === 'correctness' );
 const assessment = assessments.some(
@@ -117,9 +130,9 @@ for ( const { key, links } of row.related || [] ) {
         <p class="scope" v-html="rich( claim.scope )"></p>
         <p v-if="claim.locator" class="locator">{{ claim.locator }}</p>
         <div v-if="hasReview" class="matrix-review">
-            <ResultNotes :key="claim.id" :site="{ claim, assessments, reviews: row.reviews }" />
+            <ResultNotes :key="selectionKey" :site="{ claim, assessments, reviews: row.reviews }" />
         </div>
-        <LeanStep v-else :key="claim.id" :claim="claim" />
+        <LeanStep v-else :key="selectionKey" :claim="claim" />
         <p class="system-link">
             Star system ·
             <a
@@ -170,7 +183,7 @@ for ( const { key, links } of row.related || [] ) {
                 Each link names results in both papers.
                 <a
                     v-if="hiddenPartners"
-                    :href="matrixHref( row, { linkedOnly: true } )"
+                    :href="matrixHref( row, { linkedOnly: true }, declaration )"
                     @click="emit( 'open', $event )"
                 >
                     Show all linked results

@@ -112,6 +112,59 @@ export function isStudyRecord( record ) {
     );
 }
 
+// Retain exactly the verified bytes for the lifetime of this release.
+// A download must not refetch a different file with the same URL.
+const archives = new Map();
+function retain( path, bytes ) {
+    const link = URL.createObjectURL( new Blob( [ bytes ], { type: 'application/json' } ) );
+    if ( archives.has( path ) ) URL.revokeObjectURL( archives.get( path ) );
+    archives.set( path, link );
+}
+export function archiveHref( path ) {
+    return archives.get( path ) || '';
+}
+
+export const interiorId = 'N3-interior-demo@1';
+export const interiorUrl = './data/experiment.json';
+export function isInteriorRecord( e ) {
+    return (
+        e.id === 'evidence-N3-interior' || e.url === interiorUrl || e.widget === 'interior-midpoint'
+    );
+}
+
+export async function checkInterior( atlas, matchesDigest ) {
+    const results = atlas.evidence.filter( isInteriorRecord );
+    const c = atlas.claims.find( ( claim ) => claim.id === interiorId );
+    if ( !results.length && !c ) return true;
+    const [ r ] = results;
+    if (
+        results.length !== 1 ||
+        r.id !== 'evidence-N3-interior' ||
+        r.claimId !== interiorId ||
+        r.kind !== 'numerical' ||
+        r.widget !== 'interior-midpoint' ||
+        r.url !== interiorUrl ||
+        r.status !== 'passed' ||
+        c?.extractionStatus !== 'derived_example' ||
+        c.section !== 'numerical'
+    )
+        return false;
+    const response = await fetch( interiorUrl, { cache: 'no-cache' } );
+    if ( !response.ok ) return false;
+    const bytes = await response.arrayBuffer();
+    if ( !( await matchesDigest( bytes, r.artifactSha256 ) ) ) return false;
+    const run = JSON.parse( new TextDecoder().decode( bytes ) );
+    if (
+        run.experiment !== 'N3 interior constant-kernel operator' ||
+        run.source !== c.sourceUrl ||
+        !run.corrected ||
+        !run.uncorrected
+    )
+        return false;
+    retain( interiorUrl, bytes );
+    return true;
+}
+
 // Verify a release as a unit, including the offline program, before it can
 // supply a blue mark. An unavailable replay does not hide unrelated proofs.
 export async function readStudies( atlas, matchesDigest ) {
@@ -162,5 +215,6 @@ export async function readStudies( atlas, matchesDigest ) {
         )
             throw new Error( 'Numerical result mismatch' );
     }
+    retain( studyUrl, bytes );
     return { ...data, digest };
 }

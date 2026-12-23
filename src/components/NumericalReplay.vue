@@ -217,8 +217,14 @@ function pick( event ) {
         @toggle="open = $event.currentTarget.open"
     >
         <summary>
-            <span class="check-tag" :data-check="spec.grade">{{ marks[ spec.grade ].label }}</span>
-            <span>{{ claim.number || 'Numerical comparison' }} · recorded run</span>
+            <span v-if="active.alternate" class="exploration">Exploration · ungraded</span>
+            <span v-else class="check-tag" :data-check="spec.grade">
+                {{ marks[ spec.grade ].label }}
+            </span>
+            <span>
+                {{ claim.number || 'Numerical comparison'
+                }}{{ active.alternate ? ' · changed inputs' : ' · recorded run' }}
+            </span>
         </summary>
         <p class="limits">{{ spec.scope }}</p>
         <div class="run-actions">
@@ -405,7 +411,8 @@ function pick( event ) {
     scroll-margin-top: 88px;
     container-type: inline-size;
 }
-.study summary {
+.study summary,
+.paper-galaxy .study summary {
     cursor: pointer;
     color: #1c496c;
     font-size: 13px;

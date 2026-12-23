@@ -9,6 +9,7 @@ import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
 import { markDescription, markCounts, resultMarks } from '../src/verification.js';
 import { interiorRunScope } from '../src/experiment.js';
+import { matrixHref, readSearchLocation, searchHref } from '../src/search-location.js';
 
 const raw = await readData();
 const archived = reviewData( raw );
@@ -16,6 +17,30 @@ const view = publicData( raw );
 const file = ( name ) => readFileSync( new URL( '../dist/data/' + name, import.meta.url ) );
 const site = JSON.parse( file( 'public.json' ) );
 const rows = indexResults( site, createPageIndex( site ) );
+
+test( 'Older reading notes preserve their scope without contradicting later checks', () => {
+    const id = 'review-C2-T3.1@1';
+    const old = archived.reviews.find( ( r ) => r.id === id );
+    const live = site.reviews.find( ( r ) => r.id === id );
+    assert.match( old.notes, /still awaits/ );
+    assert.doesNotMatch( live.notes, /still awaits/ );
+    assert.equal( old.result, live.result );
+    assert.doesNotMatch(
+        site.evidence.find( ( e ) => e.id === 'evidence-N3-interior' ).scope,
+        /remain unverified/,
+    );
+} );
+
+test( 'A declaration round-trips with a filtered matrix bookmark, independently of the short code', () => {
+    const row = rows.find( ( r ) => r.claim.id === 'N3-t3-3@1' && r.section === 'theory' );
+    const name = 'Applications.N3.inverseBound';
+    const url = matrixHref( row, { query: 'inverse', section: 'theory', leanOnly: true }, name );
+    const { filters, matrix } = readSearchLocation( url );
+    assert.deepEqual( matrix, { focus: 'theory/N3-t3-3@1', proof: name } );
+    assert.equal( searchHref( 'results', filters, matrix ), url );
+    assert.notEqual( readSearchLocation( url + '&proof=' + name ).matrix.proof, name );
+    assert.deepEqual( readSearchLocation( matrixHref( row ) ).matrix, { focus: matrix.focus } );
+} );
 
 test( 'The release omits withheld versions, stale references, old links and downloadable proofs', async () => {
     assert.equal( archived.claims.find( ( c ) => c.id === 'N5-T2.1@1' ).verdict, 'refuted' );

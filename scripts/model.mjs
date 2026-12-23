@@ -903,6 +903,52 @@ export function affectedResults( claims, edges, held = [] ) {
 // A withdrawn edition must also stay out of the local bibliography and search feed.
 export const withdrawnDois = new Set( [ '10.1016/j.cma.2018.08.016' ] );
 
+// Preserve the original extraction in reviewData. In the live reader,
+// make the date of a historical gap distinct from today's evidence.
+function extractionNote( text ) {
+    return text
+        .replace(
+            'The full proof still awaits independent review.',
+            'The initial extraction covered the statement and assumptions only.',
+        )
+        .replace(
+            'The proof has not been checked in Lean or another formal system.',
+            'The initial reading did not include a formal proof check.',
+        )
+        .replace(
+            'Formal proof verification remains open.',
+            'Formal verification was outside this extraction.',
+        )
+        .replace(
+            'The atlas has not formally verified the proof.',
+            'The initial extraction did not include formal verification.',
+        )
+        .replace(
+            'A bound for the barrier denominator that is uniform in both position and horizon still awaits an independent proof.',
+            'The initial review left open a uniform lower bound on the barrier denominator. Other proof methods may avoid that barrier.',
+        )
+        .replace(
+            'Independent proof review is pending.',
+            'Proof review was separate from this extraction.',
+        );
+}
+
+function dateExtractionNotes( data ) {
+    for ( const claim of data.claims )
+        if ( claim.reviewNotes ) claim.reviewNotes = claim.reviewNotes.map( extractionNote );
+    for ( const review of data.reviews ) {
+        if ( !review.id.startsWith( 'review-' ) ) continue;
+        if ( review.scope ) review.scope = extractionNote( review.scope );
+        if ( review.notes ) review.notes = extractionNote( review.notes );
+    }
+    const e = data.evidence.find( ( item ) => item.id === 'evidence-N3-interior' );
+    if ( e )
+        e.scope = e.scope.replace(
+            'The original boundary-value theorems remain unverified.',
+            'This interior calculation does not establish a boundary-value theorem.',
+        );
+}
+
 export function publicData( source ) {
     const data = reviewData( source );
     // A publication hold has no effect on the archived verdict or later versions.
@@ -956,6 +1002,7 @@ export function publicData( source ) {
         if ( !paper.theoremIndex.length ) delete paper.theoremIndex;
     }
     restrictRecords( data, kept, withheld );
+    dateExtractionNotes( data );
     if ( data.scope.originalPaperIds ) selectConnectedPapers( validate( data ) );
     return validate( data );
 }
