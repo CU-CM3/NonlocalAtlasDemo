@@ -33,6 +33,54 @@ export function boundIds(names = entryNames()) {
   }))
 }
 
+// Every positive step needs an explicit result ID in a dated source record.
+// "full_text_statement" describes extraction. It cannot grant step status.
+const editions = JSON.parse(read('editions.json'))
+const reviewed = new Map()
+for (const [paperId, entry] of Object.entries(editions)) {
+  assert.match(paperId, /^[A-Z]+[0-9]+$/)
+  assert(Number.isSafeInteger(entry.year) && entry.year > 0 && entry.year <= 2021, 'Edition cutoff ' + paperId)
+  assert.equal(new URL(entry.sourceUrl).protocol, 'https:')
+  assert(entry.sourceVersion && Array.isArray(entry.steps))
+  for (const sha of [entry.sha256, entry.atlasSha256]) if (sha !== null) assert.match(sha, /^[0-9a-f]{64}$/)
+  assert.deepEqual(entry.steps, unique(entry.steps), 'Unsorted or duplicate step IDs for ' + paperId)
+  for (const id of [...entry.steps, ...[entry.counterexample].filter(Boolean)]) {
+    assert(id.startsWith(paperId + '-') && !reviewed.has(id), 'Invalid source registration for ' + id)
+    reviewed.set(id, entry)
+  }
+}
+
+export function registeredKind(id) {
+  if (id === 'N3-interior-demo@1') return 'experiment'
+  const entry = reviewed.get(id)
+  if (!entry) return 'model'
+  return entry.counterexample === id ? 'counterexample' : 'step'
+}
+
+export function checkRegistrations(targets) {
+  for (const id of reviewed.keys()) assert(Object.hasOwn(targets, id), 'Unbound source registration ' + id)
+  for (const [id, t] of Object.entries(targets)) assert.equal(t.kind, registeredKind(id), 'Scope mismatch ' + id)
+}
+
+function sourceKind(c, p) {
+  // Only discard explicit pagination. A range of revision dates must remain visible.
+  const label = c.sourceVersion.replace(/\b(?:pp?\.|pages?)\s*\d+\s*[-–—]\s*\d+\b/gi, '')
+    .replace(/\barxiv:\s*(\d{2})(?:0[1-9]|1[012])\.\d{4,5}(?:v\d+)?\b/gi, (_, year) => {
+      assert(Number(year) <= 21, 'Cited edition cutoff ' + c.id)
+      return ''
+    })
+  const years = [...label.matchAll(/(?<!\d)(19\d{2}|20\d{2})(?!\d)/g)].map(m => Number(m[1]))
+  assert(years.every(y => y <= 2021), 'Cited edition cutoff ' + c.id)
+  const kind = registeredKind(c.id)
+  if (kind === 'experiment') return c.extractionStatus === 'derived_example' ? kind : 'model'
+  const entry = reviewed.get(c.id)
+  if (!entry || c.extractionStatus !== 'full_text_statement') return 'model'
+  assert.equal(c.sourceVersion, entry.sourceVersion, 'Cited edition changed for ' + c.id)
+  assert.equal(c.sourceUrl, entry.sourceUrl, 'Cited URL changed for ' + c.id)
+  assert.equal(p.sourceSha256 ?? null, entry.atlasSha256, 'Paper digest changed for ' + c.id)
+  return kind
+}
+
 // Fix the mathematical object, not any later opinion about it. Reviews,
 // workflow, priority and verdict are deliberately outside this fingerprint.
 export function bindTarget(atlas, id) {
@@ -50,14 +98,7 @@ export function bindTarget(atlas, id) {
   const basis = [p.id, p.title, p.doi, p.versionLabel, p.versionYear, p.versionUrl,
     c.id, c.version, c.paperId, c.number, c.title, c.statement, c.assumptions,
     c.notation, c.scope, c.locator, c.sourceUrl, c.sourceVersion, c.extractionStatus, c.claimKind]
-  // Explicitly separate applications whose source edition could not
-  // be rechecked from an identified full-text step.
-  const indexedOnly = new Set(['A7', 'G8', 'H3', 'H4', 'H5', 'H10', 'I4', 'N11', 'S10'])
-  const differentEdition = new Set(['N5-Eq2.5@1', 'N5-R2@1'])
-  const kind = id === 'N5-T2.1@1' ? 'counterexample'
-    : differentEdition.has(id) ? 'model'
-    : c.extractionStatus === 'derived_example' ? 'experiment'
-    : c.extractionStatus === 'full_text_statement' && !indexedOnly.has(p.id) ? 'step' : 'model'
+  const kind = sourceKind(c, p)
   return { paperId: p.id, year: p.versionYear, kind, fingerprint: hash(JSON.stringify(basis)) }
 }
 

@@ -39,6 +39,22 @@ test('Siblings cannot silently shadow one another with a duplicate source consta
     /Duplicate constant NonlocalKernel\.same in NonlocalKernel\.A and NonlocalKernel\.B/)
 })
 
+test('Theorem-like prose inside a Lean doc comment does not consume a declaration', () => {
+  const name = 'Applications.E5.resolventLimit'
+  const row = audit.declarations.find(d => d.name === name)
+  assert.equal(row?.claim, 'E5-t7-1@1')
+  const module = 'NonlocalKernel.Check'
+  const raw = { modules: [{ name: module, imports: [] }], lean: '4.37.1',
+    leanCommit: audit.leanCommit, mathlib: [], declarations: [{
+      name: module + '.actual', module, kind: 'theorem', lines: [1, 5], public: true,
+      requires: [], axioms: [], signature: 'True',
+    }] }
+  const sample = '/-- Study the result.\ntheorem spurious in prose.\n/- Nested note. -/\n-/\ntheorem actual : True := trivial'
+  assert.equal(collect(raw, { [module]: sample }, {}).declarations.length, 1)
+  raw.declarations[0].name = module + '.spurious'
+  assert.equal(collect(raw, { [module]: sample }, {}).declarations.length, 0)
+})
+
 test('The checked receipt and the sources agree', () => {
   assert.equal(verifyReport(audit, targets), true)
   assert.deepEqual(audit.files, sourceHashes())
@@ -113,7 +129,21 @@ test('The counterexample, the example and partial results keep their own scope',
   assert.equal(targets['N5-T2.1@1'].kind, 'counterexample')
   assert.equal(targets['N3-interior-demo@1'].kind, 'experiment')
   const a = source()
-  assert.equal(bindTarget(a, id).kind, 'step')
+  // The test fixture represents a new, unreviewed full-text entry.
+  assert.equal(bindTarget(a, id).kind, 'model')
+  const edition = JSON.parse(read('editions.json')).S02
+  const sample = source()
+  const key = 'S02-lemma-1@1'
+  Object.assign(sample.papers[0], { id: 'S02', sourceSha256: edition.atlasSha256 })
+  Object.assign(sample.claims[0], { id: key, paperId: 'S02',
+    sourceUrl: edition.sourceUrl, sourceVersion: edition.sourceVersion })
+  assert.equal(bindTarget(sample, key).kind, 'step')
+  sample.claims[0].extractionStatus = 'abstract'
+  assert.equal(bindTarget(sample, key).kind, 'model')
+  sample.claims[0].extractionStatus = 'full_text_statement'
+  sample.claims[0].id = 'S02-lemma-1@2'
+  sample.claims[0].version = 2
+  assert.equal(bindTarget(sample, sample.claims[0].id).kind, 'model')
   a.claims[0].extractionStatus = 'abstract'
   assert.equal(bindTarget(a, id).kind, 'model')
   for (const k of ['A7', 'G8', 'S10', 'I4']) {
@@ -153,4 +183,31 @@ test('Package selection only admits named Lean modules', () => {
     'NonlocalKernel.x.lean', 'Applications.Private.notes']) assert.throws(() => modulePath(n))
   assert(entryNames().every(n => Object.hasOwn(audit.files, modulePath(n))))
   assert.throws(() => closure(audit.declarations, ['Missing.theorem']), /Unknown declaration/)
+})
+
+test('The cited edition has its own cutoff, scope, bytes and source URL', () => {
+  const a = source()
+  for (const label of ['arXiv:2101.12345v4, revised 2024', 'revision history 2019–2024',
+    'arXiv:2402.00246v1', 'v2024a']) {
+    a.claims[0].sourceVersion = label
+    assert.throws(() => bindTarget(a, id), /Cited edition cutoff/)
+  }
+  a.claims[0].sourceVersion = 'Journal edition (2019), pp. 2025–2034'
+  assert.equal(bindTarget(a, id).kind, 'model')
+  const editions = JSON.parse(read('editions.json'))
+  for (const [paper, year] of [['I1', 2015], ['C7', 2018], ['T2', 2016]]) {
+    assert.equal(editions[paper].year, year)
+    assert(editions[paper].steps.length)
+  }
+  for (const target of ['P5-result-2@1', 'P5-result-4@1']) assert.equal(targets[target].kind, 'model')
+  const r = editions.N3
+  const key = r.steps[0]
+  const sample = source()
+  Object.assign(sample.papers[0], { id: 'N3', sourceSha256: r.atlasSha256 })
+  Object.assign(sample.claims[0], { id: key, paperId: 'N3', sourceUrl: r.sourceUrl, sourceVersion: r.sourceVersion })
+  assert.equal(bindTarget(sample, key).kind, 'step')
+  sample.papers[0].sourceSha256 = '0'.repeat(64)
+  assert.throws(() => bindTarget(sample, key), /digest changed/)
+  sample.claims[0].sourceUrl = 'https://example.org/another'
+  assert.throws(() => bindTarget(sample, key), /URL changed/)
 })

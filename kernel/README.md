@@ -56,6 +56,27 @@ or integrability. Read the doc comment, the definitions, and the type before usi
    `--verify-only` checks the stored receipt, source hashes and mappings without running Lean.
    A matching checksum detects changes. It does not authenticate a publisher.
 
+## Inspect two proof paths
+
+- [N3, Theorem 3.10](Applications/N3Mixed.lean) has two estimates in the original
+  coordinates. Read [the row definition](NonlocalKernel/HalfCoordinates.lean), the
+  [Taylor estimates](NonlocalKernel/HalfTaylor.lean), and the
+  [one-sided defect bound](NonlocalKernel/HalfRow.lean). For a finite-mass kernel,
+  [an approximate extremum](NonlocalKernel/HalfSupremum.lean) suffices for a bounded
+  pointwise solution on the open interval. The constant is `8 * (12*A + 1)` when A
+  bounds the first derivative of the load and its Lipschitz constant on the specified
+  extension. The [other route](NonlocalKernel/HalfComparison.lean) allows infinite
+  interaction mass with different endpoint and continuity requirements. Neither proof
+  invokes the expansion in Lemma 3.8. Existence and the transition from weak solutions
+  to these pointwise hypotheses are open here.
+- [E5](Applications/E5Semigroup.lean) and [E6](Applications/E6Semigroup.lean) share
+  [extension by density](NonlocalKernel/ContractiveExtension.lean). On L¹, the norm of the
+  positive part is continuous, and adding it in the two orders gives the distance.
+  Given a semigroup on bounded integrable data with this directed contraction, the
+  library constructs its extension. The paper applications use the semigroup law,
+  continuity in time and uniform limits of approximating paths. Constructing each
+  original flow from the equation is a separate obligation.
+
 ## Interpret the scope
 
 - **Step** covers the stated Lean implication, often under additional conditions or in a
@@ -79,6 +100,15 @@ transitive dependencies through Lake. No third-party library tree or paper PDF i
 Keep a working baseline as long as it meets the requirements. For a coordinated update, review
 the pins and provenance, rerun both builds, the external client and the inspection, then check
 the statement and evidence changes before replacing the receipt.
+
+`editions.json` lists each positively matched step or counterexample by exact ID.
+Its year concerns the cited text, which can predate the year on the paper card.
+`sha256` records a known file digest, and `atlasSha256` preserves the digest on the Atlas
+paper record. A null digest means the corresponding bytes were unavailable for comparison.
+The receipt checks these records and bindings. It does not download or authenticate the PDFs.
+An unregistered application defaults to a model even if the catalog has a full-text entry.
+Before registering a step, inspect its edition, locator and mathematical scope, then add its
+exact versioned ID in sorted order. A later revision requires a separate review.
 
 When adding a module, run `node scripts/modules.mjs --write`. To add a new mapping, use a
 standalone `-- claim: ID@version` on the line before the theorem's doc comment. State the

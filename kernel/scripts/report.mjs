@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
-import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets } from './records.mjs'
+import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets, checkRegistrations } from './records.mjs'
 import { read } from './modules.mjs'
 
 export const standard = ['Classical.choice', 'Quot.sound', 'propext']
 export const tools = ['scripts/Inspect.lean', 'scripts/modules.mjs', 'scripts/records.mjs',
   'scripts/report.mjs', 'scripts/audit.mjs']
 export const inputs = () => [
-  'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'targets.json', ...tools,
+  'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'targets.json', 'editions.json', ...tools,
   ...entryNames().map(modulePath),
 ].sort()
 export const sourceHashes = () => Object.fromEntries(inputs().map(p => [p, hash(read(p))]))
@@ -55,7 +55,22 @@ function declared(row, lines) {
   if (!row.public || !row.lines) return false
   const tag = { theorem: 'theorem|lemma', definition: 'def|abbrev', inductive: 'structure|inductive|class' }[row.kind]
   if (!tag) return false
-  const code = lines.slice(row.lines[0] - 1, row.lines[1]).join('\n')
+  // Lean includes a leading doc comment in the declaration range. A line of
+  // prose starting with "theorem" inside it is not a declaration.
+  let code = lines.slice(row.lines[0] - 1, row.lines[1]).join('\n').trimStart()
+  if (code.startsWith('/--')) {
+    let depth = 1
+    let cursor = 3
+    while (depth && cursor < code.length) {
+      const token = code.slice(cursor, cursor + 2)
+      if (token === '/-' || token === '-/') {
+        depth += token === '/-' ? 1 : -1
+        cursor += 2
+      } else cursor++
+    }
+    if (depth) return false
+    code = code.slice(cursor).trimStart()
+  }
   const m = code.match(new RegExp('^(?:@\\[.*?\\]\\s*)?(?:noncomputable |protected )?(?:' + tag + ')\\s+([^\\s(:{\\[]+)', 'm'))
   return m && row.name.endsWith('.' + m[1].split('.').at(-1))
 }
@@ -162,6 +177,7 @@ export function verifyReport(report, targets, atlas) {
   assert.equal(report.schema, 1)
   assert.equal(report.leanCommit, '6be762c4573d467cf3159beda61a8e74cc269a36')
   assert.deepEqual(targets, JSON.parse(read('targets.json')), 'Targets differ from the locked records')
+  checkRegistrations(targets)
   assert.deepEqual(Object.keys(report.imports).sort(), entryNames().sort())
   assert(Number.isSafeInteger(report.constants) && report.constants >= report.declarations.length)
   for (const [name, imports] of Object.entries(report.imports)) {

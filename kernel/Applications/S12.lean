@@ -19,9 +19,9 @@ open Real NonlocalKernel.Stability
 /-- Nonnegative dilatational energy preserves the lower bound of the bond term.
     This step uses the sign of λ - μ, and does not establish the bond Poincaré bound. -/
 theorem lameLowerBound {μ lam bond dil c n : ℝ}
-    (hμ : 0 < μ) (hlam : μ ≤ lam) (hd : 0 ≤ dil) (hb : c * n ^ 2 ≤ bond) :
-    μ * c * n ^ 2 ≤ μ * bond + (lam - μ) * dil := by
-  exact coercive_add hμ.le (sub_nonneg.mpr hlam) hd hb
+    (hμ : 0 < μ) (hlam : μ ≤ lam) (hd : 0 ≤ dil) (hc : 0 < c) (hb : c * n ^ 2 ≤ bond) :
+    0 < μ * c ∧ μ * c * n ^ 2 ≤ μ * bond + (lam - μ) * dil :=
+  ⟨mul_pos hμ hc, coercive_add hμ.le (sub_nonneg.mpr hlam) hd hb⟩
 #print axioms lameLowerBound
 
 -- claim: S12-T4.1@1
@@ -30,10 +30,10 @@ theorem lameLowerBound {μ lam bond dil c n : ℝ}
     The symbol comparison, grid norm equivalence and uniform constants
     in the paper require separate proofs. -/
 theorem collocationStability {g p c k n r : ℝ}
-    (hn : 0 ≤ n) (hr : 0 ≤ r) (hk : 0 < k)
+    (hn : 0 ≤ n) (hr : 0 ≤ r) (hk : 0 < k) (hc : 0 < c)
     (galerkin : c * n ^ 2 ≤ g) (compare : g ≤ k * p) (dual : p ≤ n * r) :
-    (c / k) * n ≤ r := by
-  exact from_pairing hn hr hk galerkin compare dual
+    0 < c / k ∧ (c / k) * n ≤ r :=
+  ⟨div_pos hc hk, from_pairing hn hr hk galerkin compare dual⟩
 #print axioms collocationStability
 
 variable {V X Y : Type*} [NormedAddCommGroup V] [NormedAddCommGroup X] [NormedAddCommGroup Y]

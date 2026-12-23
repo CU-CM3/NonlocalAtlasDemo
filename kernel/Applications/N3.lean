@@ -196,26 +196,31 @@ theorem barrierRatio {e Φ G : X → ℝ} {K D : ℝ}
 
 #print axioms barrierRatio
 
-end Mixed
-
 -- claim: N3-t3-10@1
-/-- A two-sided comparison argument on a domain including the constrained collar.
-    L denotes the positive operator. The barrier need not have a uniform positive image.
-    Comparison, the constructed barrier and its residual bound are inputs. -/
-theorem barrierBound {X : Type*} (L : (X → ℝ) → (X → ℝ))
-    (e b : X → ℝ) (δ C : ℝ)
-    (Ω : Set X)
-    (comparison : ∀ u v, (∀ x ∈ Ω, L u x ≤ L v x) → (∀ x ∉ Ω, u x ≤ v x) → u ≤ v)
-    (collar : ∀ x ∉ Ω, e x = 0 ∧ 0 ≤ b x)
-    (scale : ∀ (a : ℝ) x, L (fun y => a * b y) x = a * L b x)
-    (residual : ∀ x ∈ Ω, |L e x| ≤ δ ^ 2 * L b x) (bounded : ∀ x ∈ Ω, b x ≤ C) :
-    ∀ x ∈ Ω, |e x| ≤ C * δ ^ 2 := by
-  apply Boundary.barrier_bound L e b (sq_nonneg δ) Ω comparison _ scale residual bounded
+/-- Theorem 3.10, p. 291. Apply the integral maximum principle to both
+signs using Φ with strictly negative diffusion. A compact continuous
+extension, integrable rows and a scaled residual estimate are required.
+On [0,1+δ] the free set must include the left endpoint and the row
+inequalities there. No assertion is made about the expansion in Lemma 3.8. -/
+theorem barrierBound {e Φ : X → ℝ} {δ A D : ℝ}
+    (he : Continuous e) (hΦ : Continuous Φ) (hA : 0 ≤ A)
+    (kernel : ∀ x ∈ Ω, ∀ᵐ y ∂μ, 0 ≤ k x y)
+    (rowE : ∀ x ∈ Ω, Row μ k e x) (rowΦ : ∀ x ∈ Ω, Row μ k Φ x)
+    (strict : ∀ x ∈ Ω, diffusion μ k Φ x < 0)
+    (nonneg : ∀ x ∈ Ω, 0 ≤ Φ x)
+    (residual : ∀ x ∈ Ω, |diffusion μ k e x| ≤ (A * δ^2) * -diffusion μ k Φ x)
+    (collarE : ∀ x ∉ Ω, e x = 0) (collarΦ : ∀ x ∉ Ω, Φ x ≤ D) :
+    ∀ x ∈ Ω, |e x| ≤ (A*D) * δ^2 := by
   intro x hx
-  rw [(collar x hx).1, abs_zero]
-  exact mul_nonneg (sq_nonneg δ) (collar x hx).2
+  rw [mul_right_comm A D]
+  apply barrierRatio (G := fun y => -diffusion μ k Φ y) he hΦ
+    (mul_nonneg hA (sq_nonneg δ)) kernel rowE rowΦ (fun z h => neg_pos.mpr (strict z h))
+    (fun _ _ => le_rfl) nonneg _ collarE collarΦ x hx
+  exact fun z h => (div_le_iff₀ (neg_pos.mpr (strict z h))).mpr (residual z h)
 
 #print axioms barrierBound
+
+end Mixed
 
 -- claim: N3-t3-11@1
 /-- Formula (31). Subtracting the load correction cancels the affine Taylor term.
