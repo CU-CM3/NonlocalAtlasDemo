@@ -84,6 +84,30 @@
         "source": "ff3332974aaf4813743d74e561284c7f053cf1366fb7042afe77df84afd0319d",
         "proof": "81e03593a622d3b3cd982e3c9a1c88910934b280ec960ea7e07e0b7d5ae59e24",
         "target": "077161df3974c7cde6782c9a01adc14d6487c77b4d1dcb4710bcb613ff703297"
+      },
+      "C10-t3-22@1": {
+        "name": "Applications.C10.Derivative.smoothSobolev",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Theorem 3.22, p. 25. For every 1 ≤ p < ∞ and each weak fractional Sobolev pair, the proof constructs smooth pairs satisfying the distributional equation. The sum of the two Lᵖ errors tends to zero.",
+        "source": "ff3332974aaf4813743d74e561284c7f053cf1366fb7042afe77df84afd0319d",
+        "proof": "2bfa4e258bf59ffb00a348ed7b211ef2affdf7f84c30b9989909e4120fbb661e",
+        "target": "99c80f8fb3a08a0c625942658c35ba26501115477c36aebdb19eb9211b16fc63"
+      },
+      "C10-t3-23@1": {
+        "name": "Applications.C10.Derivative.compactSobolev",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Theorem 3.23, p. 25. Every weak fractional Sobolev pair for p = 1 has smooth compactly supported scalar approximants. Their weak gradients are integrable and the two L¹ errors tend to zero together.",
+        "source": "ff3332974aaf4813743d74e561284c7f053cf1366fb7042afe77df84afd0319d",
+        "proof": "8737638094d1c24f5f48558100bdfd80b6de6732ed8249283c3bb03b2e8e879b",
+        "target": "a66570b51f0bae215a625d68d5b11610560a5d3c3e79a234a5030c30749e4807"
+      },
+      "C10-ta-1@1": {
+        "name": "Applications.C10.Derivative.compactJumps",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Theorem A.1, p. 45. For any member of W^{α,1} the proof constructs smooth compactly supported functions with convergence of both the L¹ error and the Gagliardo seminorm of the error on the entire product space.",
+        "source": "ff3332974aaf4813743d74e561284c7f053cf1366fb7042afe77df84afd0319d",
+        "proof": "ec9bf18f7f82b1b5bf4b14d48542ad5541807ac3c750574bb431beab9f530129",
+        "target": "4d1eb3e21f47c08b9a14afb8357cfcfb163b5d7a1b7042ba4cd1d9f4dc41e873"
       }
     }
   },
@@ -649,11 +673,28 @@
     "sha256": "e091c631bf33a97355c7fab0325396d4bcb99eab13826eafc352742c0b84620f",
     "atlasSha256": "e091c631bf33a97355c7fab0325396d4bcb99eab13826eafc352742c0b84620f",
     "steps": [
-      "H8-t2-1@1",
+      "H8-t2-1@2",
       "H8-t3-2@1",
       "H8-t5-3@2"
     ],
-    "full": {}
+    "full": {
+      "H8-t3-2@1": {
+        "name": "Applications.H8Complete.uniform_in_final_time",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Theorem 3.2, (3.5), PDF p. 8. Under the smoothness of §3.1, the proof gives the unique solution of (3.2) and the maximum nodal estimate, including the boundary and initial time. The constant is chosen before the final time and both mesh sizes, with the two derivative bounds fixed. The companion smooth_error obtains those bounds by compactness.",
+        "source": "e091c631bf33a97355c7fab0325396d4bcb99eab13826eafc352742c0b84620f",
+        "proof": "c9bd464cf077fad392e88922eb70ab887e785e5a843c0720ac3fb303d965907e",
+        "target": "48d3a436aa60bb3d3d45a20d0bd8ce743f1ecf7962f87d1a16c36c58a3a345a7"
+      },
+      "H8-t5-3@2": {
+        "name": "Applications.H8Complete.Graded.fixed_horizon",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Atlas revision of Theorem 5.3, p. 17. At fixed positive final time and grading exponent the weak derivative bounds yield the unique L1 grid solution and the maximum error estimate for all positive M and N, with exponent min(2−α,rα). The prefactor includes the conversion of (2.9b) at that final time.",
+        "source": "e091c631bf33a97355c7fab0325396d4bcb99eab13826eafc352742c0b84620f",
+        "proof": "d07755cd3ab6f09e4f3c71f0a6e5fa14300fca84a301b811455d10a5a06acb13",
+        "target": "3eb1a9a21ad529f085bb581a8acf0caf46df4db833ef948effadd939eacdacc5"
+      }
+    }
   },
   "H9": {
     "year": 2017,
@@ -847,7 +888,11 @@
     "sha256": null,
     "atlasSha256": null,
     "steps": [
-      "N12-result-3@1"
+      "N12-result-2@1",
+      "N12-result-3@1",
+      "N12-result-4@1",
+      "N12-result-6@1",
+      "N12-result-7@1"
     ]
   },
   "N14": {
@@ -1000,6 +1045,14 @@
         "source": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
         "proof": "ced64a134a888942613b74bc3e3cb868cf9ec864e323146399dcfa2bf3dac1f0",
         "target": "85ed42b7c64389d4a41f6e15d43760dd44f3b59259f7aab9826daf58bfbe2f60"
+      },
+      "N3-l3-8@2": {
+        "name": "Applications.N3.Layer.uniformExpansion",
+        "revision": "a7e34b96ec8ad0bae148480f38b0c776225f7e57",
+        "correspondence": "Revised Lemma 3.8, pp. 289–290. The two physical rows of (25) are converted to positive displacements with density 2ρ. On the stated smooth extension the revised boundary term has a uniform remainder bounded by 19 A δ² and vanishes when x ≥ δ. This covers only the revised polynomial.",
+        "source": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
+        "proof": "7f88f525310e86938e61f8ff6baabd67e9b1e38d1a6528dc06d3dfb65f246feb",
+        "target": "6959f64798c63dc16a59aedff4d56bd7ac11ba71ee70db247efa300660d68e6e"
       }
     }
   },

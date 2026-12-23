@@ -25,6 +25,7 @@ test( 'The release omits withheld versions, stale references, old links and down
         'P20-t1@1',
         'C2-P7.1@1',
         'C2-P7.2@1',
+        'H8-t2-1@1',
         'H8-t5-3@1',
         'N3-l3-8@1',
     ] ) {
@@ -48,7 +49,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const name of [ 'public.json', 'kernel.json', 'NonlocalKernel.zip' ] ) {
         assert.doesNotMatch(
             file( name ).toString( 'utf8' ),
-            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t5-3@1|N3-l3-8@1/,
+            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1/,
         );
     }
     assert( !Object.hasOwn( site.leanModules, 'N5' ) );
@@ -62,15 +63,17 @@ test( 'Printed premises and Atlas additions have separate records and no inherit
     assert( printed.assumptions.some( ( a ) => a.includes( '(7.8)' ) ) );
     assert.equal( revised.extractionStatus, 'repaired_statement' );
     assert( revised.assumptions.some( ( a ) => a.includes( 'Added by the Atlas' ) ) );
+    const time = site.claims.find( ( c ) => c.id === 'H8-t2-1@2' );
+    assert( time.scope.includes( 'conditional' ) && time.scope.includes( 'spatial estimates open' ) );
     const fixed = site.claims.find( ( c ) => c.id === 'H8-t5-3@2' );
     const layer = site.claims.find( ( c ) => c.id === 'N3-l3-8@2' );
     assert( fixed.statement.includes( 'C_T' ) && fixed.title.includes( 'fixed' ) );
     assert( layer.statement.includes( '19 A' ) && layer.scope.includes( 'half' ) );
-    for ( const c of [ fixed, layer ] ) {
+    for ( const c of [ time, fixed, layer ] ) {
         assert.equal( c.extractionStatus, 'repaired_statement' );
         assert( !site.kernel.byClaim[ c.id.replace( '@2', '@1' ) ] );
     }
-    for ( const c of [ printed, revised, fixed, layer ] ) {
+    for ( const c of [ printed, revised, time, fixed, layer ] ) {
         assert(
             archived.edges.some(
                 ( e ) => e.kind === 'repairs' && e.from === c.id && e.to === c.id.replace( '@2', '@1' ),

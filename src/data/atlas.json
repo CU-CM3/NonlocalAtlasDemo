@@ -16773,6 +16773,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H8-t2-1@2",
+      "visibility": "public",
+      "paperId": "H8",
+      "version": 2,
+      "title": "Time derivatives of a summable modal expansion",
+      "statement": "At a fixed spatial point let $u(t)=\\sum_n u_n(t)$ and $B=\\sum_n C_n$. For $0<t<T$ the series can be differentiated twice term by term. Both resulting series converge absolutely and $$|\\partial_t^\\ell u(t)|\\le B(1+t^{\\alpha-\\ell}),\\qquad \\ell=1,2.$$",
+      "assumptions": [
+        "Fix $0<\\alpha<1$, $T>0$ and an expansion of the type used in the proof of (2.9b). Each $u_n$ is twice differentiable on $(0,T)$ and the series of values converges absolutely at each positive interior time.",
+        "Assume $C_n\\ge0$, $\\sum_n C_n<\\infty$ and $|\\partial_t^\\ell u_n(s)|\\le C_n(1+s^{\\alpha-\\ell})$ for every $0<s<T$ and $\\ell=1,2$."
+      ],
+      "locator": "Atlas revision of the temporal estimate (2.9b) in Theorem 2.1, PDF pp. 5–6.",
+      "scope": "This conditional estimate at positive interior times starts from mode bounds. It leaves their derivation from the data, solution existence, uniqueness and all spatial estimates open.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.1 · time component",
+      "sourceUrl": "https://zaguan.unizar.es/record/61717/files/texto_completo.pdf",
+      "sourceVersion": "Published version (2017)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The Atlas restricts the statement to the time derivatives and states the modal estimates explicitly. Regularity of the spatial coefficient is a separate question. There is no conclusion about the third or fourth derivative in space."
+      ]
+    },
+    {
       "id": "H8-t3-2@1",
       "visibility": "public",
       "paperId": "H8",
@@ -34164,6 +34190,17 @@
     }
   ],
   "edges": [
+    {
+      "id": "repair-H8-t2-1-v2",
+      "kind": "repairs",
+      "from": "H8-t2-1@2",
+      "to": "H8-t2-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of the temporal estimate (2.9b) in Theorem 2.1, PDF pp. 5–6.",
+      "source": "https://zaguan.unizar.es/record/61717/files/texto_completo.pdf",
+      "rationale": "Separate summation of the time derivative estimates from the stronger pointwise claims and specify the modal hypotheses used by the proof.",
+      "evidenceIds": []
+    },
     {
       "id": "repair-H8-t5-3-v2",
       "kind": "repairs",

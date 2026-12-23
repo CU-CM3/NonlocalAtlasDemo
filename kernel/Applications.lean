@@ -14,7 +14,12 @@ public import Applications.B8
 public import Applications.C10
 public import Applications.C10Average
 public import Applications.C10BVApproximation
+public import Applications.C10BallTests
+public import Applications.C10Decay
 public import Applications.C10JumpApproximation
+public import Applications.C10LayerMeasures
+public import Applications.C10Layers
+public import Applications.C10Lebesgue
 public import Applications.C10MeasuresComplete
 public import Applications.C10MeasuresOpen
 public import Applications.C10MeasuresRepresentation
@@ -35,9 +40,13 @@ public import Applications.C13RoundTwoBounds
 public import Applications.C2
 public import Applications.C2Boundary
 public import Applications.C2Commute
+public import Applications.C2CompleteBoundary
+public import Applications.C2CompleteDirac
 public import Applications.C2CompleteExchange
 public import Applications.C2CompleteGreen
 public import Applications.C2CompleteOperators
+public import Applications.C2CompleteRadial
+public import Applications.C2CompleteWeighted
 public import Applications.C2Dirac
 public import Applications.C2Exchange
 public import Applications.C2Limits
@@ -218,6 +227,10 @@ public import Applications.N10PowerLimits
 public import Applications.N10Scaling
 public import Applications.N11
 public import Applications.N12
+public import Applications.N12Areas
+public import Applications.N12Stencil
+public import Applications.N12Symbol
+public import Applications.N12Weights
 public import Applications.N14
 public import Applications.N15
 public import Applications.N16

@@ -45,7 +45,7 @@ theorem local_derivative (hσ : σ ≤ 0) (ht : t ∈ Ioo 0 T)
   exact (hv n s (sub h)).trans (mul_le_mul_of_nonneg_left
     (add_le_add_right (rpow_le_rpow_of_nonpos hp h.1.le hσ) _) (hc n))
 
--- claim: H8-t2-1@1
+-- claim: H8-t2-1@2
 /-- Under summable mode estimates, differentiate the series twice
 at an interior positive time and recover the two singular powers
 of (2.9b). The modal representation, eigenfunction estimates and
