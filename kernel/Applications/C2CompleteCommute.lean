@@ -37,7 +37,7 @@ def vectorImage {Y : Type*} [AddCommGroup Y] [Module ℂ Y]
     (L : Y →ₗ[ℂ] (Fin n → 𝓢'(R n, ℂ))) (v : Y) (hv : ∀ i, MemSobolev 1 2 (L v i)) :
     Fin n → H n 1 := fun i => ⟨L v i, hv i⟩
 
--- claim: C2-L5.2@1
+-- claim: C2-L5.2@2
 /-- Lemma 5.2, equation (5.16), in physical L². For the six
 displayed limits it suffices that the scalar and vector images
 are in H¹. They need not result from bounded operators. The
@@ -72,7 +72,7 @@ theorem PhysicalCommutes.component {L : Graph (R n)}
   ⟨h.nonlocal.mono (fun _ hh => hh i u v hu), h.classical i u v hu,
     first_moving P i tendsto_const_nhds, first_moving P i tendsto_const_nhds⟩
 
--- claim: C2-L5.2@1
+-- claim: C2-L5.2@2
 /-- When both the original input and its image lie in H¹,
 commutation implies convergence in the graph of the operator
 as well as convergence of the image fields themselves. -/

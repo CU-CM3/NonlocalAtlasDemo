@@ -50,7 +50,7 @@ theorem representative_plus (hk : NonlocalKernel.Isotropic.Profile E k) (he : �
     rw [plus, plus, hx, hz]
   exact ⟨hi.1.congr h, (integral_congr_ae h).symm.trans hi.2⟩
 
--- claim: C2-P5.6@1
+-- claim: C2-P5.6@2
 /-- Proposition 5.6, (5.10) and (5.13a,b), pp. 24–27. For every
 H¹ input and each sufficiently small horizon, the physical centered
 difference is absolutely integrable in the displacement for almost

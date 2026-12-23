@@ -10,7 +10,7 @@ public section
 namespace Applications.S02
 open Set Real NonlocalKernel
 
--- claim: S02-theorem-4@1
+-- claim: S02-theorem-4@2
 /-- First estimate only. E = ‖u‖₂², Q = ∫u⁴. The last input is spatial Cauchy–Schwarz.
     The initial bound and the energy inequality must be supplied by the spectral system. -/
 theorem massBound {T : ℝ} (hT : 0 ≤ T) (E : ℝ → ℝ)

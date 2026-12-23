@@ -41,7 +41,7 @@ theorem integratingFactor {T : ℝ} (hT : 0 ≤ T) (y B : ℝ → ℝ)
   simpa only [h0, neg_zero, exp_zero, mul_one, exp_neg, ← div_eq_mul_inv,
     div_le_iff₀ (exp_pos (B T))] using h
 
--- claim: S02-theorem-4@1
+-- claim: S02-theorem-4@2
 /-- First estimate only. E = ‖u‖₂², Q = ∫u⁴. The last input is spatial Cauchy–Schwarz.
     仅证明第一项。尚需从谱系统得到能量不等式和初值界。 -/
 theorem massBound {T : ℝ} (hT : 0 ≤ T) (E : ℝ → ℝ)

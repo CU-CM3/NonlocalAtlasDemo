@@ -21,7 +21,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Fintype ι]
     {K : ℝ → ℝ → ℝ}
 
--- claim: C2-C5.4@1
+-- claim: C2-C5.4@2
 /-- Corollary 5.4, (5.14), pp. 27–28. Strong first-order limits
 in L² Fourier coordinates for the divergence, gradient and their
 negative adjoints, plus curl in an oriented three-dimensional frame.
@@ -51,7 +51,7 @@ theorem firstOrder (h : Shrinking E K) (b : OrthonormalBasis ι ℝ E)
 
 #print axioms firstOrder
 
--- claim: C2-C5.5@1
+-- claim: C2-C5.5@2
 /-- Corollary 5.5, (5.15), p. 28. Prove all three strong limits
 in the H⁻¹ Bessel chart on the whole space. The inputs represent H¹
 fields. Coefficients are actual spatial L∞ classes, with tensor and

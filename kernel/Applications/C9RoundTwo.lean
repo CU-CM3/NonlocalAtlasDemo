@@ -50,7 +50,7 @@ theorem derivativeRiesz [NeZero n] (hs : s < 1) (C : ℝ) {u : Space n → ℝ}
 def unitCoord (ξ : Space n) (j : Fin n) : ℝ := ξ j / ‖ξ‖
 
 def derivSymbol (s : ℝ) (ξ : Space n) (j : Fin n) : ℂ :=
-  -Complex.I * ((2 * Real.pi * ‖ξ‖) ^ s : ℝ) * (unitCoord ξ j : ℂ)
+  Complex.I * ((2 * Real.pi * ‖ξ‖) ^ s : ℝ) * (unitCoord ξ j : ℂ)
 
 theorem sumUnit (ξ : Space n) (hne : ξ ≠ 0) :
     ∑ j : Fin n, (unitCoord ξ j : ℂ) ^ 2 = 1 := by
@@ -62,15 +62,16 @@ theorem sumUnit (ξ : Space n) (hne : ξ ≠ 0) :
     rw [sq, div_self (pow_ne_zero _ (norm_ne_zero_iff.mpr hne))]
   simpa using congrArg Complex.ofReal h
 
--- claim: C9-t1-4@1
-/-- Theorem 1.4, frequency normalization for the convention in (7).
-Derive the multiplier from the ordinary derivative and the Riesz potential
-symbols away from zero. Their Fourier transform identities are inputs. -/
+-- claim: C9-t1-4@2
+/-- Theorem 1.4 with the corrected sign in (7). Footnote 1 uses
+the negative exponential, so the derivative contributes positive i.
+Combine the ordinary derivative and Riesz potential multipliers
+away from zero. Their transform identities are inputs to this step. -/
 theorem combineSymbols (ξ : Space n) (hne : ξ ≠ 0) (j : Fin n) (s : ℝ) :
     ((2 * Real.pi * ‖ξ‖) ^ (-(1 - s)) : ℝ) *
-      (-Complex.I * (2 * Real.pi : ℝ) * (ξ j : ℂ)) =
+      (Complex.I * (2 * Real.pi : ℝ) * (ξ j : ℂ)) =
     derivSymbol s ξ j ∧
-    derivSymbol s ξ j = -((2 * Real.pi : ℝ) ^ s : ℝ) * Complex.I * (ξ j : ℂ) *
+    derivSymbol s ξ j = ((2 * Real.pi : ℝ) ^ s : ℝ) * Complex.I * (ξ j : ℂ) *
       (‖ξ‖ ^ (s - 1) : ℝ) := by
   have h := norm_pos_iff.mpr hne
   have hπ : 0 < 2 * Real.pi := by positivity
@@ -96,25 +97,25 @@ theorem laplaceSymbol (ξ : Space n) (hs : 0 < s) :
   have h := norm_pos_iff.mpr he
   have hp : 0 < 2 * Real.pi * ‖ξ‖ := by positivity
   simp only [← sq, derivSymbol, mul_pow]
-  rw [← Finset.mul_sum, sumUnit ξ he, mul_one, neg_sq, Complex.I_sq, two_mul s,
+  rw [← Finset.mul_sum, sumUnit ξ he, mul_one, Complex.I_sq, two_mul s,
     Real.rpow_add hp s s, Complex.ofReal_mul]
   ring
 
 #print axioms laplaceSymbol
 
 -- claim: C9-t1-12@1
-/-- Theorem 1.12, reconstruction on nonzero frequencies. Multiply each
-derivative symbol by the corresponding Riesz transform symbol, then by
-the potential symbol. Kernel transforms and physical-space inversion are
-separate. -/
+/-- Theorem 1.12, reconstruction on nonzero frequencies. Each
+positive-i derivative symbol is paired with the negative-i Riesz
+transform. The potential multiplier cancels the resulting radial
+power. Kernel transforms and physical inversion are separate. -/
 theorem recoverSymbol (ξ : Space n) (hne : ξ ≠ 0) (s : ℝ) :
     ((2 * Real.pi * ‖ξ‖) ^ (-s) : ℝ) *
-      (∑ j : Fin n, (Complex.I * (unitCoord ξ j : ℂ)) * derivSymbol s ξ j) = 1 := by
+      (∑ j : Fin n, (-Complex.I * (unitCoord ξ j : ℂ)) * derivSymbol s ξ j) = 1 := by
   have h := norm_pos_iff.mpr hne
   have hp : 0 < 2 * Real.pi * ‖ξ‖ := by positivity
-  have eq (j : Fin n) : (Complex.I * (unitCoord ξ j : ℂ)) * derivSymbol s ξ j =
+  have eq (j : Fin n) : (-Complex.I * (unitCoord ξ j : ℂ)) * derivSymbol s ξ j =
       ((2 * Real.pi * ‖ξ‖) ^ s : ℝ) * (unitCoord ξ j : ℂ) ^ 2 := by
-    rw [derivSymbol, show ∀ a b : ℂ, Complex.I * a * (-Complex.I * b * a) =
+    rw [derivSymbol, show ∀ a b : ℂ, -Complex.I * a * (Complex.I * b * a) =
       -Complex.I ^ 2 * b * a ^ 2 from by intros; ring, Complex.I_sq]
     ring
   simp_rw [eq]

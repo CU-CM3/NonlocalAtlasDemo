@@ -34,7 +34,7 @@ theorem synchronizedCell {t h : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) (hh : 0 < h)
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
--- claim: S12-L4.7@1
+-- claim: S12-L4.7@2
 /-- The singular bond estimate (42)–(44). Here e is one component of the
 interpolation error and a is a bounded directional projection. The estimate
 uses only the second moment and an input centered-difference bound. The
@@ -64,7 +64,7 @@ theorem combine (α β : ℝ) (p q r s : V) {A B : ℝ}
   exact add_le_add (mul_le_mul_of_nonneg_left ha (abs_nonneg _))
     (mul_le_mul_of_nonneg_left hb (abs_nonneg _))
 
--- claim: S12-L4.9@1
+-- claim: S12-L4.9@2
 /-- Assemble consistency I from the two component discretization estimates
 and continuum localization. Coefficients include the normalization in (8).
 The separate analytic bounds must be uniform in the horizon and mesh. -/
@@ -76,7 +76,7 @@ theorem exactConsistency (α β : ℝ) (p q r s localLoad : V) {A B C h δ : ℝ
   exact (add_le_add (combine α β p q r s bond dilatation) model).trans_eq (by ring)
 #print axioms exactConsistency
 
--- claim: S12-L5.4@1
+-- claim: S12-L5.4@2
 /-- A paired quadrature component, after odd terms cancel. Exactness on
 the quadratic part and a fourth-order Taylor bound imply an O(δ²) error.
 The moment tensor identities and the separate composed term are inputs
@@ -103,7 +103,7 @@ theorem componentQuadrature {ι : Type*} (s : Finset ι) (ω : ι → ℝ) (z : 
   exact (mul_le_mul_of_nonneg_left (aux _ hx.2.1 hx.2.2) hx.1).trans_eq (by ring)
 #print axioms componentQuadrature
 
--- claim: S12-L5.5@1
+-- claim: S12-L5.5@2
 /-- Consistency II with three distinct errors from (74), Lemma 5.4 and
 continuum localization. The local target is shared. We assume component
 estimates and do not infer an admissible quadrature family from this sum. -/

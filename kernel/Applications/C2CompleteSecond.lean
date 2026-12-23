@@ -86,7 +86,7 @@ theorem rotation_tensor (Q : ∀ ε > 0, Normalized 3 ε (Ψ ε))
   (outer_moving Q).rotation ((matrixTimes B).continuous.continuousAt.tendsto.comp
     ((first_moving Q).rotation (tendsto_const_nhds (x := w))))
 
--- claim: C2-C5.5@1
+-- claim: C2-C5.5@2
 /-- Corollary 5.5, equation (5.15). All three limits hold
 in the H⁻¹ norm, for fixed H¹ inputs and physical L∞ tensor
 and scalar coefficients. The same interpretation as in

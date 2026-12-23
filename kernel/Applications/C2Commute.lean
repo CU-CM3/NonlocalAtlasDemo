@@ -18,7 +18,7 @@ namespace Applications.C2Commute
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Fintype ι]
 
--- claim: C2-L5.2@1
+-- claim: C2-L5.2@2
 /-- Lemma 5.2, (5.16), pp. 28–29. Under common-domain commutation
 in each direction, prove strong convergence for the field and its
 image, with the output graph identity at each small horizon and

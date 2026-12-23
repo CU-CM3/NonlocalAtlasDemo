@@ -106,7 +106,7 @@ theorem component_rows (P : Normalized n ε φ) (i : Fin n) (u : H n 1) :
   · filter_upwards [integral_rows P i u] with x hx
     exact fun hi => hx.1.ordinary hi (by simp [sumRow])
 
--- claim: C2-P5.6@1
+-- claim: C2-P5.6@2
 /-- Proposition 5.6, (5.10), (5.13a–c). For any positive radius,
 the centered row and the symmetric principal value give bounded
 maps H¹ → L², with the ordinary interpretation wherever the sum

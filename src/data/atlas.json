@@ -21046,6 +21046,403 @@
       "claimKind": "numerical",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "C2-P5.6@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Boundedness and rigorous local limits of weighted nonlocal derivatives",
+      "number": "Proposition 5.6",
+      "statement": "Each \\(d_j,d_j^*\\) is a bounded linear operator from \\(H^1(\\mathbb R^n)\\) to \\(L^2(\\mathbb R^n)\\). For each \\(u\\in H^1(\\mathbb R^n)\\), \\[\\|d_ju-\\partial_ju\\|_{L^2}\\to0,\\qquad\\|d_j^*u+\\partial_ju\\|_{L^2}\\to0\\quad(\\epsilon\\to0).\\] If some \\(0\\le s\\le1\\) also satisfies \\[\\int_{B_\\epsilon(0)}|z|^{1+s}\\varphi_\\epsilon(|z|)dz<\\infty,\\] then \\(d_j,d_j^*:H^t(\\mathbb R^n)\\to H^{t-s}(\\mathbb R^n)\\) are bounded for every \\(t\\ge0\\).",
+      "assumptions": [
+        "Section 5.2.2 takes \\(k=m=n\\), with \\(n=3\\) for curl. The positive radial function \\(\\varphi=\\varphi_\\epsilon\\) satisfies \\(\\int_{B_\\epsilon(0)}|z|^2\\varphi_\\epsilon(|z|)dz=n\\).",
+        "Equation (5.9) gives \\(\\alpha(x,y)=(y-x)/|y-x|\\) for \\(x\\ne y\\), with \\(\\omega_\\epsilon(x,y)=|y-x|\\varphi_\\epsilon(|y-x|)\\mathbf1_{|y-x|<\\epsilon}\\). For gradient and curl, choose \\(\\beta=\\gamma=\\alpha\\).",
+        "Strong convergence requires \\(u\\in H^1(\\mathbb R^n)\\) and \\(j=1,\\ldots,n\\). The mapping property of general order also requires the corresponding moment condition (5.13c).",
+        "Take measurable radial profiles. For \\(H^1\\) inputs, use the symmetric principal value in (5.10a), removing a ball about the singularity before taking the limit. The centered difference in (5.10b) is an ordinary integral almost everywhere. On other Sobolev spaces use the continuous extensions of these operators."
+      ],
+      "notation": [
+        "In the 2011 preprint, \\(u=u(x)\\), \\(u'=u(y)\\), \\(\\nu=\\nu(x,y)\\), and \\(\\nu'=\\nu(y,x)\\).",
+        "The kernels \\(\\alpha,\\beta:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^k\\) and \\(\\gamma:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^3\\) are all antisymmetric.",
+        "\\(\\mathcal D\\nu=\\int_{\\mathbb R^n}(\\nu+\\nu')\\cdot\\alpha\\,dy\\). \\(\\mathcal G\\eta=\\int_{\\mathbb R^n}(\\eta+\\eta')\\beta\\,dy\\). \\(\\mathcal C\\mu=\\int_{\\mathbb R^n}\\gamma\\times(\\mu+\\mu')\\,dy\\).",
+        "The interior domain is \\(\\Omega_s\\). The interaction domain is \\(\\Omega_c=\\{y\\notin\\Omega_s:\\alpha(x,y)\\ne0\\text{ for some }x\\in\\Omega_s\\}\\), and \\(\\Omega_{sc}=\\Omega_s\\cup\\Omega_c\\).",
+        "For \\(x\\in\\Omega_s\\) the preprint defines \\(\\mathcal N\\nu=\\int_{\\Omega_c}(\\nu+\\nu')\\cdot\\alpha\\,dy\\), \\(\\mathcal S\\eta=\\int_{\\Omega_c}(\\eta+\\eta')\\beta\\,dy\\), and \\(\\mathcal T\\mu=\\int_{\\Omega_c}\\gamma\\times(\\mu+\\mu')\\,dy\\). C1 defines \\(\\mathcal N\\) on the exterior domain, so the two conventions cannot be interchanged directly.",
+        "\\(\\mathcal D_\\omega v=\\mathcal D(\\omega(x,y)v(x))\\), \\(\\mathcal G_\\omega u=\\mathcal G(\\omega(x,y)u(x))\\), \\(\\mathcal C_\\omega w=\\mathcal C(\\omega(x,y)w(x))\\).",
+        "\\(d_j u(x)=\\int_{B_\\epsilon(0)}[u(x+z)+u(x)]z_j\\varphi_\\epsilon(|z|)dz\\). \\(d_j^*u(x)=-\\int_{B_\\epsilon(0)}[u(x+z)-u(x)]z_j\\varphi_\\epsilon(|z|)dz\\)."
+      ],
+      "locator": "Atlas revision of Proposition 5.6. 2011 author manuscript, PDF pp. 27, 28, 29, manuscript pp. 25, 26, 27. Pagination in the 2013 publication has not been checked.",
+      "scope": "The result uses normalized radial finite-horizon kernels on the whole space. It establishes neither convergence of solutions to boundary volume-constrained problems nor a numerical discretization error rate.",
+      "importance": "A core result giving precise strong \\(L^2\\) convergence for the earlier formal derivative analogies. Its Fourier representation and dominated convergence argument yield Corollaries 5.4 and 5.5.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "proposition",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "C2-C5.4@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Local \\(L^2\\) limits of divergence, gradient, curl, and their adjoints",
+      "number": "Corollary 5.4",
+      "statement": "Under the respective moment conditions, the six weighted operators are bounded from \\(H^t\\) to \\(H^{t-s}\\), componentwise for scalar or vector fields. For \\(u\\in H^1(\\mathbb R^n)\\) and \\(v\\in[H^1(\\mathbb R^n)]^n\\), \\[\\mathcal D_\\omega v\\to\\nabla\\cdot v,\\quad\\mathcal D_\\omega^*u\\to-\\nabla u,\\quad\\mathcal G_\\omega u\\to\\nabla u,\\quad\\mathcal G_\\omega^*v\\to-\\nabla\\cdot v,\\]\\[\\mathcal C_\\omega v\\to\\nabla\\times v,\\qquad\\mathcal C_\\omega^*v\\to\\nabla\\times v.\\] All these limits hold in \\(L^2\\). Curl requires \\(n=3\\).",
+      "assumptions": [
+        "Section 5.2.2 takes \\(k=m=n\\), with \\(n=3\\) for curl. The positive radial function \\(\\varphi=\\varphi_\\epsilon\\) satisfies \\(\\int_{B_\\epsilon(0)}|z|^2\\varphi_\\epsilon(|z|)dz=n\\).",
+        "Equation (5.9) gives \\(\\alpha(x,y)=(y-x)/|y-x|\\) for \\(x\\ne y\\), with \\(\\omega_\\epsilon(x,y)=|y-x|\\varphi_\\epsilon(|y-x|)\\mathbf1_{|y-x|<\\epsilon}\\). For gradient and curl, choose \\(\\beta=\\gamma=\\alpha\\).",
+        "Use Proposition 5.6. The mapping \\(H^t\\to H^{t-s}\\) requires \\(t\\ge0\\), \\(0\\le s\\le1\\), and the moment condition (5.13c).",
+        "Take measurable radial profiles. For \\(H^1\\) inputs, use the symmetric principal value in (5.10a), removing a ball about the singularity before taking the limit. The centered difference in (5.10b) is an ordinary integral almost everywhere. On other Sobolev spaces use the continuous extensions of these operators."
+      ],
+      "notation": [
+        "In the 2011 preprint, \\(u=u(x)\\), \\(u'=u(y)\\), \\(\\nu=\\nu(x,y)\\), and \\(\\nu'=\\nu(y,x)\\).",
+        "The kernels \\(\\alpha,\\beta:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^k\\) and \\(\\gamma:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^3\\) are all antisymmetric.",
+        "\\(\\mathcal D\\nu=\\int_{\\mathbb R^n}(\\nu+\\nu')\\cdot\\alpha\\,dy\\). \\(\\mathcal G\\eta=\\int_{\\mathbb R^n}(\\eta+\\eta')\\beta\\,dy\\). \\(\\mathcal C\\mu=\\int_{\\mathbb R^n}\\gamma\\times(\\mu+\\mu')\\,dy\\).",
+        "The interior domain is \\(\\Omega_s\\). The interaction domain is \\(\\Omega_c=\\{y\\notin\\Omega_s:\\alpha(x,y)\\ne0\\text{ for some }x\\in\\Omega_s\\}\\), and \\(\\Omega_{sc}=\\Omega_s\\cup\\Omega_c\\).",
+        "For \\(x\\in\\Omega_s\\) the preprint defines \\(\\mathcal N\\nu=\\int_{\\Omega_c}(\\nu+\\nu')\\cdot\\alpha\\,dy\\), \\(\\mathcal S\\eta=\\int_{\\Omega_c}(\\eta+\\eta')\\beta\\,dy\\), and \\(\\mathcal T\\mu=\\int_{\\Omega_c}\\gamma\\times(\\mu+\\mu')\\,dy\\). C1 defines \\(\\mathcal N\\) on the exterior domain, so the two conventions cannot be interchanged directly.",
+        "\\(\\mathcal D_\\omega v=\\mathcal D(\\omega(x,y)v(x))\\), \\(\\mathcal G_\\omega u=\\mathcal G(\\omega(x,y)u(x))\\), \\(\\mathcal C_\\omega w=\\mathcal C(\\omega(x,y)w(x))\\).",
+        "\\(d_j u(x)=\\int_{B_\\epsilon(0)}[u(x+z)+u(x)]z_j\\varphi_\\epsilon(|z|)dz\\). \\(d_j^*u(x)=-\\int_{B_\\epsilon(0)}[u(x+z)-u(x)]z_j\\varphi_\\epsilon(|z|)dz\\)."
+      ],
+      "locator": "Atlas revision of Corollary 5.4. 2011 author manuscript, PDF pp. 29, 30, manuscript pp. 27, 28. Pagination in the 2013 publication has not been checked.",
+      "scope": "Strong limits of the weighted operators on the whole space.",
+      "importance": "Follows componentwise from Proposition 5.6 and underlies the composite operator limits in Corollary 5.5.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "corollary",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "C2-C5.5@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Second-order compositions with bounded coefficients converge to local operators in \\(H^{-1}\\)",
+      "number": "Corollary 5.5",
+      "statement": "As \\(\\epsilon\\to0\\), \\[\\mathcal D_\\omega(C_1\\mathcal D_\\omega^*u)\\to-\\nabla\\cdot(C_1\\nabla u),\\]\\[\\mathcal G_\\omega(c_2\\mathcal G_\\omega^*v)\\to-\\nabla(c_2\\nabla\\cdot v),\\]\\[\\mathcal C_\\omega(C_1\\mathcal C_\\omega^*v)\\to\\nabla\\times(C_1(\\nabla\\times v)).\\] All three limits hold componentwise in \\(H^{-1}(\\mathbb R^n)\\). Curl requires \\(n=3\\).",
+      "assumptions": [
+        "Section 5.2.2 takes \\(k=m=n\\), with \\(n=3\\) for curl. The positive radial function \\(\\varphi=\\varphi_\\epsilon\\) satisfies \\(\\int_{B_\\epsilon(0)}|z|^2\\varphi_\\epsilon(|z|)dz=n\\).",
+        "Equation (5.9) gives \\(\\alpha(x,y)=(y-x)/|y-x|\\) for \\(x\\ne y\\), with \\(\\omega_\\epsilon(x,y)=|y-x|\\varphi_\\epsilon(|y-x|)\\mathbf1_{|y-x|<\\epsilon}\\). For gradient and curl, choose \\(\\beta=\\gamma=\\alpha\\).",
+        "Assume \\(u\\in H^1(\\mathbb R^n)\\) and \\(v\\in[H^1(\\mathbb R^n)]^n\\). Here \\(C_1(x)\\) is an essentially bounded one-point \\(n\\times n\\) tensor, and \\(c_2(x)\\) is an essentially bounded scalar.",
+        "Use the normalized kernel and weight of §5.2.2. The convergence statement does not require positive definite coefficients.",
+        "Take measurable radial profiles. For \\(H^1\\) inputs, use the symmetric principal value in (5.10a), removing a ball about the singularity before taking the limit. The centered difference in (5.10b) is an ordinary integral almost everywhere. On other Sobolev spaces use the continuous extensions of these operators.",
+        "For the outer factor of a composition, use the bounded extension from \\(L^2\\) to \\(H^{-1}\\)."
+      ],
+      "notation": [
+        "In the 2011 preprint, \\(u=u(x)\\), \\(u'=u(y)\\), \\(\\nu=\\nu(x,y)\\), and \\(\\nu'=\\nu(y,x)\\).",
+        "The kernels \\(\\alpha,\\beta:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^k\\) and \\(\\gamma:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^3\\) are all antisymmetric.",
+        "\\(\\mathcal D\\nu=\\int_{\\mathbb R^n}(\\nu+\\nu')\\cdot\\alpha\\,dy\\). \\(\\mathcal G\\eta=\\int_{\\mathbb R^n}(\\eta+\\eta')\\beta\\,dy\\). \\(\\mathcal C\\mu=\\int_{\\mathbb R^n}\\gamma\\times(\\mu+\\mu')\\,dy\\).",
+        "The interior domain is \\(\\Omega_s\\). The interaction domain is \\(\\Omega_c=\\{y\\notin\\Omega_s:\\alpha(x,y)\\ne0\\text{ for some }x\\in\\Omega_s\\}\\), and \\(\\Omega_{sc}=\\Omega_s\\cup\\Omega_c\\).",
+        "For \\(x\\in\\Omega_s\\) the preprint defines \\(\\mathcal N\\nu=\\int_{\\Omega_c}(\\nu+\\nu')\\cdot\\alpha\\,dy\\), \\(\\mathcal S\\eta=\\int_{\\Omega_c}(\\eta+\\eta')\\beta\\,dy\\), and \\(\\mathcal T\\mu=\\int_{\\Omega_c}\\gamma\\times(\\mu+\\mu')\\,dy\\). C1 defines \\(\\mathcal N\\) on the exterior domain, so the two conventions cannot be interchanged directly.",
+        "\\(\\mathcal D_\\omega v=\\mathcal D(\\omega(x,y)v(x))\\), \\(\\mathcal G_\\omega u=\\mathcal G(\\omega(x,y)u(x))\\), \\(\\mathcal C_\\omega w=\\mathcal C(\\omega(x,y)w(x))\\).",
+        "\\(d_j u(x)=\\int_{B_\\epsilon(0)}[u(x+z)+u(x)]z_j\\varphi_\\epsilon(|z|)dz\\). \\(d_j^*u(x)=-\\int_{B_\\epsilon(0)}[u(x+z)-u(x)]z_j\\varphi_\\epsilon(|z|)dz\\)."
+      ],
+      "locator": "Atlas revision of Corollary 5.5. 2011 author manuscript, PDF pp. 30, manuscript pp. 28. Pagination in the 2013 publication has not been checked.",
+      "scope": "A weak second-order limit with bounded, spatially varying coefficients. It does not establish convergence of solutions on arbitrary bounded domains or asymptotic compatibility of a discretization.",
+      "importance": "A core result linking nonlocal operator compositions to local diffusion, gradient–divergence, and curl–curl forms. It provides an operator-level basis for studying asymptotically compatible discretizations.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree. The one-point tensor acts by multiplication on the physical space."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "corollary",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "C2-L5.2@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Local limits under commutation with a linear operator",
+      "number": "Lemma 5.2",
+      "statement": "If a linear operator \\(L\\) commutes with the relevant local and nonlocal operators, then for appropriate scalar \\(u\\) or vector \\(v\\), \\[\\mathcal D_\\omega(Lv)\\to\\nabla\\cdot Lv,\\quad\\mathcal D_\\omega^*(Lu)\\to-\\nabla Lu,\\quad\\mathcal G_\\omega(Lu)\\to\\nabla Lu,\\quad\\mathcal G_\\omega^*(Lv)\\to-\\nabla\\cdot Lv,\\]\\[\\mathcal C_\\omega(Lv)\\to\\nabla\\times Lv,\\quad\\mathcal C_\\omega^*(Lv)\\to\\nabla\\times Lv.\\] Convergence holds in \\(L^2\\).",
+      "assumptions": [
+        "Section 5.2.2 takes \\(k=m=n\\), with \\(n=3\\) for curl. The positive radial function \\(\\varphi=\\varphi_\\epsilon\\) satisfies \\(\\int_{B_\\epsilon(0)}|z|^2\\varphi_\\epsilon(|z|)dz=n\\).",
+        "Equation (5.9) gives \\(\\alpha(x,y)=(y-x)/|y-x|\\) for \\(x\\ne y\\), with \\(\\omega_\\epsilon(x,y)=|y-x|\\varphi_\\epsilon(|y-x|)\\mathbf1_{|y-x|<\\epsilon}\\). For gradient and curl, choose \\(\\beta=\\gamma=\\alpha\\).",
+        "Assume \\(Lu\\in H^1(\\mathbb R^n)\\) and \\(Lv\\in[H^1(\\mathbb R^n)]^n\\). The curl terms require \\(Lv\\in[H^1(\\mathbb R^3)]^3\\). The linear operator \\(L\\) must commute with the operators involved.",
+        "Take measurable radial profiles. For \\(H^1\\) inputs, use the symmetric principal value in (5.10a), removing a ball about the singularity before taking the limit. The centered difference in (5.10b) is an ordinary integral almost everywhere. On other Sobolev spaces use the continuous extensions of these operators."
+      ],
+      "notation": [
+        "In the 2011 preprint, \\(u=u(x)\\), \\(u'=u(y)\\), \\(\\nu=\\nu(x,y)\\), and \\(\\nu'=\\nu(y,x)\\).",
+        "The kernels \\(\\alpha,\\beta:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^k\\) and \\(\\gamma:\\mathbb R^n\\times\\mathbb R^n\\to\\mathbb R^3\\) are all antisymmetric.",
+        "\\(\\mathcal D\\nu=\\int_{\\mathbb R^n}(\\nu+\\nu')\\cdot\\alpha\\,dy\\). \\(\\mathcal G\\eta=\\int_{\\mathbb R^n}(\\eta+\\eta')\\beta\\,dy\\). \\(\\mathcal C\\mu=\\int_{\\mathbb R^n}\\gamma\\times(\\mu+\\mu')\\,dy\\).",
+        "The interior domain is \\(\\Omega_s\\). The interaction domain is \\(\\Omega_c=\\{y\\notin\\Omega_s:\\alpha(x,y)\\ne0\\text{ for some }x\\in\\Omega_s\\}\\), and \\(\\Omega_{sc}=\\Omega_s\\cup\\Omega_c\\).",
+        "For \\(x\\in\\Omega_s\\) the preprint defines \\(\\mathcal N\\nu=\\int_{\\Omega_c}(\\nu+\\nu')\\cdot\\alpha\\,dy\\), \\(\\mathcal S\\eta=\\int_{\\Omega_c}(\\eta+\\eta')\\beta\\,dy\\), and \\(\\mathcal T\\mu=\\int_{\\Omega_c}\\gamma\\times(\\mu+\\mu')\\,dy\\). C1 defines \\(\\mathcal N\\) on the exterior domain, so the two conventions cannot be interchanged directly.",
+        "\\(\\mathcal D_\\omega v=\\mathcal D(\\omega(x,y)v(x))\\), \\(\\mathcal G_\\omega u=\\mathcal G(\\omega(x,y)u(x))\\), \\(\\mathcal C_\\omega w=\\mathcal C(\\omega(x,y)w(x))\\).",
+        "\\(d_j u(x)=\\int_{B_\\epsilon(0)}[u(x+z)+u(x)]z_j\\varphi_\\epsilon(|z|)dz\\). \\(d_j^*u(x)=-\\int_{B_\\epsilon(0)}[u(x+z)-u(x)]z_j\\varphi_\\epsilon(|z|)dz\\)."
+      ],
+      "locator": "Atlas revision of Lemma 5.2. 2011 author manuscript, PDF pp. 30, 31, manuscript pp. 28, 29. Pagination in the 2013 publication has not been checked.",
+      "scope": "Extends Corollary 5.4 after regularization or differentiation.",
+      "importance": "Constant-coefficient differential operators and their formal inverses allow stronger or weaker norms to be studied. Variable-coefficient operators require a separate argument.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-L4.7@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Uniform consistency for the nonlocal operator on a bounded observation grid",
+      "number": "Lemma 4.7",
+      "statement": "If \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) and the relevant derivatives are bounded, then \\[|r^h_\\Omega\\mathcal L_\\delta^S\\Pi^hu-r^h_\\Omega\\mathcal L_\\delta^Su|_h\\le Ch_{max}^2|u^{(4)}|_\\infty,\\] with C independent of \\(h_{max}\\) and \\(\\delta\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "Assume \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) with the boundedness and integrability required by the norms in use. The composite term includes the RK projection of the dilatation.",
+        "Assume a measurable radial profile. Read the singular bond term in (1) as a symmetric principal value. All fourth partial derivatives of the displacement are uniformly bounded.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Lemma 4.7. arXiv v2, manuscript and PDF pp. 16–19. These page numbers have not been mapped to the journal pagination.",
+      "scope": "Consistency of collocation with exact integration. The estimate contains no negative power of the horizon.",
+      "importance": "Lemma 4.6 controls both projections, one for displacement and one for dilatation. Combining this estimate with Theorem 4.1 gives Theorem 4.8.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The estimate uses interior sampling on a bounded observation set. A uniform pointwise bound alone gives no global square-sum bound on an infinite lattice."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-L4.9@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "A consistency estimate for the local operator on a bounded observation grid",
+      "number": "Lemma 4.9",
+      "statement": "If \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\), then \\[|r^h_\\Omega\\mathcal L_\\delta^S\\Pi^hu-r^h_\\Omega\\mathcal L_0^Su|_h\\le C|u^{(4)}|_\\infty(h_{max}^2+\\delta^2).\\] The constant C is independent of \\(h_{max}\\) and \\(\\delta\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "The fourth derivatives of u are bounded and the required norms are finite.",
+        "Assume a measurable radial profile. Read the singular bond term in (1) as a symmetric principal value. All fourth partial derivatives of the displacement are uniformly bounded.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Lemma 4.9. arXiv v2, manuscript and PDF p. 20. The page number has not been mapped to the journal pagination.",
+      "scope": "For collocation with exact integration, this estimate combines RK discretization error with the local-limit error of the nonlocal model.",
+      "importance": "The consistency estimate used directly in Theorem 4.10 separates the two error sources into \\(h^2\\) and \\(\\delta^2\\) terms.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The estimate uses interior sampling on a bounded observation set. A uniform pointwise bound alone gives no global square-sum bound on an infinite lattice."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-L5.4@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Operator error after quadrature",
+      "number": "Lemma 5.4",
+      "statement": "For \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\) and \\(i=1,\\ldots,d\\), \\[|[\\mathcal L_{\\delta,\\epsilon}^Su-\\mathcal L_\\delta^Su]_i|\\le C\\delta^2|u^{(4)}|_\\infty.\\] Symmetry cancels odd-order terms. The additional moment conditions match the quadratic terms exactly.",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "In §2.2, \\(B_\\delta^\\epsilon\\) is a finite symmetric set of quadrature points with positive weights. The normalized spacing \\(\\epsilon_1=\\epsilon/\\delta\\) is fixed and the weights satisfy \\(\\omega_\\delta(s)=\\delta^d\\omega(s/\\delta)\\).",
+        "(13): \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)|s|^2=d\\).",
+        "Equation (22) requires \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)s_i^2s_j^2/|s|^2=\\int_{B_1}\\rho(|s|)s_i^2s_j^2/|s|^2\\,ds\\) for \\(i,j=1,\\ldots,d\\). With reflection symmetry this additional moment condition gives exactness for quadratic polynomials. Exactness for the weighted volume alone is insufficient.",
+        "The fourth derivatives are bounded. Use the quasi-discrete operator from (12), (13), (22) and (14)–(18).",
+        "Assume a measurable radial profile. Read the singular bond term in (1) as a symmetric principal value. All fourth partial derivatives of the displacement are uniformly bounded.",
+        "Each coordinate reflection permutes the quadrature nodes and preserves their weights. This cancels mixed moments that have an odd exponent in any coordinate. Nodes are nonzero and lie in the physical horizon."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Lemma 5.4. arXiv v2, manuscript and PDF pp. 25–27. These page numbers have not been mapped to the journal pagination.",
+      "scope": "This is a quadrature error estimate for a fixed normalized family as the horizon shrinks. It gives no second-order guarantee for arbitrary coarse quadrature at fixed \\(\\delta\\).",
+      "importance": "The estimate explains why finitely many quadrature points can recover the local limit and why replacing all weights by particle volumes alone is insufficient.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This version makes symmetry in each coordinate explicit. A node and its opposite alone do not force all the mixed moments needed in the quadratic terms to vanish."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-L5.5@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Asymptotic consistency of the quasi-discrete RK scheme",
+      "number": "Lemma 5.5",
+      "statement": "If \\(u\\in C^4(\\mathbb R^d;\\mathbb R^d)\\), then \\[|r_\\Omega^h\\mathcal L_{\\delta,\\epsilon}^S\\Pi^hu-r_\\Omega^h\\mathcal L_0^Su|_h\\le C|u^{(4)}|_\\infty(h_{max}^2+\\delta^2).\\]",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "In §2.2, \\(B_\\delta^\\epsilon\\) is a finite symmetric set of quadrature points with positive weights. The normalized spacing \\(\\epsilon_1=\\epsilon/\\delta\\) is fixed and the weights satisfy \\(\\omega_\\delta(s)=\\delta^d\\omega(s/\\delta)\\).",
+        "(13): \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)|s|^2=d\\).",
+        "Equation (22) requires \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)s_i^2s_j^2/|s|^2=\\int_{B_1}\\rho(|s|)s_i^2s_j^2/|s|^2\\,ds\\) for \\(i,j=1,\\ldots,d\\). With reflection symmetry this additional moment condition gives exactness for quadratic polynomials. Exactness for the weighted volume alone is insufficient.",
+        "Section 5 and the proof of Lemma 5.3 assume \\(\\delta=M_0h_{max}\\) with \\(M_0>0\\) fixed. Choose quadrature points that keep the discrete Fourier symbol nondegenerate at every nonzero grid frequency. Page 23 explains that points with irrational coordinate ratios can exclude simultaneous resonances. Positive weights, symmetry and the moment conditions are essential.",
+        "The required fourth derivatives of u are bounded. The collocation operator includes the projection of the dilatation.",
+        "Assume a measurable radial profile. Read the singular bond term in (1) as a symmetric principal value. All fourth partial derivatives of the displacement are uniformly bounded.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm.",
+        "Each coordinate reflection permutes the quadrature nodes and preserves their weights. This cancels mixed moments that have an odd exponent in any coordinate. Nodes are nonzero and lie in the physical horizon."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Lemma 5.5. arXiv v2, manuscript and PDF p. 28. The page number has not been mapped to the journal pagination.",
+      "scope": "The bound combines the finite-quadrature collocation error and the error relative to the local model.",
+      "importance": "The consistency estimate for Theorem 5.6 combines Lemma 5.4 with the quasi-discrete RK consistency estimate (74).",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This version makes symmetry in each coordinate explicit. A node and its opposite alone do not force all the mixed moments needed in the quadratic terms to vanish. The local and discrete terms use the same test function as in the proof."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S02-theorem-4@2",
+      "visibility": "public",
+      "paperId": "S02",
+      "version": 2,
+      "title": "Stability and higher-order bounds for the local Allen–Cahn spectral solution with regular data",
+      "number": "Theorem 4",
+      "statement": "With the added initial regularity, the Fourier solution \\(u=u_N^0\\) of (3.7) satisfies all three estimates in (3.8)–(3.9). For \\(0\\le t\\le T\\), \\[\\|u(t)\\|_2^2\\le2\\pi,\\qquad \\|u(t)\\|_\\infty\\le C,\\qquad \\int_0^T\\|\\partial_x^4u(t)\\|_2\\,dt\\le C.\\] The constants are independent of \\(N\\).",
+      "assumptions": [
+        "Use the exact Fourier Galerkin system (3.7) for the periodic local Allen–Cahn equation, with fixed \\(\\epsilon>0\\) and finite \\(T>0\\).",
+        "Take real periodic data \\(u_{\\mathrm{init}}\\in H^3_{\\mathrm{per}}(-\\pi,\\pi)\\) with \\(|u_{\\mathrm{init}}|\\le1\\). This is a sufficient regularity condition. It need not be minimal.",
+        "Take the exact initial Fourier projection. In the cubic term retain all triples \\(i-j+k=n\\) before restricting the output to the retained modes. For real solutions \\(|u|^2u=u^3\\)."
+      ],
+      "notation": [
+        "\\(L_\\delta u(x)=\\int_{-\\delta}^{\\delta}\\rho_\\delta(s)[u(x+s)-u(x)]ds\\) and \\(L_0=\\partial_x^2\\). Use symmetric integration for singular kernels when needed.",
+        "\\(\\widehat B_N=\\operatorname{span}\\{e^{inx}:|n|\\le N\\}\\), with mean-zero subspace \\(\\widehat B_N^o\\). Here \\(P_N\\) denotes the \\(L^2\\)-orthogonal Fourier projection and \\(\\|\\cdot\\|_2\\) the \\(L^2\\) norm on the periodic domain.",
+        "\\(L_\\delta e^{inx}=\\lambda_\\delta(n)e^{inx}\\), with \\(\\lambda_\\delta(n)=2\\int_0^\\delta\\rho_\\delta(s)(\\cos(ns)-1)ds\\) and \\(\\lambda_0(n)=-n^2\\). The zero-frequency eigenvalue is zero, so the inverse is defined only on the mean-zero space.",
+        "\\(u_{\\mathrm{init}}\\) denotes the common initial datum. The superscript 0 on a solution denotes the local model.",
+        "\\(\\partial_tu_N^\\delta=\\epsilon^2L_\\delta u_N^\\delta+u_N^\\delta-P_N[(u_N^\\delta)^3]\\)(3.6). \\(\\partial_tu_N^0=\\epsilon^2L_0u_N^0+u_N^0-P_N[(u_N^0)^3]\\)(3.7).",
+        "\\(L_0^2u=\\partial_x^4u\\)."
+      ],
+      "locator": "Atlas revision of Theorem 4. Printed pp. 1907–1908, PDF pp. 9–10",
+      "scope": "A sufficient initial regularity assumption for a bound uniform in the cutoff, on every fixed finite time interval.",
+      "importance": "The proof of Theorem 5 invokes these local solution estimates. The missing initial regularity condition remains an item for review.",
+      "sourceUrl": "https://www.columbia.edu/~qd2125/Res/dy16sinum.pdf",
+      "sourceVersion": "Published in 2016 in SIAM J. Numer. Anal. 54(3), 1899–1919, DOI 10.1137/15M1039857. The PDF on the author's website shows a download date of 2016-07-23.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The printed theorem leaves the required regularity implicit. This version assumes \\(H^3\\) initially and derives the fourth-derivative time integral from the equation. It makes no such claim from boundedness alone."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "C9-t1-4@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Fourier symbol of a fractional partial derivative",
+      "statement": "For each coordinate \\(j\\), \\[\\widehat{\\partial_j^s u}(\\xi)=(2\\pi)^s i\\xi_j|\\xi|^{s-1}\\hat u(\\xi).\\] Take the continuous extension zero at the origin.",
+      "assumptions": [
+        "Take $0<s<1$ and a Schwartz function $u$ on $\\mathbb R^N$.",
+        "Use the Fourier transform with kernel \\(e^{-2\\pi i x\\cdot\\xi}\\) from footnote 1 and the weak derivative in Definition 1.1, (6)."
+      ],
+      "locator": "Atlas revision of Theorem 1.4. Theorem 1.4, PDF p. 6",
+      "scope": "Fourier transform of the derivative of the normalized Riesz potential on Schwartz functions.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.4",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "With the negative exponent fixed on p. 1, differentiation has a positive imaginary multiplier. This version corrects the leading sign of (7) on p. 6 while keeping the normalization and the definition of the derivative unchanged."
+      ]
     }
   ],
   "reviews": [
@@ -39810,6 +40207,116 @@
       "locator": "Atlas revision of the abstract, p. 1. Theorem 7, (3.14)–(3.16), pp. 9–11. Theorem 14, (4.1)–(4.2), p. 14.",
       "source": "https://arxiv.org/pdf/1805.08261v2",
       "rationale": "Replace the broad abstract statement with the periodic existence, energy and pressure bounds and the convergence estimates on their common space of data. This fixes the kernels, norms and range of horizons.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C2-P5.6-v2",
+      "kind": "repairs",
+      "from": "C2-P5.6@2",
+      "to": "C2-P5.6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Proposition 5.6. 2011 author manuscript, PDF pp. 27, 28, 29, manuscript pp. 25, 26, 27. Pagination in the 2013 publication has not been checked.",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C2-C5.4-v2",
+      "kind": "repairs",
+      "from": "C2-C5.4@2",
+      "to": "C2-C5.4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Corollary 5.4. 2011 author manuscript, PDF pp. 29, 30, manuscript pp. 27, 28. Pagination in the 2013 publication has not been checked.",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C2-C5.5-v2",
+      "kind": "repairs",
+      "from": "C2-C5.5@2",
+      "to": "C2-C5.5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Corollary 5.5. 2011 author manuscript, PDF pp. 30, manuscript pp. 28. Pagination in the 2013 publication has not been checked.",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree. The one-point tensor acts by multiplication on the physical space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C2-L5.2-v2",
+      "kind": "repairs",
+      "from": "C2-L5.2@2",
+      "to": "C2-L5.2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 5.2. 2011 author manuscript, PDF pp. 30, 31, manuscript pp. 28, 29. Pagination in the 2013 publication has not been checked.",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "The second moment alone need not make the uncentered sum absolutely integrable. This version specifies the principal value implicit in the odd cancellation. Where the ordinary integral exists the two readings agree.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-L4.7-v2",
+      "kind": "repairs",
+      "from": "S12-L4.7@2",
+      "to": "S12-L4.7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 4.7. arXiv v2, manuscript and PDF pp. 16–19. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "The estimate uses interior sampling on a bounded observation set. A uniform pointwise bound alone gives no global square-sum bound on an infinite lattice.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-L4.9-v2",
+      "kind": "repairs",
+      "from": "S12-L4.9@2",
+      "to": "S12-L4.9@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 4.9. arXiv v2, manuscript and PDF p. 20. The page number has not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "The estimate uses interior sampling on a bounded observation set. A uniform pointwise bound alone gives no global square-sum bound on an infinite lattice.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-L5.4-v2",
+      "kind": "repairs",
+      "from": "S12-L5.4@2",
+      "to": "S12-L5.4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 5.4. arXiv v2, manuscript and PDF pp. 25–27. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "This version makes symmetry in each coordinate explicit. A node and its opposite alone do not force all the mixed moments needed in the quadratic terms to vanish.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-L5.5-v2",
+      "kind": "repairs",
+      "from": "S12-L5.5@2",
+      "to": "S12-L5.5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 5.5. arXiv v2, manuscript and PDF p. 28. The page number has not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "This version makes symmetry in each coordinate explicit. A node and its opposite alone do not force all the mixed moments needed in the quadratic terms to vanish. The local and discrete terms use the same test function as in the proof.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S02-theorem-4-v2",
+      "kind": "repairs",
+      "from": "S02-theorem-4@2",
+      "to": "S02-theorem-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4. Printed pp. 1907–1908, PDF pp. 9–10",
+      "source": "https://www.columbia.edu/~qd2125/Res/dy16sinum.pdf",
+      "rationale": "The printed theorem leaves the required regularity implicit. This version assumes \\(H^3\\) initially and derives the fourth-derivative time integral from the equation. It makes no such claim from boundedness alone.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C9-t1-4-v2",
+      "kind": "repairs",
+      "from": "C9-t1-4@2",
+      "to": "C9-t1-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 1.4. Theorem 1.4, PDF p. 6",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "rationale": "With the negative exponent fixed on p. 1, differentiation has a positive imaginary multiplier. This version corrects the leading sign of (7) on p. 6 while keeping the normalization and the definition of the derivative unchanged.",
       "evidenceIds": []
     }
   ],

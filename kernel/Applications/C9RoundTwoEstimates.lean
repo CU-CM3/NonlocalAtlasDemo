@@ -23,7 +23,7 @@ variable {n : ℕ} {p : ℝ≥0∞} {D : Space n → Space n}
 def combined (R : Fin n → (Space n → ℝ) → Space n → ℝ) (D : Space n → Space n) :=
   ∑ j, R j (fun x => D x j)
 
-def potential (s C : ℝ) (g : Space n → ℝ) (x : Space n) : ℝ :=
+def scaledPotential (s C : ℝ) (g : Space n → ℝ) (x : Space n) : ℝ :=
   ∫ y, C * ‖x - y‖ ^ (s - n) * g y
 
 variable {R : Fin n → (Space n → ℝ) → Space n → ℝ}
@@ -51,8 +51,8 @@ are inputs. The exponent q is supplied by that potential estimate. -/
 theorem sobolevTransfer (hp : 1 ≤ p) (hD : MemLp D p) {B A q : ℝ≥0∞} {s C : ℝ}
     (hR : ∀ j g, MemLp g p → eLpNorm (R j g) p ≤ B * eLpNorm g p)
     (hg : MemLp (combined R D) p)
-    (hP : ∀ g, MemLp g p → eLpNorm (potential s C g : Space n → ℝ) q ≤ A * eLpNorm g p)
-    {u : Space n → ℝ} (hu : u =ᵐ[volume] potential s C (combined R D)) :
+    (hP : ∀ g, MemLp g p → eLpNorm (scaledPotential s C g : Space n → ℝ) q ≤ A * eLpNorm g p)
+    {u : Space n → ℝ} (hu : u =ᵐ[volume] scaledPotential s C (combined R D)) :
     eLpNorm u q ≤ A * (n : ℝ≥0∞) * B * eLpNorm D p := by
   rw [eLpNorm_congr_ae hu, mul_assoc A, mul_assoc A]
   exact (hP _ hg).trans (mul_le_mul_right (combinedEstimate hp hD hR) A)
@@ -67,11 +67,11 @@ theorem hardyTransfer (hp : 1 ≤ p) (hD : MemLp D p) {B A : ℝ≥0∞} {s C : 
     (hR : ∀ j g, MemLp g p → eLpNorm (R j g) p ≤ B * eLpNorm g p)
     (hg : MemLp (combined R D) p)
     (hP : ∀ g : Space n → ℝ, MemLp g p →
-      eLpNorm (fun x => ‖x‖ ^ (-s) * potential s C g x) p ≤ A * eLpNorm g p)
-    {u : Space n → ℝ} (hu : u =ᵐ[volume] potential s C (combined R D)) :
+      eLpNorm (fun x => ‖x‖ ^ (-s) * scaledPotential s C g x) p ≤ A * eLpNorm g p)
+    {u : Space n → ℝ} (hu : u =ᵐ[volume] scaledPotential s C (combined R D)) :
     eLpNorm (fun x => ‖x‖ ^ (-s) * u x) p ≤ A * (n : ℝ≥0∞) * B * eLpNorm D p := by
   have hw : (fun x => ‖x‖ ^ (-s) * u x) =ᵐ[volume]
-      fun x => ‖x‖ ^ (-s) * potential s C (combined R D) x := by
+      fun x => ‖x‖ ^ (-s) * scaledPotential s C (combined R D) x := by
     filter_upwards [hu] with x hx
     rw [hx]
   rw [eLpNorm_congr_ae hw, mul_assoc A, mul_assoc A]
@@ -107,9 +107,9 @@ theorem potentialOscillation {s C M r r' : ℝ} (hr : r.HolderConjugate r')
       (ENNReal.ofReal r'))
     (hM : (∫ z, ‖C * ‖x - z‖ ^ (s - n) - C * ‖y - z‖ ^ (s - n)‖ ^ r') ^ (1/r') ≤
       M * ‖x - y‖ ^ (s - n/r)) :
-    ‖potential s C g x - potential s C g y‖ ≤
+    ‖scaledPotential s C g x - scaledPotential s C g y‖ ≤
       (∫ z, ‖g z‖ ^ r) ^ (1/r) * (M * ‖x - y‖ ^ (s - n/r)) := by
-  rw [potential, potential, ← integral_sub hx hy]
+  rw [scaledPotential, scaledPotential, ← integral_sub hx hy]
   refine (norm_integral_le_integral_norm _).trans ?_
   simp only [← sub_mul, norm_mul]
   have h := integral_mul_le_Lp_mul_Lq_of_nonneg hr
@@ -133,11 +133,11 @@ theorem criticalTransfer (hp : 1 ≤ p) (hD : MemLp D p)
     (hR : ∀ j g, MemLp g p → eLpNorm (R j g) p ≤ B * eLpNorm g p)
     (hg : 0 < (eLpNorm (combined R D) p).toReal)
     {Ω : Set (Space n)} {u : Space n → ℝ}
-    (hu : u =ᵐ[volume] potential s C (combined R D)) (hm : AEStronglyMeasurable u volume)
+    (hu : u =ᵐ[volume] scaledPotential s C (combined R D)) (hm : AEStronglyMeasurable u volume)
     (hi : IntegrableOn (critical r (A * (eLpNorm (combined R D) p).toReal)
-      (potential s C (combined R D))) Ω)
+      (scaledPotential s C (combined R D))) Ω)
     (ht : (∫ x in Ω, critical r (A * (eLpNorm (combined R D) p).toReal)
-        (potential s C (combined R D)) x) ≤ T * volume.real Ω) :
+        (scaledPotential s C (combined R D)) x) ≤ T * volume.real Ω) :
     (∫ x in Ω, critical r (A * (n * B.toReal * (eLpNorm D p).toReal)) u x) ≤
       T * volume.real Ω := by
   have h : (eLpNorm (combined R D) p).toReal ≤ n * B.toReal * (eLpNorm D p).toReal := by
@@ -145,7 +145,7 @@ theorem criticalTransfer (hp : 1 ≤ p) (hD : MemLp D p)
       (ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top n) hB) hD.eLpNorm_ne_top)
       (combinedEstimate hp hD hR)
   let F := critical r (A * (n * B.toReal * (eLpNorm D p).toReal)) u
-  let G := critical r (A * (eLpNorm (combined R D) p).toReal) (potential s C (combined R D))
+  let G := critical r (A * (eLpNorm (combined R D) p).toReal) (scaledPotential s C (combined R D))
   have hle : ∀ᵐ x ∂volume.restrict Ω, F x ≤ G x := by
     filter_upwards [ae_restrict_of_ae hu] with x hx
     unfold F G critical

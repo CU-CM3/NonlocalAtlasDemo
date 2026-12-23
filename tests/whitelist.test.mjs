@@ -68,6 +68,16 @@ test( 'The release omits withheld versions, stale references, old links and down
         'S15-result-6@1',
         'S15-result-1@1',
         'N9-result-1@1',
+        'C2-P5.6@1',
+        'C2-C5.4@1',
+        'C2-C5.5@1',
+        'C2-L5.2@1',
+        'S12-L4.7@1',
+        'S12-L4.9@1',
+        'S12-L5.4@1',
+        'S12-L5.5@1',
+        'S02-theorem-4@1',
+        'C9-t1-4@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -87,7 +97,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -243,6 +253,26 @@ test( 'The two abstract summaries carry explicit theorem statements in the relea
         );
         assert( c.assumptions.length >= 4 );
         assert( !site.reviews.some( ( r ) => r.claimId === id ) );
+    }
+} );
+
+test( 'Revised derivative, collocation and cubic estimates retain the new hypotheses', () => {
+    for ( const [ id, change ] of [
+        ...[ 'C2-P5.6', 'C2-C5.4', 'C2-C5.5', 'C2-L5.2' ].map( ( id ) => [
+            id,
+            'symmetric principal value',
+        ] ),
+        ...[ 'S12-L4.7', 'S12-L4.9', 'S12-L5.5' ].map( ( id ) => [ id, 'interior grid values' ] ),
+        ...[ 'S12-L5.4', 'S12-L5.5' ].map( ( id ) => [ id, 'Each coordinate reflection' ] ),
+        [ 'S02-theorem-4', 'H^3' ],
+        [ 'C9-t1-4', 'footnote 1' ],
+    ] ) {
+        const c = site.claims.find( ( row ) => row.id === id + '@2' );
+        assert.equal( c.extractionStatus, 'repaired_statement' );
+        assert(
+            c.assumptions.some( ( a ) => a.includes( change ) ),
+            id + ' needs ' + change,
+        );
     }
 } );
 

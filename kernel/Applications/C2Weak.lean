@@ -43,7 +43,7 @@ theorem test_formula {k : ℝ → ℝ} (hk : NonlocalKernel.Isotropic.Profile E 
   filter_upwards [ae_all_iff.mpr he] with x hx
   simp only [term, hx]
 
--- claim: C2-C5.5@1
+-- claim: C2-C5.5@2
 /-- Corollary 5.5, first composition in (5.15), p. 28. For any H¹
 input, identify the physical gradient, the flux with a spatially
 varying L∞ tensor, and the limiting negative divergence. Prove strong

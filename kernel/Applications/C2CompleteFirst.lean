@@ -112,7 +112,7 @@ theorem field_limits (P : ∀ ε > 0, Normalized n ε (Φ ε))
 theorem curl_limit (Q : ∀ ε > 0, Normalized 3 ε (Ψ ε)) (w : Fin 3 → H 3 1) :
     CurlLimit Ψ w := (first_moving Q).rotation tendsto_const_nhds
 
--- claim: C2-C5.4@1
+-- claim: C2-C5.4@2
 /-- Corollary 5.4, (5.14). For normalized radial profiles,
 all six bounded maps converge on each H¹ input in the L² norm.
 The curl and its adjoint coincide. The orders in (5.13c) give

@@ -976,6 +976,16 @@ export function publicData( source ) {
         'S15-result-6@1',
         'S15-result-1@1',
         'N9-result-1@1',
+        'C2-P5.6@1',
+        'C2-C5.4@1',
+        'C2-C5.5@1',
+        'C2-L5.2@1',
+        'S12-L4.7@1',
+        'S12-L4.9@1',
+        'S12-L5.4@1',
+        'S12-L5.5@1',
+        'S02-theorem-4@1',
+        'C9-t1-4@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),

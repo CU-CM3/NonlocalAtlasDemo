@@ -60,7 +60,7 @@ export const notes = {
     'Prove vector compactness, material stability and interpolation estimates.',
     '将分量 P1 逼近组合成耦合型的向量检验函数。',
     '证明向量紧性、材料稳定性和插值误差界。'],
-  'S02-theorem-4@1': [
+  'S02-theorem-4@2': [
     'The scalar energy inequality and a fourth-moment bound preserve the 2π mass bound.',
     'Derive these inputs for the Fourier system. Supremum and high-order time bounds remain open.',
     '由能量不等式和四次矩界推出平方范数不超过 2π。',

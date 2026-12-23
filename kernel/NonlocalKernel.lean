@@ -127,6 +127,7 @@ public import NonlocalKernel.LinearEvolution
 public import NonlocalKernel.LocalFatou
 public import NonlocalKernel.LocalPairing
 public import NonlocalKernel.LogBarrier
+public import NonlocalKernel.MassDissipation
 public import NonlocalKernel.MemoryStep
 public import NonlocalKernel.MildEvolution
 public import NonlocalKernel.MinimumNorm

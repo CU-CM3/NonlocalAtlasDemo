@@ -16,7 +16,7 @@ open NonlocalKernel.RadialDerivative
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
--- claim: C2-P5.6@1
+-- claim: C2-P5.6@2
 /-- Proposition 5.6, (5.8)–(5.10) and (5.13), pp. 24–27. For
 normalized measurable radial profiles with shrinking support, both
 signs converge strongly in physical L² for every H¹ tempered input.
