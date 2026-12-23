@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
-import { kernelHref, proofScopes, targetProof } from '../kernel.js';
+import { kernelHref, paperProof, proofScopes, targetProof } from '../kernel.js';
+import { safeExternalUrl } from '../reading.js';
 import KernelProof from './KernelProof.vue';
 
 const { claim, section } = defineProps( {
@@ -12,7 +13,7 @@ const kernel = inject( 'kernel', null );
 const proof = computed( () => targetProof( kernel, claim.id ) );
 const bookmark = inject( 'paperBookmark', null );
 const address = new URLSearchParams( location.hash.split( '?' )[ 1 ] );
-const request = bookmark && address.get( 'section' ) === section ? address.get( 'proof' ) : null;
+const request = bookmark ? paperProof( address, section ) : null;
 const savedPanel = history.state?.leanPosition;
 const resumeName =
     !bookmark &&
@@ -115,6 +116,17 @@ function download() {
             <span v-if="proof.names.length > 1">· {{ proof.names.length }} declarations</span>
         </summary>
         <p>{{ proofScopes[ proof.kind ].note }}</p>
+        <p class="cited-edition">
+            {{ claim.sourceVersion }} · {{ claim.locator }}
+            <a
+                v-if="safeExternalUrl( claim.sourceUrl )"
+                :href="safeExternalUrl( claim.sourceUrl )"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open cited edition ↗
+            </a>
+        </p>
         <KernelProof
             v-if="opened"
             ref="panel"
@@ -340,6 +352,7 @@ function download() {
 .paper-galaxy .no-lean {
     color: var(--star-ink, #e5f3ff);
 }
+.paper-galaxy .cited-edition a,
 .paper-galaxy .no-lean a {
     color: var(--star-accent, #a3e9ff);
 }

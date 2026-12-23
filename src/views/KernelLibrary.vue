@@ -1,11 +1,12 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import KernelProof from '../components/KernelProof.vue';
-import { rich, textTitle } from '../reading.js';
+import { rich, safeExternalUrl, textTitle } from '../reading.js';
 import { paperHref } from '../router/index.js';
 import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
 import {
     addressMatches,
+    exactFirst,
     claimQuery,
     followsDependencies,
     downloadPackage,
@@ -122,11 +123,12 @@ const result = computed( () => {
     const library = section.value === 'library';
     const matchesClaim = claimQuery( search.value, papers );
     const base = library ? libraryRows.value : claims.value;
-    return base.filter( ( row ) => {
+    const matches = base.filter( ( row ) => {
         if ( row.section !== section.value ) return false;
         if ( scope.value && scope.value !== ( library ? row.kind : row.proof?.kind ) ) return false;
         return library ? tokens.every( ( word ) => row.search.includes( word ) ) : matchesClaim( row );
     } );
+    return exactFirst( matches, search.value );
 } );
 const otherTab = computed( () => {
     const key = search.value.trim().toLowerCase();
@@ -176,7 +178,7 @@ const assessments = computed( () => {
                 label: confidenceLabels[ item.status ],
                 reason: confidenceReason( item ),
                 correction: item.assessments.some( ( review ) => review.correction ),
-                href: './' + paperHref( row.paper.id, row.id, area ),
+                href: './' + paperHref( row.paper.id, row.id, area, activeProof.value ),
             } ) ),
     );
 } );
@@ -526,7 +528,10 @@ onBeforeUnmount( () => {
                             <h2 ref="heading" tabindex="-1" v-html="rich( current.claim.title )"></h2>
                             <a
                                 class="paper"
-                                :href="'./' + paperHref( current.paper.id, current.claim.id )"
+                                :href="
+                                    assessments[ 0 ]?.href ||
+                                    './' + paperHref( current.paper.id, current.claim.id )
+                                "
                             >
                                 {{ current.paper.title }} ↗
                             </a>
@@ -561,7 +566,8 @@ onBeforeUnmount( () => {
                                 </ul>
                                 <p v-html="rich( current.claim.scope )"></p>
                                 <a
-                                    :href="current.claim.sourceUrl"
+                                    v-if="safeExternalUrl( current.claim.sourceUrl )"
+                                    :href="safeExternalUrl( current.claim.sourceUrl )"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >

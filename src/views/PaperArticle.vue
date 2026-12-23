@@ -3,7 +3,7 @@ import { inject, provide, ref } from 'vue';
 import PaperBody from '../components/PaperBody.vue';
 import PaperContents from '../components/PaperContents.vue';
 import PaperContext from '../components/PaperContext.vue';
-import { targetProof } from '../kernel.js';
+import { paperProof, targetProof } from '../kernel.js';
 import { paperHref } from '../router/index.js';
 import { paperGroupName } from '../paper-groups.js';
 
@@ -16,8 +16,9 @@ const kernel = inject( 'kernel', null );
 const invalid = ref(
     params.has( 'proof' ) &&
         ( !page.claimId ||
-            page.claimSection !== params.get( 'section' ) ||
-            !targetProof( kernel, page.claimId )?.names.includes( params.get( 'proof' ) ) ),
+            !targetProof( kernel, page.claimId )?.names.includes(
+                paperProof( params, page.claimSection ),
+            ) ),
 );
 if ( page.claimId ) {
     const section =

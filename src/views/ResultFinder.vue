@@ -927,7 +927,12 @@ button {
         display: none;
     }
     .filter-actions {
-        gap: 0;
+        gap: 6px 12px;
+    }
+    .filter-actions > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
     }
     .filter-actions label,
     .filter-actions button,

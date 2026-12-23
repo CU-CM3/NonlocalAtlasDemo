@@ -3,13 +3,16 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import {
     claimQuery,
+    exactFirst,
+    matchesDigest,
+    paperProof,
     followsDependencies,
     indexCatalog,
     kernelHref,
     proofRecord,
     validIndex,
 } from '../src/kernel.js';
-import { createPageIndex } from '../src/router/index.js';
+import { createPageIndex, paperHref } from '../src/router/index.js';
 import { indexResults, findResults, exportResults } from '../src/result-search.js';
 import { readSearchLocation, searchHref } from '../src/search-location.js';
 import { packetPrompt, researchPacket } from '../src/research-packet.js';
@@ -38,6 +41,55 @@ test( 'Old or malformed evidence indexes cannot look like an empty set of proofs
         corrupt( k );
         assert( !validIndex( { ...atlas, kernel: k } ) );
     }
+} );
+
+test( 'Public data, displayed scope and source catalog must match the release', async () => {
+    const bytes = readFileSync( new URL( '../dist/data/public.json', import.meta.url ) );
+    const html = readFileSync( new URL( '../dist/index.html', import.meta.url ), 'utf8' );
+    const stamp = html.match( /name="atlas-sha256" content="([0-9a-f]{64})"/ )[ 1 ];
+    assert( await matchesDigest( bytes, stamp ) );
+    const mixed = structuredClone( atlas );
+    const a = mixed.kernel.byClaim[ 'N5-T2.1@1' ];
+    const b = mixed.kernel.byClaim[ 'C2-T3.1@1' ];
+    assert.notEqual( a.kind, b.kind );
+    [ a.kind, b.kind ] = [ b.kind, a.kind ];
+    // Counts and IDs alone cannot detect the swap.
+    assert( validIndex( mixed ) );
+    const changed = Buffer.from( JSON.stringify( mixed, null, 2 ) + '\n' );
+    assert( !( await matchesDigest( changed, stamp ) ) );
+    assert.throws( () => indexCatalog( mixed.kernel, read( 'kernel.json' ) ), /scope mismatch/ );
+} );
+
+test( 'A precise Lean name wins over case-insensitive and prefix matches', () => {
+    const rows = [ ...catalog.declarations.values() ].map( ( d ) => ( { id: d.name } ) );
+    for ( const name of [
+        'NonlocalKernel.Regional.margin',
+        'NonlocalKernel.Neumann.bounds',
+        'NonlocalKernel.FourierWeight.absolute',
+    ] ) {
+        const found = rows.filter( ( row ) => row.id.toLowerCase().includes( name.toLowerCase() ) );
+        assert( found.length > 1 );
+        const ranked = exactFirst( found, ' ' + name + ' ' );
+        assert.equal( ranked[ 0 ].id, name );
+        assert.deepEqual( new Set( ranked ), new Set( found ) );
+    }
+} );
+
+test( 'The paper address can preserve the active declaration and section', () => {
+    const url = paperHref( 'S02', id, 'theory', second );
+    const page = createPageIndex( atlas ).resolve( url );
+    assert.equal( page.claimId, id );
+    assert.equal( page.claimSection, 'theory' );
+    assert.equal( new URLSearchParams( url.split( '?' )[ 1 ] ).get( 'proof' ), second );
+    const params = new URLSearchParams( url.split( '?' )[ 1 ] );
+    assert.equal( paperProof( params, 'theory' ), second );
+    assert.equal( paperProof( params, 'numerical' ), null );
+    params.append( 'proof', 'Applications.N5.noUniformBound' );
+    assert.equal( paperProof( params, 'theory' ), null );
+    params.set( 'proof', second );
+    params.append( 'section', 'theory' );
+    assert.equal( paperProof( params, 'theory' ), null );
+    assert.equal( paperHref( 'S02', id ), '#paper/S02/S02-lemma-1%401' );
 } );
 
 test( 'Exact paper IDs win over unrelated paper names, formulas and DOI fragments', () => {

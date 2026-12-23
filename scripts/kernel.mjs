@@ -104,7 +104,18 @@ export function kernelBundle( atlas ) {
     const declarations = receipt.declarations.map(
         ( { name, module, kind, start, end, requires, axioms, claim, signature } ) => {
             if ( claim ) byClaim[ claim ].names.push( name );
-            return { name, module, kind, start, end, requires, axioms, claim, signature };
+            return {
+                name,
+                module,
+                kind,
+                start,
+                end,
+                requires,
+                axioms,
+                claim,
+                signature,
+                scope: claim ? targets[ claim ].kind : undefined,
+            };
         },
     );
     assert.equal( Object.keys( byClaim ).length, counts.targets );

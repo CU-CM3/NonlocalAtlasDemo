@@ -66,6 +66,11 @@ export function claimQuery( query, papers ) {
 export function matchDeclaration( proof, query = '' ) {
     if ( !proof ) return '';
     const names = proof.names;
+    const full = query
+        .trim()
+        .split( /\s+/ )
+        .find( ( name ) => names.includes( name ) );
+    if ( full ) return full;
     for ( const token of query.toLowerCase().split( /\s+/ ).filter( Boolean ) ) {
         const exact = names.find( ( name ) => name.toLowerCase() === token );
         if ( exact ) return exact;
@@ -73,6 +78,26 @@ export function matchDeclaration( proof, query = '' ) {
         if ( partial.length === 1 ) return partial[ 0 ];
     }
     return names[ 0 ];
+}
+
+// Lean names are case sensitive even when the free-text filter is not.
+export function exactFirst( matches, query ) {
+    const name = query.trim();
+    const index = matches.findIndex( ( row ) => row.id === name );
+    if ( index <= 0 ) return matches;
+    return [ matches[ index ], ...matches.slice( 0, index ), ...matches.slice( index + 1 ) ];
+}
+
+// A repeated selector can change meaning when a router reorders its query.
+export function paperProof( params, section ) {
+    if (
+        ![ 'theory', 'numerical' ].includes( section ) ||
+        params.getAll( 'section' ).length !== 1 ||
+        params.get( 'section' ) !== section ||
+        params.getAll( 'proof' ).length !== 1
+    )
+        return null;
+    return params.get( 'proof' ) || null;
 }
 
 export function addressMatches( kernel, id, name ) {
@@ -144,15 +169,22 @@ export function validIndex( data ) {
     );
 }
 
-async function verifiedBytes( url, digest ) {
-    const response = await fetch( url, { cache: 'no-cache' } );
-    if ( !response.ok ) throw new Error( 'Download failed' );
-    const bytes = await response.arrayBuffer();
+// Bind the page to the exact public index before showing a verification badge.
+// This detects stale assets and mixed releases. It is not a signature of origin.
+export async function matchesDigest( bytes, digest ) {
+    if ( !globalThis.crypto?.subtle || !digest ) return false;
     const value = await crypto.subtle.digest( 'SHA-256', bytes );
     const actual = Array.from( new Uint8Array( value ), ( b ) => b.toString( 16 ).padStart( 2, '0' ) ).join(
         '',
     );
-    if ( actual !== digest ) throw new Error( 'Source checksum mismatch' );
+    return actual === digest;
+}
+
+async function verifiedBytes( url, digest ) {
+    const response = await fetch( url, { cache: 'no-cache' } );
+    if ( !response.ok ) throw new Error( 'Download failed' );
+    const bytes = await response.arrayBuffer();
+    if ( !( await matchesDigest( bytes, digest ) ) ) throw new Error( 'Source checksum mismatch' );
     return bytes;
 }
 
@@ -169,6 +201,7 @@ export function indexCatalog( kernel, catalog ) {
         for ( const name of row.names ) {
             const d = declarations.get( name );
             if ( !d || d.kind !== 'theorem' || d.claim !== id ) throw new Error( 'Unknown proof' );
+            if ( d.scope !== row.kind ) throw new Error( 'Proof scope mismatch' );
             proofs++;
         }
     }

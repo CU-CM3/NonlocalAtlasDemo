@@ -1,6 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
-import { validIndex } from './kernel.js';
+import { matchesDigest, validIndex } from './kernel.js';
 import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
@@ -11,9 +11,11 @@ import './assets/article.css';
 async function start() {
     const response = await fetch( './data/public.json', { cache: 'no-cache' } );
     if ( !response.ok ) throw new Error( 'Cannot load the atlas data.' );
-    const data = await response.json();
+    const bytes = await response.arrayBuffer();
+    const data = JSON.parse( new TextDecoder().decode( bytes ) );
+    const stamp = document.querySelector( 'meta[name="atlas-sha256"]' )?.content;
     const isLibrary = new URLSearchParams( location.search ).has( 'lean' );
-    if ( !validIndex( data ) ) {
+    if ( !validIndex( data ) || !( await matchesDigest( bytes, stamp ) ) ) {
         if ( isLibrary ) {
             createApp( ViewUnavailable, {
                 name: 'Lean library',

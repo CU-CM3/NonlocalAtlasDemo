@@ -11,11 +11,13 @@ import {
     relationTypes,
 } from '../paper-relations.js';
 
-export function paperHref( id, claimId, section ) {
+export function paperHref( id, claimId, section, proof ) {
     const path = '#paper/' + encodeURIComponent( id );
     if ( !claimId ) return path;
     const claim = path + '/' + encodeURIComponent( claimId );
-    return section ? claim + '?section=' + encodeURIComponent( section ) : claim;
+    if ( !section ) return claim;
+    const target = claim + '?section=' + encodeURIComponent( section );
+    return proof ? target + '&proof=' + encodeURIComponent( proof ) : target;
 }
 
 export function readerHref( id ) {

@@ -40,7 +40,7 @@ const totalsSource = safeExternalUrl( bibliography.url );
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M9 12h6m-6 4h4" />
                 </svg>
-                Open selected version
+                Open paper edition
                 <span aria-hidden="true">↗</span>
             </a>
         </section>

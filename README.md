@@ -4,11 +4,21 @@ Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and re
 
 ## Lean proof steps
 
-The [five core modules](lean/README.md) contain checked lemmas for 23 theorem records. On a core paper page, choose a theorem under **Lean 4 · Partial proofs**. The result matrix and Galaxy also show the lemma, its remaining assumptions and the complete source file. A checked step leaves the source verdict, corrections and confidence color unchanged. The [external library examples](lean/extended/README.md) are uncompiled drafts.
+The [NonlocalKernel snapshot](kernel/README.md) contains a reusable Lean library and separate paper applications. Build or start the site as described below. Choose **Lean library**, or append `?lean=` to the local site address. Use **With Lean evidence** in [the results view](#browse-and-search) to restrict a search to exact result versions with a linked declaration. The searchable library also lists unverified versions.
 
-The separate [N5 counterexample](lean/N5.md) tests the arrangement-independent bound in Theorem 2.1. Open `#paper/N5/N5-T2.1%401?section=theory` and choose **Theorem 2.1** to view the construction. Lean checks a particular family of nodes. Independent review of how this example fits the paper's hypotheses remains open. Use the neighboring square T2 to compare the supported weight formula under the full row rank assumption.
+- Open `?lean=S02-lemma-1%401&declaration=Applications.S02.uniformSpectralError` to compare the Lean type with the paper statement and hypotheses. The paper link preserves the selected declaration. Use **Open cited edition** for the source of this result. The publication record can refer to another edition.
+- Open `?lean=N5-T2.1%401` to inspect a [counterexample](lean/N5.md). The construction tests an arrangement-independent bound. Its fit to the paper's hypotheses still needs independent review.
+- A proof step, related model, worked example and counterexample have different meanings. The link covers the displayed Lean type. It leaves the source verdict, corrections, and confidence color unchanged. A result without a link has no kernel verification here.
+- Select **Kernel** to browse reusable theorems, their dependencies and the results that use them. Download the source archive for a standalone Lake project.
 
-The build matches each source hash and declaration to [the audit](lean/audit.json) and a public claim version. Run `node --test lean/test.mjs lean/confidence.test.mjs` after building. The site build requires no Lean installation.
+The site build checks the pinned [receipt](kernel/audit.json), [version bindings](kernel/targets.json), source hashes and archive without invoking Lean. The browser checks the public data against the digest in this build's HTML before showing Lean links. Use localhost or HTTPS for Web Crypto. After the site build, run the checks below from the repository root. The final command requires Lean and rebuilds the proofs.
+
+```sh
+node --test "tests/*.test.mjs" kernel/tests/audit.test.mjs lean/test.mjs lean/confidence.test.mjs
+node kernel/scripts/audit.mjs --atlas dist/data/public.json
+```
+
+The [older five-paper snapshot](lean/README.md) contains 23 theorem records and has its own [audit](lean/audit.json). Its [external library examples](lean/extended/README.md) are uncompiled drafts. Keep those files for comparison. Follow the [current build instructions](kernel/README.md) for new work.
 
 ## Development Tracker
 

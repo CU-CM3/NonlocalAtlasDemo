@@ -47,7 +47,8 @@ async function loadAtlas() {
         }
         files.set( experimentFile, bytes );
     }
-    return { files, metadata: { TITLE: atlas.title, DESCRIPTION: atlas.scope.topic } };
+    const SHA256 = createHash( 'sha256' ).update( files.get( 'data/public.json' ) ).digest( 'hex' );
+    return { files, metadata: { TITLE: atlas.title, DESCRIPTION: atlas.scope.topic, SHA256 } };
 }
 
 function atlasData() {
@@ -58,7 +59,7 @@ function atlasData() {
             site = await loadAtlas();
         },
         transformIndexHtml( html ) {
-            return html.replace( /__ATLAS_(TITLE|DESCRIPTION)__/g, ( _, key ) =>
+            return html.replace( /__ATLAS_(TITLE|DESCRIPTION|SHA256)__/g, ( _, key ) =>
                 escapeHtml( site.metadata[ key ] ),
             );
         },
@@ -83,7 +84,8 @@ function atlasData() {
                 !file.startsWith( src + '/data/' ) &&
                 !file.startsWith( lean + '/' ) &&
                 !file.startsWith( kernel + '/' )
-            ) return;
+            )
+                return;
             site = await loadAtlas();
             server.ws.send( { type: 'full-reload' } );
             return [];

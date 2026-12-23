@@ -97,7 +97,12 @@ async function* listFiles( directory, relative = '' ) {
 
 export async function checkOutput( directory = dist ) {
     const expected = new Set( outputFiles );
-    const atlas = JSON.parse( await readFile( path.join( directory, 'data/public.json' ), 'utf8' ) );
+    const body = await readFile( path.join( directory, 'data/public.json' ) );
+    const atlas = JSON.parse( body.toString( 'utf8' ) );
+    const mark = createHash( 'sha256' ).update( body ).digest( 'hex' );
+    const html = await readFile( path.join( directory, 'index.html' ), 'utf8' );
+    if ( !html.includes( 'name="atlas-sha256" content="' + mark + '"' ) )
+        throw new Error( 'The HTML and the public index are from different builds' );
     if ( !atlas.evidence.some( ( evidence ) => evidence.url === './' + experimentFile ) )
         expected.delete( experimentFile );
     // A bare file protocol in a library is harmless. Match file URLs with a path or host.
