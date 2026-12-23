@@ -10,14 +10,37 @@ import {
     indexCatalog,
     kernelHref,
     proofRecord,
+    resultDeclaration,
     validIndex,
     visibleExcerpt,
 } from '../src/kernel.js';
+import { itemInspector, mapResultIndex } from '../src/item-inspector.js';
 import { createPageIndex, paperHref } from '../src/router/index.js';
-import { indexResults, findResults, exportResults } from '../src/result-search.js';
+import { indexResults, findResults, resultHref, exportResults } from '../src/result-search.js';
 import { readSearchLocation, searchHref } from '../src/search-location.js';
 import { packetPrompt, researchPacket } from '../src/research-packet.js';
 import { previewPacket } from '../src/packet-import.js';
+test( 'The research inspector and the paper share versioned rows and confidence', () => {
+    const { items } = createPageIndex( atlas );
+    const results = mapResultIndex( atlas );
+    const papers = new Map( atlas.papers.map( ( p ) => [ p.id, p ] ) );
+    const inspect = ( selected ) =>
+        itemInspector( { data: atlas, items, papers, selected, results, tab: 'evidence' } );
+    const h5 = inspect( 'H5' );
+    assert.equal( h5.rows.length, atlas.claims.filter( ( c ) => c.paperId === 'H5' ).length );
+    for ( const [ key, kind ] of [
+        [ 'F7-result-3@1', 'full' ],
+        [ 'H5-t3-2@1', 'step' ],
+        [ 'H5-t4-1@1', 'model' ],
+    ] ) {
+        const inspector = inspect( key );
+        assert.equal( inspector.rows.length, 1 );
+        assert.equal( inspector.rows[ 0 ].claim.id, key );
+        assert.equal( inspector.rows[ 0 ].lean.kind, kind );
+        assert.doesNotMatch( inspector.content, /No evidence recorded/ );
+        assert.doesNotMatch( inspector.heading, /Unreviewed/ );
+    }
+} );
 
 const read = ( path ) => JSON.parse( readFileSync( new URL( '../dist/data/' + path, import.meta.url ) ) );
 const atlas = read( 'public.json' );
@@ -63,7 +86,17 @@ test( 'A full proof has a matching evidence record for one checked source and ed
     const original = proofs.find( ( e ) => e.claimId === 'F7-result-3@1' );
     assert( original );
     const rest = atlas.evidence.filter( ( e ) => e !== original );
+    assert(
+        !validIndex( {
+            ...atlas,
+            evidence: [
+                ...atlas.evidence,
+                { ...original, id: 'other-proof', claimId: 'F7-result-4@1' },
+            ],
+        } ),
+    );
     for ( const fields of [
+        { id: 'external-record-7' },
         { fidelity: 'pending' },
         { noSorry: false },
         { claimId: 'F7-result-3@2' },
@@ -121,6 +154,18 @@ test( 'A precise Lean name wins over case-insensitive and prefix matches', () =>
         assert.equal( ranked[ 0 ].id, name );
         assert.deepEqual( new Set( ranked ), new Set( found ) );
     }
+} );
+
+test( 'Search, matrix and paper use a single declaration from this version', () => {
+    const row = indexResults( atlas, createPageIndex( atlas ) ).find(
+        ( entry ) => entry.claim.id === 'H5-t3-2@1',
+    );
+    const found = resultDeclaration( row, 'age_preserves_one_iff' );
+    assert.equal( found, 'Applications.H5RoundTwo.age_preserves_one_iff' );
+    assert.equal( resultDeclaration( row, 'age_' ), '' );
+    assert.equal( resultDeclaration( row, 'H5' ), '' );
+    assert.equal( resultHref( row, found ), paperHref( 'H5', row.claim.id, 'theory', found ) );
+    assert.equal( resultHref( row, 'Applications.S02.uniformSpectralError' ), resultHref( row ) );
 } );
 
 test( 'The paper address can preserve the active declaration and section', () => {

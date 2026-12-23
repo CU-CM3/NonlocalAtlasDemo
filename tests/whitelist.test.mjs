@@ -7,6 +7,7 @@ import { contributions } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
 import { markDescription, markCounts, resultMarks } from '../src/verification.js';
+import { interiorRunScope } from '../src/experiment.js';
 
 const raw = await readData();
 const archived = reviewData( raw );
@@ -111,6 +112,18 @@ test( 'The numerical badge requires independent evidence tied to exactly this ex
     const check = { ...demo.evidence.find( ( e ) => e.kind === 'numerical' ), claimId: other.claim.id };
     const marks = ( fields ) => resultMarks( { ...other, evidence: [ { ...check, ...fields } ] } );
     assert( marks( {} ).includes( 'some' ) );
+    const withPartial = { ...site, evidence: [ check ] };
+    const reading = contributions( withPartial, other.claim.paperId ).numerical.find(
+        ( r ) => r.claim.id === check.claimId,
+    );
+    for ( const m of [ 4, 8, 16, 32 ] ) {
+        const exported = interiorRunScope( m );
+        assert.equal( exported.claimId, demo.claim.id );
+        assert.equal( exported.usesRecordedParameters, m === 8 );
+        assert.equal( exported.recordedPointsPerSide, 8 );
+    }
+    assert( resultMarks( reading ).includes( 'some' ) );
+    assert.notEqual( reading.status, 'reproducible' );
     assert( !marks( { status: 'failed' } ).includes( 'some' ) );
     assert( !marks( { artifactSha256: '' } ).includes( 'some' ) );
     assert( !resultMarks( { ...demo, section: 'theory' } ).includes( 'run' ) );

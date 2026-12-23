@@ -62,6 +62,12 @@ defineExpose( { remember } );
 onActivated( () => {
     if ( page.kind === 'reader' ) return;
     const heading = root.value.querySelector( 'h1' );
+    const invalidLink = root.value.querySelector( '.lean-address[role="alert"]' );
+    if ( !position && invalidLink ) {
+        invalidLink.focus( { preventScroll: true } );
+        invalidLink.scrollIntoView( { block: 'center' } );
+        return;
+    }
     const brief = root.value.querySelector( '.research-tools[open] > summary' );
     if ( !position && brief ) {
         brief.focus( { preventScroll: true } );

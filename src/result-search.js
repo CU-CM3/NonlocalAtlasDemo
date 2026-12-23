@@ -206,8 +206,14 @@ export function matchSnippet( value, words ) {
     return parts;
 }
 
-export function resultHref( { claim, section } ) {
-    return paperHref( claim.paperId, claim.id, claim.claimKind === 'mixed' ? section : undefined );
+export function resultHref( { claim, section, lean }, declaration ) {
+    const proof = lean?.declarations?.some( ( item ) => item.name === declaration ) ? declaration : '';
+    return paperHref(
+        claim.paperId,
+        claim.id,
+        proof || claim.claimKind === 'mixed' ? section : undefined,
+        proof,
+    );
 }
 
 export function countResultsByPaper( matches ) {

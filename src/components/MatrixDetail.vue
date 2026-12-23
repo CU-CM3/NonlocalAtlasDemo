@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, provide } from 'vue';
 import { confidenceReason, confidenceLabels } from '../contributions.js';
 import {
     comparisonHref,
@@ -20,7 +20,8 @@ import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
 import { marks, numericalMark } from '../verification.js';
 
-const { row, catalog, visible, first } = defineProps( {
+const { row, catalog, visible, first, requested } = defineProps( {
+    requested: String,
     row: Object,
     catalog: Map,
     visible: Map,
@@ -31,6 +32,8 @@ const { row, catalog, visible, first } = defineProps( {
 } );
 const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal' ] );
 const { paper, claim, code, section, status } = row;
+const declaration = ref( requested || '' );
+provide( 'matrixDeclaration', declaration );
 const area = paperGroupName( paper );
 const assessments = row.reviews.filter( ( review ) => review.purpose === 'correctness' );
 const assessment = assessments.some(
@@ -83,7 +86,11 @@ for ( const { key, links } of row.related || [] ) {
             {{ confidenceReason( row ) }}
         </p>
         <div class="matrix-actions">
-            <a :href="resultHref( row )" class="read-result" @click="emit( 'open', $event )">
+            <a
+                :href="resultHref( row, declaration )"
+                class="read-result"
+                @click="emit( 'open', $event )"
+            >
                 Read result
             </a>
             <a

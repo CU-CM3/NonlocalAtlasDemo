@@ -81,7 +81,7 @@ export function claimQuery( query, papers ) {
 
 // A claim may have more than one checked declaration. Only an unambiguous
 // name match can override the default when searching the claim list.
-export function matchDeclaration( proof, query = '' ) {
+export function matchDeclaration( proof, query = '', fallback = true ) {
     if ( !proof ) return '';
     const names = proof.names;
     const full = query
@@ -95,7 +95,15 @@ export function matchDeclaration( proof, query = '' ) {
         const partial = names.filter( ( name ) => name.toLowerCase().includes( token ) );
         if ( partial.length === 1 ) return partial[ 0 ];
     }
-    return names[ 0 ];
+    return fallback ? names[ 0 ] : '';
+}
+
+// Preserve a precise search match when opening the paper or the result matrix.
+// Ordinary topic searches retain the reader's previous choice of declaration.
+export function resultDeclaration( row, query ) {
+    const names = row?.lean?.declarations?.map( ( item ) => item.name );
+    if ( !names?.length || !query?.trim() ) return '';
+    return matchDeclaration( { names }, query, false );
 }
 
 // Lean names are case sensitive even when the free-text filter is not.
@@ -156,7 +164,7 @@ export function validIndex( data ) {
     const claims = new Map( data.claims.map( ( claim ) => [ claim.id, claim.paperId ] ) );
     const full = new Map();
     for ( const e of data.evidence || [] ) {
-        if ( e.kind !== 'formal' || e.status !== 'passed' || !e.id?.startsWith( 'proof-' ) ) continue;
+        if ( e.kind !== 'formal' || e.status !== 'passed' ) continue;
         if (
             e.fidelity !== 'checked' ||
             e.noSorry !== true ||

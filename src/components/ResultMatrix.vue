@@ -9,8 +9,10 @@ import { resultKey } from '../search-location.js';
 import MatrixDetail from './MatrixDetail.vue';
 import VerificationKey from './VerificationKey.vue';
 import { markDescription, resultMarks } from '../verification.js';
+import { resultDeclaration } from '../kernel.js';
 
-const { rows, matches, index, focus, first } = defineProps( {
+const { rows, matches, index, focus, first, query } = defineProps( {
+    query: String,
     rows: Array,
     matches: Array,
     index: Object,
@@ -44,7 +46,9 @@ const linkedCount = computed( () => matches.filter( ( row ) => row.related?.leng
 const pairCount = computed( () => resultPairs( matches ).length );
 const paths = computed( () => active.value && pathFrom( readingGraph( rows ), active.value ) );
 const pathEntry = computed( () => focus && paths.value );
+const requested = computed( () => resultDeclaration( active.value, query ) );
 const detail = computed( () => ( {
+    requested: requested.value,
     row: active.value,
     first,
     catalog,
@@ -282,7 +286,7 @@ defineExpose( { reveal, inspect, pathEntry } );
                         </div>
                         <MatrixDetail
                             v-if="compact && active?.paper.id === line.paper.id"
-                            :key="resultKey( active )"
+                            :key="resultKey( active ) + requested"
                             v-bind="detail"
                             inline
                             v-on="actions"
@@ -292,7 +296,7 @@ defineExpose( { reveal, inspect, pathEntry } );
             </div>
             <MatrixDetail
                 v-if="!compact && active"
-                :key="resultKey( active )"
+                :key="resultKey( active ) + requested"
                 v-bind="detail"
                 v-on="actions"
             />

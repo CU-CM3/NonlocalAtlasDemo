@@ -23,18 +23,27 @@ const resumeName =
     savedPanel?.origin === 'inline:' + claim.id
         ? savedPanel.state?.name
         : '';
-const selected = ref( [ request, resumeName ].find( ( name ) => proof.value?.names.includes( name ) ) || '' );
+const matrixDeclaration = inject( 'matrixDeclaration', null );
+const memory = inject( 'leanReading' );
+const selected = ref(
+    [ request, matrixDeclaration?.value, resumeName, memory.get( 'inline:' + claim.id )?.name ].find(
+        ( name ) => proof.value?.names.includes( name ),
+    ) || '',
+);
+if ( matrixDeclaration ) matrixDeclaration.value = selected.value;
 // A result selection is already the reader's request to see its code.
 const expanded = ref( true );
 
 function choose( name ) {
     if ( !proof.value.names.includes( name ) ) return;
     selected.value = name;
+    if ( matrixDeclaration ) matrixDeclaration.value = name;
     bookmark?.( { id: claim.id, section }, name );
 }
 const panel = ref( null );
 function bookmarkOpenProof() {
     if ( !proof.value ) return;
+    panel.value?.showRoot();
     const names = proof.value.names;
     choose( names.includes( selected.value ) ? selected.value : names[ 0 ] );
 }
@@ -56,7 +65,6 @@ async function toggleProof( event ) {
 }
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
-const memory = inject( 'leanReading' );
 const saved = memory.get( claim.id ) || { whole: false, positions: new Map() };
 const whole = ref( saved.whole );
 const viewer = ref( null );
@@ -317,7 +325,10 @@ function download() {
 .paper-galaxy .no-lean {
     color: var(--star-ink, #e5f3ff);
 }
-.paper-galaxy .cited-edition a,
+.paper-galaxy .lean-step.release-step .cited-edition {
+    color: var(--star-ink, #e5f3ff);
+}
+.paper-galaxy .lean-step.release-step .cited-edition a,
 .paper-galaxy .no-lean a {
     color: var(--star-accent, #a3e9ff);
 }

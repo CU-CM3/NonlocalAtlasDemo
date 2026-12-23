@@ -1,4 +1,4 @@
-import { experimentRows, pointCounts } from '../experiment.js';
+import { experimentRows, interiorRunScope, pointCounts } from '../experiment.js';
 import { isInteriorExperiment } from '../reading.js';
 
 export function hasInteriorExperiment( site ) {
@@ -17,7 +17,7 @@ export function runInterior( site, m ) {
     const { claim } = site;
     return {
         experiment: 'Constant-kernel midpoint test at one interior point',
-        origin: 'Browser calculation',
+        ...interiorRunScope( m ),
         paperId: claim.paperId,
         claimId: claim.id,
         version: claim.version,

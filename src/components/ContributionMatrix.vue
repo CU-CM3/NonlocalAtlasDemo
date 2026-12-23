@@ -59,7 +59,7 @@ const panel = ref( null );
 const step = ref( null );
 let settings = {};
 
-async function toggle( item ) {
+async function toggle( item, event ) {
     selected.value = selected.value === item ? null : item;
     preview.value = null;
     emit( 'select', selected.value ? { section, id: item.claim.id } : null );
@@ -67,6 +67,8 @@ async function toggle( item ) {
     await nextTick();
     const node = panel.value;
     if ( !node || selected.value !== item ) return;
+    if ( event?.detail === 0 )
+        node.querySelector( '.selected-heading' )?.focus( { preventScroll: true } );
     const top = node.getBoundingClientRect().top;
     if ( top > Math.min( window.innerHeight * 0.3, 265 ) || top < 65 )
         node.scrollIntoView( { block: 'start' } );
@@ -183,7 +185,7 @@ function mountDemo( element ) {
                         @pointerenter="$event.pointerType !== 'touch' && ( preview = item )"
                         @focus="preview = item"
                         @blur="preview = null"
-                        @click="toggle( item )"
+                        @click="toggle( item, $event )"
                     >
                         {{ item.code }}
                         <span v-if="resultMarks( item ).length" class="tile-marks" aria-hidden="true">
@@ -204,7 +206,7 @@ function mountDemo( element ) {
                     :data-status="current.status"
                     :aria-expanded="selected === current"
                     :aria-controls="panelId"
-                    @click="toggle( current )"
+                    @click="toggle( current, $event )"
                 >
                     <span>
                         <small>
@@ -225,7 +227,7 @@ function mountDemo( element ) {
             </div>
             <div :id="panelId" ref="panel" class="result-detail" :hidden="!selected">
                 <template v-if="selected" :key="selected.claim.id">
-                    <p class="selected-heading">
+                    <p tabindex="-1" class="selected-heading">
                         <span>
                             {{ selected.code }} · {{ selected.claim.number }} ·
                             {{ selected.claim.id }}
@@ -259,6 +261,13 @@ function mountDemo( element ) {
                         </span>
                         {{ marks[ numericalMark( selected ) ].hint }}
                     </p>
+                    <LeanStep
+                        v-if="!selected.lean?.kind"
+                        ref="step"
+                        :key="'gap-' + selected.claim.id"
+                        :claim="selected.claim"
+                        :section="section"
+                    />
                     <details
                         class="paper-statement"
                         :open="
@@ -269,6 +278,7 @@ function mountDemo( element ) {
                         <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
                     <LeanStep
+                        v-if="selected.lean?.kind"
                         ref="step"
                         :key="selected.claim.id"
                         :claim="selected.claim"

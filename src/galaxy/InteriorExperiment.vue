@@ -41,6 +41,7 @@ function download() {
                 </select>
             </label>
         </div>
+        <p class="subtle" role="status">{{ run.scopeNote }}</p>
         <p v-html="instructions"></p>
         <div class="chart-heading">
             <strong>Absolute error</strong>
@@ -124,8 +125,8 @@ function download() {
             <p>{{ run.locator }} {{ run.scope }}</p>
         </details>
         <p class="subtle">
-            The Atlas records eight points per side. Your calculations run in this browser. They
-            leave the recorded checks unchanged.
+            Your calculations run in this browser. Changing the grid leaves the recorded check
+            unchanged.
         </p>
         <button type="button" class="action secondary" @click="download">
             <MapIcon name="download" />

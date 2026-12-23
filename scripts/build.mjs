@@ -42,6 +42,7 @@ export const outputFiles = [
     'assets/three.js',
     'assets/space-navigation.js',
     'assets/ResearchMap.js',
+    'assets/ResearchMap.css',
     'assets/ResearchPacket.js',
     'assets/ResearchPacket.css',
     'assets/ResultMatrix.js',

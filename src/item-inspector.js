@@ -1,4 +1,5 @@
 import { edgeLabels } from './graph-adapter.js';
+import { contributions, confidenceLabels } from './contributions.js';
 import { paperText } from './paper-relations.js';
 import {
     rich,
@@ -136,11 +137,31 @@ function edgeInspector( { data, items, papers, edge, tab } ) {
     return { heading, content: linked + details };
 }
 
-function itemHeading( item, paper ) {
+export function mapResultIndex( data ) {
+    const byClaim = new Map();
+    for ( const paper of data.papers ) {
+        const { theory, numerical } = contributions( data, paper.id );
+        for ( const row of [ ...theory, ...numerical ] ) {
+            const id = row.claim.id;
+            if ( !byClaim.has( id ) ) byClaim.set( id, [] );
+            byClaim.get( id ).push( row );
+        }
+    }
+    return byClaim;
+}
+
+export function mapVerdict( item, results ) {
+    const rows = results?.get( item.id );
+    if ( !rows?.length ) return verdictLabels[ item.verdict ];
+    if ( rows.length === 1 ) return confidenceLabels[ rows[ 0 ].status ];
+    return rows.map( ( r ) => r.code + ' · ' + confidenceLabels[ r.status ] ).join( ' / ' );
+}
+
+function itemHeading( item, paper, results ) {
     const lastNames = paper.authors.map( ( name ) => name.split( ' ' ).pop() ).join( ' · ' );
     const badge = {
         task: 'Task',
-        claim: verdictLabels[ item.verdict ],
+        claim: mapVerdict( item, results ),
         paper: paper.status === 'selected' ? 'Selected paper' : 'Candidate paper',
     }[ item.kind ];
     return `<div class="reader-heading">
@@ -258,7 +279,7 @@ function evidenceForItem( data, item, paper, claims ) {
         )
         .join( '' );
     return [
-        section( 'Evidence records', cards || '<p>No evidence recorded for these claims.</p>' ),
+        cards ? section( 'Evidence records', cards ) : '',
         section( 'Next steps', actions( data.tasks.filter( ( task ) => task.paperId === paper.id ) ) ),
         section(
             'Reproducing the evidence',
@@ -267,7 +288,7 @@ function evidenceForItem( data, item, paper, claims ) {
     ].join( '' );
 }
 
-export function itemInspector( { data, items, papers, selected, edgeId, tab } ) {
+export function itemInspector( { data, items, papers, selected, edgeId, tab, results } ) {
     const edge = data.edges.find( ( record ) => record.id === edgeId );
     if ( edge ) return edgeInspector( { data, items, papers, edge, tab } );
     const item = items.get( selected );
@@ -289,5 +310,11 @@ export function itemInspector( { data, items, papers, selected, edgeId, tab } ) 
     } else {
         content = evidenceForItem( data, item, paper, claims );
     }
-    return { heading: itemHeading( item, paper ), content };
+    const checked = results || mapResultIndex( data );
+    const relevant = item.kind === 'claim' ? [ item ] : claims;
+    const rows =
+        tab === 'evidence' && item.kind !== 'task'
+            ? relevant.flatMap( ( c ) => checked.get( c.id ) || [] )
+            : [];
+    return { heading: itemHeading( item, paper, checked ), content, rows };
 }

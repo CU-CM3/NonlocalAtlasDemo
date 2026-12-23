@@ -40,9 +40,28 @@ export function experimentRows( points = 8, corrected = true ) {
     return rows;
 }
 
+export function interiorRunScope( m ) {
+    return {
+        claimId: 'N3-interior-demo@1',
+        origin: 'Browser calculation',
+        recordedPointsPerSide: 8,
+        usesRecordedParameters: m === 8,
+        scopeNote:
+            m === 8
+                ? 'Recorded grid · 8 points per side'
+                : 'Exploratory grid · The recorded run uses 8 points per side.',
+    };
+}
+
 function downloadResults( document, m, corrected, rows ) {
     const data = JSON.stringify(
-        { model: 'Constant-kernel interior midpoint test', m, corrected, rows },
+        {
+            ...interiorRunScope( m ),
+            model: 'Constant-kernel interior midpoint test',
+            m,
+            corrected,
+            rows,
+        },
         null,
         2,
     );
@@ -76,6 +95,7 @@ export function mountExperiment( host, initial = {}, onChange = () => {}, prefix
                 ${pointCounts.map( ( n ) => `<option>${n}</option>` ).join( '' )}
             </select>
         </label>
+        <p class="exp-scope" role="status"></p>
         <div class="exp-table">
             <table>
                 <caption class="sr-only">Interior operator error by interaction radius</caption>
@@ -100,6 +120,7 @@ export function mountExperiment( host, initial = {}, onChange = () => {}, prefix
         const m = Number( points.value );
         const corrected = method.value === 'corrected';
         rows = experimentRows( m, corrected );
+        host.querySelector( '.exp-scope' ).textContent = interiorRunScope( m ).scopeNote;
         const newRows = rows.map( ( { delta, error, rate } ) => {
             const row = host.ownerDocument.createElement( 'tr' );
             for ( const value of [

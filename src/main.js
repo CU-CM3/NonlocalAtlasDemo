@@ -12,14 +12,24 @@ async function start() {
     const response = await fetch( './data/public.json', { cache: 'no-cache' } );
     if ( !response.ok ) throw new Error( 'Cannot load the atlas data.' );
     const bytes = await response.arrayBuffer();
-    const data = JSON.parse( new TextDecoder().decode( bytes ) );
     const stamp = document.querySelector( 'meta[name="atlas-sha256"]' )?.content;
     const isLibrary = new URLSearchParams( location.search ).has( 'lean' );
-    if ( !validIndex( data ) || !( await matchesDigest( bytes, stamp ) ) ) {
+    const canCheck = Boolean( globalThis.crypto?.subtle );
+    if ( canCheck && !( await matchesDigest( bytes, stamp ) ) ) {
+        createApp( ViewUnavailable, {
+            name: 'atlas',
+            help: 'The page and the result data do not match. Reload to get one consistent release.',
+        } ).mount( '#app' );
+        return;
+    }
+    const data = JSON.parse( new TextDecoder().decode( bytes ) );
+    if ( !canCheck || !validIndex( data ) ) {
         if ( isLibrary ) {
             createApp( ViewUnavailable, {
                 name: 'Lean library',
-                help: 'The Lean index is missing or belongs to another release. Reload this page.',
+                help: canCheck
+                    ? 'The Lean index is missing or belongs to another release. Reload this page.'
+                    : 'Open the atlas over HTTPS to check the source files.',
                 home: true,
             } ).mount( '#app' );
             return;
@@ -27,7 +37,7 @@ async function start() {
         data.kernel = null;
         data.leanModules = {};
         data.evidence = ( data.evidence || [] ).filter(
-            ( item ) => !( item.kind === 'formal' && item.id?.startsWith( 'proof-' ) ),
+            ( item ) => item.kind !== 'formal' && item.kind !== 'numerical',
         );
     }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;

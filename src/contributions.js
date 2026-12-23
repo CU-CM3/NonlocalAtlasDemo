@@ -1,6 +1,7 @@
 import { claimSection, orderedClaims, readingReviews } from './reading.js';
 import { proofRecord } from './kernel.js';
 import { resultNumber } from './result-numbers.js';
+import { numericalMark } from './verification.js';
 
 export const confidenceLabels = {
     unchecked: 'Unchecked',
@@ -47,7 +48,8 @@ export function confidenceReason( { status, reviews, evidence } ) {
     return confidenceExplanations[ status ];
 }
 
-function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
+function confidence( item, numerical, formalSystem ) {
+    const { claim, reviews, evidence } = item;
     // A mixed record's verdict applies to its statement. Only experiments rate its numerical part.
     const verdict = numerical && claim.claimKind === 'mixed' ? null : claim.verdict;
     const checks = reviews.filter( ( r ) => r.method !== ( numerical ? 'formalization' : 'experiment' ) );
@@ -59,7 +61,7 @@ function confidence( { claim, reviews, evidence }, numerical, formalSystem ) {
         ( numerical && evidence.some( ( e ) => e.kind === 'numerical' && e.status === 'failed' ) )
     )
         return 'concern';
-    if ( numerical && passed( 'numerical' ) ) return 'reproducible';
+    if ( numerical && numericalMark( item ) === 'run' ) return 'reproducible';
     if ( !numerical && formalSystem === 'Lean' && passed( 'formal' ) ) return 'lean';
     if ( checks.some( ( review ) => review.correction ) ) {
         const unresolved = checks.some(

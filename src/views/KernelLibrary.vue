@@ -49,7 +49,7 @@ const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format
     kernel.archiveBytes / 1e6,
 );
 const tabs = [
-    { id: 'proofs', label: 'Proofs', count: counts.targets },
+    { id: 'proofs', label: 'Linked results', count: counts.targets },
     { id: 'library', label: 'Kernel', count: counts.kernelTheorems },
     { id: 'pending', label: 'Unverified', count: data.claims.length - counts.targets },
 ];
@@ -382,7 +382,7 @@ onBeforeUnmount( () => {
                         <dd>{{ counts.kernelTheorems }}</dd>
                     </div>
                     <div>
-                        <dt>Linked proofs</dt>
+                        <dt>Linked declarations</dt>
                         <dd>{{ counts.mappedTheorems }}</dd>
                     </div>
                     <div>
@@ -398,7 +398,7 @@ onBeforeUnmount( () => {
                 <summary>Coverage and build instructions</summary>
                 <p>
                     {{ kernel.scopes.full }} complete result versions and
-                    {{ kernel.scopes.step }} partial proofs are linked across
+                    {{ kernel.scopes.step }} versions with a proof step are linked across
                     {{ steps.size }} papers. The other {{ counts.papers - steps.size }} linked
                     papers have related models or examples only.
                 </p>
@@ -440,7 +440,7 @@ onBeforeUnmount( () => {
             </div>
             <p v-else-if="!catalog" class="notice" role="status">Checking Lean sources…</p>
             <div v-else class="columns">
-                <section class="index" aria-label="Find Lean proofs">
+                <section class="index" aria-label="Find Lean declarations">
                     <div class="filter-panel">
                         <div class="views" role="group" aria-label="Browse">
                             <button
@@ -662,7 +662,7 @@ onBeforeUnmount( () => {
                             @click.left.exact.prevent="jump( otherTab.id )"
                         >
                             Open {{ otherTab.id }} in
-                            {{ otherTab.proof ? 'Proofs' : 'Unverified' }} ↗
+                            {{ otherTab.proof ? 'Linked results' : 'Unverified' }} ↗
                         </a>
                         <p v-else>Try a different search or scope in this list.</p>
                         <button type="button" @click="switchTab( section )">Reset filters</button>

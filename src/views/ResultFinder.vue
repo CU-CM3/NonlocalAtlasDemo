@@ -1,8 +1,8 @@
 <script setup>
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
-import { kernelHref, matchDeclaration, targetProof } from '../kernel.js';
-import { marks } from '../verification.js';
+import { kernelHref, matchDeclaration, resultDeclaration, targetProof } from '../kernel.js';
+import { marks, numericalMark } from '../verification.js';
 import { packetKey } from '../packet-selection.js';
 import SaveResult from '../components/SaveResult.vue';
 import { confidenceExplanations, confidenceLabels } from '../contributions.js';
@@ -397,6 +397,7 @@ function open( event ) {
             :matches="matches"
             :index="index"
             :focus="matrix.focus"
+            :query="filters.query"
             :first="first"
             @vue:mounted="revealMatrix"
             @choose="matrix = { focus: $event }"
@@ -441,14 +442,28 @@ function open( event ) {
                 </div>
                 <div class="match-copy">
                     <h3>
-                        <a :href="resultHref( row )" @click="open" v-html="rich( row.claim.title )"></a>
+                        <a
+                            :href="resultHref( row, resultDeclaration( row, filters.query ) )"
+                            @click="open"
+                            v-html="rich( row.claim.title )"
+                        ></a>
                     </h3>
                     <p v-html="rich( row.claim.scope )"></p>
                 </div>
                 <div class="match-actions">
                     <a
+                        v-if="numericalMark( row )"
+                        class="check-tag"
+                        :data-check="numericalMark( row )"
+                        :href="resultHref( row )"
+                        @click="open"
+                    >
+                        {{ marks[ numericalMark( row ) ].label }}
+                    </a>
+                    <a
                         v-if="targetProof( data.kernel, row.claim.id )"
-                        class="lean-result"
+                        class="lean-result check-tag"
+                        :data-check="data.kernel.byClaim[ row.claim.id ].kind"
                         :href="
                             kernelHref(
                                 row.claim.id,

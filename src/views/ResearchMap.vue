@@ -5,10 +5,19 @@ import '../vendor/autoform/project-map-local.js';
 import { mapLayout, dependencyLayout, tieredLayout, edgeLabels } from '../graph-adapter.js';
 import { rich } from '../reading.js';
 import { importanceText, paperText, relationWidth } from '../paper-relations.js';
-import { edgeTitle, itemInspector, workflowLabels, verdictLabels } from '../item-inspector.js';
+import {
+    edgeTitle,
+    itemInspector,
+    workflowLabels,
+    mapResultIndex,
+    mapVerdict,
+} from '../item-inspector.js';
+import { resultMarks, marks } from '../verification.js';
+import LeanStep from '../components/LeanStep.vue';
 
 const { data, items } = defineProps( { data: Object, items: Map } );
 const papers = new Map( data.papers.map( ( paper ) => [ paper.id, paper ] ) );
+const results = mapResultIndex( data );
 const emit = defineEmits( [ 'open-paper', 'open-connection' ] );
 const byId = ( id ) => document.getElementById( id );
 const state = shallowReactive( {
@@ -43,6 +52,7 @@ const inspector = computed( () =>
         data,
         items,
         papers,
+        results,
         selected: state.selected,
         edgeId: state.edgeId,
         tab: state.tab,
@@ -90,7 +100,11 @@ const tree = computed( () => {
     for ( const paper of data.papers ) {
         if ( state.tier !== 'all' && paper.tier !== state.tier ) continue;
         if ( state.cluster !== 'all' && paper.cluster !== state.cluster ) continue;
-        const expanded = state.selected === paper.id || state.query || state.kind !== 'all';
+        const expanded =
+            state.selected === paper.id ||
+            items.get( state.selected )?.paperId === paper.id ||
+            state.query ||
+            state.kind !== 'all';
         const children = expanded
             ? [ ...items.values() ].filter( ( item ) => item.paperId === paper.id && matches( item ) )
             : [];
@@ -301,7 +315,7 @@ function mapNode( node ) {
             group,
             item.kind === 'task'
                 ? 'Task · ' + workflowLabels[ item.workflow ]
-                : verdictLabels[ item.verdict ],
+                : mapVerdict( item, results ),
             box.x + 13,
             box.y + 23,
             box.w - 26,
@@ -493,6 +507,18 @@ watch(
     ],
     renderMap,
     { flush: 'sync' },
+);
+watch(
+    () => [ state.selected, state.tab, state.edgeId ],
+    () => {
+        const panel = byId( 'detail-content' );
+        if ( !panel ) return;
+        const reader = panel.closest( '.reader' );
+        reader.scrollTop = 0;
+        if ( window.innerWidth <= 900 && state.tab === 'evidence' )
+            panel.scrollIntoView( { block: 'start' } );
+    },
+    { flush: 'post' },
 );
 onBeforeUnmount( () => {
     observer.disconnect();
@@ -697,10 +723,54 @@ onBeforeUnmount( () => {
             class="detail-content"
             role="tabpanel"
             :aria-labelledby="'tab-' + state.tab"
-            @click="inspectAction"
-            v-html="inspector.content"
             tabindex="0"
-        ></div>
+        >
+            <section v-if="inspector.rows?.length" class="map-results">
+                <template v-if="items.get( state.selected )?.kind === 'claim'">
+                    <h3>Evidence for {{ state.selected }}</h3>
+                    <LeanStep
+                        :key="state.selected"
+                        :claim="inspector.rows[ 0 ].claim"
+                        :section="inspector.rows[ 0 ].section"
+                    />
+                    <button
+                        class="map-read"
+                        type="button"
+                        @click="emit( 'open-paper', state.selected, null, $event.currentTarget )"
+                    >
+                        Read result in paper →
+                    </button>
+                </template>
+                <template v-else>
+                    <h3>Results and checks</h3>
+                    <button
+                        v-for="row in inspector.rows"
+                        :key="row.section + row.claim.id"
+                        class="map-result-link"
+                        type="button"
+                        :data-claim="row.claim.id"
+                        @click="select( row.claim.id )"
+                    >
+                        <strong>
+                            {{ row.code }} · {{ row.numbering.caption || row.claim.number }}
+                        </strong>
+                        <span v-html="rich( row.claim.title )"></span>
+                        <span v-if="!row.lean?.kind">
+                            {{ row.lean ? 'Lean · Not verified' : 'Lean index unavailable' }}
+                        </span>
+                        <span
+                            v-for="kind in resultMarks( row )"
+                            :key="kind"
+                            class="check-tag"
+                            :data-check="kind"
+                        >
+                            {{ marks[ kind ].label }}
+                        </span>
+                    </button>
+                </template>
+            </section>
+            <div @click="inspectAction" v-html="inspector.content"></div>
+        </div>
         <footer class="reader-footer">
             Built on ATLAS / Autoform layout · MIT
             <br />
@@ -715,3 +785,61 @@ onBeforeUnmount( () => {
         </footer>
     </aside>
 </template>
+
+<style scoped>
+.reader,
+.detail-content,
+.map-results {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.map-results {
+    margin-bottom: 1.1rem;
+}
+.map-result-link,
+.map-read {
+    color: #123e43;
+    border: 1px solid #c5d3d7;
+    background: #fcfdfd;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    font:
+        14px/1.45 system-ui,
+        sans-serif;
+    padding: 0.55rem 0.65rem;
+    border-radius: 5px;
+}
+.map-result-link {
+    display: grid;
+    width: 100%;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    justify-items: start;
+}
+.map-result-link:hover,
+.map-read:hover {
+    border-color: #276597;
+    background: #eef7fc;
+}
+.map-results :deep(.lean-step) {
+    padding: 10px;
+    min-width: 0;
+}
+.map-results :deep(.lean-code) {
+    max-height: min(52vh, 440px);
+}
+.map-results :deep(.source-header) {
+    flex-wrap: wrap;
+}
+@media (max-width: 1150px) {
+    .reader-tabs {
+        padding-inline: 8px;
+    }
+    .reader-tabs button {
+        white-space: normal;
+        line-height: 1.3;
+        font-size: 13px;
+    }
+}
+</style>
