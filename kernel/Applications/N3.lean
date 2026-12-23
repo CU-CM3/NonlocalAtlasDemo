@@ -5,6 +5,7 @@ public import NonlocalKernel.Convergence
 public import NonlocalKernel.Variational
 public import NonlocalKernel.BondForm
 public import NonlocalKernel.BondLimit
+public import NonlocalKernel.ReflectedLoad
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -94,6 +95,52 @@ theorem correctedLoad [InnerProductSpace ℝ H] {E : ℕ → Type*}
     fixed loads
 
 #print axioms correctedLoad
+
+section Reflections
+
+open ReflectedLoad Isotropic Set
+
+local notation "J" => Ioo (0 : ℝ) 1
+local notation "L" => Lp ℝ 2 (volume.restrict J)
+
+variable {k f : ℝ → ℝ} {δ : ℕ → ℝ}
+
+-- claim: N3-c3-6@1
+/-- Formula (15), p. 286 and Corollary 3.6, pp. 288–289. For a measurable
+L² representative, prove that both endpoint corrections preserve the
+mean and that the corrected loads converge strongly in L². A symmetric
+row bound follows from the normalized second moment, even without a
+finite first moment. This step concerns the loads before inversion. -/
+theorem reflectedLoads (p : Profile ℝ k) (m : Measurable f)
+    (i : MemLp f 2 (volume.restrict J)) (zero : (∫ x in J, f x) = 0)
+    (pos : ∀ n, 0 < δ n) (lim : Tendsto δ atTop (𝓝 0)) :
+    (∀ n, (∫ x in J, corrected k (δ n) f x) = 0) ∧
+    Tendsto (fun n => (ReflectedLoad.mem p (pos n) m i).toLp _) atTop (𝓝 (i.toLp f)) :=
+  ⟨fun n => (preserves p (pos n) m i).trans zero, strong p m i pos lim⟩
+
+#print axioms reflectedLoads
+
+-- claim: N3-c3-6@1
+/-- Corollary 3.6, pp. 288–289. Apply the abstract varying-space result
+to the actual corrected loads (15). The fixed-load limit, realization
+of the interval energy in the complete spaces, and a common Poincaré
+estimate for those embeddings remain hypotheses of this step. -/
+theorem reflectedSolutions (p : Profile ℝ k) (m : Measurable f)
+    (i : MemLp f 2 (volume.restrict J)) (pos : ∀ n, 0 < δ n) (lim : Tendsto δ atTop (𝓝 0))
+    {E : ℕ → Type*} [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℝ (E n)]
+    [∀ n, CompleteSpace (E n)] (j : ∀ n, E n →L[ℝ] L)
+    (B : ∀ n, E n →L[ℝ] E n →L[ℝ] ℝ) (hB : ∀ n, IsCoercive (B n))
+    {C : ℝ} (hC : 0 ≤ C)
+    (poincare : ∀ᶠ n in atTop, ∀ v, ‖j n v‖ ^ 2 ≤ C * B n v v)
+    (u₀ : L) (fixed : Tendsto (fun n => Variational.pivotSolution (j n) (B n) (hB n)
+      (i.toLp f)) atTop (𝓝 u₀)) :
+    Tendsto (fun n => Variational.pivotSolution (j n) (B n) (hB n)
+      ((ReflectedLoad.mem p (pos n) m i).toLp _)) atTop (𝓝 u₀) :=
+  correctedLoad j B hB hC poincare _ _ _ fixed (strong p m i pos lim)
+
+#print axioms reflectedSolutions
+
+end Reflections
 
 section Mixed
 

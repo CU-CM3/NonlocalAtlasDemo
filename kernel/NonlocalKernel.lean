@@ -4,6 +4,7 @@ public import NonlocalKernel.ACGrowth
 public import NonlocalKernel.Angular
 public import NonlocalKernel.AngularTransform
 public import NonlocalKernel.Balance
+public import NonlocalKernel.Barrier
 public import NonlocalKernel.BarrierStep
 public import NonlocalKernel.BondBoundary
 public import NonlocalKernel.BondCells
@@ -31,10 +32,13 @@ public import NonlocalKernel.CompactUpgrade
 public import NonlocalKernel.ComplementaryWeights
 public import NonlocalKernel.ConservativeStep
 public import NonlocalKernel.Consistency
+public import NonlocalKernel.Contact
 public import NonlocalKernel.Convergence
 public import NonlocalKernel.Convolution
 public import NonlocalKernel.Corrections
 public import NonlocalKernel.CubicSpline
+public import NonlocalKernel.Delay
+public import NonlocalKernel.DelayedFlow
 public import NonlocalKernel.Directional
 public import NonlocalKernel.DirichletSolve
 public import NonlocalKernel.DiscreteComparison
@@ -63,6 +67,7 @@ public import NonlocalKernel.GraphGradient
 public import NonlocalKernel.HalfLaplacian
 public import NonlocalKernel.HolderExtension
 public import NonlocalKernel.Horizon
+public import NonlocalKernel.ImplicitEnergy
 public import NonlocalKernel.ImplicitFlow
 public import NonlocalKernel.Increment
 public import NonlocalKernel.Interaction
@@ -74,6 +79,7 @@ public import NonlocalKernel.KernelPerturbation
 public import NonlocalKernel.L1Formula
 public import NonlocalKernel.LeastSquares
 public import NonlocalKernel.LevelDecay
+public import NonlocalKernel.LiftEstimate
 public import NonlocalKernel.Lifting
 public import NonlocalKernel.LinearEvolution
 public import NonlocalKernel.LocalFatou
@@ -92,6 +98,8 @@ public import NonlocalKernel.Oscillation
 public import NonlocalKernel.PairEnergy
 public import NonlocalKernel.Penalty
 public import NonlocalKernel.Periodic
+public import NonlocalKernel.PhaseChain
+public import NonlocalKernel.PhaseCost
 public import NonlocalKernel.PhaseLimit
 public import NonlocalKernel.PhaseStep
 public import NonlocalKernel.PowerTest
@@ -101,9 +109,13 @@ public import NonlocalKernel.Pucci
 public import NonlocalKernel.PucciComparison
 public import NonlocalKernel.Quadrature
 public import NonlocalKernel.RadialEnergy
+public import NonlocalKernel.RampEnergy
+public import NonlocalKernel.RampScales
 public import NonlocalKernel.RandomTime
+public import NonlocalKernel.ReflectedLoad
 public import NonlocalKernel.Regional
 public import NonlocalKernel.Resolvent
+public import NonlocalKernel.Schur
 public import NonlocalKernel.SecondOrder
 public import NonlocalKernel.SectorIntegral
 public import NonlocalKernel.Semigroup

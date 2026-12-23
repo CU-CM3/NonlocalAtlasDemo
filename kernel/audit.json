@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.1.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 3806,
+  "constants": 4104,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -107,6 +107,7 @@
     "Mathlib.Algebra.Order.Group.OrderIso",
     "Mathlib.Algebra.Order.Group.Unbundled.Abs",
     "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+    "Mathlib.Algebra.Order.Group.Unbundled.Int",
     "Mathlib.Algebra.Order.GroupWithZero.Basic",
     "Mathlib.Algebra.Order.GroupWithZero.Canonical",
     "Mathlib.Algebra.Order.GroupWithZero.Defs",
@@ -124,6 +125,7 @@
     "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
     "Mathlib.Algebra.Order.Ring.Abs",
     "Mathlib.Algebra.Order.Ring.Basic",
+    "Mathlib.Algebra.Order.Ring.Cast",
     "Mathlib.Algebra.Order.Ring.Defs",
     "Mathlib.Algebra.Order.Ring.Nat",
     "Mathlib.Algebra.Order.Ring.Star",
@@ -269,6 +271,7 @@
     "Mathlib.Analysis.Real.Pi.Bounds",
     "Mathlib.Analysis.Real.Sqrt",
     "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Log",
     "Mathlib.Analysis.SpecialFunctions.Exp",
     "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
     "Mathlib.Analysis.SpecialFunctions.Exponential",
@@ -282,6 +285,7 @@
     "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
     "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
     "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
     "Mathlib.Analysis.SpecialFunctions.Pow.Real",
     "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
     "Mathlib.Analysis.SpecialFunctions.Sqrt",
@@ -297,6 +301,7 @@
     "Mathlib.Basic.Complex.BigOperators",
     "Mathlib.Basic.Countable.Defs",
     "Mathlib.Basic.ENNReal.Basic",
+    "Mathlib.Basic.ENNReal.BigOperators",
     "Mathlib.Basic.ENNReal.Holder",
     "Mathlib.Basic.ENNReal.Operations",
     "Mathlib.Basic.ENNReal.Real",
@@ -328,6 +333,7 @@
     "Mathlib.Data.Finset.Empty",
     "Mathlib.Data.Finset.Erase",
     "Mathlib.Data.Finset.Filter",
+    "Mathlib.Data.Finset.Image",
     "Mathlib.Data.Finset.Insert",
     "Mathlib.Data.Finset.Lattice.Fold",
     "Mathlib.Data.Finset.Max",
@@ -343,11 +349,13 @@
     "Mathlib.Data.Int.Cast.Basic",
     "Mathlib.Data.Int.Cast.Defs",
     "Mathlib.Data.Int.Cast.Lemmas",
+    "Mathlib.Data.Int.Interval",
     "Mathlib.Data.Int.Order.Basic",
     "Mathlib.Data.Matrix.Diagonal",
     "Mathlib.Data.Matrix.Mul",
     "Mathlib.Data.NNRat.Defs",
     "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Nat.Cast.Basic",
     "Mathlib.Data.Nat.Cast.Defs",
     "Mathlib.Data.Nat.Cast.Order.Basic",
     "Mathlib.Data.Nat.Cast.Order.Ring",
@@ -441,6 +449,7 @@
     "Mathlib.MeasureTheory.Group.Arithmetic",
     "Mathlib.MeasureTheory.Group.Defs",
     "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Group.LIntegral",
     "Mathlib.MeasureTheory.Group.Measure",
     "Mathlib.MeasureTheory.Group.Prod",
     "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -611,6 +620,7 @@
     "Mathlib.Topology.Algebra.Monoid.Defs",
     "Mathlib.Topology.Algebra.MulAction",
     "Mathlib.Topology.Algebra.OpenSubgroup",
+    "Mathlib.Topology.Algebra.Order.Field",
     "Mathlib.Topology.Algebra.Order.Group",
     "Mathlib.Topology.Algebra.Ring.Basic",
     "Mathlib.Topology.Algebra.Ring.Real",
@@ -678,6 +688,7 @@
     "Mathlib.Topology.Order.Basic",
     "Mathlib.Topology.Order.Compact",
     "Mathlib.Topology.Order.DenselyOrdered",
+    "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.Lattice",
     "Mathlib.Topology.Order.LeftRight",
     "Mathlib.Topology.Order.LiminfLimsup",
@@ -685,6 +696,7 @@
     "Mathlib.Topology.Order.MonotoneConvergence",
     "Mathlib.Topology.Order.OrderClosed",
     "Mathlib.Topology.Order.Real",
+    "Mathlib.Topology.Order.T5",
     "Mathlib.Topology.Perfect",
     "Mathlib.Topology.Semicontinuity.Basic",
     "Mathlib.Topology.Semicontinuity.Defs",
@@ -699,6 +711,7 @@
     "Mathlib.Topology.UniformSpace.Defs",
     "Mathlib.Topology.UniformSpace.Pi",
     "Mathlib.Topology.UniformSpace.Real",
+    "Mathlib.Topology.UniformSpace.UniformConvergence",
     "Mathlib.Topology.UniformSpace.UniformEmbedding"
   ],
   "imports": {
@@ -718,6 +731,11 @@
       "Applications.E2",
       "Applications.E3",
       "Applications.E4",
+      "Applications.E5",
+      "Applications.E6",
+      "Applications.E7",
+      "Applications.E8",
+      "Applications.F1",
       "Applications.F10",
       "Applications.F2",
       "Applications.F3",
@@ -772,6 +790,8 @@
       "Applications.N4",
       "Applications.N5",
       "Applications.N5Compatibility",
+      "Applications.N5Cubic",
+      "Applications.N5CubicMesh",
       "Applications.N5MinimumNorm",
       "Applications.N5Repair",
       "Applications.N5Weights",
@@ -891,6 +911,27 @@
       "NonlocalKernel.Balance",
       "NonlocalKernel.Campanato",
       "NonlocalKernel.PowerTest"
+    ],
+    "Applications.E5": [
+      "NonlocalKernel.ImplicitEnergy"
+    ],
+    "Applications.E6": [
+      "Mathlib.Tactic.Positivity",
+      "NonlocalKernel.ImplicitEnergy"
+    ],
+    "Applications.E7": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Barrier"
+    ],
+    "Applications.E8": [
+      "Mathlib.Tactic.Positivity",
+      "NonlocalKernel.DelayedFlow"
+    ],
+    "Applications.F1": [
+      "Mathlib.Tactic.Linarith",
+      "NonlocalKernel.LiftEstimate"
     ],
     "Applications.F10": [
       "Mathlib.Analysis.InnerProductSpace.Spectrum",
@@ -1177,6 +1218,7 @@
       "NonlocalKernel.BondLimit",
       "NonlocalKernel.Boundary",
       "NonlocalKernel.Convergence",
+      "NonlocalKernel.ReflectedLoad",
       "NonlocalKernel.Variational"
     ],
     "Applications.N3Interior": [
@@ -1211,6 +1253,21 @@
       "Applications.N5Repair",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.DirichletSolve"
+    ],
+    "Applications.N5Cubic": [
+      "Applications.N5Compatibility",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N5CubicMesh": [
+      "Applications.N5Cubic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.N5MinimumNorm": [
       "Applications.N5Weights",
@@ -1457,6 +1514,7 @@
       "NonlocalKernel.Angular",
       "NonlocalKernel.AngularTransform",
       "NonlocalKernel.Balance",
+      "NonlocalKernel.Barrier",
       "NonlocalKernel.BarrierStep",
       "NonlocalKernel.BondBoundary",
       "NonlocalKernel.BondCells",
@@ -1484,10 +1542,13 @@
       "NonlocalKernel.ComplementaryWeights",
       "NonlocalKernel.ConservativeStep",
       "NonlocalKernel.Consistency",
+      "NonlocalKernel.Contact",
       "NonlocalKernel.Convergence",
       "NonlocalKernel.Convolution",
       "NonlocalKernel.Corrections",
       "NonlocalKernel.CubicSpline",
+      "NonlocalKernel.Delay",
+      "NonlocalKernel.DelayedFlow",
       "NonlocalKernel.Directional",
       "NonlocalKernel.DirichletSolve",
       "NonlocalKernel.DiscreteComparison",
@@ -1516,6 +1577,7 @@
       "NonlocalKernel.HalfLaplacian",
       "NonlocalKernel.HolderExtension",
       "NonlocalKernel.Horizon",
+      "NonlocalKernel.ImplicitEnergy",
       "NonlocalKernel.ImplicitFlow",
       "NonlocalKernel.Increment",
       "NonlocalKernel.Interaction",
@@ -1527,6 +1589,7 @@
       "NonlocalKernel.L1Formula",
       "NonlocalKernel.LeastSquares",
       "NonlocalKernel.LevelDecay",
+      "NonlocalKernel.LiftEstimate",
       "NonlocalKernel.Lifting",
       "NonlocalKernel.LinearEvolution",
       "NonlocalKernel.LocalFatou",
@@ -1545,6 +1608,8 @@
       "NonlocalKernel.PairEnergy",
       "NonlocalKernel.Penalty",
       "NonlocalKernel.Periodic",
+      "NonlocalKernel.PhaseChain",
+      "NonlocalKernel.PhaseCost",
       "NonlocalKernel.PhaseLimit",
       "NonlocalKernel.PhaseStep",
       "NonlocalKernel.PowerTest",
@@ -1554,9 +1619,13 @@
       "NonlocalKernel.PucciComparison",
       "NonlocalKernel.Quadrature",
       "NonlocalKernel.RadialEnergy",
+      "NonlocalKernel.RampEnergy",
+      "NonlocalKernel.RampScales",
       "NonlocalKernel.RandomTime",
+      "NonlocalKernel.ReflectedLoad",
       "NonlocalKernel.Regional",
       "NonlocalKernel.Resolvent",
+      "NonlocalKernel.Schur",
       "NonlocalKernel.SecondOrder",
       "NonlocalKernel.SectorIntegral",
       "NonlocalKernel.Semigroup",
@@ -1613,6 +1682,13 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.Barrier": [
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Contact"
     ],
     "NonlocalKernel.BarrierStep": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -1811,6 +1887,10 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Quadrature"
     ],
+    "NonlocalKernel.Contact": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Topology.Order.Compact"
+    ],
     "NonlocalKernel.Convergence": [
       "Mathlib.Analysis.Normed.Module.Basic",
       "Mathlib.Analysis.Normed.Operator.Basic",
@@ -1841,6 +1921,22 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.Delay": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.DelayedFlow": [
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.UniformSpace.UniformApproximation",
+      "NonlocalKernel.Delay"
     ],
     "NonlocalKernel.Directional": [
       "Mathlib.Analysis.Calculus.ContDiff.Basic",
@@ -2044,6 +2140,13 @@
       "NonlocalKernel.Consistency",
       "NonlocalKernel.Isotropic"
     ],
+    "NonlocalKernel.ImplicitEnergy": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.ImplicitFlow",
+      "NonlocalKernel.PowerTest"
+    ],
     "NonlocalKernel.ImplicitFlow": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
       "Mathlib.Tactic.Linarith",
@@ -2124,6 +2227,13 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Pucci"
+    ],
+    "NonlocalKernel.LiftEstimate": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.RampScales"
     ],
     "NonlocalKernel.Lifting": [
       "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
@@ -2245,6 +2355,21 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Profile"
     ],
+    "NonlocalKernel.PhaseChain": [
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.PhaseCost": [
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonlocalKernel.PhaseChain"
+    ],
     "NonlocalKernel.PhaseLimit": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
       "NonlocalKernel.Fractional",
@@ -2311,10 +2436,39 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Frequency"
     ],
+    "NonlocalKernel.RampEnergy": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.PhaseCost"
+    ],
+    "NonlocalKernel.RampScales": [
+      "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.RampEnergy"
+    ],
     "NonlocalKernel.RandomTime": [
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
       "Mathlib.MeasureTheory.Integral.Prod",
       "NonlocalKernel.InverseClock"
+    ],
+    "NonlocalKernel.ReflectedLoad": [
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.BondScale",
+      "NonlocalKernel.Isotropic",
+      "NonlocalKernel.Schur"
     ],
     "NonlocalKernel.Regional": [
       "Mathlib.MeasureTheory.Group.Integral",
@@ -2330,6 +2484,14 @@
       "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
       "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
       "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.Schur": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.Prod",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
@@ -3813,6 +3975,271 @@
         "NonlocalKernel.PowerTest.sum_power"
       ],
       "claim": "E4-t3-1@1"
+    },
+    {
+      "name": "Applications.E5.dissipation",
+      "module": "Applications.E5",
+      "kind": "theorem",
+      "start": 46,
+      "end": 59,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {m : ℝ} {P : ℕ → X → ℝ}\n  {H : ℕ → Y → ℝ} {N : ℕ},\n  0 < m →\n    ∀ (τ : ℝ),\n      (∀ k < N,\n          NonlocalKernel.ImplicitFlow.TestedEnergy μ ν m (P (k + 1)) (P k) (fun x => τ)\n            (H k)) →\n        (∀ k < N,\n            τ * ∫ (y : Y), H k y ^ 2 ∂ν +\n                NonlocalKernel.ImplicitFlow.storage μ m (P (k + 1)) ≤\n              NonlocalKernel.ImplicitFlow.storage μ m (P k)) ∧\n          ∑ k ∈ Finset.range N, τ * ∫ (y : Y), H k y ^ 2 ∂ν +\n              NonlocalKernel.ImplicitFlow.storage μ m (P N) ≤\n            NonlocalKernel.ImplicitFlow.storage μ m (P 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.TestedEnergy",
+        "NonlocalKernel.ImplicitFlow.accumulated",
+        "NonlocalKernel.ImplicitFlow.budget",
+        "NonlocalKernel.ImplicitFlow.bulk",
+        "NonlocalKernel.ImplicitFlow.storage"
+      ],
+      "claim": "E5-t3-2@1"
+    },
+    {
+      "name": "Applications.E5.halfSpace",
+      "module": "Applications.E5",
+      "kind": "theorem",
+      "start": 23,
+      "end": 29,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {u v f g : X → ℝ}\n  {U G : Y → ℝ} {m : ℝ},\n  0 < m →\n    NonlocalKernel.ImplicitFlow.Step μ ν m u v f g (fun x => 1) U G →\n      NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g ∧\n        (f ≤ᵐ[μ] g → u ≤ᵐ[μ] v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.Step",
+        "NonlocalKernel.ImplicitFlow.comparison",
+        "NonlocalKernel.ImplicitFlow.resolvent",
+        "NonlocalKernel.OrderGap.gap"
+      ],
+      "claim": "E5-t3-1@1"
+    },
+    {
+      "name": "Applications.E5.implicitComparison",
+      "module": "Applications.E5",
+      "kind": "theorem",
+      "start": 34,
+      "end": 41,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {u v f g : X → ℝ} {m : ℝ}\n  {P Q : ℕ → ℕ → X → ℝ} {N : ℕ → ℕ},\n  0 < m →\n    NonlocalKernel.ImplicitFlow.Approximation μ ν m u v f g P Q N →\n      NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g ∧\n        (f ≤ᵐ[μ] g → u ≤ᵐ[μ] v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.Approximation",
+        "NonlocalKernel.ImplicitFlow.limit",
+        "NonlocalKernel.OrderGap.gap"
+      ],
+      "claim": "E5-t3-2@1"
+    },
+    {
+      "name": "Applications.E6.cylinder",
+      "module": "Applications.E6",
+      "kind": "theorem",
+      "start": 23,
+      "end": 39,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {u v f g : X → ℝ}\n  {ρ U G : Y → ℝ} {m : ℝ},\n  0 < m →\n    NonlocalKernel.ImplicitFlow.Step μ ν m u v f g ρ U G →\n      ∀ {B : ℝ},\n        (∀ᵐ (x : X) ∂μ, |f x| ≤ B) →\n          (∃ V H,\n              NonlocalKernel.ImplicitFlow.Step μ ν m u (fun x => B) f (fun x => B) ρ V\n                H) →\n            (∃ V H,\n                NonlocalKernel.ImplicitFlow.Step μ ν m (fun x => -B) u (fun x => -B) f ρ V\n                  H) →\n              NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g ∧\n                ∀ᵐ (x : X) ∂μ, |NonlocalKernel.ImplicitFlow.pressure m (u x)| ≤ B ^ m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.Step",
+        "NonlocalKernel.ImplicitFlow.comparison",
+        "NonlocalKernel.ImplicitFlow.magnitude",
+        "NonlocalKernel.ImplicitFlow.pressure",
+        "NonlocalKernel.ImplicitFlow.resolvent",
+        "NonlocalKernel.OrderGap.gap"
+      ],
+      "claim": "E6-t7-1@1"
+    },
+    {
+      "name": "Applications.E6.cylinderFlow",
+      "module": "Applications.E6",
+      "kind": "theorem",
+      "start": 44,
+      "end": 54,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y} {u v f g : X → ℝ} {m : ℝ}\n  {P Q : ℕ → ℕ → X → ℝ} {N : ℕ → ℕ} {a H : ℕ → ℕ → Y → ℝ},\n  0 < m →\n    NonlocalKernel.ImplicitFlow.Approximation μ ν m u v f g P Q N →\n      (∀ (n k : ℕ),\n          k < N n →\n            NonlocalKernel.ImplicitFlow.TestedEnergy μ ν m (P n (k + 1)) (P n k) (a n k)\n              (H n k)) →\n        NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g ∧\n          ∀ (n : ℕ),\n            ∑ k ∈ Finset.range (N n), NonlocalKernel.ImplicitFlow.bulk ν (a n k) (H n k) +\n                NonlocalKernel.ImplicitFlow.storage μ m (P n (N n)) ≤\n              NonlocalKernel.ImplicitFlow.storage μ m (P n 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.Approximation",
+        "NonlocalKernel.ImplicitFlow.TestedEnergy",
+        "NonlocalKernel.ImplicitFlow.accumulated",
+        "NonlocalKernel.ImplicitFlow.bulk",
+        "NonlocalKernel.ImplicitFlow.limit",
+        "NonlocalKernel.ImplicitFlow.storage",
+        "NonlocalKernel.OrderGap.gap"
+      ],
+      "claim": "E6-t7-2@1"
+    },
+    {
+      "name": "Applications.E6.exhaust",
+      "module": "Applications.E6",
+      "kind": "theorem",
+      "start": 59,
+      "end": 71,
+      "signature": "∀ {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Y]\n  {μ : MeasureTheory.Measure X} {u v f g : X → ℝ} {m : ℝ} {P Q : ℕ → ℕ → ℕ → X → ℝ}\n  {N : ℕ → ℕ → ℕ} {U V F G : ℕ → X → ℝ},\n  0 < m →\n    ∀ (cylinderMeasure : ℕ → MeasureTheory.Measure Y),\n      (∀ (n : ℕ),\n          NonlocalKernel.ImplicitFlow.Approximation μ (cylinderMeasure n) m (U n) (V n)\n            (F n) (G n) (P n) (Q n) (N n)) →\n        NonlocalKernel.OrderGap.Approximates μ U u →\n          NonlocalKernel.OrderGap.Approximates μ V v →\n            NonlocalKernel.OrderGap.Approximates μ F f →\n              NonlocalKernel.OrderGap.Approximates μ G g →\n                NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g ∧\n                  (f ≤ᵐ[μ] g → u ≤ᵐ[μ] v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.Approximation",
+        "NonlocalKernel.ImplicitFlow.limit",
+        "NonlocalKernel.OrderGap.Approximates",
+        "NonlocalKernel.OrderGap.compare",
+        "NonlocalKernel.OrderGap.gap",
+        "NonlocalKernel.OrderGap.pass"
+      ],
+      "claim": "E6-t7-3@1"
+    },
+    {
+      "name": "Applications.E7.exponential",
+      "module": "Applications.E7",
+      "kind": "theorem",
+      "start": 28,
+      "end": 63,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {u : X → ℝ → ℝ} {r : X → ℝ}\n  {C T A δ P Q : ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry u) →\n      Continuous r →\n        0 < A →\n          0 ≤ δ →\n            0 ≤ P →\n              0 ≤ Q →\n                δ + P + 2 * Q < C →\n                  (∀ x ∈ K, u x 0 ≤ Applications.E7.profile A r x) →\n                    (∀ (ε : ℝ),\n                        0 < ε →\n                          ∀ x ∈ K,\n                            ∀ t ∈ Set.Ioc 0 T,\n                              NonlocalKernel.Contact.At K\n                                  (NonlocalKernel.Barrier.excess\n                                    (Applications.E7.profile A r) C ε u)\n                                  x t →\n                                ∃ d l p q μ,\n                                  HasDerivAt (u x) d t ∧\n                                    0 ≤ μ ∧\n                                      μ ≤ u x t ∧\n                                        l ≤\n                                            NonlocalKernel.Barrier.wave\n                                              (Applications.E7.profile A r) C x t ∧\n                                          -P ≤ p ∧\n                                            q ≤ Q ∧\n                                              d =\n                                                δ * l -\n                                                    NonlocalKernel.Barrier.wave\n                                                        (Applications.E7.profile A r) C x\n                                                        t *\n                                                      p +\n                                                  (u x t + μ) * q) →\n                      ∀ x ∈ K, ∀ t ∈ Set.Icc 0 T, u x t ≤ A * Real.exp (C * t - r x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.E7.profile",
+        "NonlocalKernel.Barrier.excess",
+        "NonlocalKernel.Barrier.upper",
+        "NonlocalKernel.Barrier.wave",
+        "NonlocalKernel.Contact.At",
+        "NonlocalKernel.Contact.Earlier"
+      ],
+      "claim": "E7-t4-2@1"
+    },
+    {
+      "name": "Applications.E7.persistence",
+      "module": "Applications.E7",
+      "kind": "theorem",
+      "start": 68,
+      "end": 87,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {u : X → ℝ → ℝ} {F : X → ℝ}\n  {C T L : ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry u) →\n      Continuous F →\n        L < C →\n          (∀ x ∈ K, F x < u x 0) →\n            (∀ x ∈ K,\n                ∀ t ∈ Set.Ioc 0 T,\n                  NonlocalKernel.Contact.At K (NonlocalKernel.Barrier.margin u F C) x t →\n                    ∃ d a b q,\n                      HasDerivAt (u x) d t ∧\n                        0 < u x t ∧ a ≤ 0 ∧ b ≤ 0 ∧ -L ≤ q ∧ a * b + u x t * q ≤ d) →\n              ∀ x ∈ K, 0 < F x → ∀ t ∈ Set.Icc 0 T, 0 < u x t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.lower",
+        "NonlocalKernel.Barrier.margin",
+        "NonlocalKernel.Barrier.wave",
+        "NonlocalKernel.Contact.At"
+      ],
+      "claim": "E7-t6-1@1"
+    },
+    {
+      "name": "Applications.E7.profile",
+      "module": "Applications.E7",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "{X : Type u_1} → ℝ → (X → ℝ) → X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.E8.profile",
+      "module": "Applications.E8",
+      "kind": "theorem",
+      "start": 21,
+      "end": 32,
+      "signature": "∀ {X : Type u_1} {U u : ℝ → X → ℝ} {m d B : ℝ},\n  1 < m →\n    0 ≤ d →\n      (∀ (k τ : ℝ), 0 < k → 0 < τ → ∀ (x : X), U τ x = k * U (k ^ (m - 1) * τ) x) →\n        (∀ (x : X), 0 ≤ U 1 x) →\n          (∀ (x : X), U 1 x ≤ B) →\n            (∀ᶠ (τ : ℝ) in Filter.atTop,\n                NonlocalKernel.Delay.bracket (m - 1)⁻¹ d (U 1) u τ) →\n              (∀ (τ : ℝ), 0 < τ → ∀ (x : X), U τ x = U 1 x / τ ^ (m - 1)⁻¹) ∧\n                TendstoUniformly (fun τ x => (1 + τ) ^ (m - 1)⁻¹ * u τ x) (U 1)\n                  Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.bracket",
+        "NonlocalKernel.Delay.separation",
+        "NonlocalKernel.Delay.uniform"
+      ],
+      "claim": "E8-t2-3@1"
+    },
+    {
+      "name": "Applications.E8.rates",
+      "module": "Applications.E8",
+      "kind": "theorem",
+      "start": 37,
+      "end": 50,
+      "signature": "∀ {X : Type u_1} {u : ℝ → X → ℝ} {S : X → ℝ} {m d t : ℝ} [inst : MeasurableSpace X]\n  {μ : MeasureTheory.Measure X},\n  1 < m →\n    1 ≤ t →\n      0 ≤ d →\n        (∀ (x : X), 0 ≤ S x) →\n          MeasureTheory.Integrable S μ →\n            MeasureTheory.Integrable (u t) μ →\n              NonlocalKernel.Delay.bracket (m - 1)⁻¹ d S u t →\n                (∀ (x : X), |t ^ (m - 1)⁻¹ * u t x - S x| ≤ (m - 1)⁻¹ * (d / t) * S x) ∧\n                  ∫ (x : X), |(1 + t) ^ (m - 1)⁻¹ * u t x - S x| ∂μ ≤\n                      (NonlocalKernel.Delay.coefficient (m - 1)⁻¹ d * ∫ (x : X), S x ∂μ) *\n                        Real.exp (-Real.log (1 + t)) ∧\n                    Filter.Tendsto\n                      (fun τ => τ * (1 - NonlocalKernel.Delay.ratio (m - 1)⁻¹ d τ))\n                      Filter.atTop (nhds ((m - 1)⁻¹ * d))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.absolute",
+        "NonlocalKernel.Delay.bracket",
+        "NonlocalKernel.Delay.coefficient",
+        "NonlocalKernel.Delay.logarithmic",
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.sharp",
+        "NonlocalKernel.Delay.value"
+      ],
+      "claim": "E8-t2-5@1"
+    },
+    {
+      "name": "Applications.E8.relativeError",
+      "module": "Applications.E8",
+      "kind": "theorem",
+      "start": 55,
+      "end": 65,
+      "signature": "∀ {X : Type u_1} {u : ℝ → X → ℝ} {S : X → ℝ} {m d t : ℝ},\n  1 < m →\n    0 < d →\n      d ≤ t →\n        (∀ (x : X), 0 < S x) →\n          NonlocalKernel.Delay.bracket (m - 1)⁻¹ d S u t →\n            ∀ (x : X), |u t x / (S x / t ^ (m - 1)⁻¹) - 1| ≤ 2 / (m - 1) * (d / (t + d))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.bracket",
+        "NonlocalKernel.Delay.stated",
+        "NonlocalKernel.Delay.value"
+      ],
+      "claim": "E8-t2-6@1"
+    },
+    {
+      "name": "Applications.F1.liftLowerBound",
+      "module": "Applications.F1",
+      "kind": "theorem",
+      "start": 15,
+      "end": 32,
+      "signature": "∃ c,\n  0 < c ∧\n    ∀ ε ∈ Set.Ioo 0 (1 / 2),\n      ∀ (f : ℝ → ℝ),\n        AEMeasurable f (MeasureTheory.volume.restrict NonlocalKernel.PhaseChain.domain) →\n          (∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict NonlocalKernel.PhaseChain.domain,\n              Complex.exp (↑(f x) * Complex.I) =\n                Complex.exp\n                  (↑(NonlocalKernel.PhaseChain.ramp (Real.exp (-1 / ε)) x) * Complex.I)) →\n            ENNReal.ofReal (c * ε ^ (-(1 / 2))) ≤\n              (∫⁻ (x : ℝ) (y : ℝ) in NonlocalKernel.PhaseChain.domain,\n                  ENNReal.ofReal (|y - x| ^ (ε - 2) * (f y - f x) ^ 2)) ^\n                (1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.ramp",
+        "NonlocalKernel.PhaseChain.rate",
+        "NonlocalKernel.PhaseChain.rate_pos",
+        "NonlocalKernel.PhaseChain.seminorm_lower"
+      ],
+      "claim": "F1-t2@1"
     },
     {
       "name": "Applications.F10.compatibility",
@@ -8900,8 +9327,8 @@
       "name": "Applications.N3.barrierBound",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 153,
-      "end": 167,
+      "start": 200,
+      "end": 214,
       "signature": "∀ {X : Type u_2} (L : (X → ℝ) → X → ℝ) (e b : X → ℝ) (δ C : ℝ) (Ω : Set X),\n  (∀ (u v : X → ℝ), (∀ x ∈ Ω, L u x ≤ L v x) → (∀ x ∉ Ω, u x ≤ v x) → u ≤ v) →\n    (∀ x ∉ Ω, e x = 0 ∧ 0 ≤ b x) →\n      (∀ (a : ℝ) (x : X), L (fun y => a * b y) x = a * L b x) →\n        (∀ x ∈ Ω, |L e x| ≤ δ ^ 2 * L b x) →\n          (∀ x ∈ Ω, b x ≤ C) → ∀ x ∈ Ω, |e x| ≤ C * δ ^ 2",
       "axioms": [
         "Classical.choice",
@@ -8917,8 +9344,8 @@
       "name": "Applications.N3.barrierRatio",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 128,
-      "end": 146,
+      "start": 175,
+      "end": 193,
       "signature": "∀ {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X] [CompactSpace X]\n  {μ : MeasureTheory.Measure X} {k : X → X → ℝ} {Ω : Set X} {e Φ G : X → ℝ} {K D : ℝ},\n  Continuous e →\n    Continuous Φ →\n      0 ≤ K →\n        (∀ x ∈ Ω, ∀ᵐ (y : X) ∂μ, 0 ≤ k x y) →\n          (∀ x ∈ Ω, NonlocalKernel.Boundary.Row μ k e x) →\n            (∀ x ∈ Ω, NonlocalKernel.Boundary.Row μ k Φ x) →\n              (∀ x ∈ Ω, 0 < G x) →\n                (∀ x ∈ Ω, G x ≤ -NonlocalKernel.Boundary.diffusion μ k Φ x) →\n                  (∀ x ∈ Ω, 0 ≤ Φ x) →\n                    (∀ x ∈ Ω, |NonlocalKernel.Boundary.diffusion μ k e x| / G x ≤ K) →\n                      (∀ x ∉ Ω, e x = 0) → (∀ x ∉ Ω, Φ x ≤ D) → ∀ x ∈ Ω, |e x| ≤ K * D",
       "axioms": [
         "Classical.choice",
@@ -8936,8 +9363,8 @@
       "name": "Applications.N3.correctedLoad",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 78,
-      "end": 94,
+      "start": 79,
+      "end": 95,
       "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {E : ℕ → Type u_2} [inst_2 : (n : ℕ) → NormedAddCommGroup (E n)]\n  [inst_3 : (n : ℕ) → InnerProductSpace ℝ (E n)] [inst_4 : ∀ (n : ℕ), CompleteSpace (E n)]\n  (J : (n : ℕ) → E n →L[ℝ] H) (B : (n : ℕ) → E n →L[ℝ] E n →L[ℝ] ℝ)\n  (hB : ∀ (n : ℕ), IsCoercive (B n)) {C : ℝ},\n  0 ≤ C →\n    (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (v : E n), ‖(J n) v‖ ^ 2 ≤ C * ((B n) v) v) →\n      ∀ (f : ℕ → H) (f₀ u₀ : H),\n        Filter.Tendsto\n            (fun n => (NonlocalKernel.Variational.pivotSolution (J n) (B n) ⋯) f₀)\n            Filter.atTop (nhds u₀) →\n          Filter.Tendsto f Filter.atTop (nhds f₀) →\n            Filter.Tendsto\n              (fun n => (NonlocalKernel.Variational.pivotSolution (J n) (B n) ⋯) (f n))\n              Filter.atTop (nhds u₀)",
       "axioms": [
         "Classical.choice",
@@ -8955,8 +9382,8 @@
       "name": "Applications.N3.energySolution",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 28,
-      "end": 36,
+      "start": 29,
+      "end": 37,
       "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  [CompleteSpace H] (B : H →L[ℝ] H →L[ℝ] ℝ),\n  (∀ (u v : H), (B u) v = inner ℝ u v) →\n    ∀ (ℓ : StrongDual ℝ H), IsCoercive B ∧ ∃! u, (∀ (v : H), (B u) v = ℓ v) ∧ ‖u‖ = ‖ℓ‖",
       "axioms": [
         "Classical.choice",
@@ -8972,8 +9399,8 @@
       "name": "Applications.N3.fluxCancellation",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 172,
-      "end": 181,
+      "start": 219,
+      "end": 228,
       "signature": "∀ (ρ r : ℝ → ℝ) (x a δ : ℝ),\n  MeasureTheory.IntegrableOn (fun y => ρ y * (y - x)) (Set.Ioo (-δ) 0)\n      MeasureTheory.volume →\n    MeasureTheory.IntegrableOn r (Set.Ioo (-δ) 0) MeasureTheory.volume →\n      (∫ (y : ℝ) in Set.Ioo (-δ) 0, 2 * a * ρ y * (y - x) + r y) -\n          2 * a * ∫ (y : ℝ) in Set.Ioo (-δ) 0, ρ y * (y - x) =\n        ∫ (y : ℝ) in Set.Ioo (-δ) 0, r y",
       "axioms": [
         "Classical.choice",
@@ -8989,8 +9416,8 @@
       "name": "Applications.N3.inverseBound",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 41,
-      "end": 49,
+      "start": 42,
+      "end": 50,
       "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  (S : H →L[ℝ] H) (B : H → H → ℝ) {c : ℝ},\n  0 < c →\n    (∀ (f : H), c * ‖S f‖ ^ 2 ≤ B (S f) (S f)) →\n      (∀ (f : H), B (S f) (S f) = inner ℝ f (S f)) → ‖S‖ ≤ 1 / c",
       "axioms": [
         "Classical.choice",
@@ -9006,8 +9433,8 @@
       "name": "Applications.N3.localLimit",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 54,
-      "end": 73,
+      "start": 55,
+      "end": 74,
       "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] (u : ℕ → H) (u₀ : H) (B : H → H → ℝ)\n  (F : H → ℝ),\n  (∀ (n : ℕ → ℕ),\n      Filter.Tendsto n Filter.atTop Filter.atTop →\n        ∃ m,\n          Filter.Tendsto m Filter.atTop Filter.atTop ∧\n            ∃ v, Filter.Tendsto (u ∘ n ∘ m) Filter.atTop (nhds v)) →\n    (∀ (n : ℕ → ℕ),\n        Filter.Tendsto n Filter.atTop Filter.atTop →\n          ∀ (v : H),\n            Filter.Tendsto (u ∘ n) Filter.atTop (nhds v) → ∀ (w : H), B v w = F w) →\n      (∀ (w : H), B u₀ w = F w) →\n        (∀ (v w z : H), B (v - w) z = B v z - B w z) →\n          (∀ (w : H), B w w = 0 → w = 0) → Filter.Tendsto u Filter.atTop (nhds u₀)",
       "axioms": [
         "Classical.choice",
@@ -9024,8 +9451,8 @@
       "name": "Applications.N3.maximumPrinciple",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 106,
-      "end": 123,
+      "start": 153,
+      "end": 170,
       "signature": "∀ {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : TopologicalSpace X] [CompactSpace X]\n  {μ : MeasureTheory.Measure X} {k : X → X → ℝ} {Ω : Set X} {u b : X → ℝ},\n  Continuous u →\n    Continuous b →\n      (∀ x ∈ Ω, ∀ᵐ (y : X) ∂μ, 0 ≤ k x y) →\n        (∀ x ∈ Ω, NonlocalKernel.Boundary.Row μ k u x) →\n          (∀ x ∈ Ω, NonlocalKernel.Boundary.Row μ k b x) →\n            (∀ x ∈ Ω, NonlocalKernel.Boundary.diffusion μ k u x ≤ 0) →\n              (∀ x ∈ Ω, NonlocalKernel.Boundary.diffusion μ k b x < 0) →\n                ∀ x ∈ Ω, u x ≤ sSup (u '' Ωᶜ)",
       "axioms": [
         "Classical.choice",
@@ -9043,8 +9470,8 @@
       "name": "Applications.N3.meanCompact",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 212,
-      "end": 242,
+      "start": 259,
+      "end": 289,
       "signature": "∀ {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      ∀ (δ : ℕ → ℝ),\n        (∀ (n : ℕ), 0 < δ n) →\n          Filter.Tendsto δ Filter.atTop (nhds 0) →\n            ∀ (w : ℕ → ℝ → ℝ) (hw : ∀ (n : ℕ), NonlocalKernel.BondScale.Square (w n)),\n              (∀ (n : ℕ), ∀ x ∉ Set.Ioo 0 1, w n x = 0) →\n                (∀ (n : ℕ), ∫ (x : ℝ) in Set.Ioo 0 1, w n x = 0) →\n                  (∀ (n : ℕ),\n                      NonlocalKernel.BondScale.FiniteEnergy (Set.Ioo 0 1) (w n) k (δ n)) →\n                    ∀ {M : ℝ},\n                      (∀ (n : ℕ),\n                          NonlocalKernel.BondScale.form (Set.Ioo 0 1) (Set.Ioo 0 1) (w n)\n                              k (δ n) ≤\n                            M) →\n                        IsCompact (closure (Set.range fun n => ⋯.asLp)) ∧\n                          ∀ (g : ↥(MeasureTheory.Lp ℝ 2 MeasureTheory.volume)),\n                            (MapClusterPt g Filter.atTop fun n => ⋯.asLp) →\n                              NonlocalKernel.BondScale.FirstOrder (Set.Ioo 0 1) g ∧\n                                ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑g x = 0 ∧\n                                  ∀ᵐ (x : ℝ), x ∉ Set.Ioo 0 1 → ↑↑g x = 0",
       "axioms": [
         "Classical.choice",
@@ -9075,8 +9502,8 @@
       "name": "Applications.N3.meanPoincare",
       "module": "Applications.N3",
       "kind": "theorem",
-      "start": 193,
-      "end": 207,
+      "start": 240,
+      "end": 254,
       "signature": "∀ {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      ∃ C,\n        1 < C ∧\n          ∀ δ ∈ Set.Ioc 0 1,\n            ∀ (u : ℝ → ℝ),\n              NonlocalKernel.BondScale.Square u →\n                (∀ x ∉ Set.Ioo 0 1, u x = 0) →\n                  ∫ (x : ℝ) in Set.Ioo 0 1, u x = 0 →\n                    NonlocalKernel.BondScale.FiniteEnergy (Set.Ioo 0 1) u k δ →\n                      ∫ (x : ℝ) in Set.Ioo 0 1, u x ^ 2 ≤\n                        C *\n                          NonlocalKernel.BondScale.form (Set.Ioo 0 1) (Set.Ioo 0 1) u k δ",
       "axioms": [
         "Classical.choice",
@@ -9097,6 +9524,49 @@
         "NonlocalKernel.Isotropic.Profile"
       ],
       "claim": "N3-l3-2@1"
+    },
+    {
+      "name": "Applications.N3.reflectedLoads",
+      "module": "Applications.N3",
+      "kind": "theorem",
+      "start": 109,
+      "end": 119,
+      "signature": "∀ {k f : ℝ → ℝ} {δ : ℕ → ℝ} (p : NonlocalKernel.Isotropic.Profile ℝ k) (m : Measurable f)\n  (i : MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))),\n  ∫ (x : ℝ) in Set.Ioo 0 1, f x = 0 →\n    ∀ (pos : ∀ (n : ℕ), 0 < δ n),\n      Filter.Tendsto δ Filter.atTop (nhds 0) →\n        (∀ (n : ℕ),\n            ∫ (x : ℝ) in Set.Ioo 0 1, NonlocalKernel.ReflectedLoad.corrected k (δ n) f x =\n              0) ∧\n          Filter.Tendsto\n            (fun n =>\n              MeasureTheory.MemLp.toLp (NonlocalKernel.ReflectedLoad.corrected k (δ n) f)\n                ⋯)\n            Filter.atTop (nhds (MeasureTheory.MemLp.toLp f i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.mem",
+        "NonlocalKernel.ReflectedLoad.preserves",
+        "NonlocalKernel.ReflectedLoad.strong"
+      ],
+      "claim": "N3-c3-6@1"
+    },
+    {
+      "name": "Applications.N3.reflectedSolutions",
+      "module": "Applications.N3",
+      "kind": "theorem",
+      "start": 124,
+      "end": 139,
+      "signature": "∀ {k f : ℝ → ℝ} {δ : ℕ → ℝ} (p : NonlocalKernel.Isotropic.Profile ℝ k) (m : Measurable f)\n  (i : MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))\n  (pos : ∀ (n : ℕ), 0 < δ n),\n  Filter.Tendsto δ Filter.atTop (nhds 0) →\n    ∀ {E : ℕ → Type u_2} [inst : (n : ℕ) → NormedAddCommGroup (E n)]\n      [inst_1 : (n : ℕ) → InnerProductSpace ℝ (E n)]\n      [inst_2 : ∀ (n : ℕ), CompleteSpace (E n)]\n      (j :\n        (n : ℕ) →\n          E n →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))))\n      (B : (n : ℕ) → E n →L[ℝ] E n →L[ℝ] ℝ) (hB : ∀ (n : ℕ), IsCoercive (B n)) {C : ℝ},\n      0 ≤ C →\n        (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (v : E n), ‖(j n) v‖ ^ 2 ≤ C * ((B n) v) v) →\n          ∀ (u₀ : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))),\n            Filter.Tendsto\n                (fun n =>\n                  (NonlocalKernel.Variational.pivotSolution (j n) (B n) ⋯)\n                    (MeasureTheory.MemLp.toLp f i))\n                Filter.atTop (nhds u₀) →\n              Filter.Tendsto\n                (fun n =>\n                  (NonlocalKernel.Variational.pivotSolution (j n) (B n) ⋯)\n                    (MeasureTheory.MemLp.toLp\n                      (NonlocalKernel.ReflectedLoad.corrected k (δ n) f) ⋯))\n                Filter.atTop (nhds u₀)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.correctedLoad",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.mem",
+        "NonlocalKernel.ReflectedLoad.strong",
+        "NonlocalKernel.Variational.pivotSolution"
+      ],
+      "claim": "N3-c3-6@1"
     },
     {
       "name": "Applications.N3Interior.coefficient",
@@ -10671,6 +11141,1093 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.J",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "Type",
+      "axioms": [],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.action",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 153,
+      "end": 162,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (v : ℝ → ℝ) (x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n          (Applications.N5Cubic.node δ) 0 v x =\n        (16 / 15 * (v x - v (x - δ / 2)) + 32 / 45 * (v x - v (x + 3 * δ / 4))) / δ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.offset",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.weight",
+        "NonlocalKernel.DiscreteComparison.jump",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.basis",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.continuum_cubic",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 133,
+      "end": 144,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5Compatibility.continuum MeasureTheory.volume δ\n          (Applications.N5Cubic.kernel δ) Applications.N5Cubic.cubic x =\n        Applications.N5Cubic.source x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.continuum",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.source"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.cubic",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.cubic_remainder",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 91,
+      "end": 102,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.SingularQuadrature.Remainder x δ 1 (↑2 + 1) 1 1\n        (Applications.N5Cubic.kernel δ x)\n        (fun y => Applications.N5Cubic.cubic x - Applications.N5Cubic.cubic y)\n        (Applications.N5Cubic.taylor x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.taylor",
+        "NonlocalKernel.SingularQuadrature.Remainder"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.design",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 64,
+      "end": 64,
+      "signature": "Matrix Applications.N5Cubic.J Applications.N5Cubic.J ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.offset"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.discrete_cubic",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 164,
+      "end": 169,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n          (Applications.N5Cubic.node δ) 0 Applications.N5Cubic.cubic x =\n        Applications.N5Cubic.source x - δ / 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.action",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.source",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.exact_defect",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 171,
+      "end": 174,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      |NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n              (Applications.N5Cubic.node δ) 0 Applications.N5Cubic.cubic x -\n            Applications.N5Compatibility.continuum MeasureTheory.volume δ\n              (Applications.N5Cubic.kernel δ) Applications.N5Cubic.cubic x| =\n        δ / 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.continuum",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.continuum_cubic",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.discrete_cubic",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.source",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.fit",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 104,
+      "end": 122,
+      "signature": "{δ : ℝ} →\n  0 < δ →\n    (x : ℝ) →\n      Applications.N5Repair.Fit Applications.N5Cubic.J MeasureTheory.volume x δ 1 1 1 2\n        (Applications.N5Cubic.kernel δ x)\n        (fun y => Applications.N5Cubic.cubic x - Applications.N5Cubic.cubic y)\n        (Applications.N5Cubic.node δ x) (Applications.N5Cubic.weight δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.cubic_remainder",
+        "Applications.N5Cubic.inside",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.least",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.taylor",
+        "Applications.N5Cubic.weight",
+        "Applications.N5MinimumNorm.moments",
+        "Applications.N5MinimumNorm.samples",
+        "Applications.N5Repair.Fit",
+        "NonlocalKernel.MinimumNorm.IsMinimum",
+        "NonlocalKernel.SingularQuadrature.Remainder"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.inside",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 42,
+      "end": 44,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ) (j : Applications.N5Cubic.J),\n      Applications.N5Cubic.node δ x j ∈ Metric.ball x δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.offset"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.kernel",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.least",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 78,
+      "end": 89,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.MinimumNorm.IsMinimum\n        (Applications.N5MinimumNorm.samples (Applications.N5Cubic.basis δ x)\n          (Applications.N5Cubic.node δ x))\n        (Applications.N5MinimumNorm.moments (Applications.N5Cubic.basis δ x)\n          (MeasureTheory.volume.restrict (Metric.ball x δ)))\n        (Applications.N5Cubic.weight δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis",
+        "Applications.N5Cubic.design",
+        "Applications.N5Cubic.lower",
+        "Applications.N5Cubic.moments_eq",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.offset",
+        "Applications.N5Cubic.samples_eq",
+        "Applications.N5Cubic.weight",
+        "Applications.N5MinimumNorm.moments",
+        "Applications.N5MinimumNorm.samples",
+        "NonlocalKernel.MinimumNorm.IsMinimum",
+        "NonlocalKernel.MinimumNorm.cost",
+        "NonlocalKernel.MinimumNorm.independent_of_lower"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.lower",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 72,
+      "end": 76,
+      "signature": "∀ (c : Applications.N5Cubic.J → ℝ),\n  1 / 16 * NonlocalKernel.MinimumNorm.cost c ≤\n    NonlocalKernel.MinimumNorm.cost (Applications.N5Cubic.design.transpose.mulVec c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.design",
+        "Applications.N5Cubic.offset",
+        "NonlocalKernel.MinimumNorm.cost"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.moments_eq",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 58,
+      "end": 62,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5MinimumNorm.moments (Applications.N5Cubic.basis δ x)\n          (MeasureTheory.volume.restrict (Metric.ball x δ)) =\n        ![2 * δ, 0, 2 * δ / 3]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis",
+        "Applications.N5Cubic.relative_moment",
+        "Applications.N5MinimumNorm.moments"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.node",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.offset"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.offset",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "Applications.N5Cubic.J → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.relative_moment",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 49,
+      "end": 56,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ) (i : Applications.N5Cubic.J),\n      ∫ (y : ℝ) in Metric.ball x δ, Applications.N5Cubic.basis δ x i y =\n        (δ ^ (↑i + 1) - (-δ) ^ (↑i + 1)) / (↑↑i + 1) / δ ^ ↑i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.row",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 148,
+      "end": 148,
+      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.rates",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.weight"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.row_pos",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 150,
+      "end": 151,
+      "signature": "∀ {δ : ℝ},\n  0 < δ → ∀ (x : ℝ) (j : Applications.N5Cubic.J), 0 < Applications.N5Cubic.row δ x j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.weight",
+        "Applications.N5Cubic.weight_pos"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.samples_eq",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 66,
+      "end": 70,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5MinimumNorm.samples (Applications.N5Cubic.basis δ x)\n          (Applications.N5Cubic.node δ x) =\n        Applications.N5Cubic.design",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis",
+        "Applications.N5Cubic.design",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.offset",
+        "Applications.N5MinimumNorm.samples"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.source",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.stable",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 124,
+      "end": 131,
+      "signature": "∀ {δ : ℝ} (hd : 0 < δ) (x : ℝ), (Applications.N5Cubic.fit hd x).Stable 16",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.basis",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.design",
+        "Applications.N5Cubic.fit",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.lower",
+        "Applications.N5Cubic.moments_eq",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.samples_eq",
+        "Applications.N5Cubic.weight",
+        "Applications.N5MinimumNorm.moments",
+        "Applications.N5MinimumNorm.samples",
+        "Applications.N5Repair.Fit",
+        "Applications.N5Repair.Fit.Stable",
+        "NonlocalKernel.MinimumNorm.cost"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.taylor",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 38,
+      "end": 38,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5Cubic.weight",
+      "module": "Applications.N5Cubic",
+      "kind": "definition",
+      "start": 36,
+      "end": 36,
+      "signature": "ℝ → Applications.N5Cubic.J → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J"
+      ]
+    },
+    {
+      "name": "Applications.N5Cubic.weight_pos",
+      "module": "Applications.N5Cubic",
+      "kind": "theorem",
+      "start": 46,
+      "end": 47,
+      "signature": "∀ {δ : ℝ}, 0 < δ → ∀ (j : Applications.N5Cubic.J), 0 < Applications.N5Cubic.weight δ j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.weight"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.cap",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 74,
+      "end": 75,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5CubicMesh.cap_row",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 81,
+      "end": 86,
+      "signature": "∀ {d : ℝ},\n  0 < d →\n    ∀ (r x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n          (Applications.N5Cubic.node d) 0 (Applications.N5CubicMesh.cap r) x =\n        2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.action",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5CubicMesh.cap",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.cap_upper",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 77,
+      "end": 79,
+      "signature": "∀ (r x : ℝ), Applications.N5CubicMesh.cap r x ≤ 1 / 4 + r + r ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.cap"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.center",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 50,
+      "end": 56,
+      "signature": "∀ (k : ℕ), 1 / 2 ∈ Applications.N5CubicMesh.grid k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.clipped_large",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 119,
+      "end": 131,
+      "signature": "∀ (k : ℕ) {x : ℝ},\n  x ∈ Applications.N5CubicMesh.grid k →\n    2 / 3 ≤\n      NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap (Applications.N5CubicMesh.radius k)) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.cap_row",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.inside_grid",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_pos",
+        "Applications.N5CubicMesh.row_order",
+        "NonlocalKernel.DiscreteComparison.extend",
+        "NonlocalKernel.DiscreteComparison.op",
+        "NonlocalKernel.DiscreteComparison.restricted"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.clipped_small",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 95,
+      "end": 117,
+      "signature": "∀ (k : ℕ) {x : ℝ},\n  x ∈ Applications.N5CubicMesh.grid k →\n    NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap 0) x ≤\n      2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.cap_row",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.grid_of_interior",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_pos",
+        "Applications.N5CubicMesh.row_order",
+        "NonlocalKernel.DiscreteComparison.extend",
+        "NonlocalKernel.DiscreteComparison.op",
+        "NonlocalKernel.DiscreteComparison.restricted"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.converges",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 241,
+      "end": 243,
+      "signature": "Filter.Tendsto Applications.N5CubicMesh.peak Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.Mesh",
+        "Applications.N5Compatibility.Mesh.discrete",
+        "Applications.N5Compatibility.Mesh.peak",
+        "Applications.N5Compatibility.Mesh.solution",
+        "Applications.N5Compatibility.compatible",
+        "Applications.N5Compatibility.continuum",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.source",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.h_limit",
+        "Applications.N5CubicMesh.mesh",
+        "Applications.N5CubicMesh.peak"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.err",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 162,
+      "end": 162,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.Mesh.solution",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.source",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.mesh"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.error_equation",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 165,
+      "end": 174,
+      "signature": "∀ (k : ℕ),\n  ∀ x ∈ Applications.N5CubicMesh.grid k,\n    NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.err k) x =\n      Applications.N5CubicMesh.radius k / 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.Mesh.equation",
+        "Applications.N5Compatibility.Mesh.exterior",
+        "Applications.N5Compatibility.Mesh.solution",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.discrete_cubic",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.source",
+        "Applications.N5CubicMesh.err",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.mesh",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_pos",
+        "NonlocalKernel.DiscreteComparison.extend",
+        "NonlocalKernel.DiscreteComparison.extend_eq",
+        "NonlocalKernel.DiscreteComparison.jump",
+        "NonlocalKernel.DiscreteComparison.op",
+        "NonlocalKernel.DiscreteComparison.op_sub",
+        "NonlocalKernel.DiscreteComparison.restricted"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.grid",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "ℕ → Finset ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.grid_of_interior",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 67,
+      "end": 72,
+      "signature": "∀ (k : ℕ) (i : ℤ),\n  0 < ↑i * Applications.N5CubicMesh.h k →\n    ↑i * Applications.N5CubicMesh.h k < 1 →\n      ↑i * Applications.N5CubicMesh.h k ∈ Applications.N5CubicMesh.grid k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.h_pos"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.h",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N5CubicMesh.h_limit",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 38,
+      "end": 44,
+      "signature": "Filter.Tendsto Applications.N5CubicMesh.h Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.h_pos",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 30,
+      "end": 30,
+      "signature": "∀ (k : ℕ), 0 < Applications.N5CubicMesh.h k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.inside_grid",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 58,
+      "end": 65,
+      "signature": "∀ (k : ℕ) {x : ℝ}, x ∈ Applications.N5CubicMesh.grid k → 0 < x ∧ x < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.h_pos"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.mesh",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 133,
+      "end": 160,
+      "signature": "(k : ℕ) →\n  Applications.N5Compatibility.Mesh Applications.N5Cubic.J Applications.N5Cubic.J\n    MeasureTheory.volume (4 * Applications.N5CubicMesh.h k) 1 1 1 16 5 0 2\n    Applications.N5Cubic.cubic Applications.N5Cubic.source",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.Mesh",
+        "Applications.N5Compatibility.continuum",
+        "Applications.N5Compatibility.rates",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.continuum_cubic",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.fit",
+        "Applications.N5Cubic.kernel",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.row_pos",
+        "Applications.N5Cubic.source",
+        "Applications.N5Cubic.stable",
+        "Applications.N5Cubic.weight",
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.cap_upper",
+        "Applications.N5CubicMesh.center",
+        "Applications.N5CubicMesh.clipped_large",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.inside_grid",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_le",
+        "Applications.N5CubicMesh.radius_pos",
+        "Applications.N5Repair.Fit",
+        "Applications.N5Repair.Fit.Stable",
+        "NonlocalKernel.DiscreteComparison.restricted",
+        "NonlocalKernel.DiscreteComparison.restricted_scale"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.normalized_bounds",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 206,
+      "end": 231,
+      "signature": "∀ (k : ℕ),\n  1 / 16 ≤ Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k ∧\n    Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k ≤\n      (1 / 4 + Applications.N5CubicMesh.radius k +\n          Applications.N5CubicMesh.radius k ^ 2) /\n        4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.cap_upper",
+        "Applications.N5CubicMesh.center",
+        "Applications.N5CubicMesh.err",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.inside_grid",
+        "Applications.N5CubicMesh.peak",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_pos",
+        "Applications.N5CubicMesh.sandwich",
+        "Applications.N5CubicMesh.trial",
+        "NonlocalKernel.DiscreteComparison.extend"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.normalized_limit",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 233,
+      "end": 239,
+      "signature": "Filter.Tendsto\n  (fun k => Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k)\n  Filter.atTop (nhds (1 / 16))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.normalized_bounds",
+        "Applications.N5CubicMesh.peak",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_limit"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.peak",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 163,
+      "end": 163,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.center",
+        "Applications.N5CubicMesh.err",
+        "Applications.N5CubicMesh.grid"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.radius",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.radius_le",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 33,
+      "end": 36,
+      "signature": "∀ (k : ℕ), Applications.N5CubicMesh.radius k ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.radius"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.radius_limit",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 46,
+      "end": 48,
+      "signature": "Filter.Tendsto Applications.N5CubicMesh.radius Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.h_limit",
+        "Applications.N5CubicMesh.radius"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.radius_pos",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 31,
+      "end": 31,
+      "signature": "∀ (k : ℕ), 0 < Applications.N5CubicMesh.radius k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.h_pos",
+        "Applications.N5CubicMesh.radius"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.row_order",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 88,
+      "end": 93,
+      "signature": "∀ {d x : ℝ},\n  0 < d →\n    ∀ {a b : ℝ → ℝ},\n      a x = b x →\n        b (x - d / 2) ≤ a (x - d / 2) →\n          b (x + 3 * d / 4) ≤ a (x + 3 * d / 4) →\n            NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n                (Applications.N5Cubic.node d) 0 a x ≤\n              NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n                (Applications.N5Cubic.node d) 0 b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.action",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.sandwich",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 187,
+      "end": 204,
+      "signature": "∀ (k : ℕ),\n  Applications.N5CubicMesh.trial k 0 ≤ Applications.N5CubicMesh.err k ∧\n    Applications.N5CubicMesh.err k ≤\n      Applications.N5CubicMesh.trial k (Applications.N5CubicMesh.radius k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Compatibility.Mesh",
+        "Applications.N5Compatibility.Mesh.exterior",
+        "Applications.N5Compatibility.Mesh.solution",
+        "Applications.N5Compatibility.rates",
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.cubic",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5Cubic.row_pos",
+        "Applications.N5Cubic.source",
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.clipped_large",
+        "Applications.N5CubicMesh.clipped_small",
+        "Applications.N5CubicMesh.err",
+        "Applications.N5CubicMesh.error_equation",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.h",
+        "Applications.N5CubicMesh.mesh",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.radius_pos",
+        "Applications.N5CubicMesh.trial",
+        "Applications.N5CubicMesh.trial_equation",
+        "NonlocalKernel.DiscreteComparison.compare",
+        "NonlocalKernel.DiscreteComparison.extend",
+        "NonlocalKernel.DiscreteComparison.restricted"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.trial",
+      "module": "Applications.N5CubicMesh",
+      "kind": "definition",
+      "start": 176,
+      "end": 177,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.radius",
+        "NonlocalKernel.DiscreteComparison.extend"
+      ]
+    },
+    {
+      "name": "Applications.N5CubicMesh.trial_equation",
+      "module": "Applications.N5CubicMesh",
+      "kind": "theorem",
+      "start": 179,
+      "end": 185,
+      "signature": "∀ (k : ℕ) (r x : ℝ),\n  NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n      (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n      (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n      (Applications.N5CubicMesh.trial k r) x =\n    Applications.N5CubicMesh.radius k / 4 *\n      NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap r) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N5Cubic.J",
+        "Applications.N5Cubic.node",
+        "Applications.N5Cubic.row",
+        "Applications.N5CubicMesh.cap",
+        "Applications.N5CubicMesh.grid",
+        "Applications.N5CubicMesh.radius",
+        "Applications.N5CubicMesh.trial",
+        "NonlocalKernel.DiscreteComparison.extend",
+        "NonlocalKernel.DiscreteComparison.extend_eq",
+        "NonlocalKernel.DiscreteComparison.op",
+        "NonlocalKernel.DiscreteComparison.restricted",
+        "NonlocalKernel.DiscreteComparison.restricted_scale"
+      ]
     },
     {
       "name": "Applications.N5MinimumNorm.basis",
@@ -15660,6 +17217,128 @@
       "requires": []
     },
     {
+      "name": "NonlocalKernel.Barrier.continuous",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "theorem",
+      "start": 30,
+      "end": 32,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {F : X → ℝ},\n  Continuous F →\n    ∀ (C : ℝ), Continuous (Function.uncurry (NonlocalKernel.Barrier.wave F C))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.wave"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.excess",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "{X : Type u_1} → (X → ℝ) → ℝ → ℝ → (X → ℝ → ℝ) → X → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.wave"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.lower",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "theorem",
+      "start": 72,
+      "end": 86,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {u : X → ℝ → ℝ} {F : X → ℝ}\n  {C T : ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry u) →\n      Continuous F →\n        (∀ x ∈ K, F x < u x 0) →\n          (∀ x ∈ K,\n              ∀ t ∈ Set.Ioc 0 T,\n                NonlocalKernel.Contact.At K (NonlocalKernel.Barrier.margin u F C) x t →\n                  ∃ d, HasDerivAt (u x) d t ∧ -C * u x t < d) →\n            ∀ x ∈ K, ∀ t ∈ Set.Icc 0 T, NonlocalKernel.Barrier.wave F (-C) x t < u x t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.continuous",
+        "NonlocalKernel.Barrier.margin",
+        "NonlocalKernel.Barrier.speed",
+        "NonlocalKernel.Barrier.wave",
+        "NonlocalKernel.Contact.At",
+        "NonlocalKernel.Contact.Earlier",
+        "NonlocalKernel.Contact.strict"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.margin",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "{X : Type u_1} → (X → ℝ → ℝ) → (X → ℝ) → ℝ → X → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.wave"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.speed",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "theorem",
+      "start": 35,
+      "end": 41,
+      "signature": "∀ {X : Type u_1} (F : X → ℝ) (C : ℝ) (x : X) (t : ℝ),\n  HasDerivAt (NonlocalKernel.Barrier.wave F C x) (C * NonlocalKernel.Barrier.wave F C x t)\n    t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.wave"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.upper",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "theorem",
+      "start": 43,
+      "end": 70,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {u : X → ℝ → ℝ} {F : X → ℝ}\n  {C T : ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry u) →\n      Continuous F →\n        (∀ x ∈ K, u x 0 ≤ F x) →\n          (∀ (ε : ℝ),\n              0 < ε →\n                ∀ x ∈ K,\n                  ∀ t ∈ Set.Ioc 0 T,\n                    NonlocalKernel.Contact.At K (NonlocalKernel.Barrier.excess F C ε u) x\n                        t →\n                      ∃ d, HasDerivAt (u x) d t ∧ d < C * u x t) →\n            ∀ x ∈ K, ∀ t ∈ Set.Icc 0 T, u x t ≤ NonlocalKernel.Barrier.wave F C x t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Barrier.continuous",
+        "NonlocalKernel.Barrier.excess",
+        "NonlocalKernel.Barrier.speed",
+        "NonlocalKernel.Barrier.wave",
+        "NonlocalKernel.Contact.At",
+        "NonlocalKernel.Contact.Earlier",
+        "NonlocalKernel.Contact.strict"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Barrier.wave",
+      "module": "NonlocalKernel.Barrier",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "{X : Type u_1} → (X → ℝ) → ℝ → X → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.BondHistory.axis",
       "module": "NonlocalKernel.BondHistory",
       "kind": "definition",
@@ -20179,6 +21858,101 @@
       ]
     },
     {
+      "name": "NonlocalKernel.Contact.At",
+      "module": "NonlocalKernel.Contact",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{X : Type u_1} → Set X → (X → ℝ → ℝ) → X → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Contact.Earlier"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Contact.Earlier",
+      "module": "NonlocalKernel.Contact",
+      "kind": "definition",
+      "start": 21,
+      "end": 22,
+      "signature": "{X : Type u_1} → Set X → (X → ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Contact.first",
+      "module": "NonlocalKernel.Contact",
+      "kind": "theorem",
+      "start": 43,
+      "end": 73,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {T : ℝ} {F : X → ℝ → ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry F) →\n      (∀ x ∈ K, 0 < F x 0) →\n        (∃ x ∈ K, ∃ t ∈ Set.Icc 0 T, F x t ≤ 0) →\n          ∃ x ∈ K, ∃ t ∈ Set.Ioc 0 T, NonlocalKernel.Contact.At K F x t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Contact.At",
+        "NonlocalKernel.Contact.Earlier",
+        "NonlocalKernel.Contact.reaches"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Contact.reaches",
+      "module": "NonlocalKernel.Contact",
+      "kind": "theorem",
+      "start": 39,
+      "end": 41,
+      "signature": "∀ {t : ℝ} {f : ℝ → ℝ},\n  Continuous f → 0 < f 0 → 0 ≤ t → f t ≤ 0 → ∃ s ∈ Set.Icc 0 t, f s = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Contact.slope_nonpositive",
+      "module": "NonlocalKernel.Contact",
+      "kind": "theorem",
+      "start": 27,
+      "end": 37,
+      "signature": "∀ {t : ℝ} {f : ℝ → ℝ} {d : ℝ},\n  0 < t → (∀ s ∈ Set.Ico 0 t, 0 < f s) → f t = 0 → HasDerivAt f d t → d ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Contact.strict",
+      "module": "NonlocalKernel.Contact",
+      "kind": "theorem",
+      "start": 75,
+      "end": 83,
+      "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] {K : Set X} {T : ℝ} {F : X → ℝ → ℝ},\n  IsCompact K →\n    Continuous (Function.uncurry F) →\n      (∀ x ∈ K, 0 < F x 0) →\n        (∀ x ∈ K,\n            ∀ t ∈ Set.Ioc 0 T,\n              NonlocalKernel.Contact.At K F x t → ∃ d, HasDerivAt (F x) d t ∧ 0 < d) →\n          ∀ x ∈ K, ∀ t ∈ Set.Icc 0 T, 0 < F x t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Contact.At",
+        "NonlocalKernel.Contact.Earlier",
+        "NonlocalKernel.Contact.first",
+        "NonlocalKernel.Contact.slope_nonpositive"
+      ]
+    },
+    {
       "name": "NonlocalKernel.Convolution.Density",
       "module": "NonlocalKernel.Convolution",
       "kind": "definition",
@@ -21147,6 +22921,260 @@
         "NonlocalKernel.CubicSpline.Bound",
         "NonlocalKernel.CubicSpline.value"
       ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.absolute",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 65,
+      "end": 77,
+      "signature": "∀ {β d t S u : ℝ},\n  0 < t →\n    0 ≤ d →\n      0 ≤ β →\n        0 ≤ S →\n          NonlocalKernel.Delay.value β S (t + d) ≤ u →\n            u ≤ NonlocalKernel.Delay.value β S t → |t ^ β * u - S| ≤ β * (d / t) * S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.deficit",
+        "NonlocalKernel.Delay.identity",
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.bracket",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "definition",
+      "start": 55,
+      "end": 56,
+      "signature": "{X : Type u_1} → ℝ → ℝ → (X → ℝ) → (ℝ → X → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.coefficient",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "definition",
+      "start": 58,
+      "end": 58,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Delay.deficit",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 33,
+      "end": 38,
+      "signature": "∀ {β d t : ℝ}, 0 < t → 0 ≤ d → 0 ≤ β → 1 - NonlocalKernel.Delay.ratio β d t ≤ β * (d / t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.translate"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.identity",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 40,
+      "end": 44,
+      "signature": "∀ {d t : ℝ},\n  0 < t →\n    0 ≤ d →\n      ∀ (β S : ℝ),\n        NonlocalKernel.Delay.value β S (t + d) =\n          NonlocalKernel.Delay.value β S t * NonlocalKernel.Delay.ratio β d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.logarithmic",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "theorem",
+      "start": 79,
+      "end": 88,
+      "signature": "∀ {β d t : ℝ} {X : Type u_1} {u : ℝ → X → ℝ} {S : X → ℝ} [inst : MeasurableSpace X]\n  {μ : MeasureTheory.Measure X},\n  1 ≤ t →\n    0 ≤ d →\n      0 ≤ β →\n        (∀ (x : X), 0 ≤ S x) →\n          MeasureTheory.Integrable S μ →\n            MeasureTheory.Integrable (u t) μ →\n              NonlocalKernel.Delay.bracket β d S u t →\n                ∫ (x : X), |(1 + t) ^ β * u t x - S x| ∂μ ≤\n                  (NonlocalKernel.Delay.coefficient β d * ∫ (x : X), S x ∂μ) *\n                    Real.exp (-Real.log (1 + t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.bracket",
+        "NonlocalKernel.Delay.coefficient",
+        "NonlocalKernel.Delay.shifted",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.ratio",
+      "module": "NonlocalKernel.Delay",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Delay.relative",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 46,
+      "end": 54,
+      "signature": "∀ {β d t S u : ℝ},\n  0 < t →\n    0 ≤ d →\n      0 ≤ β →\n        0 < S →\n          NonlocalKernel.Delay.value β S (t + d) ≤ u →\n            u ≤ NonlocalKernel.Delay.value β S t →\n              |u / NonlocalKernel.Delay.value β S t - 1| ≤ β * (d / t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.deficit",
+        "NonlocalKernel.Delay.identity",
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.separation",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "theorem",
+      "start": 45,
+      "end": 53,
+      "signature": "∀ {t m : ℝ} {X : Type u_1} {U : ℝ → X → ℝ},\n  1 < m →\n    (∀ (k t : ℝ), 0 < k → 0 < t → ∀ (x : X), U t x = k * U (k ^ (m - 1) * t) x) →\n      0 < t → ∀ (x : X), U t x = NonlocalKernel.Delay.value (m - 1)⁻¹ (U 1 x) t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.sharp",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "theorem",
+      "start": 26,
+      "end": 41,
+      "signature": "∀ {d : ℝ} (β : ℝ),\n  0 ≤ d →\n    Filter.Tendsto (fun t => t * (1 - NonlocalKernel.Delay.ratio β d t)) Filter.atTop\n      (nhds (β * d))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.translate"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.shifted",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 79,
+      "end": 120,
+      "signature": "∀ {β d t S u : ℝ},\n  1 ≤ t →\n    0 ≤ d →\n      0 ≤ β →\n        0 ≤ S →\n          NonlocalKernel.Delay.value β S (t + d) ≤ u →\n            u ≤ NonlocalKernel.Delay.value β S t →\n              |(1 + t) ^ β * u - S| ≤\n                2 * β * (d + 2 ^ β) * Real.exp (-Real.log (1 + t)) * S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.absolute",
+        "NonlocalKernel.Delay.deficit",
+        "NonlocalKernel.Delay.ratio",
+        "NonlocalKernel.Delay.translate",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.stated",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 56,
+      "end": 63,
+      "signature": "∀ {β d t S u : ℝ},\n  0 < t →\n    0 ≤ d →\n      d ≤ t →\n        0 ≤ β →\n          0 < S →\n            NonlocalKernel.Delay.value β S (t + d) ≤ u →\n              u ≤ NonlocalKernel.Delay.value β S t →\n                |u / NonlocalKernel.Delay.value β S t - 1| ≤ 2 * β * (d / (t + d))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.relative",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.translate",
+      "module": "NonlocalKernel.Delay",
+      "kind": "theorem",
+      "start": 28,
+      "end": 31,
+      "signature": "∀ {d t : ℝ},\n  0 < t → 0 ≤ d → ∀ (β : ℝ), NonlocalKernel.Delay.ratio β d t = ((1 + d / t) ^ β)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.ratio"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.uniform",
+      "module": "NonlocalKernel.DelayedFlow",
+      "kind": "theorem",
+      "start": 60,
+      "end": 75,
+      "signature": "∀ {β d : ℝ} {X : Type u_1} {u : ℝ → X → ℝ} {S : X → ℝ},\n  0 ≤ d →\n    0 ≤ β →\n      ∀ {B : ℝ},\n        (∀ (x : X), 0 ≤ S x) →\n          (∀ (x : X), S x ≤ B) →\n            (∀ᶠ (t : ℝ) in Filter.atTop, NonlocalKernel.Delay.bracket β d S u t) →\n              TendstoUniformly (fun t x => (1 + t) ^ β * u t x) S Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Delay.bracket",
+        "NonlocalKernel.Delay.coefficient",
+        "NonlocalKernel.Delay.shifted",
+        "NonlocalKernel.Delay.value"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Delay.value",
+      "module": "NonlocalKernel.Delay",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonlocalKernel.Directional.centered",
@@ -27265,6 +29293,78 @@
       ]
     },
     {
+      "name": "NonlocalKernel.ImplicitFlow.TestedEnergy",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "inductive",
+      "start": 81,
+      "end": 88,
+      "signature": "{X : Type u_1} →\n  {Y : Type u_2} →\n    [inst : MeasurableSpace X] →\n      [inst_1 : MeasurableSpace Y] →\n        MeasureTheory.Measure X →\n          MeasureTheory.Measure Y → ℝ → (X → ℝ) → (X → ℝ) → (Y → ℝ) → (Y → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.bulk",
+        "NonlocalKernel.ImplicitFlow.potential",
+        "NonlocalKernel.ImplicitFlow.pressure"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.accumulated",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 104,
+      "end": 112,
+      "signature": "∀ {m : ℝ} {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X]\n  [inst_1 : MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}\n  {P : ℕ → X → ℝ} {ρ G : ℕ → Y → ℝ} {N : ℕ},\n  0 < m →\n    (∀ k < N,\n        NonlocalKernel.ImplicitFlow.TestedEnergy μ ν m (P (k + 1)) (P k) (ρ k) (G k)) →\n      ∑ k ∈ Finset.range N, NonlocalKernel.ImplicitFlow.bulk ν (ρ k) (G k) +\n          NonlocalKernel.ImplicitFlow.storage μ m (P N) ≤\n        NonlocalKernel.ImplicitFlow.storage μ m (P 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.TestedEnergy",
+        "NonlocalKernel.ImplicitFlow.budget",
+        "NonlocalKernel.ImplicitFlow.bulk",
+        "NonlocalKernel.ImplicitFlow.storage"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.budget",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 90,
+      "end": 102,
+      "signature": "∀ {m : ℝ} {X : Type u_1} {Y : Type u_2} [inst : MeasurableSpace X]\n  [inst_1 : MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}\n  {u f : X → ℝ} {ρ G : Y → ℝ},\n  0 < m →\n    NonlocalKernel.ImplicitFlow.TestedEnergy μ ν m u f ρ G →\n      0 ≤ NonlocalKernel.ImplicitFlow.bulk ν ρ G ∧\n        NonlocalKernel.ImplicitFlow.bulk ν ρ G +\n            NonlocalKernel.ImplicitFlow.storage μ m u ≤\n          NonlocalKernel.ImplicitFlow.storage μ m f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.TestedEnergy",
+        "NonlocalKernel.ImplicitFlow.bulk",
+        "NonlocalKernel.ImplicitFlow.potential",
+        "NonlocalKernel.ImplicitFlow.pressure",
+        "NonlocalKernel.ImplicitFlow.storage",
+        "NonlocalKernel.ImplicitFlow.support"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.bulk",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "definition",
+      "start": 78,
+      "end": 79,
+      "signature": "{Y : Type u_2} →\n  [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → ℝ) → (Y → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.ImplicitFlow.comparison",
       "module": "NonlocalKernel.ImplicitFlow",
       "kind": "theorem",
@@ -27322,6 +29422,36 @@
         "NonlocalKernel.OrderGap.gap",
         "NonlocalKernel.OrderGap.pass"
       ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.magnitude",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 36,
+      "end": 41,
+      "signature": "∀ {m : ℝ}, 0 < m → ∀ (x : ℝ), |NonlocalKernel.ImplicitFlow.pressure m x| = |x| ^ m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.pressure"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.potential",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "definition",
+      "start": 52,
+      "end": 52,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonlocalKernel.ImplicitFlow.pressure",
@@ -27394,6 +29524,59 @@
       ]
     },
     {
+      "name": "NonlocalKernel.ImplicitFlow.storage",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "definition",
+      "start": 75,
+      "end": 76,
+      "signature": "{X : Type u_1} → [inst : MeasurableSpace X] → MeasureTheory.Measure X → ℝ → (X → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.potential"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.support",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 54,
+      "end": 70,
+      "signature": "∀ {m : ℝ},\n  0 < m →\n    ∀ (x y : ℝ),\n      NonlocalKernel.ImplicitFlow.potential m x -\n          NonlocalKernel.ImplicitFlow.potential m y ≤\n        (x - y) * NonlocalKernel.ImplicitFlow.pressure m x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.magnitude",
+        "NonlocalKernel.ImplicitFlow.potential",
+        "NonlocalKernel.ImplicitFlow.pressure",
+        "NonlocalKernel.ImplicitFlow.tangent",
+        "NonlocalKernel.ImplicitFlow.work",
+        "NonlocalKernel.PowerTest.split_power"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.tangent",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 23,
+      "end": 34,
+      "signature": "∀ {a b p : ℝ}, 1 < p → 0 ≤ a → 0 ≤ b → a ^ p - b ^ p ≤ p * a ^ (p - 1) * (a - b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PowerTest.cutoff"
+      ]
+    },
+    {
       "name": "NonlocalKernel.ImplicitFlow.trace",
       "module": "NonlocalKernel.ImplicitFlow",
       "kind": "definition",
@@ -27407,6 +29590,26 @@
       ],
       "requires": [
         "NonlocalKernel.ImplicitFlow.pressure"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ImplicitFlow.work",
+      "module": "NonlocalKernel.ImplicitEnergy",
+      "kind": "theorem",
+      "start": 43,
+      "end": 50,
+      "signature": "∀ {m : ℝ}, 0 < m → ∀ (x : ℝ), x * NonlocalKernel.ImplicitFlow.pressure m x = |x| ^ (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ImplicitFlow.magnitude",
+        "NonlocalKernel.ImplicitFlow.pressure",
+        "NonlocalKernel.ImplicitFlow.pressure_strict",
+        "NonlocalKernel.ImplicitFlow.pressure_zero",
+        "NonlocalKernel.PowerTest.split_power"
       ]
     },
     {
@@ -32088,6 +34291,637 @@
       ]
     },
     {
+      "name": "NonlocalKernel.PhaseChain.Lift",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "definition",
+      "start": 32,
+      "end": 34,
+      "signature": "ℝ → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.domain"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.agrees",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "ℝ → (ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.agrees.label",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "theorem",
+      "start": 47,
+      "end": 53,
+      "signature": "∀ {δ x : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.PhaseChain.agrees δ f x →\n    ∃ k, f x - NonlocalKernel.PhaseChain.ramp δ x = ↑k * (2 * Real.pi)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.compare_scales",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "theorem",
+      "start": 27,
+      "end": 61,
+      "signature": "∀ {δ ε : ℝ} {N : ℕ} {f : ℝ → ℝ},\n  0 < δ →\n    2 * δ < 1 →\n      0 < ε →\n        0 < N →\n          2 ≤ ↑N * δ →\n            Measurable f →\n              NonlocalKernel.PhaseChain.Lift δ f →\n                ENNReal.ofReal (Real.pi ^ 2 / 2 * ((1 - (2 * δ) ^ ε) / ε)) ≤\n                  (1 + ENNReal.ofReal (↑N ^ ε)) * NonlocalKernel.PhaseChain.energy ε f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.Lift",
+        "NonlocalKernel.PhaseChain.density",
+        "NonlocalKernel.PhaseChain.density_measurable",
+        "NonlocalKernel.PhaseChain.dilation",
+        "NonlocalKernel.PhaseChain.energy",
+        "NonlocalKernel.PhaseChain.energy_eq",
+        "NonlocalKernel.PhaseChain.weighted_lower"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.cost",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "definition",
+      "start": 36,
+      "end": 39,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.domain"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.cost_nonneg",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ (f : ℝ → ℝ) (h x : ℝ), 0 ≤ NonlocalKernel.PhaseChain.cost f h x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.cost",
+        "NonlocalKernel.PhaseChain.domain"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.crossing",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "theorem",
+      "start": 81,
+      "end": 131,
+      "signature": "∀ {δ H x : ℝ} {f : ℝ → ℝ},\n  0 < δ →\n    H ∈ Set.Ioo (2 * δ) 1 →\n      ∀ {N : ℕ},\n        0 < N →\n          2 * (H / ↑N) ≤ δ →\n            x ∈ Set.Ioo (δ - H) 0 →\n              (∀ j ≤ N,\n                  x + ↑j * (H / ↑N) ∈ NonlocalKernel.PhaseChain.domain →\n                    NonlocalKernel.PhaseChain.agrees δ f (x + ↑j * (H / ↑N))) →\n                Real.pi ^ 2 ≤\n                  NonlocalKernel.PhaseChain.cost f H x +\n                    ∑ j ∈ Finset.range N,\n                      NonlocalKernel.PhaseChain.cost f (H / ↑N) (x + ↑j * (H / ↑N))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.cost",
+        "NonlocalKernel.PhaseChain.cost_nonneg",
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.ramp",
+        "NonlocalKernel.PhaseChain.ramp_short",
+        "NonlocalKernel.PhaseChain.same_label"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.density",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "ℝ → (ℝ → ℝ) → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.radial",
+        "NonlocalKernel.PhaseChain.slice"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.density_measurable",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "theorem",
+      "start": 41,
+      "end": 42,
+      "signature": "∀ {f : ℝ → ℝ} (ε : ℝ), Measurable f → Measurable (NonlocalKernel.PhaseChain.density ε f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.density",
+        "NonlocalKernel.PhaseChain.radial",
+        "NonlocalKernel.PhaseChain.radial_measurable",
+        "NonlocalKernel.PhaseChain.slice",
+        "NonlocalKernel.PhaseChain.slice_measurable"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.dilation",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "theorem",
+      "start": 71,
+      "end": 80,
+      "signature": "∀ {g : ℝ → ENNReal},\n  Measurable g →\n    ∀ {r : ℝ}, 0 < r → ∫⁻ (h : ℝ), g (h / r) = ENNReal.ofReal r * ∫⁻ (h : ℝ), g h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.domain",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.energy",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "definition",
+      "start": 32,
+      "end": 35,
+      "signature": "ℝ → (ℝ → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.domain"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.energy_congr",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "theorem",
+      "start": 60,
+      "end": 67,
+      "signature": "∀ {f g : ℝ → ℝ} (ε : ℝ),\n  f =ᵐ[MeasureTheory.volume.restrict NonlocalKernel.PhaseChain.domain] g →\n    NonlocalKernel.PhaseChain.energy ε f = NonlocalKernel.PhaseChain.energy ε g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.energy"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.energy_eq",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "theorem",
+      "start": 44,
+      "end": 69,
+      "signature": "∀ {f : ℝ → ℝ} (ε : ℝ),\n  Measurable f →\n    NonlocalKernel.PhaseChain.energy ε f =\n      ∫⁻ (h : ℝ), NonlocalKernel.PhaseChain.density ε f h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.density",
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.energy",
+        "NonlocalKernel.PhaseChain.expense",
+        "NonlocalKernel.PhaseChain.expense_at",
+        "NonlocalKernel.PhaseChain.expense_measurable",
+        "NonlocalKernel.PhaseChain.radial",
+        "NonlocalKernel.PhaseChain.radial_measurable"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.energy_lower",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "theorem",
+      "start": 30,
+      "end": 58,
+      "signature": "∀ {ε : ℝ} {f : ℝ → ℝ},\n  ε ∈ Set.Ioc 0 1 →\n    Measurable f →\n      NonlocalKernel.PhaseChain.Lift (NonlocalKernel.PhaseChain.width ε) f →\n        ENNReal.ofReal (NonlocalKernel.PhaseChain.rate / ε) ≤\n          NonlocalKernel.PhaseChain.energy ε f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.Lift",
+        "NonlocalKernel.PhaseChain.compare_scales",
+        "NonlocalKernel.PhaseChain.energy",
+        "NonlocalKernel.PhaseChain.rate",
+        "NonlocalKernel.PhaseChain.subdivision",
+        "NonlocalKernel.PhaseChain.width",
+        "NonlocalKernel.PhaseChain.width_power",
+        "NonlocalKernel.PhaseChain.width_small"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.expense",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.cost"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.expense_at",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "theorem",
+      "start": 38,
+      "end": 39,
+      "signature": "∀ {f : ℝ → ℝ},\n  Measurable f → ∀ (h : ℝ), Measurable (NonlocalKernel.PhaseChain.expense f h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.expense",
+        "NonlocalKernel.PhaseChain.expense_measurable"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.expense_measurable",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "theorem",
+      "start": 27,
+      "end": 33,
+      "signature": "∀ {f : ℝ → ℝ},\n  Measurable f → Measurable (Function.uncurry (NonlocalKernel.PhaseChain.expense f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.cost",
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.expense"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.radial",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℝ → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.radial_measurable",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ (ε : ℝ), Measurable (NonlocalKernel.PhaseChain.radial ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.radial"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.ramp",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "definition",
+      "start": 26,
+      "end": 27,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.ramp_short",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "theorem",
+      "start": 55,
+      "end": 64,
+      "signature": "∀ {δ h : ℝ},\n  0 < δ →\n    0 ≤ h →\n      2 * h ≤ δ →\n        ∀ (x : ℝ),\n          |NonlocalKernel.PhaseChain.ramp δ (x + h) -\n                NonlocalKernel.PhaseChain.ramp δ x| ≤\n            Real.pi",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.rate",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "definition",
+      "start": 20,
+      "end": 21,
+      "signature": "ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.rate_pos",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "theorem",
+      "start": 23,
+      "end": 26,
+      "signature": "0 < NonlocalKernel.PhaseChain.rate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.rate",
+        "NonlocalKernel.PhaseChain.two_lt_exp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.same_label",
+      "module": "NonlocalKernel.PhaseChain",
+      "kind": "theorem",
+      "start": 66,
+      "end": 79,
+      "signature": "∀ {δ x y : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.PhaseChain.agrees δ f x →\n    NonlocalKernel.PhaseChain.agrees δ f y →\n      |f y - f x| < Real.pi →\n        |NonlocalKernel.PhaseChain.ramp δ y - NonlocalKernel.PhaseChain.ramp δ x| ≤\n            Real.pi →\n          f y - NonlocalKernel.PhaseChain.ramp δ y =\n            f x - NonlocalKernel.PhaseChain.ramp δ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.agrees.label",
+        "NonlocalKernel.PhaseChain.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.seminorm",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "definition",
+      "start": 69,
+      "end": 70,
+      "signature": "ℝ → (ℝ → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.energy"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.seminorm_lower",
+      "module": "NonlocalKernel.LiftEstimate",
+      "kind": "theorem",
+      "start": 72,
+      "end": 85,
+      "signature": "∀ {ε : ℝ} {f : ℝ → ℝ},\n  ε ∈ Set.Ioc 0 1 →\n    AEMeasurable f (MeasureTheory.volume.restrict NonlocalKernel.PhaseChain.domain) →\n      (∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict NonlocalKernel.PhaseChain.domain,\n          NonlocalKernel.PhaseChain.agrees (NonlocalKernel.PhaseChain.width ε) f x) →\n        ENNReal.ofReal (NonlocalKernel.PhaseChain.rate ^ (1 / 2) * ε ^ (-(1 / 2))) ≤\n          NonlocalKernel.PhaseChain.seminorm ε f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.Lift",
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.energy",
+        "NonlocalKernel.PhaseChain.energy_congr",
+        "NonlocalKernel.PhaseChain.energy_lower",
+        "NonlocalKernel.PhaseChain.ramp",
+        "NonlocalKernel.PhaseChain.rate",
+        "NonlocalKernel.PhaseChain.rate_pos",
+        "NonlocalKernel.PhaseChain.seminorm",
+        "NonlocalKernel.PhaseChain.width"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.slice",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "(ℝ → ℝ) → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.expense"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.slice_lower",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "theorem",
+      "start": 41,
+      "end": 75,
+      "signature": "∀ {δ H : ℝ} {N : ℕ} {f : ℝ → ℝ},\n  0 < δ →\n    H ∈ Set.Ioo (2 * δ) 1 →\n      0 < N →\n        2 * (H / ↑N) ≤ δ →\n          Measurable f →\n            NonlocalKernel.PhaseChain.Lift δ f →\n              ENNReal.ofReal (Real.pi ^ 2 * (H / 2)) ≤\n                NonlocalKernel.PhaseChain.slice f H +\n                  ↑N * NonlocalKernel.PhaseChain.slice f (H / ↑N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.Lift",
+        "NonlocalKernel.PhaseChain.agrees",
+        "NonlocalKernel.PhaseChain.cost",
+        "NonlocalKernel.PhaseChain.cost_nonneg",
+        "NonlocalKernel.PhaseChain.crossing",
+        "NonlocalKernel.PhaseChain.domain",
+        "NonlocalKernel.PhaseChain.expense",
+        "NonlocalKernel.PhaseChain.expense_at",
+        "NonlocalKernel.PhaseChain.slice"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.slice_measurable",
+      "module": "NonlocalKernel.PhaseCost",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ {f : ℝ → ℝ}, Measurable f → Measurable (NonlocalKernel.PhaseChain.slice f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.expense",
+        "NonlocalKernel.PhaseChain.expense_measurable",
+        "NonlocalKernel.PhaseChain.slice"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.subdivision",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "theorem",
+      "start": 82,
+      "end": 99,
+      "signature": "∀ {ε : ℝ},\n  ε ∈ Set.Ioc 0 1 →\n    ∃ N, 0 < N ∧ 2 ≤ ↑N * NonlocalKernel.PhaseChain.width ε ∧ ↑N ^ ε ≤ 3 * Real.exp 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.width",
+        "NonlocalKernel.PhaseChain.width_power",
+        "NonlocalKernel.PhaseChain.width_small"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.two_lt_exp",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "theorem",
+      "start": 69,
+      "end": 70,
+      "signature": "2 < Real.exp 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.weighted_lower",
+      "module": "NonlocalKernel.RampEnergy",
+      "kind": "theorem",
+      "start": 82,
+      "end": 105,
+      "signature": "∀ {δ H : ℝ} {N : ℕ} {f : ℝ → ℝ},\n  0 < δ →\n    H ∈ Set.Ioo (2 * δ) 1 →\n      0 < N →\n        2 * (H / ↑N) ≤ δ →\n          Measurable f →\n            NonlocalKernel.PhaseChain.Lift δ f →\n              ∀ (ε : ℝ),\n                ENNReal.ofReal (Real.pi ^ 2 / 2) * ENNReal.ofReal (H ^ (ε - 1)) ≤\n                  NonlocalKernel.PhaseChain.density ε f H +\n                    ENNReal.ofReal (↑N ^ (ε - 1)) *\n                      NonlocalKernel.PhaseChain.density ε f (H / ↑N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.Lift",
+        "NonlocalKernel.PhaseChain.density",
+        "NonlocalKernel.PhaseChain.radial",
+        "NonlocalKernel.PhaseChain.slice",
+        "NonlocalKernel.PhaseChain.slice_lower"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.width",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "definition",
+      "start": 63,
+      "end": 64,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.width_power",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "theorem",
+      "start": 66,
+      "end": 67,
+      "signature": "∀ {ε : ℝ}, 0 < ε → NonlocalKernel.PhaseChain.width ε ^ ε = (Real.exp 1)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.width"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PhaseChain.width_small",
+      "module": "NonlocalKernel.RampScales",
+      "kind": "theorem",
+      "start": 72,
+      "end": 80,
+      "signature": "∀ {ε : ℝ}, ε ∈ Set.Ioc 0 1 → 2 * NonlocalKernel.PhaseChain.width ε < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PhaseChain.two_lt_exp",
+        "NonlocalKernel.PhaseChain.width",
+        "NonlocalKernel.PhaseChain.width_power"
+      ]
+    },
+    {
       "name": "NonlocalKernel.PhaseLimit.Wells",
       "module": "NonlocalKernel.PhaseLimit",
       "kind": "inductive",
@@ -34127,6 +36961,294 @@
       "requires": []
     },
     {
+      "name": "NonlocalKernel.ReflectedLoad.ae_parts",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 143,
+      "end": 155,
+      "signature": "∀ {k : ℝ → ℝ} {h : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h →\n      Measurable f →\n        MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n          NonlocalKernel.ReflectedLoad.corrected k h\n              f =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)]\n            f -\n              (1 / 2) •\n                (NonlocalKernel.ReflectedLoad.part k h 0 f +\n                  NonlocalKernel.ReflectedLoad.part k h 1 f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.part_bound",
+        "NonlocalKernel.ReflectedLoad.reflected",
+        "NonlocalKernel.ReflectedLoad.weight",
+        "NonlocalKernel.Schur.correction"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.collar",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 43,
+      "end": 43,
+      "signature": "ℝ → ℝ → Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.corrected",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 128,
+      "end": 131,
+      "signature": "(ℝ → ℝ) → ℝ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.envelope",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 72,
+      "end": 125,
+      "signature": "∀ {k : ℝ → ℝ} {h c : ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h →\n      c = 0 ∨ c = 1 →\n        NonlocalKernel.Schur.Envelope (MeasureTheory.volume.restrict (Set.Ioo 0 1))\n          (NonlocalKernel.ReflectedLoad.reflected k h c)\n          (NonlocalKernel.ReflectedLoad.majorant k h c)\n          (NonlocalKernel.ReflectedLoad.collar h c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondScale.scaled",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.majorant",
+        "NonlocalKernel.ReflectedLoad.moment",
+        "NonlocalKernel.ReflectedLoad.normalized",
+        "NonlocalKernel.ReflectedLoad.reflected",
+        "NonlocalKernel.ReflectedLoad.weight",
+        "NonlocalKernel.Schur.Envelope"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.majorant",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.moment"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.mem",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 157,
+      "end": 161,
+      "signature": "∀ {k : ℝ → ℝ} {h : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h →\n      Measurable f →\n        MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n          MeasureTheory.MemLp (NonlocalKernel.ReflectedLoad.corrected k h f) 2\n            (MeasureTheory.volume.restrict (Set.Ioo 0 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.ae_parts",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.part_bound",
+        "NonlocalKernel.ReflectedLoad.reflected"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.moment",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.normalized",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 49,
+      "end": 62,
+      "signature": "∀ {k : ℝ → ℝ} {h : ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h → ∫ (r : ℝ), NonlocalKernel.ReflectedLoad.moment k h r = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondScale.scaled",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.moment",
+        "NonlocalKernel.ReflectedLoad.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.part",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 45,
+      "end": 45,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.reflected",
+        "NonlocalKernel.Schur.correction"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.part_bound",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 133,
+      "end": 141,
+      "signature": "∀ {k : ℝ → ℝ} {h c : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h →\n      c = 0 ∨ c = 1 →\n        Measurable f →\n          MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n            MeasureTheory.MemLp (NonlocalKernel.ReflectedLoad.part k h c f) 2\n                (MeasureTheory.volume.restrict (Set.Ioo 0 1)) ∧\n              ∫ (x : ℝ) in Set.Ioo 0 1, NonlocalKernel.ReflectedLoad.part k h c f x = 0 ∧\n                ∫ (x : ℝ) in Set.Ioo 0 1,\n                      NonlocalKernel.ReflectedLoad.part k h c f x ^ 2 ≤\n                    4 *\n                      ∫ (x : ℝ) in NonlocalKernel.ReflectedLoad.collar h c,\n                        f x ^ 2 ∂MeasureTheory.volume.restrict (Set.Ioo 0 1) ∧\n                  ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo 0 1),\n                    MeasureTheory.Integrable\n                      (fun y =>\n                        NonlocalKernel.ReflectedLoad.reflected k h c x y * (f x + f y))\n                      (MeasureTheory.volume.restrict (Set.Ioo 0 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.envelope",
+        "NonlocalKernel.ReflectedLoad.majorant",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.reflected",
+        "NonlocalKernel.Schur.Envelope.estimate",
+        "NonlocalKernel.Schur.correction"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.part_limit",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 201,
+      "end": 220,
+      "signature": "∀ {k : ℝ → ℝ} {c : ℝ} {f : ℝ → ℝ} (p : NonlocalKernel.Isotropic.Profile ℝ k)\n  (hc : c = 0 ∨ c = 1) (m : Measurable f)\n  (i : MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))) {δ : ℕ → ℝ}\n  (pos : ∀ (n : ℕ), 0 < δ n),\n  Filter.Tendsto δ Filter.atTop (nhds 0) →\n    Filter.Tendsto\n      (fun n =>\n        MeasureTheory.MemLp.toLp (NonlocalKernel.ReflectedLoad.part k (δ n) c f) ⋯)\n      Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.part_bound",
+        "NonlocalKernel.ReflectedLoad.reflected"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.preserves",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 163,
+      "end": 174,
+      "signature": "∀ {k : ℝ → ℝ} {h : ℝ} {f : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < h →\n      Measurable f →\n        MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n          ∫ (x : ℝ) in Set.Ioo 0 1, NonlocalKernel.ReflectedLoad.corrected k h f x =\n            ∫ (x : ℝ) in Set.Ioo 0 1, f x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.ae_parts",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.part_bound",
+        "NonlocalKernel.ReflectedLoad.reflected"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.reflected",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.strong",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "theorem",
+      "start": 222,
+      "end": 237,
+      "signature": "∀ {k f : ℝ → ℝ} (p : NonlocalKernel.Isotropic.Profile ℝ k) (m : Measurable f)\n  (i : MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))) {δ : ℕ → ℝ}\n  (pos : ∀ (n : ℕ), 0 < δ n),\n  Filter.Tendsto δ Filter.atTop (nhds 0) →\n    Filter.Tendsto\n      (fun n =>\n        MeasureTheory.MemLp.toLp (NonlocalKernel.ReflectedLoad.corrected k (δ n) f) ⋯)\n      Filter.atTop (nhds (MeasureTheory.MemLp.toLp f i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.ae_parts",
+        "NonlocalKernel.ReflectedLoad.collar",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.mem",
+        "NonlocalKernel.ReflectedLoad.part",
+        "NonlocalKernel.ReflectedLoad.part_bound",
+        "NonlocalKernel.ReflectedLoad.part_limit",
+        "NonlocalKernel.ReflectedLoad.reflected"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ReflectedLoad.weight",
+      "module": "NonlocalKernel.ReflectedLoad",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondScale.scaled"
+      ]
+    },
+    {
       "name": "NonlocalKernel.Regional.Margin",
       "module": "NonlocalKernel.Regional",
       "kind": "inductive",
@@ -34688,6 +37810,51 @@
       "start": 29,
       "end": 29,
       "signature": "{E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℝ → (ℝ → E) → ℝ → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Schur.Envelope",
+      "module": "NonlocalKernel.Schur",
+      "kind": "inductive",
+      "start": 33,
+      "end": 42,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    MeasureTheory.Measure X → (X → X → ℝ) → (X → X → ℝ) → Set X → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Schur.Envelope.estimate",
+      "module": "NonlocalKernel.Schur",
+      "kind": "theorem",
+      "start": 127,
+      "end": 184,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure μ] {K P : X → X → ℝ} {A : Set X} {f : X → ℝ},\n  NonlocalKernel.Schur.Envelope μ K P A →\n    Measurable f →\n      MeasureTheory.Integrable (fun x => f x ^ 2) μ →\n        Measurable (NonlocalKernel.Schur.correction μ K f) ∧\n          MeasureTheory.Integrable (fun x => NonlocalKernel.Schur.correction μ K f x ^ 2)\n              μ ∧\n            ∫ (x : X), NonlocalKernel.Schur.correction μ K f x ∂μ = 0 ∧\n              ∫ (x : X), NonlocalKernel.Schur.correction μ K f x ^ 2 ∂μ ≤\n                  4 * ∫ (x : X) in A, f x ^ 2 ∂μ ∧\n                ∀ᵐ (x : X) ∂μ, MeasureTheory.Integrable (fun y => K x y * (f x + f y)) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Schur.Envelope",
+        "NonlocalKernel.Schur.correction"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Schur.correction",
+      "module": "NonlocalKernel.Schur",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → X → ℝ) → (X → ℝ) → X → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39578,15 +42745,15 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 983,
-    "usedKernelTheorems": 899,
-    "applicationTheorems": 477,
-    "mappedTheorems": 231,
-    "targets": 226,
-    "papers": 93
+    "kernelTheorems": 1040,
+    "usedKernelTheorems": 980,
+    "applicationTheorems": 524,
+    "mappedTheorems": 245,
+    "targets": 237,
+    "papers": 98
   },
   "files": {
-    "Applications.lean": "cd24c8a465dc7627b077df91fc1fda9336de5b8c2bc7c9e6ded75ff7ec3f621c",
+    "Applications.lean": "c7ee62b9578fe4eb6da97690b1615cf50b68f85952ef9dad975207984235aabe",
     "Applications/A7.lean": "e8bb7adb2f0165a730035ce2ac6d88c239331e1b5f8b5ff5c91e61954ae086ff",
     "Applications/A7Domain.lean": "42033f8dcee83702b6fefa966b067957d3d31f3979422d94eeff0c24ed857fda",
     "Applications/B2.lean": "32f68c6ade4886d3e749d5f1a36f0e99623c8c37756b4f47c444763c0e366a52",
@@ -39602,6 +42769,11 @@
     "Applications/E2.lean": "785232202925b6b088cea157e259d0ba77f050f3ca92893d055ad605be898c66",
     "Applications/E3.lean": "b0ade8f7825d7b3eb12baa1b5410772843b5981c3df3b50cc44d7d87ba374742",
     "Applications/E4.lean": "e805e8dc24638d55c297c590e4fbdc05db7b3cab96815537548249b598320d14",
+    "Applications/E5.lean": "06850464e66f19d76ed3d02784332b0c55e8bfdbdaecc6f040fac792229473ea",
+    "Applications/E6.lean": "10acbeca355e43d6da53cd44e8fb779a55c2b6f89bf87bcd8c49443d93bf7d85",
+    "Applications/E7.lean": "92fd5808568ece4850e9d7272d692ba9a86984eef8447ba4d82904cf4b979b4e",
+    "Applications/E8.lean": "f6486e991217ff596d7493ce87d47694232210ed6624abd1d8d291885bdb552f",
+    "Applications/F1.lean": "819d8c66c8b64a11687380fc855b4d5b1c41cbdd6da242c5f2d7f36190e05127",
     "Applications/F10.lean": "4d22e56e148069f8ef1bf46666f9fe4911692a93e0fc4aa001f977f4ee9fd007",
     "Applications/F2.lean": "cb84d0fd5e9eb0b775e57c768dafd130afa9d570d4b16c5c68b30718c13613f3",
     "Applications/F3.lean": "7e76bed6595aa235a80ed8e4f87a7f01784dd0504a2668d3dafd006292d21687",
@@ -39651,11 +42823,13 @@
     "Applications/N19.lean": "35b3e8ab57ee34c1c94630511e8f4838012652dcd9efd39662d46fce038e6791",
     "Applications/N2.lean": "5b370be0b6f455982be41b802943bf790adaa71c2dd0ec416885a366172a4df4",
     "Applications/N20.lean": "9b2a90c43cc460cfcca35566a3af708d703038c045cbdae11d9f2263b8318e3b",
-    "Applications/N3.lean": "586169c361c3e1dc9acf5cd3e6780a4beefc499805032b3d2975f8e37c2eea91",
+    "Applications/N3.lean": "3cfe747782ab2e99abaa60fbab88a3d3272662e02f751392d50912a852edf5e5",
     "Applications/N3Interior.lean": "2c15ce6964117cbf4e405eaf1d2d430709b1b62e1f0f6cbfe80cd8538a253a49",
     "Applications/N4.lean": "308ee4d61fcda2789b54d4ea69e20bfa915ab49d3a6a0df18b7456b014321fc7",
     "Applications/N5.lean": "64a1ce943e93186a557b0649ba20300ae5d3b9d552423db4950d0ac71bbc6bb9",
     "Applications/N5Compatibility.lean": "dab3fddfce7d09fa19b7864363fa38bfcb604e9b9c238f0ff68e569a28ad81aa",
+    "Applications/N5Cubic.lean": "36ddb26f0406d28cedf306c74b8646328cc0a7f63f35f7a2d6c682a192a0f9f6",
+    "Applications/N5CubicMesh.lean": "6357c4b18e5c0a49fb849b7c4ebc6694d994a02d9d9df868df4fa8a9bceda9b3",
     "Applications/N5MinimumNorm.lean": "de3993dddc5b5416213b32ef5e5888a9df6e24e7cd250fde951ee3ca28d4bc96",
     "Applications/N5Repair.lean": "64e94856e6b1f30fc93cd0579a977ceff736f27bcf2ac8af8591e0c8883e9497",
     "Applications/N5Weights.lean": "724037248a730e3d3a316b655a2fbcb6fbd401d75cd15db9eb9d1207f6a2e51f",
@@ -39695,11 +42869,12 @@
     "Applications/S14.lean": "184a0697611d72d52dfe397133086cb6855bf64100b1c29fe4ff76d443c8cfa7",
     "Applications/S15.lean": "1080d0ff82b01aaf735eb6c2f8c912edf2b3b3f038c27833bcbb3fd8b12e5bbf",
     "Applications/T2.lean": "6c5f5bc25bee707847e7fb8651d0a49a6d6dc88ca903ef10b05ec7e257fccdb1",
-    "NonlocalKernel.lean": "bfb8139171e33c0f2cf69055fa2dd354270ea8bc6759872a640343d5d26a9a9a",
+    "NonlocalKernel.lean": "296fcd3d1eb16a8e9faefc6942bfff1704880081acbd9a884ecab364490da289",
     "NonlocalKernel/ACGrowth.lean": "e368ba7a47a2eb1c51662f63a2f592c8907620b0fbff3034ec8c5456fa0fa2f8",
     "NonlocalKernel/Angular.lean": "b78aa98c54b4b2a0b5215474fc17e5b65aeb5c73d2954c7f00a147888e949d20",
     "NonlocalKernel/AngularTransform.lean": "55f42498a8a600cff01d3ae5f781fd14c560c3601c03a9c6a653d353ea7adcab",
     "NonlocalKernel/Balance.lean": "cb0f72b04ac897dc0b6df2422cf2ab811d254eb957095249a91a33265c044801",
+    "NonlocalKernel/Barrier.lean": "388318ba4f424f57375e09dfb0405644d598865a84f9bcc2a18734cbdda7aef3",
     "NonlocalKernel/BarrierStep.lean": "c386de2048d3b34656d815b4299fa270ef0d8c08aee1f39c5b8ebcde6dd27e53",
     "NonlocalKernel/BondBoundary.lean": "7a81db5b1fdad213959dde233e063a5450f9e956470c99e961814c7d518c5e5a",
     "NonlocalKernel/BondCells.lean": "cdd74ceaee101495dc26b35b4ee5886043f2e0f184909ccf26be16c31c952645",
@@ -39727,10 +42902,13 @@
     "NonlocalKernel/ComplementaryWeights.lean": "1faf1d5b3c2620a9587e0fd0d338b81547cc12e2377b546b84b010b97e57bf04",
     "NonlocalKernel/ConservativeStep.lean": "fddbdefa5cf9f2d773d9cd4e9fcd32503b8c4f7bf90a5d82c1c6fc0b6ba33d3d",
     "NonlocalKernel/Consistency.lean": "6d30a67aae58e65d1adfc8e15e27be379abace45468b12ebe9c6930452370f2c",
+    "NonlocalKernel/Contact.lean": "6266b78b359fbc01eddafe3c0c62d969cb7e29533f7fb3070ad2d77ea5baa2da",
     "NonlocalKernel/Convergence.lean": "865e468f8a740454ef06e7c1d5e17ec8b15ad64d6df15ca5d4190f7f27cbca96",
     "NonlocalKernel/Convolution.lean": "331daa686428cb8c907b5b0a73383d38c604046438a2e488cae96c23596d4a20",
     "NonlocalKernel/Corrections.lean": "f35ae775e88bb123b4d1c803670f72193d368ea989dbe75023174879216f7a15",
     "NonlocalKernel/CubicSpline.lean": "ed1384a042574aae5554e9cb77270987534644dfd5204b582c1ad5f4ede8d039",
+    "NonlocalKernel/Delay.lean": "35c6e29c18c101b8f4469a69a18ee7305f597968c1421a023a54be4618d72176",
+    "NonlocalKernel/DelayedFlow.lean": "7a24b160283657eee158ddc777eb0901d1de834cda223ebafbd087a2830d089a",
     "NonlocalKernel/Directional.lean": "d6340e5e87d09c79a59c3934286b1651d905252573c9fdb2ef9d55441981c72c",
     "NonlocalKernel/DirichletSolve.lean": "143cd339469e39a79a2b3224c0cafaf83981d05c0a54a2222683dcf720df4ad9",
     "NonlocalKernel/DiscreteComparison.lean": "5427f31f39ac354401c87afc91a88cf0a7bcd667ff64cf7104b6865aa9514733",
@@ -39759,6 +42937,7 @@
     "NonlocalKernel/HalfLaplacian.lean": "c304b24ea27138598fd7feaecbdb64c56018ed1cd325bee0dee7ae32076753b6",
     "NonlocalKernel/HolderExtension.lean": "117129126c97f019dc93b5952f82248cd4ef248878715f7e8b1d5e4ecce365c2",
     "NonlocalKernel/Horizon.lean": "d4e752e99f110b742df040c9caeb51446d38883553c82a2b1c2dc524b298a157",
+    "NonlocalKernel/ImplicitEnergy.lean": "cef2958e2b72bebbd7b3306323edf7b9a6ccad8f54fe43c708d7d64312113eab",
     "NonlocalKernel/ImplicitFlow.lean": "d7309ceb7736121003dad22b64fe228a5fb0c66e5959dc320b889cceeb136de5",
     "NonlocalKernel/Increment.lean": "b61f407bd87ba26e95da59e102344da57908b383af98bed98d0f8523dc4ebf73",
     "NonlocalKernel/Interaction.lean": "70c641b59bfc9a473e819968d36b82781a7cf7af9170ee80a60cac83f2ad03d2",
@@ -39770,6 +42949,7 @@
     "NonlocalKernel/L1Formula.lean": "b19bbbee7f5832afdeea8b3531bf7a021512d95e2fcf61f2a9f72b73c4bcd1f7",
     "NonlocalKernel/LeastSquares.lean": "37d97136fa0d4a7d0704a926efba6dec08e5ed5a620020dd216e65ef7897edc6",
     "NonlocalKernel/LevelDecay.lean": "66bf702953e29c968c4cb96e407cc471a2dd88702111a6fbd3e85ae8223ec710",
+    "NonlocalKernel/LiftEstimate.lean": "de47f72440862325fdac6d1f125e0850f73db65352642c7d689032e8b946ac3f",
     "NonlocalKernel/Lifting.lean": "e41eca0b012b9665bf0ea80ab162560a75c6764baccad16033b57f8c3800aaf5",
     "NonlocalKernel/LinearEvolution.lean": "2390a5e20f147628a86519b47357f5a5772f36c7b8eb90b98161d85044666097",
     "NonlocalKernel/LocalFatou.lean": "f24d326fec541b07a987aa1dce04ea76b3259586dc623a9015865e4da2d5e827",
@@ -39788,6 +42968,8 @@
     "NonlocalKernel/PairEnergy.lean": "acda5b0850e1634465cb724f9c538a3bbc7be5118cd8ea8cadc4484121aa65df",
     "NonlocalKernel/Penalty.lean": "ad56385eb87d8b43bd85817f433ef19db5c001623f9f0887ca8253d4d8c975ef",
     "NonlocalKernel/Periodic.lean": "6366de392e6d339e0c5765e85be2fd37c3e520a91779b9233c90f3d86d0291d3",
+    "NonlocalKernel/PhaseChain.lean": "59a0ecbdbcfae89dd3dd0aeacb0d94a76472d4a7bc389453b8056fc2258dbd02",
+    "NonlocalKernel/PhaseCost.lean": "623d311da39641b2f9b61041f3632b2981975de406b779dcdc8a7ed0a1f99f83",
     "NonlocalKernel/PhaseLimit.lean": "68d19a530346b93393bc11eedc9431891e13a6d6af517412c257885d257ee608",
     "NonlocalKernel/PhaseStep.lean": "0f6f8e584f8da26b2f798e66507ee730a58fe43ecedb5c30dab4ba489f40bc42",
     "NonlocalKernel/PowerTest.lean": "2530cc85ba45f417ed1870eccb525bd81452ce2cfd38ea0211b989d95515fd50",
@@ -39797,9 +42979,13 @@
     "NonlocalKernel/PucciComparison.lean": "c6d9ee530a94e97b208ac9d89b83850275bfc2685b71b378be37114d27566fba",
     "NonlocalKernel/Quadrature.lean": "74657d1a2c3ffad20e831b11392b7d25ec3649c0624154857677e8bf30af066a",
     "NonlocalKernel/RadialEnergy.lean": "520857db2bf3a1ef6cef09e0ed3c9ea7a7f2121dcad1e53771e5f3bb14dd612a",
+    "NonlocalKernel/RampEnergy.lean": "e0f8f21e243eee843b45af2365cba97dc682829813dcbd5ff78730e201c236ea",
+    "NonlocalKernel/RampScales.lean": "962ac13facf82253349dcac545a60d4899d3ec698a49a93706c4604c678aefaf",
     "NonlocalKernel/RandomTime.lean": "d277fc16e5244b727a5f22aa1b161c6cf84ebb9e2a470c4ee24e7c462b8c5d6e",
+    "NonlocalKernel/ReflectedLoad.lean": "01ad17ff04c75783d7df95f7c6bf110db7d2b3770180eae1afa44e78b11f67d1",
     "NonlocalKernel/Regional.lean": "7377ef7ad403ec088b93db4d8fa986f74bf089098972d2ec925036e7a2c995c4",
     "NonlocalKernel/Resolvent.lean": "95c59c135d7c775828c425801761894d97481fe0e1f1b6f9d3092613118641c4",
+    "NonlocalKernel/Schur.lean": "5633959d21579bb84770c6c56f09db5ada325ff728bdccb0b83f3a6ee78983bb",
     "NonlocalKernel/SecondOrder.lean": "929e7153d54e53d31394d0eac7a9190b83627f8b3c78ba76223be5d704954af4",
     "NonlocalKernel/SectorIntegral.lean": "433fbe0e678af50d3716e08814cecedeaa92cb208c61c85b9709e3a5be0e3acc",
     "NonlocalKernel/Semigroup.lean": "b80b4389a38b92995bd8e8979118f654eb173957e6ef9e9dd91b73f9cf012a9d",
@@ -39837,7 +43023,7 @@
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "93bd1d0e8f4af9aec4e508e8daf4c4e142746bb043e0e5e7d4322c0a8957f2cd",
     "scripts/report.mjs": "769dc02eb830a0c1267b8d96ea0b1a099f0d775a749acf48630ee022175cdfba",
-    "targets.json": "f4fb0542782f2878e6b8423ecb331e6b8d16f4ac0b2e2ab253684d3a48ff0829"
+    "targets.json": "b691e3564c337833bfa0914183835a4eb933699254bad4ffd59192eab6a26449"
   },
-  "digest": "51ab3d846045500894b072becd797e70e6b382df0ed6d8487e1deafedf236d87"
+  "digest": "e4c912a0b98c244e3b8fde625ac0a07f9193e1d2f6969540da5f8fba1cfa6829"
 }
