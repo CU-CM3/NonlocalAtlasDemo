@@ -1,9 +1,6 @@
 module
 
-public import NonlocalKernel.Variational
-public import NonlocalKernel.Optimality
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
+public import NonlocalKernel.OptimalityStability
 
 /-!
 # I6 · Optimal control of fractional powers, 2015 author manuscript
@@ -117,35 +114,8 @@ theorem variationalError (S T : H →L[ℝ] H)
     {η θ : ℝ} (state : ‖T z - S z‖ ≤ η)
     (adj : ‖T (S z - target) - S (S z - target)‖ ≤ θ) :
     ‖z - w‖ ≤ (‖T‖ * η + θ) / μ ∧
-      ‖T w - S z‖ ≤ ‖T‖ * ((‖T‖ * η + θ) / μ) + η := by
-  have h₁ := first w hw
-  have h₂ := second z hz
-  rw [← neg_sub z w, map_neg, inner_neg_right, inner_neg_right] at h₁
-  have mono : ⟪T w - target, T (z - w)⟫ ≤ ⟪T z - target, T (z - w)⟫ := by
-    apply sub_nonneg.mp
-    rw [← inner_sub_left, sub_sub_sub_cancel_right, ← map_sub, real_inner_self_eq_norm_sq]
-    exact sq_nonneg _
-  have step : μ * ‖z - w‖ ^ 2 ≤ ⟪T (T z - target) - S (S z - target), z - w⟫ := by
-    have swapS (x y : H) : ⟪S x, y⟫ = ⟪x, S y⟫ := symS x y
-    have swapT (x y : H) : ⟪T x, y⟫ = ⟪x, T y⟫ := symT x y
-    rw [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_left, swapT, swapS]
-    linarith only [mono, h₁, h₂]
-  have stable := norm_le_div_of_energy _ hμ (norm_nonneg _)
-    (step.trans (real_inner_le_norm _ _))
-  have discrepancy : ‖T (T z - target) - S (S z - target)‖ ≤ ‖T‖ * η + θ := by
-    have eq : T (T z - target) - S (S z - target) =
-        T (T z - S z) + (T (S z - target) - S (S z - target)) := by
-      simp only [map_sub]
-      abel
-    rw [eq]
-    exact (norm_add_le _ _).trans
-      (add_le_add ((T.le_opNorm _).trans (mul_le_mul_of_nonneg_left state (norm_nonneg _))) adj)
-  have control := stable.trans (div_le_div_of_nonneg_right discrepancy hμ.le)
-  refine ⟨control, ?_⟩
-  rw [← sub_add_sub_cancel (T w) (T z) (S z), ← map_sub T w z]
-  rw [norm_sub_rev z w] at control
-  exact (norm_add_le _ _).trans
-    (add_le_add ((T.le_opNorm _).trans (mul_le_mul_of_nonneg_left control (norm_nonneg _))) state)
+      ‖T w - S z‖ ≤ ‖T‖ * ((‖T‖ * η + θ) / μ) + η :=
+  variational_error S T symS symT target hμ z w hz hw first second state adj
 
 #print axioms variationalError
 

@@ -2,6 +2,7 @@ module
 
 public import NonlocalKernel.Optimality
 public import NonlocalKernel.Variational
+public import NonlocalKernel.WeakMinimum
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Tactic.Linarith
@@ -80,32 +81,8 @@ theorem reducedMinimum [CompleteSpace Z] (S : Z →L[ℝ] H) (J : H → ℝ)
     (0 < ξ → ConvexOn ℝ Set.univ J → ∃! z, z ∈ K ∧ IsMinOn F K z) := by
   intro F
   let e := fun w : WeakDual ℝ Z => (InnerProductSpace.toDual ℝ Z).symm w.toStrongDual
-  have onto : Function.Surjective e := by
-    intro z
-    refine ⟨StrongDual.toWeakDual (InnerProductSpace.toDual ℝ Z z), ?_⟩
-    exact (InnerProductSpace.toDual ℝ Z).symm_apply_apply z
   have norm (w : WeakDual ℝ Z) : ‖e w‖ = ‖w.toStrongDual‖ :=
     (InnerProductSpace.toDual ℝ Z).symm.norm_map _
-  have pair (w : WeakDual ℝ Z) (y : Z) : ⟪y, e w⟫ = w y := by
-    rw [real_inner_comm]
-    exact InnerProductSpace.toDual_symm_apply
-  have weakClosed : IsClosed (e ⁻¹' K) := by
-    rw [← closure_subset_iff_isClosed]
-    intro v hv
-    obtain ⟨p, hp, proj⟩ := exists_norm_eq_iInf_of_complete_convex ne closed.isComplete cv (e v)
-    let D := {w : WeakDual ℝ Z | w (e v - p) ≤ ⟪e v - p, p⟫}
-    have hd : IsClosed D := isClosed_le (WeakDual.continuous_eval continuous_id _) continuous_const
-    have incl : e ⁻¹' K ⊆ D := by
-      intro w hw
-      have step := (norm_eq_iInf_iff_real_inner_le_zero cv hp).mp proj (e w) hw
-      rw [inner_sub_right, pair, sub_nonpos] at step
-      exact step
-    have eq : ‖e v - p‖ ^ 2 ≤ 0 := by
-      rw [← real_inner_self_eq_norm_sq, inner_sub_right, pair, sub_nonpos]
-      exact closure_minimal incl hd hv
-    have same := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp
-      (le_antisymm eq (sq_nonneg _))))
-    exact (show e v ∈ K by rw [same]; exact hp)
   have penalty : LowerSemicontinuous (fun w => ξ / 2 * ‖e w‖ ^ 2) := by
     rcases hξ.eq_or_lt with h | h
     · rw [← h]
@@ -136,31 +113,13 @@ theorem reducedMinimum [CompleteSpace Z] (S : Z →L[ℝ] H) (J : H → ℝ)
     · refine ⟨Real.sqrt (F y / (ξ / 2)), fun z _ hz => Real.le_sqrt_of_sq_le ?_⟩
       rw [le_div_iff₀ (half_pos pos), mul_comm]
       exact (le_add_of_nonneg_left (nonnegative (S z))).trans hz
-  let T := (WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ Z) R) ∩ (e ⁻¹' K)
-  have compact : IsCompact T := (WeakDual.isCompact_closedBall _ R).inter_right weakClosed
-  have lift (z : Z) (hz : z ∈ K) (small : F z ≤ F y) : ∃ w ∈ T, e w = z := by
-    obtain ⟨w, rfl⟩ := onto z
-    refine ⟨w, ⟨?_, hz⟩, rfl⟩
-    rw [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right, ← norm]
-    exact bound _ hz small
-  obtain ⟨w₀, hw₀, _⟩ := lift y hy le_rfl
-  obtain ⟨w, hw, optimal⟩ := LowerSemicontinuousOn.exists_isMinOn
-    ⟨w₀, hw₀⟩ compact (lower.lowerSemicontinuousOn T)
-  have compare (z : Z) (hz : z ∈ K) (small : F z ≤ F y) : F (e w) ≤ F z := by
-    obtain ⟨x, hx, rfl⟩ := lift z hz small
-    exact optimal hx
-  have minimum : IsMinOn F K (e w) := by
-    intro z hz
-    rcases le_total (F z) (F y) with small | large
-    · exact compare z hz small
-    · exact (compare y hy le_rfl).trans large
-  refine ⟨⟨e w, hw.2, minimum⟩, ?_⟩
+  obtain ⟨v, hv, minimum⟩ := NonlocalKernel.WeakMinimum.minimum closed cv F hy bound
+    (lower.lowerSemicontinuousOn _)
+  refine ⟨⟨v, hv, minimum⟩, ?_⟩
   intro pos convex
-  refine ⟨e w, ⟨hw.2, minimum⟩, ?_⟩
+  refine ⟨v, ⟨hv, minimum⟩, ?_⟩
   rintro z ⟨hz, hzmin⟩
   by_contra diff
-  let v := e w
-  have hv : v ∈ K := hw.2
   have hhalf : 0 ≤ (1 / 2 : ℝ) := by norm_num
   have sum : (1 / 2 : ℝ) + 1 / 2 = 1 := by norm_num
   have midpoint := cv hz hv hhalf hhalf sum

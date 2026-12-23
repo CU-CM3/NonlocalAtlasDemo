@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.1.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 1574,
+  "constants": 1916,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -59,6 +59,7 @@
     "Mathlib.Algebra.GroupWithZero.NeZero",
     "Mathlib.Algebra.GroupWithZero.Units.Basic",
     "Mathlib.Algebra.Module.Defs",
+    "Mathlib.Algebra.Module.Equiv.Basic",
     "Mathlib.Algebra.Module.Equiv.Defs",
     "Mathlib.Algebra.Module.LinearMap.Defs",
     "Mathlib.Algebra.Module.LinearMap.End",
@@ -144,9 +145,9 @@
     "Mathlib.Analysis.Calculus.Deriv.Pow",
     "Mathlib.Analysis.Calculus.Deriv.Slope",
     "Mathlib.Analysis.Calculus.FDeriv.Add",
-    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
     "Mathlib.Analysis.Calculus.FDeriv.Basic",
     "Mathlib.Analysis.Calculus.FDeriv.Comp",
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
     "Mathlib.Analysis.Calculus.FDeriv.Defs",
     "Mathlib.Analysis.Calculus.FDeriv.Linear",
     "Mathlib.Analysis.Calculus.FDeriv.Mul",
@@ -162,6 +163,7 @@
     "Mathlib.Analysis.Convex.Star",
     "Mathlib.Analysis.Fourier.AddCircle",
     "Mathlib.Analysis.Fourier.RiemannLebesgueLemma",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
     "Mathlib.Analysis.InnerProductSpace.Basic",
     "Mathlib.Analysis.InnerProductSpace.Calculus",
     "Mathlib.Analysis.InnerProductSpace.Continuous",
@@ -266,15 +268,18 @@
     "Mathlib.Data.Finset.Card",
     "Mathlib.Data.Finset.Defs",
     "Mathlib.Data.Finset.Empty",
+    "Mathlib.Data.Finset.Erase",
     "Mathlib.Data.Finset.Insert",
     "Mathlib.Data.Finset.Lattice.Fold",
     "Mathlib.Data.Finset.Max",
     "Mathlib.Data.Finset.Prod",
     "Mathlib.Data.Finset.Range",
     "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
     "Mathlib.Data.Fintype.Card",
     "Mathlib.Data.Fintype.Defs",
     "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Prod",
     "Mathlib.Data.Int.Cast.Basic",
     "Mathlib.Data.Int.Cast.Defs",
     "Mathlib.Data.Int.Cast.Lemmas",
@@ -325,6 +330,7 @@
     "Mathlib.MeasureTheory.Constructions.HaarToSphere",
     "Mathlib.MeasureTheory.Constructions.Polish.Basic",
     "Mathlib.MeasureTheory.Function.AEEqFun",
+    "Mathlib.MeasureTheory.Function.AbsolutelyContinuous",
     "Mathlib.MeasureTheory.Function.Holder",
     "Mathlib.MeasureTheory.Function.JacobianOneDim",
     "Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral",
@@ -350,6 +356,7 @@
     "Mathlib.MeasureTheory.Integral.Gamma",
     "Mathlib.MeasureTheory.Integral.IntegrableOn",
     "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
     "Mathlib.MeasureTheory.Integral.Prod",
@@ -358,11 +365,13 @@
     "Mathlib.MeasureTheory.MeasurableSpace.Defs",
     "Mathlib.MeasureTheory.MeasurableSpace.Embedding",
     "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+    "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
     "Mathlib.MeasureTheory.Measure.CompleteLattice",
     "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
     "Mathlib.MeasureTheory.Measure.Haar.OfBasis",
     "Mathlib.MeasureTheory.Measure.Haar.Unique",
     "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Measure.Map",
     "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
     "Mathlib.MeasureTheory.Measure.OpenPos",
     "Mathlib.MeasureTheory.Measure.Prod",
@@ -397,13 +406,16 @@
     "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
     "Mathlib.Order.Filter.AtTopBot.Defs",
     "Mathlib.Order.Filter.AtTopBot.Tendsto",
+    "Mathlib.Order.Filter.Bases.Basic",
     "Mathlib.Order.Filter.Basic",
     "Mathlib.Order.Filter.CountablyGenerated",
     "Mathlib.Order.Filter.Defs",
     "Mathlib.Order.Filter.Extr",
+    "Mathlib.Order.Filter.Prod",
     "Mathlib.Order.Filter.Tendsto",
     "Mathlib.Order.Heyting.Basic",
     "Mathlib.Order.Hom.Basic",
+    "Mathlib.Order.Interval.Finset.Defs",
     "Mathlib.Order.Interval.Finset.Nat",
     "Mathlib.Order.Interval.Set.Basic",
     "Mathlib.Order.Interval.Set.Defs",
@@ -420,6 +432,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Order.SuccPred.Nat",
     "Mathlib.Order.TypeTags",
+    "Mathlib.Probability.Distributions.Gaussian.Basic",
+    "Mathlib.Probability.Moments.Covariance",
+    "Mathlib.Probability.Moments.Variance",
     "Mathlib.RingTheory.Finiteness.Defs",
     "Mathlib.Tactic.Abel",
     "Mathlib.Tactic.CancelDenoms.Core",
@@ -457,6 +472,7 @@
     "Mathlib.Topology.Algebra.Module.Basic",
     "Mathlib.Topology.Algebra.Module.ClosedSubmodule",
     "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+    "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
     "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict",
     "Mathlib.Topology.Algebra.Module.Equiv.Basic",
     "Mathlib.Topology.Algebra.Module.FiniteDimension",
@@ -475,13 +491,16 @@
     "Mathlib.Topology.Bases",
     "Mathlib.Topology.Basic",
     "Mathlib.Topology.Closure",
+    "Mathlib.Topology.CompactOpen",
     "Mathlib.Topology.Compactness.Compact",
+    "Mathlib.Topology.Compactness.CompactlyCoherentSpace",
     "Mathlib.Topology.Compactness.Lindelof",
     "Mathlib.Topology.Compactness.LocallyCompact",
     "Mathlib.Topology.Compactness.SigmaCompact",
     "Mathlib.Topology.Constructions",
     "Mathlib.Topology.Constructions.SumProd",
     "Mathlib.Topology.Continuous",
+    "Mathlib.Topology.ContinuousMap.Compact",
     "Mathlib.Topology.ContinuousMap.Defs",
     "Mathlib.Topology.ContinuousOn",
     "Mathlib.Topology.Defs.Basic",
@@ -502,9 +521,12 @@
     "Mathlib.Topology.MetricSpace.Basic",
     "Mathlib.Topology.MetricSpace.Bounded",
     "Mathlib.Topology.MetricSpace.Cauchy",
+    "Mathlib.Topology.MetricSpace.Defs",
     "Mathlib.Topology.MetricSpace.HausdorffDistance",
+    "Mathlib.Topology.MetricSpace.Lipschitz",
     "Mathlib.Topology.MetricSpace.Polish",
     "Mathlib.Topology.MetricSpace.ProperSpace",
+    "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
     "Mathlib.Topology.MetricSpace.Pseudo.Defs",
     "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
     "Mathlib.Topology.Metrizable.Basic",
@@ -517,6 +539,7 @@
     "Mathlib.Topology.Order.Compact",
     "Mathlib.Topology.Order.DenselyOrdered",
     "Mathlib.Topology.Order.LeftRight",
+    "Mathlib.Topology.Order.LiminfLimsup",
     "Mathlib.Topology.Order.LocalExtr",
     "Mathlib.Topology.Order.OrderClosed",
     "Mathlib.Topology.Semicontinuity.Basic",
@@ -528,6 +551,7 @@
     "Mathlib.Topology.Sequences",
     "Mathlib.Topology.UniformSpace.Basic",
     "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Topology.UniformSpace.CompactConvergence",
     "Mathlib.Topology.UniformSpace.Defs",
     "Mathlib.Topology.UniformSpace.Real",
     "Mathlib.Topology.UniformSpace.UniformEmbedding"
@@ -538,19 +562,27 @@
       "Applications.C10",
       "Applications.C13",
       "Applications.C2",
+      "Applications.C2More",
       "Applications.C7",
       "Applications.C9",
       "Applications.F10",
       "Applications.H7",
       "Applications.H8",
+      "Applications.H9",
       "Applications.I1",
       "Applications.I3",
+      "Applications.I5",
       "Applications.I6",
       "Applications.I7",
       "Applications.I8",
       "Applications.L1",
+      "Applications.L12",
       "Applications.M1",
+      "Applications.M10",
+      "Applications.M11",
       "Applications.M5",
+      "Applications.M7",
+      "Applications.M7Minimum",
       "Applications.N10",
       "Applications.N12",
       "Applications.N14",
@@ -558,6 +590,7 @@
       "Applications.N18",
       "Applications.N19",
       "Applications.N2",
+      "Applications.N20",
       "Applications.N3",
       "Applications.N3Interior",
       "Applications.N4",
@@ -572,6 +605,7 @@
       "Applications.P20",
       "Applications.P4",
       "Applications.P6",
+      "Applications.P7",
       "Applications.S02",
       "Applications.S02Fourier",
       "Applications.S02Spatial",
@@ -610,6 +644,13 @@
     "Applications.C2": [
       "NonlocalKernel.Calculus"
     ],
+    "Applications.C2More": [
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.MeasureTheory.Measure.Haar.Unique",
+      "Mathlib.Tactic.Abel",
+      "NonlocalKernel.TensorCalculus",
+      "NonlocalKernel.WeightedCalculus"
+    ],
     "Applications.C7": [
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
       "Mathlib.Tactic.Linarith",
@@ -639,6 +680,11 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.L1Formula"
     ],
+    "Applications.H9": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.SectorIntegral"
+    ],
     "Applications.I1": [
       "Mathlib.Analysis.Calculus.Deriv.Add",
       "Mathlib.Analysis.Calculus.Deriv.Mul",
@@ -651,11 +697,11 @@
       "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
       "NonlocalKernel.Lifting"
     ],
+    "Applications.I5": [
+      "NonlocalKernel.OptimalityStability"
+    ],
     "Applications.I6": [
-      "Mathlib.Tactic.Abel",
-      "Mathlib.Tactic.Linarith",
-      "NonlocalKernel.Optimality",
-      "NonlocalKernel.Variational"
+      "NonlocalKernel.OptimalityStability"
     ],
     "Applications.I7": [
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -668,7 +714,8 @@
       "Mathlib.Tactic.Ring",
       "Mathlib.Topology.Semicontinuity.Basic",
       "NonlocalKernel.Optimality",
-      "NonlocalKernel.Variational"
+      "NonlocalKernel.Variational",
+      "NonlocalKernel.WeakMinimum"
     ],
     "Applications.L1": [
       "Mathlib.Tactic.Linarith",
@@ -678,6 +725,13 @@
       "NonlocalKernel.Quadrature",
       "NonlocalKernel.Variational"
     ],
+    "Applications.L12": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.GaussianContrasts",
+      "NonlocalKernel.PairEnergy"
+    ],
     "Applications.M1": [
       "Mathlib.Analysis.Complex.Basic",
       "Mathlib.Tactic.FieldSimp",
@@ -686,11 +740,39 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.DoubleWell"
     ],
+    "Applications.M10": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonlocalKernel.ACGrowth",
+      "NonlocalKernel.CompactUpgrade",
+      "NonlocalKernel.WeakClosure"
+    ],
+    "Applications.M11": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.ACGrowth",
+      "NonlocalKernel.CompactUpgrade"
+    ],
     "Applications.M5": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.TimeStep"
+    ],
+    "Applications.M7": [
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.ACGrowth",
+      "NonlocalKernel.Obstacle"
+    ],
+    "Applications.M7Minimum": [
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.WeakMinimum"
     ],
     "Applications.N10": [
       "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
@@ -740,6 +822,13 @@
       "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
       "NonlocalKernel.Convergence",
       "NonlocalKernel.Variational"
+    ],
+    "Applications.N20": [
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Corrections",
+      "NonlocalKernel.Grading"
     ],
     "Applications.N3": [
       "Mathlib.MeasureTheory.Integral.IntegrableOn",
@@ -838,6 +927,10 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.OddProfile"
     ],
+    "Applications.P7": [
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "NonlocalKernel.BondHistory"
+    ],
     "Applications.S02": [
       "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
       "Mathlib.Tactic.Positivity",
@@ -932,10 +1025,13 @@
       "NonlocalKernel.ConservativeStep"
     ],
     "NonlocalKernel": [
+      "NonlocalKernel.ACGrowth",
       "NonlocalKernel.BarrierStep",
+      "NonlocalKernel.BondHistory",
       "NonlocalKernel.Boundary",
       "NonlocalKernel.Calculus",
       "NonlocalKernel.Coercivity",
+      "NonlocalKernel.CompactUpgrade",
       "NonlocalKernel.ConservativeStep",
       "NonlocalKernel.Consistency",
       "NonlocalKernel.Convergence",
@@ -948,6 +1044,7 @@
       "NonlocalKernel.FiniteDiffusion",
       "NonlocalKernel.Flow",
       "NonlocalKernel.Fractional",
+      "NonlocalKernel.GaussianContrasts",
       "NonlocalKernel.Grading",
       "NonlocalKernel.Interaction",
       "NonlocalKernel.KernelPerturbation",
@@ -956,8 +1053,11 @@
       "NonlocalKernel.LocalPairing",
       "NonlocalKernel.MemoryStep",
       "NonlocalKernel.Moments",
+      "NonlocalKernel.Obstacle",
       "NonlocalKernel.OddProfile",
       "NonlocalKernel.Optimality",
+      "NonlocalKernel.OptimalityStability",
+      "NonlocalKernel.PairEnergy",
       "NonlocalKernel.Periodic",
       "NonlocalKernel.PhaseStep",
       "NonlocalKernel.Profile",
@@ -965,15 +1065,27 @@
       "NonlocalKernel.Resolvent",
       "NonlocalKernel.SectorIntegral",
       "NonlocalKernel.Smoothing",
+      "NonlocalKernel.Softening",
       "NonlocalKernel.Spectral",
       "NonlocalKernel.Stability",
       "NonlocalKernel.Symbol",
       "NonlocalKernel.SymmetricMoments",
+      "NonlocalKernel.TensorCalculus",
       "NonlocalKernel.TimeStep",
       "NonlocalKernel.Trajectory",
       "NonlocalKernel.Translation",
       "NonlocalKernel.Variational",
-      "NonlocalKernel.WeakForm"
+      "NonlocalKernel.WeakClosure",
+      "NonlocalKernel.WeakForm",
+      "NonlocalKernel.WeakMinimum",
+      "NonlocalKernel.WeightedCalculus"
+    ],
+    "NonlocalKernel.ACGrowth": [
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
     ],
     "NonlocalKernel.BarrierStep": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -981,6 +1093,14 @@
       "Mathlib.Tactic.NormNum",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Boundary"
+    ],
+    "NonlocalKernel.BondHistory": [
+      "Mathlib.Analysis.Normed.Module.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Softening"
     ],
     "NonlocalKernel.Boundary": [
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -1005,6 +1125,14 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Convergence",
       "NonlocalKernel.Variational"
+    ],
+    "NonlocalKernel.CompactUpgrade": [
+      "Mathlib.Analysis.Normed.Module.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Topology.ContinuousMap.Compact"
     ],
     "NonlocalKernel.ConservativeStep": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -1089,6 +1217,11 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Translation"
     ],
+    "NonlocalKernel.GaussianContrasts": [
+      "Mathlib.Probability.Distributions.Gaussian.Basic",
+      "Mathlib.Probability.Moments.Covariance",
+      "Mathlib.Tactic.Ring"
+    ],
     "NonlocalKernel.Grading": [
       "Mathlib.Algebra.Order.BigOperators.Group.Finset",
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -1135,6 +1268,12 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Quadrature"
     ],
+    "NonlocalKernel.Obstacle": [
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "NonlocalKernel.OddProfile": [
       "Mathlib.Analysis.Fourier.RiemannLebesgueLemma",
       "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
@@ -1153,6 +1292,20 @@
       "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
       "Mathlib.Tactic.Abel",
       "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonlocalKernel.OptimalityStability": [
+      "Mathlib.Analysis.Normed.Operator.BanachSteinhaus",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Topology.Order.LiminfLimsup",
+      "NonlocalKernel.Convergence",
+      "NonlocalKernel.Optimality",
+      "NonlocalKernel.Variational"
+    ],
+    "NonlocalKernel.PairEnergy": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Integral.Prod",
       "Mathlib.Tactic.Ring"
     ],
     "NonlocalKernel.Periodic": [
@@ -1209,6 +1362,13 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity"
     ],
+    "NonlocalKernel.Softening": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.MetricSpace.Lipschitz"
+    ],
     "NonlocalKernel.Spectral": [
       "Mathlib.Analysis.Complex.Basic",
       "Mathlib.Analysis.InnerProductSpace.Orthonormal",
@@ -1231,6 +1391,11 @@
     "NonlocalKernel.SymmetricMoments": [
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Quadrature"
+    ],
+    "NonlocalKernel.TensorCalculus": [
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Calculus"
     ],
     "NonlocalKernel.TimeStep": [
       "Mathlib.Analysis.SpecialFunctions.Exp",
@@ -1262,10 +1427,31 @@
       "Mathlib.Tactic.Ring",
       "Mathlib.Topology.MetricSpace.HausdorffDistance"
     ],
+    "NonlocalKernel.WeakClosure": [
+      "Mathlib.Analysis.Normed.Module.WeakDual",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonlocalKernel.Convergence"
+    ],
     "NonlocalKernel.WeakForm": [
       "Mathlib.MeasureTheory.Function.Holder",
       "Mathlib.MeasureTheory.Function.L2Space",
       "NonlocalKernel.Lifting"
+    ],
+    "NonlocalKernel.WeakMinimum": [
+      "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+      "Mathlib.Analysis.Calculus.FDeriv.Mul",
+      "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Dual",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+      "Mathlib.Analysis.Normed.Module.WeakDual",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Semicontinuity.Basic"
+    ],
+    "NonlocalKernel.WeightedCalculus": [
+      "Mathlib.MeasureTheory.Group.Integral",
+      "NonlocalKernel.Calculus"
     ]
   },
   "declarations": [
@@ -1544,6 +1730,77 @@
       ]
     },
     {
+      "name": "Applications.C2.C",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 122,
+      "end": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.direction",
+        "Applications.C2.direction_skew",
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.curl"
+      ]
+    },
+    {
+      "name": "Applications.C2.Coordinates",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C2.D",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 120,
+      "end": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.direction",
+        "Applications.C2.direction_skew",
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.divergence"
+      ]
+    },
+    {
+      "name": "Applications.C2.G",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 121,
+      "end": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.direction",
+        "Applications.C2.direction_skew",
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.gradient"
+      ]
+    },
+    {
       "name": "Applications.C2.adjointPairing",
       "module": "Applications.C2",
       "kind": "theorem",
@@ -1591,6 +1848,76 @@
       "claim": "C2-P3.2@1"
     },
     {
+      "name": "Applications.C2.componentOpposite",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 136,
+      "end": 146,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.D",
+        "Applications.C2.G",
+        "Applications.C2.gradient_sign",
+        "Applications.C2.radial",
+        "NonlocalKernel.EdgeKernel.RowData",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual"
+      ],
+      "claim": "C2-L5.1@1"
+    },
+    {
+      "name": "Applications.C2.direction",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 96,
+      "end": 96,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates"
+      ]
+    },
+    {
+      "name": "Applications.C2.direction_odd",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 105,
+      "end": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.direction"
+      ]
+    },
+    {
+      "name": "Applications.C2.direction_skew",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 101,
+      "end": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.direction"
+      ]
+    },
+    {
       "name": "Applications.C2.firstGreen",
       "module": "Applications.C2",
       "kind": "theorem",
@@ -1611,6 +1938,33 @@
         "NonlocalKernel.Interaction.Covers"
       ],
       "claim": "C2-C4.2@1"
+    },
+    {
+      "name": "Applications.C2.gradient_sign",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 124,
+      "end": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.D",
+        "Applications.C2.G",
+        "Applications.C2.direction",
+        "Applications.C2.direction_odd",
+        "Applications.C2.radial",
+        "Applications.C2.radial_even",
+        "Applications.C2.radial_symm",
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.RowData",
+        "NonlocalKernel.EdgeKernel.centered_sign",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual"
+      ]
     },
     {
       "name": "Applications.C2.parts",
@@ -1634,6 +1988,85 @@
       "claim": "C2-C4.1@1"
     },
     {
+      "name": "Applications.C2.radial",
+      "module": "Applications.C2More",
+      "kind": "definition",
+      "start": 98,
+      "end": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates"
+      ]
+    },
+    {
+      "name": "Applications.C2.radialSigns",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 151,
+      "end": 181,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.C",
+        "Applications.C2.Coordinates",
+        "Applications.C2.D",
+        "Applications.C2.G",
+        "Applications.C2.direction",
+        "Applications.C2.direction_odd",
+        "Applications.C2.gradient_sign",
+        "Applications.C2.radial",
+        "Applications.C2.radial_even",
+        "Applications.C2.radial_symm",
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.RowData",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.centered_sign",
+        "NonlocalKernel.EdgeKernel.crossLeft",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual"
+      ],
+      "claim": "C2-C5.2@1"
+    },
+    {
+      "name": "Applications.C2.radial_even",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 115,
+      "end": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.radial"
+      ]
+    },
+    {
+      "name": "Applications.C2.radial_symm",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 110,
+      "end": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "Applications.C2.radial"
+      ]
+    },
+    {
       "name": "Applications.C2.secondGreen",
       "module": "Applications.C2",
       "kind": "theorem",
@@ -1653,6 +2086,37 @@
         "NonlocalKernel.Interaction.Covers"
       ],
       "claim": "C2-C4.3@1"
+    },
+    {
+      "name": "Applications.C2.vectorIdentities",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 32,
+      "end": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.curl_div_point",
+        "NonlocalKernel.EdgeKernel.div_curl_point",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dual_trace",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.gradient",
+        "NonlocalKernel.EdgeKernel.point",
+        "NonlocalKernel.EdgeKernel.tensorDiv",
+        "NonlocalKernel.EdgeKernel.tensorTrace",
+        "NonlocalKernel.EdgeKernel.tensor_minus_gradient"
+      ],
+      "claim": "C2-P3.1@1"
     },
     {
       "name": "Applications.C2.volumeFlux",
@@ -1679,6 +2143,50 @@
         "NonlocalKernel.Interaction.Covers"
       ],
       "claim": "C2-T4.1@1"
+    },
+    {
+      "name": "Applications.C2.weightedAdjoints",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 57,
+      "end": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.WeightedAdjoint",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.gradient",
+        "NonlocalKernel.EdgeKernel.weighted_adjoint"
+      ],
+      "claim": "C2-P5.5@1"
+    },
+    {
+      "name": "Applications.C2.weightedTensor",
+      "module": "Applications.C2More",
+      "kind": "theorem",
+      "start": 76,
+      "end": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C2.Coordinates",
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.WeightedAdjoint",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.outer",
+        "NonlocalKernel.EdgeKernel.tensorDiv",
+        "NonlocalKernel.EdgeKernel.weighted_adjoint"
+      ],
+      "claim": "C2-C5.1@1"
     },
     {
       "name": "Applications.C7.projectedLifting",
@@ -2019,6 +2527,160 @@
       ]
     },
     {
+      "name": "Applications.H9.Compatible",
+      "module": "Applications.H9",
+      "kind": "inductive",
+      "start": 55,
+      "end": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.H9.assemble",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 80,
+      "end": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.Compatible",
+        "Applications.H9.budget",
+        "Applications.H9.remainder",
+        "Applications.H9.term",
+        "NonlocalKernel.SectorIntegral.Controlled",
+        "NonlocalKernel.SectorIntegral.Geometry",
+        "NonlocalKernel.SectorIntegral.SectorPart",
+        "NonlocalKernel.SectorIntegral.SectorPart.value"
+      ]
+    },
+    {
+      "name": "Applications.H9.base_le",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 32,
+      "end": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.budget",
+        "NonlocalKernel.SectorIntegral.Geometry",
+        "NonlocalKernel.SectorIntegral.factor",
+        "NonlocalKernel.SectorIntegral.factor_nonneg"
+      ]
+    },
+    {
+      "name": "Applications.H9.budget",
+      "module": "Applications.H9",
+      "kind": "definition",
+      "start": 26,
+      "end": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.SectorIntegral.factor"
+      ]
+    },
+    {
+      "name": "Applications.H9.diffusion_wave",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 126,
+      "end": 152,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.Compatible",
+        "Applications.H9.assemble",
+        "Applications.H9.budget",
+        "Applications.H9.term",
+        "NonlocalKernel.SectorIntegral.Controlled",
+        "NonlocalKernel.SectorIntegral.Geometry",
+        "NonlocalKernel.SectorIntegral.SectorPart",
+        "NonlocalKernel.SectorIntegral.SectorPart.value"
+      ],
+      "claim": "H9-t3-4@1"
+    },
+    {
+      "name": "Applications.H9.remainder",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 63,
+      "end": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.Compatible",
+        "Applications.H9.base_le",
+        "Applications.H9.budget",
+        "NonlocalKernel.SectorIntegral.Geometry"
+      ]
+    },
+    {
+      "name": "Applications.H9.subdiffusion",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 100,
+      "end": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.Compatible",
+        "Applications.H9.assemble",
+        "Applications.H9.budget",
+        "Applications.H9.term",
+        "NonlocalKernel.SectorIntegral.Controlled",
+        "NonlocalKernel.SectorIntegral.Geometry",
+        "NonlocalKernel.SectorIntegral.SectorPart",
+        "NonlocalKernel.SectorIntegral.SectorPart.value"
+      ],
+      "claim": "H9-t2-4@1"
+    },
+    {
+      "name": "Applications.H9.term",
+      "module": "Applications.H9",
+      "kind": "theorem",
+      "start": 39,
+      "end": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H9.budget",
+        "NonlocalKernel.SectorIntegral.Controlled",
+        "NonlocalKernel.SectorIntegral.Controlled.bound",
+        "NonlocalKernel.SectorIntegral.Geometry",
+        "NonlocalKernel.SectorIntegral.SectorPart",
+        "NonlocalKernel.SectorIntegral.SectorPart.value",
+        "NonlocalKernel.SectorIntegral.factor",
+        "NonlocalKernel.SectorIntegral.factor_nonneg"
+      ]
+    },
+    {
       "name": "Applications.I1.projectedCoefficient",
       "module": "Applications.I1",
       "kind": "theorem",
@@ -2103,11 +2765,128 @@
       "claim": "I3-t1-3@1"
     },
     {
+      "name": "Applications.I5.discrepancy",
+      "module": "Applications.I5",
+      "kind": "theorem",
+      "start": 74,
+      "end": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I5.error",
+        "Applications.I5.trial",
+        "NonlocalKernel.Variational.galerkin",
+        "NonlocalKernel.Variational.galerkin_bound",
+        "NonlocalKernel.Variational.pivotLoad",
+        "NonlocalKernel.Variational.pivotSolution",
+        "NonlocalKernel.Variational.solve"
+      ]
+    },
+    {
+      "name": "Applications.I5.distributedSource",
+      "module": "Applications.I5",
+      "kind": "theorem",
+      "start": 26,
+      "end": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Optimality.Stationary",
+        "NonlocalKernel.Optimality.cost",
+        "NonlocalKernel.Optimality.existsUnique_minimum",
+        "NonlocalKernel.Optimality.minimum_iff",
+        "NonlocalKernel.Optimality.source_limit"
+      ],
+      "claim": "I5-result-1@1"
+    },
+    {
+      "name": "Applications.I5.error",
+      "module": "Applications.I5",
+      "kind": "definition",
+      "start": 69,
+      "end": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Variational.pivotLoad",
+        "NonlocalKernel.Variational.solve"
+      ]
+    },
+    {
+      "name": "Applications.I5.sourceGalerkin",
+      "module": "Applications.I5",
+      "kind": "theorem",
+      "start": 84,
+      "end": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I5.discrepancy",
+        "Applications.I5.error",
+        "Applications.I5.symmetric",
+        "Applications.I5.trial",
+        "NonlocalKernel.Optimality.Stationary",
+        "NonlocalKernel.Optimality.cost",
+        "NonlocalKernel.Optimality.minimum_iff",
+        "NonlocalKernel.Optimality.variational_error",
+        "NonlocalKernel.Variational.coerciveOn",
+        "NonlocalKernel.Variational.pivotSolution",
+        "NonlocalKernel.Variational.pivotSolution_norm_le"
+      ],
+      "claim": "I5-result-2@1"
+    },
+    {
+      "name": "Applications.I5.symmetric",
+      "module": "Applications.I5",
+      "kind": "theorem",
+      "start": 55,
+      "end": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Variational.pivotLoad",
+        "NonlocalKernel.Variational.pivotSolution",
+        "NonlocalKernel.Variational.pivotSolution_apply",
+        "NonlocalKernel.Variational.solve"
+      ]
+    },
+    {
+      "name": "Applications.I5.trial",
+      "module": "Applications.I5",
+      "kind": "definition",
+      "start": 65,
+      "end": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Variational.coerciveOn",
+        "NonlocalKernel.Variational.pivotSolution"
+      ]
+    },
+    {
       "name": "Applications.I6.equivalentControls",
       "module": "Applications.I6",
       "kind": "theorem",
-      "start": 79,
-      "end": 102,
+      "start": 76,
+      "end": 99,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2123,8 +2902,8 @@
       "name": "Applications.I6.extendedControl",
       "module": "Applications.I6",
       "kind": "theorem",
-      "start": 51,
-      "end": 74,
+      "start": 48,
+      "end": 71,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2143,8 +2922,8 @@
       "name": "Applications.I6.fractionalControl",
       "module": "Applications.I6",
       "kind": "theorem",
-      "start": 30,
-      "end": 46,
+      "start": 27,
+      "end": 43,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2162,8 +2941,8 @@
       "name": "Applications.I6.variationalError",
       "module": "Applications.I6",
       "kind": "theorem",
-      "start": 109,
-      "end": 148,
+      "start": 106,
+      "end": 118,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2171,7 +2950,7 @@
       ],
       "requires": [
         "NonlocalKernel.Optimality.Stationary",
-        "NonlocalKernel.Variational.norm_le_div_of_energy"
+        "NonlocalKernel.Optimality.variational_error"
       ],
       "claim": "I6-t5-10@1"
     },
@@ -2195,8 +2974,8 @@
       "name": "Applications.I8.dirichletProjection",
       "module": "Applications.I8",
       "kind": "theorem",
-      "start": 186,
-      "end": 208,
+      "start": 145,
+      "end": 167,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2211,22 +2990,25 @@
       "name": "Applications.I8.reducedMinimum",
       "module": "Applications.I8",
       "kind": "theorem",
-      "start": 67,
-      "end": 181,
+      "start": 68,
+      "end": 140,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "requires": [],
+      "requires": [
+        "NonlocalKernel.WeakMinimum.minimum",
+        "NonlocalKernel.WeakMinimum.point"
+      ],
       "claim": "I8-result-3@1"
     },
     {
       "name": "Applications.I8.robinProjection",
       "module": "Applications.I8",
       "kind": "theorem",
-      "start": 213,
-      "end": 237,
+      "start": 172,
+      "end": 196,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2245,8 +3027,8 @@
       "name": "Applications.I8.transposition",
       "module": "Applications.I8",
       "kind": "theorem",
-      "start": 30,
-      "end": 62,
+      "start": 31,
+      "end": 63,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2477,6 +3259,271 @@
       "claim": "L1-result-1@1"
     },
     {
+      "name": "Applications.L12.coefficient",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 48,
+      "end": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L12.cross_entry",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 101,
+      "end": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.force",
+        "Applications.L12.force_measurable",
+        "Applications.L12.mixed",
+        "Applications.L12.reference",
+        "Applications.L12.row_entry",
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.triple_law",
+        "NonlocalKernel.GaussianContrasts.pair",
+        "NonlocalKernel.GaussianContrasts.triple",
+        "NonlocalKernel.PairEnergy.integrable_inner",
+        "NonlocalKernel.PairEnergy.shared_center"
+      ]
+    },
+    {
+      "name": "Applications.L12.diagonal",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.distances"
+      ]
+    },
+    {
+      "name": "Applications.L12.distances",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L12.energy",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 43,
+      "end": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.force"
+      ]
+    },
+    {
+      "name": "Applications.L12.force",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L12.force_measurable",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 56,
+      "end": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.force"
+      ]
+    },
+    {
+      "name": "Applications.L12.force_sq",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 60,
+      "end": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.force"
+      ]
+    },
+    {
+      "name": "Applications.L12.from_mixed",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 159,
+      "end": 168,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.coefficient",
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.energy",
+        "Applications.L12.identity",
+        "Applications.L12.mixed",
+        "NonlocalKernel.GaussianContrasts.Profile"
+      ]
+    },
+    {
+      "name": "Applications.L12.gaussian_coercivity",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 188,
+      "end": 206,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.coefficient",
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.energy",
+        "Applications.L12.force",
+        "Applications.L12.from_mixed",
+        "Applications.L12.mixed",
+        "NonlocalKernel.GaussianContrasts.Profile"
+      ],
+      "claim": "L12-t3-1@1"
+    },
+    {
+      "name": "Applications.L12.identity",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 126,
+      "end": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.cross_entry",
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.energy",
+        "Applications.L12.force",
+        "Applications.L12.mixed",
+        "Applications.L12.row_entry",
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.PairEnergy.equal_moments"
+      ]
+    },
+    {
+      "name": "Applications.L12.mixed",
+      "module": "Applications.L12",
+      "kind": "definition",
+      "start": 40,
+      "end": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.force"
+      ]
+    },
+    {
+      "name": "Applications.L12.reference",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 66,
+      "end": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.force",
+        "Applications.L12.force_measurable",
+        "Applications.L12.force_sq",
+        "NonlocalKernel.GaussianContrasts.pair"
+      ]
+    },
+    {
+      "name": "Applications.L12.row_entry",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 84,
+      "end": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.force",
+        "Applications.L12.force_measurable",
+        "Applications.L12.reference",
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.pair_law",
+        "NonlocalKernel.GaussianContrasts.pair"
+      ]
+    },
+    {
+      "name": "Applications.L12.uniform",
+      "module": "Applications.L12",
+      "kind": "theorem",
+      "start": 170,
+      "end": 185,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.coefficient"
+      ]
+    },
+    {
       "name": "Applications.M1.bothUpdates",
       "module": "Applications.M1",
       "kind": "theorem",
@@ -2555,6 +3602,154 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "Applications.M10.derivativeBound",
+      "module": "Applications.M10",
+      "kind": "theorem",
+      "start": 87,
+      "end": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.variableRate"
+      ],
+      "claim": "M10-t2-3@1"
+    },
+    {
+      "name": "Applications.M10.graphPassage",
+      "module": "Applications.M10",
+      "kind": "theorem",
+      "start": 71,
+      "end": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakClosure.MaximalGraph",
+        "NonlocalKernel.WeakClosure.denseTests",
+        "NonlocalKernel.WeakClosure.graphLimit"
+      ],
+      "claim": "M10-t2-2@1"
+    },
+    {
+      "name": "Applications.M10.transport",
+      "module": "Applications.M10",
+      "kind": "theorem",
+      "start": 22,
+      "end": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.budget"
+      ],
+      "claim": "M10-t2-1@1"
+    },
+    {
+      "name": "Applications.M10.twoStrongLimits",
+      "module": "Applications.M10",
+      "kind": "theorem",
+      "start": 52,
+      "end": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.strong"
+      ],
+      "claim": "M10-t2-2@1"
+    },
+    {
+      "name": "Applications.M10.weakDerivative",
+      "module": "Applications.M10",
+      "kind": "theorem",
+      "start": 103,
+      "end": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakClosure.denseTests"
+      ],
+      "claim": "M10-t2-4@1"
+    },
+    {
+      "name": "Applications.M11.localUniqueness",
+      "module": "Applications.M11",
+      "kind": "theorem",
+      "start": 24,
+      "end": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.gronwall",
+        "NonlocalKernel.ACGrowth.mixed"
+      ],
+      "claim": "M11-t3-1@1"
+    },
+    {
+      "name": "Applications.M11.phaseLimit",
+      "module": "Applications.M11",
+      "kind": "theorem",
+      "start": 85,
+      "end": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.identify",
+        "NonlocalKernel.CompactUpgrade.supSquare"
+      ],
+      "claim": "M11-t3-3@1"
+    },
+    {
+      "name": "Applications.M11.viscousDependence",
+      "module": "Applications.M11",
+      "kind": "theorem",
+      "start": 53,
+      "end": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.budget"
+      ],
+      "claim": "M11-t3-2@1"
+    },
+    {
+      "name": "Applications.M11.viscousTerm",
+      "module": "Applications.M11",
+      "kind": "theorem",
+      "start": 114,
+      "end": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.vanishingWeight"
+      ],
+      "claim": "M11-t3-3@1"
     },
     {
       "name": "Applications.M5.Neighbours",
@@ -2679,6 +3874,96 @@
         "Applications.M5.stencil",
         "NonlocalKernel.TimeStep.Growth"
       ]
+    },
+    {
+      "name": "Applications.M7.continuousDependence",
+      "module": "Applications.M7",
+      "kind": "theorem",
+      "start": 113,
+      "end": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.gronwall",
+        "NonlocalKernel.ACGrowth.mixed"
+      ],
+      "claim": "M7-result-6@1"
+    },
+    {
+      "name": "Applications.M7.discreteSign",
+      "module": "Applications.M7",
+      "kind": "theorem",
+      "start": 26,
+      "end": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects",
+        "NonlocalKernel.Obstacle.Weak",
+        "NonlocalKernel.Obstacle.at_zero",
+        "NonlocalKernel.Obstacle.weak_iff"
+      ],
+      "claim": "M7-result-4@1"
+    },
+    {
+      "name": "Applications.M7.sharpSeparation",
+      "module": "Applications.M7",
+      "kind": "theorem",
+      "start": 42,
+      "end": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects",
+        "NonlocalKernel.Obstacle.Weak",
+        "NonlocalKernel.Obstacle.pure",
+        "NonlocalKernel.Obstacle.weak_iff"
+      ],
+      "claim": "M7-result-1@1"
+    },
+    {
+      "name": "Applications.M7.stepExists",
+      "module": "Applications.M7Minimum",
+      "kind": "theorem",
+      "start": 20,
+      "end": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakMinimum.firstVariation",
+        "NonlocalKernel.WeakMinimum.minimum",
+        "NonlocalKernel.WeakMinimum.point",
+        "NonlocalKernel.WeakMinimum.quadratic"
+      ],
+      "claim": "M7-result-2@1"
+    },
+    {
+      "name": "Applications.M7.uniqueStep",
+      "module": "Applications.M7",
+      "kind": "theorem",
+      "start": 70,
+      "end": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.gap"
+      ],
+      "claim": "M7-result-3@1"
     },
     {
       "name": "Applications.N10.crossing",
@@ -3582,6 +4867,271 @@
         "NonlocalKernel.CompactAlong"
       ],
       "claim": "N2-theorem-4-5@1"
+    },
+    {
+      "name": "Applications.N20.Layer",
+      "module": "Applications.N20",
+      "kind": "inductive",
+      "start": 96,
+      "end": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Corrections.project"
+      ]
+    },
+    {
+      "name": "Applications.N20.Layer.prepend",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 104,
+      "end": 111,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.Layer",
+        "NonlocalKernel.Corrections.Decomposition",
+        "NonlocalKernel.Corrections.project"
+      ]
+    },
+    {
+      "name": "Applications.N20.collect",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 118,
+      "end": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.Layer",
+        "Applications.N20.Layer.prepend",
+        "Applications.N20.levels",
+        "NonlocalKernel.Corrections.Decomposition"
+      ]
+    },
+    {
+      "name": "Applications.N20.cycle",
+      "module": "Applications.N20",
+      "kind": "definition",
+      "start": 70,
+      "end": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Corrections.sweep"
+      ]
+    },
+    {
+      "name": "Applications.N20.cycle_bound",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 132,
+      "end": 152,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.Layer",
+        "Applications.N20.collect",
+        "Applications.N20.cycle",
+        "Applications.N20.cycle_norm",
+        "Applications.N20.levels",
+        "NonlocalKernel.Corrections.Decomposition",
+        "NonlocalKernel.Corrections.norm_of_decomposition",
+        "NonlocalKernel.Corrections.sweep"
+      ]
+    },
+    {
+      "name": "Applications.N20.cycle_norm",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 74,
+      "end": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.cycle",
+        "Applications.N20.reversed",
+        "NonlocalKernel.Corrections.sweep"
+      ]
+    },
+    {
+      "name": "Applications.N20.difference",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 155,
+      "end": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N20.levels",
+      "module": "Applications.N20",
+      "kind": "definition",
+      "start": 113,
+      "end": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N20.lineSmoother",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 195,
+      "end": 231,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.Layer",
+        "Applications.N20.cycle",
+        "Applications.N20.cycle_bound",
+        "Applications.N20.difference",
+        "Applications.N20.levels",
+        "Applications.N20.scaledDifference"
+      ],
+      "claim": "N20-t6-3@1"
+    },
+    {
+      "name": "Applications.N20.pointSmoother",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 168,
+      "end": 190,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.Layer",
+        "Applications.N20.cycle",
+        "Applications.N20.cycle_bound",
+        "Applications.N20.levels",
+        "Applications.N20.scaledDifference"
+      ],
+      "claim": "N20-t5-3@1"
+    },
+    {
+      "name": "Applications.N20.reversed",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 57,
+      "end": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.sweep_append",
+        "NonlocalKernel.Corrections.project",
+        "NonlocalKernel.Corrections.residual_inner",
+        "NonlocalKernel.Corrections.residual_inner'",
+        "NonlocalKernel.Corrections.sweep",
+        "NonlocalKernel.Corrections.sweep_cons",
+        "NonlocalKernel.Corrections.sweep_nil"
+      ]
+    },
+    {
+      "name": "Applications.N20.scaledDifference",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 161,
+      "end": 165,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N20.sweep_append",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 51,
+      "end": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Corrections.project",
+        "NonlocalKernel.Corrections.sweep"
+      ]
+    },
+    {
+      "name": "Applications.N20.tensorMesh",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 22,
+      "end": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Energy.Galerkin",
+        "NonlocalKernel.Energy.Galerkin.best",
+        "NonlocalKernel.Grading.inverse_layers",
+        "NonlocalKernel.Grading.log_balance"
+      ],
+      "claim": "N20-t3-1@1"
+    },
+    {
+      "name": "Applications.N20.xz",
+      "module": "Applications.N20",
+      "kind": "theorem",
+      "start": 78,
+      "end": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N20.cycle",
+        "Applications.N20.cycle_norm",
+        "NonlocalKernel.Corrections.Covers.minimizer",
+        "NonlocalKernel.Corrections.Decomposition",
+        "NonlocalKernel.Corrections.blockSum",
+        "NonlocalKernel.Corrections.constant",
+        "NonlocalKernel.Corrections.covers_of_sum",
+        "NonlocalKernel.Corrections.identity",
+        "NonlocalKernel.Corrections.price",
+        "NonlocalKernel.Corrections.sweep"
+      ],
+      "claim": "N20-t4-1@1"
     },
     {
       "name": "Applications.N3.barrierBound",
@@ -6255,6 +7805,100 @@
       "claim": "P6-result-3@1"
     },
     {
+      "name": "Applications.P7.Past",
+      "module": "Applications.P7",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P7.Space",
+      "module": "Applications.P7",
+      "kind": "definition",
+      "start": 22,
+      "end": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P7.historyEstimate",
+      "module": "Applications.P7",
+      "kind": "theorem",
+      "start": 48,
+      "end": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P7.Past",
+        "Applications.P7.Space",
+        "Applications.P7.now",
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.BondHistory.density_integrable",
+        "NonlocalKernel.BondHistory.internal",
+        "NonlocalKernel.BondHistory.internal_change",
+        "NonlocalKernel.BondHistory.internal_growth",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.weight",
+        "NonlocalKernel.Softening.Thresholds"
+      ],
+      "claim": "P7-result-3@1"
+    },
+    {
+      "name": "Applications.P7.laws",
+      "module": "Applications.P7",
+      "kind": "theorem",
+      "start": 28,
+      "end": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.Thresholds.damage_bounds",
+        "NonlocalKernel.Softening.Thresholds.damage_change",
+        "NonlocalKernel.Softening.Thresholds.damage_eq",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.force_bound",
+        "NonlocalKernel.Softening.Thresholds.force_change",
+        "NonlocalKernel.Softening.Thresholds.force_eq",
+        "NonlocalKernel.Softening.Thresholds.loss",
+        "NonlocalKernel.Softening.Thresholds.slope"
+      ],
+      "claim": "P7-result-2@1"
+    },
+    {
+      "name": "Applications.P7.now",
+      "module": "Applications.P7",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P7.Past"
+      ]
+    },
+    {
       "name": "Applications.S02.Circle2π",
       "module": "Applications.S02Spatial",
       "kind": "definition",
@@ -7967,6 +9611,573 @@
       "requires": []
     },
     {
+      "name": "NonlocalKernel.ACGrowth.budget",
+      "module": "NonlocalKernel.ACGrowth",
+      "kind": "theorem",
+      "start": 86,
+      "end": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ACGrowth.variableRate"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.ACGrowth.gronwall",
+      "module": "NonlocalKernel.ACGrowth",
+      "kind": "theorem",
+      "start": 17,
+      "end": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.ACGrowth.mixed",
+      "module": "NonlocalKernel.ACGrowth",
+      "kind": "theorem",
+      "start": 45,
+      "end": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.ACGrowth.variableRate",
+      "module": "NonlocalKernel.ACGrowth",
+      "kind": "theorem",
+      "start": 52,
+      "end": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.axis",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.axis_cancel",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 40,
+      "end": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.axis_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 45,
+      "end": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.axis_cancel",
+        "NonlocalKernel.BondHistory.axis_unit"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.axis_unit",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 35,
+      "end": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.axis_unit_of_ne"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.axis_unit_of_ne",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 31,
+      "end": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.bond",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 144,
+      "end": 147,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.bond_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 149,
+      "end": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.bounded_peak",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 156,
+      "end": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.stretch"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.damaged",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 113,
+      "end": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.peak",
+        "NonlocalKernel.BondHistory.radial",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.damage"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.damaged_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 121,
+      "end": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.BondHistory.peak",
+        "NonlocalKernel.BondHistory.peak_change",
+        "NonlocalKernel.BondHistory.radial",
+        "NonlocalKernel.BondHistory.radial_bound",
+        "NonlocalKernel.BondHistory.radial_change",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.Thresholds.damage_bounds",
+        "NonlocalKernel.Softening.Thresholds.damage_change",
+        "NonlocalKernel.Softening.Thresholds.loss",
+        "NonlocalKernel.Softening.Thresholds.loss_pos",
+        "NonlocalKernel.Softening.Thresholds.slope",
+        "NonlocalKernel.Softening.Thresholds.slope_pos"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.damaged_zero",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 166,
+      "end": 172,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.axis_unit_of_ne",
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.BondHistory.peak",
+        "NonlocalKernel.BondHistory.radial",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.force_zero"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.density",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 182,
+      "end": 183,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.density_gap",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 189,
+      "end": 199,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.bond_change",
+        "NonlocalKernel.BondHistory.bounded_peak",
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.BondHistory.damaged_change",
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.weight",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.density_integrable",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 201,
+      "end": 211,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.BondHistory.damaged_zero",
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.BondHistory.density_gap",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.weight",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.internal",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 185,
+      "end": 186,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.internal_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 213,
+      "end": 231,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.BondHistory.density_gap",
+        "NonlocalKernel.BondHistory.density_integrable",
+        "NonlocalKernel.BondHistory.internal",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.sensitivity_pos",
+        "NonlocalKernel.BondHistory.weight",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.internal_growth",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 233,
+      "end": 248,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.bond",
+        "NonlocalKernel.BondHistory.damaged",
+        "NonlocalKernel.BondHistory.damaged_zero",
+        "NonlocalKernel.BondHistory.density",
+        "NonlocalKernel.BondHistory.internal",
+        "NonlocalKernel.BondHistory.internal_change",
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.BondHistory.weight",
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.peak",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 91,
+      "end": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.stretch"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.peak_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 105,
+      "end": 111,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.peak",
+        "NonlocalKernel.BondHistory.peak_le",
+        "NonlocalKernel.BondHistory.stretch"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.peak_le",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 95,
+      "end": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.peak",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.BondHistory.stretch_change"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.radial",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 63,
+      "end": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.radial_bound",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 65,
+      "end": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.axis_unit",
+        "NonlocalKernel.BondHistory.radial",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.force_bound"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.radial_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 69,
+      "end": 89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.axis",
+        "NonlocalKernel.BondHistory.axis_change",
+        "NonlocalKernel.BondHistory.axis_unit",
+        "NonlocalKernel.BondHistory.radial",
+        "NonlocalKernel.BondHistory.stretch",
+        "NonlocalKernel.BondHistory.stretch_change",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.force_below",
+        "NonlocalKernel.Softening.Thresholds.force_change",
+        "NonlocalKernel.Softening.Thresholds.slope",
+        "NonlocalKernel.Softening.Thresholds.slope_pos"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.sensitivity",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 116,
+      "end": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.loss",
+        "NonlocalKernel.Softening.Thresholds.slope"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.sensitivity_pos",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 118,
+      "end": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.sensitivity",
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.bound_pos",
+        "NonlocalKernel.Softening.Thresholds.loss",
+        "NonlocalKernel.Softening.Thresholds.loss_pos",
+        "NonlocalKernel.Softening.Thresholds.slope",
+        "NonlocalKernel.Softening.Thresholds.slope_pos"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.stretch",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 56,
+      "end": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.stretch_change",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "theorem",
+      "start": 59,
+      "end": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondHistory.stretch"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BondHistory.weight",
+      "module": "NonlocalKernel.BondHistory",
+      "kind": "definition",
+      "start": 180,
+      "end": 180,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.Boundary.Admissible",
       "module": "NonlocalKernel.BarrierStep",
       "kind": "definition",
@@ -8530,6 +10741,90 @@
       "requires": [
         "NonlocalKernel.CompactAt"
       ]
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.identify",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 72,
+      "end": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.twoHorizons"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.strong",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 48,
+      "end": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.vanish"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.supSquare",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 83,
+      "end": 89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.twoHorizons",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 56,
+      "end": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactUpgrade.vanish"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.vanish",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 25,
+      "end": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.CompactUpgrade.vanishingWeight",
+      "module": "NonlocalKernel.CompactUpgrade",
+      "kind": "theorem",
+      "start": 91,
+      "end": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonlocalKernel.ConservativeStep.Flux",
@@ -10019,6 +12314,34 @@
       ]
     },
     {
+      "name": "NonlocalKernel.EdgeKernel.RowData",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 67,
+      "end": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.Tensor",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.EdgeKernel.Vec3",
       "module": "NonlocalKernel.Calculus",
       "kind": "definition",
@@ -10030,6 +12353,39 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.Vector",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.WeightedAdjoint",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 41,
+      "end": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.PairIntegrable",
+        "NonlocalKernel.EdgeKernel.dualRow",
+        "NonlocalKernel.EdgeKernel.liftField",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual"
+      ]
     },
     {
       "name": "NonlocalKernel.EdgeKernel.adj_skew",
@@ -10047,6 +12403,39 @@
       ]
     },
     {
+      "name": "NonlocalKernel.EdgeKernel.centered_sign",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "theorem",
+      "start": 107,
+      "end": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.RowData",
+        "NonlocalKernel.EdgeKernel.centered_zero",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual",
+        "NonlocalKernel.EdgeKernel.weighted_sign"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.centered_zero",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "theorem",
+      "start": 95,
+      "end": 105,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.EdgeKernel.coflux",
       "module": "NonlocalKernel.Calculus",
       "kind": "definition",
@@ -10060,6 +12449,58 @@
       "requires": [
         "NonlocalKernel.EdgeKernel",
         "NonlocalKernel.EdgeKernel.dual"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.contract",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 31,
+      "end": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.contract_outer",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 59,
+      "end": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.contract",
+        "NonlocalKernel.EdgeKernel.outer"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.contract_transpose",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 67,
+      "end": 76,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.contract",
+        "NonlocalKernel.EdgeKernel.outer"
       ]
     },
     {
@@ -10217,6 +12658,96 @@
       ]
     },
     {
+      "name": "NonlocalKernel.EdgeKernel.curl_div_edge",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 102,
+      "end": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.crossLeft",
+        "NonlocalKernel.EdgeKernel.crossLeft_self",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dual_divergence",
+        "NonlocalKernel.EdgeKernel.dual_symmetric",
+        "NonlocalKernel.EdgeKernel.edge"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.curl_div_point",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 131,
+      "end": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.curl_div_edge",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.point"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.div_curl_edge",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 96,
+      "end": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.crossLeft",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dual_curl",
+        "NonlocalKernel.EdgeKernel.dual_symmetric",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.inner_crossLeft"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.div_curl_point",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 126,
+      "end": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.div_curl_edge",
+        "NonlocalKernel.EdgeKernel.divergence",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.point"
+      ]
+    },
+    {
       "name": "NonlocalKernel.EdgeKernel.divergence",
       "module": "NonlocalKernel.Calculus",
       "kind": "definition",
@@ -10244,6 +12775,22 @@
       ],
       "requires": [
         "NonlocalKernel.EdgeKernel"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.dualRow",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 35,
+      "end": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.dual"
       ]
     },
     {
@@ -10343,6 +12890,29 @@
         "NonlocalKernel.EdgeKernel",
         "NonlocalKernel.EdgeKernel.adj_skew",
         "NonlocalKernel.EdgeKernel.dual"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.dual_trace",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 88,
+      "end": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dual_gradient",
+        "NonlocalKernel.EdgeKernel.gradient",
+        "NonlocalKernel.EdgeKernel.outer",
+        "NonlocalKernel.EdgeKernel.tensorDiv",
+        "NonlocalKernel.EdgeKernel.tensorTrace",
+        "NonlocalKernel.EdgeKernel.tensorTrace_outer"
       ]
     },
     {
@@ -10574,6 +13144,35 @@
       ]
     },
     {
+      "name": "NonlocalKernel.EdgeKernel.liftField",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.outer",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 41,
+      "end": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector"
+      ]
+    },
+    {
       "name": "NonlocalKernel.EdgeKernel.pairing",
       "module": "NonlocalKernel.Calculus",
       "kind": "theorem",
@@ -10615,6 +13214,114 @@
       ]
     },
     {
+      "name": "NonlocalKernel.EdgeKernel.tensorDiv",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 78,
+      "end": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.contract",
+        "NonlocalKernel.EdgeKernel.contract_transpose",
+        "NonlocalKernel.EdgeKernel.outer"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.tensorTrace",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "definition",
+      "start": 51,
+      "end": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.tensorTrace_outer",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 53,
+      "end": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.outer",
+        "NonlocalKernel.EdgeKernel.tensorTrace"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.tensor_minus_gradient",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 136,
+      "end": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.gradient",
+        "NonlocalKernel.EdgeKernel.point",
+        "NonlocalKernel.EdgeKernel.tensorDiv",
+        "NonlocalKernel.EdgeKernel.tensor_minus_gradient_edge",
+        "NonlocalKernel.Interaction.net"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.tensor_minus_gradient_edge",
+      "module": "NonlocalKernel.TensorCalculus",
+      "kind": "theorem",
+      "start": 108,
+      "end": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.Tensor",
+        "NonlocalKernel.EdgeKernel.Vec3",
+        "NonlocalKernel.EdgeKernel.Vector",
+        "NonlocalKernel.EdgeKernel.contract",
+        "NonlocalKernel.EdgeKernel.contract_outer",
+        "NonlocalKernel.EdgeKernel.crossLeft",
+        "NonlocalKernel.EdgeKernel.crossLeft_twice",
+        "NonlocalKernel.EdgeKernel.curl",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dual_gradient",
+        "NonlocalKernel.EdgeKernel.dual_symmetric",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.gradient",
+        "NonlocalKernel.EdgeKernel.outer",
+        "NonlocalKernel.EdgeKernel.tensorDiv"
+      ]
+    },
+    {
       "name": "NonlocalKernel.EdgeKernel.test_point",
       "module": "NonlocalKernel.Calculus",
       "kind": "theorem",
@@ -10629,6 +13336,91 @@
         "NonlocalKernel.EdgeKernel",
         "NonlocalKernel.EdgeKernel.edge",
         "NonlocalKernel.EdgeKernel.point",
+        "NonlocalKernel.Interaction.net"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.weighted",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.liftField",
+        "NonlocalKernel.EdgeKernel.point"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.weightedDual",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "definition",
+      "start": 38,
+      "end": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.dualRow",
+        "NonlocalKernel.Interaction.net"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.weighted_adjoint",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "theorem",
+      "start": 51,
+      "end": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.PairIntegrable",
+        "NonlocalKernel.EdgeKernel.PairIntegrable.dual",
+        "NonlocalKernel.EdgeKernel.PairIntegrable.test",
+        "NonlocalKernel.EdgeKernel.WeightedAdjoint",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dualRow",
+        "NonlocalKernel.EdgeKernel.liftField",
+        "NonlocalKernel.EdgeKernel.pairing",
+        "NonlocalKernel.EdgeKernel.point",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual",
+        "NonlocalKernel.Interaction.net"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.EdgeKernel.weighted_sign",
+      "module": "NonlocalKernel.WeightedCalculus",
+      "kind": "theorem",
+      "start": 73,
+      "end": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.EdgeKernel",
+        "NonlocalKernel.EdgeKernel.RowData",
+        "NonlocalKernel.EdgeKernel.dual",
+        "NonlocalKernel.EdgeKernel.dualRow",
+        "NonlocalKernel.EdgeKernel.edge",
+        "NonlocalKernel.EdgeKernel.liftField",
+        "NonlocalKernel.EdgeKernel.point",
+        "NonlocalKernel.EdgeKernel.weighted",
+        "NonlocalKernel.EdgeKernel.weightedDual",
         "NonlocalKernel.Interaction.net"
       ]
     },
@@ -11200,6 +13992,143 @@
         "NonlocalKernel.Fractional.norm_kernel",
         "NonlocalKernel.Fractional.weight"
       ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "inductive",
+      "start": 48,
+      "end": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile.centered",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 61,
+      "end": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.GaussianContrasts.Profile"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile.mixed",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 72,
+      "end": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.GaussianContrasts.Profile"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile.pair_law",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 104,
+      "end": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.centered",
+        "NonlocalKernel.GaussianContrasts.Profile.variance",
+        "NonlocalKernel.GaussianContrasts.map_eq",
+        "NonlocalKernel.GaussianContrasts.pair"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile.triple_law",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 131,
+      "end": 189,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.centered",
+        "NonlocalKernel.GaussianContrasts.Profile.mixed",
+        "NonlocalKernel.GaussianContrasts.Profile.variance",
+        "NonlocalKernel.GaussianContrasts.map_eq",
+        "NonlocalKernel.GaussianContrasts.triple"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.Profile.variance",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 85,
+      "end": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.mixed"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.map_eq",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "theorem",
+      "start": 28,
+      "end": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.pair",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "definition",
+      "start": 90,
+      "end": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.GaussianContrasts.triple",
+      "module": "NonlocalKernel.GaussianContrasts",
+      "kind": "definition",
+      "start": 94,
+      "end": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonlocalKernel.Grading.inverse_layers",
@@ -12416,6 +15345,154 @@
       ]
     },
     {
+      "name": "NonlocalKernel.Obstacle.Selects",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "definition",
+      "start": 22,
+      "end": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.Weak",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "definition",
+      "start": 69,
+      "end": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.at_zero",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 26,
+      "end": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.endpoint",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "definition",
+      "start": 58,
+      "end": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.endpoint_selects",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 61,
+      "end": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects",
+        "NonlocalKernel.Obstacle.endpoint"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.gap",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 111,
+      "end": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.monotone",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 54,
+      "end": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects",
+        "NonlocalKernel.Obstacle.selects_iff"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.pure",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 29,
+      "end": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.selects_iff",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 34,
+      "end": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Obstacle.weak_iff",
+      "module": "NonlocalKernel.Obstacle",
+      "kind": "theorem",
+      "start": 74,
+      "end": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Obstacle.Selects",
+        "NonlocalKernel.Obstacle.Weak",
+        "NonlocalKernel.Obstacle.endpoint",
+        "NonlocalKernel.Obstacle.endpoint_selects",
+        "NonlocalKernel.Obstacle.selects_iff"
+      ]
+    },
+    {
       "name": "NonlocalKernel.Optimality.Stationary",
       "module": "NonlocalKernel.Optimality",
       "kind": "definition",
@@ -12564,6 +15641,111 @@
       "requires": [
         "NonlocalKernel.Optimality.projection_iff"
       ]
+    },
+    {
+      "name": "NonlocalKernel.Optimality.source_limit",
+      "module": "NonlocalKernel.OptimalityStability",
+      "kind": "theorem",
+      "start": 95,
+      "end": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Optimality.Stationary",
+        "NonlocalKernel.Optimality.source_limit_of_bound"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Optimality.source_limit_of_bound",
+      "module": "NonlocalKernel.OptimalityStability",
+      "kind": "theorem",
+      "start": 71,
+      "end": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Optimality.Stationary",
+        "NonlocalKernel.Optimality.variational_error",
+        "NonlocalKernel.tendsto_of_varying_loads"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Optimality.variational_error",
+      "module": "NonlocalKernel.OptimalityStability",
+      "kind": "theorem",
+      "start": 29,
+      "end": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Optimality.Stationary",
+        "NonlocalKernel.Variational.norm_le_div_of_energy"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PairEnergy.equal_moments",
+      "module": "NonlocalKernel.PairEnergy",
+      "kind": "theorem",
+      "start": 48,
+      "end": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PairEnergy.expand"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PairEnergy.expand",
+      "module": "NonlocalKernel.PairEnergy",
+      "kind": "theorem",
+      "start": 30,
+      "end": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.PairEnergy.integrable_inner"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.PairEnergy.integrable_inner",
+      "module": "NonlocalKernel.PairEnergy",
+      "kind": "theorem",
+      "start": 24,
+      "end": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.PairEnergy.shared_center",
+      "module": "NonlocalKernel.PairEnergy",
+      "kind": "theorem",
+      "start": 68,
+      "end": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonlocalKernel.Periodic.HalfMass",
@@ -14096,6 +17278,481 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds",
+      "module": "NonlocalKernel.Softening",
+      "kind": "inductive",
+      "start": 63,
+      "end": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.bound",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 86,
+      "end": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.bound_pos",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 90,
+      "end": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.middle"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.damage",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 84,
+      "end": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.damage_bounds",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 158,
+      "end": 160,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_bounds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.damage_change",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 162,
+      "end": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.Thresholds.loss",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_change"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.damage_eq",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 147,
+      "end": 156,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.damage",
+        "NonlocalKernel.Softening.one_sub_ramp_mid",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_one",
+        "NonlocalKernel.Softening.ramp_zero"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 81,
+      "end": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force_below",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 103,
+      "end": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.middle",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_zero"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force_bound",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 166,
+      "end": 175,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.bound",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.middle",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.clip_bounds",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_bounds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force_change",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 177,
+      "end": 187,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.slope",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.clip_change",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_change"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force_eq",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 114,
+      "end": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.Thresholds.force_below",
+        "NonlocalKernel.Softening.Thresholds.middle",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.one_sub_ramp_mid",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_mid",
+        "NonlocalKernel.Softening.ramp_one",
+        "NonlocalKernel.Softening.ramp_zero"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.force_zero",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 109,
+      "end": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.force",
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_one",
+        "NonlocalKernel.Softening.ramp_zero"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.loss",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 88,
+      "end": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.loss_pos",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 101,
+      "end": 101,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.loss"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.middle",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 79,
+      "end": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.slope",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 87,
+      "end": 87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.Thresholds.slope_pos",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 95,
+      "end": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.Thresholds",
+        "NonlocalKernel.Softening.Thresholds.slope"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.clip",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.Softening.clip_bounds",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 28,
+      "end": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.clip_change",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 31,
+      "end": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.one_sub_ramp_mid",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 56,
+      "end": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.ramp",
+        "NonlocalKernel.Softening.ramp_mid"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp",
+      "module": "NonlocalKernel.Softening",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp_bounds",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 36,
+      "end": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.clip_bounds",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp_change",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 41,
+      "end": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.clip_change",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp_mid",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 53,
+      "end": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp_one",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 50,
+      "end": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.Softening.ramp_zero",
+      "module": "NonlocalKernel.Softening",
+      "kind": "theorem",
+      "start": 47,
+      "end": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Softening.clip",
+        "NonlocalKernel.Softening.ramp"
+      ]
     },
     {
       "name": "NonlocalKernel.Spectral.apply",
@@ -15791,6 +19448,48 @@
       ]
     },
     {
+      "name": "NonlocalKernel.WeakClosure.MaximalGraph",
+      "module": "NonlocalKernel.WeakClosure",
+      "kind": "inductive",
+      "start": 46,
+      "end": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.WeakClosure.denseTests",
+      "module": "NonlocalKernel.WeakClosure",
+      "kind": "theorem",
+      "start": 21,
+      "end": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.WeakClosure.graphLimit",
+      "module": "NonlocalKernel.WeakClosure",
+      "kind": "theorem",
+      "start": 52,
+      "end": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakClosure.MaximalGraph",
+        "NonlocalKernel.tendsto_of_varying_loads"
+      ]
+    },
+    {
       "name": "NonlocalKernel.WeakForm.affine_unique",
       "module": "NonlocalKernel.WeakForm",
       "kind": "theorem",
@@ -15951,6 +19650,78 @@
       ]
     },
     {
+      "name": "NonlocalKernel.WeakMinimum.firstVariation",
+      "module": "NonlocalKernel.WeakMinimum",
+      "kind": "theorem",
+      "start": 117,
+      "end": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.WeakMinimum.minimum",
+      "module": "NonlocalKernel.WeakMinimum",
+      "kind": "theorem",
+      "start": 64,
+      "end": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakMinimum.point"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.WeakMinimum.point",
+      "module": "NonlocalKernel.WeakMinimum",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.WeakMinimum.quadratic",
+      "module": "NonlocalKernel.WeakMinimum",
+      "kind": "theorem",
+      "start": 43,
+      "end": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakMinimum.point",
+        "NonlocalKernel.WeakMinimum.test"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.WeakMinimum.test",
+      "module": "NonlocalKernel.WeakMinimum",
+      "kind": "theorem",
+      "start": 33,
+      "end": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.WeakMinimum.point"
+      ]
+    },
+    {
       "name": "NonlocalKernel.tendsto_of_approximating_tests",
       "module": "NonlocalKernel.Convergence",
       "kind": "theorem",
@@ -15978,32 +19749,40 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 371,
-    "usedKernelTheorems": 296,
-    "applicationTheorems": 272,
-    "mappedTheorems": 125,
-    "targets": 122,
-    "papers": 44
+    "kernelTheorems": 459,
+    "usedKernelTheorems": 416,
+    "applicationTheorems": 329,
+    "mappedTheorems": 155,
+    "targets": 150,
+    "papers": 52
   },
   "files": {
-    "Applications.lean": "49eb5ee85bc4f549497cd47f5f7d075d56d34a202c0d6f60ec995d8711d40791",
+    "Applications.lean": "50ad41e1df4e8492c0496b63680f965bcae6a3a7dadef15210e9169a587afb3c",
     "Applications/B7.lean": "389197c7385065a504ee6059d77d28a05b83a1203d2d3a9aaf56116e12d9a82a",
     "Applications/C10.lean": "4853df7c6926ef111bf64ec895c448b4a9c7318be5efc822ba7c9dfe3f684288",
     "Applications/C13.lean": "9f534fedb7750adaf7822e40b0c482ce97e70f5731276be7402b116ecb90a1f3",
     "Applications/C2.lean": "a66dd2ba3be4e5b69a35d853a0ba37ba3780c010eca8bfb53b70a4bd2c1996e6",
+    "Applications/C2More.lean": "872fa9a94e03f8999e2bfd1b1b4aba974f02ab8ff276d0dfa3eb0b3110c05bcd",
     "Applications/C7.lean": "5e566f000aa57280e541d9e597a1cfe6c0bc87a92d2c9ec22945674b91e46dde",
     "Applications/C9.lean": "0670f4c41834dbca08a066133e6e0a8ec45333f2e4b0e49a6439bb3c8318d38f",
     "Applications/F10.lean": "4d22e56e148069f8ef1bf46666f9fe4911692a93e0fc4aa001f977f4ee9fd007",
     "Applications/H7.lean": "3f17e972d40b39cdde68422c4ada8177ff3308d07ac762583d97dbd8be5286be",
     "Applications/H8.lean": "73d693200db3fe33147a28f90a03592ad158005e5041f892e724def94a7c2fbb",
+    "Applications/H9.lean": "d3b64ce2de88960a396d650b3769e183b01f8f2d40f993217f93956ca5c59660",
     "Applications/I1.lean": "7d5551b1d13b69a7a7d370cdb2217353aaf20645207fff29894d76223f542148",
     "Applications/I3.lean": "ac4edfa252c9575566304a7ab794d8d765746188735ec0a12ba7b65a84fea574",
-    "Applications/I6.lean": "0e6a320a21045cda3752daa77fd7a72cb6dc8ab5951f8066b8536f1240e2d3af",
+    "Applications/I5.lean": "2dbc4c540f5d3b3f4cafabc1aa0f2bfb4f6376764d586d4d12080b495bc23a78",
+    "Applications/I6.lean": "32713376cf2e314ed5185cbf56ba193d14230885a287def19c544edefb8c0e19",
     "Applications/I7.lean": "b9c2341bf47879390c511425757a9c48719c7dbe9f8a5fd0f75d234f9a167953",
-    "Applications/I8.lean": "b80238446dab4a322f44b12ba0e4d9b04fb161db35b5c1bf49e0550423bf5aca",
+    "Applications/I8.lean": "3c00968a4bfd6c810ab10ddf14d13c20169603862cfc7fc51246858d41252f84",
     "Applications/L1.lean": "869803e6b4920f2b0ab93770477f2dc2eee494d522a3d8069dd8b1806276ccd3",
+    "Applications/L12.lean": "bdfdecead5eafce64519615b8965bffef99ddff22ee697bbbe2762196473cc6f",
     "Applications/M1.lean": "eff52a7a6113d2ea1106065980583cafabf3c3526396a34bb5127140ef2c143c",
+    "Applications/M10.lean": "5797ebdb9f53bf6208ea10269c1267b5b8bd1101cb15fdb7c302dd060c36baae",
+    "Applications/M11.lean": "1d576537eb0e5f5f0096d5dac3cd1c4a03cc6a18e393f51b71d1b6b4b4e31407",
     "Applications/M5.lean": "52be65a286460d541403ac5bc90b0799a453b27d7ff26c3cfaf68de9c1950696",
+    "Applications/M7.lean": "c1a691af79b69d5be848df43afc56437403ac3e2f081c7273e2a3e4fd210acda",
+    "Applications/M7Minimum.lean": "85930b10a2ef019329811f7deea5b3c26bee7673debc6d015e028527386b70bf",
     "Applications/N10.lean": "03f24eab0e6d0500ad882e34853a8466d14ca58c9ece7b7621b1b85aebd75624",
     "Applications/N12.lean": "7228337c9f3689414f634e9af55c6a29f09f0f575730db3db17c077de50e97e0",
     "Applications/N14.lean": "9862ba208732375a6e141d8967a2200f3b30cfc1a568577654f609ceac931509",
@@ -16011,6 +19790,7 @@
     "Applications/N18.lean": "f9193291f02eb9a005070bf539b51447c2a9144915039689408ac3abd60798c0",
     "Applications/N19.lean": "35b3e8ab57ee34c1c94630511e8f4838012652dcd9efd39662d46fce038e6791",
     "Applications/N2.lean": "6adb5397ce0f40dd170243e6db8c8d206945a6744f68ee3dbf0599d6b7dba8a2",
+    "Applications/N20.lean": "9b2a90c43cc460cfcca35566a3af708d703038c045cbdae11d9f2263b8318e3b",
     "Applications/N3.lean": "dc794f7c816fbaa47250c50a2dfad4a5d3f345e260cf106cefdba6e0772cc479",
     "Applications/N3Interior.lean": "2c15ce6964117cbf4e405eaf1d2d430709b1b62e1f0f6cbfe80cd8538a253a49",
     "Applications/N4.lean": "308ee4d61fcda2789b54d4ea69e20bfa915ab49d3a6a0df18b7456b014321fc7",
@@ -16025,6 +19805,7 @@
     "Applications/P20.lean": "81aa0a84bb6322004aa2489a6c88f9212d522e650bb4f71e55e290d4899c5771",
     "Applications/P4.lean": "e54a11c5b95091d3961403f4897b48029a611f5088e32e8a63b797e81d7e3d3c",
     "Applications/P6.lean": "da113ae8ae0145bfca4f5cc0a40cf9c3570ad15745241b9514ea2e8f77722919",
+    "Applications/P7.lean": "3d92adaac447c2ffba869576080d12d502f260e2f3f0d69d62cad4ba5d5df3a3",
     "Applications/S02.lean": "0a0b3bc9bc2922694217de8e4c97c6702da31adaf1f5c49d81f18d4117287662",
     "Applications/S02Fourier.lean": "a73a0dfc3bba90cfdbba0b22bbf413c7c924bb5a3aeb419291a80f109ef6c889",
     "Applications/S02Spatial.lean": "b68712598244829fc62a050dcb2b4055b4705d37da1edad16505043cf34befcb",
@@ -16039,11 +19820,14 @@
     "Applications/S14.lean": "184a0697611d72d52dfe397133086cb6855bf64100b1c29fe4ff76d443c8cfa7",
     "Applications/S15.lean": "1080d0ff82b01aaf735eb6c2f8c912edf2b3b3f038c27833bcbb3fd8b12e5bbf",
     "Applications/T2.lean": "6c5f5bc25bee707847e7fb8651d0a49a6d6dc88ca903ef10b05ec7e257fccdb1",
-    "NonlocalKernel.lean": "54313271adf3b11b7421e93e5e244ff5ab91bf4305883595170fc35b3230a681",
+    "NonlocalKernel.lean": "c799281709e01ac01e9929a9e507d9dae3ec5540a5e1db6c3b21ee950f229a94",
+    "NonlocalKernel/ACGrowth.lean": "e368ba7a47a2eb1c51662f63a2f592c8907620b0fbff3034ec8c5456fa0fa2f8",
     "NonlocalKernel/BarrierStep.lean": "c386de2048d3b34656d815b4299fa270ef0d8c08aee1f39c5b8ebcde6dd27e53",
+    "NonlocalKernel/BondHistory.lean": "dc4e20852c7ab5ad9d2751b194b87f739b0ef55d4984c98aa2e8f79045a67129",
     "NonlocalKernel/Boundary.lean": "5b8786a20ee9cae86deb2697c8ba1a90b686ad6d951f29d00248e2d31d0427cf",
     "NonlocalKernel/Calculus.lean": "2f764c108bbc91ce1c7158b6ebf865c8d375616835cc76ee46bd01999544a322",
     "NonlocalKernel/Coercivity.lean": "e18ec1036913257d4ed338158086f4d0332cd036cdbf8c479e0884bc6639b691",
+    "NonlocalKernel/CompactUpgrade.lean": "cd1b866c2bb86d50aef682bf3ba10ae0bed8721c15e1e4fc931f7967d3dc7d47",
     "NonlocalKernel/ConservativeStep.lean": "fddbdefa5cf9f2d773d9cd4e9fcd32503b8c4f7bf90a5d82c1c6fc0b6ba33d3d",
     "NonlocalKernel/Consistency.lean": "6d30a67aae58e65d1adfc8e15e27be379abace45468b12ebe9c6930452370f2c",
     "NonlocalKernel/Convergence.lean": "865e468f8a740454ef06e7c1d5e17ec8b15ad64d6df15ca5d4190f7f27cbca96",
@@ -16056,6 +19840,7 @@
     "NonlocalKernel/FiniteDiffusion.lean": "e1906e07abf7519d1a988ecc844568acc164a4c7e3fe42413825e48a84f1610b",
     "NonlocalKernel/Flow.lean": "a1b978bf6ed889759182961d12daaae85f098e40eb355a61e71530d381499607",
     "NonlocalKernel/Fractional.lean": "8eff0239b2fe637e3081277a9956b194ba32aa4bb1330fff01917a7adab93d17",
+    "NonlocalKernel/GaussianContrasts.lean": "f1feb15b4f52137b523be27e5caeb718cb40598653b3c2bce3d3ebc0622c92b3",
     "NonlocalKernel/Grading.lean": "25b2b0276b1709bb54627d6fa84d3550df4ef8287cf7a5d8bc873be9d0c6e572",
     "NonlocalKernel/Interaction.lean": "70c641b59bfc9a473e819968d36b82781a7cf7af9170ee80a60cac83f2ad03d2",
     "NonlocalKernel/KernelPerturbation.lean": "98d707e8cd0823727cd5eddabcecb8bb9c72ed8b0ca88d85986eea5f55d09259",
@@ -16064,8 +19849,11 @@
     "NonlocalKernel/LocalPairing.lean": "752f516bd6b595f693e4d6e6d90a94fc67125f85c9c8e7c99c6c1d471e87a943",
     "NonlocalKernel/MemoryStep.lean": "e916efe6f9222048b6700a263f2aabfb297746f569a54195bd2543c3d26f8e14",
     "NonlocalKernel/Moments.lean": "b1b35f6863fbdda716091b8794f280835bfb23f1fba248a612f8dc279596b60c",
+    "NonlocalKernel/Obstacle.lean": "50c7d4cb53f9c44121744ab5b41ea0179e32334bb0e3c6e714cbe83098aa125c",
     "NonlocalKernel/OddProfile.lean": "35f5cebc46917faa1521c79ba594aeb480d699b8c64098d7c0c673d88f753c91",
     "NonlocalKernel/Optimality.lean": "0341ad042d5a9052b67bd01b54aab88c318af73ed937c40fe0271e5cf4ac0a7b",
+    "NonlocalKernel/OptimalityStability.lean": "573cb3b61b6d82bc7b933bfd2e5e4eb570a533f213873b55c2a4175c2fbe70eb",
+    "NonlocalKernel/PairEnergy.lean": "acda5b0850e1634465cb724f9c538a3bbc7be5118cd8ea8cadc4484121aa65df",
     "NonlocalKernel/Periodic.lean": "6366de392e6d339e0c5765e85be2fd37c3e520a91779b9233c90f3d86d0291d3",
     "NonlocalKernel/PhaseStep.lean": "0f6f8e584f8da26b2f798e66507ee730a58fe43ecedb5c30dab4ba489f40bc42",
     "NonlocalKernel/Profile.lean": "233afbbf7cbfb1f05b3bc2c00742ad1226220a252b87dd2a135c9b15295b891b",
@@ -16073,15 +19861,20 @@
     "NonlocalKernel/Resolvent.lean": "95c59c135d7c775828c425801761894d97481fe0e1f1b6f9d3092613118641c4",
     "NonlocalKernel/SectorIntegral.lean": "433fbe0e678af50d3716e08814cecedeaa92cb208c61c85b9709e3a5be0e3acc",
     "NonlocalKernel/Smoothing.lean": "c749a6c5cdefdfa10ca9560de707ecffbed5342fe5a2a18ea2723e9b07d0660e",
+    "NonlocalKernel/Softening.lean": "d02c0e2de56fe733cb3963a48be1b58eea4adf48106218687e655bfc146461e1",
     "NonlocalKernel/Spectral.lean": "c975d329975a592abd2343d1dce30a1a211622d3fcefb82aa265b918112c8e51",
     "NonlocalKernel/Stability.lean": "6c5f617e36f0506916dd21de7f8feb8662c594f10f95a4c6139540f049185d1c",
     "NonlocalKernel/Symbol.lean": "b40e49e9087b56b41fe7ec5b07ebe524b5b1c45c9f27af033db6547a0ac916f2",
     "NonlocalKernel/SymmetricMoments.lean": "d87f8490fc2252d2cb49bd6bc7008190a50a45033e1aa57156ab9c19ffb8ec57",
+    "NonlocalKernel/TensorCalculus.lean": "47ed2c6f640d11e444ecd02b634a688a3803fbb3636d4bcfb88120cb3fb879d5",
     "NonlocalKernel/TimeStep.lean": "1803640adb7198c6bea79f20854025c6c22525bc6d35f17d4dd683a30aeca9c7",
     "NonlocalKernel/Trajectory.lean": "902b4a39dc12ad916b2fae5c1304149173cb41ed08354d0e51d3ce1ec16a6dbd",
     "NonlocalKernel/Translation.lean": "d9093a7f875e46d4cb8489fb087271a7f1c9f3f73f2e9407b4694758d36edcf1",
     "NonlocalKernel/Variational.lean": "209f548ade34d88b47f6e95907a968216c473b7999e30ff26d00f57eba678666",
+    "NonlocalKernel/WeakClosure.lean": "d12ef1d91d5e7204b7c5a688cabdb6a4853518f1728e5a073b38804abbdacaf2",
     "NonlocalKernel/WeakForm.lean": "17ab65344f29ecc7d87d115c8f6c4e37b56e196e51b50042c5961f2afae24c95",
+    "NonlocalKernel/WeakMinimum.lean": "465ad247a17794d8e8efe8a6e98ef715d6ffdede5cf7b4b173cd135682a6d0a4",
+    "NonlocalKernel/WeightedCalculus.lean": "67573603d1cfdbfd31664558aadbeecba418b203791e566445cd6d272251685c",
     "lake-manifest.json": "1829aae35d9a5fdbdd9ec5e4bc64f4569ebf8cdded7c501e33c2753afd920978",
     "lakefile.toml": "14684310170c3ca4ac6997ae7f14504c86d0e1589cd20220565d878cbd8776b2",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -16090,7 +19883,7 @@
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "ce63375731053daa0fa89db198aa4e3c91f07a8090a4d8ebc65fc03e5c2d5486",
     "scripts/report.mjs": "2b9faa02a51451920e4ec7636269d48f26393b04fa68974dcda13b6229f51550",
-    "targets.json": "388db4ccb3f4864e3185ced17015146e71ffdec633a226966f952bbefb201347"
+    "targets.json": "ec982c9a728159ac902b27bd6b16487974f1981e62ed33155c0d4a1f27195a9c"
   },
-  "digest": "61bcc6d35ef71c5063e9bf069a1fef3a05be5e7d3cad8b67191fbc1dd7b75723"
+  "digest": "71879f561fcb3698cbf40f1c0067df193b50dc3815ed6172b0773bf12941f05d"
 }
