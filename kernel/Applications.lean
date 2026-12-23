@@ -68,6 +68,7 @@ public import Applications.E8Dual
 public import Applications.E8Spaces
 public import Applications.F1
 public import Applications.F10
+public import Applications.F1RoundTwo
 public import Applications.F2
 public import Applications.F2RoundTwo
 public import Applications.F3
@@ -78,6 +79,10 @@ public import Applications.F5RoundTwoLimits
 public import Applications.F5RoundTwoRegularity
 public import Applications.F5RoundTwoSlabs
 public import Applications.F7
+public import Applications.F7RoundTwoEmbedding
+public import Applications.F7RoundTwoEndpoints
+public import Applications.F7RoundTwoFourier
+public import Applications.F7RoundTwoReflection
 public import Applications.F8
 public import Applications.F9
 public import Applications.G1
@@ -90,7 +95,12 @@ public import Applications.G5
 public import Applications.G6
 public import Applications.G6Centers
 public import Applications.G7
+public import Applications.G7Angular
+public import Applications.G7Barriers
+public import Applications.G7Consistency
 public import Applications.G8
+public import Applications.G8Energy
+public import Applications.G8Trace
 public import Applications.H1
 public import Applications.H10
 public import Applications.H3
@@ -122,6 +132,7 @@ public import Applications.M1TwoLevel
 public import Applications.M5
 public import Applications.M7
 public import Applications.M7Minimum
+public import Applications.M7Time
 public import Applications.N10
 public import Applications.N11
 public import Applications.N12
@@ -145,6 +156,7 @@ public import Applications.N4Jumps
 public import Applications.N7
 public import Applications.N7Interior
 public import Applications.N9
+public import Applications.N9Series
 public import Applications.P1
 public import Applications.P10
 public import Applications.P10Forces
@@ -160,6 +172,7 @@ public import Applications.P18Compact
 public import Applications.P18Length
 public import Applications.P18Unique
 public import Applications.P18Velocity
+public import Applications.P18Wave
 public import Applications.P18Work
 public import Applications.P18Zone
 public import Applications.P19
@@ -183,11 +196,19 @@ public import Applications.P2Lengths
 public import Applications.P2Shear
 public import Applications.P2Work
 public import Applications.P3
+public import Applications.P3Homogeneous
+public import Applications.P3Sobolev
+public import Applications.P3Static
 public import Applications.P4
 public import Applications.P5
 public import Applications.P6
+public import Applications.P6Fractional
+public import Applications.P6Sine
 public import Applications.P7
+public import Applications.P7Energy
+public import Applications.P7Picard
 public import Applications.P9
+public import Applications.P9Expansion
 public import Applications.S01
 public import Applications.S02
 public import Applications.S02Fourier
@@ -210,6 +231,8 @@ public import Applications.S13Energy
 public import Applications.S14
 public import Applications.S15
 public import Applications.S15Green
+public import Applications.S15Jump
+public import Applications.S15Order
 public import Applications.S15Stability
 public import Applications.T2
 

@@ -208,6 +208,7 @@ public import NonlocalKernel.SourceLimit
 public import NonlocalKernel.SourceTest
 public import NonlocalKernel.SourceTrace
 public import NonlocalKernel.Spectral
+public import NonlocalKernel.SpectralSeries
 public import NonlocalKernel.Stability
 public import NonlocalKernel.StoppedIntegral
 public import NonlocalKernel.StrongGap
