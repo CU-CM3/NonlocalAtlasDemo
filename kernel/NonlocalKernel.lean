@@ -4,7 +4,9 @@ public import NonlocalKernel.ACGrowth
 public import NonlocalKernel.Angular
 public import NonlocalKernel.BarrierStep
 public import NonlocalKernel.BondHistory
+public import NonlocalKernel.BondModel
 public import NonlocalKernel.Boundary
+public import NonlocalKernel.BoundedJumps
 public import NonlocalKernel.Calculus
 public import NonlocalKernel.Coercivity
 public import NonlocalKernel.CompactUpgrade
@@ -29,8 +31,10 @@ public import NonlocalKernel.HalfLaplacian
 public import NonlocalKernel.Interaction
 public import NonlocalKernel.InverseClock
 public import NonlocalKernel.Jump
+public import NonlocalKernel.JumpSpace
 public import NonlocalKernel.KernelPerturbation
 public import NonlocalKernel.L1Formula
+public import NonlocalKernel.LeastSquares
 public import NonlocalKernel.Lifting
 public import NonlocalKernel.LinearEvolution
 public import NonlocalKernel.LocalPairing
@@ -55,6 +59,7 @@ public import NonlocalKernel.Smoothing
 public import NonlocalKernel.Softening
 public import NonlocalKernel.Spectral
 public import NonlocalKernel.Stability
+public import NonlocalKernel.StoppedIntegral
 public import NonlocalKernel.Symbol
 public import NonlocalKernel.SymmetricMoments
 public import NonlocalKernel.TensorCalculus
