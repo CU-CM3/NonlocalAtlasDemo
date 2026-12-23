@@ -1,0 +1,136 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { read } from '../scripts/modules.mjs'
+import { modulePath, hash, bindTarget, verifyTargets, entryNames } from '../scripts/records.mjs'
+import { verifyReport, closure, counts, sourceHashes } from '../scripts/report.mjs'
+
+const audit = JSON.parse(read('audit.json'))
+const targets = JSON.parse(read('targets.json'))
+const first = audit.declarations.find(d => d.claim)
+const id = 'P1-result-1@1'
+
+function source() {
+  return {
+    papers: [{
+      id: 'P1', title: 'A test statement', doi: '10.0000/test',
+      versionLabel: 'Edition 1', versionYear: 2021, versionUrl: 'https://example.org/v1',
+    }],
+    claims: [{
+      paperId: 'P1', id, version: 1, number: 'Lemma 5', title: 'Sample',
+      statement: 'f x ≥ 0', assumptions: ['0 ≤ x'], notation: 'f = id', scope: 'ℝ',
+      locator: 'p. 1', sourceUrl: 'https://example.org/v1', sourceVersion: 'Edition 1',
+      extractionStatus: 'full_text_statement', claimKind: 'lemma',
+    }],
+  }
+}
+
+function edited(mutate) {
+  const report = structuredClone(audit)
+  delete report.digest
+  mutate(report, report.declarations.find(d => d.name === first.name))
+  return { ...report, digest: hash(JSON.stringify(report)) }
+}
+
+test('The checked receipt and the sources agree', () => {
+  assert.equal(verifyReport(audit, targets), true)
+  assert.deepEqual(audit.files, sourceHashes())
+  assert.deepEqual(counts(audit, targets), audit.counts)
+  assert(audit.counts.usedKernelTheorems > 0)
+  assert(audit.counts.mappedTheorems >= audit.counts.targets)
+  assert(audit.counts.targets > audit.counts.papers)
+  for (const paper of ['N2', 'C2', 'N3', 'S02', 'S12']) {
+    const starts = audit.declarations.filter(d => d.claim && targets[d.claim]?.paperId === paper)
+    const deps = closure(audit.declarations, starts.map(d => d.name))
+    assert(deps.some(n => n.startsWith('NonlocalKernel.')), paper + ' does not use the library')
+  }
+})
+
+test('Declaration ranges point to an exact marker and a theorem with a scope note', () => {
+  for (const d of audit.declarations.filter(d => d.claim)) {
+    const lines = read(modulePath(d.module)).split('\n')
+    assert.equal(lines[d.start - 2], '-- claim: ' + d.claim)
+    const proof = lines.slice(d.start - 1, d.end).join('\n')
+    assert.match(proof, /^\/--[\s\S]+?-\/\s*(?:@\[.*\]\s*)?(?:theorem|lemma)\s/)
+    assert.match(proof, /:=/)
+    assert.equal(d.kind, 'theorem')
+  }
+})
+
+test('Changing the edition, locator, conditions, scope or meaning invalidates the match', () => {
+  const expected = { [id]: bindTarget(source(), id) }
+  for (const field of ['title', 'statement', 'notation', 'assumptions', 'number', 'locator',
+    'sourceVersion', 'scope', 'sourceUrl', 'extractionStatus', 'claimKind']) {
+    const a = source()
+    const c = a.claims[0]
+    c[field] = field === 'assumptions' ? ['0 < x'] : c[field] + 'x'
+    assert.throws(() => verifyTargets(a, expected, [id]), /changed for/)
+  }
+  const a = source()
+  a.papers[0].versionLabel = 'Edition 2'
+  assert.throws(() => verifyTargets(a, expected, [id]), /changed for/)
+  const b = source()
+  Object.assign(b.claims[0], { workflow: 'finished', priority: 99, verdict: 'refuted' })
+  verifyTargets(b, expected, [id])
+})
+
+test('Wrong versions, duplicates, post-cutoff sources and insecure links fail closed', () => {
+  const a = source()
+  a.claims[0].version = 2
+  assert.throws(() => bindTarget(a, id), /Version mismatch/)
+  const b = source()
+  b.claims.push(b.claims[0])
+  assert.throws(() => bindTarget(b, id), /one record/)
+  const c = source()
+  c.papers[0].versionYear = 2024
+  assert.throws(() => bindTarget(c, id), /cutoff/)
+  const d = source()
+  d.claims[0].sourceUrl = 'http://example.org'
+  assert.throws(() => bindTarget(d, id))
+  assert.throws(() => verifyTargets(source(), {}, [id]), /Unbound/)
+})
+
+test('The counterexample, the example and partial results keep their own scope', () => {
+  assert.equal(targets['N5-T2.1@1'].kind, 'counterexample')
+  assert.equal(targets['N3-interior-demo@1'].kind, 'experiment')
+  const a = source()
+  assert.equal(bindTarget(a, id).kind, 'step')
+  a.claims[0].extractionStatus = 'abstract'
+  assert.equal(bindTarget(a, id).kind, 'model')
+  for (const k of ['A7', 'G8', 'S10', 'I4']) {
+    const b = source()
+    b.claims[0].paperId = b.papers[0].id = k
+    b.claims[0].id = id.replace('P1', k)
+    assert.equal(bindTarget(b, b.claims[0].id).kind, 'model')
+  }
+  for (const t of Object.values(targets)) assert(['step','model','experiment','counterexample'].includes(t.kind))
+})
+
+test('Even a recomputed digest cannot upgrade scope or hide an invalid source range or axiom', () => {
+  const stale = structuredClone(audit)
+  stale.counts.targets++
+  assert.throws(() => verifyReport(stale, targets), /digest/)
+  const changed = structuredClone(targets)
+  changed[first.claim].kind = 'full'
+  assert.throws(() => verifyReport(audit, changed), /Targets differ/)
+  const edits = [
+    r => { r.files['lake-manifest.json'] = '0'.repeat(64) },
+    r => { r.leanCommit = '0'.repeat(40) },
+    r => { r.imports.NonlocalKernel.push('Applications.P1') },
+    r => { r.imports.NonlocalKernel.push('Mathlib') },
+    (r, d) => { d.axioms.push('sorryAx') },
+    (r, d) => { d.start = 0 },
+    (r, d) => { d.start += 0.1 },
+    (r, d) => { d.end = 1e8 },
+    (r, d) => { d.requires.push('Invented.theorem') },
+    (r, d) => { d.name = 'Applications.P100.' + d.name.split('.').at(-1) },
+    (r, d) => { delete d.claim },
+  ]
+  for (const edit of edits) assert.throws(() => verifyReport(edited(edit), targets), edit.toString())
+})
+
+test('Package selection only admits named Lean modules', () => {
+  for (const n of ['A', 'NonlocalKernel...x', 'Applications.123', '../foo', 'Applications./x',
+    'NonlocalKernel.x.lean', 'Applications.Private.notes']) assert.throws(() => modulePath(n))
+  assert(entryNames().every(n => Object.hasOwn(audit.files, modulePath(n))))
+  assert.throws(() => closure(audit.declarations, ['Missing.theorem']), /Unknown declaration/)
+})

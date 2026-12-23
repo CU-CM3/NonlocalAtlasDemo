@@ -9,7 +9,10 @@ import { parse as parseComponent } from 'vue/compiler-sfc';
 
 const root = fileURLToPath( new URL( '../', import.meta.url ) );
 const options = JSON.parse( await readFile( new URL( '../.prettierrc.json', import.meta.url ), 'utf8' ) );
-const sourcePatterns = [ '*.js', '*.mjs', '*.css', '*.html', '*.vue', ':!src/vendor/**' ];
+// The independently checked Lean snapshot includes pinned scripts and source hashes.
+const sourcePatterns = [
+    '*.js', '*.mjs', '*.css', '*.html', '*.vue', ':!src/vendor/**', ':!kernel/**',
+];
 
 function repositorySources() {
     const listing = execFileSync(

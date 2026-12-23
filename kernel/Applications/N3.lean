@@ -1,0 +1,183 @@
+module
+
+public import NonlocalKernel.Boundary
+public import NonlocalKernel.Convergence
+public import NonlocalKernel.Variational
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-!
+# N3 · Tao, Tian and Du (2017), variational and mixed-boundary proof steps
+
+The energy space and its embedding are parameters. The comparison results
+use the positive sign of the integral operator on the combined domain.
+-/
+
+public section
+
+namespace Applications.N3
+
+open Filter Topology MeasureTheory NonlocalKernel
+open scoped RealInnerProductSpace
+
+variable {H : Type*} [NormedAddCommGroup H]
+
+-- claim: N3-p2-2@1
+/-- Proposition 2.2, p. 285. In a complete energy space whose inner product
+is the form, construct the unique weak solution and prove equality of its
+energy norm and the dual load norm. For the paper one still needs to construct
+the zero-mean space, prove completeness and represent the compatible load. -/
+theorem energySolution [InnerProductSpace ℝ H] [CompleteSpace H]
+    (B : H →L[ℝ] H →L[ℝ] ℝ) (energy : ∀ u v, B u v = ⟪u, v⟫)
+    (ℓ : StrongDual ℝ H) :
+    IsCoercive B ∧ ∃! u, (∀ v, B u v = ℓ v) ∧ ‖u‖ = ‖ℓ‖ := by
+  exact Variational.energy_solution B energy ℓ
+
+#print axioms energySolution
+
+-- claim: N3-t3-3@1
+/-- Test the weak equation with the solution. A common Poincaré constant c gives
+    the same operator bound for each solution map S on the zero-mean Hilbert space.
+    Identification with the concrete Neumann inverse and uniformity of c remain open. -/
+theorem inverseBound [InnerProductSpace ℝ H] (S : H →L[ℝ] H) (B : H → H → ℝ)
+    {c : ℝ} (hc : 0 < c)
+    (coercive : ∀ f, c * ‖S f‖ ^ 2 ≤ B (S f) (S f))
+    (weak : ∀ f, B (S f) (S f) = inner ℝ f (S f)) :
+    ‖S‖ ≤ 1 / c := by
+  exact Variational.inverse_bound S B hc coercive weak
+
+#print axioms inverseBound
+
+-- claim: N3-t3-5@1
+/-- For every sequence of horizons, compactness and identification of all cluster
+    points by the Neumann weak equation imply convergence, by uniqueness.
+    Compactness, the zero-mean constraint and passage to the weak equation are inputs. -/
+theorem localLimit (u : ℕ → H) (u₀ : H) (B : H → H → ℝ) (F : H → ℝ)
+    (compactness : ∀ n : ℕ → ℕ, Tendsto n atTop atTop →
+      ∃ m : ℕ → ℕ, Tendsto m atTop atTop ∧ ∃ v, Tendsto (u ∘ n ∘ m) atTop (𝓝 v))
+    (identify : ∀ n : ℕ → ℕ, Tendsto n atTop atTop → ∀ v, Tendsto (u ∘ n) atTop (𝓝 v) →
+      ∀ w, B v w = F w)
+    (localWeak : ∀ w, B u₀ w = F w)
+    (sub : ∀ v w z, B (v - w) z = B v z - B w z)
+    (definite : ∀ w, B w w = 0 → w = 0) :
+    Tendsto u atTop (𝓝 u₀) := by
+  have hc : CompactAlong u Set.univ := by
+    intro n hn
+    obtain ⟨m, hm, v, hv⟩ := compactness n hn
+    exact ⟨m, v, hm, Set.mem_univ _, hv⟩
+  refine hc.tendsto_of_unique u₀ (fun v => ∀ w, B v w = F w)
+    (fun n hn v _ hv => identify n hn v hv) ?_
+  intro v _ hweak
+  exact sub_eq_zero.mp (definite _ (by rw [sub, hweak, localWeak, sub_self]))
+
+#print axioms localLimit
+
+-- claim: N3-c3-6@1
+/-- Corollary 3.6, pp. 288–289. The energy spaces may vary with the horizon.
+Construct each solution operator and transfer fixed-load convergence to
+converging corrected loads by one common Poincaré bound. Convergence of
+the specific correction in (15), compactness and the bound remain inputs. -/
+theorem correctedLoad [InnerProductSpace ℝ H] {E : ℕ → Type*}
+    [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℝ (E n)]
+    [∀ n, CompleteSpace (E n)] (J : ∀ n, E n →L[ℝ] H)
+    (B : ∀ n, E n →L[ℝ] E n →L[ℝ] ℝ) (hB : ∀ n, IsCoercive (B n))
+    {C : ℝ} (hC : 0 ≤ C)
+    (poincare : ∀ᶠ n in atTop, ∀ v, ‖J n v‖ ^ 2 ≤ C * B n v v)
+    (f : ℕ → H) (f₀ u₀ : H)
+    (fixed : Tendsto (fun n => Variational.pivotSolution (J n) (B n) (hB n) f₀) atTop (𝓝 u₀))
+    (loads : Tendsto f atTop (𝓝 f₀)) :
+    Tendsto (fun n => Variational.pivotSolution (J n) (B n) (hB n) (f n)) atTop (𝓝 u₀) := by
+  exact tendsto_of_varying_loads (fun n => Variational.pivotSolution (J n) (B n) (hB n))
+    (poincare.mono fun n h => Variational.pivotSolution_norm_le (J n) (B n) (hB n) hC h)
+    fixed loads
+
+#print axioms correctedLoad
+
+section Mixed
+
+open NonlocalKernel.Boundary
+
+variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [CompactSpace X]
+    {μ : Measure X} {k : X → X → ℝ} {Ω : Set X}
+
+-- claim: N3-l3-7@1
+/-- Lemma 3.7, pp. 289–290. Prove the maximum principle by a strict
+perturbation for nonnegative weighted integral differences. X includes
+the constrained collar. This version needs a compact ambient space with
+continuous extensions and a strict subsolution. The endpoint extension and
+the quadratic perturbation inequality for the paper's kernel remain open. -/
+theorem maximumPrinciple {u b : X → ℝ} (hu : Continuous u) (hb : Continuous b)
+    (kernel : ∀ x ∈ Ω, ∀ᵐ y ∂μ, 0 ≤ k x y)
+    (rowU : ∀ x ∈ Ω, Row μ k u x) (rowB : ∀ x ∈ Ω, Row μ k b x)
+    (subsolution : ∀ x ∈ Ω, diffusion μ k u x ≤ 0)
+    (strict : ∀ x ∈ Ω, diffusion μ k b x < 0) :
+    ∀ x ∈ Ω, u x ≤ sSup (u '' Ωᶜ) := by
+  have bu : BddAbove (u '' Ωᶜ) :=
+    (isCompact_univ.bddAbove_image hu.continuousOn).mono (Set.image_mono (Set.subset_univ _))
+  have bb : BddAbove (b '' Ωᶜ) :=
+    (isCompact_univ.bddAbove_image hb.continuousOn).mono (Set.image_mono (Set.subset_univ _))
+  intro x _
+  exact maximum_of_strict_barrier hu hb kernel rowU rowB subsolution strict
+    (fun z hz => le_csSup bu ⟨z, hz, rfl⟩) (fun z hz => le_csSup bb ⟨z, hz, rfl⟩) x
+
+#print axioms maximumPrinciple
+
+-- claim: N3-l3-9@1
+/-- Lemma 3.9, p. 290. Apply the proved maximum principle to both signs of
+the error. K bounds the residual ratio and D bounds Φ on the collar. The
+compact continuous-extension assumptions of the preceding step still apply.
+Constructing the specific barrier and bounding the ratio are separate tasks. -/
+theorem barrierRatio {e Φ G : X → ℝ} {K D : ℝ}
+    (he : Continuous e) (hΦ : Continuous Φ) (hK : 0 ≤ K)
+    (kernel : ∀ x ∈ Ω, ∀ᵐ y ∂μ, 0 ≤ k x y)
+    (rowE : ∀ x ∈ Ω, Row μ k e x) (rowΦ : ∀ x ∈ Ω, Row μ k Φ x)
+    (positive : ∀ x ∈ Ω, 0 < G x) (strong : ∀ x ∈ Ω, G x ≤ -diffusion μ k Φ x)
+    (nonneg : ∀ x ∈ Ω, 0 ≤ Φ x)
+    (ratio : ∀ x ∈ Ω, |diffusion μ k e x| / G x ≤ K)
+    (collarE : ∀ x ∉ Ω, e x = 0) (collarΦ : ∀ x ∉ Ω, Φ x ≤ D) :
+    ∀ x ∈ Ω, |e x| ≤ K * D := by
+  apply residual_bound he hΦ hK kernel rowE rowΦ _ nonneg _ collarE collarΦ
+  · intro x hx
+    exact neg_pos.mp ((positive x hx).trans_le (strong x hx))
+  · intro x hx
+    exact ((div_le_iff₀ (positive x hx)).mp (ratio x hx)).trans
+      (mul_le_mul_of_nonneg_left (strong x hx) hK)
+
+#print axioms barrierRatio
+
+end Mixed
+
+-- claim: N3-t3-10@1
+/-- A two-sided comparison argument on a domain including the constrained collar.
+    L denotes the positive operator. The barrier need not have a uniform positive image.
+    Comparison, the constructed barrier and its residual bound are inputs. -/
+theorem barrierBound {X : Type*} (L : (X → ℝ) → (X → ℝ))
+    (e b : X → ℝ) (δ C : ℝ)
+    (Ω : Set X)
+    (comparison : ∀ u v, (∀ x ∈ Ω, L u x ≤ L v x) → (∀ x ∉ Ω, u x ≤ v x) → u ≤ v)
+    (collar : ∀ x ∉ Ω, e x = 0 ∧ 0 ≤ b x)
+    (scale : ∀ (a : ℝ) x, L (fun y => a * b y) x = a * L b x)
+    (residual : ∀ x ∈ Ω, |L e x| ≤ δ ^ 2 * L b x) (bounded : ∀ x ∈ Ω, b x ≤ C) :
+    ∀ x ∈ Ω, |e x| ≤ C * δ ^ 2 := by
+  apply Boundary.barrier_bound L e b (sq_nonneg δ) Ω comparison _ scale residual bounded
+  intro x hx
+  rw [(collar x hx).1, abs_zero]
+  exact mul_nonneg (sq_nonneg δ) (collar x hx).2
+
+#print axioms barrierBound
+
+-- claim: N3-t3-11@1
+/-- Formula (31). Subtracting the load correction cancels the affine Taylor term.
+    Requires a finite first moment. The left-end remainder and the global error are open. -/
+theorem fluxCancellation (ρ r : ℝ → ℝ) (x a δ : ℝ)
+    (hm : IntegrableOn (fun y => ρ y * (y - x)) (Set.Ioo (-δ) 0))
+    (hr : IntegrableOn r (Set.Ioo (-δ) 0)) :
+    (∫ y in Set.Ioo (-δ) 0, (2 * a * ρ y * (y - x) + r y)) -
+      2 * a * (∫ y in Set.Ioo (-δ) 0, ρ y * (y - x)) =
+    ∫ y in Set.Ioo (-δ) 0, r y := by
+  simp_rw [mul_assoc (2 * a)]
+  exact Boundary.flux_cancellation (2 * a) hm.integrable hr.integrable
+
+#print axioms fluxCancellation
+
+end Applications.N3
