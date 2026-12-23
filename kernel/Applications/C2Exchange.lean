@@ -16,7 +16,6 @@ namespace Applications.C2
 
 variable {X E : Type*}
 
--- claim: C2-P7.1@1
 /-- Proposition 7.1, (7.4), (7.6)–(7.8), pp. 33–34. Disjoint additivity
 in both slots and vanishing self-interaction imply action and reaction
 even for overlapping regions. The abstract result uses (7.8) as stated.
@@ -30,7 +29,6 @@ theorem regionalActionReaction [AddCommGroup E] (I : Set X → Set X → E)
 
 #print axioms regionalActionReaction
 
--- claim: C2-P7.2@1
 /-- Proposition 7.2, (7.5) and (7.8), p. 34. For a two-sided valuation
 the two disjoint union formulas are equivalent to vanishing interaction
 with the empty set. This makes the normalization assumption explicit.
@@ -47,5 +45,25 @@ theorem regionalAdditivity [MeasurableSpace X] [NormedAddCommGroup E] [NormedSpa
   ⟨hv.disjoint_iff, flux_normalized, fun _ _ C hd hB => flux_disjoint hq hd hB C⟩
 
 #print axioms regionalAdditivity
+
+-- claim: C2-P7.1@2
+/-- Proposition 7.1 under the two printed conditions (7.4) and (7.8).
+The regions may overlap. The argument does not use Proposition 7.2. -/
+theorem printedActionReaction [AddCommGroup E] (I : Set X → Set X → E)
+    (h0 : ∀ A, I A A = 0) (ha : DisjointAdditive I) :
+    ∀ A B, I A B + I B A = 0 :=
+  cancel ha h0
+
+#print axioms printedActionReaction
+
+-- claim: C2-P7.2@2
+/-- Atlas revision of Proposition 7.2. Add the two empty-region conditions
+to (7.4)–(7.5). The conclusion already follows without using (7.4). -/
+theorem normalizedDisjointUnion [AddCommGroup E] (I : Set X → Set X → E)
+    (_h0 : ∀ A, I A A = 0) (hv : Valuation I) (hn : Normalized I) :
+    DisjointAdditive I :=
+  hv.disjoint_iff.mpr hn
+
+#print axioms normalizedDisjointUnion
 
 end Applications.C2

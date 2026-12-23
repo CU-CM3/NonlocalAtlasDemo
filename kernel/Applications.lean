@@ -12,6 +12,9 @@ public import Applications.B7Maximum
 public import Applications.B7Parabolic
 public import Applications.B8
 public import Applications.C10
+public import Applications.C10MeasuresComplete
+public import Applications.C10MeasuresRepresentation
+public import Applications.C10MeasuresSigned
 public import Applications.C10RoundTwo
 public import Applications.C10RoundTwoBalls
 public import Applications.C10RoundTwoCompact
@@ -34,6 +37,7 @@ public import Applications.C2Physical
 public import Applications.C2Weak
 public import Applications.C2Weighted
 public import Applications.C7
+public import Applications.C7Bonds
 public import Applications.C7RoundTwo
 public import Applications.C9
 public import Applications.C9Potential
@@ -88,9 +92,11 @@ public import Applications.F4RoundTwo
 public import Applications.F4RoundTwoKernels
 public import Applications.F5
 public import Applications.F5RoundTwo
+public import Applications.F5RoundTwoBarriers
 public import Applications.F5RoundTwoLimits
 public import Applications.F5RoundTwoRegularity
 public import Applications.F5RoundTwoSlabs
+public import Applications.F5RoundTwoViscosity
 public import Applications.F7
 public import Applications.F7RoundTwoEmbedding
 public import Applications.F7RoundTwoEndpoints
@@ -139,6 +145,11 @@ public import Applications.H6Clock
 public import Applications.H7
 public import Applications.H7Kernels
 public import Applications.H8
+public import Applications.H8Complete
+public import Applications.H8CompleteGrid
+public import Applications.H8CompleteProblem
+public import Applications.H8CompleteSpace
+public import Applications.H8CompleteTime
 public import Applications.H8Series
 public import Applications.H8Uniform
 public import Applications.H9
@@ -183,6 +194,7 @@ public import Applications.M7Minimum
 public import Applications.M7Nodal
 public import Applications.M7Time
 public import Applications.N10
+public import Applications.N10PowerLimits
 public import Applications.N11
 public import Applications.N12
 public import Applications.N14

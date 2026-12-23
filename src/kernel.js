@@ -1,7 +1,7 @@
 export const proofScopes = {
     full: {
         label: 'Full proof',
-        note: 'Lean checked the complete result for this version. Its statement and assumptions were matched to the cited edition.',
+        note: 'Lean checked the complete statement and assumptions shown for this version. Any Atlas revision is identified separately.',
     },
     step: {
         label: 'Proof step',

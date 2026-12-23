@@ -160,7 +160,10 @@ export function kernelBundle( atlas ) {
             summary:
                 'Lean checked ' +
                 d.name +
-                '. The statement and assumptions were matched to this edition.',
+                ( atlas.claims.find( ( c ) => c.id === claimId ).extractionStatus ===
+                'repaired_statement'
+                    ? '. The proof covers the Atlas revision, including its added assumptions.'
+                    : '. The statement and assumptions were matched to this edition.' ),
             url:
                 'https://github.com/CU-CM3/NonlocalAtlasDemo/blob/' +
                 review.revision +

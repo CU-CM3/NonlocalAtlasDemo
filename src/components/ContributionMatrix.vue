@@ -274,7 +274,13 @@ function mountDemo( element ) {
                             !selected.lean?.kind && !selected.assessments.some( ( a ) => a.correction )
                         "
                     >
-                        <summary>Original statement and assumptions</summary>
+                        <summary>
+                            {{
+                                selected.claim.extractionStatus === 'repaired_statement'
+                                    ? 'Revised statement and assumptions'
+                                    : 'Original statement and assumptions'
+                            }}
+                        </summary>
                         <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
                     <LeanStep

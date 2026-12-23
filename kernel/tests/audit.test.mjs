@@ -156,6 +156,27 @@ test('Whitelist releases exclude counterexamples and distinguish examples from s
   for (const t of Object.values(targets)) assert(['full','step','model','experiment','counterexample'].includes(t.kind))
 })
 
+test('Revisions need an exact new ID, added assumptions and a note explaining the change', () => {
+  const c2 = JSON.parse(read('editions.json')).C2
+  const key = 'C2-P7.2@2'
+  const a = source()
+  Object.assign(a.papers[0], { id: 'C2', sourceSha256: c2.atlasSha256 })
+  const c = a.claims[0]
+  Object.assign(c, { id: key, version: 2, paperId: 'C2', section: 'theory',
+    extractionStatus: 'repaired_statement', sourceUrl: c2.sourceUrl, sourceVersion: c2.sourceVersion })
+  assert.throws(() => bindTarget(a, key), /identify the change/)
+  c.reviewNotes = ['Zero interaction at the empty set.']
+  const record = bindTarget(a, key)
+  assert.equal(record.kind, targets[key].kind)
+  c.extractionStatus = 'full_text_statement'
+  assert.notEqual(bindTarget(a, key).fingerprint, record.fingerprint)
+  const previousVersion = c.version - 1
+  c.id = key.slice(0, key.lastIndexOf('@') + 1) + previousVersion
+  c.version = previousVersion
+  assert.equal(bindTarget(a, c.id).kind, 'model')
+  assert(!targets[c.id])
+})
+
 test('Full coverage is bound to the exact statement, compiled type and transitive source files', () => {
   verifyCoverage(audit, targets)
   const full = Object.keys(targets).filter(key => targets[key].kind === 'full')

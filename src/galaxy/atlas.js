@@ -59,6 +59,7 @@ export const sourceKinds = {
     abstract: 'Abstract',
     excerpt: 'Publisher excerpt',
     example: 'Atlas example',
+    repair: 'Atlas revision',
     other: 'Other or unspecified',
 };
 function sourceKind( site ) {
@@ -72,6 +73,8 @@ function sourceKind( site ) {
             return 'excerpt';
         case 'derived_example':
             return 'example';
+        case 'repaired_statement':
+            return 'repair';
         default:
             return 'other';
     }

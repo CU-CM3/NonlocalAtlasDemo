@@ -374,12 +374,22 @@ function validateClaim( claim, lookup, schemaVersion ) {
             [
                 'source_extracted',
                 'full_text_statement',
+                'repaired_statement',
                 'source_excerpt',
                 'abstract_contribution',
                 'derived_example',
             ],
             claim.id,
         );
+    if ( claim.extractionStatus === 'repaired_statement' ) {
+        assertValid(
+            claim.version > 1 &&
+                claim.id.endsWith( '@' + claim.version ) &&
+                claim.reviewNotes?.some( ( note ) => note.trim() ),
+            claim.id + ': an Atlas revision needs a new version and a description of the change',
+        );
+        expectTextFields( claim, [ 'sourceVersion', 'sourceUrl' ] );
+    }
 }
 
 function validateEvidence( evidence, lookup ) {
@@ -890,6 +900,8 @@ export function publicData( source ) {
         'P12-t2@1',
         'P12-t6@1',
         'P20-t1@1',
+        'C2-P7.1@1',
+        'C2-P7.2@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),

@@ -32,6 +32,7 @@ public import NonlocalKernel.CFBallCut
 public import NonlocalKernel.Caccioppoli
 public import NonlocalKernel.Calculus
 public import NonlocalKernel.Campanato
+public import NonlocalKernel.CaputoCell
 public import NonlocalKernel.CellBox
 public import NonlocalKernel.CircleQuadrature
 public import NonlocalKernel.ClipEnergy

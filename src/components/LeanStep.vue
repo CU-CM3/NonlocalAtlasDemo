@@ -122,7 +122,11 @@ function download() {
                 {{ proof.names.length === 1 ? 'declaration' : 'declarations' }}
             </span>
         </summary>
-        <p class="scope-reminder">{{ proofScopes[ proof.kind ].note }}</p>
+        <p v-if="claim.extractionStatus === 'repaired_statement'" class="scope-reminder">
+            Atlas revision · The proof uses the added assumptions shown above. It covers only this
+            revised statement.
+        </p>
+        <p v-else class="scope-reminder">{{ proofScopes[ proof.kind ].note }}</p>
         <KernelProof
             ref="panel"
             :key="claim.id"

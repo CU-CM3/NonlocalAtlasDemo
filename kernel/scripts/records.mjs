@@ -96,7 +96,12 @@ function sourceKind(c, p) {
   const kind = registeredKind(c.id)
   if (kind === 'experiment') return c.extractionStatus === 'derived_example' ? kind : 'model'
   const entry = reviewed.get(c.id)
-  if (!entry || c.extractionStatus !== 'full_text_statement') return 'model'
+  if (!entry) return 'model'
+  if (c.extractionStatus === 'repaired_statement') {
+    assert(Number.isInteger(c.version) && c.version > 1, 'Revision requires a new version ' + c.id)
+    assert(c.scope?.trim() && Array.isArray(c.reviewNotes) && c.reviewNotes.some(n => n.trim()),
+      'Revision must identify the change ' + c.id)
+  } else if (c.extractionStatus !== 'full_text_statement') return 'model'
   assert.equal(c.sourceVersion, entry.sourceVersion, 'Cited edition changed for ' + c.id)
   assert.equal(c.sourceUrl, entry.sourceUrl, 'Cited URL changed for ' + c.id)
   assert.equal(p.sourceSha256 ?? null, entry.atlasSha256, 'Paper digest changed for ' + c.id)

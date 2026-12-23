@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { affectedResults, publicData, readData, reviewData } from '../scripts/model.mjs';
+import { affectedResults, publicData, readData, reviewData, validate } from '../scripts/model.mjs';
 import { readCatalog } from '../scripts/catalog.mjs';
 import { contributions } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
@@ -18,7 +18,7 @@ const rows = indexResults( site, createPageIndex( site ) );
 
 test( 'The release omits withheld versions, stale references, old links and downloadable proofs', async () => {
     assert.equal( archived.claims.find( ( c ) => c.id === 'N5-T2.1@1' ).verdict, 'refuted' );
-    for ( const id of [ 'E8-t8-2@1', 'P12-t2@1', 'P12-t6@1', 'P20-t1@1' ] ) {
+    for ( const id of [ 'E8-t8-2@1', 'P12-t2@1', 'P12-t6@1', 'P20-t1@1', 'C2-P7.1@1', 'C2-P7.2@1' ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
     }
@@ -39,11 +39,40 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const name of [ 'public.json', 'kernel.json', 'NonlocalKernel.zip' ] ) {
         assert.doesNotMatch(
             file( name ).toString( 'utf8' ),
-            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1/,
+            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1/,
         );
     }
     assert( !Object.hasOwn( site.leanModules, 'N5' ) );
     assert( !Object.hasOwn( site.kernel.byClaim, 'N5-T2.1@1' ) );
+} );
+
+test( 'Printed premises and Atlas additions have separate records and no inherited reviews', () => {
+    const printed = site.claims.find( ( c ) => c.id === 'C2-P7.1@2' );
+    const revised = site.claims.find( ( c ) => c.id === 'C2-P7.2@2' );
+    assert.equal( printed.extractionStatus, 'full_text_statement' );
+    assert( printed.assumptions.some( ( a ) => a.includes( '(7.8)' ) ) );
+    assert.equal( revised.extractionStatus, 'repaired_statement' );
+    assert( revised.assumptions.some( ( a ) => a.includes( 'Added by the Atlas' ) ) );
+    for ( const c of [ printed, revised ] ) {
+        assert(
+            archived.edges.some(
+                ( e ) => e.kind === 'repairs' && e.from === c.id && e.to === c.id.replace( '@2', '@1' ),
+            ),
+        );
+        assert( site.kernel.byClaim[ c.id ] );
+        assert(
+            !site.reviews.some(
+                ( r ) =>
+                    r.claimId === c.id &&
+                    archived.reviews.some(
+                        ( x ) => x.claimId === c.id.replace( '@2', '@1' ) && x.id === r.id,
+                    ),
+            ),
+        );
+    }
+    const malformed = structuredClone( raw );
+    malformed.claims.find( ( c ) => c.id === revised.id ).reviewNotes = [];
+    assert.throws( () => validate( malformed ), /Atlas revision/ );
 } );
 
 test( 'Only documented issue propagation reaches other versions, including cycles', () => {

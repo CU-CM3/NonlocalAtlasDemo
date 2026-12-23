@@ -5470,6 +5470,36 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "C2-P7.1@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Action and reaction under disjoint additivity",
+      "number": "Proposition 7.1",
+      "statement": "For any two regions, including overlapping ones, the sum of the interactions in opposite directions is zero. \\[I(A,B;q)+I(B,A;q)=0.\\]",
+      "assumptions": [
+        "Fix the transported quantity \\(q\\) and time. The interaction takes values in an additive commutative group. Equation (7.4) says that \\(I(A,A;q)=0\\) for every region.",
+        "Assume both identities in (7.8). For all disjoint \\(A,B\\) and arbitrary \\(C\\), \\[I(A\\cup B,C;q)=I(A,C;q)+I(B,C;q),\\qquad I(C,A\\cup B;q)=I(C,A;q)+I(C,B;q).\\]"
+      ],
+      "notation": [
+        "\\(I(A,B;q)\\) is the interaction or flux from \\(A\\) to \\(B\\). The quantity transported is \\(q\\)."
+      ],
+      "locator": "2011 author manuscript, PDF pp. 35–36, manuscript pp. 33–34. Proposition 7.1 and (7.4), (7.6), (7.8).",
+      "scope": "The two premises printed in Proposition 7.1 suffice for all pairs of sets. The proof partitions both sets into their intersection and the two differences.",
+      "importance": "Relates antisymmetric two-point kernels to the macroscopic action–reaction principle.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "full_text_statement",
+      "reviewNotes": [
+        "This version follows the printed reference to (7.8). It takes disjoint additivity as a hypothesis, independently of the derivation in Proposition 7.2."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "proposition",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
       "id": "C2-P7.2@1",
       "visibility": "public",
       "paperId": "C2",
@@ -5491,6 +5521,37 @@
       "extractionStatus": "full_text_statement",
       "reviewNotes": [
         "The atlas records the original statement and conditions. The full proof still awaits independent review."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "proposition",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "C2-P7.2@2",
+      "visibility": "public",
+      "paperId": "C2",
+      "version": 2,
+      "title": "Disjoint additivity with zero empty-set interactions",
+      "number": "Proposition 7.2",
+      "statement": "If \\(A\\cap B=\\varnothing\\), then \\[I(A\\cup B,C;q)=I(A,C;q)+I(B,C;q),\\qquad I(C,A\\cup B;q)=I(C,A;q)+I(C,B;q).\\]",
+      "assumptions": [
+        "Fix \\(q\\) and time. The interaction takes values in an additive commutative group. As in (7.4), \\(I(A,A;q)=0\\) for every region.",
+        "Inclusion–exclusion (7.5) holds in both slots for every \\(A,B,C\\). Thus \\[I(A\\cup B,C;q)=I(A,C;q)+I(B,C;q)-I(A\\cap B,C;q)\\] and \\[I(C,A\\cup B;q)=I(C,A;q)+I(C,B;q)-I(C,A\\cap B;q).\\]",
+        "Added by the Atlas. For every \\(C\\), require \\(I(\\varnothing,C;q)=I(C,\\varnothing;q)=0\\)."
+      ],
+      "notation": [
+        "\\(I(A,B;q)\\) denotes the interaction or flux from \\(A\\) to \\(B\\) for fixed \\(q\\)."
+      ],
+      "locator": "Atlas revision of Proposition 7.2, 2011 author manuscript, PDF p. 36, manuscript p. 34. Equations (7.4), (7.5), (7.8).",
+      "scope": "Atlas revision with an explicit extra assumption at the empty set. The identities hold for disjoint A and B, with no restriction on C.",
+      "importance": "Supports flux aggregation and conservation laws across local subdomains.",
+      "sourceUrl": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "sourceVersion": "Author preprint in Oxford ORA, dated 2011-09-07 in the page header. The PDF has 44 pages. Manuscript page 1 is PDF page 3. The 2013 published version is a different edition.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The Atlas adds zero interaction with the empty region in both orientations. Substituting a disjoint pair then removes both intersection terms of (7.5). The proof does not need (7.4)."
       ],
       "priority": "support",
       "section": "theory",
@@ -34043,6 +34104,28 @@
     }
   ],
   "edges": [
+    {
+      "id": "repair-C2-P7.1-v2",
+      "kind": "repairs",
+      "from": "C2-P7.1@2",
+      "to": "C2-P7.1@1",
+      "visibility": "public",
+      "locator": "2011 author manuscript, PDF pp. 35–36, manuscript pp. 33–34. Proposition 7.1 and (7.4), (7.6), (7.8).",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "Follow the printed disjoint additivity hypothesis (7.8) instead of using inclusion–exclusion (7.5) alone.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C2-P7.2-v2",
+      "kind": "repairs",
+      "from": "C2-P7.2@2",
+      "to": "C2-P7.2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Proposition 7.2, 2011 author manuscript, PDF p. 36, manuscript p. 34. Equations (7.4), (7.5), (7.8).",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A5d9607c1-46cb-48a5-b448-e3079cd04fec/files/mece8c9c0317b56e1cb9f4763c3c8344b",
+      "rationale": "Require zero interaction with the empty region in each orientation before deriving (7.8) from the inclusion–exclusion laws.",
+      "evidenceIds": []
+    },
     {
       "id": "N2-cites-C2",
       "kind": "cites",
