@@ -74,6 +74,8 @@ public import Applications.F2RoundTwo
 public import Applications.F3
 public import Applications.F3RoundTwo
 public import Applications.F4
+public import Applications.F4RoundTwo
+public import Applications.F4RoundTwoKernels
 public import Applications.F5
 public import Applications.F5RoundTwo
 public import Applications.F5RoundTwoLimits
@@ -86,6 +88,8 @@ public import Applications.F7RoundTwoFourier
 public import Applications.F7RoundTwoMorrey
 public import Applications.F7RoundTwoReflection
 public import Applications.F8
+public import Applications.F8RoundTwo
+public import Applications.F8RoundTwoExterior
 public import Applications.F9
 public import Applications.F9RoundTwo
 public import Applications.G1
@@ -95,8 +99,11 @@ public import Applications.G1Pixels
 public import Applications.G1Risk
 public import Applications.G2
 public import Applications.G5
+public import Applications.G5Local
 public import Applications.G6
 public import Applications.G6Centers
+public import Applications.G6Energies
+public import Applications.G6Rows
 public import Applications.G7
 public import Applications.G7Angular
 public import Applications.G7Barriers
@@ -110,7 +117,11 @@ public import Applications.H10Growth
 public import Applications.H10Offset
 public import Applications.H1Adjoint
 public import Applications.H3
+public import Applications.H3Moments
+public import Applications.H3Scaling
 public import Applications.H4
+public import Applications.H4Brownian
+public import Applications.H4Spectral
 public import Applications.H5
 public import Applications.H5RoundTwo
 public import Applications.H6
@@ -123,8 +134,10 @@ public import Applications.H8Uniform
 public import Applications.H9
 public import Applications.H9Generating
 public import Applications.I1
+public import Applications.I1Minimum
 public import Applications.I1Table
 public import Applications.I3
+public import Applications.I3Extension
 public import Applications.I4
 public import Applications.I5
 public import Applications.I6
@@ -133,9 +146,12 @@ public import Applications.I6Modes
 public import Applications.I7
 public import Applications.I7Estimates
 public import Applications.I7Regularity
+public import Applications.I7Semidiscrete
 public import Applications.I8
+public import Applications.I8Penalty
 public import Applications.L1
 public import Applications.L12
+public import Applications.L12Rate
 public import Applications.L1Budget
 public import Applications.L1Fit
 public import Applications.M1
@@ -170,7 +186,10 @@ public import Applications.N4Jumps
 public import Applications.N7
 public import Applications.N7Interior
 public import Applications.N9
+public import Applications.N9Block
+public import Applications.N9Divergence
 public import Applications.N9Series
+public import Applications.N9Zeros
 public import Applications.P1
 public import Applications.P10
 public import Applications.P10Forces
@@ -215,6 +234,8 @@ public import Applications.P3Sobolev
 public import Applications.P3Static
 public import Applications.P4
 public import Applications.P5
+public import Applications.P5Compact
+public import Applications.P5Gap
 public import Applications.P6
 public import Applications.P6Fractional
 public import Applications.P6Sine

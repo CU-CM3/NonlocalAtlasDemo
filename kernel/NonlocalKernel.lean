@@ -28,6 +28,7 @@ public import NonlocalKernel.BoundaryHolder
 public import NonlocalKernel.BoundaryQuotient
 public import NonlocalKernel.BoundedJumps
 public import NonlocalKernel.BoundedRecovery
+public import NonlocalKernel.CFBallCut
 public import NonlocalKernel.Caccioppoli
 public import NonlocalKernel.Calculus
 public import NonlocalKernel.Campanato

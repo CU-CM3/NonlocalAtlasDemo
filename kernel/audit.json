@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.2.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 6461,
+  "constants": 6607,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -164,7 +164,9 @@
     "Mathlib.Algebra.Star.Pi",
     "Mathlib.Algebra.Torsor.Defs",
     "Mathlib.Analysis.Analytic.Basic",
+    "Mathlib.Analysis.Analytic.Constructions",
     "Mathlib.Analysis.Analytic.ConvergenceRadius",
+    "Mathlib.Analysis.Analytic.Uniqueness",
     "Mathlib.Analysis.Asymptotics.Defs",
     "Mathlib.Analysis.CStarAlgebra.Basic",
     "Mathlib.Analysis.Calculus.ContDiff.Basic",
@@ -213,6 +215,7 @@
     "Mathlib.Analysis.Convex.Function",
     "Mathlib.Analysis.Convex.Integral",
     "Mathlib.Analysis.Convex.Mul",
+    "Mathlib.Analysis.Convex.PathConnected",
     "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
     "Mathlib.Analysis.Convex.Star",
     "Mathlib.Analysis.Convolution",
@@ -285,6 +288,7 @@
     "Mathlib.Analysis.Normed.Module.FiniteDimension",
     "Mathlib.Analysis.Normed.Module.HahnBanach",
     "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+    "Mathlib.Analysis.Normed.Module.Normalize",
     "Mathlib.Analysis.Normed.Module.RCLike.Basic",
     "Mathlib.Analysis.Normed.Module.RCLike.Real",
     "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
@@ -296,6 +300,7 @@
     "Mathlib.Analysis.Normed.Operator.Bilinear",
     "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
     "Mathlib.Analysis.Normed.Operator.Compact.Basic",
+    "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
     "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
     "Mathlib.Analysis.Normed.Operator.ContinuousLinearMap",
     "Mathlib.Analysis.Normed.Operator.Extend",
@@ -437,6 +442,7 @@
     "Mathlib.Data.Set.Lattice.Image",
     "Mathlib.Data.Set.Lattice.Indexed",
     "Mathlib.Data.Set.Operations",
+    "Mathlib.Data.Set.Pairwise.Basic",
     "Mathlib.Data.Set.Prod",
     "Mathlib.Data.Set.Restrict",
     "Mathlib.Data.Subtype",
@@ -451,10 +457,12 @@
     "Mathlib.LinearAlgebra.AffineSpace.Slope",
     "Mathlib.LinearAlgebra.Basis.Basic",
     "Mathlib.LinearAlgebra.Basis.Defs",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
     "Mathlib.LinearAlgebra.BilinearMap",
     "Mathlib.LinearAlgebra.Complex.Module",
     "Mathlib.LinearAlgebra.CrossProduct",
     "Mathlib.LinearAlgebra.DFinsupp",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
     "Mathlib.LinearAlgebra.Dimension.Finite",
     "Mathlib.LinearAlgebra.Dimension.Finrank",
     "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
@@ -555,6 +563,7 @@
     "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
     "Mathlib.MeasureTheory.Measure.Comap",
     "Mathlib.MeasureTheory.Measure.CompleteLattice",
+    "Mathlib.MeasureTheory.Measure.Dirac.Basic",
     "Mathlib.MeasureTheory.Measure.Dirac.Def",
     "Mathlib.MeasureTheory.Measure.Filter",
     "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
@@ -564,6 +573,7 @@
     "Mathlib.MeasureTheory.Measure.Hausdorff",
     "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
     "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Integral",
     "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
     "Mathlib.MeasureTheory.Measure.Map",
     "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
@@ -653,8 +663,10 @@
     "Mathlib.Probability.Moments.Covariance",
     "Mathlib.Probability.Moments.Variance",
     "Mathlib.RingTheory.Finiteness.Defs",
+    "Mathlib.RingTheory.Noetherian.Basic",
     "Mathlib.RingTheory.RootsOfUnity.Complex",
     "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+    "Mathlib.RingTheory.SimpleModule.Basic",
     "Mathlib.Tactic.Abel",
     "Mathlib.Tactic.CancelDenoms.Core",
     "Mathlib.Tactic.FieldSimp.Lemmas",
@@ -905,6 +917,8 @@
       "Applications.F3",
       "Applications.F3RoundTwo",
       "Applications.F4",
+      "Applications.F4RoundTwo",
+      "Applications.F4RoundTwoKernels",
       "Applications.F5",
       "Applications.F5RoundTwo",
       "Applications.F5RoundTwoLimits",
@@ -917,6 +931,8 @@
       "Applications.F7RoundTwoMorrey",
       "Applications.F7RoundTwoReflection",
       "Applications.F8",
+      "Applications.F8RoundTwo",
+      "Applications.F8RoundTwoExterior",
       "Applications.F9",
       "Applications.F9RoundTwo",
       "Applications.G1",
@@ -926,8 +942,11 @@
       "Applications.G1Risk",
       "Applications.G2",
       "Applications.G5",
+      "Applications.G5Local",
       "Applications.G6",
       "Applications.G6Centers",
+      "Applications.G6Energies",
+      "Applications.G6Rows",
       "Applications.G7",
       "Applications.G7Angular",
       "Applications.G7Barriers",
@@ -941,7 +960,11 @@
       "Applications.H10Offset",
       "Applications.H1Adjoint",
       "Applications.H3",
+      "Applications.H3Moments",
+      "Applications.H3Scaling",
       "Applications.H4",
+      "Applications.H4Brownian",
+      "Applications.H4Spectral",
       "Applications.H5",
       "Applications.H5RoundTwo",
       "Applications.H6",
@@ -954,8 +977,10 @@
       "Applications.H9",
       "Applications.H9Generating",
       "Applications.I1",
+      "Applications.I1Minimum",
       "Applications.I1Table",
       "Applications.I3",
+      "Applications.I3Extension",
       "Applications.I4",
       "Applications.I5",
       "Applications.I6",
@@ -964,9 +989,12 @@
       "Applications.I7",
       "Applications.I7Estimates",
       "Applications.I7Regularity",
+      "Applications.I7Semidiscrete",
       "Applications.I8",
+      "Applications.I8Penalty",
       "Applications.L1",
       "Applications.L12",
+      "Applications.L12Rate",
       "Applications.L1Budget",
       "Applications.L1Fit",
       "Applications.M1",
@@ -1001,7 +1029,10 @@
       "Applications.N7",
       "Applications.N7Interior",
       "Applications.N9",
+      "Applications.N9Block",
+      "Applications.N9Divergence",
       "Applications.N9Series",
+      "Applications.N9Zeros",
       "Applications.P1",
       "Applications.P10",
       "Applications.P10Forces",
@@ -1046,6 +1077,8 @@
       "Applications.P3Static",
       "Applications.P4",
       "Applications.P5",
+      "Applications.P5Compact",
+      "Applications.P5Gap",
       "Applications.P6",
       "Applications.P6Fractional",
       "Applications.P6Sine",
@@ -1501,6 +1534,20 @@
       "NonlocalKernel.LevelDecay",
       "NonlocalKernel.PucciComparison"
     ],
+    "Applications.F4RoundTwo": [
+      "Applications.F4",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.F4RoundTwoKernels": [
+      "Applications.F4",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.F5": [
       "NonlocalKernel.RadialEnergy"
     ],
@@ -1595,6 +1642,22 @@
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
       "NonlocalKernel.PhaseLimit"
     ],
+    "Applications.F8RoundTwo": [
+      "Applications.F8",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.CFBallCut"
+    ],
+    "Applications.F8RoundTwoExterior": [
+      "Applications.F8",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.CFBallCut"
+    ],
     "Applications.F9": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
@@ -1659,12 +1722,37 @@
       "NonlocalKernel.Gamma",
       "NonlocalKernel.Transport"
     ],
+    "Applications.G5Local": [
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Measure.Dirac.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.G6": [
       "NonlocalKernel.Transport"
     ],
     "Applications.G6Centers": [
       "Mathlib.Tactic.Linarith",
       "NonlocalKernel.ClusterCost"
+    ],
+    "Applications.G6Energies": [
+      "Mathlib.Analysis.InnerProductSpace.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Continuous",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Gamma"
+    ],
+    "Applications.G6Rows": [
+      "Mathlib.Analysis.Normed.Module.Normalize",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity"
     ],
     "Applications.G7": [
       "NonlocalKernel.GraphDirichlet"
@@ -1740,10 +1828,39 @@
     "Applications.H3": [
       "NonlocalKernel.RandomTime"
     ],
+    "Applications.H3Moments": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.H3Scaling": [
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.H4": [
       "Mathlib.Analysis.SpecialFunctions.Exp",
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
       "NonlocalKernel.RandomTime"
+    ],
+    "Applications.H4Brownian": [
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Integral",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.H4Spectral": [
+      "Applications.H4",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.H5": [
       "Mathlib.MeasureTheory.Integral.Bochner.Set",
@@ -1819,6 +1936,12 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Variational"
     ],
+    "Applications.I1Minimum": [
+      "Applications.I1",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Order.Compact"
+    ],
     "Applications.I1Table": [
       "Mathlib.Analysis.SpecialFunctions.Log.Basic",
       "Mathlib.Tactic.Linarith",
@@ -1828,6 +1951,13 @@
     "Applications.I3": [
       "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
       "NonlocalKernel.Lifting"
+    ],
+    "Applications.I3Extension": [
+      "Applications.I3",
+      "Mathlib.Analysis.Analytic.Constructions",
+      "Mathlib.Analysis.Analytic.Uniqueness",
+      "Mathlib.Analysis.Convex.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic"
     ],
     "Applications.I4": [
       "Mathlib.Analysis.InnerProductSpace.Adjoint",
@@ -1864,6 +1994,13 @@
       "Mathlib.Tactic.Positivity",
       "NonlocalKernel.ClipEnergy"
     ],
+    "Applications.I7Semidiscrete": [
+      "Applications.I7Estimates",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.I8": [
       "Mathlib.Analysis.Normed.Module.WeakDual",
       "Mathlib.Tactic.Linarith",
@@ -1872,6 +2009,12 @@
       "NonlocalKernel.Optimality",
       "NonlocalKernel.Variational",
       "NonlocalKernel.WeakMinimum"
+    ],
+    "Applications.I8Penalty": [
+      "Applications.I8",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.L1": [
       "Mathlib.Tactic.Linarith",
@@ -1887,6 +2030,15 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.GaussianContrasts",
       "NonlocalKernel.PairEnergy"
+    ],
+    "Applications.L12Rate": [
+      "Applications.L12",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.L1Budget": [
       "Applications.L1",
@@ -2123,12 +2275,28 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.Spectral"
     ],
+    "Applications.N9Block": [
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9Divergence": [
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.N9Series": [
       "Applications.N9",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.SpectralSeries"
+    ],
+    "Applications.N9Zeros": [
+      "Mathlib.Analysis.Fourier.RiemannLebesgueLemma",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.P1": [
       "NonlocalKernel.BondModel"
@@ -2409,6 +2577,21 @@
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
       "NonlocalKernel.BoundedJumps"
     ],
+    "Applications.P5Compact": [
+      "Mathlib.Analysis.Normed.Module.Basic",
+      "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Applications.P5Gap": [
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Convergence",
+      "NonlocalKernel.Variational"
+    ],
     "Applications.P6": [
       "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
@@ -2660,6 +2843,7 @@
       "NonlocalKernel.BoundaryQuotient",
       "NonlocalKernel.BoundedJumps",
       "NonlocalKernel.BoundedRecovery",
+      "NonlocalKernel.CFBallCut",
       "NonlocalKernel.Caccioppoli",
       "NonlocalKernel.Calculus",
       "NonlocalKernel.Campanato",
@@ -3073,6 +3257,15 @@
     "NonlocalKernel.BoundedRecovery": [
       "Mathlib.Topology.Semicontinuity.Basic",
       "NonlocalKernel.Gamma"
+    ],
+    "NonlocalKernel.CFBallCut": [
+      "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Fractional"
     ],
     "NonlocalKernel.Caccioppoli": [
       "Mathlib.Tactic.Linarith",
@@ -9318,6 +9511,53 @@
       "claim": "F3-t6-7@1"
     },
     {
+      "name": "Applications.F4.contactCover",
+      "module": "Applications.F4RoundTwo",
+      "kind": "theorem",
+      "start": 135,
+      "end": 209,
+      "signature": "∀ {X : Type u_2} {ι : Type u_3} [inst : TopologicalSpace X] [T2Space X] {K : Set X},\n  IsCompact K →\n    ∀ (Q : ι → Set X) (root : ι) (depth : ι → ℕ) (children : ι → Set ι) (Good : ι → Prop),\n      K ⊆ closure (Q root) →\n        depth root = 0 →\n          (∀ (i : ι), (K ∩ closure (Q i)).Nonempty) →\n            (∀ (i : ι), (children i).Finite) →\n              (∀ (i j : ι), j ∈ children i → Q j ⊆ Q i) →\n                (∀ (i : ι), (children i).PairwiseDisjoint Q) →\n                  (∀ (i j : ι), j ∈ children i → depth j = depth i + 1) →\n                    (∀ (i : ι),\n                        ¬Good i →\n                          ∀ x ∈ K ∩ closure (Q i), ∃ j ∈ children i, x ∈ closure (Q j)) →\n                      (∀ x ∈ K,\n                          ∃ n, ∀ (i : ι), depth i = n → x ∈ closure (Q i) → Good i) →\n                        ∃ L,\n                          L.Finite ∧\n                            L.PairwiseDisjoint Q ∧\n                              (∀ i ∈ L, Good i ∧ (K ∩ closure (Q i)).Nonempty) ∧\n                                ∀ x ∈ K, ∃ i ∈ L, x ∈ closure (Q i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "F4-t8-7@1"
+    },
+    {
+      "name": "Applications.F4.contactHarnack",
+      "module": "Applications.F4RoundTwo",
+      "kind": "theorem",
+      "start": 25,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  [Nontrivial E] (u : E → ℝ),\n  Continuous u →\n    ∀ {ε c C : ℝ},\n      0 < ε →\n        0 < c →\n          0 < C →\n            (∀ (t : ℝ), 0 < t → NonlocalKernel.Pucci.tail u 1 t ≤ C * t ^ (-ε)) →\n              (∀ x ∈ Metric.ball 0 1,\n                  0 < u x →\n                    (∀ y ∈ Metric.ball 0 1,\n                        u y * (1 - ‖y‖) ^ (↑(Module.finrank ℝ E) / ε) ≤\n                          u x * (1 - ‖x‖) ^ (↑(Module.finrank ℝ E) / ε)) →\n                      c * (1 - ‖x‖) ^ Module.finrank ℝ E ≤\n                        NonlocalKernel.Pucci.tail u 1 (u x / 2)) →\n                ∀ {z : E},\n                  z ∈ Metric.ball 0 (1 / 2) →\n                    u z ≤ 2 * (C / c) ^ ε⁻¹ * 2 ^ (↑(Module.finrank ℝ E) / ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Pucci.tail"
+      ],
+      "claim": "F4-t11-1@1"
+    },
+    {
+      "name": "Applications.F4.differenceGain",
+      "module": "Applications.F4RoundTwoKernels",
+      "kind": "theorem",
+      "start": 24,
+      "end": 80,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℝ E] (u : E → ℝ) (x : E)\n  {α β B H : ℝ},\n  0 < α →\n    0 ≤ β →\n      β + α < 1 →\n        0 ≤ B →\n          0 ≤ H →\n            (∀ (x : E), |u x| ≤ B) →\n              (∀ (h : E),\n                  0 < ‖h‖ →\n                    ‖h‖ < 1 →\n                      |(u (x + h + h) - u (x + h)) / ‖h‖ ^ β -\n                            (u (x + h) - u x) / ‖h‖ ^ β| ≤\n                        H * ‖h‖ ^ α) →\n                ∀ (h : E),\n                  |u (x + h) - u x| ≤ (2 * B + H / (2 - 2 ^ (β + α))) * ‖h‖ ^ (β + α)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "F4-t13-1@1"
+    },
+    {
       "name": "Applications.F4.exteriorComparison",
       "module": "Applications.F4",
       "kind": "theorem",
@@ -9335,6 +9575,40 @@
         "NonlocalKernel.Pucci.integrand"
       ],
       "claim": "F4-t5-2@1"
+    },
+    {
+      "name": "Applications.F4.perturbation",
+      "module": "Applications.F4RoundTwoKernels",
+      "kind": "theorem",
+      "start": 89,
+      "end": 110,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]\n  [inst_2 : BorelSpace E] [inst_3 : InnerProductSpace ℝ E]\n  [inst_4 : FiniteDimensional ℝ E] (K₁ K₂ u : E → ℝ) (x : E) {B κ : ℝ},\n  0 ≤ B →\n    (∀ (y : E), |u y| ≤ B) →\n      ∫ (z : E), |K₂ z| ≤ κ →\n        MeasureTheory.Integrable K₂ MeasureTheory.volume →\n          MeasureTheory.Integrable (fun z => NonlocalKernel.Pucci.delta u x z * K₁ z)\n              MeasureTheory.volume →\n            MeasureTheory.Integrable (fun z => NonlocalKernel.Pucci.delta u x z * K₂ z)\n                MeasureTheory.volume →\n              |(∫ (z : E), NonlocalKernel.Pucci.delta u x z * (K₁ z + K₂ z)) -\n                    ∫ (z : E), NonlocalKernel.Pucci.delta u x z * K₁ z| ≤\n                4 * B * κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Increment.diff",
+        "NonlocalKernel.Increment.second",
+        "NonlocalKernel.Pucci.delta"
+      ],
+      "claim": "F4-t14-3@1"
+    },
+    {
+      "name": "Applications.F4.quarterOscillation",
+      "module": "Applications.F4RoundTwo",
+      "kind": "theorem",
+      "start": 85,
+      "end": 130,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] (u : E → ℝ) {B α : ℝ},\n  0 ≤ B →\n    0 < α →\n      (∀ (x : E), |u x| ≤ B) →\n        (∀ x ∈ Metric.ball 0 (1 / 2),\n            ∀ (n : ℕ) (lo hi : ℝ),\n              hi - lo = 2 * B * ((1 / 4) ^ n) ^ α →\n                (∀ (y : E), dist x y ≤ (1 / 4) ^ n → u y ∈ Set.Icc lo hi) →\n                  (∀ (y : E),\n                      dist x y ≤ (1 / 4) ^ (n + 1) →\n                        u y ≤ lo + 2 * B * ((1 / 4) ^ (n + 1)) ^ α) ∨\n                    ∀ (y : E),\n                      dist x y ≤ (1 / 4) ^ (n + 1) →\n                        hi - 2 * B * ((1 / 4) ^ (n + 1)) ^ α ≤ u y) →\n          ∀ {x y : E},\n            x ∈ Metric.ball 0 (1 / 2) →\n              y ∈ Metric.ball 0 (1 / 2) → |u x - u y| ≤ 2 * B * 4 ^ α * dist x y ^ α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "F4-t12-1@1"
     },
     {
       "name": "Applications.F4.scaledDistribution",
@@ -9355,6 +9629,21 @@
         "NonlocalKernel.Pucci.tail"
       ],
       "claim": "F4-t10-4@1"
+    },
+    {
+      "name": "Applications.F4.tailDifference",
+      "module": "Applications.F4RoundTwoKernels",
+      "kind": "theorem",
+      "start": 115,
+      "end": 146,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]\n  [inst_2 : BorelSpace E] [inst_3 : InnerProductSpace ℝ E]\n  [inst_4 : FiniteDimensional ℝ E] (K w : E → ℝ) (x h : E) (S : Set E) {B C β : ℝ},\n  0 < ‖h‖ →\n    ‖h‖ ≤ 1 →\n      β ≤ 1 →\n        0 ≤ B →\n          0 ≤ C →\n            (∀ (y : E), |w y| ≤ B) →\n              (∀ z ∉ S, w (x + z) = 0) →\n                MeasureTheory.Integrable (fun z => K z * w (x + z)) MeasureTheory.volume →\n                  MeasureTheory.Integrable (fun z => K (z - h) * w (x + z))\n                      MeasureTheory.volume →\n                    MeasureTheory.IntegrableOn (fun z => |K (z - h) - K z|) S\n                        MeasureTheory.volume →\n                      ∫ (z : E) in S, |K (z - h) - K z| ≤ C * ‖h‖ →\n                        |((∫ (z : E), K z * w (x + z + h)) - ∫ (z : E), K z * w (x + z)) /\n                              ‖h‖ ^ β| ≤\n                          C * B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "F4-t14-4@1"
     },
     {
       "name": "Applications.F4.unitDistribution",
@@ -10724,6 +11013,96 @@
       "requires": []
     },
     {
+      "name": "Applications.F8.capBounds",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "theorem",
+      "start": 51,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {R : ℝ}\n  {e : E},\n  ‖e‖ = 1 →\n    ∀ {a : ℝ} {x : E},\n      x ∈ Metric.ball (a • e) (R / 4) → |inner ℝ e x - a| < R / 4 ∧ ‖x‖ < R / 4 + |a|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.F8.capInteraction",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "theorem",
+      "start": 63,
+      "end": 102,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s R : ℝ} {e : E},\n  ‖e‖ = 1 →\n    0 < R →\n      ∀ {A : ℝ},\n        4 * A ≤ R →\n          0 < s →\n            ∀ (U : ℝ → ℝ),\n              (∀ t ≥ A, 1 / 2 ≤ U t) →\n                (∀ t ≤ -A, U t ≤ -1 / 2) →\n                  ENNReal.ofReal ((4 * R) ^ (-↑(Module.finrank ℝ E) - 2 * s)) *\n                        MeasureTheory.volume (Metric.ball ((-2 * R) • e) (R / 4)) *\n                      MeasureTheory.volume (Metric.ball ((R / 2) • e) (R / 4)) ≤\n                    Applications.F8.exteriorEnergy s R fun x => U (inner ℝ e x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.capBounds",
+        "Applications.F8.exteriorEnergy",
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "Applications.F8.energyScaling",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 48,
+      "end": 72,
+      "signature": "∀ {ε : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E],\n  0 < ε →\n    ∀ (s : ℝ) (W : ℝ → ℝ) (u : E → ℝ),\n      Applications.F8.original s ε W u =\n        ENNReal.ofReal (ε ^ Module.finrank ℝ E) *\n          Applications.F8.unscaled s (1 / ε) W fun x => u (ε • x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.inScaledBall",
+        "Applications.F8.original",
+        "Applications.F8.scaleKernel",
+        "Applications.F8.unscaled",
+        "NonlocalKernel.BallCut.massDilation",
+        "NonlocalKernel.LocalFatou.density",
+        "NonlocalKernel.LocalFatou.pairs",
+        "NonlocalKernel.LocalFatou.potential",
+        "NonlocalKernel.PhaseLimit.coefficient"
+      ]
+    },
+    {
+      "name": "Applications.F8.exteriorEnergy",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "definition",
+      "start": 22,
+      "end": 24,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] → [BorelSpace E] → ℝ → ℝ → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "Applications.F8.exteriorUpper",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "theorem",
+      "start": 26,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  [Nontrivial E] {s : ℝ},\n  0 < s →\n    s < 1 / 2 →\n      ∃ C,\n        0 < C ∧\n          ∀ (u : E → ℝ),\n            (∀ (x : E), |u x| ≤ 1) →\n              ∀ R > 0,\n                Applications.F8.exteriorEnergy s R u ≤\n                  ENNReal.ofReal (C * R ^ (↑(Module.finrank ℝ E) - 2 * s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.exteriorEnergy",
+        "NonlocalKernel.BallCut.ballInteraction",
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
       "name": "Applications.F8.gammaSubcritical",
       "module": "Applications.F8",
       "kind": "theorem",
@@ -10756,6 +11135,34 @@
       "claim": "F8-t1-4@1"
     },
     {
+      "name": "Applications.F8.growth",
+      "module": "Applications.F8RoundTwo",
+      "kind": "definition",
+      "start": 74,
+      "end": 76,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.F8.inScaledBall",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 26,
+      "end": 29,
+      "signature": "∀ {ε : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E],\n  0 < ε → ∀ (x : E) (r : ℝ), ε • x ∈ Metric.ball 0 r ↔ x ∈ Metric.ball 0 (r / ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "Applications.F8.localConvergence",
       "module": "Applications.F8",
       "kind": "definition",
@@ -10769,6 +11176,104 @@
       ],
       "requires": [
         "NonlocalKernel.LocalFatou.L1On"
+      ]
+    },
+    {
+      "name": "Applications.F8.original",
+      "module": "Applications.F8RoundTwo",
+      "kind": "definition",
+      "start": 44,
+      "end": 46,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [BorelSpace E] → ℝ → ℝ → (ℝ → ℝ) → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.LocalFatou.pairs",
+        "NonlocalKernel.LocalFatou.potential",
+        "NonlocalKernel.PhaseLimit.coefficient"
+      ]
+    },
+    {
+      "name": "Applications.F8.phaseDensity",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 118,
+      "end": 137,
+      "signature": "∀ {ε r : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E],\n  0 < ε →\n    ∀ (u : E → ℝ) (θ : ℝ) {c R : ℝ},\n      R * ε ≤ r →\n        (R ≤ r / ε →\n            c * (r / ε) ^ Module.finrank ℝ E ≤\n              MeasureTheory.volume.real {x | x ∈ Metric.ball 0 (r / ε) ∧ θ < u (ε • x)}) →\n          c * r ^ Module.finrank ℝ E ≤\n            MeasureTheory.volume.real {x | x ∈ Metric.ball 0 r ∧ θ < u x}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.inScaledBall"
+      ],
+      "claim": "F8-t1-7@1"
+    },
+    {
+      "name": "Applications.F8.renormalizer",
+      "module": "Applications.F8RoundTwo",
+      "kind": "definition",
+      "start": 78,
+      "end": 79,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.F8.scaleCaps",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "theorem",
+      "start": 104,
+      "end": 112,
+      "signature": "∀ {R : ℝ} (n : ℕ) (s V : ℝ),\n  0 < R →\n    (4 * R) ^ (-↑n - 2 * s) * ((R / 4) ^ n * V) * ((R / 4) ^ n * V) =\n      4 ^ (-↑n - 2 * s) * (V / 4 ^ n) ^ 2 * R ^ (↑n - 2 * s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.F8.scaleGrowth",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 81,
+      "end": 93,
+      "signature": "∀ {ε : ℝ},\n  ε ∈ Set.Ioo 0 1 →\n    ∀ (n : ℕ) (s : ℝ),\n      ε ^ n * Applications.F8.growth n s (1 / ε) = Applications.F8.renormalizer s ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.growth",
+        "Applications.F8.renormalizer"
+      ]
+    },
+    {
+      "name": "Applications.F8.scaleKernel",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 32,
+      "end": 39,
+      "signature": "∀ {ε : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E],\n  0 < ε →\n    ∀ (s : ℝ) (z : E × E),\n      NonlocalKernel.PhaseLimit.coefficient (Metric.ball 0 1) s (ε • z) =\n        ε ^ (-↑(Module.finrank ℝ E) - 2 * s) *\n          NonlocalKernel.PhaseLimit.coefficient (Metric.ball 0 (1 / ε)) s z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.inScaledBall",
+        "NonlocalKernel.Fractional.weight",
+        "NonlocalKernel.PhaseLimit.coefficient"
       ]
     },
     {
@@ -10790,6 +11295,66 @@
         "NonlocalKernel.PhaseLimit.bounded_phase"
       ],
       "claim": "F8-t1-5@1"
+    },
+    {
+      "name": "Applications.F8.subcriticalInteraction",
+      "module": "Applications.F8RoundTwoExterior",
+      "kind": "theorem",
+      "start": 115,
+      "end": 149,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  [Nontrivial E] {s : ℝ} {e : E},\n  ‖e‖ = 1 →\n    0 < s →\n      s < 1 / 2 →\n        ∀ (U : ℝ → ℝ),\n          (∀ (t : ℝ), |U t| ≤ 1) →\n            Filter.Tendsto U Filter.atTop (nhds 1) →\n              Filter.Tendsto U Filter.atBot (nhds (-1)) →\n                ∃ c C,\n                  0 < c ∧\n                    0 < C ∧\n                      ∀ᶠ (R : ℝ) in Filter.atTop,\n                        (ENNReal.ofReal (c * R ^ (↑(Module.finrank ℝ E) - 2 * s)) ≤\n                            Applications.F8.exteriorEnergy s R fun x => U (inner ℝ e x)) ∧\n                          (Applications.F8.exteriorEnergy s R fun x => U (inner ℝ e x)) ≤\n                            ENNReal.ofReal (C * R ^ (↑(Module.finrank ℝ E) - 2 * s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.capInteraction",
+        "Applications.F8.exteriorEnergy",
+        "Applications.F8.exteriorUpper",
+        "Applications.F8.scaleCaps"
+      ],
+      "claim": "F8-t4-2@1"
+    },
+    {
+      "name": "Applications.F8.unitEnergy",
+      "module": "Applications.F8RoundTwo",
+      "kind": "theorem",
+      "start": 96,
+      "end": 113,
+      "signature": "∀ {ε : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E],\n  ε ∈ Set.Ioo 0 1 →\n    ∀ (s : ℝ) (W : ℝ → ℝ) (u : E → ℝ) {C : ℝ},\n      0 ≤ C →\n        (Applications.F8.unscaled s (1 / ε) W fun x => u (ε • x)) ≤\n            ENNReal.ofReal (C * Applications.F8.growth (Module.finrank ℝ E) s (1 / ε)) →\n          Applications.F8.original s ε W u /\n              ENNReal.ofReal (Applications.F8.renormalizer s ε) ≤\n            ENNReal.ofReal C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.F8.energyScaling",
+        "Applications.F8.growth",
+        "Applications.F8.original",
+        "Applications.F8.renormalizer",
+        "Applications.F8.scaleGrowth",
+        "Applications.F8.unscaled"
+      ],
+      "claim": "F8-t1-6@1"
+    },
+    {
+      "name": "Applications.F8.unscaled",
+      "module": "Applications.F8RoundTwo",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [BorelSpace E] → ℝ → ℝ → (ℝ → ℝ) → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.LocalFatou.pairs",
+        "NonlocalKernel.LocalFatou.potential",
+        "NonlocalKernel.PhaseLimit.coefficient"
+      ]
     },
     {
       "name": "Applications.F9.boundaryExponent",
@@ -11403,6 +11968,36 @@
       "claim": "G5-t1-1@1"
     },
     {
+      "name": "Applications.G5Local.from_cells",
+      "module": "Applications.G5Local",
+      "kind": "theorem",
+      "start": 27,
+      "end": 51,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X] {I : Type u_2}\n  [Fintype I] [inst_3 : MeasurableSpace I] [MeasurableSingletonClass I]\n  (μ : MeasureTheory.Measure X) (ν : MeasureTheory.Measure I) (cell : X → I)\n  (center sample : I → X) {r s : ℝ},\n  Measurable cell →\n    (∀ (i : I), μ {x | cell x = i} = ν {i}) →\n      (∀ᵐ (x : X) ∂μ, dist x (center (cell x)) ≤ r) →\n        (∀ (i : I), dist (center i) (sample i) ≤ s) →\n          MeasureTheory.MeasurePreserving (sample ∘ cell) μ\n              (MeasureTheory.Measure.map sample ν) ∧\n            ∀ᵐ (x : X) ∂μ, dist x (sample (cell x)) ≤ r + s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "G5-t2-5@1"
+    },
+    {
+      "name": "Applications.G5Local.interior",
+      "module": "Applications.G5Local",
+      "kind": "theorem",
+      "start": 56,
+      "end": 100,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]\n  [inst_2 : MeasurableSpace X] (μ : MeasureTheory.Measure (X × X)) (u ρ : X → ℝ)\n  (D : X × X → ℝ) {L M : ℝ},\n  0 ≤ L →\n    0 ≤ M →\n      (∀ (x y : X), |u x - u y| ≤ L * ‖x - y‖) →\n        (∀ (x : X), |ρ x| ≤ M) →\n          (∀ᵐ (z : X × X) ∂μ, ContinuousAt ρ z.1) →\n            (∀ᵐ (z : X × X) ∂μ, HasDerivAt (fun r => u (z.1 + r • z.2)) (D z) 0) →\n              MeasureTheory.Integrable (fun z => ‖z.2‖) μ →\n                ∀ {ε : ℕ → ℝ},\n                  (∀ (n : ℕ), 0 < ε n) →\n                    Filter.Tendsto ε Filter.atTop (nhds 0) →\n                      have W := fun n z =>\n                        |(ε n)⁻¹ * (u (z.1 + ε n • z.2) - u z.1)| * ρ (z.1 + ε n • z.2) *\n                          ρ z.1;\n                      (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (W n) μ) →\n                        Filter.Tendsto (fun n => ∫ (z : X × X), W n z ∂μ) Filter.atTop\n                          (nhds (∫ (z : X × X), |D z| * ρ z.1 ^ 2 ∂μ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "G5-t4-1@1"
+    },
+    {
       "name": "Applications.G6.radius",
       "module": "Applications.G6",
       "kind": "theorem",
@@ -11438,6 +12033,98 @@
         "NonlocalKernel.ClusterCost.perturb"
       ],
       "claim": "G6-t1-8@1"
+    },
+    {
+      "name": "Applications.G6Energies.average_degree",
+      "module": "Applications.G6Energies",
+      "kind": "theorem",
+      "start": 68,
+      "end": 85,
+      "signature": "∀ {I : Type u_1} [inst : Fintype I] (w : I → I → ℝ) (u D : I → ℝ) {n ε : ℝ},\n  0 < n →\n    0 < ε →\n      (∀ (i : I), 0 ≤ D i) →\n        have v := fun i => u i / √(D i / n);\n        (∑ i, ∑ j, w i j * (v i - v j) ^ 2) / (n ^ 2 * ε ^ 2) =\n          (∑ i, ∑ j, w i j * (u i / √(D i) - u j / √(D j)) ^ 2) / (n * ε ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.G6Energies.block_projection",
+      "module": "Applications.G6Energies",
+      "kind": "theorem",
+      "start": 56,
+      "end": 64,
+      "signature": "∀ {I : Type u_1} [inst : Fintype I] {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] {v : ℕ → E} {u : E} {e : ℕ → I → E} {f : I → E},\n  Filter.Tendsto v Filter.atTop (nhds u) →\n    (∀ (i : I), Filter.Tendsto (fun n => e n i) Filter.atTop (nhds (f i))) →\n      Filter.Tendsto (fun n => ∑ i, inner ℝ (v n) (e n i) • e n i) Filter.atTop\n        (nhds (∑ i, inner ℝ u (f i) • f i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.G6Energies.eigenvalue_factor",
+      "module": "Applications.G6Energies",
+      "kind": "theorem",
+      "start": 27,
+      "end": 52,
+      "signature": "∀ {I : Type u_1} [inst : Fintype I] (w : I → I → ℝ) (u : I → ℝ) {a n ε : ℝ},\n  0 < n →\n    0 < ε →\n      (∀ (i j : I), w i j = w j i) →\n        ∑ i, u i ^ 2 = n →\n          (∀ (i : I), ∑ j, w i j * (u i - u j) = a * u i) →\n            (∑ i, ∑ j, w i j * (u i - u j) ^ 2) / (n ^ 2 * ε ^ 2) = 2 * a / (n * ε ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "G6-t1-2@1"
+    },
+    {
+      "name": "Applications.G6Energies.normalization",
+      "module": "Applications.G6Energies",
+      "kind": "theorem",
+      "start": 90,
+      "end": 120,
+      "signature": "∀ {X : Type u_2} [inst : TopologicalSpace X] {F : ℕ → X → ENNReal} {G : X → ENNReal}\n  (A B : ℕ → X → X) (a b : X → X),\n  (∀ (n : ℕ) (x : X), A n (B n x) = x) →\n    (∀ (n : ℕ) (x : X), B n (A n x) = x) →\n      (∀ (x : X), b (a x) = x) →\n        (∀ (φ : ℕ → ℕ),\n            StrictMono φ →\n              ∀ (u : ℕ → X) (x : X),\n                Filter.Tendsto u Filter.atTop (nhds x) →\n                  Filter.Tendsto (fun i => A (φ i) (u i)) Filter.atTop (nhds (a x))) →\n          (∀ (φ : ℕ → ℕ),\n              StrictMono φ →\n                ∀ (u : ℕ → X) (x : X),\n                  Filter.Tendsto u Filter.atTop (nhds x) →\n                    Filter.Tendsto (fun i => B (φ i) (u i)) Filter.atTop (nhds (b x))) →\n            NonlocalKernel.Gamma.Limit F G →\n              (NonlocalKernel.Gamma.Limit (fun n x => F n (A n x)) fun x => G (a x)) ∧\n                ∀ (u : ℕ → X),\n                  (NonlocalKernel.Gamma.Precompact fun n => A n (u n)) →\n                    NonlocalKernel.Gamma.Precompact u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Gamma.Limit",
+        "NonlocalKernel.Gamma.Precompact"
+      ],
+      "claim": "G6-t1-6@1"
+    },
+    {
+      "name": "Applications.G6Rows.normalized_limit",
+      "module": "Applications.G6Rows",
+      "kind": "theorem",
+      "start": 46,
+      "end": 72,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {X : Type u_2}\n  [inst_2 : MeasurableSpace X] (μ : MeasureTheory.Measure X) (U : ℕ → X → E) (u : X → E)\n  {m : ℝ},\n  0 < m →\n    (∀ᵐ (x : X) ∂μ, m ≤ ‖u x‖) →\n      (∀ (n : ℕ), MeasureTheory.Integrable (fun x => ‖U n x - u x‖ ^ 2) μ) →\n        (∀ (n : ℕ),\n            MeasureTheory.Integrable\n              (fun x => ‖NormedSpace.normalize (U n x) - NormedSpace.normalize (u x)‖ ^ 2)\n              μ) →\n          Filter.Tendsto (fun n => ∫ (x : X), ‖U n x - u x‖ ^ 2 ∂μ) Filter.atTop\n              (nhds 0) →\n            Filter.Tendsto\n              (fun n =>\n                ∫ (x : X),\n                  ‖NormedSpace.normalize (U n x) - NormedSpace.normalize (u x)‖ ^ 2 ∂μ)\n              Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.G6Rows.row_bound"
+      ],
+      "claim": "G6-t1-5@1"
+    },
+    {
+      "name": "Applications.G6Rows.row_bound",
+      "module": "Applications.G6Rows",
+      "kind": "theorem",
+      "start": 23,
+      "end": 43,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (x y : E)\n  {m : ℝ}, m ≤ ‖y‖ → m * ‖NormedSpace.normalize x - NormedSpace.normalize y‖ ≤ 2 * ‖x - y‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "Applications.G7.game",
@@ -12218,6 +12905,81 @@
       ]
     },
     {
+      "name": "Applications.H3Moments.moment_obstruction",
+      "module": "Applications.H3Moments",
+      "kind": "theorem",
+      "start": 22,
+      "end": 62,
+      "signature": "∀ (M D : ℝ → ℝ → ℝ) {K β : ℝ} (C : ℝ),\n  0 < K →\n    β < 1 →\n      (∀ (x y : ℝ), 0 < x → x < y → HasDerivAt (M x) (D x y) y) →\n        (∀ (x y : ℝ),\n            0 < x →\n              x < y →\n                HasDerivAt (fun z => D z y) (K * x ^ (β - 1) * (y - x) ^ (β - 1)) x) →\n          ¬∀ (x y : ℝ),\n              0 < x →\n                x < 3 →\n                  3 < y →\n                    M 3 y - M x y - M 3 3 + M x 3 =\n                      (C * y ^ β - C * 3 ^ β) * (C * 3 ^ β - C * x ^ β)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H3-t3-1@1"
+    },
+    {
+      "name": "Applications.H3Moments.renewal_events",
+      "module": "Applications.H3Moments",
+      "kind": "theorem",
+      "start": 67,
+      "end": 96,
+      "signature": "∀ {I : Type u_1} {Ω : Type u_2} [Fintype I] (T : Ω → ℕ → ℝ) (N : Ω → ℝ → ℕ) (t x : I → ℝ),\n  (∀ (i : I), 0 ≤ x i) →\n    (∀ (ω : Ω) (r : ℝ) (k : ℕ), k ≤ N ω r ↔ T ω k ≤ r) →\n      ∀ {b : ℕ → ℝ},\n        (∀ (n : ℕ), 0 < b n) →\n          Filter.Tendsto b Filter.atTop Filter.atTop →\n            (∀ (n : ℕ),\n                {ω | ∀ (i : I), ↑(N ω (t i)) / b n < x i} =\n                  {ω | ∀ (i : I), t i < T ω ⌈b n * x i⌉₊}) ∧\n              ∀ (i : I),\n                Filter.Tendsto (fun n => ↑⌈b n * x i⌉₊ / b n) Filter.atTop (nhds (x i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H3-t3-2@1"
+    },
+    {
+      "name": "Applications.H3Scaling.clock_tail",
+      "module": "Applications.H3Scaling",
+      "kind": "theorem",
+      "start": 86,
+      "end": 112,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (D : Ω → ℝ) (S : ℝ → ℝ) {s r β : ℝ},\n  0 < s →\n    Measurable D →\n      (∀ (t : ℝ), S t = μ.real {ω | D ω < t}) →\n        ∫ (ω : Ω), Real.exp (-s * D ω) ∂μ = Real.exp (-r * s ^ β) →\n          MeasureTheory.Integrable\n              (Function.uncurry fun t ω =>\n                (Set.Ioi (D ω)).indicator (fun u => Real.exp (-s * u)) t)\n              (MeasureTheory.volume.prod μ) →\n            ∫ (t : ℝ), Real.exp (-s * t) * S t = Real.exp (-r * s ^ β) / s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H3-t5-1@1"
+    },
+    {
+      "name": "Applications.H3Scaling.no_stable_orbit",
+      "module": "Applications.H3Scaling",
+      "kind": "theorem",
+      "start": 68,
+      "end": 81,
+      "signature": "∀ (F : ℝ → ℂ) {a b p : ℝ},\n  0 < a →\n    0 < b →\n      (∀ᶠ (r : ℝ) in Filter.atTop, a ≤ r ^ p * ‖F r‖) →\n        ¬∀ᶠ (r : ℝ) in Filter.atTop, ‖F r‖ = Real.exp (-b * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H3-t4-3@1"
+    },
+    {
+      "name": "Applications.H3Scaling.tight_blocks",
+      "module": "Applications.H3Scaling",
+      "kind": "theorem",
+      "start": 26,
+      "end": 63,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n  (X : ℕ → ℕ → Ω → ℝ) (Y : ℕ → Ω → ℝ) {C p ε R : ℝ} {δ : ENNReal},\n  0 < C →\n    0 < p →\n      0 < ε →\n        0 < R →\n          (∀ (m : ℕ), μ {ω | R < |Y m ω|} ≤ δ) →\n            (∀ (n m : ℕ),\n                0 < n → m ≤ n → ∀ (ω : Ω), |X n m ω| ≤ C * (↑m / ↑n) ^ p * |Y m ω|) →\n              ∃ h,\n                0 < h ∧\n                  ∀ᶠ (n : ℕ) in Filter.atTop,\n                    ∀ (m : ℕ), ↑m / ↑n ≤ h + 1 / ↑n → μ {ω | ε < |X n m ω|} ≤ δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H3-t4-1@1"
+    },
+    {
       "name": "Applications.H4.heat",
       "module": "Applications.H4",
       "kind": "definition",
@@ -12380,6 +13142,102 @@
         "NonlocalKernel.InverseClock.inverse",
         "NonlocalKernel.RandomTime.inverse_measurable"
       ]
+    },
+    {
+      "name": "Applications.H4Brownian.evolution",
+      "module": "Applications.H4Brownian",
+      "kind": "theorem",
+      "start": 117,
+      "end": 145,
+      "signature": "∀ (a c : ℝ) {t : ℝ},\n  0 < t →\n    Applications.H4Brownian.mode a c 0 = c ∧\n      HasDerivAt (Applications.H4Brownian.mode a c)\n        (-a * c / √(Real.pi * t) + a ^ 2 * Applications.H4Brownian.mode a c t) t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H4Brownian.mode"
+      ],
+      "claim": "H4-t4-4@1"
+    },
+    {
+      "name": "Applications.H4Brownian.folded",
+      "module": "Applications.H4Brownian",
+      "kind": "theorem",
+      "start": 25,
+      "end": 45,
+      "signature": "∀ (g : ℝ → ℝ) {t : ℝ},\n  MeasureTheory.Integrable\n      (fun x => g |x| * (Real.exp (-x ^ 2 / (4 * t)) / (2 * √(Real.pi * t))))\n      MeasureTheory.volume →\n    ∫ (x : ℝ), g |x| * (Real.exp (-x ^ 2 / (4 * t)) / (2 * √(Real.pi * t))) =\n      ∫ (x : ℝ) in Set.Ioi 0, g x * (Real.exp (-x ^ 2 / (4 * t)) / √(Real.pi * t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "H4-t4-1@1"
+    },
+    {
+      "name": "Applications.H4Brownian.mixture",
+      "module": "Applications.H4Brownian",
+      "kind": "theorem",
+      "start": 87,
+      "end": 112,
+      "signature": "∀ {a t : ℝ} (c : ℝ),\n  0 ≤ a →\n    0 < t →\n      ∫ (x : ℝ) in Set.Ioi 0,\n          c * Real.exp (-a * x) * (Real.exp (-x ^ 2 / (4 * t)) / √(Real.pi * t)) =\n        Applications.H4Brownian.mode a c t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H4Brownian.mode",
+        "Applications.H4Brownian.shifted_tail"
+      ]
+    },
+    {
+      "name": "Applications.H4Brownian.mode",
+      "module": "Applications.H4Brownian",
+      "kind": "definition",
+      "start": 49,
+      "end": 51,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.H4Brownian.shifted_tail",
+      "module": "Applications.H4Brownian",
+      "kind": "theorem",
+      "start": 53,
+      "end": 85,
+      "signature": "∀ (k : ℝ),\n  0 ≤ k →\n    ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-(x + k) ^ 2) =\n      √Real.pi / 2 - ∫ (x : ℝ) in 0..k, Real.exp (-x ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.H4Spectral.volterra",
+      "module": "Applications.H4Spectral",
+      "kind": "theorem",
+      "start": 24,
+      "end": 69,
+      "signature": "∀ {W : Type u_1} [inst : MeasurableSpace W] (Q : MeasureTheory.Measure W)\n  [MeasureTheory.IsProbabilityMeasure Q] {U : W → ℝ → ℝ},\n  (∀ (w : W), NonlocalKernel.InverseClock.Path (U w)) →\n    (∀ s ≥ 0, Measurable fun w => U w s) →\n      ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] {g : ℝ → ℝ}\n        {a b : ℕ → ℝ},\n        (Summable fun n => |a n|) →\n          (Summable fun n => |a n * b n|) →\n            (∀ (n : ℕ), 0 ≤ b n) →\n              (∀ s ≥ 0, g s = ∑' (n : ℕ), a n * Real.exp (-b n * s)) →\n                ∀ (v : ℕ → ℝ → ℝ) (t : ℝ),\n                  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (v n) μ) →\n                    (∀ (n : ℕ), ∀ᵐ (s : ℝ) ∂μ, |v n s| ≤ 1) →\n                      (∀ (n : ℕ),\n                          ∫ (w : W),\n                              Real.exp\n                                (-b n * NonlocalKernel.InverseClock.inverse (U w) t) ∂Q =\n                            1 - b n * ∫ (s : ℝ), v n s ∂μ) →\n                        ∫ (w : W), g (NonlocalKernel.InverseClock.inverse (U w) t) ∂Q =\n                          ∑' (n : ℕ), a n + ∫ (s : ℝ), ∑' (n : ℕ), -(a n * b n) * v n s ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H4.spectral_mixture",
+        "NonlocalKernel.InverseClock.Path",
+        "NonlocalKernel.InverseClock.inverse"
+      ],
+      "claim": "H4-t3-6@1"
     },
     {
       "name": "Applications.H5.Origin",
@@ -13737,6 +14595,24 @@
       "claim": "I1-result-3@1"
     },
     {
+      "name": "Applications.I1Minimum.bestFit",
+      "module": "Applications.I1Minimum",
+      "kind": "theorem",
+      "start": 23,
+      "end": 49,
+      "signature": "∀ {C : Type u_1} {E : Type u_2} {H : Type u_3} [inst : MetricSpace C] [CompactSpace C]\n  [Nonempty C] [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E]\n  [inst_5 : CompleteSpace E] [inst_6 : NormedAddCommGroup H] [inst_7 : NormedSpace ℝ H]\n  (A : C → E →L[ℝ] E →L[ℝ] ℝ) (hA : ∀ (p : C), IsCoercive (A p)) (f : StrongDual ℝ E)\n  (J : E →L[ℝ] H) (target : H) {c L : ℝ},\n  0 < c →\n    0 ≤ L →\n      (∀ (p : C) (v : E), c * ‖v‖ ^ 2 ≤ ((A p) v) v) →\n        (∀ (p q : C) (v w : E), |((A p) v) w - ((A q) v) w| ≤ L * dist p q * ‖v‖ * ‖w‖) →\n          have u := fun p => (NonlocalKernel.Variational.solve (A p) ⋯) f;\n          ∃ p, ∀ (q : C), ‖J (u p) - target‖ ^ 2 ≤ ‖J (u q) - target‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I1.stateSensitivity",
+        "NonlocalKernel.Variational.solve"
+      ],
+      "claim": "I1-result-1@1"
+    },
+    {
       "name": "Applications.I1Table.certify",
       "module": "Applications.I1Table",
       "kind": "theorem",
@@ -13834,6 +14710,54 @@
         "NonlocalKernel.Variational.pivotLoad"
       ],
       "claim": "I3-t1-3@1"
+    },
+    {
+      "name": "Applications.I3Extension.boundary",
+      "module": "Applications.I3Extension",
+      "kind": "theorem",
+      "start": 24,
+      "end": 39,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {w : E × ℝ → ℝ}\n  {u : E → ℝ},\n  AnalyticOnNhd ℝ w (Applications.I3Extension.upper E) →\n    (∀ (x : E),\n        Filter.Tendsto (fun y => w (x, y)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (u x))) →\n      ∀ {z : E × ℝ},\n        z ∈ Applications.I3Extension.upper E → (w =ᶠ[nhds z] fun x => 0) → u = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I3Extension.upper"
+      ]
+    },
+    {
+      "name": "Applications.I3Extension.upper",
+      "module": "Applications.I3Extension",
+      "kind": "definition",
+      "start": 22,
+      "end": 22,
+      "signature": "(E : Type u_2) → Set (E × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.I3Extension.vanishing",
+      "module": "Applications.I3Extension",
+      "kind": "theorem",
+      "start": 42,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] (μ : MeasureTheory.Measure E) (u : ℕ → E → ℝ)\n  (w : ℕ → E × ℝ → ℝ) (test : Set (E → ℝ)) (U : (E → ℝ) → ℝ),\n  (∀ (n : ℕ), AnalyticOnNhd ℝ (w n) (Applications.I3Extension.upper E)) →\n    (∀ (n : ℕ) (x : E),\n        Filter.Tendsto (fun y => w n (x, y)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (u n x))) →\n      (∀ᶠ (n : ℕ) in Filter.atTop,\n          ∃ z ∈ Applications.I3Extension.upper E, w n =ᶠ[nhds z] fun x => 0) →\n        (∀ φ ∈ test,\n            Filter.Tendsto (fun n => ∫ (x : E), u n x * φ x ∂μ) Filter.atTop\n              (nhds (U φ))) →\n          ∀ φ ∈ test, U φ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I3Extension.boundary",
+        "Applications.I3Extension.upper"
+      ],
+      "claim": "I3-t1-2@1"
     },
     {
       "name": "Applications.I4.estimate",
@@ -14297,6 +15221,21 @@
       "claim": "I7-result-3@1"
     },
     {
+      "name": "Applications.I7Semidiscrete.variational",
+      "module": "Applications.I7Semidiscrete",
+      "kind": "theorem",
+      "start": 26,
+      "end": 70,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  (T : H →L[ℝ] H),\n  (↑T).IsSymmetric →\n    ∀ (f target u z w p : H) {α A B L : ℝ},\n      0 < α →\n        ‖T‖ ≤ L →\n          0 ≤ inner ℝ (p + α • z) (w - z) →\n            0 ≤ inner ℝ (T (T (f + w) - target) + α • w) (z - w) →\n              ‖T (f + z) - u‖ ≤ B →\n                ‖p - T (u - target)‖ ≤ A →\n                  α * ‖w - z‖ ^ 2 + ‖T (w - z)‖ ^ 2 ≤ (A + L * B) * ‖w - z‖ ∧\n                    ‖w - z‖ ≤ (A + L * B) / α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "I7-result-1@1"
+    },
+    {
       "name": "Applications.I8.dirichletProjection",
       "module": "Applications.I8",
       "kind": "theorem",
@@ -14366,6 +15305,69 @@
       ],
       "requires": [],
       "claim": "I8-result-2@1"
+    },
+    {
+      "name": "Applications.I8Penalty.cancel",
+      "module": "Applications.I8Penalty",
+      "kind": "theorem",
+      "start": 25,
+      "end": 28,
+      "signature": "∀ {x y : ℝ}, 0 ≤ x → x ^ 2 ≤ x * y → 0 ≤ y → x ≤ y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.I8Penalty.fixedSpace",
+      "module": "Applications.I8Penalty",
+      "kind": "theorem",
+      "start": 63,
+      "end": 95,
+      "signature": "∀ {V : Type u_1} {H : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup H]\n  [inst_1 : InnerProductSpace ℝ H] [inst_2 : NormedAddCommGroup Z]\n  [inst_3 : InnerProductSpace ℝ Z] [inst_4 : AddCommGroup V] [inst_5 : _root_.Module ℝ V]\n  (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (R : V →ₗ[ℝ] H) (S : V →ₗ[ℝ] Z) (w : H → V) (N : V → Z) (g : Z)\n  (d u : V) (exactState : H) {n C J : ℝ},\n  0 < n →\n    0 ≤ C →\n      (∀ (v : V), 0 ≤ (B v) v) →\n        (∀ (v : V), (B d) v = inner ℝ (S v) g) →\n          (∀ (v : V), (B u) v = n * inner ℝ (S v) (S d - S u)) →\n            (∀ (η : H), S (w η) = 0) →\n              (∀ (η : H),\n                  inner ℝ (R (d - u)) η =\n                    (B (d - u)) (w η) - inner ℝ (S (d - u)) (N (w η))) →\n                (∀ (η : H), ‖N (w η)‖ ≤ C * ‖η‖) →\n                  ‖R d - exactState‖ ≤ J → ‖R u - exactState‖ ≤ J + C * (‖g‖ / n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I8Penalty.robinRate"
+      ],
+      "claim": "I8-result-6@1"
+    },
+    {
+      "name": "Applications.I8Penalty.regularization",
+      "module": "Applications.I8Penalty",
+      "kind": "theorem",
+      "start": 99,
+      "end": 116,
+      "signature": "∀ {Y : Type u_4} [inst : NormedAddCommGroup Y] (misfit : Y → ℝ) (A : Set Y) {z w : Y},\n  z ∈ A →\n    w ∈ A →\n      ∀ {a b : ℝ},\n        0 ≤ a →\n          a < b →\n            (∀ x ∈ A, misfit z + a / 2 * ‖z‖ ^ 2 ≤ misfit x + a / 2 * ‖x‖ ^ 2) →\n              (∀ x ∈ A, misfit w + b / 2 * ‖w‖ ^ 2 ≤ misfit x + b / 2 * ‖x‖ ^ 2) →\n                ‖w‖ ≤ ‖z‖ ∧\n                  misfit z ≤ misfit w ∧ misfit w - misfit z ≤ b / 2 * (‖z‖ ^ 2 - ‖w‖ ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "I8-result-7@1"
+    },
+    {
+      "name": "Applications.I8Penalty.robinRate",
+      "module": "Applications.I8Penalty",
+      "kind": "theorem",
+      "start": 31,
+      "end": 59,
+      "signature": "∀ {V : Type u_1} {H : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup H]\n  [inst_1 : InnerProductSpace ℝ H] [inst_2 : NormedAddCommGroup Z]\n  [inst_3 : InnerProductSpace ℝ Z] (E : V → V → ℝ) (R : V → H) (S : V → Z) (w : H → V)\n  (N : V → Z) (g : Z) (e : V) {n a C : ℝ},\n  0 < n →\n    0 < a →\n      0 ≤ C →\n        a * n * ‖S e‖ ^ 2 ≤ E e e →\n          (∀ (v : V), E e v = inner ℝ (S v) g) →\n            (∀ (η : H), S (w η) = 0) →\n              (∀ (η : H), inner ℝ (R e) η = E e (w η) - inner ℝ (S e) (N (w η))) →\n                (∀ (η : H), ‖N (w η)‖ ≤ C * ‖η‖) →\n                  ‖S e‖ ≤ ‖g‖ / (a * n) ∧ ‖R e‖ ≤ C * (‖g‖ / (a * n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.I8Penalty.cancel"
+      ],
+      "claim": "I8-result-1@1"
     },
     {
       "name": "Applications.L1.Model",
@@ -14880,6 +15882,37 @@
       "requires": [
         "Applications.L12.coefficient"
       ]
+    },
+    {
+      "name": "Applications.L12Rate.balance",
+      "module": "Applications.L12Rate",
+      "kind": "theorem",
+      "start": 41,
+      "end": 93,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure μ] {f : X → ℝ},\n  MeasureTheory.Integrable f μ →\n    MeasureTheory.Integrable (fun x => f x ^ 2) μ →\n      ∀ {M n s c V B : ℝ},\n        1 < M →\n          0 < s →\n            0 < c →\n              0 ≤ V →\n                0 ≤ B →\n                  (M / Real.log M) ^ (1 / (2 * s + 1)) ≤ n →\n                    n ≤ 2 * (M / Real.log M) ^ (1 / (2 * s + 1)) →\n                      c ^ 2 * ∫ (x : X), f x ^ 2 ∂μ ≤\n                          V * n * (Real.log M / M) + B * (n ^ (-s)) ^ 2 →\n                        ∫ (x : X), f x ∂μ ≤\n                          √(2 * V + B) / c * (Real.log M / M) ^ (s / (2 * s + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12Rate.variance"
+      ],
+      "claim": "L12-t3-3@1"
+    },
+    {
+      "name": "Applications.L12Rate.variance",
+      "module": "Applications.L12Rate",
+      "kind": "theorem",
+      "start": 24,
+      "end": 38,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure μ] {f : X → ℝ},\n  MeasureTheory.Integrable f μ →\n    MeasureTheory.Integrable (fun x => f x ^ 2) μ →\n      (∫ (x : X), f x ∂μ) ^ 2 ≤ ∫ (x : X), f x ^ 2 ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "Applications.L1Budget.fixedBudget",
@@ -19109,6 +20142,120 @@
       ]
     },
     {
+      "name": "Applications.N9Block.dot",
+      "module": "Applications.N9Block",
+      "kind": "definition",
+      "start": 21,
+      "end": 21,
+      "signature": "{D : Type u_1} → [Fintype D] → (D → ℂ) → (D → ℂ) → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9Block.invertible",
+      "module": "Applications.N9Block",
+      "kind": "theorem",
+      "start": 27,
+      "end": 60,
+      "signature": "∀ {D : Type u_1} [inst : Fintype D] {a : ℂ} {b : D → ℂ},\n  a ≠ 0 →\n    Applications.N9Block.dot b b ≠ 0 →\n      ∀ (f : D → ℂ), ∃! y, Applications.N9Block.solves a b f y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Block.dot",
+        "Applications.N9Block.solves"
+      ],
+      "claim": "N9-result-1@1"
+    },
+    {
+      "name": "Applications.N9Block.solves",
+      "module": "Applications.N9Block",
+      "kind": "definition",
+      "start": 23,
+      "end": 24,
+      "signature": "{D : Type u_1} → [Fintype D] → ℂ → (D → ℂ) → (D → ℂ) → (D → ℂ) × ℂ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Block.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9Divergence.mode",
+      "module": "Applications.N9Divergence",
+      "kind": "definition",
+      "start": 21,
+      "end": 21,
+      "signature": "{I : Type u_1} → {D : Type u_2} → [Fintype D] → (I → D → ℂ) → (I → D → ℂ) → I → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9Divergence.modes",
+      "module": "Applications.N9Divergence",
+      "kind": "theorem",
+      "start": 28,
+      "end": 34,
+      "signature": "∀ {I : Type u_1} {D : Type u_2} [inst : Fintype D] (w u : I → D → ℂ),\n  Applications.N9Divergence.vanishes w u ↔\n    ∀ (i : I), Applications.N9Divergence.mode w u i = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Divergence.mode",
+        "Applications.N9Divergence.vanishes"
+      ]
+    },
+    {
+      "name": "Applications.N9Divergence.solenoidal",
+      "module": "Applications.N9Divergence",
+      "kind": "theorem",
+      "start": 37,
+      "end": 52,
+      "signature": "∀ {I : Type u_1} {D : Type u_2} [inst : Fintype D] (k u : I → D → ℂ) (b r : I → ℝ),\n  (∀ (i : I), k i ≠ 0 → 0 < r i) →\n    (∀ (i : I), k i ≠ 0 → 0 < b i) →\n      (Applications.N9Divergence.vanishes k u ↔\n        Applications.N9Divergence.vanishes (fun i j => ↑(b i / r i) * k i j) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Divergence.mode",
+        "Applications.N9Divergence.modes",
+        "Applications.N9Divergence.vanishes"
+      ],
+      "claim": "N9-result-2@1"
+    },
+    {
+      "name": "Applications.N9Divergence.vanishes",
+      "module": "Applications.N9Divergence",
+      "kind": "definition",
+      "start": 23,
+      "end": 26,
+      "signature": "{I : Type u_1} → {D : Type u_2} → [Fintype D] → (I → D → ℂ) → (I → D → ℂ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Divergence.mode"
+      ]
+    },
+    {
       "name": "Applications.N9Series.amplified",
       "module": "Applications.N9Series",
       "kind": "theorem",
@@ -19221,6 +20368,124 @@
         "NonlocalKernel.Spectral.series_bound"
       ],
       "claim": "N9-result-3@1"
+    },
+    {
+      "name": "Applications.N9Zeros.crossing",
+      "module": "Applications.N9Zeros",
+      "kind": "theorem",
+      "start": 51,
+      "end": 80,
+      "signature": "∀ᶠ (n : ℕ) in Filter.atTop,\n  0 < Applications.N9Zeros.profile (↑n + 1 / 4) ∧\n    Applications.N9Zeros.profile (↑n + 3 / 4) < 0 ∧\n      ∃ k ∈ Set.Ioo (↑n + 1 / 4) (↑n + 3 / 4), Applications.N9Zeros.profile k = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.profile",
+        "Applications.N9Zeros.profile_continuous",
+        "Applications.N9Zeros.remainder",
+        "Applications.N9Zeros.small"
+      ],
+      "claim": "N9-result-7@1"
+    },
+    {
+      "name": "Applications.N9Zeros.profile",
+      "module": "Applications.N9Zeros",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.remainder"
+      ]
+    },
+    {
+      "name": "Applications.N9Zeros.profile_continuous",
+      "module": "Applications.N9Zeros",
+      "kind": "theorem",
+      "start": 37,
+      "end": 42,
+      "signature": "Continuous Applications.N9Zeros.profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.profile",
+        "Applications.N9Zeros.remainder",
+        "Applications.N9Zeros.weight",
+        "Applications.N9Zeros.weight_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9Zeros.remainder",
+      "module": "Applications.N9Zeros",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.weight"
+      ]
+    },
+    {
+      "name": "Applications.N9Zeros.small",
+      "module": "Applications.N9Zeros",
+      "kind": "theorem",
+      "start": 44,
+      "end": 48,
+      "signature": "Filter.Tendsto Applications.N9Zeros.remainder Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.remainder",
+        "Applications.N9Zeros.weight"
+      ]
+    },
+    {
+      "name": "Applications.N9Zeros.weight",
+      "module": "Applications.N9Zeros",
+      "kind": "definition",
+      "start": 23,
+      "end": 24,
+      "signature": "ℝ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9Zeros.weight_integrable",
+      "module": "Applications.N9Zeros",
+      "kind": "theorem",
+      "start": 26,
+      "end": 31,
+      "signature": "MeasureTheory.Integrable Applications.N9Zeros.weight MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9Zeros.weight"
+      ]
     },
     {
       "name": "Applications.P1.centralPoisson",
@@ -22104,6 +23369,87 @@
       "requires": [
         "Applications.P5.V"
       ]
+    },
+    {
+      "name": "Applications.P5Compact.projectedAverages",
+      "module": "Applications.P5Compact",
+      "kind": "theorem",
+      "start": 59,
+      "end": 92,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : NormedSpace ℝ H]\n  [CompleteSpace H] (u : ℕ → H) (P : ℕ → H →L[ℝ] H) (ε mass : ℕ → ℝ) (B M : ℝ),\n  (∀ (n : ℕ), ‖u n‖ ≤ B) →\n    (∀ (k : ℕ), IsCompactOperator ⇑(P k)) →\n      Filter.Tendsto (fun k => ε k ^ 2 / mass k) Filter.atTop (nhds 0) →\n        (∀ (k n : ℕ), ‖u n - (P k) (u n)‖ ^ 2 ≤ M * (ε k ^ 2 / mass k)) →\n          ∃ v φ, StrictMono φ ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "P5-result-5@1"
+    },
+    {
+      "name": "Applications.P5Compact.zeroMass",
+      "module": "Applications.P5Compact",
+      "kind": "theorem",
+      "start": 27,
+      "end": 54,
+      "signature": "∀ {H : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : NormedSpace ℝ H]\n  [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] (L : V ≃L[ℝ] V)\n  (C K R : H →L[ℝ] V) (J : V →L[ℝ] H) (m : ℝ),\n  ¬FiniteDimensional ℝ V →\n    IsCompactOperator ⇑C →\n      (∀ (v : V), R (J v) = v) →\n        (∀ (u : H), L (K u) = C u - m • R u) → (IsCompactOperator ⇑K ↔ m = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "P5-result-6@1"
+    },
+    {
+      "name": "Applications.P5Gap.constrained",
+      "module": "Applications.P5Gap",
+      "kind": "theorem",
+      "start": 30,
+      "end": 64,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : NormedSpace ℝ H]\n  (V : Submodule ℝ H) (E : H → ℝ),\n  (∀ v ∈ V, 0 ≤ E v) →\n    (∀ (r : ℝ), ∀ v ∈ V, E (r • v) = r ^ 2 * E v) →\n      (∀ (u : ℕ → H),\n          (∀ (n : ℕ), u n ∈ V) →\n            (∀ (n : ℕ), ‖u n‖ = 1) →\n              Filter.Tendsto (fun n => E (u n)) Filter.atTop (nhds 0) →\n                ∃ v ∈ V,\n                  ∃ φ, StrictMono φ ∧ Filter.Tendsto (u ∘ φ) Filter.atTop (nhds v)) →\n        (∀ (u : ℕ → H),\n            (∀ (n : ℕ), u n ∈ V) →\n              ∀ v ∈ V,\n                Filter.Tendsto u Filter.atTop (nhds v) →\n                  Filter.Tendsto (fun n => E (u n)) Filter.atTop (nhds 0) → E v = 0) →\n          (∀ v ∈ V, E v = 0 → v = 0) → ∃ C, 0 < C ∧ ∀ v ∈ V, ‖v‖ ^ 2 ≤ C * E v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "P5-result-3@1"
+    },
+    {
+      "name": "Applications.P5Gap.horizon",
+      "module": "Applications.P5Gap",
+      "kind": "theorem",
+      "start": 102,
+      "end": 130,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] (u : ℕ → H) (E : ℕ → ℝ) (C m t b : ℝ),\n  0 < C →\n    0 ≤ m →\n      0 ≤ b →\n        4 * C * |t| * m < 1 →\n          (∀ (n : ℕ), ‖u n‖ ^ 2 ≤ C * E n) →\n            (∀ (n : ℕ), E n ≤ 4 * |t| * m * ‖u n‖ ^ 2 + b * ‖u n‖) →\n              ∀ (V : Set H) (navier : H → Prop) (target : H),\n                (∀ (M : ℝ), (∀ (n : ℕ), E n ≤ M) → NonlocalKernel.CompactAlong u V) →\n                  (∀ (φ : ℕ → ℕ),\n                      Filter.Tendsto φ Filter.atTop Filter.atTop →\n                        ∀ w ∈ V,\n                          Filter.Tendsto (u ∘ φ) Filter.atTop (nhds w) → navier w) →\n                    (∀ w ∈ V, navier w → w = target) →\n                      (∀ (n : ℕ), ‖u n‖ ≤ C * b / (1 - 4 * C * |t| * m)) ∧\n                        Filter.Tendsto u Filter.atTop (nhds target)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.CompactAlong",
+        "NonlocalKernel.CompactAt.tendsto_of_unique",
+        "NonlocalKernel.Variational.norm_le_div_of_energy"
+      ],
+      "claim": "P5-result-7@1"
+    },
+    {
+      "name": "Applications.P5Gap.signed",
+      "module": "Applications.P5Gap",
+      "kind": "theorem",
+      "start": 69,
+      "end": 97,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  [CompleteSpace H] {X : Type u_2} [inst_3 : NormedAddCommGroup X] (J : H → X)\n  (A F : H →L[ℝ] H →L[ℝ] ℝ) (C m t : ℝ),\n  0 ≤ C →\n    0 ≤ m →\n      C * (|t| * m) < 1 →\n        (∀ (u : H), ‖u‖ ^ 2 = ‖J u‖ ^ 2 + (A u) u) →\n          (∀ (u : H), ‖J u‖ ^ 2 ≤ C * (A u) u) →\n            (∀ (u : H), |(F u) u| ≤ m * ‖J u‖ ^ 2) →\n              ∀ (f : StrongDual ℝ H), ∃! u, ∀ (v : H), (A u) v + t * (F u) v = f v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Variational.existsUnique"
+      ],
+      "claim": "P5-result-1@1"
     },
     {
       "name": "Applications.P6.Torus",
@@ -26102,6 +27448,89 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BallCut.ballInteraction",
+      "module": "NonlocalKernel.CFBallCut",
+      "kind": "theorem",
+      "start": 123,
+      "end": 138,
+      "signature": "∀ {s : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  [Nontrivial E],\n  0 < s →\n    s < 1 →\n      ∃ C,\n        0 ≤ C ∧\n          ∀ (c : E) (R : ℝ),\n            0 < R →\n              ∫⁻ (x : E) in Metric.ball c R,\n                  ∫⁻ (y : E) in (Metric.ball c R)ᶜ,\n                    ENNReal.ofReal (NonlocalKernel.Fractional.weight s (y - x)) ≤\n                ENNReal.ofReal (C * R ^ (↑(Module.finrank ℝ E) - s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BallCut.exteriorSlice",
+        "NonlocalKernel.BallCut.integrableShell",
+        "NonlocalKernel.BallCut.shellScaling",
+        "NonlocalKernel.Fractional.majorant",
+        "NonlocalKernel.Fractional.majorant_integrable",
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BallCut.exteriorSlice",
+      "module": "NonlocalKernel.CFBallCut",
+      "kind": "theorem",
+      "start": 45,
+      "end": 79,
+      "signature": "∀ {R : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  (s : ℝ) (c : E) {x : E},\n  x ∈ Metric.ball c R →\n    ∫⁻ (y : E) in (Metric.ball c R)ᶜ,\n        ENNReal.ofReal (NonlocalKernel.Fractional.weight s (y - x)) ≤\n      ENNReal.ofReal ((R - dist x c) ^ (-s)) *\n        ∫⁻ (z : E),\n          ENNReal.ofReal\n            (NonlocalKernel.Fractional.majorant (Module.finrank ℝ E) 1 s 1 (1 / 2) ‖z‖)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BallCut.massDilation",
+        "NonlocalKernel.Fractional.majorant",
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.BallCut.integrableShell",
+      "module": "NonlocalKernel.CFBallCut",
+      "kind": "theorem",
+      "start": 83,
+      "end": 95,
+      "signature": "∀ {s : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  [Nontrivial E],\n  s < 1 →\n    MeasureTheory.IntegrableOn (fun z => (1 - ‖z‖) ^ (-s)) (Metric.ball 0 1)\n      MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BallCut.massDilation",
+      "module": "NonlocalKernel.CFBallCut",
+      "kind": "theorem",
+      "start": 29,
+      "end": 40,
+      "signature": "∀ {ε : ℝ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]\n  [FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [BorelSpace V]\n  (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure] (f : V → ENNReal),\n  0 < ε →\n    ∫⁻ (x : V), f x ∂μ =\n      ENNReal.ofReal (ε ^ Module.finrank ℝ V) * ∫⁻ (x : V), f (ε • x) ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.BallCut.shellScaling",
+      "module": "NonlocalKernel.CFBallCut",
+      "kind": "theorem",
+      "start": 98,
+      "end": 121,
+      "signature": "∀ {R : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  (s : ℝ) (c : E),\n  0 < R →\n    ∫⁻ (x : E) in Metric.ball c R, ENNReal.ofReal ((R - dist x c) ^ (-s)) =\n      ENNReal.ofReal (R ^ (↑(Module.finrank ℝ E) - s)) *\n        ∫⁻ (z : E) in Metric.ball 0 1, ENNReal.ofReal ((1 - ‖z‖) ^ (-s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BallCut.massDilation"
+      ]
     },
     {
       "name": "NonlocalKernel.Barrier.continuous",
@@ -67290,15 +68719,15 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1618,
-    "usedKernelTheorems": 1511,
-    "applicationTheorems": 865,
-    "mappedTheorems": 530,
-    "targets": 495,
+    "kernelTheorems": 1623,
+    "usedKernelTheorems": 1516,
+    "applicationTheorems": 922,
+    "mappedTheorems": 567,
+    "targets": 532,
     "papers": 97
   },
   "files": {
-    "Applications.lean": "64e1758f7b59540966d17665c1bd688a7f81760edc44de24153450c04045719e",
+    "Applications.lean": "db45ab9e78e88210fa7317fd84fc22ef409b1ca9237e025539623010d02b45a9",
     "Applications/A7.lean": "e8bb7adb2f0165a730035ce2ac6d88c239331e1b5f8b5ff5c91e61954ae086ff",
     "Applications/A7Domain.lean": "42033f8dcee83702b6fefa966b067957d3d31f3979422d94eeff0c24ed857fda",
     "Applications/B2.lean": "32f68c6ade4886d3e749d5f1a36f0e99623c8c37756b4f47c444763c0e366a52",
@@ -67373,6 +68802,8 @@
     "Applications/F3.lean": "7e76bed6595aa235a80ed8e4f87a7f01784dd0504a2668d3dafd006292d21687",
     "Applications/F3RoundTwo.lean": "2e84935b7dcedd31e621356f3afb8725ccfacb4da9ab8f3697832065d8fa6160",
     "Applications/F4.lean": "0f1c88f244fcf135bce0648866bfd2f902ae6381dd5f12f552ec57f935d04eeb",
+    "Applications/F4RoundTwo.lean": "589859bb3cc978a37e3d4290ee87df4f9606651a370170ce4bd6baefc93415ca",
+    "Applications/F4RoundTwoKernels.lean": "cc4f1e70b697385d7ed53f22f2344694e13ca5a7d86a1e0665a6f8b38e3ac69d",
     "Applications/F5.lean": "45db9f29bc43137714f188c52c0a8545d43bfa6da8a3d3e6b9793b7d6f45ac64",
     "Applications/F5RoundTwo.lean": "6923e742ea7c21dcd9a1692106f854ab493d80b155f9b59d9fa403a0bf44e646",
     "Applications/F5RoundTwoLimits.lean": "c2eac5ae3dbfb345a12350b55ffd5860ec4bdc5d9512139454ae6ce33a5aeb98",
@@ -67385,6 +68816,8 @@
     "Applications/F7RoundTwoMorrey.lean": "1530884c7eeccbcd8571d6072973c37aefc76dadd3c0348d658c0e5fd9b5af3f",
     "Applications/F7RoundTwoReflection.lean": "4f5c07491eb04095c1e8039d20d00fb7f7db6dd1fde3cf7b2bc4a1cee82f6dcd",
     "Applications/F8.lean": "685478148d93c350e9111d336e762585f63158880eb98b49491a450ca390cbf8",
+    "Applications/F8RoundTwo.lean": "b5c5d767d7e1a04cc216430fe275f53221f1f9c95c1a46e5ed6f5306b54caf4c",
+    "Applications/F8RoundTwoExterior.lean": "07f72dcec38624134314a813f669bfd74faa90b82fd327c517dc6f6a5097b07f",
     "Applications/F9.lean": "ef751a40e1e977c80a7f904ec3ee545f8cd8a3894bf3a6431465a3926e899b7a",
     "Applications/F9RoundTwo.lean": "feef75994aff31b91d6ede2ee1cd0019e2fcf751503845590419223dba0a742c",
     "Applications/G1.lean": "676edfcc2ef7de9bd5beec098e8c89a7f51b8817a6907907dc077853891b5c16",
@@ -67394,8 +68827,11 @@
     "Applications/G1Risk.lean": "6c6c3a2b48887b35025c13cce1908d1feeeee03c4cf84781a2b673cf43d958bf",
     "Applications/G2.lean": "18797195b49d12384e8f877f76a207f971701c6ffe7f585a3ee19410404ea819",
     "Applications/G5.lean": "244728b192fbee6101f82a42badb0eb72953be904285fbb338ceb72330bfe322",
+    "Applications/G5Local.lean": "5d1c7aae84ace5cbafb5c16ccccdcfe16a274c1f32e70f85ebedfd1b3be2ceaa",
     "Applications/G6.lean": "9edabd74e8fd5358a70dcef2143bb61e112642d8d2a8771d94ee0fabdb22884c",
     "Applications/G6Centers.lean": "f65098e403fcc2fe002bb2d2476e9c9c4251c49f90986a7abbef13b57e32755e",
+    "Applications/G6Energies.lean": "834771a252f7b75ce2e7294c4b28cfff729fa209e1dce9b5e67a4cc6f30aa0c3",
+    "Applications/G6Rows.lean": "ca11dafecd2f279fc8e9028d184671897dc98d4ea37049fe24c9debdb1e1e27c",
     "Applications/G7.lean": "b06314dc82c0783bccdd3085b1c1560e441d2f7b2756dde2283699d109bc329e",
     "Applications/G7Angular.lean": "59e7a3d46fb713d68f54422d39c08bf46166549b8b2c2be17e7cbb9c31284653",
     "Applications/G7Barriers.lean": "5c7e375bc22de74458880fb4d37a61b964d2fb663899b80a769d38f2f94c99dc",
@@ -67409,7 +68845,11 @@
     "Applications/H10Offset.lean": "7aed1505cdfc22b27148bd24ef1f35319c6302b9ee172bfbfdee10407dc70452",
     "Applications/H1Adjoint.lean": "b573d31dd8bf0c5e0aba31db2fbe85c2e34101b6b96da4db8a799b2a78440c48",
     "Applications/H3.lean": "53926e76c56ade642d28a632fdce92f1afb41e377514e6e3536df47d0feedc8b",
+    "Applications/H3Moments.lean": "f24fb8431b1cd3ddb517495f9071fbb6625e898ee5c202269d297da3c5f1755a",
+    "Applications/H3Scaling.lean": "c415ad1e52a9286b6954aee16b581376ef2ea719caeb6998e9f9c61c5fd30781",
     "Applications/H4.lean": "487a8c0d6d7fcb576db391d89a339b35e3928a85d2cce7d75d50f513bb563bce",
+    "Applications/H4Brownian.lean": "f733d2b8a91d937609d58ba664401bc2e0175411fae79583fc566534aaadca94",
+    "Applications/H4Spectral.lean": "45a703ef6b1e391d60ca9d3154c912b1ae05ba1ca997b5ab4462845ca47bb3b7",
     "Applications/H5.lean": "dae3ffe6d11e3225d494ac8c08a744c5bb4c4f7a8747ea13e6679fd763eeffb8",
     "Applications/H5RoundTwo.lean": "64ed363840e1f5978f9807566fc270a50479c10ad1c24895edf0a97db6b06bf7",
     "Applications/H6.lean": "0071dd601327160dbb765ea25f46993d139d8944d753cdeb05f8b7af75c25982",
@@ -67422,8 +68862,10 @@
     "Applications/H9.lean": "d3b64ce2de88960a396d650b3769e183b01f8f2d40f993217f93956ca5c59660",
     "Applications/H9Generating.lean": "d9788427b4f7b6aeb1d294cc4d9ec1784903d50b05c85a8683a2377c1412de13",
     "Applications/I1.lean": "7d5551b1d13b69a7a7d370cdb2217353aaf20645207fff29894d76223f542148",
+    "Applications/I1Minimum.lean": "8d079fcc7686b99e812b57b9339ec43d87dfd690d8e24e97d8756e98aa845113",
     "Applications/I1Table.lean": "c5a77b27de722dc6e9ca7028ffb23952cce7ec70daf87f958e5daecaa1466759",
     "Applications/I3.lean": "ac4edfa252c9575566304a7ab794d8d765746188735ec0a12ba7b65a84fea574",
+    "Applications/I3Extension.lean": "cf68fc8b42d4cb96b581742703ccd4916e28b96f969c150cb3a920ada818eb2a",
     "Applications/I4.lean": "50efeda90d3a78c655fd65cc7a555f1daede35f26d73220aee23e3e5a2ff0945",
     "Applications/I5.lean": "2dbc4c540f5d3b3f4cafabc1aa0f2bfb4f6376764d586d4d12080b495bc23a78",
     "Applications/I6.lean": "32713376cf2e314ed5185cbf56ba193d14230885a287def19c544edefb8c0e19",
@@ -67432,9 +68874,12 @@
     "Applications/I7.lean": "b9c2341bf47879390c511425757a9c48719c7dbe9f8a5fd0f75d234f9a167953",
     "Applications/I7Estimates.lean": "95de37abf4b41e9166bdd0920c5fde7a5b784af7e17f4f6f6c1aa17a5bb38f4f",
     "Applications/I7Regularity.lean": "2fe4f1c964301b83a96dda2e8b8d05765d9a002dd7fbad94622120a9a60e62b5",
+    "Applications/I7Semidiscrete.lean": "289279565783c9ff32133e53be7cf8141e41bf1eca1ecc16c1e0659866bc324d",
     "Applications/I8.lean": "3c00968a4bfd6c810ab10ddf14d13c20169603862cfc7fc51246858d41252f84",
+    "Applications/I8Penalty.lean": "26c3b05b1a4843082c48be9f8cf34c191a58dcdb1d7eb231c4dced4ffbf0f897",
     "Applications/L1.lean": "869803e6b4920f2b0ab93770477f2dc2eee494d522a3d8069dd8b1806276ccd3",
     "Applications/L12.lean": "bdfdecead5eafce64519615b8965bffef99ddff22ee697bbbe2762196473cc6f",
+    "Applications/L12Rate.lean": "a1285e65274052c9887bf885cec271257406cc7d41b1e8fc009326e0760bb9ae",
     "Applications/L1Budget.lean": "1e9856c44013fbf977e6308d14fa4c54dd558d4c4199f0eb83b6eb73d0ae4042",
     "Applications/L1Fit.lean": "13b9c816d286f2d2dc2b0ae298408115cb919177a7d26f7beb5e7841dedd9b6b",
     "Applications/M1.lean": "eff52a7a6113d2ea1106065980583cafabf3c3526396a34bb5127140ef2c143c",
@@ -67469,7 +68914,10 @@
     "Applications/N7.lean": "c3586542e1c3c5b35506ec149a1752f0ae6bb61e986f63a35dd7873ada99bbb2",
     "Applications/N7Interior.lean": "77bcac46908070850522ef2b00f925edc358facd8829305e054b54820c7d43c2",
     "Applications/N9.lean": "24dc965036cd5c4a54118683af126d91a347764dcc1eb080845b95574046567a",
+    "Applications/N9Block.lean": "2fae3d7c02e5d29f35c5b161eb3523d643510dcabb06885ee6c459c2b3f6eb5c",
+    "Applications/N9Divergence.lean": "6ec9fb0b516d654825fd85fa5c61c24544d8a2f8c552339653290fc9ebb70d5f",
     "Applications/N9Series.lean": "4d8c239773a81b1c130f6d319d1fbdf5846400331af92f0b44637c00132afe01",
+    "Applications/N9Zeros.lean": "b38d6e7122d8307f3f0374cb4eba0266395036cd971640cdc3d443f2c93af154",
     "Applications/P1.lean": "e1c3f56c0a04f2ed151002f6e7399a61e8f9c0e4ef72d53c7dc8f80a8eb9196a",
     "Applications/P10.lean": "771ed1d8c552ae5509331057b5f3f7b60beaa1ab2efb910daa55e562c0d9e71a",
     "Applications/P10Forces.lean": "b2ece36f512f128ef29d5c5c52b4cde51ca1ed74f8590753cc80c093fea17d88",
@@ -67514,6 +68962,8 @@
     "Applications/P3Static.lean": "661227312862b57d2ae388505b1f7bc9d19899d840146d95581727bf10a72a07",
     "Applications/P4.lean": "e54a11c5b95091d3961403f4897b48029a611f5088e32e8a63b797e81d7e3d3c",
     "Applications/P5.lean": "b0c130faa24e91d983883597a008c5337c85c6d1dcb594660daa2d5eb54c68cf",
+    "Applications/P5Compact.lean": "07046fb9f22a44cfaa9a52679c40248520eeb3353bc2e2ed151c16b505088b8d",
+    "Applications/P5Gap.lean": "c889dba0a8c65af4d170bc884b90c5c6c09f6547908d3539587610b048a81038",
     "Applications/P6.lean": "da113ae8ae0145bfca4f5cc0a40cf9c3570ad15745241b9514ea2e8f77722919",
     "Applications/P6Fractional.lean": "a1b910314e29d27b5f9d464ab029d4bf62198a3dbf01b4f62a108380d1a9904e",
     "Applications/P6Sine.lean": "cfc1ebe40e65d6263dfc656019b7516978dc1b240575bc68a07301e48d4e5794",
@@ -67548,7 +68998,7 @@
     "Applications/S15Order.lean": "e29be2f1be6fdd1518c265c05681251c862ab0895c136f4219703826da762d04",
     "Applications/S15Stability.lean": "0b58c61a771497a75e3ff560acd3b13f5dae0c9d0b374baee9430193d7c8ed8f",
     "Applications/T2.lean": "6c5f5bc25bee707847e7fb8651d0a49a6d6dc88ca903ef10b05ec7e257fccdb1",
-    "NonlocalKernel.lean": "7078fa12f6494c627b0f676e3cf16ef21766e6d6c375e9afecd18899111cf9b0",
+    "NonlocalKernel.lean": "680f1b02d3fa99cf39db9f5e846586868c34e40f8a2fa27aa0029c9da6e31bfc",
     "NonlocalKernel/ACGrowth.lean": "e368ba7a47a2eb1c51662f63a2f592c8907620b0fbff3034ec8c5456fa0fa2f8",
     "NonlocalKernel/Angular.lean": "b78aa98c54b4b2a0b5215474fc17e5b65aeb5c73d2954c7f00a147888e949d20",
     "NonlocalKernel/AngularTransform.lean": "55f42498a8a600cff01d3ae5f781fd14c560c3601c03a9c6a653d353ea7adcab",
@@ -67577,6 +69027,7 @@
     "NonlocalKernel/BoundaryQuotient.lean": "70fb8584df2002b295a159f183bc313d38d1a79dec80169917604c2ee6c5c896",
     "NonlocalKernel/BoundedJumps.lean": "77d0f8f718ae0267da18ef3b2960001b27b221e1ab24b5308019548393028c8d",
     "NonlocalKernel/BoundedRecovery.lean": "28a4cef23521e17bcfd80160483a6158aa703d9e54ebb7f5ed1c2dce833030bf",
+    "NonlocalKernel/CFBallCut.lean": "aa49c2090a57babfa5aab89143f3feb1743d5f1377a8c369c4767c800644fe1b",
     "NonlocalKernel/Caccioppoli.lean": "572087ea5ccf3914f100c70cf6f4cb3bdb61c0c24934b3818613f80bc3447e0b",
     "NonlocalKernel/Calculus.lean": "2f764c108bbc91ce1c7158b6ebf865c8d375616835cc76ee46bd01999544a322",
     "NonlocalKernel/Campanato.lean": "df842763173f7c811d2ccb438d687b5c84002e6b9798c7edeab24a52a14c9e2b",
@@ -67789,7 +69240,7 @@
     "NonlocalKernel/WeakMinimum.lean": "465ad247a17794d8e8efe8a6e98ef715d6ffdede5cf7b4b173cd135682a6d0a4",
     "NonlocalKernel/WeightedCalculus.lean": "67573603d1cfdbfd31664558aadbeecba418b203791e566445cd6d272251685c",
     "NonlocalKernel/Wiener.lean": "d9085a868ebdbd8217d2b4df83ee902a7470ec604323907de8f26eae853b9a9a",
-    "editions.json": "c3fe3396b2196f160d348dce0cf230799fb82aa20874d40c6734ca51aed997bb",
+    "editions.json": "ce5471697ad225555c00b63e73b69da9d9c86db8a52667f142c243861e79b2e8",
     "lake-manifest.json": "1829aae35d9a5fdbdd9ec5e4bc64f4569ebf8cdded7c501e33c2753afd920978",
     "lakefile.toml": "723cde1ba7240f80320359cc16e6c1333ffd02c69a11053949003036888f265a",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -67798,7 +69249,7 @@
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "f3d48e4b62125f58bc9531efee4c4b3b9db39c7b39330262cc1d4331d650a40e",
     "scripts/report.mjs": "f0e4ff16656c99346f1e009a7716f45c5121c447794a0854993ed0540f08e33a",
-    "targets.json": "04663001387e8aff1e70c4b21e873ad8326aa15fc75cac3ca4ac23de2de2d4de"
+    "targets.json": "fd9d7690bf26ee3d4e239eae5f7af153d481d540714ac758fa117a249017c90f"
   },
-  "digest": "5e4d5dd9b188f65df5874952863b00567f2a729b5f1f756b36c44331a45b133b"
+  "digest": "027865a82c1c3a85847a542124d403b8e950b368e148c61f837d3fbbd15f9a2a"
 }
