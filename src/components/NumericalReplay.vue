@@ -2,7 +2,7 @@
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import { studies, studyCommand } from '../numerical.js';
 import { marks } from '../verification.js';
-import { runStudy } from '../replications.js';
+import { studySteps } from '../replications.js';
 
 const { claim } = defineProps( { claim: { type: Object, required: true } } );
 const data = inject( 'replications', null );
@@ -80,7 +80,16 @@ async function rerun( alternate ) {
     await new Promise( ( resolve ) => setTimeout( resolve, 25 ) );
     if ( leftView ) return;
     try {
-        const run = runStudy( id, alternate );
+        // Yield between batches on long trajectories so the reader remains usable.
+        const steps = studySteps( id, alternate );
+        let step = steps.next();
+        while ( !step.done ) {
+            const until = performance.now() + 15;
+            while ( !step.done && performance.now() < until ) step = steps.next();
+            if ( !step.done ) await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
+            if ( leftView ) return;
+        }
+        const run = step.value;
         if (
             !alternate &&
             ( !agree( run.rows, record.run.rows ) || !agree( run.plot.points, record.run.plot.points ) )

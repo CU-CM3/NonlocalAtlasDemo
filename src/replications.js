@@ -788,6 +788,176 @@ function fixedRatio( alternate ) {
     };
 }
 
+// M1, §5.1. Translate both axes by a quarter period of sin(πx).
+// In the shifted grid the input is cosine-cosine. All iterates are
+// even in each axis, so a weighted cosine transform represents the full
+// periodic grid, including its Nyquist modes. Cubes are evaluated on the grid.
+function* temporalTrial( n, epsilon2, ratio ) {
+    const m = n / 2 + 1;
+    const size = m * m;
+    const h = 2 / n;
+    const delta2 = epsilon2 * ratio;
+    const buf = () => new Float64Array( size );
+    const basis = buf(),
+        scratch = buf(),
+        initial = buf(),
+        symbol = buf(),
+        wave = buf();
+    const gm = new Float64Array( m );
+    const multiplicity = ( j ) => ( j === 0 || j === m - 1 ? 1 : 2 );
+    for ( let k = 0; k < m; k++ ) {
+        for ( let i = 0; i < m; i++ ) {
+            const phase = cos( ( 2 * PI * k * i ) / n );
+            basis[ k * m + i ] = ( phase * multiplicity( i ) ) / sqrt( n );
+            gm[ k ] += h * multiplicity( i ) * exp( -( ( h * i ) ** 2 ) / delta2 ) * phase;
+        }
+    }
+    for ( let k = 0; k < m; k++ ) {
+        for ( let l = 0; l < m; l++ ) {
+            const p = k * m + l;
+            wave[ p ] = PI * PI * ( k * k + l * l );
+            symbol[ p ] = ( ( 4 * epsilon2 ) / ( PI * delta2 ** 2 ) ) * ( gm[ 0 ] ** 2 - gm[ k ] * gm[ l ] );
+            initial[ p ] = 0.1 + 0.5 * cos( ( 2 * PI * k ) / n ) * cos( ( 2 * PI * l ) / n );
+        }
+    }
+    function pass( src, dst ) {
+        for ( let i = 0; i < m; i++ ) {
+            for ( let j = 0; j < m; j++ ) {
+                let sum = 0;
+                for ( let k = 0; k < m; k++ ) sum += src[ i * m + k ] * basis[ j * m + k ];
+                dst[ j * m + i ] = sum;
+            }
+        }
+    }
+    function both( a ) {
+        pass( a, scratch );
+        pass( scratch, a );
+    }
+    both( initial );
+    const seed = initial.slice();
+    both( seed );
+    for ( let i = 0; i < m; i++ )
+        for ( let j = 0; j < m; j++ ) {
+            const x = 0.1 + 0.5 * cos( ( 2 * PI * i ) / n ) * cos( ( 2 * PI * j ) / n );
+            requireValue( abs( seed[ i * m + j ] - x ) < 1e-12, 'Cosine transform round trip' );
+        }
+    let massError = 0;
+    function* solution( count, second ) {
+        const dt = 0.05 / count;
+        const value = initial.slice(),
+            old = buf(),
+            nonlinear = buf(),
+            previous = buf();
+        const v = buf(),
+            b = buf(),
+            g = buf(),
+            d = buf();
+        for ( let i = 0; i < size; i++ ) {
+            const tau = dt * wave[ i ];
+            const c = symbol[ i ] + ( second ? 3 : 2 );
+            const den = 1 + tau * c * ( second ? 0.75 : 1 );
+            v[ i ] = 1 / den;
+            b[ i ] = -tau / den;
+            g[ i ] = ( -0.25 * tau * c ) / den;
+            d[ i ] = 1 / ( 1 + tau * ( symbol[ i ] + 2 ) );
+        }
+        for ( let t = 0; t < count; t++ ) {
+            if ( t % 64 === 0 ) yield;
+            nonlinear.set( value );
+            both( nonlinear );
+            for ( let i = 0; i < size; i++ )
+                nonlinear[ i ] = nonlinear[ i ] * nonlinear[ i ] * nonlinear[ i ];
+            both( nonlinear );
+            for ( let i = 0; i < size; i++ ) {
+                const current = value[ i ];
+                const rhs = nonlinear[ i ] - ( second ? 4 : 3 ) * current;
+                if ( second && t === 0 ) {
+                    value[ i ] = d[ i ] * ( current - dt * wave[ i ] * ( nonlinear[ i ] - 3 * current ) );
+                } else {
+                    value[ i ] =
+                        v[ i ] * current + b[ i ] * ( second ? 1.5 * rhs - 0.5 * previous[ i ] : rhs );
+                    if ( second ) value[ i ] += g[ i ] * old[ i ];
+                }
+                old[ i ] = current;
+                previous[ i ] = rhs;
+            }
+        }
+        massError = max( massError, abs( value[ 0 ] / n - 0.1 ) );
+        both( value );
+        return value;
+    }
+    const benchmark = yield* solution( 12800, true );
+    function error( approximation ) {
+        let square = 0;
+        for ( let i = 0; i < m; i++ )
+            for ( let j = 0; j < m; j++ ) {
+                const p = i * m + j;
+                square +=
+                    multiplicity( i ) * multiplicity( j ) * ( approximation[ p ] - benchmark[ p ] ) ** 2;
+            }
+        return h * sqrt( square );
+    }
+    const series = [];
+    for ( let k = 0; k <= 8; k++ ) {
+        const count = 10 * 2 ** k;
+        const first = yield* solution( count, false );
+        const second = yield* solution( count, true );
+        series.push( [ error( first ), error( second ) ] );
+    }
+    requireValue(
+        series.every( ( row ) => row.every( ( x ) => Number.isFinite( x ) && x > 0 ) ) && massError < 1e-12,
+        'Temporal errors or mass conservation',
+    );
+    function order( column ) {
+        // Regression on the five finest levels. The centered sum of
+        // squares of the level indices is 10.
+        const slope = series
+            .slice( 4 )
+            .reduce( ( sum, row, j ) => sum - ( ( j - 2 ) * log2( row[ column ] ) ) / 10, 0 );
+        return Number( slope.toFixed( 5 ) );
+    }
+    return {
+        series,
+        row: [ epsilon2, ratio, series[ 8 ][ 0 ], order( 0 ), series[ 8 ][ 1 ], order( 1 ), massError ],
+    };
+}
+
+function* temporalStudy( alternate ) {
+    const n = alternate ? 16 : 24;
+    const trials = [];
+    for ( const e of [ 0.1, 0.01 ] )
+        for ( const r of [ 1, 2, 4 ] ) trials.push( yield* temporalTrial( n, e, r ) );
+    const rows = trials.map( ( t ) => t.row );
+    requireValue(
+        rows.every( ( r ) => r[ 3 ] > 0.8 && r[ 3 ] < 1.1 && r[ 5 ] > 1.9 && r[ 5 ] < 2.1 ),
+        'Observed temporal orders',
+    );
+    const points = Array.from( { length: 9 }, ( _, i ) => {
+        const out = [ 0.005 / 2 ** ( 8 - i ) ];
+        for ( const col of [ 0, 1 ] ) {
+            const terms = trials.map( ( t ) => t.series[ 8 - i ][ col ] );
+            out.push( min( ...terms ), max( ...terms ) );
+        }
+        return out;
+    } );
+    return {
+        inputs: 'N = ' + n + ' per axis · T = 0.05 · 6 parameter pairs · 9 time steps',
+        headline:
+            'SSI1 and SSI2 approach first and second order on a reduced ' + n + ' × ' + n + ' grid',
+        method: 'Use (3.3) with the Gaussian (5.1), the spectral Laplacian from §3.1 and a quarter-period shift of the sinusoidal data. SSI1 uses A = 2, including the first step of SSI2. Subsequent SSI2 steps use A = 3. Compare each grid solution to 12,800 SSI2 steps. The curves bound the errors across all six cases. The table gives errors at 2,560 steps and log–log slopes fitted over 160 to 2,560 steps. Slopes are rounded to five decimal places.',
+        columns: [ 'ε²', 'δ²/ε²', 'SSI1 L²', 'SSI1 slope', 'SSI2 L²', 'SSI2 slope', 'Mean drift' ],
+        rows,
+        plot: {
+            x: 'Time step',
+            y: 'Discrete L² error',
+            labels: [ 'SSI1 min', 'SSI1 max', 'SSI2 min', 'SSI2 max' ],
+            logX: true,
+            logY: true,
+            points,
+        },
+    };
+}
+
 // The browser uses the same pure implementation as the downloadable file.
 const cases = {
     'N3-figure-1@1': fixedRatio,
@@ -799,13 +969,15 @@ const cases = {
     'N12-result-5@1': intersectionStudy,
     'T2-result-3@1': fluxStudy,
     'N15-result-7@1': sineStudy,
+    'M1-result-7@1': temporalStudy,
 };
-export function runStudy( claimId, alternate = false ) {
+export function* studySteps( claimId, alternate = false ) {
     requireValue(
         Object.hasOwn( cases, claimId ) && typeof alternate === 'boolean',
         'Unknown numerical case',
     );
-    const study = cases[ claimId ]( alternate );
+    const solveCase = cases[ claimId ];
+    const study = solveCase === temporalStudy ? yield* solveCase( alternate ) : solveCase( alternate );
     requireValue(
         study.rows.every(
             ( row ) =>
@@ -827,4 +999,11 @@ export function runStudy( claimId, alternate = false ) {
         'Invalid curve',
     );
     return { claimId, alternate, ...study };
+}
+
+export function runStudy( claimId, alternate = false ) {
+    const items = studySteps( claimId, alternate );
+    let step = items.next();
+    while ( !step.done ) step = items.next();
+    return step.value;
 }

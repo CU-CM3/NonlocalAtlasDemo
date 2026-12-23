@@ -12,6 +12,15 @@ export const studies = {
         fingerprint: '5dc7983b6b5948a29184012876bfef4a203cdbb111ddbc06cd2275a2234a576b',
         paperSha256: '5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565',
     },
+    'M1-result-7@1': {
+        grade: 'some',
+        alternative: 'Use a 16 × 16 grid',
+        summary:
+            'The six reduced-grid trials recover the trend in Figure 5.1 with SSI1 slopes of 0.87–1.00 and SSI2 slopes of 1.98–2.02.',
+        scope: 'Example 5.1. The six parameter pairs, time steps, final time and fine time reference match the paper. The replay uses 24 × 24 points in place of 1,024 × 1,024, so it cannot establish spatial resolution or reproduce each plotted error. The start-up step uses SSI1 with A = 2.',
+        fingerprint: 'a8adc7ceaf7adf15c4ec0610a5e79e706245c83a138cfecd309689730b670c4d',
+        paperSha256: '409d56d78f93b1d157da74731e57d1c5faf64ff0cd78102551e832b99f2789b5',
+    },
     'N7-result-5@1': {
         grade: 'run',
         alternative: 'Perturb the grid',

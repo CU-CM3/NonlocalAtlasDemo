@@ -65,6 +65,37 @@ test( 'Independent reruns reproduce the bundled source, numerical tables and cur
     assert.throws( () => runStudy( primary, 'false' ) );
 } );
 
+test( 'Temporal order replay checks six cases against an independent complex Fourier grid', () => {
+    const id = 'M1-result-7@1';
+    const { rows: samples, plot } = data.results[ id ].run;
+    assert.equal( numericalMark( row( id ) ), 'some' );
+    assert.equal( samples.length, 6 );
+    assert.equal( plot.points.length, 9 );
+    assert.equal( plot.points[ 0 ][ 0 ], 0.05 / 2560 );
+    assert.equal( plot.points.at( -1 )[ 0 ], 0.005 );
+    // Independent double-precision FFT on the full 24 × 24 grid, with
+    // unshifted sine data, full-period Gaussian samples and no cosine reduction.
+    const expected = [
+        [ 0.0001946576808813708, 1.78209884965355e-8 ],
+        [ 0.00013160224523368823, 2.64131616312763e-8 ],
+        [ 0.0022192875853175036, 2.03397122569251e-6 ],
+        [ 0.0007175923149142218, 3.26309949867486e-7 ],
+        [ 0.0009474291127530692, 4.07494986323768e-7 ],
+        [ 0.00281597060514505, 2.7023110872062e-6 ],
+    ];
+    for ( const [ j, [ e, r, first, p, second, q, drift ] ] of samples.entries() ) {
+        assert.equal( e, j < 3 ? 0.1 : 0.01 );
+        assert.equal( r, 2 ** ( j % 3 ) );
+        assert( Math.abs( first - expected[ j ][ 0 ] ) < 1e-11 );
+        assert( Math.abs( second - expected[ j ][ 1 ] ) < 1e-11 );
+        assert( p > 0.87 && p < 1 && q > 1.98 && q < 2.02 );
+        assert( drift < 1e-12 );
+    }
+    for ( const [ dt, lo1, hi1, lo2, hi2 ] of plot.points ) {
+        assert( dt > 0 && lo1 > 0 && lo2 > 0 && lo1 <= hi1 && lo2 <= hi2 );
+    }
+} );
+
 test( 'Figure 1 checks every cell balance, both offsets and the three exact peaks', () => {
     const id = 'N3-figure-1@1';
     const { rows, plot } = data.results[ id ].run;
