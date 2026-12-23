@@ -11,7 +11,13 @@ const root = fileURLToPath( new URL( '../', import.meta.url ) );
 const options = JSON.parse( await readFile( new URL( '../.prettierrc.json', import.meta.url ), 'utf8' ) );
 // The independently checked Lean snapshot includes pinned scripts and source hashes.
 const sourcePatterns = [
-    '*.js', '*.mjs', '*.css', '*.html', '*.vue', ':!src/vendor/**', ':!kernel/**',
+    '*.js',
+    '*.mjs',
+    '*.css',
+    '*.html',
+    '*.vue',
+    ':!src/vendor/**',
+    ':!kernel/**',
 ];
 
 function repositorySources() {
