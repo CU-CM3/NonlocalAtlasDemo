@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.2.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 9331,
+  "constants": 9773,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -122,6 +122,7 @@
     "Mathlib.Algebra.Order.Group.Abs",
     "Mathlib.Algebra.Order.Group.Defs",
     "Mathlib.Algebra.Order.Group.Indicator",
+    "Mathlib.Algebra.Order.Group.Int",
     "Mathlib.Algebra.Order.Group.MinMax",
     "Mathlib.Algebra.Order.Group.Nat",
     "Mathlib.Algebra.Order.Group.OrderIso",
@@ -256,6 +257,7 @@
     "Mathlib.Analysis.Distribution.TemperedDistribution",
     "Mathlib.Analysis.Distribution.TestFunction",
     "Mathlib.Analysis.Fourier.AddCircle",
+    "Mathlib.Analysis.Fourier.AddCircleMulti",
     "Mathlib.Analysis.Fourier.Convolution",
     "Mathlib.Analysis.Fourier.FourierTransform",
     "Mathlib.Analysis.Fourier.FourierTransformDeriv",
@@ -283,6 +285,7 @@
     "Mathlib.Analysis.InnerProductSpace.Spectrum",
     "Mathlib.Analysis.InnerProductSpace.Subspace",
     "Mathlib.Analysis.InnerProductSpace.Symmetric",
+    "Mathlib.Analysis.InnerProductSpace.l2Space",
     "Mathlib.Analysis.LocallyConvex.WithSeminorms",
     "Mathlib.Analysis.Matrix.Hermitian",
     "Mathlib.Analysis.MeanInequalitiesPow",
@@ -309,6 +312,7 @@
     "Mathlib.Analysis.Normed.Lp.ProdLp",
     "Mathlib.Analysis.Normed.Lp.SmoothApprox",
     "Mathlib.Analysis.Normed.Lp.WithLp",
+    "Mathlib.Analysis.Normed.Lp.lpSpace",
     "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv",
     "Mathlib.Analysis.Normed.Module.Basic",
     "Mathlib.Analysis.Normed.Module.Convex",
@@ -800,6 +804,8 @@
     "Mathlib.Topology.Algebra.Support",
     "Mathlib.Topology.Algebra.UniformField",
     "Mathlib.Topology.Algebra.UniformMulAction",
+    "Mathlib.Topology.Baire.CompleteMetrizable",
+    "Mathlib.Topology.Baire.Lemmas",
     "Mathlib.Topology.Bases",
     "Mathlib.Topology.Basic",
     "Mathlib.Topology.Bornology.Basic",
@@ -815,6 +821,7 @@
     "Mathlib.Topology.Constructions",
     "Mathlib.Topology.Constructions.SumProd",
     "Mathlib.Topology.Continuous",
+    "Mathlib.Topology.ContinuousMap.Algebra",
     "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
     "Mathlib.Topology.ContinuousMap.Bounded.Basic",
     "Mathlib.Topology.ContinuousMap.Compact",
@@ -959,9 +966,11 @@
       "Applications.C10RoundTwoStrict",
       "Applications.C10Shift",
       "Applications.C10SobolevApproximation",
+      "Applications.C10StrictJumps",
       "Applications.C10StrictSobolev",
       "Applications.C10Symbol",
       "Applications.C10Translation",
+      "Applications.C10WeakGraph",
       "Applications.C13",
       "Applications.C13RoundTwo",
       "Applications.C13RoundTwoBounds",
@@ -1201,24 +1210,33 @@
       "Applications.N3EnergyConstant",
       "Applications.N3EnergyContact",
       "Applications.N3EnergyConvergence",
+      "Applications.N3EnergyDistribution",
       "Applications.N3EnergyEnvelope",
       "Applications.N3EnergyEquation",
       "Applications.N3EnergyFlat",
+      "Applications.N3EnergyFlux",
       "Applications.N3EnergyGain",
       "Applications.N3EnergyHilbert",
+      "Applications.N3EnergyInhomogeneous",
       "Applications.N3EnergyInterval",
+      "Applications.N3EnergyLimit",
+      "Applications.N3EnergyLocal",
       "Applications.N3EnergyMaximum",
       "Applications.N3EnergyModel",
       "Applications.N3EnergyOpen",
       "Applications.N3EnergyPrimitive",
+      "Applications.N3EnergyProfile",
       "Applications.N3EnergyRatio",
       "Applications.N3EnergyRegular",
       "Applications.N3EnergyRunning",
+      "Applications.N3EnergyScale",
       "Applications.N3EnergySeparation",
       "Applications.N3EnergySobolev",
       "Applications.N3EnergySpatial",
       "Applications.N3EnergyStrict",
       "Applications.N3EnergyTail",
+      "Applications.N3EnergyTrace",
+      "Applications.N3EnergyTransfer",
       "Applications.N3EnergyVariation",
       "Applications.N3Horizon",
       "Applications.N3Interior",
@@ -1236,6 +1254,11 @@
       "Applications.N9",
       "Applications.N9Block",
       "Applications.N9Divergence",
+      "Applications.N9Projection",
+      "Applications.N9ProjectionDiffusion",
+      "Applications.N9ProjectionModes",
+      "Applications.N9ProjectionSine",
+      "Applications.N9ProjectionTorus",
       "Applications.N9Series",
       "Applications.N9Zeros",
       "Applications.P1",
@@ -1330,6 +1353,7 @@
       "Applications.S15",
       "Applications.S15Cartesian",
       "Applications.S15CartesianGrid",
+      "Applications.S15CartesianPV",
       "Applications.S15CartesianRadial",
       "Applications.S15Green",
       "Applications.S15Jump",
@@ -1725,6 +1749,14 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.C10StrictJumps": [
+      "Applications.C10",
+      "Applications.C10WeakGraph",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.C10StrictSobolev": [
       "Applications.C10",
       "Applications.C10BallDerivative",
@@ -1749,6 +1781,19 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C10WeakGraph": [
+      "Applications.C10",
+      "Applications.C10JumpApproximation",
+      "Applications.C10SobolevApproximation",
+      "Applications.C10StrictSobolev",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Baire.CompleteMetrizable",
+      "Mathlib.Topology.Baire.Lemmas",
+      "NonlocalKernel.LocalFatou"
     ],
     "Applications.C13": [
       "Mathlib.Analysis.Calculus.ContDiff.RCLike",
@@ -3299,6 +3344,15 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.N3EnergyDistribution": [
+      "Applications.N3EnergyCompact",
+      "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.N3EnergyEnvelope": [
       "Applications.N3EnergyVariation",
       "Mathlib.Tactic.FunProp",
@@ -3323,6 +3377,14 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.N3EnergyFlux": [
+      "Applications.N3EnergyGain",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.N3EnergyGain": [
       "Applications.N3EnergyOpen",
       "Applications.N3EnergyRegular",
@@ -3341,8 +3403,34 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.N3EnergyInhomogeneous": [
+      "Applications.N3EnergyConvergence",
+      "Applications.N3EnergyFlux",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.N3EnergyInterval": [
       "Applications.N3",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N3EnergyLimit": [
+      "Applications.N3EnergyTrace",
+      "Applications.N3EnergyTransfer",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N3EnergyLocal": [
+      "Applications.N3EnergyDistribution",
       "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.NormNum",
@@ -3386,6 +3474,15 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.N3EnergyProfile": [
+      "Applications.N3EnergyInhomogeneous",
+      "Applications.N3EnergyScale",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.N3EnergyRatio": [
       "Applications.N3EnergyMaximum",
       "Mathlib.Tactic.FunProp",
@@ -3410,6 +3507,17 @@
       "Mathlib.Tactic.NormNum",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N3EnergyScale": [
+      "Applications.N3EnergyGain",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.BondScale",
+      "NonlocalKernel.Isotropic"
     ],
     "Applications.N3EnergySeparation": [
       "Applications.N3EnergyBonds",
@@ -3446,6 +3554,23 @@
     ],
     "Applications.N3EnergyTail": [
       "Applications.N3EnergyRunning",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N3EnergyTrace": [
+      "Applications.N3EnergyLocal",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N3EnergyTransfer": [
+      "Applications.N3EnergyEquation",
+      "Applications.N3Horizon",
       "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.NormNum",
@@ -3559,6 +3684,52 @@
     ],
     "Applications.N9Divergence": [
       "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9Projection": [
+      "Applications.N9ProjectionTorus",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9ProjectionDiffusion": [
+      "Applications.N9ProjectionSine",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9ProjectionModes": [
+      "Applications.N9ProjectionDiffusion",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9ProjectionSine": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.N9ProjectionTorus": [
+      "Applications.N9ProjectionModes",
+      "Mathlib.Analysis.Fourier.AddCircleMulti",
+      "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
@@ -4167,6 +4338,16 @@
       "Mathlib.MeasureTheory.Constructions.Pi",
       "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
       "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.S15CartesianPV": [
+      "Applications.S15Cartesian",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.IntegrableOn",
+      "Mathlib.MeasureTheory.Measure.Haar.Unique",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
     "Applications.S15CartesianRadial": [
@@ -10860,6 +11041,23 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.Bundle",
+      "module": "Applications.C10WeakGraph",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.G",
       "module": "Applications.C10Gaussian",
       "kind": "definition",
@@ -10960,6 +11158,22 @@
       ],
       "requires": [
         "Applications.C10.Inversion.G",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.VOne",
+      "module": "Applications.C10WeakGraph",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "(n : ℕ) →\n  (E : Type) →\n    [inst : NormedAddCommGroup E] →\n      AddSubgroup (Applications.C10.Space n →ₘ[MeasureTheory.volume] E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
         "Applications.C10.Space"
       ]
     },
@@ -11187,6 +11401,53 @@
       "requires": [
         "Applications.C10.Inversion.unitBall",
         "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.boundedPatch",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 27,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      (∀ x ∈ Applications.C10.Inversion.weakGraph s n,\n          Applications.C10.Inversion.energy s x.1 < ⊤) →\n        ∀ y ∈ Applications.C10.Inversion.weakGraph s n,\n          ∃ x ∈ Applications.C10.Inversion.weakGraph s n,\n            ∃ r,\n              0 < r ∧\n                ∃ k,\n                  ∀ z ∈ Applications.C10.Inversion.weakGraph s n,\n                    dist z x < r → Applications.C10.Inversion.energy s z.1 ≤ ↑k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.closedGraph",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.energyClosed",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.closedGraph",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 79,
+      "end": 95,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s → s < 1 → IsClosed (Applications.C10.Inversion.weakGraph s n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.unrestricted",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.distOne",
+        "Applications.C10.Inversion.innerLimit",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.testConvergence"
       ]
     },
     {
@@ -11501,6 +11762,24 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.distOne",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 53,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {E : Type} [inst : NormedAddCommGroup E]\n  (x y : ↥(Applications.C10.Inversion.VOne n E)),\n  dist x y = ∫ (z : Applications.C10.Space n), ‖↑↑x z - ↑↑y z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Space"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.dual",
       "module": "Applications.C10Laplace",
       "kind": "definition",
@@ -11580,6 +11859,50 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.energy",
+      "module": "Applications.C10WeakGraph",
+      "kind": "definition",
+      "start": 99,
+      "end": 100,
+      "signature": "{n : ℕ} → ℝ → ↥(Applications.C10.Inversion.VOne n ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space",
+        "NonlocalKernel.Fractional.jump"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.energyClosed",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 111,
+      "end": 136,
+      "signature": "∀ {n : ℕ} (s : ℝ) (k : ENNReal), IsClosed {u | Applications.C10.Inversion.energy s u ≤ k}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.jumpMeas",
+        "Applications.C10.Space",
+        "NonlocalKernel.Fractional.jump",
+        "NonlocalKernel.Fractional.weight",
+        "NonlocalKernel.LocalFatou.L1On",
+        "NonlocalKernel.LocalFatou.L1On.extract",
+        "NonlocalKernel.LocalFatou.lower"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.envelope",
       "module": "Applications.C10Translation",
       "kind": "definition",
@@ -11630,6 +11953,27 @@
         "Applications.C10.Inversion.heat",
         "Applications.C10.Inversion.nonzero",
         "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.finiteEnergy",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 107,
+      "end": 109,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u : ↥(Applications.C10.Inversion.VOne n ℝ)),\n  Applications.C10.Inversion.energy s u < ⊤ ↔\n    MeasureTheory.Integrable (NonlocalKernel.Fractional.jump s ↑↑u)\n      (Applications.C10.Derivative.pairVolume n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.jumpMeas",
+        "Applications.C10.Space",
+        "NonlocalKernel.Fractional.jump"
       ]
     },
     {
@@ -11825,6 +12169,77 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.graphCongr",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 140,
+      "end": 152,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ}\n  {g : Applications.C10.Space n → Applications.C10.Space n}\n  {z : Applications.C10.Inversion.Bundle n},\n  Applications.C10.represents s f MeasureTheory.volume g →\n    ↑↑z.1 =ᵐ[MeasureTheory.volume] f →\n      ↑↑z.2 =ᵐ[MeasureTheory.volume] g → z ∈ Applications.C10.Inversion.weakGraph s n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.represents"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.graphLinear",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 159,
+      "end": 175,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {x y : Applications.C10.Inversion.Bundle n},\n        x ∈ Applications.C10.Inversion.weakGraph s n →\n          y ∈ Applications.C10.Inversion.weakGraph s n →\n            ∀ (a b : ℝ), a • x + b • y ∈ Applications.C10.Inversion.weakGraph s n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.unrestricted",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.graphCongr",
+        "Applications.C10.Inversion.innerTest",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.testControl"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.graphPack",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 154,
+      "end": 157,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ}\n  {g : Applications.C10.Space n → Applications.C10.Space n}\n  (hf : MeasureTheory.Integrable f MeasureTheory.volume)\n  (h : Applications.C10.represents s f MeasureTheory.volume g),\n  (Applications.C10.Inversion.pack f hf, Applications.C10.Inversion.pack g ⋯) ∈\n    Applications.C10.Inversion.weakGraph s n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.graphCongr",
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Inversion.packCoe",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.represents"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.half",
       "module": "Applications.C10Laplace",
       "kind": "definition",
@@ -11871,6 +12286,42 @@
         "Applications.C10.normalization",
         "NonlocalKernel.Fractional.kernel",
         "NonlocalKernel.Translation.slope"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.innerLimit",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 64,
+      "end": 77,
+      "signature": "∀ {n : ℕ} {φ : Applications.C10.Space n → Applications.C10.Space n},\n  ContDiff ℝ (↑⊤) φ →\n    (∀ (x : Applications.C10.Space n), ‖φ x‖ ≤ 1) →\n      ∀ {u : ℕ → ↥(Applications.C10.Inversion.VOne n (Applications.C10.Space n))}\n        {v : ↥(Applications.C10.Inversion.VOne n (Applications.C10.Space n))},\n        Filter.Tendsto u Filter.atTop (nhds v) →\n          Filter.Tendsto\n            (fun i => ∫ (x : Applications.C10.Space n), inner ℝ (φ x) (↑↑(u i) x))\n            Filter.atTop (nhds (∫ (x : Applications.C10.Space n), inner ℝ (φ x) (↑↑v x)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.distOne",
+        "Applications.C10.Inversion.innerTest",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.innerTest",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 57,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {φ : Applications.C10.Space n → Applications.C10.Space n},\n  ContDiff ℝ (↑⊤) φ →\n    (∀ (x : Applications.C10.Space n), ‖φ x‖ ≤ 1) →\n      ∀ {g : Applications.C10.Space n → Applications.C10.Space n},\n        MeasureTheory.Integrable g MeasureTheory.volume →\n          MeasureTheory.Integrable (fun x => inner ℝ (φ x) (g x)) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space"
       ]
     },
     {
@@ -12013,6 +12464,56 @@
         "NonlocalKernel.Fractional.weight",
         "NonlocalKernel.Translation.slope",
         "NonlocalKernel.Translation.slope_norm"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.jumpMeas",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 102,
+      "end": 105,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u : ↥(Applications.C10.Inversion.VOne n ℝ)),\n  Measurable (NonlocalKernel.Fractional.jump s ↑↑u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space",
+        "NonlocalKernel.Fractional.jump",
+        "NonlocalKernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.jumpWeak",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 88,
+      "end": 105,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {f : Applications.C10.Space n → ℝ},\n        MeasureTheory.Integrable f MeasureTheory.volume →\n          MeasureTheory.Integrable (NonlocalKernel.Fractional.jump s f)\n              (Applications.C10.Derivative.pairVolume n) →\n            Applications.C10.Derivative.WeakL1 s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.WeakL1",
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.finiteEnergy",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Inversion.packCoe",
+        "Applications.C10.Inversion.packProjection",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.represents",
+        "NonlocalKernel.Fractional.jump",
+        "NonlocalKernel.Fractional.weight"
       ]
     },
     {
@@ -12370,6 +12871,23 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.oneInt",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 39,
+      "end": 40,
+      "signature": "∀ {n : ℕ} {E : Type} [inst : NormedAddCommGroup E]\n  (x : ↥(Applications.C10.Inversion.VOne n E)),\n  MeasureTheory.Integrable (↑↑x) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.optimize",
       "module": "Applications.C10Translation",
       "kind": "theorem",
@@ -12500,6 +13018,88 @@
       "requires": [
         "Applications.C10.Inversion.toC",
         "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.pack",
+      "module": "Applications.C10WeakGraph",
+      "kind": "definition",
+      "start": 42,
+      "end": 43,
+      "signature": "{n : ℕ} →\n  {E : Type} →\n    [inst : NormedAddCommGroup E] →\n      (f : Applications.C10.Space n → E) →\n        MeasureTheory.Integrable f MeasureTheory.volume →\n          ↥(Applications.C10.Inversion.VOne n E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.packCoe",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 45,
+      "end": 46,
+      "signature": "∀ {n : ℕ} {E : Type} [inst : NormedAddCommGroup E] {f : Applications.C10.Space n → E}\n  (hf : MeasureTheory.Integrable f MeasureTheory.volume),\n  ↑↑(Applications.C10.Inversion.pack f hf) =ᵐ[MeasureTheory.volume] f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.packNorm",
+      "module": "Applications.C10WeakGraph",
+      "kind": "theorem",
+      "start": 48,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {E : Type} [inst : NormedAddCommGroup E] {f : Applications.C10.Space n → E}\n  (hf : MeasureTheory.Integrable f MeasureTheory.volume),\n  ‖Applications.C10.Inversion.pack f hf‖ = ∫ (x : Applications.C10.Space n), ‖f x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Inversion.packCoe",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.packProjection",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 49,
+      "end": 53,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : ↥(Applications.C10.Inversion.VOne n ℝ)},\n  0 < s →\n    s < 1 →\n      ∀ [NeZero n],\n        Applications.C10.Inversion.energy s f < ⊤ →\n          ∃ g, (f, g) ∈ Applications.C10.Inversion.weakGraph s n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.finiteEnergy",
+        "Applications.C10.Inversion.graphCongr",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Inversion.packCoe",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.weakGradientOfJumps",
+        "NonlocalKernel.Fractional.jump"
       ]
     },
     {
@@ -12730,6 +13330,66 @@
         "Applications.C10.Inversion.phaseIntegral",
         "Applications.C10.Inversion.plane",
         "Applications.C10.Inversion.scale",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.projectionBV",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 118,
+      "end": 149,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      (∀ x ∈ Applications.C10.Inversion.weakGraph s n,\n          Applications.C10.Inversion.energy s x.1 < ⊤) →\n        ∀ {f : Applications.C10.Space n → ℝ},\n          MeasureTheory.Integrable f MeasureTheory.volume →\n            BddAbove (Applications.C10.tests s f) → Applications.C10.Derivative.WeakL1 s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.Polar",
+        "Applications.C10.Derivative.WeakL1",
+        "Applications.C10.Derivative.compactBV",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.distOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.graphPack",
+        "Applications.C10.Inversion.massGradient",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.pack",
+        "Applications.C10.Inversion.packCoe",
+        "Applications.C10.Inversion.packNorm",
+        "Applications.C10.Inversion.projectionStable",
+        "Applications.C10.Inversion.smoothRep",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.grad",
+        "Applications.C10.represents",
+        "Applications.C10.tests"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.projectionStable",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 55,
+      "end": 84,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      (∀ x ∈ Applications.C10.Inversion.weakGraph s n,\n          Applications.C10.Inversion.energy s x.1 < ⊤) →\n        ∀ {u : ℕ → Applications.C10.Inversion.Bundle n},\n          (∀ (i : ℕ), u i ∈ Applications.C10.Inversion.weakGraph s n) →\n            ∀ {M : ℝ},\n              0 < M →\n                (∀ᶠ (i : ℕ) in Filter.atTop, ‖u i‖ ≤ M) →\n                  ∀ {v : ↥(Applications.C10.Inversion.VOne n ℝ)},\n                    Filter.Tendsto (fun i => (u i).1) Filter.atTop (nhds v) →\n                      ∃ g, (v, g) ∈ Applications.C10.Inversion.weakGraph s n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.boundedPatch",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.energyClosed",
+        "Applications.C10.Inversion.graphLinear",
+        "Applications.C10.Inversion.packProjection",
+        "Applications.C10.Inversion.weakGraph",
         "Applications.C10.Space"
       ]
     },
@@ -13051,6 +13711,30 @@
       ]
     },
     {
+      "name": "Applications.C10.Inversion.smoothRep",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 107,
+      "end": 116,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {u : Applications.C10.Space n → ℝ},\n        ContDiff ℝ (↑⊤) u →\n          HasCompactSupport u →\n            Applications.C10.represents s u MeasureTheory.volume\n              (Applications.C10.grad s u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.jumpBound",
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.grad",
+        "Applications.C10.normalization",
+        "Applications.C10.represents",
+        "Applications.C10.seminorm",
+        "Applications.C10.tests",
+        "Applications.C10.variationOfJumps"
+      ]
+    },
+    {
       "name": "Applications.C10.Inversion.smoothTranslation",
       "module": "Applications.C10Translation",
       "kind": "theorem",
@@ -13128,6 +13812,39 @@
         "NonlocalKernel.Increment.diff_bound",
         "NonlocalKernel.Increment.integrable_diff"
       ]
+    },
+    {
+      "name": "Applications.C10.Inversion.strictJumps",
+      "module": "Applications.C10StrictJumps",
+      "kind": "theorem",
+      "start": 152,
+      "end": 164,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      {f |\n          MeasureTheory.Integrable f MeasureTheory.volume ∧\n            MeasureTheory.Integrable (NonlocalKernel.Fractional.jump s f)\n              (Applications.C10.Derivative.pairVolume n)} ⊂\n        {f | Applications.C10.Derivative.WeakL1 s f}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Derivative.WeakL1",
+        "Applications.C10.Derivative.pairVolume",
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Inversion.energy",
+        "Applications.C10.Inversion.finiteEnergy",
+        "Applications.C10.Inversion.jumpWeak",
+        "Applications.C10.Inversion.oneInt",
+        "Applications.C10.Inversion.projectionBV",
+        "Applications.C10.Inversion.weakGraph",
+        "Applications.C10.Inversion.witness",
+        "Applications.C10.Inversion.witnessBV",
+        "Applications.C10.Inversion.witnessSingular",
+        "Applications.C10.Space",
+        "Applications.C10.represents",
+        "Applications.C10.tests",
+        "NonlocalKernel.Fractional.jump"
+      ],
+      "claim": "C10-t3-31@1"
     },
     {
       "name": "Applications.C10.Inversion.strictSobolev",
@@ -13360,6 +14077,25 @@
         "Applications.C10.recoveryKernel",
         "NonlocalKernel.Fractional.majorant",
         "NonlocalKernel.Fractional.majorant_integrable"
+      ]
+    },
+    {
+      "name": "Applications.C10.Inversion.weakGraph",
+      "module": "Applications.C10WeakGraph",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "ℝ → (n : ℕ) → Set (Applications.C10.Inversion.Bundle n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.Bundle",
+        "Applications.C10.Inversion.VOne",
+        "Applications.C10.Space",
+        "Applications.C10.represents"
       ]
     },
     {
@@ -38439,6 +39175,128 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.Gradient",
+      "module": "Applications.N3EnergyDistribution",
+      "kind": "definition",
+      "start": 35,
+      "end": 38,
+      "signature": "(ℝ → ℝ) → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Probe"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.Gradient.sobolev",
+      "module": "Applications.N3EnergyDistribution",
+      "kind": "theorem",
+      "start": 65,
+      "end": 87,
+      "signature": "∀ {u d : ℝ → ℝ},\n  Applications.N3.Energy.Gradient u d →\n    MeasureTheory.MemLp u 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n      NonlocalKernel.Neumann.Sobolev u d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.Probe",
+        "Applications.N3.Energy.WeakDerivative",
+        "Applications.N3.Energy.WeakDerivative.sobolev",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.cut_ae",
+        "Applications.N3.Energy.cut_zero",
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.extend_ae",
+        "Applications.N3.Energy.extend_on",
+        "Applications.N3.Energy.primitive_congr",
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.primitive"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.LocalEquation",
+      "module": "Applications.N3EnergyLocal",
+      "kind": "definition",
+      "start": 34,
+      "end": 39,
+      "signature": "↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))) →\n  ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.LocalEquation.traces",
+      "module": "Applications.N3EnergyTrace",
+      "kind": "theorem",
+      "start": 57,
+      "end": 83,
+      "signature": "∀ {f u : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  Applications.N3.Energy.LocalEquation f u →\n    ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 →\n      ∃ U D,\n        ↑↑u =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)] U ∧\n          (∀ (x : ℝ), HasDerivAt U (D x) x) ∧\n            Continuous D ∧\n              Applications.N3.Energy.Gradient (↑↑u) D ∧\n                (Applications.N3.Energy.Gradient D fun x => -↑↑f x) ∧ D 0 = 0 ∧ D 1 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.extend_on",
+        "Applications.N3.Energy.gradient_of_primitive",
+        "Applications.N3.Energy.local_iff",
+        "Applications.N3.Energy.sobolev_change",
+        "Applications.N3.Energy.trace_left",
+        "Applications.N3.Energy.trace_right",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.BondScale.Square.coe_asLp",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.LocalSolution.unique",
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.center",
+        "NonlocalKernel.Neumann.centered_primitive",
+        "NonlocalKernel.Neumann.continuous_sq",
+        "NonlocalKernel.Neumann.flux",
+        "NonlocalKernel.Neumann.localInverse",
+        "NonlocalKernel.Neumann.local_solution",
+        "NonlocalKernel.Neumann.primitive",
+        "NonlocalKernel.Neumann.primitive_cont",
+        "NonlocalKernel.Neumann.primitive_eq"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.LocalEquation.unique",
+      "module": "Applications.N3EnergyLocal",
+      "kind": "theorem",
+      "start": 64,
+      "end": 66,
+      "signature": "∀ {u f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  Applications.N3.Energy.LocalEquation f u →\n    ∀ {w : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n      Applications.N3.Energy.LocalEquation f w → u = w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.extend_isometry",
+        "Applications.N3.Energy.local_iff",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.LocalSolution.unique"
+      ]
+    },
+    {
       "name": "Applications.N3.Energy.LocalMember",
       "module": "Applications.N3EnergyCompact",
       "kind": "definition",
@@ -38965,6 +39823,61 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.corrected",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "definition",
+      "start": 61,
+      "end": 64,
+      "signature": "(ℝ → ℝ) →\n  ℝ →\n    ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))) →\n      ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.ReflectedLoad.corrected"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.corrected_ae",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "theorem",
+      "start": 66,
+      "end": 70,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      ∀ (f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))),\n        ↑↑(Applications.N3.Energy.corrected k δ\n                f) =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)]\n          NonlocalKernel.ReflectedLoad.corrected k δ ↑↑f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.corrected",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.mem"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.corrected_zero",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "theorem",
+      "start": 72,
+      "end": 75,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ}\n  {f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 →\n        ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑(Applications.N3.Energy.corrected k δ f) x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.corrected",
+        "Applications.N3.Energy.corrected_ae",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.ReflectedLoad.corrected",
+        "NonlocalKernel.ReflectedLoad.preserves"
+      ]
+    },
+    {
       "name": "Applications.N3.Energy.cut",
       "module": "Applications.N3EnergyInterval",
       "kind": "definition",
@@ -39172,6 +40085,35 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.equation_iff",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "theorem",
+      "start": 42,
+      "end": 54,
+      "signature": "∀ {δ : ℝ} {k F : ℝ → ℝ}\n  {f u : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      ↑↑f =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)] F →\n        (Applications.N3.Energy.Equation k δ f u ↔\n          NonlocalKernel.Neumann.Solution k δ F (Applications.N3.Energy.cut u))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Equation",
+        "Applications.N3.Energy.Member",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.cut_ae",
+        "Applications.N3.Energy.form_ae",
+        "Applications.N3.Energy.member_restrict",
+        "Applications.N3.Energy.onBar",
+        "Applications.N3.Energy.trial_cut",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.BondScale.bilinear",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.Neumann.Solution",
+        "NonlocalKernel.Neumann.Trial"
+      ]
+    },
+    {
       "name": "Applications.N3.Energy.existence_equiv",
       "module": "Applications.N3EnergyHilbert",
       "kind": "theorem",
@@ -39339,6 +40281,36 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.fixed_limit",
+      "module": "Applications.N3EnergyLimit",
+      "kind": "theorem",
+      "start": 44,
+      "end": 55,
+      "signature": "∀ {k : ℝ → ℝ}\n  {f u : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))}\n  {U : ℝ → ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 →\n        Applications.N3.Energy.LocalEquation f u →\n          (∀ᶠ (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n              Applications.N3.Energy.Equation k δ f (U δ)) →\n            Filter.Tendsto (fun δ => ‖U δ - u‖) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Equation",
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.equation_iff",
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.local_iff",
+        "Applications.N3.Energy.norm_limit",
+        "Applications.N3.fixedLoadLimit",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.Solution",
+        "NonlocalKernel.Neumann.Trial"
+      ],
+      "claim": "N3-t3-5@1"
+    },
+    {
       "name": "Applications.N3.Energy.form_ae",
       "module": "Applications.N3EnergyInterval",
       "kind": "theorem",
@@ -39437,6 +40409,49 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.gradient_iff",
+      "module": "Applications.N3EnergyDistribution",
+      "kind": "theorem",
+      "start": 89,
+      "end": 90,
+      "signature": "∀ {u d : ℝ → ℝ},\n  MeasureTheory.MemLp u 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) →\n    (Applications.N3.Energy.Gradient u d ↔ NonlocalKernel.Neumann.Sobolev u d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.Gradient.sobolev",
+        "Applications.N3.Energy.gradient_of_primitive",
+        "NonlocalKernel.Neumann.Sobolev"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.gradient_of_primitive",
+      "module": "Applications.N3EnergyDistribution",
+      "kind": "theorem",
+      "start": 40,
+      "end": 59,
+      "signature": "∀ {u d : ℝ → ℝ}, NonlocalKernel.Neumann.Sobolev u d → Applications.N3.Energy.Gradient u d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.Probe",
+        "Applications.N3.Energy.Probe.zero",
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.continuous_sq",
+        "NonlocalKernel.Neumann.flux",
+        "NonlocalKernel.Neumann.integral_against",
+        "NonlocalKernel.Neumann.primitive",
+        "NonlocalKernel.Neumann.primitive_eq"
+      ]
+    },
+    {
       "name": "Applications.N3.Energy.graphSpace",
       "module": "Applications.N3EnergyHilbert",
       "kind": "definition",
@@ -39530,6 +40545,115 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.local_iff",
+      "module": "Applications.N3EnergyLocal",
+      "kind": "theorem",
+      "start": 52,
+      "end": 62,
+      "signature": "∀ {u f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  Applications.N3.Energy.LocalEquation f u ↔\n    NonlocalKernel.Neumann.LocalSolution (↑↑f) (Applications.N3.Energy.cut u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.Gradient.sobolev",
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.cut_ae",
+        "Applications.N3.Energy.cut_square",
+        "Applications.N3.Energy.cut_zero",
+        "Applications.N3.Energy.gradient_of_primitive",
+        "Applications.N3.Energy.sobolev_change",
+        "Applications.N3.Energy.sobolev_mem",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.Sobolev"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.local_unique",
+      "module": "Applications.N3EnergyTrace",
+      "kind": "theorem",
+      "start": 33,
+      "end": 44,
+      "signature": "∀ (f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))),\n  ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 → ∃! u, Applications.N3.Energy.LocalEquation f u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Gradient",
+        "Applications.N3.Energy.Gradient.sobolev",
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.LocalEquation.unique",
+        "Applications.N3.Energy.gradient_of_primitive",
+        "Applications.N3.Energy.onBar",
+        "Applications.N3.Energy.onBar_ae",
+        "Applications.N3.Energy.sobolev_change",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.BondScale.Square.coe_asLp",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.localInverse",
+        "NonlocalKernel.Neumann.local_solution"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.member_restrict",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "theorem",
+      "start": 34,
+      "end": 40,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      ∀ {v : ℝ → ℝ} (t : NonlocalKernel.Neumann.Trial k δ v),\n        Applications.N3.Energy.Member k δ (Applications.N3.Energy.onBar ⋯.asLp) ∧\n          ↑↑(Applications.N3.Energy.onBar\n                  ⋯.asLp) =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)]\n            v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.FiniteBonds",
+        "Applications.N3.Energy.Member",
+        "Applications.N3.Energy.bonds_congr",
+        "Applications.N3.Energy.finite_iff_bonds",
+        "Applications.N3.Energy.onBar",
+        "Applications.N3.Energy.onBar_ae",
+        "NonlocalKernel.BondScale.FiniteEnergy",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.BondScale.Square.coe_asLp",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.Neumann.Trial"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.nonlocal_unique",
+      "module": "Applications.N3EnergyTransfer",
+      "kind": "theorem",
+      "start": 56,
+      "end": 59,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      0 < δ →\n        ∀ (f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))),\n          ∃! u, Applications.N3.Energy.Equation k δ f u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.AvoidsConstants",
+        "Applications.N3.Energy.Equation",
+        "Applications.N3.Energy.FiniteBonds",
+        "Applications.N3.Energy.Realizes",
+        "Applications.N3.Energy.gradSpace",
+        "Applications.N3.Energy.well_posed",
+        "NonlocalKernel.BondScale.bilinear",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.Variational.pivotLoad"
+      ]
+    },
+    {
       "name": "Applications.N3.Energy.norm_identity",
       "module": "Applications.N3EnergyCompact",
       "kind": "theorem",
@@ -39542,6 +40666,25 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "Applications.N3.Energy.norm_limit",
+      "module": "Applications.N3EnergyLimit",
+      "kind": "theorem",
+      "start": 36,
+      "end": 41,
+      "signature": "∀ {u : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))}\n  {U : ℝ → ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  Filter.Tendsto (fun δ => Applications.N3.Energy.extend (U δ)) (nhdsWithin 0 (Set.Ioi 0))\n      (nhds (Applications.N3.Energy.extend u)) →\n    Filter.Tendsto (fun δ => ‖U δ - u‖) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.onBar",
+        "Applications.N3.Energy.onBar_extend",
+        "Applications.N3.Energy.onBar_lipschitz"
+      ]
     },
     {
       "name": "Applications.N3.Energy.onBar",
@@ -39679,6 +40822,55 @@
       ]
     },
     {
+      "name": "Applications.N3.Energy.primitive_congr",
+      "module": "Applications.N3EnergyDistribution",
+      "kind": "theorem",
+      "start": 61,
+      "end": 63,
+      "signature": "∀ {d g : ℝ → ℝ},\n  g =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)] d →\n    ∀ (x : ℝ), NonlocalKernel.Neumann.primitive g x = NonlocalKernel.Neumann.primitive d x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Neumann.primitive"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.reflected_limit",
+      "module": "Applications.N3EnergyLimit",
+      "kind": "theorem",
+      "start": 58,
+      "end": 69,
+      "signature": "∀ {k : ℝ → ℝ}\n  {f u : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))}\n  {U : ℝ → ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 →\n        Applications.N3.Energy.LocalEquation f u →\n          (∀ᶠ (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n              Applications.N3.Energy.Equation k δ (Applications.N3.Energy.corrected k δ f)\n                (U δ)) →\n            Filter.Tendsto (fun δ => ‖U δ - u‖) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Energy.Equation",
+        "Applications.N3.Energy.LocalEquation",
+        "Applications.N3.Energy.corrected",
+        "Applications.N3.Energy.corrected_ae",
+        "Applications.N3.Energy.cut",
+        "Applications.N3.Energy.equation_iff",
+        "Applications.N3.Energy.extend",
+        "Applications.N3.Energy.local_iff",
+        "Applications.N3.Energy.norm_limit",
+        "Applications.N3.reflectedHorizonLimit",
+        "NonlocalKernel.BondScale.Square",
+        "NonlocalKernel.BondScale.Square.asLp",
+        "NonlocalKernel.Isotropic.Profile",
+        "NonlocalKernel.Neumann.LocalSolution",
+        "NonlocalKernel.Neumann.Solution",
+        "NonlocalKernel.Neumann.Trial",
+        "NonlocalKernel.ReflectedLoad.corrected"
+      ],
+      "claim": "N3-c3-6@1"
+    },
+    {
       "name": "Applications.N3.Energy.relative_compactness",
       "module": "Applications.N3EnergyCompact",
       "kind": "theorem",
@@ -39728,6 +40920,42 @@
         "Applications.N3.Energy.onBar",
         "Applications.N3.Energy.onBar_ae",
         "Applications.N3.Energy.onBar_lipschitz"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.sobolev_change",
+      "module": "Applications.N3EnergyLocal",
+      "kind": "theorem",
+      "start": 47,
+      "end": 50,
+      "signature": "∀ {v d w : ℝ → ℝ},\n  NonlocalKernel.Neumann.Sobolev v d →\n    v =ᵐ[MeasureTheory.volume.restrict (Set.Ioo 0 1)] w →\n      NonlocalKernel.Neumann.Sobolev w d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.primitive"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.sobolev_mem",
+      "module": "Applications.N3EnergyLocal",
+      "kind": "theorem",
+      "start": 41,
+      "end": 45,
+      "signature": "∀ {v d : ℝ → ℝ},\n  NonlocalKernel.Neumann.Sobolev v d →\n    MeasureTheory.MemLp v 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Neumann.Sobolev",
+        "NonlocalKernel.Neumann.continuous_sq",
+        "NonlocalKernel.Neumann.primitive",
+        "NonlocalKernel.Neumann.primitive_cont"
       ]
     },
     {
@@ -39835,6 +41063,40 @@
         "NonlocalKernel.Isotropic.Profile",
         "NonlocalKernel.Neumann.Trial",
         "NonlocalKernel.Neumann.trial_iff"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.trace_left",
+      "module": "Applications.N3EnergyTrace",
+      "kind": "theorem",
+      "start": 46,
+      "end": 51,
+      "signature": "∀ (f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))),\n  NonlocalKernel.Neumann.flux (↑↑f) 0 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Neumann.flux",
+        "NonlocalKernel.Neumann.primitive"
+      ]
+    },
+    {
+      "name": "Applications.N3.Energy.trace_right",
+      "module": "Applications.N3EnergyTrace",
+      "kind": "theorem",
+      "start": 53,
+      "end": 55,
+      "signature": "∀ {f : ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)))},\n  ∫ (x : ℝ) in Set.Ioo 0 1, ↑↑f x = 0 → NonlocalKernel.Neumann.flux (↑↑f) 1 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Neumann.flux",
+        "NonlocalKernel.Neumann.primitive"
       ]
     },
     {
@@ -40270,6 +41532,83 @@
       ]
     },
     {
+      "name": "Applications.N3.Mixed.FluxData",
+      "module": "Applications.N3EnergyInhomogeneous",
+      "kind": "inductive",
+      "start": 32,
+      "end": 40,
+      "signature": "ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N3.Mixed.FluxData.shift",
+      "module": "Applications.N3EnergyInhomogeneous",
+      "kind": "theorem",
+      "start": 42,
+      "end": 48,
+      "signature": "∀ {A a : ℝ} {u du f g : ℝ → ℝ},\n  Applications.N3.Mixed.FluxData A a u du f g →\n    NonlocalKernel.HalfRow.ClassicalData A (Applications.N3.Mixed.removeSlope a u)\n      (fun x => du x - a) f g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.FluxData",
+        "Applications.N3.Mixed.removeSlope",
+        "NonlocalKernel.HalfRow.ClassicalData"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.FluxEquation",
+      "module": "Applications.N3EnergyFlux",
+      "kind": "inductive",
+      "start": 35,
+      "end": 40,
+      "signature": "ℝ → (ℝ → NNReal) → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.action",
+        "Applications.N3.Mixed.flux",
+        "NonlocalKernel.HalfRow.reflected",
+        "NonlocalKernel.HalfRow.spatial"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.FluxEquation.shift",
+      "module": "Applications.N3EnergyFlux",
+      "kind": "theorem",
+      "start": 86,
+      "end": 96,
+      "signature": "∀ {δ a : ℝ} {v f : ℝ → ℝ} {k : ℝ → NNReal},\n  Applications.N3.Mixed.FluxEquation δ k a v f →\n    NonlocalKernel.HalfRow.Radial k δ →\n      Applications.N3.Mixed.MomentOne k →\n        0 < δ →\n          NonlocalKernel.HalfRow.MixedEquation δ k (Applications.N3.Mixed.removeSlope a v)\n            f (Set.Ioo 0 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.FluxEquation",
+        "Applications.N3.Mixed.MomentOne",
+        "Applications.N3.Mixed.action",
+        "Applications.N3.Mixed.affine_response",
+        "Applications.N3.Mixed.combine_row",
+        "Applications.N3.Mixed.flux",
+        "Applications.N3.Mixed.removeSlope",
+        "NonlocalKernel.HalfRow.MixedEquation",
+        "NonlocalKernel.HalfRow.Radial",
+        "NonlocalKernel.HalfRow.reflected",
+        "NonlocalKernel.HalfRow.spatial"
+      ]
+    },
+    {
       "name": "Applications.N3.Mixed.Internal",
       "module": "Applications.N3EnergyRunning",
       "kind": "definition",
@@ -40331,6 +41670,27 @@
         "propext"
       ],
       "requires": [
+        "NonlocalKernel.HalfRow.spatial"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.affine_response",
+      "module": "Applications.N3EnergyFlux",
+      "kind": "theorem",
+      "start": 42,
+      "end": 84,
+      "signature": "∀ {δ x : ℝ} {k : ℝ → NNReal},\n  NonlocalKernel.HalfRow.Radial k δ →\n    Applications.N3.Mixed.MomentOne k →\n      0 < δ →\n        x ∈ Set.Ioo 0 1 →\n          ∀ (a : ℝ),\n            MeasureTheory.IntegrableOn (fun y => ↑(k |y - x|) * (y - x)) (Set.Icc (-δ) 0)\n                MeasureTheory.volume ∧\n              MeasureTheory.Integrable\n                  (NonlocalKernel.HalfRow.spatial δ k (fun t => a * t) x)\n                  MeasureTheory.volume ∧\n                Applications.N3.Mixed.action δ k (fun t => a * t) x =\n                  Applications.N3.Mixed.flux δ k a x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.MomentOne",
+        "Applications.N3.Mixed.action",
+        "Applications.N3.Mixed.flux",
+        "NonlocalKernel.HalfRow.Radial",
+        "NonlocalKernel.HalfRow.halves",
         "NonlocalKernel.HalfRow.spatial"
       ]
     },
@@ -40919,6 +42279,22 @@
       ]
     },
     {
+      "name": "Applications.N3.Mixed.first_even",
+      "module": "Applications.N3EnergyScale",
+      "kind": "theorem",
+      "start": 76,
+      "end": 95,
+      "signature": "∀ {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    MeasureTheory.IntegrableOn (fun s => k s * s) (Set.Icc 0 1) MeasureTheory.volume →\n      MeasureTheory.Integrable (fun s => k |s| * |s|) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.Isotropic.Profile"
+      ]
+    },
+    {
       "name": "Applications.N3.Mixed.flat_of_infinite",
       "module": "Applications.N3EnergyFlat",
       "kind": "theorem",
@@ -40986,6 +42362,44 @@
       "requires": []
     },
     {
+      "name": "Applications.N3.Mixed.flux",
+      "module": "Applications.N3EnergyFlux",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "ℝ → (ℝ → NNReal) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N3.Mixed.flux_convergence",
+      "module": "Applications.N3EnergyInhomogeneous",
+      "kind": "theorem",
+      "start": 50,
+      "end": 78,
+      "signature": "∀ {δ A a : ℝ} {v u du f g : ℝ → ℝ} {k : ℝ → NNReal},\n  0 ≤ A →\n    Applications.N3.Mixed.FluxData A a u du f g →\n      (∀ y ∈ Set.Icc 1 2, u y = 0) →\n        δ ∈ Set.Ioc 0 1 →\n          NonlocalKernel.HalfRow.Radial k δ →\n            AntitoneOn k (Set.Ioi 0) →\n              Applications.N3.Mixed.MomentOne k →\n                Applications.N3.Mixed.FluxEquation δ k a v f →\n                  ContinuousOn v (Set.Ioo 0 1) →\n                    (∃ B, ∀ x ∈ Set.Ioo 0 1, |v x| ≤ B) →\n                      (∀ y ∈ Set.Icc 1 (1 + δ), v y = 0) →\n                        sSup ((fun x => |v x - u x|) '' Set.Ioo 0 1) ≤\n                          8 * (12 * A + 1) * δ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.FluxData",
+        "Applications.N3.Mixed.FluxData.shift",
+        "Applications.N3.Mixed.FluxEquation",
+        "Applications.N3.Mixed.FluxEquation.shift",
+        "Applications.N3.Mixed.MomentOne",
+        "Applications.N3.Mixed.interior_sub",
+        "Applications.N3.Mixed.mixed_first",
+        "Applications.N3.Mixed.removeSlope",
+        "NonlocalKernel.HalfRow.Radial"
+      ]
+    },
+    {
       "name": "Applications.N3.Mixed.insideRow",
       "module": "Applications.N3EnergyRunning",
       "kind": "definition",
@@ -41030,6 +42444,99 @@
         "Applications.N3.Mixed.action",
         "Applications.N3.Mixed.insideRow",
         "NonlocalKernel.HalfRow.spatial"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.kernel",
+      "module": "Applications.N3EnergyScale",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → NNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.BondScale.scaled"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.kernel_antitone",
+      "module": "Applications.N3EnergyScale",
+      "kind": "theorem",
+      "start": 42,
+      "end": 53,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      AntitoneOn k (Set.Ioc 0 1) →\n        AntitoneOn (Applications.N3.Mixed.kernel k δ) (Set.Ioi 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.kernel",
+        "Applications.N3.Mixed.kernel_eq",
+        "NonlocalKernel.Isotropic.Profile"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.kernel_eq",
+      "module": "Applications.N3EnergyScale",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ {δ s : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ → 0 ≤ s → ↑(Applications.N3.Mixed.kernel k δ s) = k (s / δ) / δ ^ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.kernel",
+        "NonlocalKernel.BondScale.scaled",
+        "NonlocalKernel.Isotropic.Profile"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.kernel_moment",
+      "module": "Applications.N3EnergyScale",
+      "kind": "theorem",
+      "start": 97,
+      "end": 108,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ →\n      MeasureTheory.IntegrableOn (fun s => k s * s) (Set.Icc 0 1) MeasureTheory.volume →\n        Applications.N3.Mixed.MomentOne (Applications.N3.Mixed.kernel k δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.MomentOne",
+        "Applications.N3.Mixed.first_even",
+        "Applications.N3.Mixed.kernel",
+        "Applications.N3.Mixed.kernel_eq",
+        "NonlocalKernel.Isotropic.Profile"
+      ]
+    },
+    {
+      "name": "Applications.N3.Mixed.kernel_radial",
+      "module": "Applications.N3EnergyScale",
+      "kind": "theorem",
+      "start": 55,
+      "end": 74,
+      "signature": "∀ {δ : ℝ} {k : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    0 < δ → NonlocalKernel.HalfRow.Radial (Applications.N3.Mixed.kernel k δ) δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.kernel",
+        "Applications.N3.Mixed.kernel_eq",
+        "NonlocalKernel.BondScale.scaled",
+        "NonlocalKernel.HalfRow.Radial",
+        "NonlocalKernel.HalfRow.moment",
+        "NonlocalKernel.Isotropic.Profile"
       ]
     },
     {
@@ -41234,6 +42741,68 @@
         "NonlocalKernel.HalfRow.jump",
         "NonlocalKernel.HalfRow.spatial"
       ]
+    },
+    {
+      "name": "Applications.N3.Mixed.profile_flux",
+      "module": "Applications.N3EnergyProfile",
+      "kind": "theorem",
+      "start": 51,
+      "end": 66,
+      "signature": "∀ {A a : ℝ} {k u du f g : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      MeasureTheory.IntegrableOn (fun s => k s * s) (Set.Icc 0 1) MeasureTheory.volume →\n        0 ≤ A →\n          Applications.N3.Mixed.FluxData A a u du f g →\n            (∀ y ∈ Set.Icc 1 2, u y = 0) →\n              ∃ C,\n                0 < C ∧\n                  ∀ δ ∈ Set.Ioc 0 1,\n                    ∀ (v : ℝ → ℝ),\n                      Applications.N3.Mixed.FluxEquation δ\n                          (Applications.N3.Mixed.kernel k δ) a v f →\n                        ContinuousOn v (Set.Ioo 0 1) →\n                          (∃ B, ∀ x ∈ Set.Ioo 0 1, |v x| ≤ B) →\n                            (∀ y ∈ Set.Icc 1 (1 + δ), v y = 0) →\n                              sSup ((fun x => |v x - u x|) '' Set.Ioo 0 1) ≤ C * δ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.FluxData",
+        "Applications.N3.Mixed.FluxEquation",
+        "Applications.N3.Mixed.flux_convergence",
+        "Applications.N3.Mixed.kernel",
+        "Applications.N3.Mixed.kernel_antitone",
+        "Applications.N3.Mixed.kernel_moment",
+        "Applications.N3.Mixed.kernel_radial",
+        "NonlocalKernel.Isotropic.Profile"
+      ],
+      "claim": "N3-t3-11@1"
+    },
+    {
+      "name": "Applications.N3.Mixed.profile_mixed",
+      "module": "Applications.N3EnergyProfile",
+      "kind": "theorem",
+      "start": 34,
+      "end": 48,
+      "signature": "∀ {A : ℝ} {k u du f g : ℝ → ℝ},\n  NonlocalKernel.Isotropic.Profile ℝ k →\n    AntitoneOn k (Set.Ioc 0 1) →\n      0 ≤ A →\n        NonlocalKernel.HalfRow.ClassicalData A u du f g →\n          (∀ y ∈ Set.Icc 1 2, u y = 0) →\n            ∃ d C,\n              0 < d ∧\n                0 < C ∧\n                  ∀ δ ∈ Set.Ioo 0 d,\n                    ∀ (v : ℝ → ℝ),\n                      NonlocalKernel.HalfRow.MixedEquation δ\n                          (Applications.N3.Mixed.kernel k δ) v f (Set.Ioo 0 1) →\n                        ContinuousOn v (Set.Ioo 0 1) →\n                          (∃ B, ∀ x ∈ Set.Ioo 0 1, |v x| ≤ B) →\n                            (∀ y ∈ Set.Icc 1 (1 + δ), v y = 0) →\n                              sSup ((fun x => |v x - u x|) '' Set.Ioo 0 1) ≤ C * δ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N3.Mixed.kernel",
+        "Applications.N3.Mixed.kernel_antitone",
+        "Applications.N3.Mixed.kernel_radial",
+        "Applications.N3.Mixed.mixed_convergence",
+        "NonlocalKernel.HalfRow.ClassicalData",
+        "NonlocalKernel.HalfRow.MixedEquation",
+        "NonlocalKernel.HalfRow.Radial",
+        "NonlocalKernel.Isotropic.Profile"
+      ],
+      "claim": "N3-t3-10@1"
+    },
+    {
+      "name": "Applications.N3.Mixed.removeSlope",
+      "module": "Applications.N3EnergyFlux",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℝ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "Applications.N3.Mixed.residual_bound",
@@ -44241,6 +45810,2190 @@
         "NonlocalKernel.Variational.cea"
       ],
       "claim": "N7-result-1@1"
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Block",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 91,
+      "end": 94,
+      "signature": "ℝ →\n  ℝ →\n    ℝ →\n      Applications.N9.FixedHorizon.Freq →\n        Applications.N9.FixedHorizon.Triple →\n          Applications.N9.FixedHorizon.Triple → ℂ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Block.pressure_eq",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 125,
+      "end": 140,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq} {ν l b : ℝ}\n  {F u : Applications.N9.FixedHorizon.Triple} {p : ℂ},\n  Applications.N9.FixedHorizon.Block ν l b k F u p →\n    k ≠ 0 → 0 < b → Applications.N9.FixedHorizon.dot k F = Complex.I * ↑b * p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_complex",
+        "Applications.N9.FixedHorizon.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Diffusion",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "inductive",
+      "start": 31,
+      "end": 37,
+      "signature": "(ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Diffusion.integrable",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 41,
+      "end": 43,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    MeasureTheory.Integrable (fun r => r ^ 2 * q r) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Diffusion.measurable",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 45,
+      "end": 53,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ → AEMeasurable q MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Diffusion.integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Freq",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "Type",
+      "axioms": [],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Gradient",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "inductive",
+      "start": 34,
+      "end": 43,
+      "signature": "(ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Gradient.measurable",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 51,
+      "end": 58,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ}, Applications.N9.FixedHorizon.Gradient g β → Measurable g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Profiles",
+      "module": "Applications.N9Projection",
+      "kind": "inductive",
+      "start": 35,
+      "end": 45,
+      "signature": "(ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Profiles.diffusion",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 65,
+      "end": 88,
+      "signature": "∀ {δ β : ℝ} {ω w : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Profiles ω w β →\n    0 < δ →\n      Applications.N9.FixedHorizon.Diffusion\n        (Applications.N9.FixedHorizon.scaledDiffusion δ ω) δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Profiles",
+        "Applications.N9.FixedHorizon.rescaled_integral",
+        "Applications.N9.FixedHorizon.scale_mem",
+        "Applications.N9.FixedHorizon.scaledDiffusion"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Profiles.gradient",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 90,
+      "end": 147,
+      "signature": "∀ {δ β : ℝ} {ω w : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Profiles ω w β →\n    0 < δ →\n      Applications.N9.FixedHorizon.Gradient\n        (Applications.N9.FixedHorizon.scaledGradient δ w) β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Profiles",
+        "Applications.N9.FixedHorizon.rescaled_integral",
+        "Applications.N9.FixedHorizon.scale_mem",
+        "Applications.N9.FixedHorizon.scaledGradient"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Signal",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 38,
+      "end": 38,
+      "signature": "AddSubgroup (Applications.N9.FixedHorizon.Torus →ₘ[MeasureTheory.volume] ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Torus"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.SobolevLoad",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 126,
+      "end": 129,
+      "signature": "ℝ → Applications.N9.FixedHorizon.VectorSignal → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Solves",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 149,
+      "end": 154,
+      "signature": "ℝ →\n  (ℝ → ℝ) →\n    (ℝ → ℝ) →\n      Applications.N9.FixedHorizon.VectorSignal →\n        Applications.N9.FixedHorizon.VectorSignal →\n          ↥Applications.N9.FixedHorizon.Signal → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Torus",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.Triple",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.VectorSignal",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 122,
+      "end": 122,
+      "signature": "Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.angle_nonneg",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 229,
+      "end": 231,
+      "signature": "∀ {φ : ℝ}, φ ∈ Applications.N9.FixedHorizon.angles → 0 ≤ Real.cos φ ∧ 0 ≤ Real.sin φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.angles",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 213,
+      "end": 213,
+      "signature": "Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.average",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "definition",
+      "start": 57,
+      "end": 57,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.diffusionIntegrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.average_large",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 84,
+      "end": 100,
+      "signature": "∀ {t : ℝ}, 2 ≤ t → 1 / 2 ≤ Applications.N9.FixedHorizon.average t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.diffusionIntegrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.average_lower",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 102,
+      "end": 119,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∃ K,\n      0 < K ∧\n        ∀ (A : ℝ),\n          1 ≤ A →\n            ∀ r ∈ Set.Ioc 0 δ, K * r ^ 2 ≤ Applications.N9.FixedHorizon.average (A * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.average_large",
+        "Applications.N9.FixedHorizon.average_small"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.average_nonneg",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 59,
+      "end": 61,
+      "signature": "∀ (t : ℝ), 0 ≤ Applications.N9.FixedHorizon.average t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angle_nonneg",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.diffusionIntegrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.average_small",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 63,
+      "end": 82,
+      "signature": "∀ {t : ℝ},\n  0 ≤ t →\n    t ≤ 2 →\n      Real.pi / 6 * (1 / 2 * (2 / Real.pi ^ 2 * (1 / 2) ^ 2)) * t ^ 2 ≤\n        Applications.N9.FixedHorizon.average t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angle_nonneg",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.diffusionIntegrand",
+        "Applications.N9.FixedHorizon.sector",
+        "Applications.N9.FixedHorizon.sector_integral",
+        "Applications.N9.FixedHorizon.sector_lower"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.block_solution",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 109,
+      "end": 123,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq} {ν l b : ℝ},\n  k ≠ 0 →\n    0 < ν →\n      0 < l →\n        0 < b →\n          ∀ (F : Applications.N9.FixedHorizon.Triple),\n            Applications.N9.FixedHorizon.Block ν l b k F\n              (Applications.N9.FixedHorizon.speed ν l k F)\n              (Applications.N9.FixedHorizon.pressure b k F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.speed",
+        "Applications.N9.FixedHorizon.speed_divergence"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.block_unique",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 142,
+      "end": 152,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq} {ν l b : ℝ}\n  {F u v : Applications.N9.FixedHorizon.Triple} {p q : ℂ},\n  k ≠ 0 →\n    0 < ν →\n      0 < l →\n        0 < b →\n          Applications.N9.FixedHorizon.Block ν l b k F u p →\n            Applications.N9.FixedHorizon.Block ν l b k F v q → u = v ∧ p = q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Block.pressure_eq",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 40,
+      "end": 41,
+      "signature": "↥Applications.N9.FixedHorizon.Signal → Applications.N9.FixedHorizon.Freq → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff_ext",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 53,
+      "end": 57,
+      "signature": "∀ {f g : ↥Applications.N9.FixedHorizon.Signal},\n  (∀ (k : Applications.N9.FixedHorizon.Freq),\n      Applications.N9.FixedHorizon.coeff f k = Applications.N9.FixedHorizon.coeff g k) →\n    f = g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_repr"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff_inner",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 46,
+      "end": 48,
+      "signature": "∀ (f : ↥Applications.N9.FixedHorizon.Signal) (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.coeff f k = inner ℂ (UnitAddTorus.mFourierLp 2 k) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_repr"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff_mean",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 50,
+      "end": 51,
+      "signature": "∀ (f : ↥Applications.N9.FixedHorizon.Signal),\n  Applications.N9.FixedHorizon.coeff f 0 =\n    ∫ (t : Applications.N9.FixedHorizon.Torus), ↑↑f t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff_repr",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 43,
+      "end": 44,
+      "signature": "∀ (f : ↥Applications.N9.FixedHorizon.Signal) (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.coeff f k = (UnitAddTorus.mFourierBasis.repr f) k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.coeff_square",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 59,
+      "end": 60,
+      "signature": "∀ (f : ↥Applications.N9.FixedHorizon.Signal),\n  Summable fun k => ‖Applications.N9.FixedHorizon.coeff f k‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.component_le",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 75,
+      "end": 80,
+      "signature": "∀ (F : Applications.N9.FixedHorizon.Triple) (i : Fin 3),\n  ‖F i‖ ≤ Applications.N9.FixedHorizon.magnitude F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.magnitude_sq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.convergence",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 273,
+      "end": 279,
+      "signature": "∀ {δ β ν : ℝ} {q g : ℝ → ℝ} {f u : Applications.N9.FixedHorizon.VectorSignal}\n  {p : ↥Applications.N9.FixedHorizon.Signal},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      Applications.N9.FixedHorizon.Gradient g β →\n        Applications.N9.FixedHorizon.Solves ν q g f u p →\n          Filter.Tendsto\n              (fun N =>\n                Applications.N9.FixedHorizon.vectorNorm\n                  (Applications.N9.FixedHorizon.velocityN ν q f N - u))\n              Filter.atTop (nhds 0) ∧\n            Filter.Tendsto (fun N => ‖Applications.N9.FixedHorizon.pressureN g f N - p‖)\n              Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.pressureN",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.project_tendsto",
+        "Applications.N9.FixedHorizon.projected",
+        "Applications.N9.FixedHorizon.spectral_eq_projection",
+        "Applications.N9.FixedHorizon.vectorNorm",
+        "Applications.N9.FixedHorizon.vector_project_tendsto",
+        "Applications.N9.FixedHorizon.velocityN"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.core_gap",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 136,
+      "end": 145,
+      "signature": "∀ {β ε c : ℝ} {g : ℝ → ℝ} {s : ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    (∀ r ∈ Set.Ioo 0 ε, g r = c * r ^ (-1 - β)) →\n      0 < s →\n        ∀ {r : ℝ},\n          0 < r →\n            2 * r < ε →\n              r ≤ Real.pi / s → (1 - 2 ^ (-1 - β)) * g r ≤ g r - g (r + Real.pi / s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.core_scale",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 147,
+      "end": 154,
+      "signature": "∀ {β ε c A : ℝ} {g : ℝ → ℝ},\n  1 ≤ A →\n    ∀ {a : ℝ},\n      0 < a →\n        4 * a < ε →\n          (∀ r ∈ Set.Ioo 0 ε, g r = c * r ^ (-1 - β)) →\n            g (2 * a / A) = c * (2 * a) ^ (-1 - β) * (A ^ β * A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.cutoff",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 62,
+      "end": 64,
+      "signature": "ℕ → Finset Applications.N9.FixedHorizon.Freq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.cutoff_exhausts",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 79,
+      "end": 87,
+      "signature": "Filter.Tendsto Applications.N9.FixedHorizon.cutoff Filter.atTop Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.cutoff",
+        "Applications.N9.FixedHorizon.cutoff_mem",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.cutoff_mem",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 66,
+      "end": 77,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq} {N : ℕ},\n  k ∈ Applications.N9.FixedHorizon.cutoff N ↔ Applications.N9.FixedHorizon.radius k ≤ ↑N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.cutoff",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_sq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.diffusionIntegrand",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "definition",
+      "start": 55,
+      "end": 55,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.diffusionSymbol",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "definition",
+      "start": 123,
+      "end": 125,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.integrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.diffusion_lower",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 161,
+      "end": 177,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    ∃ L, 0 < L ∧ ∀ (A : ℝ), 1 ≤ A → L ≤ Applications.N9.FixedHorizon.diffusionSymbol q A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Diffusion.integrable",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.average_lower",
+        "Applications.N9.FixedHorizon.diffusionIntegrand",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.diffusion_swap",
+        "Applications.N9.FixedHorizon.integrand",
+        "Applications.N9.FixedHorizon.integrand_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.diffusion_swap",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 156,
+      "end": 159,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    ∀ (A : ℝ),\n      Applications.N9.FixedHorizon.diffusionSymbol q A =\n        4 * Real.pi * ∫ (r : ℝ), q r * Applications.N9.FixedHorizon.average (A * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.average",
+        "Applications.N9.FixedHorizon.diffusionIntegrand",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.integrand",
+        "Applications.N9.FixedHorizon.integrand_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.direction",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "Applications.N9.FixedHorizon.Freq → Fin 3 → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.direction_complex",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 61,
+      "end": 64,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 →\n    ∑ i,\n        ↑(Applications.N9.FixedHorizon.direction k i) *\n          ↑(Applications.N9.FixedHorizon.direction k i) =\n      1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_unit"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.direction_le",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 66,
+      "end": 70,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 → ∀ (i : Fin 3), |Applications.N9.FixedHorizon.direction k i| ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_unit"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.direction_unit",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 57,
+      "end": 59,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 → ∑ i, Applications.N9.FixedHorizon.direction k i ^ 2 = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_lower",
+        "Applications.N9.FixedHorizon.radius_sq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.dot",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "Applications.N9.FixedHorizon.Freq → Applications.N9.FixedHorizon.Triple → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.dot_bound",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 82,
+      "end": 89,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 →\n    ∀ (F : Applications.N9.FixedHorizon.Triple),\n      ‖Applications.N9.FixedHorizon.dot k F‖ ≤ Applications.N9.FixedHorizon.magnitude F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_unit",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.magnitude_sq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.fixedHorizon",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 282,
+      "end": 310,
+      "signature": "∀ {δ β ν : ℝ} {ω w : ℝ → ℝ},\n  0 < δ →\n    0 < ν →\n      Applications.N9.FixedHorizon.Profiles ω w β →\n        ∀ (f : Applications.N9.FixedHorizon.VectorSignal),\n          (∀ (j : Fin 3), ∫ (x : Applications.N9.FixedHorizon.Torus), ↑↑(f j) x = 0) →\n            Applications.N9.FixedHorizon.SobolevLoad β f →\n              have q := Applications.N9.FixedHorizon.scaledDiffusion δ ω;\n              have g := Applications.N9.FixedHorizon.scaledGradient δ w;\n              ∃ u p,\n                Applications.N9.FixedHorizon.Solves ν q g f u p ∧\n                  (∀ (v : Applications.N9.FixedHorizon.VectorSignal)\n                      (r : ↥Applications.N9.FixedHorizon.Signal),\n                      Applications.N9.FixedHorizon.Solves ν q g f v r → u = v ∧ p = r) ∧\n                    (∀ (N : ℕ),\n                        Applications.N9.FixedHorizon.Solves ν q g\n                            (Applications.N9.FixedHorizon.projected N f)\n                            (Applications.N9.FixedHorizon.velocityN ν q f N)\n                            (Applications.N9.FixedHorizon.pressureN g f N) ∧\n                          Applications.N9.FixedHorizon.velocityN ν q f N =\n                              Applications.N9.FixedHorizon.projected N u ∧\n                            Applications.N9.FixedHorizon.pressureN g f N =\n                              Applications.N9.FixedHorizon.project N p) ∧\n                      Filter.Tendsto\n                          (fun N =>\n                            Applications.N9.FixedHorizon.vectorNorm\n                              (Applications.N9.FixedHorizon.velocityN ν q f N - u))\n                          Filter.atTop (nhds 0) ∧\n                        Filter.Tendsto\n                          (fun N => ‖Applications.N9.FixedHorizon.pressureN g f N - p‖)\n                          Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Profiles",
+        "Applications.N9.FixedHorizon.Profiles.diffusion",
+        "Applications.N9.FixedHorizon.Profiles.gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.SobolevLoad",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_mean",
+        "Applications.N9.FixedHorizon.convergence",
+        "Applications.N9.FixedHorizon.pressureN",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.projected",
+        "Applications.N9.FixedHorizon.projection_solves",
+        "Applications.N9.FixedHorizon.scaledDiffusion",
+        "Applications.N9.FixedHorizon.scaledGradient",
+        "Applications.N9.FixedHorizon.solution_exists",
+        "Applications.N9.FixedHorizon.solution_unique",
+        "Applications.N9.FixedHorizon.spectral_eq_projection",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.vectorNorm",
+        "Applications.N9.FixedHorizon.velocityN"
+      ],
+      "claim": "N9-result-5@1"
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.gradientIntegrand",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 246,
+      "end": 249,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.sineTransform"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.gradientIntegrand_continuous",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 254,
+      "end": 269,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∀ (A : ℝ), Continuous (Applications.N9.FixedHorizon.gradientIntegrand g A)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.gradientIntegrand",
+        "Applications.N9.FixedHorizon.sineTransform",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_bound",
+        "Applications.N9.FixedHorizon.wave_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.gradientSymbol",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 251,
+      "end": 252,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.gradientIntegrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.gradient_lower",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 271,
+      "end": 292,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∃ B,\n      0 < B ∧\n        ∀ (A : ℝ), 1 ≤ A → B * A ^ β ≤ Applications.N9.FixedHorizon.gradientSymbol g A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.angle_nonneg",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.gradientIntegrand",
+        "Applications.N9.FixedHorizon.gradientIntegrand_continuous",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.sector",
+        "Applications.N9.FixedHorizon.sector_integral",
+        "Applications.N9.FixedHorizon.sector_lower",
+        "Applications.N9.FixedHorizon.sineTransform",
+        "Applications.N9.FixedHorizon.sine_lower",
+        "Applications.N9.FixedHorizon.sine_nonneg"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.integrand",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "definition",
+      "start": 121,
+      "end": 121,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.diffusionIntegrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.integrand_bound",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 127,
+      "end": 142,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    ∀ (A φ r : ℝ),\n      ‖Applications.N9.FixedHorizon.integrand q A φ r‖ ≤ A ^ 2 / 2 * (r ^ 2 * q r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.diffusionIntegrand",
+        "Applications.N9.FixedHorizon.integrand"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.integrand_integrable",
+      "module": "Applications.N9ProjectionDiffusion",
+      "kind": "theorem",
+      "start": 144,
+      "end": 154,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    ∀ (A : ℝ),\n      MeasureTheory.Integrable\n        (Function.uncurry (Applications.N9.FixedHorizon.integrand q A))\n        ((MeasureTheory.volume.restrict Applications.N9.FixedHorizon.angles).prod\n          MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Diffusion.integrable",
+        "Applications.N9.FixedHorizon.Diffusion.measurable",
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.diffusionIntegrand",
+        "Applications.N9.FixedHorizon.integrand",
+        "Applications.N9.FixedHorizon.integrand_bound"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.magnitude",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "Applications.N9.FixedHorizon.Triple → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Triple"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.magnitude_sq",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 72,
+      "end": 73,
+      "signature": "∀ (F : Applications.N9.FixedHorizon.Triple),\n  Applications.N9.FixedHorizon.magnitude F ^ 2 = ∑ i, ‖F i‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.magnitude"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pairedWave",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 74,
+      "end": 77,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.wave"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.paired_integrable",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 79,
+      "end": 82,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∀ (s : ℝ),\n      MeasureTheory.Integrable (Applications.N9.FixedHorizon.pairedWave g s)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.paired_integral",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 84,
+      "end": 96,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∀ (s : ℝ),\n      ∫ (r : ℝ), Applications.N9.FixedHorizon.pairedWave g s r =\n        Applications.N9.FixedHorizon.sineTransform g s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.sineTransform",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_integrable"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.paired_nonneg",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 109,
+      "end": 127,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ} {s : ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    0 < s → ∀ (r : ℝ), 0 ≤ Applications.N9.FixedHorizon.pairedWave g s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.paired_pos",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_shift"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.paired_pos",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 102,
+      "end": 107,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ} {s : ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    0 < s →\n      ∀ {r : ℝ},\n        0 ≤ Real.sin (s * r) →\n          Applications.N9.FixedHorizon.pairedWave g s r =\n            (g r - g (r + Real.pi / s)) * Real.sin (s * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_shift"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.polynomial",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 99,
+      "end": 101,
+      "signature": "ℕ → (Applications.N9.FixedHorizon.Freq → ℂ) → ↥Applications.N9.FixedHorizon.Signal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.cutoff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.polynomial_coeff",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 105,
+      "end": 109,
+      "signature": "∀ (N : ℕ) (a : Applications.N9.FixedHorizon.Freq → ℂ)\n  (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.coeff (Applications.N9.FixedHorizon.polynomial N a) k =\n    if Applications.N9.FixedHorizon.radius k ≤ ↑N then a k else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_inner",
+        "Applications.N9.FixedHorizon.cutoff",
+        "Applications.N9.FixedHorizon.cutoff_mem",
+        "Applications.N9.FixedHorizon.polynomial",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pressure",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 99,
+      "end": 100,
+      "signature": "ℝ → Applications.N9.FixedHorizon.Freq → Applications.N9.FixedHorizon.Triple → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pressureMode",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 160,
+      "end": 161,
+      "signature": "(ℝ → ℝ) →\n  Applications.N9.FixedHorizon.VectorSignal → Applications.N9.FixedHorizon.Freq → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pressureN",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 238,
+      "end": 239,
+      "signature": "(ℝ → ℝ) →\n  Applications.N9.FixedHorizon.VectorSignal → ℕ → ↥Applications.N9.FixedHorizon.Signal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.polynomial",
+        "Applications.N9.FixedHorizon.pressureMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pressure_bound",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 167,
+      "end": 177,
+      "signature": "∀ {β : ℝ} {k : Applications.N9.FixedHorizon.Freq} {b B : ℝ},\n  k ≠ 0 →\n    0 < B →\n      B * Applications.N9.FixedHorizon.radius k ^ β ≤ b →\n        ∀ (F : Applications.N9.FixedHorizon.Triple),\n          ‖Applications.N9.FixedHorizon.pressure b k F‖ ≤\n            B⁻¹ *\n              (Applications.N9.FixedHorizon.radius k ^ (-β) *\n                Applications.N9.FixedHorizon.magnitude F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.dot_bound",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_lower"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.pressure_square",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 176,
+      "end": 187,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ} {f : Applications.N9.FixedHorizon.VectorSignal},\n  Applications.N9.FixedHorizon.Gradient g β →\n    Applications.N9.FixedHorizon.SobolevLoad β f →\n      Summable fun k => ‖Applications.N9.FixedHorizon.pressureMode g f k‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.SobolevLoad",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.gradient_lower",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.pressureMode",
+        "Applications.N9.FixedHorizon.pressure_bound",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_lower",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.project",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 103,
+      "end": 103,
+      "signature": "ℕ → ↥Applications.N9.FixedHorizon.Signal → ↥Applications.N9.FixedHorizon.Signal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.polynomial"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.project_coeff",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 111,
+      "end": 113,
+      "signature": "∀ (N : ℕ) (f : ↥Applications.N9.FixedHorizon.Signal)\n  (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.coeff (Applications.N9.FixedHorizon.project N f) k =\n    if Applications.N9.FixedHorizon.radius k ≤ ↑N then\n      Applications.N9.FixedHorizon.coeff f k\n    else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.polynomial_coeff",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.project_tendsto",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 115,
+      "end": 120,
+      "signature": "∀ (f : ↥Applications.N9.FixedHorizon.Signal),\n  Filter.Tendsto (fun N => ‖Applications.N9.FixedHorizon.project N f - f‖) Filter.atTop\n    (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.cutoff",
+        "Applications.N9.FixedHorizon.cutoff_exhausts",
+        "Applications.N9.FixedHorizon.project"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.projected",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 233,
+      "end": 233,
+      "signature": "ℕ → Applications.N9.FixedHorizon.VectorSignal → Applications.N9.FixedHorizon.VectorSignal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.project"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.projected_coeff",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 241,
+      "end": 245,
+      "signature": "∀ (N : ℕ) (f : Applications.N9.FixedHorizon.VectorSignal)\n  (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.vectorCoeff (Applications.N9.FixedHorizon.projected N f)\n      k =\n    if Applications.N9.FixedHorizon.radius k ≤ ↑N then\n      Applications.N9.FixedHorizon.vectorCoeff f k\n    else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.project_coeff",
+        "Applications.N9.FixedHorizon.projected",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.projection_solves",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 247,
+      "end": 257,
+      "signature": "∀ {ν : ℝ} {q g : ℝ → ℝ} {f u : Applications.N9.FixedHorizon.VectorSignal}\n  {p : ↥Applications.N9.FixedHorizon.Signal},\n  Applications.N9.FixedHorizon.Solves ν q g f u p →\n    ∀ (N : ℕ),\n      Applications.N9.FixedHorizon.Solves ν q g\n        (Applications.N9.FixedHorizon.projected N f)\n        (Applications.N9.FixedHorizon.projected N u)\n        (Applications.N9.FixedHorizon.project N p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.project_coeff",
+        "Applications.N9.FixedHorizon.projected",
+        "Applications.N9.FixedHorizon.projected_coeff",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.radius",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "Applications.N9.FixedHorizon.Freq → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.radius_lower",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 → 1 ≤ Applications.N9.FixedHorizon.radius k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_sq"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.radius_sq",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 43,
+      "end": 44,
+      "signature": "∀ (k : Applications.N9.FixedHorizon.Freq),\n  Applications.N9.FixedHorizon.radius k ^ 2 = ∑ i, ↑(k i) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.radius"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.rescaled_integral",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 58,
+      "end": 61,
+      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (F : ℝ → ℝ),\n      ∫ (r : ℝ), δ⁻¹ * (Set.Ioo 0 1).indicator F (r / δ) = ∫ (r : ℝ) in Set.Ioo 0 1, F r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.scale_mem",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 55,
+      "end": 56,
+      "signature": "∀ {δ : ℝ}, 0 < δ → ∀ (r : ℝ), r / δ ∈ Set.Ioo 0 1 ↔ r ∈ Set.Ioo 0 δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.scaledDiffusion",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 47,
+      "end": 50,
+      "signature": "ℝ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.scaledGradient",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 52,
+      "end": 53,
+      "signature": "ℝ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sector",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 215,
+      "end": 215,
+      "signature": "Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sector_integral",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 233,
+      "end": 244,
+      "signature": "∀ {f : ℝ → ℝ} {B : ℝ},\n  MeasureTheory.IntegrableOn f Applications.N9.FixedHorizon.angles MeasureTheory.volume →\n    (∀ φ ∈ Applications.N9.FixedHorizon.angles, 0 ≤ f φ) →\n      (∀ φ ∈ Applications.N9.FixedHorizon.sector, B ≤ f φ) →\n        Real.pi / 6 * B ≤ ∫ (φ : ℝ) in Applications.N9.FixedHorizon.angles, f φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.sector",
+        "Applications.N9.FixedHorizon.sector_subset"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sector_lower",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 221,
+      "end": 227,
+      "signature": "∀ {φ : ℝ},\n  φ ∈ Applications.N9.FixedHorizon.sector → 1 / 2 ≤ Real.cos φ ∧ 1 / 2 ≤ Real.sin φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.sector",
+        "Applications.N9.FixedHorizon.sector_subset"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sector_subset",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 217,
+      "end": 219,
+      "signature": "Applications.N9.FixedHorizon.sector ⊆ Applications.N9.FixedHorizon.angles",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.angles",
+        "Applications.N9.FixedHorizon.sector"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.signal_exists",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 89,
+      "end": 97,
+      "signature": "∀ (a : Applications.N9.FixedHorizon.Freq → ℂ),\n  (Summable fun k => ‖a k‖ ^ 2) →\n    ∃ f,\n      ∀ (k : Applications.N9.FixedHorizon.Freq),\n        Applications.N9.FixedHorizon.coeff f k = a k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_repr"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sineTransform",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 49,
+      "end": 49,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.wave"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sine_lower",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 156,
+      "end": 211,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∃ K,\n      0 < K ∧\n        ∀ (A : ℝ),\n          1 ≤ A →\n            ∀ (s : ℝ),\n              A / 2 ≤ s →\n                s ≤ A → K * A ^ β ≤ Applications.N9.FixedHorizon.sineTransform g s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.core_gap",
+        "Applications.N9.FixedHorizon.core_scale",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.paired_integrable",
+        "Applications.N9.FixedHorizon.paired_integral",
+        "Applications.N9.FixedHorizon.paired_nonneg",
+        "Applications.N9.FixedHorizon.paired_pos",
+        "Applications.N9.FixedHorizon.sineTransform"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.sine_nonneg",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 129,
+      "end": 134,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ} {s : ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    0 ≤ s → 0 ≤ Applications.N9.FixedHorizon.sineTransform g s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.pairedWave",
+        "Applications.N9.FixedHorizon.paired_integral",
+        "Applications.N9.FixedHorizon.paired_nonneg",
+        "Applications.N9.FixedHorizon.sineTransform",
+        "Applications.N9.FixedHorizon.wave"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.solution_coeff",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 214,
+      "end": 222,
+      "signature": "∀ {δ β ν : ℝ} {q g : ℝ → ℝ} {f u : Applications.N9.FixedHorizon.VectorSignal}\n  {p : ↥Applications.N9.FixedHorizon.Signal},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      Applications.N9.FixedHorizon.Gradient g β →\n        Applications.N9.FixedHorizon.Solves ν q g f u p →\n          ∀ (k : Applications.N9.FixedHorizon.Freq),\n            Applications.N9.FixedHorizon.vectorCoeff u k =\n                Applications.N9.FixedHorizon.velocityMode ν q f k ∧\n              Applications.N9.FixedHorizon.coeff p k =\n                Applications.N9.FixedHorizon.pressureMode g f k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.block_solution",
+        "Applications.N9.FixedHorizon.block_unique",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.pressureMode",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.speed",
+        "Applications.N9.FixedHorizon.symbols_positive",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.velocityMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.solution_exists",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 197,
+      "end": 212,
+      "signature": "∀ {δ β ν : ℝ} {q g : ℝ → ℝ} {f : Applications.N9.FixedHorizon.VectorSignal},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      Applications.N9.FixedHorizon.Gradient g β →\n        Applications.N9.FixedHorizon.vectorCoeff f 0 = 0 →\n          Applications.N9.FixedHorizon.SobolevLoad β f →\n            ∃ u p, Applications.N9.FixedHorizon.Solves ν q g f u p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Block",
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.SobolevLoad",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.block_solution",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.pressure",
+        "Applications.N9.FixedHorizon.pressureMode",
+        "Applications.N9.FixedHorizon.pressure_square",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.signal_exists",
+        "Applications.N9.FixedHorizon.speed",
+        "Applications.N9.FixedHorizon.speed_square",
+        "Applications.N9.FixedHorizon.symbols_positive",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.velocityMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.solution_unique",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 224,
+      "end": 231,
+      "signature": "∀ {δ β ν : ℝ} {q g : ℝ → ℝ} {f u : Applications.N9.FixedHorizon.VectorSignal}\n  {p : ↥Applications.N9.FixedHorizon.Signal},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      Applications.N9.FixedHorizon.Gradient g β →\n        Applications.N9.FixedHorizon.Solves ν q g f u p →\n          ∀ {v : Applications.N9.FixedHorizon.VectorSignal}\n            {r : ↥Applications.N9.FixedHorizon.Signal},\n            Applications.N9.FixedHorizon.Solves ν q g f v r → u = v ∧ p = r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_ext",
+        "Applications.N9.FixedHorizon.pressureMode",
+        "Applications.N9.FixedHorizon.solution_coeff",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.velocityMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.spectral_eq_projection",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 259,
+      "end": 271,
+      "signature": "∀ {δ β ν : ℝ} {q g : ℝ → ℝ} {f u : Applications.N9.FixedHorizon.VectorSignal}\n  {p : ↥Applications.N9.FixedHorizon.Signal},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      Applications.N9.FixedHorizon.Gradient g β →\n        Applications.N9.FixedHorizon.Solves ν q g f u p →\n          ∀ (N : ℕ),\n            Applications.N9.FixedHorizon.velocityN ν q f N =\n                Applications.N9.FixedHorizon.projected N u ∧\n              Applications.N9.FixedHorizon.pressureN g f N =\n                Applications.N9.FixedHorizon.project N p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Solves",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_ext",
+        "Applications.N9.FixedHorizon.polynomial",
+        "Applications.N9.FixedHorizon.polynomial_coeff",
+        "Applications.N9.FixedHorizon.pressureMode",
+        "Applications.N9.FixedHorizon.pressureN",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.project_coeff",
+        "Applications.N9.FixedHorizon.projected",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.solution_coeff",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.velocityMode",
+        "Applications.N9.FixedHorizon.velocityN"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.speed",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "definition",
+      "start": 96,
+      "end": 97,
+      "signature": "ℝ →\n  ℝ → Applications.N9.FixedHorizon.Freq → Applications.N9.FixedHorizon.Triple → Fin 3 → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.dot"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.speed_bound",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 154,
+      "end": 165,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq} {ν l : ℝ},\n  k ≠ 0 →\n    0 < ν →\n      ∀ {L : ℝ},\n        0 < L →\n          L ≤ l →\n            ∀ (F : Applications.N9.FixedHorizon.Triple) (i : Fin 3),\n              ‖Applications.N9.FixedHorizon.speed ν l k F i‖ ≤\n                2 / (ν * L) * Applications.N9.FixedHorizon.magnitude F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.component_le",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_le",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.dot_bound",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.speed"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.speed_divergence",
+      "module": "Applications.N9ProjectionModes",
+      "kind": "theorem",
+      "start": 102,
+      "end": 107,
+      "signature": "∀ {k : Applications.N9.FixedHorizon.Freq},\n  k ≠ 0 →\n    ∀ (ν l : ℝ) (F : Applications.N9.FixedHorizon.Triple),\n      Applications.N9.FixedHorizon.dot k (Applications.N9.FixedHorizon.speed ν l k F) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.direction",
+        "Applications.N9.FixedHorizon.direction_complex",
+        "Applications.N9.FixedHorizon.dot",
+        "Applications.N9.FixedHorizon.speed"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.speed_square",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 163,
+      "end": 174,
+      "signature": "∀ {δ ν : ℝ} {q : ℝ → ℝ},\n  0 < ν →\n    Applications.N9.FixedHorizon.Diffusion q δ →\n      ∀ (f : Applications.N9.FixedHorizon.VectorSignal) (j : Fin 3),\n        Summable fun k => ‖Applications.N9.FixedHorizon.velocityMode ν q f k j‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.diffusion_lower",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_lower",
+        "Applications.N9.FixedHorizon.speed",
+        "Applications.N9.FixedHorizon.speed_bound",
+        "Applications.N9.FixedHorizon.vectorCoeff",
+        "Applications.N9.FixedHorizon.vector_square",
+        "Applications.N9.FixedHorizon.velocityMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.symbols_positive",
+      "module": "Applications.N9Projection",
+      "kind": "theorem",
+      "start": 189,
+      "end": 195,
+      "signature": "∀ {δ β : ℝ} {q g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Diffusion q δ →\n    Applications.N9.FixedHorizon.Gradient g β →\n      ∀ {k : Applications.N9.FixedHorizon.Freq},\n        k ≠ 0 →\n          0 <\n              Applications.N9.FixedHorizon.diffusionSymbol q\n                (Applications.N9.FixedHorizon.radius k) ∧\n            0 <\n              Applications.N9.FixedHorizon.gradientSymbol g\n                (Applications.N9.FixedHorizon.radius k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Diffusion",
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.diffusion_lower",
+        "Applications.N9.FixedHorizon.gradientSymbol",
+        "Applications.N9.FixedHorizon.gradient_lower",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.radius_lower"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.vectorCoeff",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 124,
+      "end": 124,
+      "signature": "Applications.N9.FixedHorizon.VectorSignal → Applications.N9.FixedHorizon.Freq → Fin 3 → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.vectorNorm",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "definition",
+      "start": 136,
+      "end": 137,
+      "signature": "Applications.N9.FixedHorizon.VectorSignal → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.vector_project_tendsto",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 139,
+      "end": 144,
+      "signature": "∀ (u : Applications.N9.FixedHorizon.VectorSignal),\n  Filter.Tendsto\n    (fun N =>\n      Applications.N9.FixedHorizon.vectorNorm fun j =>\n        Applications.N9.FixedHorizon.project N (u j) - u j)\n    Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Signal",
+        "Applications.N9.FixedHorizon.Torus",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.project",
+        "Applications.N9.FixedHorizon.project_tendsto",
+        "Applications.N9.FixedHorizon.vectorNorm"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.vector_square",
+      "module": "Applications.N9ProjectionTorus",
+      "kind": "theorem",
+      "start": 131,
+      "end": 134,
+      "signature": "∀ (f : Applications.N9.FixedHorizon.VectorSignal),\n  Summable fun k =>\n    Applications.N9.FixedHorizon.magnitude\n        (Applications.N9.FixedHorizon.vectorCoeff f k) ^\n      2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.coeff",
+        "Applications.N9.FixedHorizon.coeff_square",
+        "Applications.N9.FixedHorizon.magnitude",
+        "Applications.N9.FixedHorizon.magnitude_sq",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.velocityMode",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 156,
+      "end": 158,
+      "signature": "ℝ →\n  (ℝ → ℝ) →\n    Applications.N9.FixedHorizon.VectorSignal →\n      Applications.N9.FixedHorizon.Freq → Applications.N9.FixedHorizon.Triple",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.Triple",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.diffusionSymbol",
+        "Applications.N9.FixedHorizon.radius",
+        "Applications.N9.FixedHorizon.speed",
+        "Applications.N9.FixedHorizon.vectorCoeff"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.velocityN",
+      "module": "Applications.N9Projection",
+      "kind": "definition",
+      "start": 235,
+      "end": 236,
+      "signature": "ℝ →\n  (ℝ → ℝ) →\n    Applications.N9.FixedHorizon.VectorSignal →\n      ℕ → Applications.N9.FixedHorizon.VectorSignal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Freq",
+        "Applications.N9.FixedHorizon.VectorSignal",
+        "Applications.N9.FixedHorizon.polynomial",
+        "Applications.N9.FixedHorizon.velocityMode"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.wave",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "definition",
+      "start": 47,
+      "end": 47,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.wave_bound",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 60,
+      "end": 66,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∀ (s r : ℝ), |Applications.N9.FixedHorizon.wave g s r| ≤ |s| * (r * g r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.wave"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.wave_integrable",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 68,
+      "end": 72,
+      "signature": "∀ {β : ℝ} {g : ℝ → ℝ},\n  Applications.N9.FixedHorizon.Gradient g β →\n    ∀ (s : ℝ),\n      MeasureTheory.Integrable (Applications.N9.FixedHorizon.wave g s)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.Gradient",
+        "Applications.N9.FixedHorizon.Gradient.measurable",
+        "Applications.N9.FixedHorizon.wave",
+        "Applications.N9.FixedHorizon.wave_bound"
+      ]
+    },
+    {
+      "name": "Applications.N9.FixedHorizon.wave_shift",
+      "module": "Applications.N9ProjectionSine",
+      "kind": "theorem",
+      "start": 98,
+      "end": 100,
+      "signature": "∀ {s : ℝ} (g : ℝ → ℝ),\n  0 < s →\n    ∀ (r : ℝ),\n      -Applications.N9.FixedHorizon.wave g s (r + Real.pi / s) =\n        g (r + Real.pi / s) * Real.sin (s * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N9.FixedHorizon.wave"
+      ]
     },
     {
       "name": "Applications.N9.Mode",
@@ -52594,6 +56347,28 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.basis_reverse",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 173,
+      "end": 175,
+      "signature": "∀ {d N : ℕ} {h : ℝ} (p : Applications.S15.Cartesian.Stencil d N) (y : Fin d → ℝ),\n  Applications.S15.Cartesian.basis h (Applications.S15.Cartesian.reverseNode p) (-y) =\n    Applications.S15.Cartesian.basis h p y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.basis",
+        "Applications.S15.Cartesian.hat",
+        "Applications.S15.Cartesian.hat_opposite",
+        "Applications.S15.Cartesian.opposite",
+        "Applications.S15.Cartesian.reverseNode"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.beta_exchangeNode",
       "module": "Applications.S15Cartesian",
       "kind": "theorem",
@@ -52747,6 +56522,68 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.cutIntegral",
+      "module": "Applications.S15CartesianPV",
+      "kind": "definition",
+      "start": 84,
+      "end": 86,
+      "signature": "{d : ℕ} → ℝ → (ℝ → ℝ) → ((Fin d → ℝ) → ℝ) → (Fin d → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.cut_measure",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 88,
+      "end": 100,
+      "signature": "∀ {d : ℕ} {R : ℝ} {ρ : ℝ → ℝ},\n  0 < R →\n    AntitoneOn ρ (Set.Ioo 0 R) →\n      (∀ r ∈ Set.Ioo 0 R, 0 ≤ ρ r) →\n        ∀ (u : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ) (ε : ℝ),\n          Applications.S15.Cartesian.cutIntegral R ρ u x ε =\n            2 *\n              ∫ (y : Fin d → ℝ) in Applications.S15.Cartesian.tail ε,\n                u (x + y) - u x ∂Applications.S15.Cartesian.radial d R ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.cutIntegral",
+        "Applications.S15.Cartesian.integral_radial",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_measurable",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.cut_pair",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 102,
+      "end": 123,
+      "signature": "∀ {d : ℕ} {R ε : ℝ} {ρ : ℝ → ℝ},\n  MeasureTheory.Integrable NonlocalKernel.SymmetricMoments.lengthSq\n      (Applications.S15.Cartesian.radial d R ρ) →\n    0 < ε →\n      AntitoneOn ρ (Set.Ioo 0 R) →\n        ∀ (M : Fin d → Fin d → ℝ) (x : Fin d → ℝ),\n          2 *\n              ∫ (y : Fin d → ℝ) in Applications.S15.Cartesian.tail ε,\n                NonlocalKernel.SymmetricMoments.quadratic M (x + y) -\n                  NonlocalKernel.SymmetricMoments.quadratic M\n                    x ∂Applications.S15.Cartesian.radial d R ρ =\n            ∫ (y : Fin d → ℝ) in Applications.S15.Cartesian.tail ε,\n              Applications.S15.Cartesian.increment\n                (NonlocalKernel.SymmetricMoments.quadratic M) x\n                y ∂Applications.S15.Cartesian.radial d R ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.increment",
+        "Applications.S15.Cartesian.lengthSq_neg",
+        "Applications.S15.Cartesian.pair_integrable",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.radial_neg",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_forward",
+        "Applications.S15.Cartesian.tail_measurable",
+        "NonlocalKernel.SymmetricMoments.lengthSq",
+        "NonlocalKernel.SymmetricMoments.quadratic"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.density",
       "module": "Applications.S15CartesianRadial",
       "kind": "definition",
@@ -52834,6 +56671,36 @@
         "Applications.S15.weights",
         "NonlocalKernel.Quadrature.eval",
         "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.discrete_forward",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 184,
+      "end": 206,
+      "signature": "∀ {d : ℕ} {R : ℝ} {ρ : ℝ → ℝ},\n  0 < R →\n    AntitoneOn ρ (Set.Ioo 0 R) →\n      (∀ r ∈ Set.Ioo 0 R, 0 ≤ ρ r) →\n        ∀ (N : ℕ) (h : ℝ) (u : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ),\n          Applications.S15.Cartesian.discrete N R h ρ u x =\n            2 *\n              ∑ p,\n                Applications.S15.weights (Applications.S15.Cartesian.radial d R ρ)\n                    (Applications.S15.Cartesian.basis h)\n                    (Applications.S15.Cartesian.offset h) p *\n                  (u (x + Applications.S15.Cartesian.offset h p) - u x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Axis",
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.basis",
+        "Applications.S15.Cartesian.discrete",
+        "Applications.S15.Cartesian.discrete_eq",
+        "Applications.S15.Cartesian.increment",
+        "Applications.S15.Cartesian.offset",
+        "Applications.S15.Cartesian.offset_reverse",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.reverseNode",
+        "Applications.S15.Cartesian.reverseNode_involutive",
+        "Applications.S15.Cartesian.weights_reverse",
+        "Applications.S15.weights",
+        "NonlocalKernel.Quadrature.eval"
       ]
     },
     {
@@ -53217,6 +57084,64 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.interpolate",
+      "module": "Applications.S15CartesianPV",
+      "kind": "definition",
+      "start": 208,
+      "end": 210,
+      "signature": "{d : ℕ} → ℕ → ℝ → ((Fin d → ℝ) → ℝ) → (Fin d → ℝ) → (Fin d → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Axis",
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.basis",
+        "Applications.S15.Cartesian.offset",
+        "Applications.S15.W"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.interpolation_integral",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 218,
+      "end": 236,
+      "signature": "∀ {d N : ℕ} {h R : ℝ} {ρ : ℝ → ℝ},\n  0 < h →\n    0 < R →\n      R ≤ ↑N * h →\n        AntitoneOn ρ (Set.Ioo 0 R) →\n          (∀ r ∈ Set.Ioo 0 R, 0 ≤ ρ r) →\n            Applications.S15.Cartesian.Normalized d R ρ →\n              ∀ (u : (Fin d → ℝ) → ℝ) (x : Fin d → ℝ),\n                Applications.S15.Cartesian.oneSided N R h ρ u x =\n                  Applications.S15.Cartesian.discrete N R h ρ u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Axis",
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Normalized",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.basis",
+        "Applications.S15.Cartesian.basis_integrable",
+        "Applications.S15.Cartesian.discrete",
+        "Applications.S15.Cartesian.discrete_forward",
+        "Applications.S15.Cartesian.integral_radial",
+        "Applications.S15.Cartesian.interpolate",
+        "Applications.S15.Cartesian.lengthSq_integrable",
+        "Applications.S15.Cartesian.normalized_moment",
+        "Applications.S15.Cartesian.offset",
+        "Applications.S15.Cartesian.oneSided",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.radial_support",
+        "Applications.S15.Cartesian.reproduce_ae",
+        "Applications.S15.W",
+        "Applications.S15.beta",
+        "Applications.S15.oneNorm",
+        "Applications.S15.weights",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.lengthSq_exchange",
       "module": "Applications.S15CartesianRadial",
       "kind": "theorem",
@@ -53276,6 +57201,22 @@
       "start": 188,
       "end": 191,
       "signature": "∀ {d : ℕ}, Measurable NonlocalKernel.SymmetricMoments.lengthSq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.lengthSq_neg",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 38,
+      "end": 39,
+      "signature": "∀ {d : ℕ} (y : Fin d → ℝ),\n  NonlocalKernel.SymmetricMoments.lengthSq (-y) =\n    NonlocalKernel.SymmetricMoments.lengthSq y",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -53406,6 +57347,25 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.offset_reverse",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 169,
+      "end": 171,
+      "signature": "∀ {d N : ℕ} {h : ℝ} (p : Applications.S15.Cartesian.Stencil d N),\n  Applications.S15.Cartesian.offset h (Applications.S15.Cartesian.reverseNode p) =\n    -Applications.S15.Cartesian.offset h p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.offset",
+        "Applications.S15.Cartesian.reverseNode"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.oneNorm_exchange",
       "module": "Applications.S15CartesianRadial",
       "kind": "theorem",
@@ -53442,6 +57402,22 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.oneNorm_neg",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 41,
+      "end": 42,
+      "signature": "∀ {d : ℕ} (y : Fin d → ℝ), Applications.S15.oneNorm (-y) = Applications.S15.oneNorm y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.oneNorm"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.oneNorm_nonneg",
       "module": "Applications.S15CartesianGrid",
       "kind": "theorem",
@@ -53456,6 +57432,49 @@
       "requires": [
         "Applications.S15.oneNorm"
       ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.oneSided",
+      "module": "Applications.S15CartesianPV",
+      "kind": "definition",
+      "start": 212,
+      "end": 216,
+      "signature": "{d : ℕ} → ℕ → ℝ → ℝ → (ℝ → ℝ) → ((Fin d → ℝ) → ℝ) → (Fin d → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.interpolate",
+        "Applications.S15.W",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.oneSidedExact",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 239,
+      "end": 252,
+      "signature": "∀ {d : ℕ} {h R : ℝ} {ρ : ℝ → ℝ},\n  0 < h →\n    0 < R →\n      AntitoneOn ρ (Set.Ioo 0 R) →\n        (∀ r ∈ Set.Ioo 0 R, 0 ≤ ρ r) →\n          Applications.S15.Cartesian.Normalized d R ρ →\n            ∀ (M : Fin d → Fin d → ℝ) (x : Fin d → ℝ),\n              have v :=\n                Applications.S15.Cartesian.oneSided ⌈R / h⌉₊ R h ρ\n                  (NonlocalKernel.SymmetricMoments.quadratic M) x;\n              Filter.Tendsto\n                  (Applications.S15.Cartesian.cutIntegral R ρ\n                    (NonlocalKernel.SymmetricMoments.quadratic M) x)\n                  (nhdsWithin 0 (Set.Ioi 0)) (nhds v) ∧\n                v =\n                    Applications.S15.Cartesian.continuum R ρ\n                      (NonlocalKernel.SymmetricMoments.quadratic M) x ∧\n                  v = 2 * ∑ j, M j j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Normalized",
+        "Applications.S15.Cartesian.continuum",
+        "Applications.S15.Cartesian.cutIntegral",
+        "Applications.S15.Cartesian.discrete",
+        "Applications.S15.Cartesian.fullStencilExact",
+        "Applications.S15.Cartesian.interpolation_integral",
+        "Applications.S15.Cartesian.oneSided",
+        "Applications.S15.Cartesian.principal_value",
+        "NonlocalKernel.SymmetricMoments.quadratic"
+      ],
+      "claim": "S15-result-3@1"
     },
     {
       "name": "Applications.S15.Cartesian.opposite",
@@ -53491,6 +57510,26 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.pair_integrable",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 76,
+      "end": 82,
+      "signature": "∀ {d : ℕ} {μ : MeasureTheory.Measure (Fin d → ℝ)},\n  MeasureTheory.Integrable NonlocalKernel.SymmetricMoments.lengthSq μ →\n    ∀ (M : Fin d → Fin d → ℝ) (x : Fin d → ℝ),\n      MeasureTheory.Integrable\n        (Applications.S15.Cartesian.increment\n          (NonlocalKernel.SymmetricMoments.quadratic M) x)\n        μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.increment",
+        "Applications.S15.Cartesian.product_integrable",
+        "NonlocalKernel.SymmetricMoments.lengthSq",
+        "NonlocalKernel.SymmetricMoments.quadratic",
+        "NonlocalKernel.SymmetricMoments.quadratic_pair"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.partition",
       "module": "Applications.S15CartesianGrid",
       "kind": "theorem",
@@ -53522,6 +57561,36 @@
       ],
       "requires": [
         "Applications.S15.Cartesian.Box"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.principal_value",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 146,
+      "end": 155,
+      "signature": "∀ {d : ℕ} {R : ℝ} {ρ : ℝ → ℝ},\n  0 < R →\n    AntitoneOn ρ (Set.Ioo 0 R) →\n      (∀ r ∈ Set.Ioo 0 R, 0 ≤ ρ r) →\n        Applications.S15.Cartesian.Normalized d R ρ →\n          ∀ (M : Fin d → Fin d → ℝ) (x : Fin d → ℝ),\n            Filter.Tendsto\n              (Applications.S15.Cartesian.cutIntegral R ρ\n                (NonlocalKernel.SymmetricMoments.quadratic M) x)\n              (nhdsWithin 0 (Set.Ioi 0))\n              (nhds\n                (Applications.S15.Cartesian.continuum R ρ\n                  (NonlocalKernel.SymmetricMoments.quadratic M) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Normalized",
+        "Applications.S15.Cartesian.continuum",
+        "Applications.S15.Cartesian.continuum_eq",
+        "Applications.S15.Cartesian.cutIntegral",
+        "Applications.S15.Cartesian.cut_measure",
+        "Applications.S15.Cartesian.cut_pair",
+        "Applications.S15.Cartesian.increment",
+        "Applications.S15.Cartesian.lengthSq_integrable",
+        "Applications.S15.Cartesian.normalized_moment",
+        "Applications.S15.Cartesian.pair_integrable",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tendsto_tail",
+        "NonlocalKernel.SymmetricMoments.lengthSq",
+        "NonlocalKernel.SymmetricMoments.quadratic"
       ]
     },
     {
@@ -53585,6 +57654,24 @@
       ],
       "requires": [
         "Applications.S15.Cartesian.density"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.radial_neg",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {d : ℕ} {R : ℝ} {ρ : ℝ → ℝ},\n  AntitoneOn ρ (Set.Ioo 0 R) →\n    ∀ (f : (Fin d → ℝ) → ℝ),\n      ∫ (y : Fin d → ℝ), f (-y) ∂Applications.S15.Cartesian.radial d R ρ =\n        ∫ (y : Fin d → ℝ), f y ∂Applications.S15.Cartesian.radial d R ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.integral_symmetry",
+        "Applications.S15.Cartesian.lengthSq_neg",
+        "Applications.S15.Cartesian.radial"
       ]
     },
     {
@@ -53736,6 +57823,44 @@
       ]
     },
     {
+      "name": "Applications.S15.Cartesian.reverseNode",
+      "module": "Applications.S15CartesianPV",
+      "kind": "definition",
+      "start": 159,
+      "end": 162,
+      "signature": "{d N : ℕ} →\n  Applications.S15.Cartesian.Stencil d N → Applications.S15.Cartesian.Stencil d N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.opposite"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.reverseNode_involutive",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 164,
+      "end": 167,
+      "signature": "∀ {d N : ℕ}, Function.Involutive Applications.S15.Cartesian.reverseNode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Axis",
+        "Applications.S15.Cartesian.Box",
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.opposite_twice",
+        "Applications.S15.Cartesian.reverseNode"
+      ]
+    },
+    {
       "name": "Applications.S15.Cartesian.stencil_symmetry",
       "module": "Applications.S15Cartesian",
       "kind": "theorem",
@@ -53772,6 +57897,118 @@
         "Applications.S15.oneNorm",
         "Applications.S15.weights",
         "NonlocalKernel.SymmetricMoments.AxisSymmetric",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tail",
+      "module": "Applications.S15CartesianPV",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{d : ℕ} → ℝ → Set (Fin d → ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tail_coordinate",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 49,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {ε : ℝ} {μ : MeasureTheory.Measure (Fin d → ℝ)},\n  MeasureTheory.Integrable NonlocalKernel.SymmetricMoments.lengthSq μ →\n    0 < ε →\n      ∀ (j : Fin d),\n        MeasureTheory.IntegrableOn (fun y => y j) (Applications.S15.Cartesian.tail ε) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.coord_sq_le",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_measurable",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tail_forward",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 69,
+      "end": 74,
+      "signature": "∀ {d : ℕ} {ε : ℝ} {μ : MeasureTheory.Measure (Fin d → ℝ)},\n  MeasureTheory.Integrable NonlocalKernel.SymmetricMoments.lengthSq μ →\n    0 < ε →\n      ∀ (M : Fin d → Fin d → ℝ) (x : Fin d → ℝ),\n        MeasureTheory.IntegrableOn\n          (fun y =>\n            NonlocalKernel.SymmetricMoments.quadratic M (x + y) -\n              NonlocalKernel.SymmetricMoments.quadratic M x)\n          (Applications.S15.Cartesian.tail ε) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_term",
+        "NonlocalKernel.SymmetricMoments.lengthSq",
+        "NonlocalKernel.SymmetricMoments.quadratic"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tail_measurable",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ {d : ℕ} (ε : ℝ), MeasurableSet (Applications.S15.Cartesian.tail ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.lengthSq_measurable",
+        "Applications.S15.Cartesian.tail",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tail_term",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 58,
+      "end": 67,
+      "signature": "∀ {d : ℕ} {ε : ℝ} {μ : MeasureTheory.Measure (Fin d → ℝ)},\n  MeasureTheory.Integrable NonlocalKernel.SymmetricMoments.lengthSq μ →\n    0 < ε →\n      ∀ (x : Fin d → ℝ) (k l : Fin d),\n        MeasureTheory.IntegrableOn (fun y => (x k + y k) * (x l + y l) - x k * x l)\n          (Applications.S15.Cartesian.tail ε) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.product_integrable",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_coordinate",
+        "Applications.S15.Cartesian.tail_measurable",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.tendsto_tail",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 125,
+      "end": 144,
+      "signature": "∀ {d : ℕ} {μ : MeasureTheory.Measure (Fin d → ℝ)} {f : (Fin d → ℝ) → ℝ},\n  MeasureTheory.Integrable f μ →\n    f 0 = 0 →\n      Filter.Tendsto\n        (fun ε => ∫ (y : Fin d → ℝ) in Applications.S15.Cartesian.tail ε, f y ∂μ)\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds (∫ (y : Fin d → ℝ), f y ∂μ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.lengthSq_nonneg",
+        "Applications.S15.Cartesian.tail",
+        "Applications.S15.Cartesian.tail_measurable",
+        "Applications.S15.Cartesian.zero_of_lengthSq",
         "NonlocalKernel.SymmetricMoments.lengthSq"
       ]
     },
@@ -53834,6 +58071,36 @@
         "Applications.S15.Cartesian.radial",
         "Applications.S15.continuumValue",
         "NonlocalKernel.SymmetricMoments.quadratic"
+      ]
+    },
+    {
+      "name": "Applications.S15.Cartesian.weights_reverse",
+      "module": "Applications.S15CartesianPV",
+      "kind": "theorem",
+      "start": 177,
+      "end": 182,
+      "signature": "∀ {d N : ℕ} {h R : ℝ} {ρ : ℝ → ℝ},\n  AntitoneOn ρ (Set.Ioo 0 R) →\n    ∀ (p : Applications.S15.Cartesian.Stencil d N),\n      Applications.S15.weights (Applications.S15.Cartesian.radial d R ρ)\n          (Applications.S15.Cartesian.basis h) (Applications.S15.Cartesian.offset h)\n          (Applications.S15.Cartesian.reverseNode p) =\n        Applications.S15.weights (Applications.S15.Cartesian.radial d R ρ)\n          (Applications.S15.Cartesian.basis h) (Applications.S15.Cartesian.offset h) p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.S15.Cartesian.Stencil",
+        "Applications.S15.Cartesian.basis",
+        "Applications.S15.Cartesian.basis_reverse",
+        "Applications.S15.Cartesian.lengthSq_neg",
+        "Applications.S15.Cartesian.offset",
+        "Applications.S15.Cartesian.offset_reverse",
+        "Applications.S15.Cartesian.oneNorm_neg",
+        "Applications.S15.Cartesian.radial",
+        "Applications.S15.Cartesian.radial_neg",
+        "Applications.S15.Cartesian.reverseNode",
+        "Applications.S15.W",
+        "Applications.S15.beta",
+        "Applications.S15.oneNorm",
+        "Applications.S15.weights",
+        "NonlocalKernel.SymmetricMoments.lengthSq"
       ]
     },
     {
@@ -97481,13 +101748,13 @@
   "counts": {
     "kernelTheorems": 1670,
     "usedKernelTheorems": 1567,
-    "applicationTheorems": 1862,
-    "mappedTheorems": 719,
+    "applicationTheorems": 2002,
+    "mappedTheorems": 726,
     "targets": 624,
     "papers": 97
   },
   "files": {
-    "Applications.lean": "534d99f4bc6fa7b4bbba1aa073a5327ef89c7ad312f9335bd2f9c343cb7d6710",
+    "Applications.lean": "3c93f151794d410a48d3c4ed3692bcf81c80b8ad8b945cce15faa427ff6104ea",
     "Applications/A7.lean": "e8bb7adb2f0165a730035ce2ac6d88c239331e1b5f8b5ff5c91e61954ae086ff",
     "Applications/A7Domain.lean": "42033f8dcee83702b6fefa966b067957d3d31f3979422d94eeff0c24ed857fda",
     "Applications/A7Limits.lean": "1d1d8e7a26a858176a8ac3a0c8845ce17fd367d6b129a356a78e2d038da6c718",
@@ -97534,9 +101801,11 @@
     "Applications/C10RoundTwoStrict.lean": "64f4c3537acb567ddc6336eec52133ea854735258b25e0beb02b15821f06a114",
     "Applications/C10Shift.lean": "edae4c767b3c1b2d67a7141cc9aabc0274fa486680f6005eb8b4248dbfa6bcca",
     "Applications/C10SobolevApproximation.lean": "0cc81f026b5674dae572258f96bd3f199d1b6c98ebcbc4e1c0b5d82029939213",
+    "Applications/C10StrictJumps.lean": "c5a2e641b713087b35854a2ca1a6e91872e021f4f5fbc598ba7fed3831dc330c",
     "Applications/C10StrictSobolev.lean": "d5d58f0c5e0bc60a3d8b0bb4eed608f4b611b6eaa4803bc5244da9315815fe2c",
     "Applications/C10Symbol.lean": "a8ec3bdee864de2c7bbeed6119a58b6a2e7edf06db4aa5836a1495e74bb2f1e2",
     "Applications/C10Translation.lean": "5fc8175914666b53a56147e20a81e250cb5a66e00be70d2047406676623c32cd",
+    "Applications/C10WeakGraph.lean": "b5267f172e26f35fb89b04f3405e71197f3f0716abbb5aefb0f6b1d8de42ce11",
     "Applications/C13.lean": "9f534fedb7750adaf7822e40b0c482ce97e70f5731276be7402b116ecb90a1f3",
     "Applications/C13RoundTwo.lean": "8d38cb99990d8f66cb70d19034399bdcfbdf11f83e0c728a1d0cc6a4247f700b",
     "Applications/C13RoundTwoBounds.lean": "c4b55572b2800ceb63459aa330cb898f966218a2b3453e71e6da3280bdde2fc8",
@@ -97776,24 +102045,33 @@
     "Applications/N3EnergyConstant.lean": "d9de1e94143e95f7332bfe9c1c1476bbc12dece8cd1d1f08e4ddff7366bf53fd",
     "Applications/N3EnergyContact.lean": "4bc82739100a9b96a6ad44b7e2dfcc25af6573cd6bd20f383218be3e9abf5f8a",
     "Applications/N3EnergyConvergence.lean": "173ed07eb8413aa720a0913675c8094837f5a93016f7ee2b8cf75855e2e38636",
+    "Applications/N3EnergyDistribution.lean": "50a6ef53dc825777a0749053f38b8c8602f2a6ad9196c784b182536375ea484e",
     "Applications/N3EnergyEnvelope.lean": "c6aef4b930e98b730c9be5af8a5690ab884321dbc321b58c86ab28388960f5d4",
     "Applications/N3EnergyEquation.lean": "41b0baa76f64bf33b013e925eb7f13a9bf5b084bc4c21dc304e49f7bc893cdc5",
     "Applications/N3EnergyFlat.lean": "8f6124d3328bc6ce5dacf42656d6a5cecc8f60e66841b75b7b6f5bac53af59a2",
+    "Applications/N3EnergyFlux.lean": "bc5ff65f47125de99bd2ba7d5b0d997cd9dd2cddbca6ce6bfa8e7eb292ed8245",
     "Applications/N3EnergyGain.lean": "548df12fe187bd59d831942edca26832009b69f0bf9ce4d2bc3cce52d4b984b4",
     "Applications/N3EnergyHilbert.lean": "1164bb4385b08566fb5c830c0e66b3fd4e44c4c7395cb6d4a22d8ac3da60fca7",
+    "Applications/N3EnergyInhomogeneous.lean": "cc4d684d23a060ec3cbac48cf3a6f29a0d4edd0113eeb1b28bd3942b009fcc06",
     "Applications/N3EnergyInterval.lean": "968928a0aa51a6fd67fabb31c04ba3a7f7f9da4356524f4e6183ebbbacfbb7df",
+    "Applications/N3EnergyLimit.lean": "febb076a5506c21468e636fe64cec381d8d3c31912125c75d07572c310617011",
+    "Applications/N3EnergyLocal.lean": "30929c96da6064a9d0ad59f1eda15659b01fed7ce07b5825d0a11c6dde36ec3a",
     "Applications/N3EnergyMaximum.lean": "3ee83c54c088bf1f56db583aa56294749ead8ad11becc7af4922b1f711f88602",
     "Applications/N3EnergyModel.lean": "f70fb29f59c4d5449d3ab0376fcfbd87e1eca0bef47b0fb78b979326cecf84ac",
     "Applications/N3EnergyOpen.lean": "57fe4852791a90b3092f18fa3a5d38767bb0d244f6e624f6ab26ac798990ce95",
     "Applications/N3EnergyPrimitive.lean": "147c6b1f419028b31c804bceda2383fb32a336ae6756451d1eb8c48f5969351f",
+    "Applications/N3EnergyProfile.lean": "f1a7db430ace0aae294b738470cee8788678160644b63a8146503a5145e0051f",
     "Applications/N3EnergyRatio.lean": "3c4109121b0d36052e6cf97df82f01c09348d22d5b50371d04d6c72b14d313c7",
     "Applications/N3EnergyRegular.lean": "2b18e33ed89ff16df4ca73aa9ad48deead05fcf3bca0d6fad6861f874b9704a2",
     "Applications/N3EnergyRunning.lean": "d78042a4f61c3c52757c34c8dfae8fc92b1a7f606e086e9025cc174459394c02",
+    "Applications/N3EnergyScale.lean": "0f695bc47fde3fd374fc8ed36e66d5d3019ecadb7ca794470de24a4128f4215f",
     "Applications/N3EnergySeparation.lean": "76443c0ecc0dd6bfcf13f9a6277ed04782f9755cb3d2721dbd01c942b2b3a10b",
     "Applications/N3EnergySobolev.lean": "7f3a09633d528293b9cb7b4a0bba39b32ba9008f04d8650500e5325df76dde93",
     "Applications/N3EnergySpatial.lean": "dac8fbc021ec455b353d93df3e112fa268ba9cdfe6de3084752678a7944d596a",
     "Applications/N3EnergyStrict.lean": "c234c05067b10d32ef165e86d7b32191c7f761b1b11682dff815607526c0da2d",
     "Applications/N3EnergyTail.lean": "9b00b465cf514a78c9b150bdff5c6ac7060729e4196ca7233d2fcc9a599b2e9c",
+    "Applications/N3EnergyTrace.lean": "9956104d3c8d378c12bf8bf0260c2e8ad17861f572938cdb300621f17f160cc1",
+    "Applications/N3EnergyTransfer.lean": "e3b32495ccbf53f682c68dc7b335fab49da8f66a1e7035af3faff6de071fb6ca",
     "Applications/N3EnergyVariation.lean": "8bd6cd6425dc17388e201f4a7800f7d961e09ccfe05c9a279fe08006f460baf4",
     "Applications/N3Horizon.lean": "ab8d4c145906ec51ad251dcb6c89a93ff5dcba4ef9b8a2da8c955a1c6bb88a10",
     "Applications/N3Interior.lean": "2c15ce6964117cbf4e405eaf1d2d430709b1b62e1f0f6cbfe80cd8538a253a49",
@@ -97811,6 +102089,11 @@
     "Applications/N9.lean": "24dc965036cd5c4a54118683af126d91a347764dcc1eb080845b95574046567a",
     "Applications/N9Block.lean": "2fae3d7c02e5d29f35c5b161eb3523d643510dcabb06885ee6c459c2b3f6eb5c",
     "Applications/N9Divergence.lean": "6ec9fb0b516d654825fd85fa5c61c24544d8a2f8c552339653290fc9ebb70d5f",
+    "Applications/N9Projection.lean": "a14b4a3f1c3212338cb67b57c55b26dc922f58ce087aa377056c018152acea7f",
+    "Applications/N9ProjectionDiffusion.lean": "73bda67d107cb66ee11945db83e3c9823381df4f87ea571ffb2d3454de3634bd",
+    "Applications/N9ProjectionModes.lean": "16d5a1e3ace41429fb7d26d3f1f6947486893d9cab7c8c38faec4493f280b794",
+    "Applications/N9ProjectionSine.lean": "b22410ab0415e01689ba65aaccb29ae8cc47ec4b10d65419a953167bc942f054",
+    "Applications/N9ProjectionTorus.lean": "591abfbaf14ebdc306edc7d9da65fbc7c9cf869dae0a9070b8f5cc8410de0dc3",
     "Applications/N9Series.lean": "4d8c239773a81b1c130f6d319d1fbdf5846400331af92f0b44637c00132afe01",
     "Applications/N9Zeros.lean": "b38d6e7122d8307f3f0374cb4eba0266395036cd971640cdc3d443f2c93af154",
     "Applications/P1.lean": "e1c3f56c0a04f2ed151002f6e7399a61e8f9c0e4ef72d53c7dc8f80a8eb9196a",
@@ -97905,6 +102188,7 @@
     "Applications/S15.lean": "1080d0ff82b01aaf735eb6c2f8c912edf2b3b3f038c27833bcbb3fd8b12e5bbf",
     "Applications/S15Cartesian.lean": "6dd2479b39aae35fd6ccc3aa2fe8089b3f7945af99e590eb7121b7fcb114a704",
     "Applications/S15CartesianGrid.lean": "9cdc7f25de909c8a28acc41786cf22ccfba1a8bb7b2ed1e98314941a62f08a1a",
+    "Applications/S15CartesianPV.lean": "52eb51bc710166fc59379a04d1bd1274cd031981d21c5aaa66aa664cb4794f7d",
     "Applications/S15CartesianRadial.lean": "2399699db295cae3cb9aeda7161e9aefc0afbb002c13e586e3171a7fa99a8c0b",
     "Applications/S15Green.lean": "b9fa5e458d6fd44a102741f6b8c1f010a2fd3b139b7941d44fa043ec8d03d31f",
     "Applications/S15Jump.lean": "199b6838d1b185f23f7ba7fbefc81dc6288db411d7595263c7586fb0aa750a0c",
@@ -98161,7 +102445,7 @@
     "NonlocalKernel/WeakTimeOrder.lean": "321cac99172c8717d60a3caa714dc1fdc9ea3e2f5062bc36a274384f71e17c5d",
     "NonlocalKernel/WeightedCalculus.lean": "67573603d1cfdbfd31664558aadbeecba418b203791e566445cd6d272251685c",
     "NonlocalKernel/Wiener.lean": "d9085a868ebdbd8217d2b4df83ee902a7470ec604323907de8f26eae853b9a9a",
-    "editions.json": "71710fd07e8328a2d7db6ac82d174f903e7c7e2168e4b1469664ae85deae3836",
+    "editions.json": "1dee60bdf9a449418a6465d0e8accb40cc0b9102866b7b5253a1dd05b624510f",
     "lake-manifest.json": "1829aae35d9a5fdbdd9ec5e4bc64f4569ebf8cdded7c501e33c2753afd920978",
     "lakefile.toml": "723cde1ba7240f80320359cc16e6c1333ffd02c69a11053949003036888f265a",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -98170,7 +102454,7 @@
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "c0b653014d4c574fd6b858694c46eab922f6b764adddaffdbde3b21c480cb088",
     "scripts/report.mjs": "22db5db56ba37955daac0439a6815ca42dfb1249c1ce361be1472d60a039a14f",
-    "targets.json": "20c9f857f1ebe37d516637f656e1ec117ca9c4be4b6d6d78d3efc9bbe696d6c7"
+    "targets.json": "8e8ab3d750f00328bf7f973ccaa9736da5f99c33502a6e5e505d851f14eafb31"
   },
-  "digest": "51e1ee6e5e19eef361068878c4c4db8a3bc7a41c57d61c28c4242a664875ea4a"
+  "digest": "8cf3b90a36a37e6e1ebb0d93485fd5e16c9cc809882c9e0cee71077b3fb5a86c"
 }
