@@ -2,8 +2,8 @@
 
 A Lean 4 library for nonlocal analysis and a separate collection of paper-specific proofs.
 The library is designed to be imported one mathematical topic at a time.
-An application records one implication, special case, model, example, or obstruction at a time.
-A successful build alone says nothing about the equivalence of these statements to an entire paper.
+A paper application can establish a versioned result, one proof step, a model result
+or a worked example. A successful build alone cannot establish fidelity to a paper.
 
 ## Acknowledgements and provenance
 
@@ -74,7 +74,15 @@ or integrability. Read the doc comment, the definitions, and the type before usi
    `--verify-only` checks the stored receipt, source hashes and mappings without running Lean.
    A matching checksum detects changes. It does not authenticate a publisher.
 
-## Inspect two proof paths
+## Inspect three proof paths
+
+- [S12, Theorems 4.10 and 5.6](Applications/S12InterpolationLocalRates.lean)
+  compare the reconstructed displacement with a smooth local solution on a fixed
+  neighborhood. Start with the [grid norm](Applications/S12NormEquivalence.lean)
+  and [stability estimates](Applications/S12InterpolationStability.lean).
+  The exact-integration estimate allows independent refinements. The finite sum
+  uses a fixed ratio and a reflection-symmetric rule. Both specify which extension
+  supplies the exterior values. The Atlas entries are explicit revisions.
 
 - [N3, Theorem 3.10](Applications/N3Mixed.lean) has two estimates in the original
   coordinates. Read [the row definition](NonlocalKernel/HalfCoordinates.lean), the
@@ -97,14 +105,18 @@ or integrability. Read the doc comment, the definitions, and the type before usi
 
 ## Interpret the scope
 
+- **Full** means one named theorem covers the recorded statement under the listed
+  hypotheses. For a revision, the scope is the revised text. Open the exact edition,
+  comparison note, Lean type and proof. Matching the type to the source is a separate
+  mathematical review. Other declarations for that result retain their own scopes.
+
 - **Step** covers the stated Lean implication, often under additional conditions or in a
   reduced setting. Check the source to assess whether the hypotheses follow in the paper.
 - **Model** covers a related mathematical model. The exact edition or full-text correspondence
   still requires review.
 - **Experiment** covers a mathematical property of a worked example. It cannot certify the
   general boundary-value problem.
-- **Counterexample** proves a construction for specified quantifiers and assumptions. Inspect
-  these carefully before interpreting the result for other formulations.
+- Historical counterexamples and internal review notes stay outside the public package.
 
 Unmapped helper lemmas and provisional models have no Atlas claim status. Paper reviews and
 verdicts are maintained separately. An absent mapping is a gap in this release, with no
@@ -119,7 +131,7 @@ Keep a working baseline as long as it meets the requirements. For a coordinated 
 the pins and provenance, rerun both builds, the external client and the inspection, then check
 the statement and evidence changes before replacing the receipt.
 
-`editions.json` lists each positively matched step or counterexample by exact ID.
+`editions.json` records the exact IDs of reviewed statements and steps.
 Its year concerns the cited text, which can predate the year on the paper card.
 `sha256` records a known file digest, and `atlasSha256` preserves the digest on the Atlas
 paper record. A null digest means the corresponding bytes were unavailable for comparison.
@@ -127,6 +139,12 @@ The receipt checks these records and bindings. It does not download or authentic
 An unregistered application defaults to a model even if the catalog has a full-text entry.
 Before registering a step, inspect its edition, locator and mathematical scope, then add its
 exact versioned ID in sorted order. A later revision requires a separate review.
+
+A full entry also records the primary declaration, an explanation of the correspondence,
+the reviewed Git revision, the edition digest and the target and proof fingerprints.
+The proof fingerprint covers the checked type, toolchain, package lock and transitive
+project sources. Changing a reviewed statement or any of these proof inputs requires a
+fresh review before the full status can be retained.
 
 When adding a module, run `node scripts/modules.mjs --write`. To add a new mapping, use a
 standalone `-- claim: ID@version` on the line before the theorem's doc comment. State the

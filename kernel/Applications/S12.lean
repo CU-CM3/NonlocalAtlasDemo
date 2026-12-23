@@ -24,7 +24,7 @@ theorem lameLowerBound {μ lam bond dil c n : ℝ}
   ⟨mul_pos hμ hc, coercive_add hμ.le (sub_nonneg.mpr hlam) hd hb⟩
 #print axioms lameLowerBound
 
--- claim: S12-T4.1@1
+-- claim: S12-T4.1@2
 /-- Transfer a Galerkin energy bound to a collocation residual by comparison
     and duality. n measures the reconstructed displacement, r the sampled load.
     The symbol comparison, grid norm equivalence and uniform constants
@@ -38,7 +38,7 @@ theorem collocationStability {g p c k n r : ℝ}
 
 variable {V X Y : Type*} [NormedAddCommGroup V] [NormedAddCommGroup X] [NormedAddCommGroup Y]
 
--- claim: S12-T4.8@1
+-- claim: S12-T4.8@2
 /-- Same load, fixed horizon. Pass the interpolation and consistency rates to the solution. -/
 theorem fixedHorizon (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
     {c I J h : ℝ} (hc : 0 < c) (stable : ∀ w, c * ‖R w‖ ≤ ‖A w‖)
@@ -49,7 +49,7 @@ theorem fixedHorizon (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
   ring
 #print axioms fixedHorizon
 
--- claim: S12-T4.10@1
+-- claim: S12-T4.10@2
 /-- Split the defect at the nonlocal load g before taking the two-parameter limit.
     No ratio restriction on h and δ. Both the discrete error and the
     localization error require uniform bounds. -/
@@ -62,7 +62,7 @@ theorem localRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f g : Y)
   nlinarith only [mul_nonneg hI (sq_nonneg δ)]
 #print axioms localRate
 
--- claim: S12-T5.1@1
+-- claim: S12-T5.1@2
 /-- Strict positivity of a directional symbol at a fixed frequency.
     A single active node must have a nonzero projection and a non-resonant phase.
     A uniform lower bound over the entire frequency domain remains open. -/
@@ -73,7 +73,7 @@ theorem nonresonantSymbol {ι : Type*} (s : Finset ι) (w phase proj : ι → �
   exact NonlocalKernel.Symbol.directional_pos s w phase proj positive active
 #print axioms nonresonantSymbol
 
--- claim: S12-T5.1@1
+-- claim: S12-T5.1@2
 /-- A lower bound at once for a whole frequency set if a subset of the
 stencil remains in the principal phase interval and controls the second
 moment. These are sufficient extra conditions, not consequences of positivity. -/
@@ -86,7 +86,7 @@ theorem principalStencil {ι Ω : Type*} {t s : Finset ι} (ht : t ⊆ s)
     (NonlocalKernel.Symbol.directional_lower ht w (phase ξ) (proj ξ) hw (hp ξ))
 #print axioms principalStencil
 
--- claim: S12-T5.6@1
+-- claim: S12-T5.6@2
 /-- Quasi-discrete branch, δ = M h. Constants may depend on M and the node family.
     Check the normalized stencil moments, non-resonance, smooth extension
     and compatibility of the load separately. -/

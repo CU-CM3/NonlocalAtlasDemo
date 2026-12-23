@@ -95,27 +95,27 @@ export const notes = {
     'Build the energy space and prove the uniform bond inequality and inner product laws.',
     'λ ≥ μ 时膨胀项保持键能给出的下界。',
     '构造能量空间，证明统一键能界与内积性质。'],
-  'S12-T4.1@1': [
+  'S12-T4.1@2': [
     'Transfer a Galerkin energy bound by symbol comparison and a duality estimate.',
     'Prove the comparison and uniform norm equivalences for the specified RK grid.',
     '由符号比较与对偶估计，将 Galerkin 能量下界传给配点法。',
     '验证指定 RK 网格的符号比较与统一范数等价。'],
-  'S12-T4.8@1': [
+  'S12-T4.8@2': [
     'Stability and interpolation transfer an O(h²) defect to the reconstructed solution.',
     'Establish stability and both approximation estimates with the required smooth extension.',
     '利用稳定性和插值界，将二阶残差界传给重构解。',
     '在光滑延拓条件下证明稳定性和两项逼近估计。'],
-  'S12-T4.10@1': [
+  'S12-T4.10@2': [
     'Separate grid and model errors to obtain O(h² + δ²) without fixing their ratio.',
     'Verify the RK operator, uniform stability, smooth extension and load consistency.',
     '拆分网格与模型误差，得到不固定比例的 O(h² + δ²) 界。',
     '核对 RK 算子并证明统一稳定性、光滑延拓与载荷相容性。'],
-  'S12-T5.1@1': [
+  'S12-T5.1@2': [
     'One active non-resonant node makes the directional symbol positive at a given frequency.',
     'Verify the node family and its moments. Pointwise positivity still needs a uniform lower bound.',
     '一个投影非零且不共振的节点可保证指定频率的方向符号为正。',
     '核对节点族与矩条件，从逐频正性推进到一致下界。'],
-  'S12-T5.6@1': [
+  'S12-T5.6@2': [
     'For fixed δ = M h the quasi-discrete estimate gives a quadratic rate with an explicit M factor.',
     'Establish stability and the defect bound for the given quadrature, extension and loads.',
     '固定 δ = M h，得到显含比例因子的准离散二阶界。',

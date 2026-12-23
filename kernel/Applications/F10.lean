@@ -22,7 +22,7 @@ open scoped InnerProductSpace
 variable {E H X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E]
 
--- claim: F10-t3-9@1
+-- claim: F10-t3-9@2
 /-- Theorem 3.9, p. 391. Solve on the closed kernel of a normalized mean,
 extend the weak equation to every test and prove uniqueness modulo constants.
 The fractional form must be realized on a Hilbert space with the stated

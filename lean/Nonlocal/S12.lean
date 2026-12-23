@@ -22,7 +22,7 @@ theorem lameLowerBound {μ lam bond dil c n : ℝ}
     (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr hlam) hd))
 #print axioms lameLowerBound
 
--- claim: S12-T4.1@1
+-- claim: S12-T4.1@2
 /-- Transfer a Galerkin energy bound to a collocation residual by comparison
     and duality. n measures the reconstructed displacement, r the sampled load.
     原文的符号比较、网格范数等价与统一常数仍需证明。 -/
@@ -50,7 +50,7 @@ theorem reconstruction (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
   apply (norm_sub_le_norm_sub_add_norm_sub u (R p) (R z)).trans
   exact add_le_add interp ((le_div_iff₀ hc).mpr (by rw [mul_comm]; exact h.trans consistency))
 
--- claim: S12-T4.8@1
+-- claim: S12-T4.8@2
 /-- Same load, fixed horizon. Pass the interpolation and consistency rates to the solution. -/
 theorem fixedHorizon (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
     {c I J h : ℝ} (hc : 0 < c) (stable : ∀ w, c * ‖R w‖ ≤ ‖A w‖)
@@ -61,7 +61,7 @@ theorem fixedHorizon (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)
   ring
 #print axioms fixedHorizon
 
--- claim: S12-T4.10@1
+-- claim: S12-T4.10@2
 /-- Split the defect at the nonlocal load g before taking the two-parameter limit.
     不限制 h 和 δ 的比例。离散误差和局部化误差必须具有统一界。 -/
 theorem localRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f g : Y)
@@ -76,7 +76,7 @@ theorem localRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f g : Y)
     (le_refl _)
 #print axioms localRate
 
--- claim: S12-T5.1@1
+-- claim: S12-T5.1@2
 /-- Strict positivity of a directional symbol at a fixed frequency.
     A single active node must have a nonzero projection and a non-resonant phase.
     只给逐频正性，尚无对整个频域一致的下界。 -/
@@ -92,7 +92,7 @@ theorem nonresonantSymbol {ι : Type*} (s : Finset ι) (w phase proj : ι → �
     exact ⟨i, hi, mul_pos (mul_pos (positive i hi) (sub_pos.mpr hphase)) (sq_pos_of_ne_zero hp)⟩
 #print axioms nonresonantSymbol
 
--- claim: S12-T5.6@1
+-- claim: S12-T5.6@2
 /-- Quasi-discrete branch, δ = M h. Constants may depend on M and the node family.
     需另外验证归一化点族的矩、非共振、光滑延拓与同一载荷的相容性。 -/
 theorem quadratureRate (R : V →+ X) (A : V →+ Y) (u : X) (p z : V) (f : Y)

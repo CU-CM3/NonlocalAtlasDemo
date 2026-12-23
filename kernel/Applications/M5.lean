@@ -85,7 +85,7 @@ theorem stencil_growth (g : Neighbours ι) {rx ry : ℝ} (hx : 0 ≤ rx) (hy : 0
     (mul_le_mul_of_nonneg_left (hp _ _) hx))
     (mul_le_mul_of_nonneg_left (hp _ _) hy)).trans_eq (by ring)
 
--- claim: M5-t3-1@1
+-- claim: M5-t3-1@2
 /-- Section 3. Under the stated CFL restriction the five-point stencil is
 nonexpansive, including repeated neighbours at edges and corners. We prove
 unique steps and the maximum bound for any such neighbour maps. -/

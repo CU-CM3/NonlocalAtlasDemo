@@ -2,13 +2,17 @@
 
 Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and research evidence.
 
-## Lean proof steps
+## Reading Lean and numerical evidence
 
+- Open `#paper/S12/S12-T4.10%402?section=theory` for a revised result with an explicit exterior-data convention. Compare it with `#paper/S12/S12-T5.6%402?section=theory` to see where finite quadrature changes the refinement path.
+- The original review colors remain on the result tiles. Blue Lean and numerical marks record separate checks. Light blue means partial coverage in the indicated category. Dark blue covers one exact mathematical statement or one complete recorded experiment. A green review or a blue numerical mark cannot supply a Lean proof.
+- **Fully verified** names one primary Lean theorem with a statement comparison, a pinned paper edition, and matching proof and target fingerprints. The supporting lemmas keep their own labels. A revised result covers only its displayed version. Models and worked examples have dedicated labels and never count as partial proofs.
 The [NonlocalKernel snapshot](kernel/README.md) contains a reusable Lean library and separate paper applications. Build or start the site as described below. Choose **Lean library**, or append `?lean=` to the local site address. Use **With Lean evidence** in [the results view](#browse-and-search) to restrict a search to exact result versions with a linked declaration. The searchable library also lists unverified versions.
 
 - Open `?lean=S02-lemma-1%401&declaration=Applications.S02.uniformSpectralError` to compare the Lean type with the paper statement and hypotheses. The paper link preserves the selected declaration. Use **Open cited edition** for the source of this result. The publication record can refer to another edition.
 - The public whitelist omits withdrawn papers, refuted versions and results linked through documented issue propagation. Citation alone has no effect on a result's status. Historical reviews remain available for regression checks outside the website.
 - Select a numbered square on a paper or in the results matrix. Linked code opens directly in the existing detail panel. Switch between declarations to inspect separate steps, or open the whole file for context. A proof step, related model and worked example have different meanings. The scope note explains what the displayed Lean type covers. A result without a link has no kernel verification here.
+- A numerical entry provides its run conditions, measured values, limitations, and data where available. A damaged or missing run record suppresses that numerical mark. The Lean evidence is independent.
 - Select **Kernel** to browse reusable theorems, their dependencies and the results that use them. Download the source archive for a standalone Lake project.
 
 The site build checks the pinned [receipt](kernel/audit.json), [version bindings](kernel/targets.json), source hashes and archive without invoking Lean. The browser checks the public data against the digest in this build's HTML before showing Lean links. Use localhost or HTTPS for Web Crypto. After the site build, run the checks below from the repository root. The final command requires Lean and rebuilds the proofs.

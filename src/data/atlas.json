@@ -21443,6 +21443,367 @@
       "reviewNotes": [
         "With the negative exponent fixed on p. 1, differentiation has a positive imaginary multiplier. This version corrects the leading sign of (7) on p. 6 while keeping the normalization and the definition of the derivative unchanged."
       ]
+    },
+    {
+      "id": "M5-t3-1@2",
+      "visibility": "public",
+      "paperId": "M5",
+      "version": 2,
+      "title": "Well-posedness and maximum-norm stability of the two-dimensional reflected scheme",
+      "statement": "The nodal history through level \\(K\\) exists and is unique. If \\(r_x+r_y\\le1/2\\), then \\[\\max_{i,j}|u^k_{ij}|\\le e^T\\max_{\\overline\\Omega}|u_0|\\qquad(0\\le k\\le K).\\]",
+      "assumptions": [
+        "Let \\(L,W,T>0\\) and let \\(M,N,K\\) be positive integers. Set \\(\\Delta x=2L/M,\\ \\Delta y=2W/N,\\ \\Delta t=T/K\\). Sample continuous initial data at all grid nodes on the closed rectangle \\([-L,L]\\times[-W,W]\\).",
+        "Include the first update and apply (34) for \\(0\\le k<K\\), \\[(u^{k+1}-u^k)/\\Delta t=\\delta_x^2 u^k+\\delta_y^2 u^k+u^k-(u^k)^2u^{k+1}.\\] Use centered differences, reflect the ghost nodes as in (35) and set \\(r_x=\\Delta t/\\Delta x^2,\\ r_y=\\Delta t/\\Delta y^2\\)."
+      ],
+      "locator": "Atlas revision of Theorem 3.1. §3, PDF pp. 6–8 (printed pp. 38–40), (27), (33)–(45), proof of Theorem 3.1, with the initial update explicit.",
+      "scope": "Equation (45) gives the bound for the local problem with Neumann data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1",
+      "sourceUrl": "https://www.math.ualberta.ca/ijnam/Volume-6-2009/No-1-09/2009-01-03.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The statement cites the one-dimensional (28)–(29), while its double-index maximum and proof use (33), (36)–(44). The printed index range following (34) omits k=0. We use the two-dimensional stencil and include the first update required by the induction. At k=0 only a bound by the continuous maximum is needed."
+      ]
+    },
+    {
+      "id": "S12-T4.1@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Uniform stability of RK collocation",
+      "number": "Theorem 4.1",
+      "statement": "There exists \\(C=C(\\Omega,\\delta_0,H_0)>0\\), with dependence on the fixed kernel, material and grid shape parameters suppressed, such that for all \\(0<\\delta\\le\\delta_0\\) and \\(u\\in S(\\square\\cap\\Omega;\\mathbb R^d)\\), \\[|r_\\Omega^h(-\\mathcal L_\\delta^Su)|_h\\ge C\\|u\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}.\\] The lower bound does not deteriorate with \\(h_{max}\\) or \\(\\delta\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "Use a measurable radial profile. Interpret the singular bond integral as a symmetric principal value, equivalently by the centered difference for smooth inputs. Compute the nonlocal dilatation at all required grid sites, including exterior sites, before the outer gradient.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Theorem 4.1. arXiv v2, manuscript and PDF pp. 12 and 16. These page numbers have not been mapped to the journal pagination.",
+      "scope": "The RK collocation scheme (27) evaluates the nonlocal integrals exactly. The theorem is specific to the designated RK basis and particle layout.",
+      "importance": "This central stability result compares the Galerkin and collocation symbols in Fourier space, controls the discrete solution and supplies stability for Theorems 4.8 and 4.10.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The stability estimate is uniform on a refining grid family with a fixed upper bound on the mesh size. The same constant need not control indefinitely coarser single-node grids. The grid norm uses the entire zero-extended reconstruction."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-T5.1@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Stability of RK collocation with finite quadrature",
+      "number": "Theorem 5.1",
+      "statement": "For (28) with the paper's quasi-discrete quadrature, there exists \\(C=C(\\Omega,\\delta_0,M_0)>0\\) such that \\[|r_\\Omega^h(-\\mathcal L_{\\delta,\\epsilon}^Su)|_h\\ge C\\|u\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\qquad(u\\in S(\\square\\cap\\Omega;\\mathbb R^d)).\\] For fixed \\(M_0\\) and a fixed family of normalized quadrature points, the constant does not deteriorate with \\(h_{max}\\) or \\(\\delta\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "In §2.2, \\(B_\\delta^\\epsilon\\) is a finite symmetric set of quadrature points with positive weights. The normalized spacing \\(\\epsilon_1=\\epsilon/\\delta\\) is fixed and the weights satisfy \\(\\omega_\\delta(s)=\\delta^d\\omega(s/\\delta)\\).",
+        "(13): \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)|s|^2=d\\).",
+        "Equation (22) requires \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)s_i^2s_j^2/|s|^2=\\int_{B_1}\\rho(|s|)s_i^2s_j^2/|s|^2\\,ds\\) for \\(i,j=1,\\ldots,d\\). With reflection symmetry this additional moment condition gives exactness for quadratic polynomials. Exactness for the weighted volume alone is insufficient.",
+        "Section 5 and the proof of Lemma 5.3 assume \\(\\delta=M_0h_{max}\\) with \\(M_0>0\\) fixed. Choose quadrature points that keep the discrete Fourier symbol nondegenerate at every nonzero grid frequency. Page 23 explains that points with irrational coordinate ratios can exclude simultaneous resonances. Positive weights, symmetry and the moment conditions are essential.",
+        "Use a measurable radial profile. Interpret the singular bond integral as a symmetric principal value, equivalently by the centered difference for smooth inputs. Compute the nonlocal dilatation at all required grid sites, including exterior sites, before the outer gradient.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm.",
+        "Each coordinate reflection permutes the quadrature nodes and preserves their weights. This cancels mixed moments that have an odd exponent in any coordinate. Nodes are nonzero and lie in the physical horizon.",
+        "Set \\(H_0=\\delta_0/M_0\\)."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Theorem 5.1. arXiv v2, manuscript and PDF pp. 21 and 25. These page numbers have not been mapped to the journal pagination.",
+      "scope": "The ratio \\(\\delta/h_{\\max}\\) is fixed. The chosen quadrature family has positive weights, symmetry and exact moments. The stability constant may depend on this fixed construction.",
+      "importance": "The estimate guarantees stability after replacing the integrals by finite sums. The proof uses Lemma 5.3 to compare the resulting symbol with the collocation symbol for exact integration.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "We specify the node symmetries used by the stability argument and the exterior dilatation convention. With a fixed horizon ratio, the mesh bound follows from the bound on the horizon."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-T4.8@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Uniform second-order convergence to the fixed-horizon nonlocal solution",
+      "number": "Theorem 4.8",
+      "statement": "For each fixed \\(\\delta\\in(0,\\delta_0]\\), let \\(u^\\delta\\) be the continuum nonlocal solution and \\(u^{\\delta,h}\\) the collocation solution of (27). If \\(u^\\delta\\in C^4(\\{x:\\mathrm{dist}(x,\\Omega)<2\\delta\\};\\mathbb R^d)\\) and \\(|u^{\\delta(4)}|_\\infty\\) is uniformly bounded in \\(\\delta\\), then \\[\\|u^\\delta-u^{\\delta,h}\\|_{L^2(\\Omega;\\mathbb R^d)}\\le Ch_{max}^2.\\] The constant C is independent of \\(h_{max}\\) and \\(\\delta\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The theory applies to the static linear state-based peridynamic Navier equation with homogeneous Dirichlet volume constraints. It does not establish convergence for dynamic fracture, arbitrary nonlinear constitutive laws or arbitrary boundary conditions.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "Use a measurable radial profile. Interpret the singular bond integral as a symmetric principal value, equivalently by the centered difference for smooth inputs. Compute the nonlocal dilatation at all required grid sites, including exterior sites, before the outer gradient.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm.",
+        "Take the solution of (9) extended by zero outside \\(\\Omega\\). It is \\(C^4\\) on the open collar \\(\\{x:\\exists y\\in\\Omega,\\ |x-y|_2<2\\delta\\}\\), with a fourth derivative bound uniform in \\(\\delta\\). The continuum equation holds pointwise throughout \\(\\Omega\\). Use the same load in (27) and zero exterior coefficients."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Theorem 4.8. arXiv v2, manuscript and PDF pp. 19–20. These page numbers have not been mapped to the journal pagination.",
+      "scope": "The nonlocal discretization error for smooth solutions with uniform regularity. The estimate gives no second-order rate for fracture or for solutions with jumps.",
+      "importance": "The proof derives a measurable numerical error from stability and consistency. It invokes Theorem 4.1 and Lemma 4.7, then uses the RK approximation and the triangle inequality.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The collar, the pointwise equation and the uniform derivative bound specify the regularity used at the boundary. The extension vanishes outside the body. The bound is uniform over grids with a fixed maximum allowed spacing."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-T4.10@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "Asymptotic compatibility of RK collocation with exact integration",
+      "number": "Theorem 4.10",
+      "statement": "Let \\(u^0\\in C^4(\\overline\\Omega;\\mathbb R^d)\\) be the exact solution of the local Navier problem, and let \\(u^{\\delta,h}\\) be the collocation solution of (27) with the prescribed extension and compatible data. Then \\[\\|u^0-u^{\\delta,h}\\|_{L^2(\\Omega;\\mathbb R^d)}\\le C(h_{max}^2+\\delta^2).\\] The approximation recovers the local solution as the mesh size and the horizon tend to zero together. This case requires no fixed \\(\\delta/h_{max}\\).",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The equations are static and linear. The difference between the discrete coefficients and the samples of the prescribed extension has homogeneous exterior data. The result concerns this data convention for the peridynamic Navier equation.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "Use a measurable radial profile. Interpret the singular bond integral as a symmetric principal value, equivalently by the centered difference for smooth inputs. Compute the nonlocal dilatation at all required grid sites, including exterior sites, before the outer gradient.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm.",
+        "Choose a fixed extension \\(U\\) of the local solution. On the open neighborhood \\(\\{x:\\exists y\\in\\Omega,\\ \\|x-y\\|_\\infty<\\varepsilon\\}\\) it is \\(C^4\\), with \\(\\varepsilon>2\\delta_0+4H_0\\). Use its samples as coefficients at every exterior site. In \\(\\Omega\\) require \\(-\\mathcal L_0^S U=f_0\\) and \\(|f_i-f_{0,i}|\\le E\\delta^2\\) with fixed \\(E\\ge0\\) for each component. Identical loads give E = 0."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Theorem 4.10. arXiv v2, manuscript and PDF pp. 20–21. These page numbers have not been mapped to the journal pagination.",
+      "scope": "This joint limit uses exact nonlocal integration. The arbitrary-path conclusion cannot be transferred directly to finite quadrature.",
+      "importance": "The theorem makes asymptotic compatibility explicit. The mesh size h and the horizon \\(\\delta\\) can shrink independently, with an error controlled by \\(h^2+\\delta^2\\). It uses Theorem 4.1 and Lemma 4.9.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This statement specifies how the exact local solution supplies the exterior grid data. Smoothness of an arbitrary zero extension does not follow from smoothness on the closed body. The loads may agree exactly or differ by the stated second-order term."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S12-T5.6@2",
+      "visibility": "public",
+      "paperId": "S12",
+      "version": 2,
+      "title": "The finite-quadrature scheme recovers the local solution along a fixed-ratio path",
+      "number": "Theorem 5.6",
+      "statement": "Let \\(u^0\\) be the local solution with the specified smooth extension and matching exterior data. For \\(0<\\delta\\le\\delta_0\\), let \\(u^{\\delta,\\epsilon,h}\\) be the numerical solution of (28) and fix \\(\\delta/h_{max}=M_0\\). Then \\[\\|u^0-u^{\\delta,\\epsilon,h}\\|_{L^2(\\Omega;\\mathbb R^d)}\\le C(h_{max}^2+\\delta^2).\\] This gives second-order convergence to the local limit along the specified fixed-ratio path.",
+      "assumptions": [
+        "Let d = 2 or 3 and let \\(\\Omega\\subset\\mathbb R^d\\) be a bounded open set. Take \\(\\Omega_I=\\{x\\notin\\Omega:\\operatorname{dist}(x,\\Omega)\\le2\\delta\\}\\), \\(\\Omega_\\delta=\\Omega\\cup\\Omega_I\\) and \\(0<\\delta\\le\\delta_0\\).",
+        "The kernel satisfies (2)–(3), with \\(\\rho_\\delta(|s|)=\\delta^{-d-2}\\rho(|s|/\\delta)\\). The profile \\(\\rho\\) is nonnegative, radially nonincreasing and supported in \\(B_1\\), with \\(\\int_{B_1}\\rho(|s|)|s|^2ds=d\\). Hence the weighted volume is m(x) = d.",
+        "The constant Lamé parameters satisfy \\(\\mu>0\\) and \\(\\lambda\\ge\\mu\\). These material restrictions are part of the numerical stability analysis. The analysis does not establish the result for arbitrary elastic parameters.",
+        "The equations are static and linear. The difference between the discrete coefficients and the samples of the prescribed extension has homogeneous exterior data. The result concerns this data convention for the peridynamic Navier equation.",
+        "Section 3 uses a rectangular Cartesian grid \\(x_k=k\\odot h\\) with \\(h=h_{max}\\widehat h\\), fixed \\(\\widehat h\\), \\(\\max_j\\widehat h_j=1\\) and \\(\\min_j\\widehat h_j>0\\). The grid spacings may differ by direction. Arbitrary unstructured point clouds lie outside this assumption.",
+        "Equations (24)–(25) define \\(\\Psi_k(x)=\\prod_{j=1}^d\\phi(|x_j-x_{kj}|/(2h_j))\\) with \\(\\phi(r)=2/3-4r^2+4r^3 (0\\le r\\le1/2)\\) and \\(\\phi(r)=\\frac43(1-r)^3 (1/2\\le r\\le1)\\). The shape function vanishes elsewhere.",
+        "Both displacement and nonlocal dilatation use RK approximations. Substitution yields the composite term \\(\\mathcal G_\\delta\\Pi^h\\mathcal D_\\delta u\\). Simply weighting every integral by particle volumes gives a different construction.",
+        "In §2.2, \\(B_\\delta^\\epsilon\\) is a finite symmetric set of quadrature points with positive weights. The normalized spacing \\(\\epsilon_1=\\epsilon/\\delta\\) is fixed and the weights satisfy \\(\\omega_\\delta(s)=\\delta^d\\omega(s/\\delta)\\).",
+        "(13): \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)|s|^2=d\\).",
+        "Equation (22) requires \\(\\sum_{s\\in B_1^{\\epsilon_1}}\\omega(s)\\rho(|s|)s_i^2s_j^2/|s|^2=\\int_{B_1}\\rho(|s|)s_i^2s_j^2/|s|^2\\,ds\\) for \\(i,j=1,\\ldots,d\\). With reflection symmetry this additional moment condition gives exactness for quadratic polynomials. Exactness for the weighted volume alone is insufficient.",
+        "Section 5 and the proof of Lemma 5.3 assume \\(\\delta=M_0h_{max}\\) with \\(M_0>0\\) fixed. Choose quadrature points that keep the discrete Fourier symbol nondegenerate at every nonzero grid frequency. Page 23 explains that points with irrational coordinate ratios can exclude simultaneous resonances. Positive weights, symmetry and the moment conditions are essential.",
+        "Use a measurable radial profile. Interpret the singular bond integral as a symmetric principal value, equivalently by the centered difference for smooth inputs. Compute the nonlocal dilatation at all required grid sites, including exterior sites, before the outer gradient.",
+        "Use \\(\\Omega\\) inside a fixed box of radius \\(R\\) and \\(0<h_j\\le h_{max}\\le H_0\\) with fixed \\(H_0\\). The restriction \\(r^h_\\Omega\\) keeps only interior grid values. Set the remaining coefficients to zero before forming the spline reconstruction in the discrete norm.",
+        "Each coordinate reflection permutes the quadrature nodes and preserves their weights. This cancels mixed moments that have an odd exponent in any coordinate. Nodes are nonzero and lie in the physical horizon.",
+        "Set \\(H_0=\\delta_0/M_0\\).",
+        "Choose a fixed extension \\(U\\) of the local solution. On the open neighborhood \\(\\{x:\\exists y\\in\\Omega,\\ \\|x-y\\|_\\infty<r_0\\}\\) it is \\(C^4\\), with \\(r_0>2\\delta_0+4H_0\\). Use its samples as coefficients at every exterior site. In \\(\\Omega\\) require \\(-\\mathcal L_0^S U=f_0\\) and \\(|f_i-f_{0,i}|\\le E\\delta^2\\) with fixed \\(E\\ge0\\) for each component. Identical loads give E = 0."
+      ],
+      "notation": [
+        "\\(\\mathcal L_\\delta^B u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)(s/|s|\\otimes s/|s|)[u(x+s)-u(x)]ds\\).",
+        "\\(\\mathcal D_\\delta u(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s\\cdot[u(x+s)-u(x)]ds\\). \\(\\mathcal G_\\delta\\theta(x)=\\int_{B_\\delta}\\rho_\\delta(|s|)s[\\theta(x+s)-\\theta(x)]ds\\).",
+        "\\(\\mathcal L_\\delta^S=(C_\\alpha\\mu/m)\\mathcal L_\\delta^B+[C_\\beta d(\\lambda-\\mu)/m^2]\\mathcal G_\\delta\\mathcal D_\\delta\\). For d = 2, take \\((C_\\alpha,C_\\beta)=(16,2)\\). For d = 3, take (30, 3).",
+        "\\(\\mathcal L_0^S u=\\mu\\operatorname{div}(\\nabla u)+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\) is the corresponding local Navier operator.",
+        "\\(r^hu=(u(x_k))\\), and \\(r_\\Omega^h\\) denotes restriction to the interior grid. The interpolation and projection are \\(i^h(u_k)=\\sum_k\\Psi_k u_k\\) and \\(\\Pi^h=i^hr^h\\). The reproducing-kernel (RK) trial space \\(S(\\square\\cap\\Omega;\\mathbb R^d)\\) is indexed by the interior nodes.",
+        "The discrete norm is \\(|(u_k)|_h=\\|i^h(u_k)\\|_{L^2(\\mathbb R^d;\\mathbb R^d)}\\). Extend sequences defined on part of the grid by zero before evaluating it. The quantity \\(|u^{(4)}|_\\infty\\) is the supremum over all fourth-order partial derivatives of all components.",
+        "\\(\\mathcal L_{\\delta,\\epsilon}^S\\) denotes the quasi-discrete operator with the integrals replaced by finite symmetric quadrature with positive weights. When the collocation operators \\(\\mathcal L_\\delta^S\\) and \\(\\mathcal L_{\\delta,\\epsilon}^S\\) act on RK trial functions, the notation includes the projection \\(\\Pi^h\\) of the dilatation. The paper explains this reuse of notation on p. 11."
+      ],
+      "locator": "Atlas revision of Theorem 5.6. arXiv v2, manuscript and PDF p. 28. The page number has not been mapped to the journal pagination.",
+      "scope": "For the quasi-discrete meshfree integration scheme, the proof covers only paths with a fixed horizon-to-mesh ratio. Theorem 4.10 allows arbitrary paths for exact integration.",
+      "importance": "Theorem 5.1 and Lemma 5.5 together establish asymptotic compatibility for an implementable RK collocation scheme with finite quadrature.",
+      "sourceUrl": "https://arxiv.org/pdf/2001.00649v2",
+      "sourceVersion": "arXiv:2001.00649v2, submitted 2020-01-06. The first page of the 41-page author preprint bears the typesetting date 2020-01-07. Journal DOI 10.1016/j.cma.2020.113264.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "We make the extension, the load comparison and the reflections used by the quadrature consistency estimate explicit. Fix the ratio before taking the limit."
+      ],
+      "priority": "core",
+      "section": "theory",
+      "claimKind": "theorem",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "F10-t3-9@2",
+      "visibility": "public",
+      "paperId": "F10",
+      "version": 2,
+      "title": "Compatibility for the fractional Neumann problem with a bounded exterior lifting",
+      "statement": "Problem (3.9) has a weak solution in $H^s_{\\Omega,0}$ exactly when $\\int_\\Omega f=-\\int_{\\mathbb R^n\\setminus\\Omega}g$. Solutions then differ only by a constant.",
+      "assumptions": [
+        "Let $\\Omega$ be bounded and Lipschitz, $0<s<1$, $f\\in L^2(\\Omega)$ and $g\\in L^1(\\mathbb R^n\\setminus\\Omega)$. Assume $\\mathcal N_s\\psi=g$ outside for some $C^2$ function $\\psi$.",
+        "Require the lifting \\(\\psi\\) to be bounded on \\(\\mathbb R^n\\). Interpret the exterior equality almost everywhere, and use the finite-energy solution and tests of Definition 3.6."
+      ],
+      "locator": "Atlas revision of Theorem 3.9. Theorem 3.9, PDF p. 15",
+      "scope": "Condition (3.11) uses exterior volume measure.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.9",
+      "sourceUrl": "https://ems.press/content/serial-article-files/38639?nt=1",
+      "sourceVersion": "Published version (2017)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The nonhomogeneous argument on p. 394 uses the flux identity of Lemma 3.2 on p. 387. We retain its boundedness condition on the lifting and the finite-energy weak formulation. This leaves the reduction to the homogeneous problem within the hypotheses of that identity."
+      ]
+    },
+    {
+      "id": "C9-t3-3@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Local Sobolev bound in the subcritical range",
+      "statement": "The estimate $\\Vert u\\Vert_{L^q(\\Omega)}\\le C\\Vert D^su\\Vert_{L^p(\\mathbb R^N)}$ holds.",
+      "assumptions": [
+        "Take $0<s<1$, $1<p<\\infty$ and $u\\in L^{s,p}(\\mathbb R^N)$ in the Bessel potential notation of the paper.",
+        "Take $q\\ge1$ with $1/q>1/p-s/N$ and the bounded set $\\Omega$ of Section 3.",
+        "Assume \\(sp<N\\), take \\(\\Omega\\) measurable with finite volume and use \\(p^*=Np/(N-sp)\\). The strict inequality is then \\(1\\le q<p^*\\)."
+      ],
+      "locator": "Atlas revision of Theorem 3.3. Theorem 3.3, PDF p. 19",
+      "scope": "The integrability condition uses a strict inequality.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.3",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The strict inequality for q by itself does not restrict the sign of 1/p − s/N. This version uses the range of Theorem 1.8, in which restriction followed by Hölder gives the estimate."
+      ]
+    },
+    {
+      "id": "N19-t2-9@2",
+      "visibility": "public",
+      "paperId": "N19",
+      "version": 2,
+      "title": "Vertical second derivative estimate on a cylinder layer",
+      "statement": "For each such layer, \\[\\int_a^b\\int_\\Omega y^\\beta|\\partial_{yy}U(x,y)|^2\\,dx\\,dy\\le C(b^\\delta-a^\\delta)\\Vert f\\Vert_{L^2(\\Omega)}^2.\\] Here C is independent of the layer endpoints and the load.",
+      "assumptions": [
+        "Use $0<s<1$, $\\alpha=1-2s$ and the spectral spaces of (2.13) on the bounded domain $\\Omega$.",
+        "Take the solution of (2.26) on $\\Omega\\times(a,b)$, $0\\le a<b\\le1$, with $f\\in\\mathbb H^{1-s}$ and $\\delta=\\beta-2\\alpha-1>0$."
+      ],
+      "locator": "Atlas revision of Theorem 2.9. Theorem 2.9, PDF p. 13",
+      "scope": "This Atlas version isolates (2.43) of Theorem 2.9, including layers starting at zero. It makes no assertion about the horizontal and mixed derivatives in (2.42).",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.9",
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/femfl.pdf",
+      "sourceVersion": "Author manuscript (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The two estimates have different weights, powers and regularity requirements. We separate the vertical estimate from the horizontal estimate so evidence for one cannot confer a status on the other."
+      ]
+    },
+    {
+      "id": "L12-t3-1@2",
+      "visibility": "public",
+      "paperId": "L12",
+      "version": 2,
+      "title": "Gaussian coercivity from a normalized mixed-moment bound",
+      "statement": "The coercivity inequality holds with \\((N-1)/N^2\\). For \\(N\\ge3\\), if a common constant \\(c_\\mathcal H\\ge0\\) satisfies \\(M(\\phi)\\ge c_\\mathcal H D(\\phi)\\) for all interactions in the class, it also holds with \\(((N-1)(N-2)c_\\mathcal H+N-1)/N^2\\).",
+      "assumptions": [
+        "Use one observation time, $N>1$ agents, and an exchangeable Gaussian configuration. Assume $\\operatorname{cov}(X_i)-\\operatorname{cov}(X_i,X_j)=\\lambda I_d$ for distinct agents, with $\\lambda>0$.",
+        "Let \\(D(\\phi)=\\mathbb E|F_{12}|^2\\) and, for \\(N\\ge3\\), \\(M(\\phi)=\\mathbb E\\langle F_{12},F_{13}\\rangle\\), where \\(F_{ij}=\\phi(|X_j-X_i|)(X_j-X_i)\\). The interaction is measurable and has finite \\(D(\\phi)\\)."
+      ],
+      "locator": "Atlas revision of Theorem 3.1. Theorem 3.1, PDF pp. 4–5",
+      "scope": "This version concerns one observation time. The coefficient is a valid lower bound. No optimality or uniform positive improvement for arbitrary compact classes is asserted.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10101425",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The statement separates the unconditional diagonal term from the additional lower bound on the normalized cross term. Compactness in a space that permits collapse to zero needs a separate normalization argument."
+      ]
     }
   ],
   "reviews": [
@@ -40317,6 +40678,116 @@
       "locator": "Atlas revision of Theorem 1.4. Theorem 1.4, PDF p. 6",
       "source": "https://arxiv.org/pdf/1403.7942v2",
       "rationale": "With the negative exponent fixed on p. 1, differentiation has a positive imaginary multiplier. This version corrects the leading sign of (7) on p. 6 while keeping the normalization and the definition of the derivative unchanged.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-M5-t3-1-v2",
+      "kind": "repairs",
+      "from": "M5-t3-1@2",
+      "to": "M5-t3-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.1. §3, PDF pp. 6–8 (printed pp. 38–40), (27), (33)–(45), proof of Theorem 3.1, with the initial update explicit.",
+      "source": "https://www.math.ualberta.ca/ijnam/Volume-6-2009/No-1-09/2009-01-03.pdf",
+      "rationale": "The statement cites the one-dimensional (28)–(29), while its double-index maximum and proof use (33), (36)–(44). The printed index range following (34) omits k=0. We use the two-dimensional stencil and include the first update required by the induction. At k=0 only a bound by the continuous maximum is needed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-T4.1-v2",
+      "kind": "repairs",
+      "from": "S12-T4.1@2",
+      "to": "S12-T4.1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.1. arXiv v2, manuscript and PDF pp. 12 and 16. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "The stability estimate is uniform on a refining grid family with a fixed upper bound on the mesh size. The same constant need not control indefinitely coarser single-node grids. The grid norm uses the entire zero-extended reconstruction.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-T5.1-v2",
+      "kind": "repairs",
+      "from": "S12-T5.1@2",
+      "to": "S12-T5.1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.1. arXiv v2, manuscript and PDF pp. 21 and 25. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "We specify the node symmetries used by the stability argument and the exterior dilatation convention. With a fixed horizon ratio, the mesh bound follows from the bound on the horizon.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-T4.8-v2",
+      "kind": "repairs",
+      "from": "S12-T4.8@2",
+      "to": "S12-T4.8@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.8. arXiv v2, manuscript and PDF pp. 19–20. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "The collar, the pointwise equation and the uniform derivative bound specify the regularity used at the boundary. The extension vanishes outside the body. The bound is uniform over grids with a fixed maximum allowed spacing.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-T4.10-v2",
+      "kind": "repairs",
+      "from": "S12-T4.10@2",
+      "to": "S12-T4.10@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.10. arXiv v2, manuscript and PDF pp. 20–21. These page numbers have not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "This statement specifies how the exact local solution supplies the exterior grid data. Smoothness of an arbitrary zero extension does not follow from smoothness on the closed body. The loads may agree exactly or differ by the stated second-order term.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S12-T5.6-v2",
+      "kind": "repairs",
+      "from": "S12-T5.6@2",
+      "to": "S12-T5.6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.6. arXiv v2, manuscript and PDF p. 28. The page number has not been mapped to the journal pagination.",
+      "source": "https://arxiv.org/pdf/2001.00649v2",
+      "rationale": "We make the extension, the load comparison and the reflections used by the quadrature consistency estimate explicit. Fix the ratio before taking the limit.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-F10-t3-9-v2",
+      "kind": "repairs",
+      "from": "F10-t3-9@2",
+      "to": "F10-t3-9@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.9. Theorem 3.9, PDF p. 15",
+      "source": "https://ems.press/content/serial-article-files/38639?nt=1",
+      "rationale": "The nonhomogeneous argument on p. 394 uses the flux identity of Lemma 3.2 on p. 387. We retain its boundedness condition on the lifting and the finite-energy weak formulation. This leaves the reduction to the homogeneous problem within the hypotheses of that identity.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C9-t3-3-v2",
+      "kind": "repairs",
+      "from": "C9-t3-3@2",
+      "to": "C9-t3-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.3. Theorem 3.3, PDF p. 19",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "rationale": "The strict inequality for q by itself does not restrict the sign of 1/p − s/N. This version uses the range of Theorem 1.8, in which restriction followed by Hölder gives the estimate.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N19-t2-9-v2",
+      "kind": "repairs",
+      "from": "N19-t2-9@2",
+      "to": "N19-t2-9@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.9. Theorem 2.9, PDF p. 13",
+      "source": "https://eotarola.mat.utfsm.cl/Archivos/femfl.pdf",
+      "rationale": "The two estimates have different weights, powers and regularity requirements. We separate the vertical estimate from the horizontal estimate so evidence for one cannot confer a status on the other.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-L12-t3-1-v2",
+      "kind": "repairs",
+      "from": "L12-t3-1@2",
+      "to": "L12-t3-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.1. Theorem 3.1, PDF pp. 4–5",
+      "source": "https://par.nsf.gov/servlets/purl/10101425",
+      "rationale": "The statement separates the unconditional diagonal term from the additional lower bound on the normalized cross term. Compactness in a space that permits collapse to zero needs a separate normalization argument.",
       "evidenceIds": []
     }
   ],

@@ -54,7 +54,7 @@ theorem mixedEnergy (hs : s ∈ Ioo (0 : ℝ) 1) (he : ∀ n, 0 < e n)
 
 #print axioms mixedEnergy
 
--- claim: N19-t2-9@1
+-- claim: N19-t2-9@2
 /-- Theorem 2.9, pp. 13–14, only (2.43). On every layer, prove the
 weighted vertical second derivative bound in spectral coordinates.
 The proof estimates the Gamma profiles uniformly at every positive

@@ -763,9 +763,35 @@ function exportRecord( collection, record ) {
     return row;
 }
 
-// A full-text theorem index can qualify a paper before any proof reviews exist.
-// Require a public statement from the selected edition for every listed theorem.
-function hasTheoremIndex( paper, claims ) {
+// A repair can keep an existing place in the index only if the archive
+// contains a full-text extraction for that exact numbered theorem and edition.
+function indexedRepairs( data, withheld ) {
+    const byId = new Map( data.claims.map( ( c ) => [ c.id, c ] ) );
+    const replacements = new Set();
+    for ( const edge of data.edges ) {
+        if ( edge.kind !== 'repairs' || !withheld.has( edge.to ) ) continue;
+        const current = byId.get( edge.from );
+        const original = byId.get( edge.to );
+        if (
+            current?.extractionStatus !== 'repaired_statement' ||
+            original?.extractionStatus !== 'full_text_statement' ||
+            original.section !== 'theory' ||
+            original.claimKind !== 'theorem' ||
+            current.version <= original.version ||
+            current.paperId !== original.paperId ||
+            current.number !== original.number ||
+            current.sourceUrl !== original.sourceUrl ||
+            current.sourceVersion !== original.sourceVersion ||
+            !current.reviewNotes?.length ||
+            !edge.rationale?.trim()
+        )
+            continue;
+        replacements.add( current.id );
+    }
+    return replacements;
+}
+
+function hasTheoremIndex( paper, claims, replacements ) {
     if (
         paper.status !== 'selected' ||
         !paper.theoremIndex?.length ||
@@ -780,7 +806,8 @@ function hasTheoremIndex( paper, claims ) {
                     claim.paperId === paper.id &&
                     claim.section === 'theory' &&
                     claim.claimKind === 'theorem' &&
-                    claim.extractionStatus === 'full_text_statement' &&
+                    ( claim.extractionStatus === 'full_text_statement' ||
+                        replacements.has( claim.id ) ) &&
                     claim.sourceUrl === paper.versionUrl &&
                     claim.sourceVersion === paper.versionLabel,
             )
@@ -790,10 +817,10 @@ function hasTheoremIndex( paper, claims ) {
 }
 
 // Only count distinct neighbors with a checked bibliography, in either direction.
-function selectConnectedPapers( data ) {
+function selectConnectedPapers( data, replacements ) {
     const retained = new Set( data.scope.originalPaperIds );
     for ( const paper of data.papers )
-        if ( hasTheoremIndex( paper, data.claims ) ) retained.add( paper.id );
+        if ( hasTheoremIndex( paper, data.claims, replacements ) ) retained.add( paper.id );
     const minimum = data.scope.minimumCitationNeighbors;
     const neighbors = new Map( data.papers.map( ( paper ) => [ paper.id, new Set() ] ) );
     const checked = new Set(
@@ -986,6 +1013,16 @@ export function publicData( source ) {
         'S12-L5.5@1',
         'S02-theorem-4@1',
         'C9-t1-4@1',
+        'M5-t3-1@1',
+        'S12-T4.1@1',
+        'S12-T5.1@1',
+        'S12-T4.8@1',
+        'S12-T4.10@1',
+        'S12-T5.6@1',
+        'F10-t3-9@1',
+        'C9-t3-3@1',
+        'N19-t2-9@1',
+        'L12-t3-1@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),
@@ -1011,9 +1048,10 @@ export function publicData( source ) {
         );
         if ( !paper.theoremIndex.length ) delete paper.theoremIndex;
     }
+    const replacements = indexedRepairs( data, withheld );
     restrictRecords( data, kept, withheld );
     dateExtractionNotes( data );
-    if ( data.scope.originalPaperIds ) selectConnectedPapers( validate( data ) );
+    if ( data.scope.originalPaperIds ) selectConnectedPapers( validate( data ), replacements );
     return validate( data );
 }
 

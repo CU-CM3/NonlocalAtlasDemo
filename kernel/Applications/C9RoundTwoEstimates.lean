@@ -78,7 +78,7 @@ theorem hardyTransfer (hp : 1 ≤ p) (hD : MemLp D p) {B A : ℝ≥0∞} {s C : 
   exact (hP _ hg).trans (mul_le_mul_right (combinedEstimate hp hD hR) A)
 #print axioms hardyTransfer
 
--- claim: C9-t3-3@1
+-- claim: C9-t3-3@2
 /-- Theorem 3.3, subcritical case with a global Lʳ Sobolev bound.
 Restrict to a region and derive the local
 Lᑫ estimate for 1 ≤ q ≤ r by Hölder, including its volume factor.

@@ -184,7 +184,7 @@ theorem uniform {N : ℕ} (hN : 1 < N) {c : ℝ} (hc : 0 < c) :
   change d / 2 * _ ≤ _
   linarith only [h2]
 
--- claim: L12-t3-1@1
+-- claim: L12-t3-1@2
 /-- One observation time. For linear observations of a Gaussian vector
 with common projected means and common off-diagonal covariance, an
 explicit Gaussian ν realizes the diagonal excess covariance (λI in

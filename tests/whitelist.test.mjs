@@ -78,6 +78,16 @@ test( 'The release omits withheld versions, stale references, old links and down
         'S12-L5.5@1',
         'S02-theorem-4@1',
         'C9-t1-4@1',
+        'M5-t3-1@1',
+        'S12-T4.1@1',
+        'S12-T5.1@1',
+        'S12-T4.8@1',
+        'S12-T4.10@1',
+        'S12-T5.6@1',
+        'F10-t3-9@1',
+        'C9-t3-3@1',
+        'N19-t2-9@1',
+        'L12-t3-1@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -97,7 +107,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -253,6 +263,42 @@ test( 'The two abstract summaries carry explicit theorem statements in the relea
         );
         assert( c.assumptions.length >= 4 );
         assert( !site.reviews.some( ( r ) => r.claimId === id ) );
+    }
+} );
+
+test( 'A documented repair keeps its index entry without restoring the superseded version', () => {
+    for ( const paperId of [ 'M5', 'L12' ] ) {
+        const id = paperId + '-t3-1';
+        const paper = site.papers.find( ( p ) => p.id === paperId );
+        const archivedClaim = archived.claims.find( ( c ) => c.id === id + '@1' );
+        assert.equal( archivedClaim.extractionStatus, 'full_text_statement' );
+        assert( paper.theoremIndex.includes( archivedClaim.number ) );
+        assert( !site.claims.some( ( c ) => c.id === archivedClaim.id ) );
+        assert( site.claims.some( ( c ) => c.id === id + '@2' && c.number === archivedClaim.number ) );
+    }
+    const missing = structuredClone( raw );
+    missing.edges = missing.edges.filter( ( e ) => e.kind !== 'repairs' || e.from !== 'L12-t3-1@2' );
+    assert( !publicData( missing ).papers.some( ( p ) => p.id === 'L12' ) );
+} );
+
+test( 'Revised exterior data, stability bounds and local inequalities retain their restrictions', () => {
+    assert( !site.claims.find( ( r ) => r.id === 'N19-t2-9@2' ).statement.includes( 'horizontal' ) );
+    assert( site.claims.find( ( r ) => r.id === 'L12-t3-1@2' ).statement.includes( 'common constant' ) );
+    for ( const [ id, change ] of [
+        ...[ '4.1', '4.8', '4.10', '5.1', '5.6' ].map( ( i ) => [ 'S12-T' + i, 'interior grid values' ] ),
+        ...[ '5.1', '5.6' ].map( ( i ) => [ 'S12-T' + i, 'Each coordinate reflection' ] ),
+        ...[ '4.10', '5.6' ].map( ( i ) => [ 'S12-T' + i, 'fixed extension' ] ),
+        [ 'S12-T4.8', 'open collar' ],
+        [ 'C9-t3-3', 'sp<N' ],
+        [ 'F10-t3-9', 'to be bounded' ],
+        [ 'M5-t3-1', 'first update' ],
+    ] ) {
+        const c = site.claims.find( ( row ) => row.id === id + '@2' );
+        assert.equal( c.extractionStatus, 'repaired_statement' );
+        assert(
+            c.assumptions.some( ( a ) => a.includes( change ) ),
+            id + ' needs ' + change,
+        );
     }
 } );
 

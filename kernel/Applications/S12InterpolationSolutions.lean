@@ -43,7 +43,7 @@ open scoped NNReal
 
 variable [Nonempty ι] {ρ : ℝ → ℝ≥0} {μ lam : ℝ} {F₀ : Displacement ι}
 
--- claim: S12-T4.8@1
+-- claim: S12-T4.8@2
 /-- Theorem 4.8 after the inverse stability estimate in
 Theorem 4.1. The exact solution is represented by its
 zero extension. C⁴ and the derivative bound are needed
@@ -73,7 +73,7 @@ theorem nonlocal_solution_error (m : Mesh h Hmax) (le : Hmax ≤ H₀) (hp : 0 �
   intro i k hΩ
   rw [← pde i _ hΩ,add_neg_cancel,abs_zero,zero_mul]
 
--- claim: S12-T4.10@1
+-- claim: S12-T4.10@2
 /-- Theorem 4.10 after Theorem 4.1, for a prescribed
 smooth extension of the local solution. Exterior grid
 values agree, while the loads can differ by E δ².
@@ -95,7 +95,7 @@ theorem local_solution_error (m : Mesh h Hmax) (le : Hmax ≤ H₀) (hp : 0 ≤ 
 
 variable {κ : Type*} [Fintype κ] {Z : κ → ι → ℝ} {ω : κ → ℝ≥0}
 
--- claim: S12-T5.6@1
+-- claim: S12-T5.6@2
 /-- Theorem 5.6 after Theorem 5.1, under the same explicit
 extension and data conditions as local_solution_error.
 For the paper's refinement path the supplied stability
