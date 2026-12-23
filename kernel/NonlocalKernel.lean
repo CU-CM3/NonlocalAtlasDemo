@@ -156,6 +156,7 @@ public import NonlocalKernel.PowerInverse
 public import NonlocalKernel.PowerPairing
 public import NonlocalKernel.PowerProfile
 public import NonlocalKernel.PowerTest
+public import NonlocalKernel.PowerWeight
 public import NonlocalKernel.PrincipalValue
 public import NonlocalKernel.ProcessZone
 public import NonlocalKernel.Profile
