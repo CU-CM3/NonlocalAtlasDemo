@@ -1,6 +1,7 @@
 module
 
 public import NonlocalKernel.ACGrowth
+public import NonlocalKernel.Angular
 public import NonlocalKernel.BarrierStep
 public import NonlocalKernel.BondHistory
 public import NonlocalKernel.Boundary
@@ -10,6 +11,7 @@ public import NonlocalKernel.CompactUpgrade
 public import NonlocalKernel.ConservativeStep
 public import NonlocalKernel.Consistency
 public import NonlocalKernel.Convergence
+public import NonlocalKernel.Convolution
 public import NonlocalKernel.Corrections
 public import NonlocalKernel.CubicSpline
 public import NonlocalKernel.DiscreteComparison
@@ -21,12 +23,19 @@ public import NonlocalKernel.Flow
 public import NonlocalKernel.Fractional
 public import NonlocalKernel.GaussianContrasts
 public import NonlocalKernel.Grading
+public import NonlocalKernel.GraphDirichlet
+public import NonlocalKernel.GraphGame
+public import NonlocalKernel.HalfLaplacian
 public import NonlocalKernel.Interaction
+public import NonlocalKernel.InverseClock
+public import NonlocalKernel.Jump
 public import NonlocalKernel.KernelPerturbation
 public import NonlocalKernel.L1Formula
 public import NonlocalKernel.Lifting
+public import NonlocalKernel.LinearEvolution
 public import NonlocalKernel.LocalPairing
 public import NonlocalKernel.MemoryStep
+public import NonlocalKernel.MildEvolution
 public import NonlocalKernel.Moments
 public import NonlocalKernel.Obstacle
 public import NonlocalKernel.OddProfile
@@ -35,10 +44,13 @@ public import NonlocalKernel.OptimalityStability
 public import NonlocalKernel.PairEnergy
 public import NonlocalKernel.Periodic
 public import NonlocalKernel.PhaseStep
+public import NonlocalKernel.PrincipalValue
 public import NonlocalKernel.Profile
 public import NonlocalKernel.Quadrature
 public import NonlocalKernel.Resolvent
+public import NonlocalKernel.SecondOrder
 public import NonlocalKernel.SectorIntegral
+public import NonlocalKernel.Semigroup
 public import NonlocalKernel.Smoothing
 public import NonlocalKernel.Softening
 public import NonlocalKernel.Spectral
@@ -50,6 +62,8 @@ public import NonlocalKernel.TimeStep
 public import NonlocalKernel.Trajectory
 public import NonlocalKernel.Translation
 public import NonlocalKernel.Variational
+public import NonlocalKernel.WaveConvergence
+public import NonlocalKernel.WaveEstimate
 public import NonlocalKernel.WeakClosure
 public import NonlocalKernel.WeakForm
 public import NonlocalKernel.WeakMinimum
