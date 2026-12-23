@@ -60,6 +60,8 @@ public import NonlocalKernel.DiscreteComparison
 public import NonlocalKernel.DoubleWell
 public import NonlocalKernel.DualBall
 public import NonlocalKernel.DualProduct
+public import NonlocalKernel.EGHLevelIteration
+public import NonlocalKernel.EGHMomentGrowth
 public import NonlocalKernel.EffectiveWeight
 public import NonlocalKernel.Energy
 public import NonlocalKernel.EnergyTrace
@@ -139,7 +141,9 @@ public import NonlocalKernel.Optimality
 public import NonlocalKernel.OptimalityStability
 public import NonlocalKernel.OrderGap
 public import NonlocalKernel.Oscillation
+public import NonlocalKernel.PIMPower
 public import NonlocalKernel.PairEnergy
+public import NonlocalKernel.PairedStencil
 public import NonlocalKernel.Penalty
 public import NonlocalKernel.Periodic
 public import NonlocalKernel.PhaseChain

@@ -17,7 +17,10 @@ const rows = indexResults( site, createPageIndex( site ) );
 
 test( 'The release omits withheld versions, stale references, old links and downloadable proofs', async () => {
     assert.equal( archived.claims.find( ( c ) => c.id === 'N5-T2.1@1' ).verdict, 'refuted' );
-    assert( archived.claims.some( ( c ) => c.id === 'E8-t8-2@1' ) );
+    for ( const id of [ 'E8-t8-2@1', 'P12-t2@1', 'P12-t6@1', 'P20-t1@1' ] ) {
+        assert( archived.claims.some( ( c ) => c.id === id ) );
+        assert( !view.claims.some( ( c ) => c.id === id ) );
+    }
     assert( archived.papers.find( ( p ) => p.id === 'E8' ).theoremIndex.includes( 'Theorem 8.2' ) );
     const discovery = await readCatalog( view );
     const excluded = archived.papers.find( ( p ) => p.id === 'N5' );
@@ -30,11 +33,12 @@ test( 'The release omits withheld versions, stale references, old links and down
     assert( !site.papers.find( ( p ) => p.id === 'E8' ).theoremIndex.includes( 'Theorem 8.2' ) );
     for ( const id of [ 'S08', 'S09', 'S10', 'S12', 'E8' ] )
         assert( site.papers.some( ( p ) => p.id === id ) );
-    assert( site.claims.some( ( c ) => c.id === 'E8-t8-1@1' ) );
+    for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
+        assert( site.claims.some( ( c ) => c.id === id ) );
     for ( const name of [ 'public.json', 'kernel.json', 'NonlocalKernel.zip' ] ) {
         assert.doesNotMatch(
             file( name ).toString( 'utf8' ),
-            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1/,
+            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1/,
         );
     }
     assert( !Object.hasOwn( site.leanModules, 'N5' ) );

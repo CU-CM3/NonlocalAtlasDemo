@@ -885,7 +885,12 @@ export const withdrawnDois = new Set( [ '10.1016/j.cma.2018.08.016' ] );
 export function publicData( source ) {
     const data = reviewData( source );
     // A publication hold has no effect on the archived verdict or later versions.
-    const withheld = affectedResults( data.claims, data.edges, [ 'E8-t8-2@1' ] );
+    const withheld = affectedResults( data.claims, data.edges, [
+        'E8-t8-2@1',
+        'P12-t2@1',
+        'P12-t6@1',
+        'P20-t1@1',
+    ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),
     );
