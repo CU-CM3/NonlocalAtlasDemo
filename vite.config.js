@@ -7,9 +7,11 @@ import { publicData, readData } from './scripts/model.mjs';
 import { readCatalog } from './scripts/catalog.mjs';
 import { readExternalChecks } from './scripts/external-checks.mjs';
 import { leanModules } from './lean/atlas.mjs';
+import { kernelBundle, catalogName, archiveName } from './scripts/kernel.mjs';
 
 const src = normalizePath( fileURLToPath( new URL( './src', import.meta.url ) ) );
 const lean = normalizePath( fileURLToPath( new URL( './lean', import.meta.url ) ) );
+const kernel = normalizePath( fileURLToPath( new URL( './kernel', import.meta.url ) ) );
 const defaultPort = 4175;
 
 function escapeHtml( value ) {
@@ -25,6 +27,10 @@ async function loadAtlas() {
     const atlas = publicData( await readData() );
     atlas.leanModules = await leanModules( atlas );
     const files = new Map();
+    const bundle = kernelBundle( atlas );
+    atlas.kernel = bundle.index;
+    files.set( catalogName, bundle.catalog );
+    files.set( archiveName, bundle.archive );
     const discovery = await readCatalog( atlas );
     atlas.externalChecks = await readExternalChecks( [ ...atlas.papers, ...discovery.papers ] );
     files.set( 'data/public.json', JSON.stringify( atlas, null, 2 ) + '\n' );
@@ -65,12 +71,19 @@ function atlasData() {
             server.middlewares.use( ( request, response, next ) => {
                 const name = request.url.split( '?' )[ 0 ].slice( 1 );
                 if ( !site.files.has( name ) ) return next();
-                response.setHeader( 'Content-Type', 'application/json; charset=utf-8' );
+                response.setHeader(
+                    'Content-Type',
+                    name === archiveName ? 'application/zip' : 'application/json; charset=utf-8',
+                );
                 response.end( site.files.get( name ) );
             } );
         },
         async handleHotUpdate( { file, server } ) {
-            if ( !file.startsWith( src + '/data/' ) && !file.startsWith( lean + '/' ) ) return;
+            if (
+                !file.startsWith( src + '/data/' ) &&
+                !file.startsWith( lean + '/' ) &&
+                !file.startsWith( kernel + '/' )
+            ) return;
             site = await loadAtlas();
             server.ws.send( { type: 'full-reload' } );
             return [];
@@ -95,6 +108,7 @@ export default defineConfig( {
                 '**/.git/**',
                 '**/src/data/**',
                 '**/lean/**',
+                '**/kernel/**',
                 '**/{docs,feed,tests,scripts,.preview}/**',
             ],
         },

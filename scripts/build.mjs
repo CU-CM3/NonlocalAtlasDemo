@@ -23,6 +23,10 @@ export const outputFiles = [
     'assets/AtlasPage.css',
     'assets/LeanStep.js',
     'assets/LeanStep.css',
+    'assets/KernelProof.js',
+    'assets/KernelProof.css',
+    'assets/KernelLibrary.js',
+    'assets/KernelLibrary.css',
     'assets/BriefActions.js',
     'assets/BriefActions.css',
     'assets/PaperSpace.js',
@@ -54,6 +58,8 @@ export const outputFiles = [
     'favicon.svg',
     'THIRD_PARTY_LICENSES.md',
     'data/public.json',
+    'data/kernel.json',
+    'data/NonlocalKernel.zip',
     'data/discovery.json',
     experimentFile,
 ].sort();
@@ -100,7 +106,15 @@ export async function checkOutput( directory = dist ) {
 
     for await ( const name of listFiles( directory ) ) {
         if ( !expected.delete( name ) ) throw new Error( 'Unexpected output file: ' + name );
-        const source = await readFile( path.join( directory, name ), 'utf8' );
+        const bytes = await readFile( path.join( directory, name ) );
+        if ( name === 'data/kernel.json' || name === 'data/NonlocalKernel.zip' ) {
+            const digest = createHash( 'sha256' ).update( bytes ).digest( 'hex' );
+            const expectedHash = name.endsWith( '.zip' )
+                ? atlas.kernel.archiveSha256
+                : atlas.kernel.catalogSha256;
+            if ( expectedHash !== digest ) throw new Error( 'Kernel output mismatch: ' + name );
+        }
+        const source = bytes.toString( 'utf8' );
         if ( privateMarker.test( source ) ) throw new Error( 'Private marker in output: ' + name );
     }
 

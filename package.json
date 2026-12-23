@@ -13,7 +13,7 @@
     "start": "node --watch scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "update:checks": "node scripts/external-checks.mjs",
-    "check": "npm run build && node --test \"tests/*.test.mjs\"",
+    "check": "npm run build && node --test \"tests/*.test.mjs\" kernel/tests/audit.test.mjs lean/test.mjs lean/confidence.test.mjs",
     "test": "npm run check",
     "format": "node scripts/format.mjs --write",
     "format:check": "node scripts/format.mjs --check"

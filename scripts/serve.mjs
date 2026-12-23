@@ -13,6 +13,7 @@ const contentTypes = new Map( [
     [ '.json', 'application/json' ],
     [ '.svg', 'image/svg+xml' ],
     [ '.webp', 'image/webp' ],
+    [ '.zip', 'application/zip' ],
 ] );
 const contentPolicy = [
     "default-src 'self'",
@@ -40,7 +41,9 @@ async function serveAsset( request, response ) {
         const contents = await readFile( path.join( dist, name ) );
         const mime = contentTypes.get( path.extname( name ) ) ?? 'text/plain';
         response.writeHead( 200, {
-            'Content-Type': mime === 'image/webp' ? mime : mime + '; charset=utf-8',
+            'Content-Type': [ 'image/webp', 'application/zip' ].includes( mime )
+                ? mime
+                : mime + '; charset=utf-8',
             'Content-Length': contents.byteLength,
             'Cache-Control': 'no-store',
             'X-Content-Type-Options': 'nosniff',
