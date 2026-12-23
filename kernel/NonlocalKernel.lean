@@ -5,9 +5,20 @@ public import NonlocalKernel.Angular
 public import NonlocalKernel.AngularTransform
 public import NonlocalKernel.Balance
 public import NonlocalKernel.BarrierStep
+public import NonlocalKernel.BondBoundary
+public import NonlocalKernel.BondCells
+public import NonlocalKernel.BondCompact
+public import NonlocalKernel.BondForm
 public import NonlocalKernel.BondHistory
+public import NonlocalKernel.BondLimit
 public import NonlocalKernel.BondModel
+public import NonlocalKernel.BondPairs
+public import NonlocalKernel.BondQuotient
+public import NonlocalKernel.BondScale
+public import NonlocalKernel.BondWeak
 public import NonlocalKernel.Boundary
+public import NonlocalKernel.BoundaryHolder
+public import NonlocalKernel.BoundaryQuotient
 public import NonlocalKernel.BoundedJumps
 public import NonlocalKernel.Caccioppoli
 public import NonlocalKernel.Calculus
@@ -25,6 +36,7 @@ public import NonlocalKernel.Convolution
 public import NonlocalKernel.Corrections
 public import NonlocalKernel.CubicSpline
 public import NonlocalKernel.Directional
+public import NonlocalKernel.DirichletSolve
 public import NonlocalKernel.DiscreteComparison
 public import NonlocalKernel.DoubleWell
 public import NonlocalKernel.DualBall
@@ -49,7 +61,9 @@ public import NonlocalKernel.GraphDirichlet
 public import NonlocalKernel.GraphGame
 public import NonlocalKernel.GraphGradient
 public import NonlocalKernel.HalfLaplacian
+public import NonlocalKernel.HolderExtension
 public import NonlocalKernel.Horizon
+public import NonlocalKernel.ImplicitFlow
 public import NonlocalKernel.Increment
 public import NonlocalKernel.Interaction
 public import NonlocalKernel.InverseClock
@@ -59,6 +73,7 @@ public import NonlocalKernel.JumpSpace
 public import NonlocalKernel.KernelPerturbation
 public import NonlocalKernel.L1Formula
 public import NonlocalKernel.LeastSquares
+public import NonlocalKernel.LevelDecay
 public import NonlocalKernel.Lifting
 public import NonlocalKernel.LinearEvolution
 public import NonlocalKernel.LocalFatou
@@ -72,6 +87,7 @@ public import NonlocalKernel.Obstacle
 public import NonlocalKernel.OddProfile
 public import NonlocalKernel.Optimality
 public import NonlocalKernel.OptimalityStability
+public import NonlocalKernel.OrderGap
 public import NonlocalKernel.Oscillation
 public import NonlocalKernel.PairEnergy
 public import NonlocalKernel.Penalty
@@ -81,6 +97,8 @@ public import NonlocalKernel.PhaseStep
 public import NonlocalKernel.PowerTest
 public import NonlocalKernel.PrincipalValue
 public import NonlocalKernel.Profile
+public import NonlocalKernel.Pucci
+public import NonlocalKernel.PucciComparison
 public import NonlocalKernel.Quadrature
 public import NonlocalKernel.RadialEnergy
 public import NonlocalKernel.RandomTime
@@ -89,8 +107,10 @@ public import NonlocalKernel.Resolvent
 public import NonlocalKernel.SecondOrder
 public import NonlocalKernel.SectorIntegral
 public import NonlocalKernel.Semigroup
+public import NonlocalKernel.SignTest
 public import NonlocalKernel.SignedEnergy
 public import NonlocalKernel.SignedTest
+public import NonlocalKernel.SingularQuadrature
 public import NonlocalKernel.Smoothing
 public import NonlocalKernel.Softening
 public import NonlocalKernel.Spectral

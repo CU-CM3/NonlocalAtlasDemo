@@ -2,6 +2,8 @@ module
 
 public import NonlocalKernel.Convergence
 public import NonlocalKernel.Variational
+public import NonlocalKernel.BondForm
+public import NonlocalKernel.BondLimit
 public import NonlocalKernel.Regional
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -300,5 +302,68 @@ theorem smoothL2 (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω) (p : Profile
 #print axioms smoothL2
 
 end SmoothTests
+
+section VolumeConstraints
+
+open MeasureTheory Set BondScale Isotropic
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E]
+    {Ω : Set E} {k : ℝ → ℝ}
+
+-- claim: N2-lemma-3-2@1
+/-- Lemma 3.2, p. 1651. Derive a uniform Poincaré estimate for all
+positive horizons up to one. The measurable representative is extended
+by zero outside the bounded region. Finiteness means integrability of
+the nonnegative energy density in displacement coordinates. The result
+uses the two-point form with only the source point restricted, as in
+(3.7). Identifying other function-space realizations is separate. -/
+theorem volumePoincare (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
+    (p : Profile E k) (mono : AntitoneOn k (Ioc 0 1)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ δ ∈ Ioc (0 : ℝ) 1, ∀ u : E → ℝ,
+      Square u → (∀ x ∉ Ω, u x = 0) → Integrable (density Ω u k δ) →
+        mass u ≤ C * ballForm Ω u k δ := by
+  obtain ⟨a, c, core⟩ := core_of_profile p mono
+  obtain ⟨C, pos, estimate⟩ := exterior_poincare o.measurableSet bounded core p.measurable
+  refine ⟨C, pos, fun δ hδ u hu outside finite => ?_⟩
+  rw [← exterior_eq_ballForm o.measurableSet hu core p.measurable p.cutoff hδ.1 finite]
+  exact estimate δ hδ u hu outside finite
+
+#print axioms volumePoincare
+
+-- claim: N2-lemma-3-3@1
+/-- Lemma 3.3, p. 1651. Under a common finite energy bound prove compact
+L² closure and classify every cluster point by vanishing outside Ω and
+global L² weak first derivatives. The common bound is finite, stronger
+than a literal upper bound by infinity in the printed display. The
+equivalence of this zero-extension characterization with the H¹₀
+closure definition on the intended boundary class remains separate. -/
+theorem volumeCompact (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
+    (p : Profile E k) (mono : AntitoneOn k (Ioc 0 1))
+    (δ : ℕ → ℝ) (pos : ∀ n, 0 < δ n) (lim : Tendsto δ atTop (𝓝 0))
+    (w : ℕ → E → ℝ) (hw : ∀ n, Square (w n)) (outside : ∀ n x, x ∉ Ω → w n x = 0)
+    (finite : ∀ n, Integrable (density Ω (w n) k (δ n)))
+    {M : ℝ} (bound : ∀ n, ballForm Ω (w n) k (δ n) ≤ M) :
+    IsCompact (closure (range (fun n => (hw n).asLp))) ∧
+      ∀ g, MapClusterPt g atTop (fun n => (hw n).asLp) →
+        FirstOrder univ g ∧ ∀ᵐ x ∂volume, x ∉ Ω → g x = 0 := by
+  obtain ⟨a, c, core⟩ := core_of_profile p mono
+  obtain ⟨C, hC, control⟩ := volumePoincare o bounded p mono
+  have mass_bound : ∀ᶠ n in atTop, mass (w n) ≤ C * M := by
+    filter_upwards [lim.eventually (gt_mem_nhds zero_lt_one)] with n hn
+    exact (control _ ⟨pos n, hn.le⟩ _ (hw n) (outside n) (finite n)).trans
+      (mul_le_mul_of_nonneg_left (bound n) hC.le)
+  have full (n : ℕ) := exterior_compare o.measurableSet (hw n) (outside n) core
+    p.measurable (pos n) (finite n)
+  apply compact_first (regular_space o.measurableSet bounded) isOpen_univ convex_univ
+    core pos lim hw outside (fun n => (full n).1) mass_bound (P := 2 * M)
+  intro n
+  apply (full n).2.trans
+  rw [exterior_eq_ballForm o.measurableSet (hw n) core p.measurable p.cutoff (pos n) (finite n)]
+  exact mul_le_mul_of_nonneg_left (bound n) zero_le_two
+
+#print axioms volumeCompact
+
+end VolumeConstraints
 
 end Applications.N2

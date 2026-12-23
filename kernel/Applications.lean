@@ -18,9 +18,11 @@ public import Applications.E4
 public import Applications.F10
 public import Applications.F2
 public import Applications.F3
+public import Applications.F4
 public import Applications.F5
 public import Applications.F7
 public import Applications.F8
+public import Applications.F9
 public import Applications.G1
 public import Applications.G2
 public import Applications.G5
@@ -66,7 +68,9 @@ public import Applications.N3
 public import Applications.N3Interior
 public import Applications.N4
 public import Applications.N5
+public import Applications.N5Compatibility
 public import Applications.N5MinimumNorm
+public import Applications.N5Repair
 public import Applications.N5Weights
 public import Applications.N7
 public import Applications.N9

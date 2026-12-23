@@ -3,6 +3,8 @@ module
 public import NonlocalKernel.Boundary
 public import NonlocalKernel.Convergence
 public import NonlocalKernel.Variational
+public import NonlocalKernel.BondForm
+public import NonlocalKernel.BondLimit
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -179,5 +181,68 @@ theorem fluxCancellation (ρ r : ℝ → ℝ) (x a δ : ℝ)
   exact Boundary.flux_cancellation (2 * a) hm.integrable hr.integrable
 
 #print axioms fluxCancellation
+
+section MeanZero
+
+open Set BondScale Isotropic
+
+local notation "J" => Ioo (0 : ℝ) 1
+variable {k : ℝ → ℝ}
+
+-- claim: N3-l3-2@1
+/-- Lemma 3.2, p. 286. Prove a uniform Poincaré estimate for the
+normalized scaled profile of §3.1 on the mean-zero interval. Functions
+are represented by zero extensions only for L² bookkeeping. Both
+endpoints in the energy stay inside the interval. This proof does
+not cover arbitrary concentrating sequences outside the scaled family. -/
+theorem meanPoincare (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1)) :
+    ∃ C : ℝ, 1 < C ∧ ∀ δ ∈ Ioc (0 : ℝ) 1, ∀ u : ℝ → ℝ,
+      Square u → (∀ x ∉ J, u x = 0) → (∫ x in J, u x) = 0 → FiniteEnergy J u k δ →
+        (∫ x in J, u x ^ 2) ≤ C * form J J u k δ := by
+  obtain ⟨a, c, core⟩ := core_of_profile p mono
+  obtain ⟨C, large, estimate⟩ := mean_poincare core
+  refine ⟨C, large, fun δ hδ u hu outside zero finite => ?_⟩
+  rw [← energy_eq_form measurableSet_Ioo hu core p.measurable hδ.1 finite,
+    ← mass_on measurableSet_Ioo outside]
+  exact estimate δ hδ u hu outside zero finite
+
+#print axioms meanPoincare
+
+-- claim: N3-l3-4@1
+/-- Lemma 3.4, p. 287. Under a common finite energy bound, prove
+relative compactness in L² and that each cluster point retains zero
+mean and has an L² weak derivative on (0,1). The finite bound is
+stronger than the literal comparison with infinity in the display.
+The proof works with the normalized scaled family. It does not
+claim zero trace for Neumann data or treat all concentrating kernels. -/
+theorem meanCompact (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    (δ : ℕ → ℝ) (pos : ∀ n, 0 < δ n) (lim : Tendsto δ atTop (𝓝 0))
+    (w : ℕ → ℝ → ℝ) (hw : ∀ n, Square (w n)) (outside : ∀ n x, x ∉ J → w n x = 0)
+    (zero : ∀ n, (∫ x in J, w n x) = 0) (finite : ∀ n, FiniteEnergy J (w n) k (δ n))
+    {M : ℝ} (bound : ∀ n, form J J (w n) k (δ n) ≤ M) :
+    IsCompact (closure (range (fun n => (hw n).asLp))) ∧
+      ∀ g, MapClusterPt g atTop (fun n => (hw n).asLp) →
+        FirstOrder J g ∧ (∫ x in J, g x) = 0 ∧ ∀ᵐ x ∂volume, x ∉ J → g x = 0 := by
+  obtain ⟨a, c, core⟩ := core_of_profile p mono
+  obtain ⟨C, hC, control⟩ := meanPoincare p mono
+  have mass_bound : ∀ᶠ n in atTop, mass (w n) ≤ C * M := by
+    filter_upwards [lim.eventually (gt_mem_nhds zero_lt_one)] with n hn
+    rw [mass_on measurableSet_Ioo (outside n)]
+    exact (control _ ⟨pos n, hn.le⟩ _ (hw n) (outside n) (zero n) (finite n)).trans
+      (mul_le_mul_of_nonneg_left (bound n) (zero_lt_one.trans hC).le)
+  have upper (n : ℕ) : energy J (w n) k (δ n) ≤ M := by
+    rw [energy_eq_form measurableSet_Ioo (hw n) core p.measurable (pos n) (finite n)]
+    exact bound n
+  obtain ⟨compact, limits⟩ := compact_first regular_interval isOpen_Ioo (convex_Ioo _ _)
+    core pos lim hw outside finite mass_bound upper
+  refine ⟨compact, fun g cluster => ?_⟩
+  obtain ⟨regular, out⟩ := limits g cluster
+  obtain ⟨ψ, _, converges⟩ := cluster.tendsto_subseq
+  exact ⟨regular, limit_mean (w := w ∘ ψ) (fun n => hw (ψ n)) converges
+    measurableSet_Ioo measure_Ioo_lt_top.ne (fun n => zero (ψ n)), out⟩
+
+#print axioms meanCompact
+
+end MeanZero
 
 end Applications.N3
