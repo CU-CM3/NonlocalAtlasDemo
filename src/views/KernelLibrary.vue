@@ -6,6 +6,8 @@ import { paperHref } from '../router/index.js';
 import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
 import {
     addressMatches,
+    claimQuery,
+    followsDependencies,
     downloadPackage,
     kernelHref,
     matchDeclaration,
@@ -25,6 +27,9 @@ const scope = ref( '' );
 const selection = ref( '' );
 const requested = ref( '' );
 const list = ref( null );
+const detail = ref( null );
+const trail = ref( [] );
+let resize;
 const heading = ref( null );
 const query = ref( null );
 const proofViewer = ref( null );
@@ -115,13 +120,20 @@ const categories = computed( () =>
 const result = computed( () => {
     const tokens = search.value.toLowerCase().trim().split( /\s+/ ).filter( Boolean );
     const library = section.value === 'library';
+    const matchesClaim = claimQuery( search.value, papers );
     const base = library ? libraryRows.value : claims.value;
     return base.filter( ( row ) => {
         if ( row.section !== section.value ) return false;
         if ( scope.value && scope.value !== ( library ? row.kind : row.proof?.kind ) ) return false;
-        return tokens.every( ( word ) => row.search.includes( word ) );
+        return library ? tokens.every( ( word ) => row.search.includes( word ) ) : matchesClaim( row );
     } );
 } );
+const otherTab = computed( () => {
+    const key = search.value.trim().toLowerCase();
+    if ( !key || section.value === 'library' ) return;
+    return claims.value.find( ( c ) => c.id.toLowerCase() === key && c.section !== section.value );
+} );
+
 const current = computed(
     () => result.value.find( ( row ) => row.id === selection.value ) || result.value[ 0 ],
 );
@@ -134,7 +146,9 @@ function picked( row ) {
 
 const activeProof = computed( () => picked( current.value ) );
 
-function hrefFor( row ) {
+function hrefFor( row, path = [] ) {
+    if ( path.length && row )
+        return kernelHref( row.claim?.id || '', row.d?.name || picked( row ), path );
     return row?.proof?.names.length > 1
         ? kernelHref( row.id, picked( row ) )
         : row?.href || kernelHref();
@@ -145,6 +159,7 @@ function chooseProof( name ) {
     if ( !row?.proof?.names.includes( name ) ) return;
     selection.value = row.id;
     requested.value = name;
+    trail.value = [];
     const url = hrefFor( row );
     if ( location.search !== url.slice( 2 ) ) history.pushState( {}, '', url );
 }
@@ -180,10 +195,30 @@ const usages = computed( () => {
     } );
 } );
 
-function jump( id, push = true, name = '' ) {
+function focusEntry() {
+    const active = list.value?.querySelector( '[aria-current=true]' );
+    if ( !active ) return;
+    if (
+        active.offsetTop < list.value.scrollTop ||
+        active.offsetTop + active.offsetHeight > list.value.scrollTop + list.value.clientHeight
+    )
+        list.value.scrollTop = active.offsetTop - 12;
+}
+
+function showDetails() {
+    ( heading.value || detail.value )?.focus( { preventScroll: true } );
+    detail.value?.scrollIntoView( { block: 'start' } );
+}
+
+function jump( id, push = true, name = '', path = [] ) {
     const row = claims.value.find( ( c ) => c.id === id ) || libraryRows.value.find( ( d ) => d.id === id );
-    if ( !row || ( name && !addressMatches( kernel, id, name ) ) ) {
-        missing.value = [ id, name ].filter( Boolean ).join( ' · ' );
+    const root = name || row?.d?.name || row?.proof?.names[ 0 ];
+    if (
+        !row ||
+        ( name && !addressMatches( kernel, id, name ) ) ||
+        !followsDependencies( catalog.value, root, path )
+    ) {
+        missing.value = [ id, name, ...path ].filter( Boolean ).join( ' · ' );
         return;
     }
     missing.value = '';
@@ -195,27 +230,18 @@ function jump( id, push = true, name = '' ) {
     }
     selection.value = row.id;
     requested.value = name;
-    const url = hrefFor( row );
+    trail.value = path;
+    const url = hrefFor( row, path );
     if ( push && location.search !== url.slice( 2 ) ) history.pushState( {}, '', url );
     nextTick( () => {
         if ( push ) proofViewer.value?.showRoot();
-        const active = list.value?.querySelector( '[aria-current=true]' );
-        if (
-            active &&
-            ( active.offsetTop < list.value.scrollTop ||
-                active.offsetTop + active.offsetHeight >
-                    list.value.scrollTop + list.value.clientHeight )
-        ) {
-            list.value.scrollTop = active.offsetTop - 12;
-        }
-        if ( push ) {
-            heading.value?.focus( { preventScroll: true } );
-            heading.value?.scrollIntoView( { block: 'nearest' } );
-        }
+        focusEntry();
+        if ( push ) showDetails();
     } );
 }
 
 function switchTab( id, push = true ) {
+    trail.value = [];
     if ( push && id !== section.value ) history.pushState( {}, '', kernelHref() );
     requested.value = '';
     missing.value = '';
@@ -227,6 +253,7 @@ function switchTab( id, push = true ) {
 }
 
 function changeFilter() {
+    trail.value = [];
     proofViewer.value?.showRoot();
     requested.value = '';
     missing.value = '';
@@ -249,12 +276,23 @@ function readAddress() {
     } else {
         switchTab( 'proofs', false );
     }
-    if ( id || name ) jump( id || name, false, id && name ? name : '' );
+    const path = params.getAll( 'via' );
+    if (
+        ( id && !claims.value.some( ( c ) => c.id === id ) ) ||
+        ( name && !catalog.value?.declarations.has( name ) ) ||
+        ( path.length && !id && !name ) ||
+        params.getAll( 'lean' ).length > 1 ||
+        params.getAll( 'declaration' ).length > 1
+    ) {
+        missing.value = [ id, name, ...path ].filter( Boolean ).join( ' · ' ) || 'invalid address';
+        return;
+    }
+    if ( id || name ) jump( id || name, false, id && name ? name : '', path );
 }
 
-watch( [ current, activeProof, missing, scope, section, search ], ( [ row ] ) => {
+watch( [ current, activeProof, missing, scope, section, search, trail ], ( [ row ] ) => {
     if ( !catalog.value || missing.value ) return;
-    const url = hrefFor( row );
+    const url = hrefFor( row, trail.value );
     const library = {
         release: kernel.digest,
         section: section.value,
@@ -286,12 +324,22 @@ onMounted( () => {
     load();
     window.addEventListener( 'popstate', readAddress );
 } );
-onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
+watch( list, ( el ) => {
+    resize?.disconnect();
+    if ( !el ) return;
+    resize = new ResizeObserver( focusEntry );
+    resize.observe( el );
+    nextTick( focusEntry );
+} );
+onBeforeUnmount( () => {
+    resize?.disconnect();
+    window.removeEventListener( 'popstate', readAddress );
+} );
 </script>
 
 <template>
     <div class="proof-library">
-        <a class="skip-link" href="#declaration" @click.prevent="heading?.focus()">Skip to proof</a>
+        <a class="skip-link" href="#declaration" @click.prevent="showDetails">Skip to proof</a>
         <header class="library-bar">
             <a class="home" href="./">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
@@ -451,7 +499,13 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                     </nav>
                 </section>
 
-                <section id="declaration" class="detail" aria-label="Selected result">
+                <section
+                    id="declaration"
+                    ref="detail"
+                    class="detail"
+                    tabindex="-1"
+                    aria-label="Selected result"
+                >
                     <p v-if="missing" class="notice" role="alert">
                         No record for “{{ missing }}” in this release. Choose an entry from the
                         list.
@@ -534,7 +588,15 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                             <h2 ref="heading" tabindex="-1">
                                 {{ current.d.name.split( '.' ).at( -1 ) }}
                             </h2>
-                            <p v-if="current.d.claim">
+                            <p
+                                v-if="current.d.claim"
+                                class="scope-note"
+                                :data-kind="kernel.byClaim[ current.d.claim ].kind"
+                            >
+                                <strong>
+                                    {{ proofScopes[ kernel.byClaim[ current.d.claim ].kind ].label }}.
+                                </strong>
+                                {{ proofScopes[ kernel.byClaim[ current.d.claim ].kind ].note }}
                                 <a
                                     :href="kernelHref( current.d.claim, current.d.name )"
                                     @click.left.exact.prevent="
@@ -558,6 +620,8 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                             :key="current.id"
                             :claim="current.claim"
                             :declaration="current.d?.name || activeProof"
+                            :trail="trail"
+                            @trail="trail = $event"
                             @choose="chooseProof"
                         />
                         <details v-if="usages.length" class="callers">
@@ -582,7 +646,15 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
                     </template>
                     <div v-else class="empty">
                         <h2>No matching entries</h2>
-                        <p>Try a different search or scope in this list.</p>
+                        <a
+                            v-if="otherTab"
+                            :href="hrefFor( otherTab )"
+                            @click.left.exact.prevent="jump( otherTab.id )"
+                        >
+                            Open {{ otherTab.id }} in
+                            {{ otherTab.proof ? 'Proofs' : 'Unverified' }} ↗
+                        </a>
+                        <p v-else>Try a different search or scope in this list.</p>
                         <button type="button" @click="switchTab( section )">Reset filters</button>
                     </div>
                 </section>
@@ -871,6 +943,9 @@ onBeforeUnmount( () => window.removeEventListener( 'popstate', readAddress ) );
     letter-spacing: -0.02em;
     margin: 10px 0 6px;
     scroll-margin-top: 45px;
+}
+.detail {
+    scroll-margin-top: 18px;
 }
 .detail h2:focus {
     outline: none;

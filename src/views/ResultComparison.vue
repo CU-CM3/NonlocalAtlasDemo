@@ -1,5 +1,6 @@
 <script setup>
 import { inject } from 'vue';
+import LeanReference from '../components/LeanReference.vue';
 import BriefActions from '../components/BriefActions.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import ExternalChecks from '../components/ExternalChecks.vue';
@@ -154,8 +155,10 @@ function reference( { paper, claim, section, code, numbering } ) {
                             </details>
                         </template>
                         <template v-else-if="field === 'assessments'">
+                            <LeanReference :record="row.lean" />
                             <p v-if="!row.reviews.length && !row.evidence.length">
-                                The Atlas has no review or evidence for this result version.
+                                No separate reviews or earlier evidence recorded for this result
+                                version.
                             </p>
                             <div v-for="review in row.reviews" :key="review.id">
                                 <strong>

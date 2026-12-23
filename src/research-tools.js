@@ -168,6 +168,7 @@ export function resultRecord( result, base ) {
                 ? { ...claim, verdict: null }
                 : claim,
         confidence: confidenceLabels[ status ],
+        lean: result.lean,
         reviews,
         evidence: evidence.map( ( item ) => ( {
             ...item,
@@ -292,6 +293,15 @@ export function paperLines( paper, result, external ) {
                     '  - Source location · ' + fix.locator,
                     '  - AI check · ' + fix.check,
                 );
+        }
+        if ( result.lean ) {
+            const { label, scope, declarations, receipt } = result.lean;
+            lines.push( '- Lean · ' + label + '. ' + scope );
+            if ( declarations.length ) {
+                lines.push( '  - Receipt · ' + receipt );
+                for ( const d of declarations )
+                    lines.push( '  - ' + d.name + ' · ' + new URL( d.href, paper.atlasUrl ).href );
+            }
         }
         for ( const record of evidence ) {
             lines.push(

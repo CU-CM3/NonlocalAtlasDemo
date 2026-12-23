@@ -1,7 +1,7 @@
 <script setup>
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
-import { kernelHref, proofScopes, targetProof } from '../kernel.js';
+import { kernelHref, matchDeclaration, proofScopes, targetProof } from '../kernel.js';
 import { packetKey } from '../packet-selection.js';
 import SaveResult from '../components/SaveResult.vue';
 import { confidenceExplanations, confidenceLabels } from '../contributions.js';
@@ -305,6 +305,11 @@ function open( event ) {
                     <input type="checkbox" v-model="filters.checkedOnly" />
                     Papers with external checks
                 </label>
+                <label v-if="data.kernel || filters.leanOnly" class="checks-filter">
+                    <input type="checkbox" v-model="filters.leanOnly" />
+                    With Lean evidence
+                </label>
+                <a v-if="data.kernel" :href="kernelHref()">Lean library ↗</a>
                 <button type="reset">Clear filters</button>
             </div>
             <p v-if="connection" id="connection-help" class="level-description">
@@ -313,6 +318,10 @@ function open( event ) {
             <p v-if="filters.status" class="level-description" role="status">
                 <strong>{{ confidenceLabels[ filters.status ] }}</strong>
                 {{ confidenceExplanations[ filters.status ] }}
+                <template v-if="filters.status === 'lean'">
+                    For partial steps and other checked declarations, clear the confidence filter
+                    and select “With Lean evidence”.
+                </template>
             </p>
         </form>
         <div v-if="first" class="selection" role="group" aria-label="Result comparison">
@@ -328,8 +337,13 @@ function open( event ) {
         <header class="match-header">
             <div class="match-total">
                 <h2 ref="total" tabindex="-1" aria-live="polite">
-                    {{ matches.length }} {{ matches.length === 1 ? 'result' : 'results' }} in
-                    {{ papers }} {{ papers === 1 ? 'paper' : 'papers' }}
+                    <template v-if="filters.leanOnly && !data.kernel">
+                        Lean index unavailable
+                    </template>
+                    <template v-else>
+                        {{ matches.length }} {{ matches.length === 1 ? 'result' : 'results' }} in
+                        {{ papers }} {{ papers === 1 ? 'paper' : 'papers' }}
+                    </template>
                 </h2>
                 <button
                     v-if="matches.length"
@@ -369,7 +383,10 @@ function open( event ) {
                 </button>
             </div>
         </header>
-        <p v-if="!matches.length">
+        <p v-if="filters.leanOnly && !data.kernel" role="alert">
+            Reload the page or clear “With Lean evidence” to search without the Lean index.
+        </p>
+        <p v-else-if="!matches.length">
             No results match these filters. Try fewer terms or clear the filters.
         </p>
         <ResultMatrix
@@ -428,8 +445,19 @@ function open( event ) {
                     <p v-html="rich( row.claim.scope )"></p>
                 </div>
                 <div class="match-actions">
-                    <a v-if="targetProof( data.kernel, row.claim.id )" class="lean-result"
-                        :href="kernelHref( row.claim.id )">
+                    <a
+                        v-if="targetProof( data.kernel, row.claim.id )"
+                        class="lean-result"
+                        :href="
+                            kernelHref(
+                                row.claim.id,
+                                matchDeclaration(
+                                    targetProof( data.kernel, row.claim.id ),
+                                    filters.query,
+                                ),
+                            )
+                        "
+                    >
                         Lean · {{ proofScopes[ data.kernel.byClaim[ row.claim.id ].kind ].label }}
                     </a>
                     <button

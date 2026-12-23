@@ -91,6 +91,7 @@ function changedFields( item, paper, row, base ) {
             fields.add( label );
     }
     compare( 'Atlas confidence', item, current, [ 'confidence' ] );
+    compare( 'Lean evidence', item, current, [ 'lean' ] );
     compare( 'Verdict', item.claim, current.claim, [ 'verdict' ] );
     compare( 'Result title', item.claim, current.claim, [ 'title', 'number' ] );
     compare( 'Statement', item.claim, current.claim, [ 'statement' ] );

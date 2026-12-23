@@ -27,6 +27,7 @@ export function describeResultFilters( filters ) {
         filters.section && ( filters.section === 'theory' ? 'Theory' : 'Numerical' ),
         confidenceLabels[ filters.status ],
         filters.checkedOnly && 'Papers with external checks',
+        filters.leanOnly && 'With Lean evidence',
         connectionLabels[ connectionChoice( filters ) ],
     ];
     return labels.filter( Boolean ).join( ' · ' ) || 'All results';
@@ -54,6 +55,7 @@ export function searchHref( mode, filters = emptyFilters, matrix ) {
         if ( filters.area ) params.set( 'area', filters.area );
         if ( filters.section ) params.set( 'section', filters.section );
         if ( filters.status ) params.set( 'status', filters.status );
+        if ( filters.leanOnly ) params.set( 'withLean', '1' );
     }
     if ( filters.checkedOnly ) params.set( 'external', '1' );
     if ( mode !== 'discovery' ) {
@@ -86,6 +88,7 @@ export function readSearchLocation( hash ) {
         filters: {
             ...( area ? { area } : {} ),
             ...( mode !== 'discovery' && connectionFilters( connection ) ),
+            ...( mode !== 'discovery' && params.get( 'withLean' ) === '1' ? { leanOnly: true } : {} ),
             query: params.get( 'q' ) || '',
             checkedOnly: params.get( 'external' ) === '1',
             section:

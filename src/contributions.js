@@ -1,4 +1,5 @@
 import { claimSection, orderedClaims, readingReviews } from './reading.js';
+import { proofRecord } from './kernel.js';
 import { resultNumber } from './result-numbers.js';
 
 export const confidenceLabels = {
@@ -94,6 +95,7 @@ export function contributions( data, paperId ) {
             const item = {
                 claim: mixed && numerical ? { ...claim, title: claim.numericalTitle } : claim,
                 code: resultCode( section, result[ section ].length ),
+                lean: proofRecord( data.kernel, claim.id ),
                 numbering: resultNumber( claim, section ),
                 reviews: reviews.filter(
                     ( r ) =>

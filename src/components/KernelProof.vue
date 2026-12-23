@@ -12,6 +12,7 @@ import {
 import {
     excerpt,
     kernelHref,
+    proofScopes,
     loadCatalog,
     saveFile,
     scopeNote,
@@ -22,16 +23,17 @@ import {
 const props = defineProps( {
     claim: Object,
     declaration: String,
+    trail: Array,
     embedded: Boolean,
 } );
-const emit = defineEmits( [ 'choose' ] );
+const emit = defineEmits( [ 'choose', 'trail' ] );
 const kernel = inject( 'kernel' );
 const memory = inject( 'leanReading' );
 const byId = inject( 'kernelClaims' );
 const library = shallowRef( null );
 const viewer = ref( null );
 const choice = ref( null );
-const path = ref( [] );
+const path = ref( props.trail ? [ ...props.trail ] : [] );
 const failed = ref( false );
 const copying = ref( '' );
 const full = ref( false );
@@ -69,7 +71,7 @@ if (
     choices.value.includes( state.name )
 ) {
     choice.value = state.name;
-    if ( resume?.state === state ) path.value = state.path || [];
+    if ( !props.trail && resume?.state === state ) path.value = state.path || [];
     wrapped.value = state.wrapped;
     full.value = Boolean( state.modes.get( current.value ) );
 }
@@ -125,7 +127,12 @@ function restore() {
 
 function rememberPage() {
     if ( !viewer.value?.clientHeight || !root.value?.isConnected ) return;
-    if ( props.embedded && !location.hash.includes( encodeURIComponent( props.claim.id ) ) ) return;
+    if (
+        props.embedded &&
+        location.hash.startsWith( '#paper/' ) &&
+        !location.hash.includes( encodeURIComponent( props.claim.id ) )
+    )
+        return;
     remember();
     const leanPosition = {
         digest: kernel.digest,
@@ -180,12 +187,14 @@ async function select( name, mode ) {
             if ( mode === 'choice' ) emit( 'choose', name );
         }
         full.value = Boolean( state.modes.get( current.value ) );
+        if ( props.trail && props.trail.join( '/' ) !== path.value.join( '/' ) )
+            emit( 'trail', [ ...path.value ] );
     }
     await nextTick();
     restore();
     if ( mode === 'child' || mode === 'up' ) {
         root.value?.focus( { preventScroll: true } );
-        root.value?.scrollIntoView( { block: 'nearest' } );
+        root.value?.scrollIntoView( { block: 'start' } );
     }
 }
 
@@ -213,17 +222,20 @@ onBeforeUnmount( () => {
     clearTimeout( timer );
     remember();
 } );
-watch(
-    () => props.declaration,
-    () => {
-        if (
-            props.declaration &&
-            choices.value.includes( props.declaration ) &&
-            props.declaration !== current.value
-        )
-            select( props.declaration );
-    },
-);
+// Root and dependency path are one address. Restoring history must never
+// emit a second navigation that clears the path being restored.
+watch( [ () => props.declaration, () => props.trail ], async ( [ name, next ] ) => {
+    if ( !name || !choices.value.includes( name ) ) return;
+    const target = next || [];
+    if ( choice.value === name && target.join( '/' ) === path.value.join( '/' ) ) return;
+    remember();
+    copying.value = '';
+    choice.value = name;
+    path.value = [ ...target ];
+    full.value = Boolean( state.modes.get( current.value ) );
+    await nextTick();
+    restore();
+} );
 function showRoot() {
     if ( path.value.length ) select( choice.value || choices.value[ 0 ] );
 }
@@ -268,7 +280,8 @@ defineExpose( { restore, remember, showRoot } );
             </p>
             <p v-if="path.length" class="dependency-scope">
                 <a v-if="linked" :href="kernelHref( linked.id, current )">
-                    {{ linked.id }} · {{ linked.locator }} ↗
+                    {{ linked.id }} · {{ proofScopes[ targetProof( kernel, linked.id ).kind ].label }} ·
+                    {{ linked.locator }} ↗
                 </a>
                 <span v-else>Supporting declaration · no direct Atlas result link.</span>
             </p>
@@ -608,5 +621,6 @@ defineExpose( { restore, remember, showRoot } );
     display: block;
     padding: 6px 12px;
     background: #eef6e8;
+    color: #213630;
 }
 </style>

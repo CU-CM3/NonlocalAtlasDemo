@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import LeanReference from './LeanReference.vue';
 import { confidenceReason, confidenceLabels } from '../contributions.js';
 import { evidenceLink, reviewOutcome, rich, sourceReference, sourceStatus } from '../reading.js';
 
@@ -35,6 +36,7 @@ const provisional = computed(
             </svg>
         </summary>
         <p>{{ confidenceReason( site ) }}</p>
+        <LeanReference :record="site.lean" />
         <p v-for="record in site.evidence" :key="record.id" class="recorded-evidence">
             <b>Recorded evidence</b>
             <span v-html="rich( record.scope )"></span>

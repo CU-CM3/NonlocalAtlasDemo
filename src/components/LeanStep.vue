@@ -13,7 +13,15 @@ const proof = computed( () => targetProof( kernel, claim.id ) );
 const bookmark = inject( 'paperBookmark', null );
 const address = new URLSearchParams( location.hash.split( '?' )[ 1 ] );
 const request = bookmark && address.get( 'section' ) === section ? address.get( 'proof' ) : null;
-const selected = ref( proof.value?.names.includes( request ) ? request : '' );
+const savedPanel = history.state?.leanPosition;
+const resumeName =
+    !bookmark &&
+    savedPanel?.digest === kernel?.digest &&
+    savedPanel?.url === location.href &&
+    savedPanel?.origin === 'inline:' + claim.id
+        ? savedPanel.state?.name
+        : '';
+const selected = ref( [ request, resumeName ].find( ( name ) => proof.value?.names.includes( name ) ) || '' );
 const opened = ref( Boolean( selected.value ) );
 const expanded = ref( opened.value );
 
@@ -117,6 +125,9 @@ function download() {
             @choose="choose"
         />
     </details>
+    <p v-else-if="!kernel" class="no-lean" role="status">
+        Lean index unavailable. Reload the page to check this version.
+    </p>
     <p v-else-if="kernel && !step" class="no-lean">
         No Lean verification for this result version.
         <a :href="kernelHref( claim.id )">View coverage</a>
@@ -326,14 +337,44 @@ function download() {
     border-color: var(--star-edge);
     color: var(--star-ink);
 }
+.paper-galaxy .no-lean {
+    color: var(--star-ink, #e5f3ff);
+}
+.paper-galaxy .no-lean a {
+    color: var(--star-accent, #a3e9ff);
+}
 .paper-galaxy .lean-step p {
     color: var(--star-ink);
 }
 .paper-galaxy .lean-step .limits {
     color: var(--star-muted);
 }
-.paper-galaxy .lean-step button,
-.paper-galaxy .lean-step summary {
+.paper-galaxy .lean-step > summary {
     color: var(--star-accent);
+}
+</style>
+
+<style>
+.paper-galaxy .kernel-proof,
+.paper-galaxy .kernel-proof .return,
+.paper-galaxy .kernel-proof .scope-copy,
+.paper-galaxy .kernel-proof .receipt,
+.paper-galaxy .kernel-proof .dependency-scope {
+    color: var(--star-ink, #e5f3ff);
+}
+.paper-galaxy .kernel-proof .decl,
+.paper-galaxy .kernel-proof .decl code,
+.paper-galaxy .kernel-proof summary,
+.paper-galaxy .kernel-proof a {
+    color: var(--star-accent, #a3e9ff);
+}
+.paper-galaxy .kernel-proof .error {
+    color: #ffbd9d;
+}
+.paper-galaxy .kernel-proof details {
+    border-color: var(--star-edge, #597389);
+}
+.paper-galaxy .kernel-proof button:not([aria-pressed='true']) {
+    color: #214b46;
 }
 </style>

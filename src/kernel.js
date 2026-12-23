@@ -17,14 +17,48 @@ export const proofScopes = {
     },
 };
 
-export function kernelHref( id = '', name = '' ) {
+export function kernelHref( id = '', name = '', trail = [] ) {
     const query = new URLSearchParams( { lean: id } );
     if ( name ) query.set( 'declaration', name );
+    for ( const dependency of trail ) query.append( 'via', dependency );
     return './?' + query.toString();
 }
 
 export function targetProof( kernel, id ) {
     return Object.hasOwn( kernel?.byClaim || {}, id ) ? kernel.byClaim[ id ] : null;
+}
+
+// Export only portable fields from the public build. This link is independent
+// of the review status and of older formal, analytical or numerical evidence.
+export function proofRecord( kernel, id ) {
+    if ( !kernel ) return;
+    const proof = targetProof( kernel, id );
+    const scope = proof && proofScopes[ proof.kind ];
+    return {
+        claimId: id,
+        receipt: kernel.digest,
+        kind: proof?.kind || null,
+        label: scope?.label || 'No Lean verification',
+        scope: scope?.note || 'No checked Lean declaration is linked to this version.',
+        href: kernelHref( id ),
+        declarations: ( proof?.names || [] ).map( ( name ) => ( {
+            name,
+            href: kernelHref( id, name ),
+        } ) ),
+    };
+}
+
+// Treat a recognized paper ID as a complete token, even inside a longer query.
+export function claimQuery( query, papers ) {
+    const ids = new Set();
+    const words = [];
+    for ( const term of query.trim().toLowerCase().split( /\s+/ ).filter( Boolean ) ) {
+        const key = term.toUpperCase();
+        if ( papers.has( key ) ) ids.add( key );
+        else words.push( term );
+    }
+    return ( row ) =>
+        ( !ids.size || ids.has( row.paper.id ) ) && words.every( ( word ) => row.search.includes( word ) );
 }
 
 // A claim may have more than one checked declaration. Only an unambiguous
@@ -43,6 +77,71 @@ export function matchDeclaration( proof, query = '' ) {
 
 export function addressMatches( kernel, id, name ) {
     return !id || !name || Boolean( targetProof( kernel, id )?.names.includes( name ) );
+}
+
+export function followsDependencies( catalog, root, trail ) {
+    const seen = new Set( [ root ] );
+    for ( const name of trail ) {
+        if ( seen.has( name ) || !catalog.declarations.get( root )?.requires.includes( name ) )
+            return false;
+        seen.add( name );
+        root = name;
+    }
+    return true;
+}
+
+// A stale or partial public index must not look like an unverified result.
+export function validIndex( data ) {
+    const k = data?.kernel;
+    if ( k?.schema !== 1 || !k.counts || !k.byClaim || !k.scopes ) return false;
+    if (
+        ![ k.catalogSha256, k.archiveSha256, k.digest ].every(
+            ( s ) => typeof s === 'string' && /^[a-f0-9]{64}$/.test( s ),
+        )
+    )
+        return false;
+    if ( ![ k.mathlib, k.leanCommit ].every( ( s ) => typeof s === 'string' && /^[a-f0-9]{40}$/.test( s ) ) )
+        return false;
+    if (
+        typeof k.toolchain !== 'string' ||
+        !k.toolchain ||
+        !k.version ||
+        !Number.isSafeInteger( k.archiveBytes ) ||
+        k.archiveBytes <= 0
+    )
+        return false;
+    const claims = new Map( data.claims.map( ( claim ) => [ claim.id, claim.paperId ] ) );
+    const scopes = {};
+    const names = new Set();
+    const papers = new Set();
+    for ( const [ id, proof ] of Object.entries( k.byClaim ) ) {
+        if (
+            !claims.has( id ) ||
+            !Object.hasOwn( proofScopes, proof?.kind ) ||
+            !Array.isArray( proof?.names ) ||
+            !proof.names.length
+        )
+            return false;
+        scopes[ proof.kind ] = ( scopes[ proof.kind ] || 0 ) + 1;
+        papers.add( claims.get( id ) );
+        for ( const name of proof.names ) {
+            if ( typeof name !== 'string' || !name.startsWith( 'Applications.' ) || names.has( name ) )
+                return false;
+            names.add( name );
+        }
+    }
+    const count = k.counts;
+    return (
+        Object.keys( proofScopes ).every( ( s ) => ( scopes[ s ] || 0 ) === k.scopes[ s ] ) &&
+        [ count.kernelTheorems, count.applicationTheorems, count.usedKernelTheorems ].every(
+            ( n ) => Number.isSafeInteger( n ) && n >= 0,
+        ) &&
+        count.usedKernelTheorems <= count.kernelTheorems &&
+        count.mappedTheorems <= count.applicationTheorems &&
+        count.targets === Object.keys( k.byClaim ).length &&
+        count.mappedTheorems === names.size &&
+        count.papers === papers.size
+    );
 }
 
 async function verifiedBytes( url, digest ) {

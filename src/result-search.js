@@ -32,9 +32,16 @@ export function indexResults( data, index ) {
             ...paper.authors,
         ].join( ' ' );
         const page = index.resolve( paperHref( paper.id ) );
-        for ( const { section, claim, code, numbering, status, reviews, evidence } of paperResults(
-            page,
-        ) ) {
+        for ( const {
+            section,
+            claim,
+            code,
+            numbering,
+            status,
+            reviews,
+            evidence,
+            lean,
+        } of paperResults( page ) ) {
             const text = [];
             function add( name, value, label = name ) {
                 if ( value ) text.push( { name, label, value, key: searchable( value ) } );
@@ -71,6 +78,11 @@ export function indexResults( data, index ) {
                 add( 'Evidence', item.summary );
                 add( 'Evidence', item.scope, 'Evidence scope' );
             }
+            if ( lean?.kind ) {
+                add( 'Lean', 'Lean · ' + lean.label, 'Lean scope' );
+                for ( const declaration of lean.declarations )
+                    add( 'Lean', declaration.name, 'Lean declaration' );
+            }
             add( 'Location', claim.locator );
             rows.push( {
                 paper,
@@ -81,6 +93,7 @@ export function indexResults( data, index ) {
                 status,
                 reviews,
                 evidence,
+                lean,
                 external,
                 text,
             } );
@@ -147,6 +160,7 @@ export function findResults( rows, filters ) {
         if ( area && paperGroupName( row.paper ) !== area ) continue;
         if ( section && section !== row.section ) continue;
         if ( status && status !== row.status ) continue;
+        if ( filters.leanOnly && !row.lean?.kind ) continue;
         if ( checkedOnly && !row.external.length ) continue;
         if ( connection === 'cross' && !row.related?.length ) continue;
         if ( connection === 'path' && !row.hasPath ) continue;

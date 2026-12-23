@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
+import { validIndex } from './kernel.js';
 import ViewUnavailable from './components/ViewUnavailable.vue';
 import './assets/main.css';
 import './assets/interactive.css';
@@ -8,10 +9,21 @@ import './assets/network.css';
 import './assets/article.css';
 
 async function start() {
-    const response = await fetch( './data/public.json' );
+    const response = await fetch( './data/public.json', { cache: 'no-cache' } );
     if ( !response.ok ) throw new Error( 'Cannot load the atlas data.' );
     const data = await response.json();
     const isLibrary = new URLSearchParams( location.search ).has( 'lean' );
+    if ( !validIndex( data ) ) {
+        if ( isLibrary ) {
+            createApp( ViewUnavailable, {
+                name: 'Lean library',
+                help: 'The Lean index is missing or belongs to another release. Reload this page.',
+                home: true,
+            } ).mount( '#app' );
+            return;
+        }
+        data.kernel = null;
+    }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )
         .provide( 'kernel', data.kernel )
