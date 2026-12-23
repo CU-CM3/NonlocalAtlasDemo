@@ -1,4 +1,8 @@
 export const proofScopes = {
+    full: {
+        label: 'Full proof',
+        note: 'Lean checked the complete result for this version. Its statement and assumptions were matched to the cited edition.',
+    },
     step: {
         label: 'Proof step',
         note: 'Lean checked this step under its stated assumptions. The full paper result still requires a separate check.',
@@ -22,6 +26,20 @@ export function kernelHref( id = '', name = '', trail = [] ) {
     if ( name ) query.set( 'declaration', name );
     for ( const dependency of trail ) query.append( 'via', dependency );
     return './?' + query.toString();
+}
+
+// The scope note is already shown as prose. Excerpts start at the declaration
+// so the reader can see the actual type immediately, with original line numbers.
+// Keep all lines for full-file view and source downloads.
+export function visibleExcerpt( catalog, declaration, whole = false ) {
+    const source = excerpt( catalog, declaration, whole );
+    if ( whole ) return { source, first: 1 };
+    const heading = source.match( /^\/--[\s\S]*?-\/[ \t]*\n/ )?.[ 0 ];
+    if ( !heading ) return { source, first: declaration.start };
+    return {
+        source: source.slice( heading.length ),
+        first: declaration.start + heading.split( '\n' ).length - 1,
+    };
 }
 
 export function targetProof( kernel, id ) {
@@ -136,6 +154,24 @@ export function validIndex( data ) {
     )
         return false;
     const claims = new Map( data.claims.map( ( claim ) => [ claim.id, claim.paperId ] ) );
+    const full = new Map();
+    for ( const e of data.evidence || [] ) {
+        if ( e.kind !== 'formal' || e.status !== 'passed' || !e.id?.startsWith( 'proof-' ) ) continue;
+        if (
+            e.fidelity !== 'checked' ||
+            e.noSorry !== true ||
+            !/^[a-f0-9]{64}$/.test( e.artifactSha256 ) ||
+            !e.scope?.trim() ||
+            !Array.isArray( e.axioms ) ||
+            e.axioms.some(
+                ( name ) => ![ 'propext', 'Classical.choice', 'Quot.sound' ].includes( name ),
+            ) ||
+            full.has( e.claimId ) ||
+            k.byClaim[ e.claimId ]?.kind !== 'full'
+        )
+            return false;
+        full.set( e.claimId, e );
+    }
     const scopes = {};
     const names = new Set();
     const papers = new Set();
@@ -147,6 +183,16 @@ export function validIndex( data ) {
             !proof.names.length
         )
             return false;
+        if ( proof.kind === 'full' ) {
+            const match = full.get( id );
+            if (
+                !match ||
+                proof.names.length !== 1 ||
+                match.id !== 'proof-' + id.replace( '@', '-v' ) ||
+                !match.summary?.includes( proof.names[ 0 ] )
+            )
+                return false;
+        }
         scopes[ proof.kind ] = ( scopes[ proof.kind ] || 0 ) + 1;
         papers.add( claims.get( id ) );
         for ( const name of proof.names ) {

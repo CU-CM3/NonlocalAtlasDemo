@@ -882,12 +882,24 @@
 }
 
 .result-detail {
+    scroll-margin-top: calc(var(--bar-height, 60px) + 14px);
     margin-top: 22px;
     padding: 18px 0 0 clamp(12px, 2vw, 24px);
     border-top: 1px solid var(--line);
     border-left: 2px solid var(--area-accent);
 }
 
+.result-detail > .paper-statement {
+    font-size: inherit;
+    margin: 0 0 12px;
+}
+
+.result-detail > .paper-statement > summary {
+    font-size: 14px;
+    padding-block: 4px;
+    color: var(--green);
+    cursor: pointer;
+}
 .result-detail h3 {
     margin: 4px 0;
     color: #244330;

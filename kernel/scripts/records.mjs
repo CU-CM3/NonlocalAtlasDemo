@@ -44,22 +44,44 @@ for (const [paperId, entry] of Object.entries(editions)) {
   assert(entry.sourceVersion && Array.isArray(entry.steps))
   for (const sha of [entry.sha256, entry.atlasSha256]) if (sha !== null) assert.match(sha, /^[0-9a-f]{64}$/)
   assert.deepEqual(entry.steps, unique(entry.steps), 'Unsorted or duplicate step IDs for ' + paperId)
+  for (const [id, match] of Object.entries(entry.full ?? {})) {
+    assert(entry.steps.includes(id) && id !== entry.counterexample, 'Unregistered full proof ' + id)
+    assert(entry.sha256 && match.source === entry.sha256, 'Full proof needs the exact edition ' + id)
+    if (entry.atlasSha256) assert.equal(entry.atlasSha256, entry.sha256, 'Different source bytes ' + id)
+    assert.match(match.target, /^[0-9a-f]{64}$/)
+    assert.match(match.revision, /^[a-f0-9]{40}$/)
+    assert.match(match.proof, /^[0-9a-f]{64}$/)
+    assert.match(match.name, /^Applications\.[A-Z][a-zA-Z0-9_.']+$/)
+    assert(typeof match.correspondence === 'string' && match.correspondence.trim(), 'Missing correspondence ' + id)
+  }
   for (const id of [...entry.steps, ...[entry.counterexample].filter(Boolean)]) {
     assert(id.startsWith(paperId + '-') && !reviewed.has(id), 'Invalid source registration for ' + id)
     reviewed.set(id, entry)
   }
 }
 
+// Full coverage is an explicit mathematical review of one fixed statement
+// and one compiled declaration. It is never inferred from the number of steps.
+export function completeReview(id) {
+  const all = reviewed.get(id)?.full
+  return all && Object.hasOwn(all, id) ? all[id] : null
+}
+
 export function registeredKind(id) {
   if (id === 'N3-interior-demo@1') return 'experiment'
   const entry = reviewed.get(id)
   if (!entry) return 'model'
+  if (completeReview(id)) return 'full'
   return entry.counterexample === id ? 'counterexample' : 'step'
 }
 
 export function checkRegistrations(targets) {
   for (const id of reviewed.keys()) assert(Object.hasOwn(targets, id), 'Unbound source registration ' + id)
-  for (const [id, t] of Object.entries(targets)) assert.equal(t.kind, registeredKind(id), 'Scope mismatch ' + id)
+  for (const [id, t] of Object.entries(targets)) {
+    assert.equal(t.kind, registeredKind(id), 'Scope mismatch ' + id)
+    if (t.kind === 'full')
+      assert.equal(t.fingerprint, completeReview(id).target, 'Full statement changed ' + id)
+  }
 }
 
 function sourceKind(c, p) {
@@ -99,6 +121,7 @@ export function bindTarget(atlas, id) {
     c.id, c.version, c.paperId, c.number, c.title, c.statement, c.assumptions,
     c.notation, c.scope, c.locator, c.sourceUrl, c.sourceVersion, c.extractionStatus, c.claimKind]
   const kind = sourceKind(c, p)
+  if (kind === 'full') assert.equal(c.section, 'theory', 'Full proof must be a mathematical result ' + id)
   return { paperId: p.id, year: p.versionYear, kind, fingerprint: hash(JSON.stringify(basis)) }
 }
 

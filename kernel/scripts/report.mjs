@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets, checkRegistrations } from './records.mjs'
+import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets, checkRegistrations, completeReview } from './records.mjs'
 import { read } from './modules.mjs'
 
 export const standard = ['Classical.choice', 'Quot.sound', 'propext']
@@ -171,6 +171,42 @@ export function counts(report, targets) {
   }
 }
 
+// Pin the compiled type, assumptions and every local source reachable by
+// imports, in addition to the Lean and Mathlib revisions. This intentionally
+// excludes unrelated applications and the circular hash of the review itself.
+export function coverageDigest(report, d) {
+  const queue = [d.module]
+  const seen = new Set()
+  while (queue.length) {
+    const name = queue.pop()
+    if (seen.has(name)) continue
+    seen.add(name)
+    const imports = report.imports[name]
+    assert(imports && report.files[modulePath(name)], 'Missing reviewed source ' + name)
+    for (const edge of imports)
+      if (Object.hasOwn(report.imports, edge)) queue.push(edge)
+  }
+  const inputs = [...seen].sort().map(name =>
+    [name, report.files[modulePath(name)], report.imports[name]])
+  return hash(JSON.stringify([report.leanCommit, report.mathlib, report.files['lake-manifest.json'],
+    d.name, d.signature, d.axioms, d.claim, inputs]))
+}
+
+export function verifyCoverage(report, targets) {
+  for (const [id, target] of Object.entries(targets)) {
+    const review = completeReview(id)
+    if (target.kind !== 'full') {
+      assert(!review, 'Missing reviewed binding ' + id)
+      continue
+    }
+    assert(review && review.target === target.fingerprint, 'No matching coverage review ' + id)
+    const rows = report.declarations.filter(d => d.claim === id)
+    assert(rows.length === 1 && rows[0].name === review.name && rows[0].kind === 'theorem',
+      'Full proof uses a different declaration ' + id)
+    assert.equal(coverageDigest(report, rows[0]), review.proof, 'Reviewed proof changed ' + id)
+  }
+}
+
 // Cheap deterministic verification for a web build. Replaying the proofs
 // independently still requires running scripts/audit.mjs with Lean installed.
 export function verifyReport(report, targets, atlas) {
@@ -217,6 +253,7 @@ export function verifyReport(report, targets, atlas) {
   assert.deepEqual(proofs.sort(), Object.values(src).flatMap(s =>
     [...s.matchAll(claimPattern)].map(m => m[1])).sort())
   assert.deepEqual(unique(proofs), Object.keys(targets).sort())
+  verifyCoverage(report, targets)
   if (atlas) verifyTargets(atlas, targets)
   return true
 }

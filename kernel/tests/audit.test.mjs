@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { read } from '../scripts/modules.mjs'
 import { modulePath, hash, bindTarget, verifyTargets, entryNames } from '../scripts/records.mjs'
-import { verifyReport, closure, counts, sourceHashes, collect } from '../scripts/report.mjs'
+import { verifyReport, closure, counts, sourceHashes, collect, verifyCoverage } from '../scripts/report.mjs'
 
 const audit = JSON.parse(read('audit.json'))
 const targets = JSON.parse(read('targets.json'))
@@ -153,7 +153,31 @@ test('Whitelist releases exclude counterexamples and distinguish examples from s
     b.claims[0].id = id.replace('P1', k)
     assert.equal(bindTarget(b, b.claims[0].id).kind, 'model')
   }
-  for (const t of Object.values(targets)) assert(['step','model','experiment','counterexample'].includes(t.kind))
+  for (const t of Object.values(targets)) assert(['full','step','model','experiment','counterexample'].includes(t.kind))
+})
+
+test('Full coverage is bound to the exact statement, compiled type and transitive source files', () => {
+  verifyCoverage(audit, targets)
+  const full = Object.keys(targets).filter(key => targets[key].kind === 'full')
+  assert(full.length)
+  const key = full[0]
+  const proof = audit.declarations.find(d => d.claim === key)
+  const fraud = structuredClone(targets)
+  const other = Object.keys(fraud).find(k => fraud[k].kind === 'step')
+  fraud[other].kind = 'full'
+  assert.throws(() => verifyCoverage(audit, fraud), /matching coverage review/)
+  const ancestor = audit.imports[proof.module].find(n => audit.imports[n])
+  assert(ancestor)
+  for (const edit of [
+    (r,d) => { d.signature += ' altered' },
+    (r,d) => { d.name += 'Elsewhere' },
+    r => { r.files[modulePath(ancestor)] = '0'.repeat(64) },
+    r => { r.files['lake-manifest.json'] = '0'.repeat(64) },
+  ]) {
+    const copy = structuredClone(audit)
+    edit(copy, copy.declarations.find(d => d.claim === key))
+    assert.throws(() => verifyCoverage(copy, targets), /Reviewed proof changed|different declaration/)
+  }
 })
 
 test('Even a recomputed digest cannot upgrade scope or hide an invalid source range or axiom', () => {

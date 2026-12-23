@@ -23,7 +23,7 @@ export function leanMark( record, id ) {
         !/^[a-f0-9]{64}$/.test( record.receipt )
     )
         return null;
-    return [ 'step', 'model', 'experiment', 'counterexample' ].includes( record.kind )
+    return [ 'full', 'step', 'model', 'experiment', 'counterexample' ].includes( record.kind )
         ? record.kind
         : null;
 }
@@ -56,6 +56,7 @@ export function resultMarks( row ) {
     // Full verification needs an independent, exact-version formal evidence
     // record with checked fidelity. Issuing a kernel receipt never grants it.
     const formal =
+        scope === 'full' &&
         row.section === 'theory' &&
         row.status === 'lean' &&
         row.evidence?.some(
@@ -71,7 +72,7 @@ export function resultMarks( row ) {
                     [ 'propext', 'Classical.choice', 'Quot.sound' ].includes( name ),
                 ),
         );
-    return [ formal ? 'full' : scope, numericalMark( row ) ].filter( Boolean );
+    return [ scope === 'full' && !formal ? null : scope, numericalMark( row ) ].filter( Boolean );
 }
 
 export function markDescription( row ) {

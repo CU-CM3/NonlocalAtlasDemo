@@ -3,7 +3,7 @@ import { lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import { crc32 } from 'node:zlib';
 import { read, root, syncEntries } from '../kernel/scripts/modules.mjs';
-import { hash, modulePath } from '../kernel/scripts/records.mjs';
+import { hash, modulePath, completeReview } from '../kernel/scripts/records.mjs';
 import { inputs, verifyReport, sources } from '../kernel/scripts/report.mjs';
 
 export const catalogName = 'data/kernel.json';
@@ -95,7 +95,7 @@ export function kernelBundle( atlas ) {
     const archive = makeZip( files );
     const { toolchain, version, mathlib, leanCommit, counts, digest } = receipt;
     const byClaim = {};
-    const scopes = { step: 0, model: 0, experiment: 0, counterexample: 0 };
+    const scopes = { full: 0, step: 0, model: 0, experiment: 0, counterexample: 0 };
     for ( const [ id, target ] of Object.entries( targets ) ) {
         assert( Object.hasOwn( scopes, target.kind ) );
         byClaim[ id ] = { kind: target.kind, names: [] };
@@ -141,5 +141,42 @@ export function kernelBundle( atlas ) {
         archiveSha256: hash( archive ),
         archiveBytes: archive.length,
     };
-    return { index, catalog, archive };
+    // Only declarations with a separate statement review bound to the exact
+    // edition, claim fingerprint and proof inputs enter the formal record.
+    const evidence = [];
+    for ( const [ claimId, target ] of Object.entries( targets ) ) {
+        if ( target.kind !== 'full' ) continue;
+        const review = completeReview( claimId );
+        const d = declarations.find( ( item ) => item.name === review.name );
+        assert( d?.claim === claimId && d.kind === 'theorem' );
+        const file = modules[ d.module ];
+        evidence.push( {
+            id: 'proof-' + claimId.replace( '@', '-v' ),
+            visibility: 'public',
+            claimId,
+            kind: 'formal',
+            status: 'passed',
+            scope: review.correspondence,
+            summary:
+                'Lean checked ' +
+                d.name +
+                '. The statement and assumptions were matched to this edition.',
+            url:
+                'https://github.com/CU-CM3/NonlocalAtlasDemo/blob/' +
+                review.revision +
+                '/kernel/' +
+                file.filename +
+                '#L' +
+                d.start +
+                '-L' +
+                d.end,
+            command: 'node scripts/audit.mjs',
+            environment: toolchain + ' · Mathlib ' + mathlib,
+            artifactSha256: file.sha256,
+            noSorry: true,
+            fidelity: 'checked',
+            axioms: d.axioms,
+        } );
+    }
+    return { index, catalog, archive, evidence };
 }

@@ -26,6 +26,9 @@ async function start() {
         }
         data.kernel = null;
         data.leanModules = {};
+        data.evidence = ( data.evidence || [] ).filter(
+            ( item ) => !( item.kind === 'formal' && item.id?.startsWith( 'proof-' ) ),
+        );
     }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )

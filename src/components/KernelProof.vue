@@ -10,7 +10,7 @@ import {
     watch,
 } from 'vue';
 import {
-    excerpt,
+    visibleExcerpt,
     kernelHref,
     proofScopes,
     loadCatalog,
@@ -37,8 +37,9 @@ const path = ref( props.trail ? [ ...props.trail ] : [] );
 const failed = ref( false );
 const copying = ref( '' );
 const full = ref( false );
-const wrapped = ref( false );
+const wrapped = ref( true );
 const root = ref( null );
+const compactScope = matchMedia( '(max-width: 720px)' ).matches;
 const entry = computed( () => targetProof( kernel, props.claim?.id ) );
 const choices = computed( () => entry.value?.names || [ props.declaration ].filter( Boolean ) );
 const current = computed( () => path.value.at( -1 ) || choice.value || choices.value[ 0 ] );
@@ -46,8 +47,9 @@ const item = computed( () => library.value?.declarations.get( current.value ) );
 const linked = computed( () => byId.get( item.value?.claim ) );
 const moduleFile = computed( () => library.value.modules.get( item.value.module ) );
 const intro = computed( () => scopeNote( library.value, item.value ) );
-const source = computed( () => excerpt( library.value, item.value, full.value ) );
-const rows = computed( () => sourceLines( source.value, full.value ? 1 : item.value.start ) );
+const view = computed( () => visibleExcerpt( library.value, item.value, full.value ) );
+const source = computed( () => view.value.source );
+const rows = computed( () => sourceLines( source.value, view.value.first ) );
 const origin = computed(
     () => ( props.embedded ? 'inline:' : 'page:' ) + ( props.claim?.id || props.declaration ),
 );
@@ -285,9 +287,15 @@ defineExpose( { restore, remember, showRoot } );
                 </a>
                 <span v-else>Supporting declaration · no direct Atlas result link.</span>
             </p>
-            <p v-if="intro" class="scope-copy">{{ intro }}</p>
+            <details v-if="intro && compactScope" :key="item.name + '-note'" class="proof-scope">
+                <summary>Scope and assumptions</summary>
+                <p class="scope-copy">{{ intro }}</p>
+            </details>
+            <p v-else-if="intro" class="scope-copy">{{ intro }}</p>
             <div class="source-header">
-                <span>{{ moduleFile.filename }} · {{ item.start }}–{{ item.end }}</span>
+                <span>
+                    {{ moduleFile.filename }} · {{ full ? item.start : view.first }}–{{ item.end }}
+                </span>
                 <div class="switch">
                     <button type="button" :aria-pressed="full" @click="select( null, 'file' )">
                         {{ full ? 'Excerpt' : 'Full file' }}
@@ -314,7 +322,7 @@ defineExpose( { restore, remember, showRoot } );
                 @scroll.passive="remember"
             ><code><span
                 v-for="row in rows" :key="row.number" class="line"
-                :data-start="row.number === item.start ? '' : undefined"
+                :data-start="row.number === ( full ? item.start : view.first ) ? '' : undefined"
                 :data-line="row.number"
                 :class="{ marked: full && item.start <= row.number && row.number <= item.end }"
                 ><span v-for="( token, index ) in row.tokens" :key="index" :class="token.type">{{ token.text }}</span></span></code></pre>

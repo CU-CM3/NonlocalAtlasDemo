@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, normalizePath } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { publicData, readData } from './scripts/model.mjs';
+import { publicData, readData, validate } from './scripts/model.mjs';
 import { readCatalog } from './scripts/catalog.mjs';
 import { readExternalChecks } from './scripts/external-checks.mjs';
 import { leanModules } from './lean/atlas.mjs';
@@ -28,6 +28,8 @@ async function loadAtlas() {
     atlas.leanModules = await leanModules( atlas );
     const files = new Map();
     const bundle = kernelBundle( atlas );
+    atlas.evidence.push( ...bundle.evidence );
+    validate( atlas );
     atlas.kernel = bundle.index;
     files.set( catalogName, bundle.catalog );
     files.set( archiveName, bundle.archive );

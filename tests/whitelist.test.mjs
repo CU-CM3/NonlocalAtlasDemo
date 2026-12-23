@@ -84,6 +84,24 @@ test( 'Every review retains its original color across the paper and matrix, inde
     assert.equal( markCounts( [ model, step ] ).length, 2 );
 } );
 
+test( 'The existing Lean verdict is used only for a reviewed complete result', () => {
+    const full = rows.find( ( row ) => row.claim.id === 'F7-result-3@1' );
+    const partial = rows.find( ( row ) => row.claim.id === 'F7-result-4@1' );
+    assert.equal( full.status, 'lean' );
+    assert.deepEqual( resultMarks( full ), [ 'full' ] );
+    assert.deepEqual( resultMarks( { ...full, evidence: [] } ), [] );
+    assert.deepEqual( resultMarks( { ...full, evidence: partial.evidence } ), [] );
+    assert.deepEqual( resultMarks( partial ), [ 'step' ] );
+    assert.notEqual( partial.status, 'lean' );
+    assert( full.reviews.some( ( row ) => row.method === 'ai_review' && row.purpose === 'correctness' ) );
+    const paperRows = contributions( site, 'F7' ).theory;
+    const reading = paperRows.find( ( row ) => row.claim.id === full.claim.id );
+    assert.deepEqual(
+        reading.assessments,
+        full.reviews.filter( ( r ) => r.purpose === 'correctness' ),
+    );
+} );
+
 test( 'The numerical badge requires independent evidence tied to exactly this experiment', () => {
     const demo = rows.find( ( r ) => r.claim.id === 'N3-interior-demo@1' );
     assert.deepEqual( resultMarks( demo ), [ 'experiment', 'run' ] );

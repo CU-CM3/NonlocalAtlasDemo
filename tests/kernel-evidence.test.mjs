@@ -11,6 +11,7 @@ import {
     kernelHref,
     proofRecord,
     validIndex,
+    visibleExcerpt,
 } from '../src/kernel.js';
 import { createPageIndex, paperHref } from '../src/router/index.js';
 import { indexResults, findResults, exportResults } from '../src/result-search.js';
@@ -25,6 +26,53 @@ const catalog = indexCatalog( kernel, read( 'kernel.json' ) );
 const base = 'https://example.org/atlas/';
 const id = 'S02-lemma-1@1';
 const second = 'Applications.S02.uniformSpectralError';
+
+test( 'Inline code starts on the real declaration line and keeps the original proof bytes', () => {
+    for ( const d of catalog.declarations.values() ) {
+        if ( !d.claim ) continue;
+        const shown = visibleExcerpt( catalog, d );
+        const whole = visibleExcerpt( catalog, d, true );
+        assert.equal( whole.first, 1 );
+        assert.equal(
+            shown.source,
+            whole.source
+                .split( '\n' )
+                .slice( shown.first - 1, d.end )
+                .join( '\n' ),
+        );
+        assert.match( shown.source, /(?:theorem|lemma)\s/ );
+        assert( !shown.source.startsWith( '/--' ), d.name );
+        assert( shown.first >= d.start && shown.first <= d.end );
+    }
+} );
+
+test( 'A full proof has a matching evidence record for one checked source and edition', () => {
+    const proofs = atlas.evidence.filter( ( e ) => e.kind === 'formal' && e.status === 'passed' );
+    assert.equal( proofs.length, kernel.scopes.full );
+    for ( const item of proofs ) {
+        const b = kernel.byClaim[ item.claimId ];
+        assert.equal( b.kind, 'full' );
+        assert.equal( b.names.length, 1 );
+        const d = catalog.declarations.get( b.names[ 0 ] );
+        assert.equal( item.artifactSha256, catalog.modules.get( d.module ).sha256 );
+        assert.deepEqual( item.axioms, d.axioms );
+        assert( item.summary.includes( d.name ) );
+        assert( item.url.endsWith( d.module.split( '.' ).at( -1 ) + '.lean#L' + d.start + '-L' + d.end ) );
+        assert( !validIndex( { ...atlas, evidence: atlas.evidence.filter( ( e ) => e !== item ) } ) );
+    }
+    const original = proofs.find( ( e ) => e.claimId === 'F7-result-3@1' );
+    assert( original );
+    const rest = atlas.evidence.filter( ( e ) => e !== original );
+    for ( const fields of [
+        { fidelity: 'pending' },
+        { noSorry: false },
+        { claimId: 'F7-result-3@2' },
+        { axioms: [ 'sorryAx' ] },
+        { summary: 'checked' },
+        { artifactSha256: '-' },
+    ] )
+        assert( !validIndex( { ...atlas, evidence: [ ...rest, { ...original, ...fields } ] } ) );
+} );
 
 test( 'Old or malformed evidence indexes cannot look like an empty set of proofs', () => {
     assert( validIndex( atlas ) );

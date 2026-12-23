@@ -72,7 +72,9 @@ onActivated( () => {
     const proof = root.value.querySelector( 'details.release-step[open] > summary' );
     if ( !position && proof && page.kind === 'paper' && page.claimId ) {
         proof.focus( { preventScroll: true } );
-        proof.scrollIntoView( { block: 'center' } );
+        const detail = proof.closest( '.result-detail' );
+        if ( detail ) detail.scrollIntoView( { block: 'start' } );
+        else proof.scrollIntoView( { block: 'center' } );
         return;
     }
     const stop = root.value.querySelector( '.path-sources [aria-current="step"] .result-title' );

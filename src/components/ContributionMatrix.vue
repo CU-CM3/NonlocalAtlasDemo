@@ -65,12 +65,11 @@ async function toggle( item ) {
     emit( 'select', selected.value ? { section, id: item.claim.id } : null );
     if ( !selected.value ) return;
     await nextTick();
-    const beside = panel.value.getBoundingClientRect().top;
-    if ( beside > window.innerHeight * 0.48 || beside < 64 )
-        panel.value
-            .closest( 'section' )
-            .querySelector( '.result-matrix' )
-            .scrollIntoView( { block: 'start' } );
+    const node = panel.value;
+    if ( !node || selected.value !== item ) return;
+    const top = node.getBoundingClientRect().top;
+    if ( top > Math.min( window.innerHeight * 0.3, 265 ) || top < 65 )
+        node.scrollIntoView( { block: 'start' } );
 }
 
 async function showLean( item ) {
@@ -247,7 +246,7 @@ function mountDemo( element ) {
                                 )
                             "
                         >
-                            View building in Galaxy
+                            Galaxy
                         </a>
                     </div>
                     <p class="confidence-reason" :data-status="selected.status">
@@ -260,6 +259,15 @@ function mountDemo( element ) {
                         </span>
                         {{ marks[ numericalMark( selected ) ].hint }}
                     </p>
+                    <details
+                        class="paper-statement"
+                        :open="
+                            !selected.lean?.kind && !selected.assessments.some( ( a ) => a.correction )
+                        "
+                    >
+                        <summary>Original statement and assumptions</summary>
+                        <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
+                    </details>
                     <LeanStep
                         ref="step"
                         :key="selected.claim.id"
@@ -316,14 +324,6 @@ function mountDemo( element ) {
                             ></div>
                         </div>
                     </template>
-                    <details
-                        v-if="selected.assessments.some( ( row ) => row.correction )"
-                        :key="selected.claim.id"
-                    >
-                        <summary>Original statement and assumptions</summary>
-                        <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
-                    </details>
-                    <div v-else v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     <details
                         v-if="otherChecks.length"
                         :open="[ 'refuted', 'supported' ].includes( selected.status )"

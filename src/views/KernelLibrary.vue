@@ -40,7 +40,9 @@ const downloadState = ref( '' );
 const missing = ref( '' );
 const counts = kernel.counts;
 const steps = new Set(
-    data.claims.filter( ( c ) => targetProof( kernel, c.id )?.kind === 'step' ).map( ( c ) => c.paperId ),
+    data.claims
+        .filter( ( c ) => [ 'full', 'step' ].includes( targetProof( kernel, c.id )?.kind ) )
+        .map( ( c ) => c.paperId ),
 );
 const lean = kernel.toolchain.split( ':v' ).at( -1 );
 const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format(
@@ -395,9 +397,10 @@ onBeforeUnmount( () => {
             <details class="release">
                 <summary>Coverage and build instructions</summary>
                 <p>
-                    {{ steps.size }} papers have at least one proof step tied to a full-text
-                    statement. The other {{ counts.papers - steps.size }} linked papers have related
-                    models, examples or counterexamples only.
+                    {{ kernel.scopes.full }} complete result versions and
+                    {{ kernel.scopes.step }} partial proofs are linked across
+                    {{ steps.size }} papers. The other {{ counts.papers - steps.size }} linked
+                    papers have related models or examples only.
                 </p>
                 <p>
                     {{ counts.mappedTheorems }} checked Lean declarations correspond to
