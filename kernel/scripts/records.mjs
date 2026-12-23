@@ -52,7 +52,7 @@ export function bindTarget(atlas, id) {
     c.notation, c.scope, c.locator, c.sourceUrl, c.sourceVersion, c.extractionStatus, c.claimKind]
   // Explicitly separate applications whose source edition could not
   // be rechecked from an identified full-text step.
-  const indexedOnly = new Set(['A7', 'G8', 'I4', 'S10'])
+  const indexedOnly = new Set(['A7', 'G8', 'H3', 'H4', 'H5', 'H10', 'I4', 'N11', 'S10'])
   const kind = id === 'N5-T2.1@1' ? 'counterexample'
     : c.extractionStatus === 'derived_example' ? 'experiment'
     : c.extractionStatus === 'full_text_statement' && !indexedOnly.has(p.id) ? 'step' : 'model'
