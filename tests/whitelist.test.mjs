@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { affectedResults, publicData, readData, reviewData, validate } from '../scripts/model.mjs';
 import { readCatalog } from '../scripts/catalog.mjs';
+import { makeZip, packageFiles } from '../scripts/kernel.mjs';
 import { contributions } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
@@ -46,12 +47,23 @@ test( 'The release omits withheld versions, stale references, old links and down
         assert( site.papers.some( ( p ) => p.id === id ) );
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
-    for ( const name of [ 'public.json', 'kernel.json', 'NonlocalKernel.zip' ] ) {
-        assert.doesNotMatch(
-            file( name ).toString( 'utf8' ),
-            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1/,
-        );
+    const excludedText =
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1/;
+    for ( const name of [ 'public.json', 'kernel.json' ] )
+        assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
+
+    // A binary central-directory offset can contain the bytes 0x4e 0x35.
+    // Verify every byte of the archive and check all UTF-8 paths and bodies
+    // independently so a match at the start or end of a file is caught too.
+    const release = JSON.parse( readFileSync( new URL( '../kernel/release.json', import.meta.url ) ) );
+    const entries = packageFiles( release );
+    assert( makeZip( entries ).equals( file( 'NonlocalKernel.zip' ) ), 'Unexpected ZIP bytes' );
+    for ( const [ name, content ] of entries ) {
+        assert.doesNotMatch( name, excludedText );
+        assert.doesNotMatch( content, excludedText, name );
     }
+    assert.match( 'Applications/N5New.lean', excludedText );
+    assert.match( '-- claim: H8-t5-3@1', excludedText );
     assert( !Object.hasOwn( site.leanModules, 'N5' ) );
     assert( !Object.hasOwn( site.kernel.byClaim, 'N5-T2.1@1' ) );
 } );

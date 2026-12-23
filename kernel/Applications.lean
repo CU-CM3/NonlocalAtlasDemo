@@ -12,6 +12,8 @@ public import Applications.B7Maximum
 public import Applications.B7Parabolic
 public import Applications.B8
 public import Applications.C10
+public import Applications.C10Ascoli
+public import Applications.C10Atoms
 public import Applications.C10Average
 public import Applications.C10BVApproximation
 public import Applications.C10BallTests
@@ -27,6 +29,7 @@ public import Applications.C10MeasuresComplete
 public import Applications.C10MeasuresOpen
 public import Applications.C10MeasuresRepresentation
 public import Applications.C10MeasuresSigned
+public import Applications.C10PerimeterCompact
 public import Applications.C10Region
 public import Applications.C10RoundTwo
 public import Applications.C10RoundTwoBalls
@@ -36,8 +39,10 @@ public import Applications.C10RoundTwoMeasures
 public import Applications.C10RoundTwoOrders
 public import Applications.C10RoundTwoRecovery
 public import Applications.C10RoundTwoStrict
+public import Applications.C10Shift
 public import Applications.C10SobolevApproximation
 public import Applications.C10Symbol
+public import Applications.C10Translation
 public import Applications.C13
 public import Applications.C13RoundTwo
 public import Applications.C13RoundTwoBounds
@@ -242,6 +247,8 @@ public import Applications.N10Models
 public import Applications.N10PowerLimits
 public import Applications.N10Scaling
 public import Applications.N11
+public import Applications.N11Quadrature
+public import Applications.N11Threshold
 public import Applications.N12
 public import Applications.N12Areas
 public import Applications.N12NoMatch
@@ -250,6 +257,9 @@ public import Applications.N12Symbol
 public import Applications.N12Weights
 public import Applications.N14
 public import Applications.N15
+public import Applications.N15Boundary
+public import Applications.N15Rings
+public import Applications.N15Sine
 public import Applications.N16
 public import Applications.N16Regularity
 public import Applications.N18
@@ -265,6 +275,16 @@ public import Applications.N2Interpolation
 public import Applications.N2Volume
 public import Applications.N2Weak
 public import Applications.N3
+public import Applications.N3EnergyBonds
+public import Applications.N3EnergyCoercive
+public import Applications.N3EnergyCompact
+public import Applications.N3EnergyEquation
+public import Applications.N3EnergyHilbert
+public import Applications.N3EnergyInterval
+public import Applications.N3EnergyModel
+public import Applications.N3EnergyPrimitive
+public import Applications.N3EnergySeparation
+public import Applications.N3EnergySobolev
 public import Applications.N3Horizon
 public import Applications.N3Interior
 public import Applications.N3Layer
@@ -340,6 +360,7 @@ public import Applications.P7Tables
 public import Applications.P9
 public import Applications.P9Expansion
 public import Applications.S01
+public import Applications.S01Ramp
 public import Applications.S02
 public import Applications.S02Fourier
 public import Applications.S02Path
@@ -348,7 +369,9 @@ public import Applications.S02Spatial
 public import Applications.S02Steady
 public import Applications.S03
 public import Applications.S04
+public import Applications.S04Memory
 public import Applications.S05
+public import Applications.S05Differences
 public import Applications.S06
 public import Applications.S08
 public import Applications.S08Boundary
@@ -357,6 +380,7 @@ public import Applications.S09
 public import Applications.S09Exchange
 public import Applications.S10
 public import Applications.S10Limit
+public import Applications.S10Stability
 public import Applications.S12
 public import Applications.S12Consistency
 public import Applications.S13
@@ -364,7 +388,11 @@ public import Applications.S13Energy
 public import Applications.S13Rates
 public import Applications.S13Stability
 public import Applications.S14
+public import Applications.S14Projection
 public import Applications.S15
+public import Applications.S15Cartesian
+public import Applications.S15CartesianGrid
+public import Applications.S15CartesianRadial
 public import Applications.S15Green
 public import Applications.S15Jump
 public import Applications.S15Order
