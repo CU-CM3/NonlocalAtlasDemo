@@ -41,6 +41,8 @@ test( 'The release omits withheld versions, stale references, old links and down
         'S15-result-4@1',
         'S15-result-5@1',
         'S15-result-6@1',
+        'S15-result-1@1',
+        'N9-result-1@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -60,7 +62,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[2456]@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -185,6 +187,38 @@ test( 'The existing Lean verdict is used only for a reviewed complete result', (
         reading.assessments,
         full.reviews.filter( ( r ) => r.purpose === 'correctness' ),
     );
+} );
+
+test( 'A plotted multiplier opens the actual integral before its related model', () => {
+    const item = rows.find( ( r ) => r.claim.id === 'N9-result-7@1' );
+    assert( resultMarks( item ).includes( 'step' ) );
+    assert.equal(
+        item.lean.declarations[ 0 ].name,
+        'Applications.N9.LocalLimit.WeakKernels.figureCrossings',
+    );
+    assert.equal( item.lean.declarations[ 0 ].kind, 'step' );
+    assert.equal(
+        item.lean.declarations.find( ( d ) => d.name === 'Applications.N9Zeros.crossing' ).kind,
+        'model',
+    );
+    const unproven = {
+        ...item.lean,
+        declarations: item.lean.declarations.filter( ( d ) => d.kind === 'model' ),
+    };
+    assert( !resultMarks( { ...item, lean: unproven } ).includes( 'step' ) );
+} );
+
+test( 'The two abstract summaries carry explicit theorem statements in the release', () => {
+    for ( const id of [ 'N9-result-1@2', 'S15-result-1@2' ] ) {
+        const c = site.claims.find( ( c ) => c.id === id );
+        assert.equal( c.extractionStatus, 'repaired_statement' );
+        assert(
+            c.number.includes( 'Theorem' ) &&
+                ( c.locator.includes( 'pp.' ) || c.locator.includes( 'p. 617' ) ),
+        );
+        assert( c.assumptions.length >= 4 );
+        assert( !site.reviews.some( ( r ) => r.claimId === id ) );
+    }
 } );
 
 test( 'The signed Cartesian scheme includes all nonzero interpolation weights', () => {

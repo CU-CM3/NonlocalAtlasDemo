@@ -18,7 +18,7 @@ open Applications.S15Stability
 
 variable {X I D : Type*} [Fintype I] [Fintype D] [DecidableEq D] [Nonempty D] [DecidableEq X]
 
--- claim: S15-result-1@1
+-- claim: S15-result-1@2
 /-- One mathematical instance behind the abstract. A nonpositive
 interior load and exterior data bounded above by M force the same
 upper bound on every node. This uses the positive quadrature and

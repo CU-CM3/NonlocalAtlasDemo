@@ -20960,6 +20960,92 @@
       "reviewNotes": [
         "This version fixes the normalization from Section 4.1 and uses continuous data so evaluation at the pole is well-defined. With the factor two in (1.2) the pairing and inverse must both be divided by two."
       ]
+    },
+    {
+      "id": "S15-result-1@2",
+      "visibility": "public",
+      "paperId": "S15",
+      "version": 2,
+      "title": "Maximum principle and local convergence on the full stencil",
+      "number": "Lemma 3.3 and Theorem 3.10",
+      "statement": "The zero-exterior matrix is invertible with nonpositive off-diagonal entries and a nonnegative inverse. A nonpositive load and exterior values bounded above by \\(B\\) imply a solution bounded above by \\(B\\). Separately, for smooth, matching Poisson data the solution is unique and has maximum error at most \\(C(h^2+\\delta^2)\\) on the free nodes.",
+      "assumptions": [
+        "In dimension \\(d\\ge 2\\), take finitely many free nodes of the uniform Cartesian grid in a fixed compact set \\(D\\), with mesh \\(0<h\\le H\\) and horizon \\(0<\\delta\\le A\\).",
+        "Use a nonnegative, nonincreasing radial kernel supported within the horizon, with second moment \\(d\\). The kernel mass can be infinite.",
+        "For \\(-L\\) take \\(\\sum_{j\\ne i}p_{ij}(v_i-v_j)\\) from (3.2), using multilinear interpolation, \\(W(z)=|z|^2/\\|z\\|_1\\) and (3.5). Include every positive weight, even when the hat center lies outside the interaction ball.",
+        "For the comparison, require \\(f\\le0\\) on all free nodes and \\(g\\le B\\) outside. The error estimate below has no sign condition.",
+        "Fix \\(u_0\\) of class \\(C^4\\) on a neighborhood of \\(D+[-A-H,A+H]^d\\) and use \\(f=-\\Delta u_0\\) on the free nodes.",
+        "Match the extension at every exterior node with a positive weight in an interior row. Prescribed zero data require zero samples there."
+      ],
+      "locator": "Atlas revision of the abstract, p. 607. Lemma 3.3 and maximum principle, p. 612. Theorem 3.10, (3.16), p. 617.",
+      "scope": "Two conclusions about the same constrained scheme, with independent assumptions on the right-hand side and exterior data.",
+      "importance": "Separate the maximum principle for the discrete operator from the treatment of singular data.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092959",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "Replace the broad abstract summary with the maximum principle and the local estimate under their separate data requirements. The corrected stencil keeps all overlapping basis functions and uses the sign of negative diffusion."
+      ]
+    },
+    {
+      "id": "N9-result-1@2",
+      "visibility": "public",
+      "paperId": "N9",
+      "version": 2,
+      "title": "Periodic Stokes solutions with energy, pressure and local-limit bounds",
+      "number": "Theorems 7 and 14",
+      "statement": "The periodic local and nonlocal systems have unique mean-zero solutions. The latter obey \\(\\|u_\\delta\\|_{\\mathcal S_\\delta}\\le\\nu^{-1}\\|f\\|_{\\mathcal S_\\delta^*}\\) and \\(\\|p_\\delta\\|_2\\le(1+C)\\|f\\|_{H^{-\\beta}}\\). Moreover, \\(\\|u_\\delta-u\\|_2\\le C\\delta^2\\|f\\|_2\\) and \\(\\|p_\\delta-p\\|_2\\le C\\delta^{1-\\beta}\\|f\\|_{H^{-\\beta}}\\) with \\(C\\) independent of \\(\\delta,f\\).",
+      "assumptions": [
+        "Use the periodic mean-zero Stokes problem (2.2)–(2.3) in two or three dimensions with the normalized radial kernels of Assumption 1.",
+        "Require \\(r^{d-1}\\widehat\\omega(r)\\) to be nonincreasing and \\(\\widehat\\omega(r)=c/r^{d+\\beta}\\) near zero, with \\(c>0\\) and \\(-1<\\beta<1\\).",
+        "Use a fixed viscosity \\(\\nu>0\\), \\(0<\\delta\\le1\\) and the same mean-zero force \\(f\\in L^2\\cap H^{-\\beta}\\) for the two systems. Interpret the equations on Fourier modes with mean-zero velocity and pressure.",
+        "Use the energy norm \\(\\mathcal S_\\delta\\) and its dual from (3.14)–(3.16) with the diffusion multiplier of the nonlocal kernel."
+      ],
+      "locator": "Atlas revision of the abstract, p. 1. Theorem 7, (3.14)–(3.16), pp. 9–11. Theorem 14, (4.1)–(4.2), p. 14.",
+      "scope": "Continuum estimates for the two systems on the same force space. This claim does not assess discretization.",
+      "importance": "Identify the kernel assumptions before applying the continuum analysis to particle methods.",
+      "sourceUrl": "https://arxiv.org/pdf/1805.08261v2",
+      "sourceVersion": "arXiv:1805.08261v2, 3 July 2019",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "Replace the broad abstract statement with the periodic existence, energy and pressure bounds and the convergence estimates on their common space of data. This fixes the kernels, norms and range of horizons."
+      ]
+    },
+    {
+      "id": "N3-figure-1@1",
+      "visibility": "public",
+      "paperId": "N3",
+      "version": 1,
+      "title": "A fixed horizon-to-mesh ratio changes the limiting profile",
+      "number": "Example 3 · Figure 1",
+      "statement": "For piecewise constant finite elements with \\(r=\\delta/h=1\\), the computed profiles in Figure 1 approach a different limit from \\(u(x)=x^2(1-x)^2\\) as the grid is refined.",
+      "assumptions": [
+        "Use the pure Neumann problem on \\((0,1)\\) with \\(f=-u''\\), the reflected load (15), and the constant kernel \\(3/(2\\delta^3)\\) on the horizon from (27).",
+        "Take the piecewise constant Galerkin equations (40) on equal cells, starting at \\(\\delta=h=2^{-4}\\). Compare the three displayed resolutions of 16, 32 and 1,024 cells.",
+        "Neumann solutions admit an additive constant. The plot comparison uses the first cell as zero, inferred from the plotted endpoints. Section 5.4 does not explicitly state that convention."
+      ],
+      "locator": "Published version (2017), p. 296, §5.4, Example 3 and Figure 1",
+      "scope": "Plotted constant-element solutions at a fixed ratio. The numerical comparison covers the three displayed grids. The analytic limit and peak identities are separate deductions from the cell equations.",
+      "importance": "It tests whether refining both length scales together recovers the intended local solution for this trial space.",
+      "sourceUrl": "https://www.columbia.edu/~qd2125/Res/ttd17amc.pdf",
+      "sourceVersion": "Applied Mathematics and Computation 305 (2017), 282–298. Author-provided PDF of the published version.",
+      "extractionStatus": "full_text_statement",
+      "reviewNotes": [
+        "The reference is the published vector drawing. A separate comparison with a mean constraint tests the inferred vertical offset."
+      ],
+      "priority": "support",
+      "section": "numerical",
+      "claimKind": "numerical",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
     }
   ],
   "reviews": [
@@ -39702,6 +39788,28 @@
       "locator": "Atlas revision of Theorem 4.2. Theorem 4.2, equation (4.4), pp. 619–620",
       "source": "https://par.nsf.gov/servlets/purl/10092959",
       "rationale": "This version fixes the normalization from Section 4.1 and uses continuous data so evaluation at the pole is well-defined. With the factor two in (1.2) the pairing and inverse must both be divided by two.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S15-result-1-v2",
+      "kind": "repairs",
+      "from": "S15-result-1@2",
+      "to": "S15-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of the abstract, p. 607. Lemma 3.3 and maximum principle, p. 612. Theorem 3.10, (3.16), p. 617.",
+      "source": "https://par.nsf.gov/servlets/purl/10092959",
+      "rationale": "Replace the broad abstract summary with the maximum principle and the local estimate under their separate data requirements. The corrected stencil keeps all overlapping basis functions and uses the sign of negative diffusion.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N9-result-1-v2",
+      "kind": "repairs",
+      "from": "N9-result-1@2",
+      "to": "N9-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of the abstract, p. 1. Theorem 7, (3.14)–(3.16), pp. 9–11. Theorem 14, (4.1)–(4.2), p. 14.",
+      "source": "https://arxiv.org/pdf/1805.08261v2",
+      "rationale": "Replace the broad abstract statement with the periodic existence, energy and pressure bounds and the convergence estimates on their common space of data. This fixes the kernels, norms and range of horizons.",
       "evidenceIds": []
     }
   ],

@@ -61,6 +61,30 @@ test( 'Independent reruns reproduce the bundled source, numerical tables and cur
     assert.throws( () => runStudy( primary, 'false' ) );
 } );
 
+test( 'Figure 1 checks every cell balance, both offsets and the three exact peaks', () => {
+    const id = 'N3-figure-1@1';
+    const { rows, plot } = data.results[ id ].run;
+    const alt = runStudy( id, true );
+    const exact = [ 21 / 512, 85 / 2048, 87381 / 2097152 ];
+    assert.equal( plot.points.length, 1074 );
+    assert.equal( numericalMark( row( id ) ), 'run' );
+    assert( resultMarks( row( id ) ).includes( 'step' ) );
+    for ( const [ j, [ n, offset, peak, gap, residual, error ] ] of rows.entries() ) {
+        assert.equal( offset, 0 );
+        assert( Math.abs( peak - exact[ j ] ) < 1e-13 && gap > 1 / 48 );
+        assert( residual < 1e-11 && error < 1e-13 );
+        assert( alt.rows[ j ][ 1 ] > 0 && alt.rows[ j ][ 3 ] > 0 );
+        let value = 0;
+        for ( let i = 0; i < n; i++ ) {
+            const x = ( i + 0.5 ) / n;
+            const y = plot.points.find( ( p ) => p[ 0 ] === x );
+            assert( y );
+            if ( i ) value += ( 4 / ( 3 * n ) ) * ( i / n ) * ( 1 - i / n ) * ( 1 - ( 2 * i ) / n );
+            assert( Math.abs( y[ j + 2 ] - value ) < 1e-13 );
+        }
+    }
+} );
+
 test( 'The manufactured solution checks both error orders and extreme eigenvalues', () => {
     const { rows } = data.results[ primary ].run;
     assert.equal( rows.length, 6 );
@@ -134,6 +158,19 @@ test( 'Browser rejects stale numerical bytes, changed source and duplicate recei
         readStudies( revise( { ...data, source: data.source + '\n' } ), matchesDigest ),
         /bundle mismatch/,
     );
+    const figureId = 'N3-figure-1@1';
+    const changed = structuredClone( data );
+    const check = changed.results[ figureId ];
+    assert.equal( hash( check.figureCheck ), check.figureCheckSha256 );
+    assert.equal(
+        check.figureCheck,
+        readFileSync( new URL( '../scripts/check-figure.py', import.meta.url ), 'utf8' ).replaceAll(
+            '\r\n',
+            '\n',
+        ),
+    );
+    check.figureCheck += ' ';
+    await assert.rejects( readStudies( revise( changed ), matchesDigest ), /result mismatch/ );
     const clone = structuredClone( data );
     clone.results[ secondary ].grade = 'run';
     await assert.rejects( readStudies( revise( clone ), matchesDigest ), /result mismatch/ );

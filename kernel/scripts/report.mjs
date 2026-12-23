@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets, checkRegistrations, completeReview } from './records.mjs'
+import { entryNames, modulePath, hash, unique, claimPattern, boundIds, verifyTargets, checkRegistrations, completeReview, proofIndex } from './records.mjs'
 import { read } from './modules.mjs'
 
 export const standard = ['Classical.choice', 'Quot.sound', 'propext']
@@ -253,6 +253,12 @@ export function verifyReport(report, targets, atlas) {
   assert.deepEqual(proofs.sort(), Object.values(src).flatMap(s =>
     [...s.matchAll(claimPattern)].map(m => m[1])).sort())
   assert.deepEqual(unique(proofs), Object.keys(targets).sort())
+  const grouped = new Map()
+  for (const d of report.declarations) if (d.claim) {
+    if (!grouped.has(d.claim)) grouped.set(d.claim, [])
+    grouped.get(d.claim).push(d.name)
+  }
+  for (const [id, names] of grouped) assert.equal(proofIndex(id, names).kind, targets[id].kind)
   verifyCoverage(report, targets)
   if (atlas) verifyTargets(atlas, targets)
   return true

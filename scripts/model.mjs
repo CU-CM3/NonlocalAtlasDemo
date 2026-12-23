@@ -928,6 +928,8 @@ export function publicData( source ) {
         'S15-result-4@1',
         'S15-result-5@1',
         'S15-result-6@1',
+        'S15-result-1@1',
+        'N9-result-1@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),

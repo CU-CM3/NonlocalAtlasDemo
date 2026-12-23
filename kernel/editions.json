@@ -1281,6 +1281,14 @@
         "source": "b793349c5c4c5bb97408ed21528fbc0da818fcfb6dfbaab0ea79ba694c3d20b7",
         "proof": "a8766338dba7524041a210918aecdd88314141bdf82b2822099a4bfbf80d5d70",
         "target": "235e26d900a50da8f68ca7ed3c948ab55c2ab75dbf041007173498857c4ffa5d"
+      },
+      "N2-theorem-3-13@2": {
+        "name": "Applications.N2.cellsLimit",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Atlas revision of Theorem 3.13, p. 1656. Use the stated graph boundary, convex shape-regular cells of diameter at most h and a conforming space containing every cell indicator. The proof derives the needed first moment on nonempty domains, constructs the discrete solutions and proves strong L² convergence along every path where δ and h/δ tend to zero.",
+        "source": "b793349c5c4c5bb97408ed21528fbc0da818fcfb6dfbaab0ea79ba694c3d20b7",
+        "proof": "0153a9d0c8673750d0833a36df935aed2cce6c9554062e7aeed892da2e6e8a6c",
+        "target": "38a95c10d6bf96290c192ed0b48391e4f31aad2bce56062e1246ff802b14787f"
       }
     }
   },
@@ -1305,6 +1313,7 @@
     "atlasSha256": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
     "steps": [
       "N3-c3-6@1",
+      "N3-figure-1@1",
       "N3-l3-2@1",
       "N3-l3-4@1",
       "N3-l3-7@1",
@@ -1388,6 +1397,22 @@
         "source": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
         "proof": "d786d0c18b131ba2ef220191dd5d962da48e85441c693b08e8735b1c9341e9c7",
         "target": "6a5224ab29fe846eb294d64303200d8fe68faf1eaf0fbd98c543b492df94c7f0"
+      },
+      "N3-t3-10@1": {
+        "name": "Applications.N3.Mixed.mixed_smooth_limit",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Theorem 3.10, pp. 289–291. Take the smooth extension by zero in Section 3.2 to be C⁴ at each point, and (25) in the weak energy sense. The proof constructs the solution, obtains its common continuous version in the open interval and bounds the actual supremum error by Cδ². The slope in (26) is zero. No first moment is needed.",
+        "source": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
+        "proof": "638ad82f3c7c94e788166a798867f856a6ba40850f8288ef24a7b35272994598",
+        "target": "2168345bd4c72e6a49339cd06003f8493c35f6d217856a56c13d63d75eeada49"
+      },
+      "N3-t3-11@1": {
+        "name": "Applications.N3.Mixed.flux_smooth_limit",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Theorem 3.11, pp. 291–292. With finite first moment and the same C⁴ zero extension, the proof uses (28), (30) and the additional load in (31). It obtains the unique interior continuous version of the energy solution and the actual supremum bound for arbitrary prescribed slope, including the nonzero case.",
+        "source": "5d8632c6bf3f46f409dc0aca2122fc13286bd7673268cb716ecdda1967c64565",
+        "proof": "9159ff3c8e7c7b89ce7d272960eb5f271b24bc4730d54b5ee413a9aa370fbf89",
+        "target": "6d1a5da4b569a9fce27bee0b597ee40589d4ac5aa809720506da1b5d9339ae83"
       }
     }
   },
@@ -1435,11 +1460,13 @@
     "sha256": "a358a2d10fd5e67fba13470bc4aeb7f3e34bbabdeed3c1f805d4ad3d1445cca5",
     "atlasSha256": null,
     "steps": [
+      "N9-result-1@2",
       "N9-result-2@1",
       "N9-result-3@1",
       "N9-result-4@1",
       "N9-result-5@1",
-      "N9-result-6@1"
+      "N9-result-6@1",
+      "N9-result-7@1"
     ],
     "full": {
       "N9-result-5@1": {
@@ -1482,6 +1509,11 @@
         "proof": "e8236eaad11f42cdf2d4215b4ccb13b0492f12a82a09a1641ba3560d454c90a8",
         "target": "c808365cd44d22f936db5954d957b466d034592b1796c09d0c2faa1ce83aa139"
       }
+    },
+    "checkedSteps": {
+      "N9-result-7@1": [
+        "Applications.N9.LocalLimit.WeakKernels.figureCrossings"
+      ]
     }
   },
   "P10": {
@@ -1725,6 +1757,14 @@
         "source": "f958e65bc90aa983ac8c5987439230eab7e062c50d0957796eaab26bc7873079",
         "proof": "34afa54d200a8c534a54c639adcb4d34715c892edfe2baa0e087682ad40d1157",
         "target": "d69750b0f4ef54d6350f8e0f85e98be8590824f7f45f9f54a3d28444c8d3dbe3"
+      },
+      "S02-theorem-5@1": {
+        "name": "Applications.S02.Allen.allenLimit",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Theorem 5 and Remark 3. For the real Fourier Galerkin evolutions use their equations against every retained trigonometric polynomial and the common initial projection. The proof integrates the squared difference inequality under the explicitly recorded bound on the local fourth derivatives, recovers the physical period norm, and transfers local convergence along any joint path. It does not infer that bound for arbitrary initial data.",
+        "source": "f958e65bc90aa983ac8c5987439230eab7e062c50d0957796eaab26bc7873079",
+        "proof": "e9bd6780bccb03bfd082b499ee713f91f75baa614e775b8fb2836673dcd4656f",
+        "target": "a428deb25c295a55f9575c3073fb35f10ad5d3ee4c90291d91ec1c7668210710"
       }
     }
   },
@@ -1803,6 +1843,7 @@
     "sha256": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
     "atlasSha256": null,
     "steps": [
+      "S15-result-1@2",
       "S15-result-2@2",
       "S15-result-3@1",
       "S15-result-4@2",
@@ -1817,6 +1858,38 @@
         "source": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
         "proof": "8aa08e1b4a306ad8f7f67b803a3b394f8a42fa4ed6262b7e230959967ebe874a",
         "target": "b8278d06639484daa650d337cc23f88cc91c3dad550ba99c75eb49a577ffe83e"
+      },
+      "S15-result-2@2": {
+        "name": "Applications.S15.Cartesian.fullStencilInverse",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Atlas revision of Lemma 3.4, p. 612. On the full support of the interpolation rule (3.2), the constrained matrix acts on all free values with zero exterior extension. The proof constructs its inverse and bounds the sup operator norm by d(M+A+H)²+1, without a mesh ratio condition.",
+        "source": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
+        "proof": "054af66f71ecd38e50f5a261fa60be52245722c64f02608f2d4cf2f44502d049",
+        "target": "578f7d575a70ed5260344d1bd3966d3654e243e1beec0cb561405994deb66258"
+      },
+      "S15-result-4@2": {
+        "name": "Applications.S15.Cartesian.nonlocalSecondOrder",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Atlas revision of Theorem 3.8, p. 616. With the full weights the pointwise symmetric principal value supplies the nonlocal load. Matching sampled exterior data and a common fourth derivative bound yield the uniform maximum error estimate. The companion fixedHorizonOrder obtains a derivative bound on the compact neighborhood for a fixed extension.",
+        "source": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
+        "proof": "9a7547d8f36d4d2ec54fb13224e9b99458a93b9c78dfc87e7e101384a26694df",
+        "target": "666a5ad0f6987d565facd9e31e500fe252d8a93f5e3a0e7e989a18c3bd978a36"
+      },
+      "S15-result-5@2": {
+        "name": "Applications.S15.Cartesian.poissonLimit",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Atlas revision of Theorem 3.10, pp. 616–617. The local load uses the trace of the Hessian. The fourth derivative bound follows from the fixed smooth extension. The discrete solution and its maximum error bound use all the nonzero interpolation weights and matching exterior values for arbitrary ratios of horizon and mesh.",
+        "source": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
+        "proof": "b71aa2421bdb31af4092bdd629ce018aadee0c4f8e6b4977fe866ce96abaeed0",
+        "target": "015479aa634cfc6025ef7711ff3a25016f693a97a5487e5f54857502f7a56480"
+      },
+      "S15-result-6@2": {
+        "name": "Applications.S15.Periodic.Kernel.greenSeries",
+        "revision": "8e76a8c403daa2a7b14421a83656438186ddc27c",
+        "correspondence": "Atlas revision of Theorem 4.2, pp. 618–620, (4.4). A finite convolution power contracts the centered continuous functions. The proof gives convergence in the dual norm, represents the Green measure by the point mass and an integrable tail, and obtains the unique continuous mean-zero solution by evaluation at each pole. The operator and mass use the Section 4.1 convention.",
+        "source": "b56eb9232a7bc835006c503575731745dcb2c91592943477340cd99a6187f77e",
+        "proof": "fcc20b3a46daf26f143d722f0056b32ee90c67de173fe04500acb68a923c1cf4",
+        "target": "d862cb3aa6e16677274e9c6b47ed72143ba6686ccaa5de5395f9402aed9a2995"
       }
     }
   },

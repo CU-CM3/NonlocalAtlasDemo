@@ -64,6 +64,16 @@ export function replayBundle( atlas ) {
             run,
         };
     }
+    const figure = results[ 'N3-figure-1@1' ];
+    if ( figure ) {
+        const py = readFileSync( new URL( './check-figure.py', import.meta.url ), 'utf8' ).replaceAll(
+            '\r\n',
+            '\n',
+        );
+        assert( py.includes( figure.paperSha256 ) );
+        figure.figureCheck = py;
+        figure.figureCheckSha256 = hash( py );
+    }
     const body = JSON.stringify( { schema: 1, source, sourceSha256: hash( source ), results } ) + '\n';
     const artifactSha256 = hash( body );
     const evidence = Object.keys( results ).map( ( claimId ) => {

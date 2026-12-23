@@ -35,6 +35,12 @@ export function leanMark( record, id ) {
             record.declarations.filter( ( d ) => d.name === record.primary ).length !== 1 )
     )
         return null;
+    if (
+        record.kind === 'step' &&
+        ( record.declarations[ 0 ].kind !== 'step' ||
+            record.declarations.some( ( d ) => ![ 'step', 'model' ].includes( d.kind ) ) )
+    )
+        return null;
     return [ 'full', 'step', 'model', 'experiment', 'counterexample' ].includes( record.kind )
         ? record.kind
         : null;

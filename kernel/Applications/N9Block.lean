@@ -23,7 +23,7 @@ def dot (x y : D → ℂ) := ∑ i, x i * y i
 def solves (a : ℂ) (b f : D → ℂ) (y : (D → ℂ) × ℂ) : Prop :=
   (∀ i, a * y.1 i + b i * y.2 = f i) ∧ dot b y.1 = 0
 
--- claim: N9-result-1@1
+-- claim: N9-result-1@2
 /-- The finite-dimensional block in the abstract's solvability claim.
 Assume a nonzero diffusion multiplier and nonvanishing squared divergence
 symbol on this mode. These imply unique velocity and pressure for every

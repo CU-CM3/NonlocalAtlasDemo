@@ -50,6 +50,7 @@ export function targetProof( kernel, id ) {
 // its own label so a supporting calculation cannot inherit full credit.
 export function declarationKind( proof, name ) {
     if ( !proof ) return null;
+    if ( proof.steps && name ) return proof.steps.includes( name ) ? 'step' : 'model';
     if ( proof.kind !== 'full' ) return proof.kind;
     return !name || name === proof.primary ? 'full' : 'step';
 }
@@ -57,6 +58,7 @@ export function declarationKind( proof, name ) {
 export function scopeDescription( claim, proof, name ) {
     const kind = declarationKind( proof, name );
     if ( !kind ) return '';
+    if ( kind === 'model' ) return proofScopes.model.note;
     if ( proof.kind === 'full' && kind === 'step' )
         return 'Supporting step. Choose the full proof to see the declaration that establishes the complete result.';
     if ( claim?.extractionStatus === 'repaired_statement' )
@@ -211,6 +213,15 @@ export function validIndex( data ) {
             !Object.hasOwn( proofScopes, proof?.kind ) ||
             !Array.isArray( proof?.names ) ||
             !proof.names.length
+        )
+            return false;
+        if (
+            Object.hasOwn( proof, 'steps' ) &&
+            ( proof.kind !== 'step' ||
+                !Array.isArray( proof.steps ) ||
+                !proof.steps.length ||
+                proof.steps.length >= proof.names.length ||
+                proof.steps.some( ( n, i ) => n !== proof.names[ i ] ) )
         )
             return false;
         if ( proof.kind === 'full' ) {

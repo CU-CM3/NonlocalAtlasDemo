@@ -54,6 +54,13 @@ for (const [paperId, entry] of Object.entries(editions)) {
     assert.match(match.name, /^Applications\.[A-Z][a-zA-Z0-9_.']+$/)
     assert(typeof match.correspondence === 'string' && match.correspondence.trim(), 'Missing correspondence ' + id)
   }
+  for (const [id, names] of Object.entries(entry.checkedSteps ?? {})) {
+    assert(entry.steps.includes(id) && !entry.full?.[id] && id !== entry.counterexample,
+      'Mixed scopes require partial coverage ' + id)
+    assert(Array.isArray(names) && names.length && names.every(x => typeof x === 'string' && x.startsWith('Applications.')),
+      'Missing named steps ' + id)
+    assert.deepEqual(names, unique(names), 'Invalid named steps ' + id)
+  }
   for (const id of [...entry.steps, ...[entry.counterexample].filter(Boolean)]) {
     assert(id.startsWith(paperId + '-') && !reviewed.has(id), 'Invalid source registration for ' + id)
     reviewed.set(id, entry)
@@ -79,12 +86,21 @@ export function registeredKind(id) {
 // declaration linked to the same version keeps its own step status.
 export function declarationScope(id, name) {
   const kind = registeredKind(id)
+  const steps = reviewed.get(id)?.checkedSteps?.[id]
+  if (steps) return steps.includes(name) ? 'step' : 'model'
   return kind === 'full' && completeReview(id).name !== name ? 'step' : kind
 }
 
 export function proofIndex(id, names) {
   const kind = registeredKind(id)
   assert(names.length && new Set(names).size === names.length, 'Expected distinct proofs ' + id)
+  const steps = reviewed.get(id)?.checkedSteps?.[id]
+  if (steps) {
+    assert(steps.every(name => names.includes(name)), 'Missing named step ' + id)
+    const models = names.filter(name => !steps.includes(name))
+    assert(models.length, 'No model remains in a mixed record ' + id)
+    return { kind, names: [...steps, ...models], steps }
+  }
   if (kind !== 'full') return { kind, names }
   const primary = completeReview(id).name
   assert(names.includes(primary), 'Missing complete proof ' + id)

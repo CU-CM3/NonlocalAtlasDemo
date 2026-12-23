@@ -210,6 +210,20 @@ test('Full coverage is bound to the exact statement, compiled type and transitiv
   }
 })
 
+test('A real symbol calculation and a reduced model keep distinct scopes', () => {
+  const claim = 'N9-result-7@1'
+  const step = 'Applications.N9.LocalLimit.WeakKernels.figureCrossings'
+  const model = 'Applications.N9Zeros.crossing'
+  const names = audit.declarations.filter(d => d.claim === claim).map(d => d.name)
+  assert(names.includes(step) && names.includes(model))
+  const row = proofIndex(claim, [model, step])
+  assert.deepEqual(row, {kind: 'step', names: [step, model], steps: [step]})
+  assert.equal(declarationScope(claim, step), 'step')
+  assert.equal(declarationScope(claim, model), 'model')
+  assert.equal(declarationScope(claim, 'Applications.New.unknown'), 'model')
+  assert.throws(() => proofIndex(claim, [model]), /Missing named step/)
+})
+
 test('Only the named primary theorem can carry a full proof among supporting steps', () => {
   const id = 'N3-t3-3@1'
   const names = audit.declarations.filter(d => d.claim === id).map(d => d.name)

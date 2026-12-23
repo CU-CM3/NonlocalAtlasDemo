@@ -719,8 +719,78 @@ function sineStudy( alternate ) {
     };
 }
 
+// Tao, Tian and Du, §5.4, Figure 1. The first-cell value fixes the
+// Neumann constant. It is inferred from the drawing. A second run
+// matches the mean of the target polynomial instead.
+function fixedRatio( alternate ) {
+    const levels = [ 16, 32, 1024 ];
+    const target = ( x ) => x ** 2 * ( 1 - x ) ** 2;
+    const slope = ( x ) => 2 * x * ( 1 - x ) * ( 1 - 2 * x );
+    const profiles = [];
+    const rows = levels.map( ( n ) => {
+        const h = 1 / n,
+            stiffness = 3 / ( 2 * h );
+        const load = Array.from( { length: n }, ( _, i ) => slope( i * h ) - slope( ( i + 1 ) * h ) );
+        const values = [ 0 ];
+        let flux = 0;
+        for ( let i = 0; i < n - 1; i++ ) {
+            flux += load[ i ];
+            values.push( values[ i ] - flux / stiffness );
+        }
+        requireValue( abs( flux + load[ n - 1 ] ) <= 1e-13, 'Neumann compatibility' );
+        const mean = ( v ) => v.reduce( ( a, b ) => a + b, 0 ) * h;
+        const shift = alternate ? 1 / 30 - mean( values ) : 0;
+        const result = values.map( ( v ) => v + shift );
+        requireValue( !alternate || abs( mean( result ) - 1 / 30 ) < 1e-13, 'Mean constraint' );
+        let residual = 0,
+            error = 0;
+        for ( let i = 0; i < n; i++ ) {
+            const x = ( i + 0.5 ) * h;
+            const closed =
+                ( 2 / 3 ) * target( x ) - ( h ** 2 / 3 ) * ( x - 0.5 ) ** 2 - h ** 2 / 12 + h ** 4 / 24;
+            const row =
+                stiffness * ( 2 * result[ i ] - result[ max( i - 1, 0 ) ] - result[ min( i + 1, n - 1 ) ] );
+            residual = max( residual, abs( row - load[ i ] ) );
+            error = max( error, abs( result[ i ] - closed - shift ) );
+        }
+        const peak = max( ...result );
+        requireValue( residual < 1e-11 && error < 1e-13, 'Cell residual or closed form' );
+        requireValue( abs( peak - shift - ( 1 / 24 - ( h * h ) / 6 ) ) < 1e-13, 'Peak identity' );
+        profiles.push( result );
+        return [ n, shift, peak, 1 / 16 - peak, residual, error ];
+    } );
+    // Include all plotted centers. Linear segments guide the eye between them.
+    const grid = new Set( [ 0, 1 ] );
+    for ( const n of levels ) for ( let i = 0; i < n; i++ ) grid.add( ( i + 0.5 ) / n );
+    function sample( a, x ) {
+        const u = max( 0, min( a.length - 1, x * a.length - 0.5 ) );
+        const i = Math.floor( u );
+        return a[ i ] + ( u - i ) * ( a[ min( i + 1, a.length - 1 ) ] - a[ i ] );
+    }
+    return {
+        inputs:
+            'δ = h = 1/N · 16, 32 and 1,024 cells · ' +
+            ( alternate ? 'mean fixed at 1/30' : 'first cell fixed at zero' ),
+        headline: alternate
+            ? 'Matching the mean still leaves a different curve'
+            : 'The peak tends to 1/24, below the local peak of 1/16',
+        method: 'Use the constant kernel. The reflected correction integrates to zero on each cell. Neighboring cell pairs have stiffness 3/(2h). Sum the loads u′(ih) − u′((i+1)h) and solve for each jump. Check every row against its load and every midpoint against the closed form. Lines connect the cell centers. The first-cell offset was inferred from Figure 1. The PDF comparison is separate from this rerun.',
+        columns: [ 'Cells', 'Offset', 'Peak', 'Peak gap', 'Max residual', 'Formula error' ],
+        rows,
+        plot: {
+            x: 'x',
+            y: 'Value',
+            labels: [ 'Local target', ...levels.map( ( n ) => 'N = ' + n ) ],
+            points: Array.from( grid )
+                .sort( ( a, b ) => a - b )
+                .map( ( x ) => [ x, target( x ), ...profiles.map( ( a ) => sample( a, x ) ) ] ),
+        },
+    };
+}
+
 // The browser uses the same pure implementation as the downloadable file.
 const cases = {
+    'N3-figure-1@1': fixedRatio,
     'N7-result-5@1': tableOne,
     'N7-result-6@1': ( a ) => meshComparison( 2, a ),
     'N7-result-7@1': ( a ) => meshComparison( 3, a ),

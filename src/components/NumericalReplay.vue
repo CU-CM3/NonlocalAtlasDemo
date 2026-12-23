@@ -355,6 +355,25 @@ function pick( event ) {
                 For a browser rerun, compare each value to the recorded output with tolerance 2 ×
                 10⁻⁹ times the larger of one and its absolute value.
             </p>
+            <template v-if="record.figureCheck">
+                <p>
+                    To check the 1,072 plotted centers against the original drawing, save the Python
+                    program and use your own copy of the cited PDF. Python 3.10 or newer is
+                    sufficient. Only the original edition with the recorded SHA-256 is accepted.
+                </p>
+                <code>python check-figure.py paper.pdf</code>
+                <div class="run-actions">
+                    <button
+                        type="button"
+                        @click="
+                            save( 'check-figure.py', record.figureCheck, 'text/plain;charset=utf-8' )
+                        "
+                    >
+                        Save figure check
+                    </button>
+                </div>
+                <p>Figure check SHA-256 · {{ record.figureCheckSha256 }}</p>
+            </template>
             <p>Program SHA-256 · {{ data.sourceSha256 }}</p>
             <p>Record SHA-256 · {{ data.digest }}</p>
             <pre tabindex="0" aria-label="Numerical source"><code>{{ data.source }}</code></pre>
