@@ -269,11 +269,20 @@ test('The cited edition has its own cutoff, scope, bytes and source URL', () => 
   }
   for (const target of ['P5-result-2@1', 'P5-result-4@1']) assert.equal(targets[target].kind, 'model')
   const r = editions.N3
-  const key = r.steps[0]
+  // A complete proof can precede partial steps in the same edition.
+  const key = r.steps.find(x => x.endsWith('@1') && !r.full?.[x])
+  const primary = r.steps.find(x => x.endsWith('@1') && r.full?.[x])
+  assert(key && primary)
   const sample = source()
   Object.assign(sample.papers[0], { id: 'N3', sourceSha256: r.atlasSha256 })
   Object.assign(sample.claims[0], { id: key, paperId: 'N3', sourceUrl: r.sourceUrl, sourceVersion: r.sourceVersion })
   assert.equal(bindTarget(sample, key).kind, 'step')
+  const full = structuredClone(sample)
+  full.claims[0].id = primary
+  full.claims[0].section = 'numerics'
+  assert.throws(() => bindTarget(full, primary), /mathematical result/)
+  full.claims[0].section = 'theory'
+  assert.equal(bindTarget(full, primary).kind, 'full')
   sample.papers[0].sourceSha256 = '0'.repeat(64)
   assert.throws(() => bindTarget(sample, key), /digest changed/)
   sample.claims[0].sourceUrl = 'https://example.org/another'

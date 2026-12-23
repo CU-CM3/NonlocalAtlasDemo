@@ -61,7 +61,7 @@ export function scopeDescription( claim, proof, name ) {
         return 'Supporting step. Choose the full proof to see the declaration that establishes the complete result.';
     if ( claim?.extractionStatus === 'repaired_statement' )
         return kind === 'full'
-            ? 'Atlas revision · Lean verified the revised statement with its added assumptions. The original version is separate.'
+            ? 'Atlas revision · Lean verified this revised statement under the conditions shown here. The original version is separate.'
             : 'Atlas revision · This proof step uses the assumptions of the revised statement.';
     return proofScopes[ kind ].note;
 }

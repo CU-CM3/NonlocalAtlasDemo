@@ -105,7 +105,7 @@ theorem transfer {t : ℕ → ℝ} {E : ℝ} {l d : X → X} {s : Set X} {c : X 
       exact hu n hn hN x hx)
   simpa only [zero_add] using hbnd
 
--- claim: H8-t5-3@1
+-- claim: H8-t5-3@2
 /-- Maximum error of the graded L1 scheme (3.2), conditional on the combined
 local consistency estimate from (5.2) and Lemma 5.2, matching initial and
 boundary data, and the discrete equations. This proves the uniform transfer

@@ -171,7 +171,7 @@ export function kernelBundle( atlas ) {
                 d.name +
                 ( atlas.claims.find( ( c ) => c.id === claimId ).extractionStatus ===
                 'repaired_statement'
-                    ? '. The proof covers the Atlas revision, including its added assumptions.'
+                    ? '. The proof covers the Atlas revision under its stated assumptions.'
                     : '. The statement and assumptions were matched to this edition.' ),
             url:
                 'https://github.com/CU-CM3/NonlocalAtlasDemo/blob/' +

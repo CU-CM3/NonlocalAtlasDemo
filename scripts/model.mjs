@@ -902,6 +902,8 @@ export function publicData( source ) {
         'P20-t1@1',
         'C2-P7.1@1',
         'C2-P7.2@1',
+        'H8-t5-3@1',
+        'N3-l3-8@1',
     ] );
     const excluded = data.papers.filter(
         ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),

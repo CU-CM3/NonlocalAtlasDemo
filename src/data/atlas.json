@@ -6308,6 +6308,39 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "N3-l3-8@2",
+      "visibility": "public",
+      "paperId": "N3",
+      "version": 2,
+      "title": "A uniform truncation estimate with an explicit boundary polynomial",
+      "number": "Lemma 3.8 · revised",
+      "statement": "With the spatial operator and load from (25), put $T_\\delta=f_\\delta^L-\\mathcal L_\\delta u$. For $0\\le x<1$ set $$P_\\delta(x)=\\int_0^\\delta {\\bf 1}_{s>x}\\left(\\frac56s^3-2xs^2+x^2s\\right)\\rho_\\delta(s)\\,ds.$$ Then $$\\big|T_\\delta(x)-u'''(0)P_\\delta(x)\\big|\\le 19 A\\delta^2.$$ In particular $P_\\delta(x)=0$ whenever $x\\ge\\delta$.",
+      "assumptions": [
+        "Let $0<\\delta\\le 1$. The even nonnegative measurable kernel $\\rho_\\delta$ is supported in $[-\\delta,\\delta]$ and has full second moment one. Require the two physical rows below to be integrable.",
+        "On the extended interval $[0,2]$ take $u'=v$, $v'=-f$, $f'=g$, $v(0)=0$, with $|g|\\le A$ and $|g(x)-g(y)|\\le A|x-y|$, $A\\ge 0$. Endpoint derivatives use the given extensions. The smooth zero extension at the right endpoint in (26) is a special case.",
+        "Use $\\mathcal L_\\delta u(x)=2\\int_0^{1+\\delta}\\rho_\\delta(y-x)(u(x)-u(y))\\,dy$ and $f_\\delta^L(x)=f(x)-\\frac12\\int_0^{1+\\delta}\\rho_\\delta(x+y)(y^2-x^2)(f(x)+f(y))\\,dy$."
+      ],
+      "notation": [
+        "$B_\\delta(u,v)=\\int_\\Omega\\int_\\Omega\\rho_\\delta(y-x)(u(y)-u(x))(v(y)-v(x))\\,dy\\,dx$.",
+        "$\\mathcal L_\\delta u(x)=-2\\int_\\Omega\\rho_\\delta(y-x)(u(y)-u(x))\\,dy$. For mixed boundary conditions, the domain of integration becomes $\\Omega\\cup\\Omega_D$.",
+        "The local operator is $\\mathcal L_0=-d^2/dx^2$. Its mean-zero energy space is $S_0=\\{u\\in H^1(\\Omega):\\int_\\Omega u=0\\}$."
+      ],
+      "locator": "Atlas revision based on (25)–(27) and Lemma 3.8, published version (2017), pp. 289–290.",
+      "scope": "A pointwise truncation bound, uniform in the evaluation point and horizon. The positive displacement measure used in Lean is $2\\rho_\\delta(s)\\,ds$, so the polynomial inside the Lean integral has half the displayed coefficients.",
+      "importance": "The boundary-layer residual differs from the interior residual. An interior Taylor expansion alone cannot establish second-order accuracy throughout the domain.",
+      "sourceUrl": "https://www.columbia.edu/~qd2125/Res/ttd17amc.pdf",
+      "sourceVersion": "Applied Mathematics and Computation 305 (2017), 282–298. Author-provided PDF of the published version.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The Atlas derives its boundary term directly from the two rows of (25). Relative to the displayed polynomial in Lemma 3.8, the revision adds $s(s-2x)^2$ on $x<s\\le\\delta$. The load and operator conventions are stated explicitly. The solution error requires a separate comparison argument."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "lemma",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
       "id": "N3-l3-9@1",
       "visibility": "public",
       "paperId": "N3",
@@ -16784,6 +16817,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "H8-t5-3@2",
+      "visibility": "public",
+      "paperId": "H8",
+      "version": 2,
+      "title": "Maximum error on a graded mesh at a fixed final time",
+      "statement": "Fix $T>0$ and a grading exponent $r\\ge 1$. The scheme has a unique discrete solution on every grid with $M,N\\ge 1$. With $h=L/M$ and $\\beta=\\min\\{2-\\alpha,r\\alpha\\}$, $$\\max_{m,n}|u(x_m,t_n)-u_m^n|\\le C_T\\bigl(h^2+T^\\alpha N^{-\\beta}\\bigr).$$ The same $C_T$ works for all $M,N$ at this fixed $T$.",
+      "assumptions": [
+        "Use (1.1) with $0<\\alpha<1$, $p,L,T>0$, continuous initial data, forcing and reaction coefficient $c\\ge 0$ (the sign restriction applies to $c$ only). Take a continuous solution of $\\partial_t^\\alpha u-pu_{xx}+cu=f$ with its given initial trace and zero Dirichlet data for $t>0$.",
+        "Assume (2.9) for the solution. At each positive time use continuous spatial derivatives up to order three on $[0,L]$ and $|u_{xxxx}|\\le B$ in the interior. Assume $u_t$ is continuous in positive time with $|u_t|\\le A(1+t^{\\alpha-1})$ and $|u_{tt}|\\le A(1+t^{\\alpha-2})$ in the open time interval, with the first bound also at $T$.",
+        "Use the L1 scheme on $t_n=T(n/N)^r$ with centered spatial differences. The Atlas fixes $T$ before selecting the error constant."
+      ],
+      "locator": "Atlas revision of Theorem 5.3, PDF p. 17, (5.15). See the notation on p. 3, (2.9) on p. 5 and scheme (3.2) on p. 7.",
+      "scope": "The constant can depend on $T$ through $A(1+\\max\\{T^{1-\\alpha},T^{2-\\alpha}\\})$. It is independent of the mesh. The regularity bounds are assumptions about a given solution.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.3 · fixed T",
+      "sourceUrl": "https://zaguan.unizar.es/record/61717/files/texto_completo.pdf",
+      "sourceVersion": "Published version (2017)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Atlas revision. This version permits dependence on the final time. A separate proof in the same module uses stronger pure-power derivative bounds to give a constant uniform in the final time."
+      ]
     },
     {
       "id": "H9-t2-3@1",
@@ -34104,6 +34164,28 @@
     }
   ],
   "edges": [
+    {
+      "id": "repair-H8-t5-3-v2",
+      "kind": "repairs",
+      "from": "H8-t5-3@2",
+      "to": "H8-t5-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.3, PDF p. 17, (5.15). See the notation on p. 3, (2.9) on p. 5 and scheme (3.2) on p. 7.",
+      "source": "https://zaguan.unizar.es/record/61717/files/texto_completo.pdf",
+      "rationale": "Fix the final time first and retain the factor arising when converting the regularity estimate to a power bound.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N3-l3-8-v2",
+      "kind": "repairs",
+      "from": "N3-l3-8@2",
+      "to": "N3-l3-8@1",
+      "visibility": "public",
+      "locator": "Atlas revision based on (25)–(27) and Lemma 3.8, published version (2017), pp. 289–290.",
+      "source": "https://www.columbia.edu/~qd2125/Res/ttd17amc.pdf",
+      "rationale": "Give an explicit regularity assumption and derive the boundary coefficient from the missing neighbor and the reflected term in the load.",
+      "evidenceIds": []
+    },
     {
       "id": "repair-C2-P7.1-v2",
       "kind": "repairs",

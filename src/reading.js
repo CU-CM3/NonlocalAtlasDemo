@@ -149,7 +149,7 @@ export function evidenceLink( url, kind ) {
 
 const status = {
     full_text_statement: 'Statement from full text',
-    repaired_statement: 'Atlas revision · additional assumptions',
+    repaired_statement: 'Atlas revision · see changes and assumptions',
     source_excerpt: 'Publisher section excerpt',
     abstract_contribution: 'Contribution from abstract',
     derived_example: 'Atlas example',
