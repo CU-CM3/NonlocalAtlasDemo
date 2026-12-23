@@ -5,6 +5,7 @@ public import NonlocalKernel.Variational
 public import NonlocalKernel.BondForm
 public import NonlocalKernel.BondLimit
 public import NonlocalKernel.Regional
+public import NonlocalKernel.FixedTrial
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -365,5 +366,93 @@ theorem volumeCompact (o : IsOpen Ω) (bounded : Bornology.IsBounded Ω)
 #print axioms volumeCompact
 
 end VolumeConstraints
+
+section HilbertPaths
+
+open scoped RealInnerProductSpace
+
+variable {X Y : Type*} {E : ℕ → Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℝ (E n)]
+
+-- claim: N2-theorem-2-5@1
+/-- Theorem 2.5, p. 1645. Construct both weak solutions by Lax–Milgram
+and prove the uniform energy bound and strong pivot limit. A path
+supplies the embeddings, form bounds, symmetric test representation,
+moving dual consistency and compactness of bounded energy sequences.
+The conclusion is along that path. These assumptions must be verified
+along every path for the full parameter limit. -/
+theorem continuousSolutions [CompleteSpace Y] [∀ n, CompleteSpace (E n)]
+    (P : VariationalPath X Y E) (f : X) :
+    (∀ n v, P.form n (P.state f n) v = ⟪f, P.embed n v⟫) ∧
+    (∀ n, ‖P.state f n‖ ≤ ‖f‖ * P.M / P.c) ∧
+    Tendsto (fun n => P.embed n (P.state f n)) atTop (𝓝 (P.terminal (P.target f))) :=
+  ⟨P.state_apply f, fun n => P.stability f _ (P.state_apply f n _), P.state_limit f⟩
+
+#print axioms continuousSolutions
+
+-- claim: N2-theorem-2-6@1
+/-- Theorem 2.6, pp. 1645–1646. For a fixed energy space construct the
+continuous and Galerkin solutions. Derive the best-approximation estimate
+and convergence from conforming approximation on the chosen mesh path.
+An approximating sequence on a different path would not suffice. -/
+theorem fixedModel [CompleteSpace X] (B : X →L[ℝ] X →L[ℝ] ℝ) (co : IsCoercive B)
+    (W : ℕ → Submodule ℝ X) [∀ n, CompleteSpace (W n)] (f : StrongDual ℝ X)
+    {c C : ℝ} (hc : 0 < c) (hC : 0 < C) (lower : ∀ u, c * ‖u‖ ^ 2 ≤ B u u)
+    (upper : ∀ u v, |B u v| ≤ C * ‖u‖ * ‖v‖)
+    (approx : ∀ u : X, ∃ t : ℕ → X, (∀ n, t n ∈ W n) ∧ Tendsto t atTop (𝓝 u)) :
+    (∀ n, ‖(Variational.galerkin B co (W n) f : X) - Variational.solve B co f‖ ≤
+      C / c * Metric.infDist (Variational.solve B co f) (W n : Set X)) ∧
+    Tendsto (fun n => (Variational.galerkin B co (W n) f : X)) atTop
+      (𝓝 (Variational.solve B co f)) := by
+  refine ⟨fun n => Variational.galerkin_bound B co (W n) f hc hC lower upper,
+    Variational.galerkin_converges B co W f hc hC lower upper ?_⟩
+  obtain ⟨t, ht, lim⟩ := approx (Variational.solve B co f)
+  apply squeeze_zero (fun _ => Metric.infDist_nonneg)
+    (fun n => Metric.infDist_le_dist_of_mem (ht n))
+  simpa only [dist_self] using (tendsto_const_nhds (x := Variational.solve B co f)).dist lim
+
+#print axioms fixedModel
+
+-- claim: N2-theorem-2-7@1
+/-- Theorem 2.7, pp. 1646–1647. Construct Galerkin solutions in varying
+trial spaces and pass to the fixed-mesh limit using (2.12) and (2.13).
+This proof additionally assumes sequential membership of bounded
+trial limits in the terminal trial space. It does not derive this
+condition from the set intersection (2.11). -/
+theorem fixedTrialLimit (P : VariationalPath X Y E)
+    (W : ∀ n, Submodule ℝ (E n)) (U : Submodule ℝ Y)
+    [∀ n, CompleteSpace (W n)] [CompleteSpace U] (f : X)
+    (common : ∀ v ∈ U, ∀ n, P.includeTest n v ∈ W n)
+    (admissible : P.ClosedLimit W U)
+    (forms : ∀ u ∈ U, ∀ v ∈ U, Tendsto
+      (fun n => P.form n (P.includeTest n u) (P.includeTest n v))
+      atTop (𝓝 (P.limitForm u v)))
+    (vanish : P.Vanishes W U) :
+    Tendsto (fun n => P.embed n (P.trial W f n)) atTop (𝓝 (P.terminal (P.terminalTrial U f))) :=
+  P.fixed W U f common admissible forms vanish
+
+#print axioms fixedTrialLimit
+
+-- claim: N2-theorem-2-9@1
+/-- Theorem 2.9, pp. 1647–1648. On a prescribed simultaneous path,
+construct the Galerkin solutions and prove convergence directly from
+the path hypotheses and (2.6) for its dense tests. This uses
+approximation on that path. There is no restriction on the ratio
+between the horizon and the mesh. Applications must still establish
+the path hypotheses in the relevant energy spaces. -/
+theorem jointSolutions [CompleteSpace Y] (P : VariationalPath X Y E)
+    (W : ∀ n, Submodule ℝ (E n)) [∀ n, CompleteSpace (W n)] (f : X)
+    (approx : ∀ v ∈ P.tests, ∃ t : ℕ → Y, (∀ n, P.includeTest n (t n) ∈ W n) ∧
+      Tendsto t atTop (𝓝 v)) :
+    (∀ n, ∀ v ∈ W n, P.form n (P.trial W f n) v = ⟪f, P.embed n v⟫) ∧
+    (∀ n, ‖P.trial W f n‖ ≤ ‖f‖ * P.M / P.c) ∧
+    Tendsto (fun n => P.embed n (P.trial W f n)) atTop (𝓝 (P.terminal (P.target f))) :=
+  ⟨P.trial_apply W f, P.trial_stable W f, P.trial_limit W f (P.approximates_of_terminal W approx)⟩
+
+#print axioms jointSolutions
+
+end HilbertPaths
 
 end Applications.N2

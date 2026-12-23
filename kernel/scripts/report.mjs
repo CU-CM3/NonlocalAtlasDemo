@@ -66,8 +66,12 @@ export function collect(raw, src, targets) {
   assert.deepEqual(raw.modules.map(x => x.name).sort(), names, 'Lean imported a different module set')
   assert.equal(raw.lean, pin().toolchain.split(':v')[1])
   assert.match(raw.leanCommit, /^[0-9a-f]{40}$/)
-  const byName = new Map(raw.declarations.map(d => [d.name, d]))
-  assert.equal(byName.size, raw.declarations.length, 'Duplicate constant names')
+  const byName = new Map()
+  for (const d of raw.declarations) {
+    const other = byName.get(d.name)
+    if (other) assert.fail('Duplicate constant ' + d.name + ' in ' + other.module + ' and ' + d.module)
+    byName.set(d.name, d)
+  }
   const visible = new Set()
   for (const d of byName.values()) {
     assert(d.kind !== 'axiom' && d.axioms.every(a => standard.includes(a)), 'Nonstandard axiom ' + d.name)

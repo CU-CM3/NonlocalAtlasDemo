@@ -6,6 +6,8 @@ public import NonlocalKernel.Variational
 public import NonlocalKernel.BondForm
 public import NonlocalKernel.BondLimit
 public import NonlocalKernel.ReflectedLoad
+public import NonlocalKernel.NeumannLimit
+public import NonlocalKernel.NeumannInverse
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -291,5 +293,137 @@ theorem meanCompact (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
 #print axioms meanCompact
 
 end MeanZero
+
+section Physical
+
+open Neumann BondScale Set Isotropic
+
+local notation "J" => Ioo (0 : ℝ) 1
+
+variable {k f u₀ : ℝ → ℝ} {δ : ℕ → ℝ} {w F : ℕ → ℝ → ℝ}
+
+-- claim: N3-t3-5@1
+/-- Theorem 3.5, pp. 287–288. For solutions of the actual two-point
+equations with both variables in (0,1), prove strong L² convergence,
+also allowing strongly convergent loads. Self-testing supplies the
+uniform energy bound, Lemma 3.4 supplies compactness and Neumann
+probes identify every cluster point. The solutions are inputs. The
+local weak space uses constants plus primitives of L² functions.
+Horizon sequences are in (0,1], sufficient at zero. -/
+theorem intervalLimit (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    (pos : ∀ n, δ n ∈ Ioc (0 : ℝ) 1) (lim : Tendsto δ atTop (𝓝 0))
+    (sol : ∀ n, Solution k (δ n) (F n) (w n)) (target : LocalSolution f u₀)
+    (i : ∀ n, MemLp (F n) 2 (volume.restrict J)) (i₀ : MemLp f 2 (volume.restrict J))
+    (loads : Tendsto (fun n => (i n).toLp _) atTop (𝓝 (i₀.toLp f))) :
+    Tendsto (fun n => (sol n).square.asLp) atTop (𝓝 target.square.asLp) := by
+  obtain ⟨C, large, estimate⟩ := meanPoincare p mono
+  have uniform (n : ℕ) : Controls k (δ n) C :=
+    fun u a => estimate _ (pos n) u a.square a.outside a.zero a.finite
+  obtain ⟨M, upper⟩ := uniform_energy sol i i₀ loads (zero_lt_one.trans large) uniform
+  have compact := (meanCompact p mono δ (fun n => (pos n).1) lim w (fun n => (sol n).square)
+    (fun n => (sol n).outside) (fun n => (sol n).zero) (fun n => (sol n).finite) upper).1
+  exact Neumann.convergence p pos lim sol target i i₀ loads compact
+
+#print axioms intervalLimit
+
+-- claim: N3-t3-5@1
+/-- Theorem 3.5, pp. 287–288. For every compatible fixed L² load,
+construct the unique local weak solution by integration and prove
+convergence of any corresponding nonlocal weak solutions. Equality
+and convergence are in L² of the zero extensions. Existence of the
+nonlocal solutions is separate from this implication. -/
+theorem fixedInterval (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    (pos : ∀ n, δ n ∈ Ioc (0 : ℝ) 1) (lim : Tendsto δ atTop (𝓝 0))
+    (i : MemLp f 2 (volume.restrict J)) (zero : (∫ x in J, f x) = 0)
+    (sol : ∀ n, Solution k (δ n) f (w n)) :
+    (∀ v, ∀ a : LocalSolution f v, a.square.asLp = (local_solution i zero).square.asLp) ∧
+    Tendsto (fun n => (sol n).square.asLp) atTop (𝓝 (local_solution i zero).square.asLp) :=
+  ⟨fun _ a => a.unique (local_solution i zero), intervalLimit p mono pos lim
+    (F := fun _ => f) sol (local_solution i zero) (fun _ => i) i tendsto_const_nhds⟩
+
+#print axioms fixedInterval
+
+-- claim: N3-c3-6@1
+/-- Corollary 3.6, pp. 288–289. Apply the physical convergence theorem
+to (16) with the single-integral reflected load (15), proving strong
+convergence to the same explicit local solution as for the unmodified
+load. No stability or fixed-load convergence is assumed. We use a
+measurable representative and given weak solutions on the open unit interval. -/
+theorem correctedInterval (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    (pos : ∀ n, δ n ∈ Ioc (0 : ℝ) 1) (lim : Tendsto δ atTop (𝓝 0))
+    (m : Measurable f) (i : MemLp f 2 (volume.restrict J)) (zero : (∫ x in J, f x) = 0)
+    (sol : ∀ n, Solution k (δ n) (ReflectedLoad.corrected k (δ n) f) (w n)) :
+    Tendsto (fun n => (sol n).square.asLp) atTop (𝓝 (local_solution i zero).square.asLp) :=
+  intervalLimit p mono pos lim sol (local_solution i zero)
+    (fun n => ReflectedLoad.mem p (pos n).1 m i) i
+    (reflectedLoads p m i zero (fun n => (pos n).1) lim).2
+
+#print axioms correctedInterval
+
+-- claim: N3-p2-2@1
+/-- Proposition 2.2, p. 285. At every positive horizon, construct a
+complete graph space for the mean-zero interval form and prove
+coercivity, existence, uniqueness up to null sets and the exact
+energy dual norm as the least test bound. All L² data are allowed
+because the tests are mean-zero. This is the interval specialization,
+not the general assertion for arbitrary closed complements. -/
+theorem intervalWellPosed (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    {h : ℝ} (hh : 0 < h) (i : MemLp f 2 (volume.restrict J)) :
+    IsCoercive (BondGraph.operator (BondGraph.space J J True measure_Ioo_lt_top.ne k h)) ∧
+    ∃ u, Solution k h f u ∧ (∀ v, Solution k h f v → v =ᵐ[volume] u) ∧
+      IsLeast {B : ℝ | 0 ≤ B ∧ ∀ v, Trial k h v →
+        |∫ x in J, f x * v x| ≤ B * Real.sqrt (form J J v k h)}
+        (Real.sqrt (form J J u k h)) := by
+  obtain ⟨C, pos, pc⟩ := fixed_control p mono hh
+  obtain ⟨u, a, unique⟩ := unique_solution p hh pos.le pc i
+  exact ⟨BondGraph.operator_coercive _ pos.le
+    (BondGraph.control measurableSet_Ioo measurableSet_Ioo p hh (controls_graph pc)),
+    u, a, unique, a.dual_norm p hh⟩
+
+#print axioms intervalWellPosed
+
+-- claim: N3-t3-3@1
+/-- Theorem 3.3, p. 287. Construct continuous linear inverses for the
+two-point equations and bound their operator norms independently of
+the horizon in (0,1]. The domain and range are precisely mean-zero
+L² classes supported on the unit interval, using zero extension.
+The input profile is the normalized scaled family of Section 3.1. -/
+theorem intervalInverse (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ h ∈ Ioc (0 : ℝ) 1, ∃ A : compatible →L[ℝ] compatible, ‖A‖ ≤ C ∧
+      ∀ f : compatible, (∃ u, Solution k h f.val u ∧ ⇑(A f).val =ᵐ[volume] u) ∧
+        ∀ u, Solution k h f.val u → ⇑(A f).val =ᵐ[volume] u := by
+  obtain ⟨C, large, estimate⟩ := meanPoincare p mono
+  have pos := zero_lt_one.trans large
+  refine ⟨C, pos, fun h hh => compatible_inverse p hh.1 pos.le ?_⟩
+  exact fun u a => estimate h hh u a.square a.outside a.zero a.finite
+
+#print axioms intervalInverse
+
+-- claim: N3-c3-6@1
+/-- Corollary 3.6, pp. 288–289. For every compatible L² load and
+shrinking positive horizons at most one, construct the original and
+corrected weak solutions. Both converge strongly to the same explicit
+local solution. Formula (15) is independent of the representative.
+The setting is the scaled profile on the open unit interval with
+the local Sobolev space described by primitives of L² derivatives. -/
+theorem solveBoth (p : Profile ℝ k) (mono : AntitoneOn k (Ioc 0 1))
+    (pos : ∀ n, δ n ∈ Ioc (0 : ℝ) 1) (lim : Tendsto δ atTop (𝓝 0))
+    (i : MemLp f 2 (volume.restrict J)) (zero : (∫ x in J, f x) = 0) :
+    ∃ v w : ℕ → ℝ → ℝ, ∃ a : ∀ n, Solution k (δ n) f (v n),
+      ∃ b : ∀ n, Solution k (δ n) (ReflectedLoad.corrected k (δ n) f) (w n),
+        (∀ n, (∫ x in J, ReflectedLoad.corrected k (δ n) f x) = 0) ∧
+        Tendsto (fun n => (a n).square.asLp) atTop (𝓝 (local_solution i zero).square.asLp) ∧
+        Tendsto (fun n => (b n).square.asLp) atTop (𝓝 (local_solution i zero).square.asLp) := by
+  obtain ⟨j, preserved, loads⟩ := corrected_sequence p i zero (fun n => (pos n).1) lim
+  choose v hv using fun n => (intervalWellPosed p mono (pos n).1 i).2
+  choose w hw using fun n => (intervalWellPosed p mono (pos n).1 (j n)).2
+  have a (n) := (hv n).1
+  have b (n) := (hw n).1
+  exact ⟨v, w, a, b, preserved, (fixedInterval p mono pos lim i zero a).2,
+    intervalLimit p mono pos lim b (local_solution i zero) j i loads⟩
+
+#print axioms solveBoth
+
+end Physical
 
 end Applications.N3

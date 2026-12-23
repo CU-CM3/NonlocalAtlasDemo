@@ -25,7 +25,9 @@ function run(tool, args) {
   if (result.error) throw result.error
   const output = result.stdout + result.stderr
   if (result.status !== 0 || /^(?:.*\bwarning:|error:)/m.test(output)) {
-    throw Error(tool + ' ' + args.join(' ') + '\n' + output.slice(-14000))
+    const diagnostics = output.split(/\r?\n/).filter(l => /^(?:.*\bwarning:|error:)/.test(l))
+    throw Error(tool + ' ' + args.join(' ') + '\n' + diagnostics.slice(0, 25).join('\n') +
+      '\n' + output.slice(-14000))
   }
   return result.stdout.trim()
 }

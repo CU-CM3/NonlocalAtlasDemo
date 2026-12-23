@@ -86,4 +86,4 @@ run_cmd do
     ("modules", toJson modules), ("declarations", toJson rows),
     ("mathlib", toJson ((external.toArray.qsort Name.lt).map (·.toString)))]
   IO.FS.writeFile ".scratch/constants.json" report.compress
-  logInfo m!"Lean inspected {rows.size} distinct constants, {repeats} identical repeats in {modules.size} project modules."
+  logInfo m!"Lean inspected {rows.size} declaration records, {repeats} identical generated repeats in {modules.size} project modules."

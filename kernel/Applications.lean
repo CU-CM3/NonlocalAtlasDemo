@@ -8,7 +8,13 @@ public import Applications.B8
 public import Applications.C10
 public import Applications.C13
 public import Applications.C2
+public import Applications.C2Boundary
+public import Applications.C2Commute
+public import Applications.C2Dirac
+public import Applications.C2Exchange
+public import Applications.C2Limits
 public import Applications.C2More
+public import Applications.C2Weighted
 public import Applications.C7
 public import Applications.C9
 public import Applications.E1
@@ -17,6 +23,7 @@ public import Applications.E3
 public import Applications.E4
 public import Applications.E5
 public import Applications.E6
+public import Applications.E6Extinction
 public import Applications.E7
 public import Applications.E8
 public import Applications.F1
@@ -77,6 +84,8 @@ public import Applications.N5Compatibility
 public import Applications.N5Cubic
 public import Applications.N5CubicMesh
 public import Applications.N5MinimumNorm
+public import Applications.N5Refinement
+public import Applications.N5RefinementLimit
 public import Applications.N5Repair
 public import Applications.N5Weights
 public import Applications.N7
@@ -98,6 +107,8 @@ public import Applications.P9
 public import Applications.S01
 public import Applications.S02
 public import Applications.S02Fourier
+public import Applications.S02Path
+public import Applications.S02Regularity
 public import Applications.S02Spatial
 public import Applications.S02Steady
 public import Applications.S03

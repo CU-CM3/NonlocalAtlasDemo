@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { read } from '../scripts/modules.mjs'
 import { modulePath, hash, bindTarget, verifyTargets, entryNames } from '../scripts/records.mjs'
-import { verifyReport, closure, counts, sourceHashes } from '../scripts/report.mjs'
+import { verifyReport, closure, counts, sourceHashes, collect } from '../scripts/report.mjs'
 
 const audit = JSON.parse(read('audit.json'))
 const targets = JSON.parse(read('targets.json'))
@@ -30,6 +30,14 @@ function edited(mutate) {
   mutate(report, report.declarations.find(d => d.name === first.name))
   return { ...report, digest: hash(JSON.stringify(report)) }
 }
+
+test('Siblings cannot silently shadow one another with a duplicate source constant', () => {
+  const [a, b] = ['NonlocalKernel.A', 'NonlocalKernel.B']
+  const declarations = [a, b].map(module => ({ name: 'NonlocalKernel.same', module }))
+  const raw = { modules: [{ name: a }, { name: b }], lean: '4.37.1', leanCommit: audit.leanCommit, declarations }
+  assert.throws(() => collect(raw, { [a]: '', [b]: '' }, {}),
+    /Duplicate constant NonlocalKernel\.same in NonlocalKernel\.A and NonlocalKernel\.B/)
+})
 
 test('The checked receipt and the sources agree', () => {
   assert.equal(verifyReport(audit, targets), true)
