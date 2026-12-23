@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.2.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 15228,
+  "constants": 15634,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -510,6 +510,7 @@
     "Mathlib.Data.Set.Lattice.Bounded",
     "Mathlib.Data.Set.Lattice.Image",
     "Mathlib.Data.Set.Lattice.Indexed",
+    "Mathlib.Data.Set.Monotone",
     "Mathlib.Data.Set.Operations",
     "Mathlib.Data.Set.Order",
     "Mathlib.Data.Set.Pairwise.Basic",
@@ -637,6 +638,7 @@
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
     "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence",
@@ -652,6 +654,7 @@
     "Mathlib.MeasureTheory.MeasurableSpace.Defs",
     "Mathlib.MeasureTheory.MeasurableSpace.Embedding",
     "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+    "Mathlib.MeasureTheory.Measure.AEMeasurable",
     "Mathlib.MeasureTheory.Measure.AbsolutelyContinuous",
     "Mathlib.MeasureTheory.Measure.Basic",
     "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
@@ -696,6 +699,7 @@
     "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli",
     "Mathlib.MeasureTheory.OuterMeasure.Defs",
     "Mathlib.MeasureTheory.PiSystem",
+    "Mathlib.MeasureTheory.SpecificCodomains.WithLp",
     "Mathlib.MeasureTheory.VectorMeasure.Basic",
     "Mathlib.MeasureTheory.VectorMeasure.Defs",
     "Mathlib.MeasureTheory.VectorMeasure.Integral",
@@ -1036,12 +1040,15 @@
       "Applications.C10Translation",
       "Applications.C10WeakGraph",
       "Applications.C13",
+      "Applications.C13CriticalSource",
       "Applications.C13PiolaGradient",
       "Applications.C13PiolaHeat",
       "Applications.C13PiolaMinor",
       "Applications.C13Principal",
       "Applications.C13RoundTwo",
       "Applications.C13RoundTwoBounds",
+      "Applications.C13Variation",
+      "Applications.C13VariationTests",
       "Applications.C2",
       "Applications.C2Boundary",
       "Applications.C2Commute",
@@ -1076,6 +1083,12 @@
       "Applications.C7RoundTwo",
       "Applications.C9",
       "Applications.C9Composition",
+      "Applications.C9CriticalLocal",
+      "Applications.C9CriticalPointwise",
+      "Applications.C9CriticalSource",
+      "Applications.C9CriticalSplit",
+      "Applications.C9CriticalTail",
+      "Applications.C9CriticalWeight",
       "Applications.C9FourierDerivative",
       "Applications.C9Laplacian",
       "Applications.C9Potential",
@@ -1205,6 +1218,7 @@
       "Applications.H8CompleteTime",
       "Applications.H8CompleteUniform",
       "Applications.H8Series",
+      "Applications.H8TimeSeries",
       "Applications.H8Uniform",
       "Applications.H9",
       "Applications.H9Generating",
@@ -1231,9 +1245,13 @@
       "Applications.L1",
       "Applications.L12",
       "Applications.L12Rate",
+      "Applications.L12Reference",
       "Applications.L1Budget",
       "Applications.L1Fit",
       "Applications.L1Frequency",
+      "Applications.L1Inverse",
+      "Applications.L1RadialRows",
+      "Applications.L1SignedSpace",
       "Applications.L1Tables",
       "Applications.M1",
       "Applications.M10",
@@ -1274,6 +1292,7 @@
       "Applications.N12Symbol",
       "Applications.N12Weights",
       "Applications.N14",
+      "Applications.N14Cosine",
       "Applications.N15",
       "Applications.N15Boundary",
       "Applications.N15EnergyError",
@@ -1524,9 +1543,19 @@
       "Applications.P5Compact",
       "Applications.P5Gap",
       "Applications.P6",
+      "Applications.P6Coercivity",
+      "Applications.P6CompletedGradient",
       "Applications.P6Fractional",
+      "Applications.P6FractionalSpace",
+      "Applications.P6FullGradient",
+      "Applications.P6MonotoneTail",
+      "Applications.P6PowerBound",
+      "Applications.P6PowerUpper",
       "Applications.P6Resonance",
+      "Applications.P6Scaling",
       "Applications.P6Sine",
+      "Applications.P6SmoothLoss",
+      "Applications.P6Synthesis",
       "Applications.P7",
       "Applications.P7Energy",
       "Applications.P7Mask",
@@ -2255,6 +2284,15 @@
       "NonlocalKernel.Fractional",
       "NonlocalKernel.LocalPairing"
     ],
+    "Applications.C13CriticalSource": [
+      "Applications.C13RoundTwoBounds",
+      "Applications.C9CriticalSource",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.C13PiolaGradient": [
       "Applications.C13PiolaHeat",
       "Applications.C9SchwartzJumps",
@@ -2310,6 +2348,25 @@
       "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
       "Mathlib.MeasureTheory.Function.LpSeminorm.Indicator",
       "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C13Variation": [
+      "Applications.C13RoundTwo",
+      "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+      "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+      "Mathlib.MeasureTheory.SpecificCodomains.WithLp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C13VariationTests": [
+      "Applications.C13PiolaGradient",
+      "Applications.C13Variation",
+      "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+      "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+      "Mathlib.MeasureTheory.SpecificCodomains.WithLp",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
@@ -2490,6 +2547,56 @@
       "Applications.C10PotentialDistribution",
       "Applications.C9FourierDerivative",
       "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalLocal": [
+      "Applications.C9CriticalPointwise",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalPointwise": [
+      "Applications.C9CriticalSplit",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalSource": [
+      "Applications.C9CriticalLocal",
+      "Applications.C9CriticalTail",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalSplit": [
+      "Applications.C9CriticalWeight",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalTail": [
+      "Applications.C9CriticalPointwise",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.C9CriticalWeight": [
+      "Applications.C10LevelBound",
+      "Applications.C9RoundTwoEstimates",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
@@ -3337,6 +3444,9 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity"
     ],
+    "Applications.H8TimeSeries": [
+      "Applications.H8Series"
+    ],
     "Applications.H8Uniform": [
       "Applications.H8",
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -3499,6 +3609,15 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "Applications.L12Reference": [
+      "Applications.L12",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "Applications.L1Budget": [
       "Applications.L1",
       "Mathlib.Analysis.SpecialFunctions.Sqrt",
@@ -3522,6 +3641,34 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "Applications.L1Inverse": [
+      "Applications.L1RadialRows",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.L1RadialRows": [
+      "Applications.L1SignedSpace",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.L1SignedSpace": [
+      "Applications.L1",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.SignedRows"
     ],
     "Applications.L1Tables": [
       "Mathlib.Basic.Real.Basic",
@@ -3788,6 +3935,17 @@
       "Mathlib.Tactic.NormNum",
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.DiscreteComparison"
+    ],
+    "Applications.N14Cosine": [
+      "Applications.N14",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "Applications.N15": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -5660,9 +5818,63 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.OddProfile"
     ],
+    "Applications.P6Coercivity": [
+      "Applications.P6PowerBound",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6CompletedGradient": [
+      "Applications.P6Scaling",
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "Mathlib.Analysis.Fourier.AddCircle",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith"
+    ],
     "Applications.P6Fractional": [
       "Applications.P6",
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6FractionalSpace": [
+      "Applications.P6PowerUpper",
+      "Applications.P6Synthesis",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Applications.P6FullGradient": [
+      "Applications.P6FractionalSpace",
+      "Applications.P6Resonance",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6MonotoneTail": [
+      "Applications.P6CompletedGradient",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6PowerBound": [
+      "Applications.P6MonotoneTail",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6PowerUpper": [
+      "Applications.P6Coercivity",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
@@ -5671,6 +5883,11 @@
       "Applications.P6",
       "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
       "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6Scaling": [
+      "Applications.P6",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
       "Mathlib.Tactic.Ring"
     ],
     "Applications.P6Sine": [
@@ -5684,6 +5901,18 @@
       "Mathlib.Tactic.NormNum",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6SmoothLoss": [
+      "Applications.P6CompletedGradient",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Applications.P6Synthesis": [
+      "Applications.P6Coercivity",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.NormNum"
     ],
     "Applications.P7": [
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
@@ -7645,6 +7874,7 @@
       "NonlocalKernel.ShellFlux",
       "NonlocalKernel.SignTest",
       "NonlocalKernel.SignedEnergy",
+      "NonlocalKernel.SignedRows",
       "NonlocalKernel.SignedTest",
       "NonlocalKernel.SingularQuadrature",
       "NonlocalKernel.SmoothSeries",
@@ -9114,6 +9344,15 @@
       "Mathlib.Tactic.Ring",
       "NonlocalKernel.SignedTest",
       "NonlocalKernel.TestSplit"
+    ],
+    "NonlocalKernel.SignedRows": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.KernelPerturbation"
     ],
     "NonlocalKernel.SignedTest": [
       "Mathlib.Tactic.Linarith",
@@ -21156,6 +21395,31 @@
       "claim": "C10-t3-31@1"
     },
     {
+      "name": "Applications.C13.Critical.finiteMoments",
+      "module": "Applications.C13CriticalSource",
+      "kind": "theorem",
+      "start": 31,
+      "end": 46,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n] {g u : Applications.C13.Space n → ℝ}\n  {Ω : Set (Applications.C13.Space n)} {M B C : ℝ},\n  1 < p →\n    0 < q →\n      p.HolderConjugate q →\n        0 < s →\n          s < ↑n →\n            (s - ↑n) * q = -↑n →\n              Measurable g →\n                MeasureTheory.Integrable (fun y => |g y|) MeasureTheory.volume →\n                  ∫ (y : Applications.C13.Space n), |g y| ≤ B →\n                    MeasureTheory.Integrable (fun y => |g y| ^ p) MeasureTheory.volume →\n                      ∫ (y : Applications.C13.Space n), |g y| ^ p ≤ 1 →\n                        Measurable u →\n                          0 < M →\n                            MeasureTheory.volume Ω ≠ ⊤ →\n                              |C| ≤ M →\n                                u =ᵐ[MeasureTheory.volume.restrict Ω]\n                                    Applications.C9.scaledPotential s C g →\n                                  ∀ (r : ℝ),\n                                    1 ≤ r →\n                                      MeasureTheory.IntegrableOn (fun x => |u x| ^ r) Ω\n                                          MeasureTheory.volume ∧\n                                        ∫ (x : Applications.C13.Space n) in Ω, |u x| ^ r ≤\n                                          (M *\n                                                  (B +\n                                                    Applications.C9.Critical.exponentialScale\n                                                      n p q)) ^\n                                                r *\n                                              (r / q) ^ (r / q) *\n                                            Applications.C9.Critical.allowance n s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.criticalMoments",
+        "Applications.C9.Critical.allowance",
+        "Applications.C9.Critical.exponential",
+        "Applications.C9.Critical.exponentialScale",
+        "Applications.C9.Critical.scale_pos",
+        "Applications.C9.Space",
+        "Applications.C9.critical",
+        "Applications.C9.scaledPotential"
+      ],
+      "claim": "C13-t2-2@2"
+    },
+    {
       "name": "Applications.C13.Ds",
       "module": "Applications.C13Principal",
       "kind": "definition",
@@ -22187,6 +22451,526 @@
       "requires": []
     },
     {
+      "name": "Applications.C13.Variation.Admissible",
+      "module": "Applications.C13VariationTests",
+      "kind": "definition",
+      "start": 36,
+      "end": 39,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      Set (Applications.C13.Space n) →\n        (Applications.C13.Space n → Applications.C13.Space n) →\n          (Applications.C13.Space n → Applications.C13.Space n) →\n            (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Represents"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.Density",
+      "module": "Applications.C13Variation",
+      "kind": "inductive",
+      "start": 28,
+      "end": 32,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.Equilibrium",
+      "module": "Applications.C13VariationTests",
+      "kind": "definition",
+      "start": 154,
+      "end": 157,
+      "signature": "{n : ℕ} →\n  Applications.C13.Variation.Density n →\n    ℝ →\n      Set (Applications.C13.Space n) →\n        (Applications.C13.Space n → Applications.C13.Space n) →\n          (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.slopeValue",
+        "Applications.C13.Variation.testGradient"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.MatrixSpace",
+      "module": "Applications.C13Variation",
+      "kind": "definition",
+      "start": 23,
+      "end": 24,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C13.Variation.Minimizes",
+      "module": "Applications.C13VariationTests",
+      "kind": "definition",
+      "start": 147,
+      "end": 152,
+      "signature": "{n : ℕ} →\n  Applications.C13.Variation.Density n →\n    ℝ →\n      ℝ →\n        Set (Applications.C13.Space n) →\n          (Applications.C13.Space n → Applications.C13.Space n) →\n            (Applications.C13.Space n → Applications.C13.Space n) →\n              (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Admissible",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.Regular",
+      "module": "Applications.C13Variation",
+      "kind": "inductive",
+      "start": 34,
+      "end": 43,
+      "signature": "{n : ℕ} →\n  Applications.C13.Variation.Density n → ℝ → ℝ → ℝ → (Applications.C13.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.Represents",
+      "module": "Applications.C13VariationTests",
+      "kind": "definition",
+      "start": 30,
+      "end": 34,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (Applications.C13.Space n → Applications.C13.Space n) →\n      (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Principal",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.gradRow",
+        "Applications.C13.prefactor"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.dominated",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 113,
+      "end": 139,
+      "signature": "∀ {n : ℕ} {α p : ℝ} {W : Applications.C13.Variation.Density n} {c : ℝ}\n  {a : Applications.C13.Space n → ℝ}\n  {U V : Applications.C13.Space n → Applications.C13.Space n}\n  {A B : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n},\n  Applications.C13.Variation.Regular W p α c a →\n    0 < p →\n      0 < α →\n        MeasureTheory.MemLp U (ENNReal.ofReal α) MeasureTheory.volume →\n          MeasureTheory.MemLp V (ENNReal.ofReal α) MeasureTheory.volume →\n            MeasureTheory.MemLp A (ENNReal.ofReal p) MeasureTheory.volume →\n              MeasureTheory.MemLp B (ENNReal.ofReal p) MeasureTheory.volume →\n                ∀ {K : ℝ},\n                  (∀ (x : Applications.C13.Space n), ‖V x‖ ≤ K) →\n                    (∀ (x : Applications.C13.Space n), ‖B x‖ ≤ K) →\n                      ∃ m,\n                        MeasureTheory.Integrable m MeasureTheory.volume ∧\n                          ∀ᵐ (x : Applications.C13.Space n),\n                            ∀ (t : ℝ),\n                              |t| ≤ 1 →\n                                ‖W.W x (Applications.C13.Variation.path U V A B t x)‖ +\n                                    ‖Applications.C13.Variation.slopeValue W (U + t • V) V\n                                        (A + t • B) B x‖ ≤\n                                  m x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.path",
+        "Applications.C13.Variation.power_add",
+        "Applications.C13.Variation.power_int",
+        "Applications.C13.Variation.slopeValue"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.equal_growth",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 193,
+      "end": 197,
+      "signature": "∀ {n : ℕ} {p s : ℝ} {U : Applications.C13.Space n → Applications.C13.Space n}\n  {A : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n}\n  {Ω : Set (Applications.C13.Space n)}\n  {g : Applications.C13.Space n → Applications.C13.Space n}\n  {W : Applications.C13.Variation.Density n} {c : ℝ} {a : Applications.C13.Space n → ℝ}\n  [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          Applications.C13.Variation.Regular W p p c a →\n            Applications.C13.Variation.Minimizes W s p Ω g U A →\n              Applications.C13.Variation.Equilibrium W s Ω U A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Admissible",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.Equilibrium",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Minimizes",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.Variation.equilibrium"
+      ],
+      "claim": "C13-t6-2@1"
+    },
+    {
+      "name": "Applications.C13.Variation.equilibrium",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 172,
+      "end": 190,
+      "signature": "∀ {n : ℕ} {α p s : ℝ} {U : Applications.C13.Space n → Applications.C13.Space n}\n  {A : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n}\n  {Ω : Set (Applications.C13.Space n)}\n  {g : Applications.C13.Space n → Applications.C13.Space n}\n  {W : Applications.C13.Variation.Density n} {c : ℝ} {a : Applications.C13.Space n → ℝ}\n  [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        p ≤ α →\n          IsOpen Ω →\n            Applications.C13.Variation.Regular W p α c a →\n              Applications.C13.Variation.Minimizes W s p Ω g U A →\n                MeasureTheory.MemLp U (ENNReal.ofReal α) MeasureTheory.volume →\n                  Applications.C13.Variation.Equilibrium W s Ω U A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Admissible",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.Equilibrium",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Minimizes",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.Variation.finite_energy",
+        "Applications.C13.Variation.first_variation",
+        "Applications.C13.Variation.gradient_info",
+        "Applications.C13.Variation.shift",
+        "Applications.C13.Variation.slopeValue",
+        "Applications.C13.Variation.testGradient"
+      ],
+      "claim": "C13-t6-2@1"
+    },
+    {
+      "name": "Applications.C13.Variation.finite_energy",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 161,
+      "end": 169,
+      "signature": "∀ {n : ℕ} {α p : ℝ} {U : Applications.C13.Space n → Applications.C13.Space n}\n  {A : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n}\n  {W : Applications.C13.Variation.Density n} {c : ℝ} {a : Applications.C13.Space n → ℝ},\n  Applications.C13.Variation.Regular W p α c a →\n    0 < p →\n      0 < α →\n        MeasureTheory.MemLp U (ENNReal.ofReal α) MeasureTheory.volume →\n          MeasureTheory.MemLp A (ENNReal.ofReal p) MeasureTheory.volume →\n            MeasureTheory.Integrable (fun x => W.W x (U x, A x)) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.graph",
+        "Applications.C13.Variation.power_int"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.first_variation",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 141,
+      "end": 177,
+      "signature": "∀ {n : ℕ} {α p : ℝ} {W : Applications.C13.Variation.Density n} {c : ℝ}\n  {a : Applications.C13.Space n → ℝ}\n  {U V : Applications.C13.Space n → Applications.C13.Space n}\n  {A B : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n},\n  Applications.C13.Variation.Regular W p α c a →\n    0 < p →\n      0 < α →\n        MeasureTheory.MemLp U (ENNReal.ofReal α) MeasureTheory.volume →\n          MeasureTheory.MemLp V (ENNReal.ofReal α) MeasureTheory.volume →\n            MeasureTheory.MemLp A (ENNReal.ofReal p) MeasureTheory.volume →\n              MeasureTheory.MemLp B (ENNReal.ofReal p) MeasureTheory.volume →\n                ∀ {K : ℝ},\n                  (∀ (x : Applications.C13.Space n), ‖V x‖ ≤ K) →\n                    (∀ (x : Applications.C13.Space n), ‖B x‖ ≤ K) →\n                      (∀ (t : ℝ),\n                          ∫ (x : Applications.C13.Space n), W.W x (U x, A x) ≤\n                            ∫ (x : Applications.C13.Space n),\n                              W.W x (Applications.C13.Variation.path U V A B t x)) →\n                        MeasureTheory.Integrable\n                            (Applications.C13.Variation.slopeValue W U V A B)\n                            MeasureTheory.volume ∧\n                          ∫ (x : Applications.C13.Space n),\n                              Applications.C13.Variation.slopeValue W U V A B x =\n                            0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.dominated",
+        "Applications.C13.Variation.graph",
+        "Applications.C13.Variation.path",
+        "Applications.C13.Variation.path_diff",
+        "Applications.C13.Variation.slopeValue"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.from_bound",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 51,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {p : ℝ} {X : Type u_1} [inst : NormedAddCommGroup X]\n  {f : Applications.C13.Space n → X},\n  1 < p →\n    MeasureTheory.Integrable f MeasureTheory.volume →\n      ∀ {K : ℝ},\n        (∀ (x : Applications.C13.Space n), ‖f x‖ ≤ K) →\n          MeasureTheory.MemLp f (ENNReal.ofReal p) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.gradient_info",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 72,
+      "end": 95,
+      "signature": "∀ {n : ℕ} {p s : ℝ} {V : Applications.C13.Space n → Applications.C13.Space n} [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        ContDiff ℝ (↑⊤) V →\n          HasCompactSupport V →\n            MeasureTheory.MemLp (Applications.C13.Variation.testGradient s V)\n                (ENNReal.ofReal p) MeasureTheory.volume ∧\n              ∃ K,\n                ∀ (x : Applications.C13.Space n),\n                  ‖Applications.C13.Variation.testGradient s V x‖ ≤ K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.increment",
+        "Applications.C10.Inversion.smoothGradient",
+        "Applications.C10.Space",
+        "Applications.C10.grad",
+        "Applications.C13.Ds",
+        "Applications.C13.Piola.Good",
+        "Applications.C13.Piola.basis",
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Piola.coord_smooth",
+        "Applications.C13.Piola.coordinate",
+        "Applications.C13.Piola.good_partial",
+        "Applications.C13.Piola.signed_grad",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.from_bound",
+        "Applications.C13.Variation.testGradient"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.graph",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 47,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {α p : ℝ} {W : Applications.C13.Variation.Density n} {c : ℝ}\n  {a : Applications.C13.Space n → ℝ},\n  Applications.C13.Variation.Regular W p α c a →\n    ∀\n      {z :\n        Applications.C13.Space n →\n          Applications.C13.Space n × Applications.C13.Variation.MatrixSpace n},\n      AEMeasurable z MeasureTheory.volume →\n        MeasureTheory.AEStronglyMeasurable (fun x => W.W x (z x)) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Regular"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.path",
+      "module": "Applications.C13Variation",
+      "kind": "definition",
+      "start": 93,
+      "end": 94,
+      "signature": "{n : ℕ} →\n  (Applications.C13.Space n → Applications.C13.Space n) →\n    (Applications.C13.Space n → Applications.C13.Space n) →\n      (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) →\n        (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) →\n          ℝ →\n            Applications.C13.Space n →\n              Applications.C13.Space n × Applications.C13.Variation.MatrixSpace n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.path_diff",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 99,
+      "end": 111,
+      "signature": "∀ {n : ℕ} {α p : ℝ} {W : Applications.C13.Variation.Density n} {c : ℝ}\n  {a : Applications.C13.Space n → ℝ},\n  Applications.C13.Variation.Regular W p α c a →\n    ∀ (U V : Applications.C13.Space n → Applications.C13.Space n)\n      (A B : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n),\n      ∀ᵐ (x : Applications.C13.Space n),\n        ∀ (t : ℝ),\n          HasDerivAt (fun t => W.W x (Applications.C13.Variation.path U V A B t x))\n            (Applications.C13.Variation.slopeValue W (U + t • V) V (A + t • B) B x) t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Regular",
+        "Applications.C13.Variation.path",
+        "Applications.C13.Variation.slopeValue"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.power_add",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 76,
+      "end": 89,
+      "signature": "∀ {p : ℝ} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]\n  (x y : X), 0 < p → ∀ {t : ℝ}, |t| ≤ 1 → ‖x + t • y‖ ^ p ≤ 2 ^ p * (‖x‖ ^ p + ‖y‖ ^ p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C13.Variation.power_int",
+      "module": "Applications.C13Variation",
+      "kind": "theorem",
+      "start": 70,
+      "end": 74,
+      "signature": "∀ {n : ℕ} {p : ℝ} {X : Type u_1} [inst : NormedAddCommGroup X]\n  {f : Applications.C13.Space n → X},\n  0 < p →\n    MeasureTheory.MemLp f (ENNReal.ofReal p) MeasureTheory.volume →\n      MeasureTheory.Integrable (fun x => ‖f x‖ ^ p) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.shift",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 137,
+      "end": 145,
+      "signature": "∀ {n : ℕ} {p s : ℝ} {U V : Applications.C13.Space n → Applications.C13.Space n}\n  {A : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n}\n  {Ω : Set (Applications.C13.Space n)}\n  {g : Applications.C13.Space n → Applications.C13.Space n} [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        Applications.C13.Variation.Admissible s p Ω g U A →\n          ContDiff ℝ (↑⊤) V →\n            HasCompactSupport V →\n              (∀ x ∈ Ωᶜ, V x = 0) →\n                IsOpen Ω →\n                  ∀ (t : ℝ),\n                    Applications.C13.Variation.Admissible s p Ω g (U + t • V)\n                      (A + t • Applications.C13.Variation.testGradient s V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Admissible",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.Variation.gradient_info",
+        "Applications.C13.Variation.shift_rep",
+        "Applications.C13.Variation.smooth_rep",
+        "Applications.C13.Variation.testGradient"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.shift_rep",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 97,
+      "end": 123,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U V : Applications.C13.Space n → Applications.C13.Space n}\n  {A B : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n},\n  Applications.C13.Variation.Represents s U A →\n    Applications.C13.Variation.Represents s V B →\n      ∀ (t : ℝ), Applications.C13.Variation.Represents s (U + t • V) (A + t • B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Piola.basis",
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Principal",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.gradRow",
+        "Applications.C13.prefactor",
+        "NonlocalKernel.Fractional.kernel"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.slopeValue",
+      "module": "Applications.C13Variation",
+      "kind": "definition",
+      "start": 96,
+      "end": 97,
+      "signature": "{n : ℕ} →\n  Applications.C13.Variation.Density n →\n    (Applications.C13.Space n → Applications.C13.Space n) →\n      (Applications.C13.Space n → Applications.C13.Space n) →\n        (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) →\n          (Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n) →\n            Applications.C13.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Density",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.smooth_rep",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 44,
+      "end": 49,
+      "signature": "∀ {n : ℕ} {s : ℝ} {V : Applications.C13.Space n → Applications.C13.Space n} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) V →\n        HasCompactSupport V →\n          Applications.C13.Variation.Represents s V\n            (Applications.C13.Variation.testGradient s V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Piola.coord_smooth",
+        "Applications.C13.Piola.smooth_pv",
+        "Applications.C13.Principal",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.Variation.testGradient",
+        "Applications.C13.gradRow",
+        "Applications.C13.massRow",
+        "Applications.C13.prefactor",
+        "NonlocalKernel.Fractional.kernel",
+        "NonlocalKernel.Translation.gradient"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.tails",
+      "module": "Applications.C13VariationTests",
+      "kind": "theorem",
+      "start": 125,
+      "end": 133,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U : Applications.C13.Space n → Applications.C13.Space n}\n  {A : Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n},\n  0 < s →\n    Applications.C13.Variation.Represents s U A →\n      ∀ᵐ (x : Applications.C13.Space n),\n        ∀ (i : Fin n),\n          ∀ r > 0,\n            MeasureTheory.IntegrableOn\n              (Applications.C13.massRow s (Applications.C13.Piola.coord U i) x)\n              (Metric.ball x r)ᶜ MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Principal",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace",
+        "Applications.C13.Variation.Represents",
+        "Applications.C13.gradRow",
+        "Applications.C13.kernel_norm",
+        "Applications.C13.massRow",
+        "Applications.C13.prefactor",
+        "NonlocalKernel.Fractional.kernel"
+      ]
+    },
+    {
+      "name": "Applications.C13.Variation.testGradient",
+      "module": "Applications.C13VariationTests",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (Applications.C13.Space n → Applications.C13.Space n) →\n      Applications.C13.Space n → Applications.C13.Variation.MatrixSpace n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C13.Ds",
+        "Applications.C13.Piola.coord",
+        "Applications.C13.Space",
+        "Applications.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
       "name": "Applications.C13.component",
       "module": "Applications.C13RoundTwo",
       "kind": "definition",
@@ -22273,7 +23057,7 @@
       "requires": [
         "Applications.C13.Space"
       ],
-      "claim": "C13-t2-2@1"
+      "claim": "C13-t2-2@2"
     },
     {
       "name": "Applications.C13.directMethod",
@@ -28659,6 +29443,543 @@
       "claim": "C7-result-1@1"
     },
     {
+      "name": "Applications.C9.Critical.K",
+      "module": "Applications.C9CriticalWeight",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "{n : ℕ} → ℝ → Applications.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.K_meas",
+      "module": "Applications.C9CriticalWeight",
+      "kind": "theorem",
+      "start": 34,
+      "end": 37,
+      "signature": "∀ (n : ℕ) (s : ℝ), Measurable (Applications.C9.Critical.K s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.K_neg",
+      "module": "Applications.C9CriticalWeight",
+      "kind": "theorem",
+      "start": 39,
+      "end": 39,
+      "signature": "∀ {n : ℕ} (s : ℝ) (z : Applications.C9.Space n),\n  Applications.C9.Critical.K s (-z) = Applications.C9.Critical.K s z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.K_pos",
+      "module": "Applications.C9CriticalWeight",
+      "kind": "theorem",
+      "start": 30,
+      "end": 32,
+      "signature": "∀ {n : ℕ} (s : ℝ) (z : Applications.C9.Space n), 0 ≤ Applications.C9.Critical.K s z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.K_power",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 66,
+      "end": 76,
+      "signature": "∀ {n : ℕ} {s p q : ℝ},\n  1 < p →\n    0 < q →\n      (s - ↑n) * q = -↑n →\n        ∀ {t : ℝ},\n          t ∈ Set.Ioc 0 1 →\n            ∀ (z : Applications.C9.Space n),\n              (Applications.C9.Critical.K s z ^ (1 - t / p)) ^ q =\n                Applications.C9.Critical.K (↑n * (t / p)) z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.K_row",
+      "module": "Applications.C9CriticalWeight",
+      "kind": "theorem",
+      "start": 43,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < ↑n →\n      ∀ (x : Applications.C9.Space n),\n        MeasureTheory.Integrable (fun y => Applications.C9.Critical.K s (x - y))\n            MeasureTheory.volume ∧\n          ∫ (y : Applications.C9.Space n), Applications.C9.Critical.K s (x - y) ≤\n            Applications.C10.Inversion.area n * (1 / s + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C10.Inversion.cutWeight",
+        "Applications.C10.Inversion.cutWeightIntegral",
+        "Applications.C10.Space",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_meas",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.allowance",
+      "module": "Applications.C9CriticalLocal",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "(n : ℕ) → ℝ → Set (Applications.C9.Space n) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.area_positive",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 125,
+      "end": 127,
+      "signature": "∀ (n : ℕ) [NeZero n], 0 < Applications.C10.Inversion.area n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Compact.omegaPos",
+        "Applications.C10.Inversion.area",
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.aux_mem",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 78,
+      "end": 84,
+      "signature": "∀ {p : ℝ} {Y : Type u_1} [inst : MeasurableSpace Y] {ν : MeasureTheory.Measure Y}\n  {f : Y → ℝ},\n  0 < p →\n    Measurable f →\n      (∀ (x : Y), 0 ≤ f x) →\n        MeasureTheory.Integrable (fun y => f y ^ p) ν →\n          MeasureTheory.MemLp f (ENNReal.ofReal p) ν",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C9.Critical.control",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 36,
+      "end": 52,
+      "signature": "∀ {h w : ℝ},\n  0 ≤ h → 0 ≤ w → w ^ Applications.C9.Critical.tau h ≤ Real.exp 1 * (1 + w / (1 + h))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.delay",
+        "Applications.C9.Critical.delay_ge",
+        "Applications.C9.Critical.tau",
+        "Applications.C9.Critical.tau_range"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.delay",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C9.Critical.delay_ge",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 29,
+      "end": 30,
+      "signature": "∀ {h : ℝ}, 0 ≤ h → 1 ≤ Applications.C9.Critical.delay h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.delay"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.exponential",
+      "module": "Applications.C9CriticalSource",
+      "kind": "theorem",
+      "start": 30,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n] {g u : Applications.C9.Space n → ℝ}\n  {Ω : Set (Applications.C9.Space n)} {M B C : ℝ},\n  1 < p →\n    0 < q →\n      p.HolderConjugate q →\n        0 < s →\n          s < ↑n →\n            (s - ↑n) * q = -↑n →\n              Measurable g →\n                MeasureTheory.Integrable (fun y => |g y|) MeasureTheory.volume →\n                  ∫ (y : Applications.C9.Space n), |g y| ≤ B →\n                    MeasureTheory.Integrable (fun y => |g y| ^ p) MeasureTheory.volume →\n                      ∫ (y : Applications.C9.Space n), |g y| ^ p ≤ 1 →\n                        Measurable u →\n                          0 < M →\n                            MeasureTheory.volume Ω ≠ ⊤ →\n                              |C| ≤ M →\n                                u =ᵐ[MeasureTheory.volume.restrict Ω]\n                                    Applications.C9.scaledPotential s C g →\n                                  MeasureTheory.IntegrableOn\n                                      (Applications.C9.critical q\n                                        (M *\n                                          (B +\n                                            Applications.C9.Critical.exponentialScale n p\n                                              q))\n                                        u)\n                                      Ω MeasureTheory.volume ∧\n                                    ∫ (x : Applications.C9.Space n) in Ω,\n                                        Applications.C9.critical q\n                                          (M *\n                                            (B +\n                                              Applications.C9.Critical.exponentialScale n\n                                                p q))\n                                          u x ≤\n                                      Applications.C9.Critical.allowance n s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.allowance",
+        "Applications.C9.Critical.exponentialScale",
+        "Applications.C9.Critical.localized",
+        "Applications.C9.Critical.represented",
+        "Applications.C9.Space",
+        "Applications.C9.critical",
+        "Applications.C9.scaledPotential"
+      ],
+      "claim": "C9-t1-10@2"
+    },
+    {
+      "name": "Applications.C9.Critical.exponentialScale",
+      "module": "Applications.C9CriticalPointwise",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.uniformK"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.first_factor",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 92,
+      "end": 123,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {f : Applications.C9.Space n → ℝ} {x : Applications.C9.Space n},\n  1 < p →\n    Measurable f →\n      (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n        MeasureTheory.Integrable (fun y => f y ^ p) MeasureTheory.volume →\n          ∫ (y : Applications.C9.Space n), f y ^ p ≤ 1 →\n            MeasureTheory.Integrable\n                (fun y => f y ^ p * Applications.C9.Critical.K s (x - y))\n                MeasureTheory.volume →\n              have t :=\n                Applications.C9.Critical.tau (Applications.C9.Critical.moment s p f x);\n              have F := fun y => f y * Applications.C9.Critical.K s (x - y) ^ (t / p);\n              MeasureTheory.MemLp F (ENNReal.ofReal p) MeasureTheory.volume ∧\n                ∫ (y : Applications.C9.Space n), F y ^ p ≤ 2 * Real.exp 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_meas",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Critical.aux_mem",
+        "Applications.C9.Critical.control",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Critical.split_estimate",
+        "Applications.C9.Critical.tau",
+        "Applications.C9.Critical.tau_range",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.localized",
+      "module": "Applications.C9CriticalLocal",
+      "kind": "theorem",
+      "start": 32,
+      "end": 80,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n] {f u : Applications.C9.Space n → ℝ}\n  {Ω : Set (Applications.C9.Space n)} {M B : ℝ},\n  0 ≤ B →\n    1 < p →\n      0 < q →\n        p.HolderConjugate q →\n          0 < s →\n            s < ↑n →\n              (s - ↑n) * q = -↑n →\n                Measurable f →\n                  (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n                    MeasureTheory.Integrable (fun y => f y ^ p) MeasureTheory.volume →\n                      ∫ (y : Applications.C9.Space n), f y ^ p ≤ 1 →\n                        Measurable u →\n                          0 < M →\n                            MeasureTheory.volume Ω ≠ ⊤ →\n                              (∀ᵐ (x :\n                                  Applications.C9.Space\n                                    n) ∂MeasureTheory.volume.restrict Ω,\n                                  |u x| ≤\n                                    M *\n                                      (B +\n                                        ∫ (y : Applications.C9.Space n),\n                                          f y * Applications.C9.Critical.K s (x - y))) →\n                                MeasureTheory.IntegrableOn\n                                    (Applications.C9.critical q\n                                      (M *\n                                        (B +\n                                          Applications.C9.Critical.exponentialScale n p\n                                            q))\n                                      u)\n                                    Ω MeasureTheory.volume ∧\n                                  ∫ (x : Applications.C9.Space n) in Ω,\n                                      Applications.C9.critical q\n                                        (M *\n                                          (B +\n                                            Applications.C9.Critical.exponentialScale n p\n                                              q))\n                                        u x ≤\n                                    Applications.C9.Critical.allowance n s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.allowance",
+        "Applications.C9.Critical.delay",
+        "Applications.C9.Critical.delay_ge",
+        "Applications.C9.Critical.exponentialScale",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Critical.moment_bound",
+        "Applications.C9.Critical.moment_nonneg",
+        "Applications.C9.Critical.pointwise",
+        "Applications.C9.Critical.scale_pos",
+        "Applications.C9.Space",
+        "Applications.C9.critical"
+      ],
+      "claim": "C9-t1-10@2"
+    },
+    {
+      "name": "Applications.C9.Critical.moment",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "definition",
+      "start": 89,
+      "end": 89,
+      "signature": "{n : ℕ} → ℝ → ℝ → (Applications.C9.Space n → ℝ) → Applications.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.moment_bound",
+      "module": "Applications.C9CriticalPointwise",
+      "kind": "theorem",
+      "start": 81,
+      "end": 111,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [NeZero n] {f : Applications.C9.Space n → ℝ},\n  0 < s →\n    s < ↑n →\n      Measurable f →\n        (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n          MeasureTheory.Integrable (fun y => f y ^ p) MeasureTheory.volume →\n            ∫ (y : Applications.C9.Space n), f y ^ p ≤ 1 →\n              (∀ᵐ (x : Applications.C9.Space n),\n                  MeasureTheory.Integrable\n                    (fun y => f y ^ p * Applications.C9.Critical.K s (x - y))\n                    MeasureTheory.volume) ∧\n                MeasureTheory.Integrable (Applications.C9.Critical.moment s p f)\n                    MeasureTheory.volume ∧\n                  ∫ (x : Applications.C9.Space n),\n                      Applications.C9.Critical.moment s p f x ≤\n                    Applications.C10.Inversion.area n * (1 / s + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_meas",
+        "Applications.C9.Critical.K_neg",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Critical.K_row",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.moment_nonneg",
+      "module": "Applications.C9CriticalPointwise",
+      "kind": "theorem",
+      "start": 76,
+      "end": 78,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {f : Applications.C9.Space n → ℝ},\n  (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n    ∀ (x : Applications.C9.Space n), 0 ≤ Applications.C9.Critical.moment s p f x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.pointwise",
+      "module": "Applications.C9CriticalPointwise",
+      "kind": "theorem",
+      "start": 39,
+      "end": 71,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n] {f : Applications.C9.Space n → ℝ}\n  {x : Applications.C9.Space n},\n  1 < p →\n    0 < q →\n      p.HolderConjugate q →\n        (s - ↑n) * q = -↑n →\n          Measurable f →\n            (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n              MeasureTheory.Integrable (fun y => f y ^ p) MeasureTheory.volume →\n                ∫ (y : Applications.C9.Space n), f y ^ p ≤ 1 →\n                  MeasureTheory.Integrable\n                      (fun y => f y ^ p * Applications.C9.Critical.K s (x - y))\n                      MeasureTheory.volume →\n                    ∫ (y : Applications.C9.Space n),\n                        f y * Applications.C9.Critical.K s (x - y) ≤\n                      Applications.C9.Critical.exponentialScale n p q *\n                        Applications.C9.Critical.delay\n                            (Applications.C9.Critical.moment s p f x) ^\n                          (1 / q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Critical.area_positive",
+        "Applications.C9.Critical.delay",
+        "Applications.C9.Critical.delay_ge",
+        "Applications.C9.Critical.exponentialScale",
+        "Applications.C9.Critical.first_factor",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Critical.second_factor",
+        "Applications.C9.Critical.split_estimate",
+        "Applications.C9.Critical.tau",
+        "Applications.C9.Critical.tau_range",
+        "Applications.C9.Critical.uniformK",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.represented",
+      "module": "Applications.C9CriticalTail",
+      "kind": "theorem",
+      "start": 63,
+      "end": 79,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {u : Applications.C9.Space n → ℝ} {Ω : Set (Applications.C9.Space n)}\n  {M B : ℝ} [NeZero n] {g : Applications.C9.Space n → ℝ} {C : ℝ},\n  0 < s →\n    s < ↑n →\n      1 < p →\n        Measurable g →\n          MeasureTheory.Integrable (fun y => |g y|) MeasureTheory.volume →\n            ∫ (y : Applications.C9.Space n), |g y| ≤ B →\n              MeasureTheory.Integrable (fun y => |g y| ^ p) MeasureTheory.volume →\n                ∫ (y : Applications.C9.Space n), |g y| ^ p ≤ 1 →\n                  |C| ≤ M →\n                    u =ᵐ[MeasureTheory.volume.restrict Ω]\n                        Applications.C9.scaledPotential s C g →\n                      ∀ᵐ (x : Applications.C9.Space n) ∂MeasureTheory.volume.restrict Ω,\n                        |u x| ≤\n                          M *\n                            (B +\n                              ∫ (y : Applications.C9.Space n),\n                                |g y| * Applications.C9.Critical.K s (x - y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_row",
+        "Applications.C9.Critical.moment",
+        "Applications.C9.Critical.moment_bound",
+        "Applications.C9.Critical.tail",
+        "Applications.C9.Space",
+        "Applications.C9.scaledPotential"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.scale_pos",
+      "module": "Applications.C9CriticalPointwise",
+      "kind": "theorem",
+      "start": 31,
+      "end": 37,
+      "signature": "∀ {p : ℝ},\n  1 < p →\n    ∀ (n : ℕ) [NeZero n] (q : ℝ), 0 < Applications.C9.Critical.exponentialScale n p q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.area_positive",
+        "Applications.C9.Critical.exponentialScale",
+        "Applications.C9.Critical.uniformK"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.second_factor",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 131,
+      "end": 156,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n],\n  1 < p →\n    0 < q →\n      (s - ↑n) * q = -↑n →\n        ∀ {t : ℝ},\n          t ∈ Set.Ioc 0 1 →\n            ∀ (x : Applications.C9.Space n),\n              have G := fun y => Applications.C9.Critical.K s (x - y) ^ (1 - t / p);\n              MeasureTheory.MemLp G (ENNReal.ofReal q) MeasureTheory.volume ∧\n                ∫ (y : Applications.C9.Space n), G y ^ q ≤\n                  Applications.C9.Critical.uniformK n p / t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area",
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_meas",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Critical.K_power",
+        "Applications.C9.Critical.K_row",
+        "Applications.C9.Critical.area_positive",
+        "Applications.C9.Critical.aux_mem",
+        "Applications.C9.Critical.uniformK",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.split_estimate",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 54,
+      "end": 64,
+      "signature": "∀ {p w g t : ℝ},\n  0 ≤ w →\n    0 ≤ g →\n      1 < p →\n        t ∈ Set.Ioc 0 1 →\n          g * w ^ (t / p) * w ^ (1 - t / p) = g * w ∧\n            (g * w ^ (t / p)) ^ p = g ^ p * w ^ t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.C9.Critical.tail",
+      "module": "Applications.C9CriticalTail",
+      "kind": "theorem",
+      "start": 28,
+      "end": 59,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {f : Applications.C9.Space n → ℝ} {B : ℝ},\n  1 < p →\n    s < ↑n →\n      Measurable f →\n        (∀ (y : Applications.C9.Space n), 0 ≤ f y) →\n          MeasureTheory.Integrable f MeasureTheory.volume →\n            ∫ (y : Applications.C9.Space n), f y ≤ B →\n              ∀ {x : Applications.C9.Space n},\n                MeasureTheory.Integrable (fun y => Applications.C9.Critical.K s (x - y))\n                    MeasureTheory.volume →\n                  MeasureTheory.Integrable\n                      (fun y => f y ^ p * Applications.C9.Critical.K s (x - y))\n                      MeasureTheory.volume →\n                    MeasureTheory.Integrable (fun y => f y * ‖x - y‖ ^ (s - ↑n))\n                        MeasureTheory.volume ∧\n                      ∫ (y : Applications.C9.Space n), f y * ‖x - y‖ ^ (s - ↑n) ≤\n                        B +\n                          ∫ (y : Applications.C9.Space n),\n                            f y * Applications.C9.Critical.K s (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.K",
+        "Applications.C9.Critical.K_meas",
+        "Applications.C9.Critical.K_pos",
+        "Applications.C9.Space"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.tau",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.delay"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.tau_range",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "theorem",
+      "start": 32,
+      "end": 34,
+      "signature": "∀ {h : ℝ}, 0 ≤ h → 0 < Applications.C9.Critical.tau h ∧ Applications.C9.Critical.tau h ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C9.Critical.delay",
+        "Applications.C9.Critical.delay_ge",
+        "Applications.C9.Critical.tau"
+      ]
+    },
+    {
+      "name": "Applications.C9.Critical.uniformK",
+      "module": "Applications.C9CriticalSplit",
+      "kind": "definition",
+      "start": 129,
+      "end": 129,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Inversion.area"
+      ]
+    },
+    {
       "name": "Applications.C9.Space",
       "module": "Applications.C9",
       "kind": "definition",
@@ -29160,7 +30481,7 @@
         "Applications.C9.critical",
         "Applications.C9.scaledPotential"
       ],
-      "claim": "C9-t1-10@1"
+      "claim": "C9-t1-10@2"
     },
     {
       "name": "Applications.C9.derivSymbol",
@@ -40887,6 +42208,23 @@
       "claim": "H8-t2-1@2"
     },
     {
+      "name": "Applications.H8Series.time_series",
+      "module": "Applications.H8TimeSeries",
+      "kind": "theorem",
+      "start": 18,
+      "end": 46,
+      "signature": "∀ {u v w : ℕ → ℝ → ℝ} {C : ℕ → ℝ} {T α : ℝ},\n  α < 1 →\n    Summable C →\n      (∀ (n : ℕ), 0 ≤ C n) →\n        (∀ t ∈ Set.Ioo 0 T, Summable fun n => u n t) →\n          (∀ (n : ℕ), ∀ s ∈ Set.Ioo 0 T, HasDerivAt (u n) (v n s) s) →\n            (∀ (n : ℕ), ∀ s ∈ Set.Ioo 0 T, HasDerivAt (v n) (w n s) s) →\n              (∀ (n : ℕ), ∀ s ∈ Set.Ioo 0 T, ‖v n s‖ ≤ C n * (1 + s ^ (α - 1))) →\n                (∀ (n : ℕ), ∀ s ∈ Set.Ioo 0 T, ‖w n s‖ ≤ C n * (1 + s ^ (α - 2))) →\n                  ∀ t ∈ Set.Ioo 0 T,\n                    (Summable fun n => |v n t|) ∧\n                      (Summable fun n => |w n t|) ∧\n                        HasDerivAt (fun s => ∑' (n : ℕ), u n s) (∑' (n : ℕ), v n t) t ∧\n                          HasDerivAt (deriv fun s => ∑' (n : ℕ), u n s)\n                              (∑' (n : ℕ), w n t) t ∧\n                            |deriv (fun s => ∑' (n : ℕ), u n s) t| ≤\n                                (∑' (n : ℕ), C n) * (1 + t ^ (α - 1)) ∧\n                              |deriv (deriv fun s => ∑' (n : ℕ), u n s) t| ≤\n                                (∑' (n : ℕ), C n) * (1 + t ^ (α - 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H8Series.time_bounds"
+      ],
+      "claim": "H8-t2-1@2"
+    },
+    {
       "name": "Applications.H8Uniform.truncation",
       "module": "Applications.H8Uniform",
       "kind": "theorem",
@@ -42229,6 +43567,269 @@
       "claim": "I8-result-1@1"
     },
     {
+      "name": "Applications.L1.Constrained.base_rows",
+      "module": "Applications.L1RadialRows",
+      "kind": "theorem",
+      "start": 39,
+      "end": 43,
+      "signature": "∀ {d : ℕ} {δ : ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))}\n  [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict Ω)],\n  0 < δ →\n    ∀ (D : ℕ → ℝ) (n : ℕ),\n      ∃ B,\n        NonlocalKernel.KernelPerturbation.Rows (MeasureTheory.volume.restrict Ω)\n          (Applications.L1.Constrained.learned d n δ D) B B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.coeff_limit",
+        "Applications.L1.Constrained.learned",
+        "Applications.L1.correction_rows",
+        "Applications.L1.rowBudget",
+        "NonlocalKernel.KernelPerturbation.Rows"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.bernstein_inverse",
+      "module": "Applications.L1Inverse",
+      "kind": "theorem",
+      "start": 40,
+      "end": 62,
+      "signature": "∀ {d n : ℕ} {δ κ G : ℝ},\n  0 < δ →\n    ∀ (C D : ℕ → ℝ),\n      (∀ i ≤ n, 0 ≤ C i) →\n        ∀ (Ω : Set (EuclideanSpace ℝ (Fin d)))\n          [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict Ω)]\n          (W : Submodule ℝ ↥(MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict Ω))),\n          IsClosed ↑W →\n            0 < κ →\n              0 ≤ G →\n                (∀ (u : ↥W),\n                    ∫ (x : EuclideanSpace ℝ (Fin d)) in Ω, ↑↑↑u x ^ 2 ≤\n                      κ *\n                        NonlocalKernel.KernelPerturbation.energy\n                          (MeasureTheory.volume.restrict Ω)\n                          (Applications.L1.Constrained.learned d n δ C) ↑↑↑u) →\n                  (∀ᵐ (x : EuclideanSpace ℝ (Fin d)) ∂MeasureTheory.volume.restrict Ω,\n                      |∫ (y : EuclideanSpace ℝ (Fin d)) in Ω,\n                            Applications.L1.Constrained.learned d n δ D x y| ≤\n                        G) →\n                    Applications.L1.Constrained.mass d n δ D + G < 1 / (2 * κ) →\n                      ∀ (f : StrongDual ℝ ↥W),\n                        (∀ (x y : EuclideanSpace ℝ (Fin d)),\n                            0 ≤ Applications.L1.Constrained.learned d n δ C x y) ∧\n                          (∃! u,\n                              ∀ (v : ↥W),\n                                Applications.L1.Constrained.weakForm\n                                    (MeasureTheory.volume.restrict Ω)\n                                    (Applications.L1.Constrained.learned d n δ C)\n                                    (Applications.L1.Constrained.learned d n δ D) ↑u ↑v =\n                                  f v) ∧\n                            ∀ (u : ↥W),\n                              (∀ (v : ↥W),\n                                  Applications.L1.Constrained.weakForm\n                                      (MeasureTheory.volume.restrict Ω)\n                                      (Applications.L1.Constrained.learned d n δ C)\n                                      (Applications.L1.Constrained.learned d n δ D) ↑u\n                                      ↑v =\n                                    f v) →\n                                ‖u‖ ≤\n                                  ‖f‖ /\n                                    ((1 -\n                                        2 *\n                                            (Applications.L1.Constrained.mass d n δ D +\n                                              G) *\n                                          κ) *\n                                      κ⁻¹)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.base_rows",
+        "Applications.L1.Constrained.invertible",
+        "Applications.L1.Constrained.learned",
+        "Applications.L1.Constrained.mass",
+        "Applications.L1.Constrained.positive_profile",
+        "Applications.L1.Constrained.radial_row",
+        "Applications.L1.Constrained.weakForm",
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.energy"
+      ],
+      "claim": "L1-result-1@2"
+    },
+    {
+      "name": "Applications.L1.Constrained.coeff_limit",
+      "module": "Applications.L1RadialRows",
+      "kind": "theorem",
+      "start": 33,
+      "end": 37,
+      "signature": "∀ (D : ℕ → ℝ) (n : ℕ), ∃ H, ∀ i ≤ n, |D i / 2| ≤ H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L1.Constrained.global_row_integrable",
+      "module": "Applications.L1RadialRows",
+      "kind": "theorem",
+      "start": 45,
+      "end": 62,
+      "signature": "∀ {d : ℕ} {δ : ℝ},\n  0 < δ →\n    ∀ (D : ℕ → ℝ) (n : ℕ) (x : EuclideanSpace ℝ (Fin d)),\n      MeasureTheory.Integrable (Applications.L1.Constrained.learned d n δ D x)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.base_rows",
+        "Applications.L1.Constrained.coeff_limit",
+        "Applications.L1.Constrained.learned",
+        "Applications.L1.correction",
+        "Applications.L1.correction_bound",
+        "Applications.L1.profile",
+        "NonlocalKernel.KernelPerturbation.Rows"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.invertible",
+      "module": "Applications.L1SignedSpace",
+      "kind": "theorem",
+      "start": 57,
+      "end": 80,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.SFinite μ] {ρ k : X → X → ℝ} {A G B C κ : ℝ},\n  NonlocalKernel.KernelPerturbation.Rows μ ρ B C →\n    NonlocalKernel.KernelPerturbation.Rows μ k A G →\n      ∀ (W : Submodule ℝ ↥(MeasureTheory.Lp ℝ 2 μ)),\n        IsClosed ↑W →\n          0 < κ →\n            0 ≤ A + G →\n              A + G < 1 / (2 * κ) →\n                (∀ (u : ↥W),\n                    ∫ (x : X), ↑↑↑u x ^ 2 ∂μ ≤\n                      κ * NonlocalKernel.KernelPerturbation.energy μ ρ ↑↑↑u) →\n                  ∀ (f : StrongDual ℝ ↥W),\n                    (∃! u,\n                        ∀ (v : ↥W),\n                          Applications.L1.Constrained.weakForm μ ρ k ↑u ↑v = f v) ∧\n                      ∀ (u : ↥W),\n                        (∀ (v : ↥W),\n                            Applications.L1.Constrained.weakForm μ ρ k ↑u ↑v = f v) →\n                          ‖u‖ ≤ ‖f‖ / ((1 - 2 * (A + G) * κ) * κ⁻¹)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.lift_form",
+        "Applications.L1.Constrained.norm_eq",
+        "Applications.L1.Constrained.restricted",
+        "Applications.L1.Constrained.restricted_apply",
+        "Applications.L1.Constrained.weakForm",
+        "Applications.L1.Model",
+        "Applications.L1.strictSolvability",
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.energy",
+        "NonlocalKernel.KernelPerturbation.pairIntegral",
+        "NonlocalKernel.KernelPerturbation.selfEntry"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.learned",
+      "module": "Applications.L1RadialRows",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "(d : ℕ) → ℕ → ℝ → (ℕ → ℝ) → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.correction"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.lift_form",
+      "module": "Applications.L1SignedSpace",
+      "kind": "theorem",
+      "start": 45,
+      "end": 55,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [inst_1 : MeasureTheory.SFinite μ] {ρ k : X → X → ℝ} {A G B C : ℝ}\n  (r : NonlocalKernel.KernelPerturbation.Rows μ ρ B C)\n  (q : NonlocalKernel.KernelPerturbation.Rows μ k A G)\n  (W : Submodule ℝ ↥(MeasureTheory.Lp ℝ 2 μ)) (u v : ↥W),\n  Applications.L1.Constrained.weakForm μ ρ k ↑u ↑v =\n    ((Applications.L1.Constrained.restricted r W) u) v +\n      ((Applications.L1.Constrained.restricted q W) u) v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.restricted",
+        "Applications.L1.Constrained.weakForm",
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.crossEntry_integrable",
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.mass",
+      "module": "Applications.L1RadialRows",
+      "kind": "definition",
+      "start": 64,
+      "end": 65,
+      "signature": "ℕ → ℕ → ℝ → (ℕ → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.learned"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.norm_eq",
+      "module": "Applications.L1SignedSpace",
+      "kind": "theorem",
+      "start": 38,
+      "end": 40,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  (u : ↥(MeasureTheory.Lp ℝ 2 μ)), ‖u‖ ^ 2 = ∫ (x : X), ↑↑u x ^ 2 ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L1.Constrained.positive_profile",
+      "module": "Applications.L1Inverse",
+      "kind": "theorem",
+      "start": 29,
+      "end": 37,
+      "signature": "∀ {d n : ℕ} {δ : ℝ},\n  0 < δ →\n    ∀ {C : ℕ → ℝ},\n      (∀ i ≤ n, 0 ≤ C i) →\n        ∀ (x y : EuclideanSpace ℝ (Fin d)),\n          0 ≤ Applications.L1.Constrained.learned d n δ C x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.learned",
+        "Applications.L1.correction",
+        "Applications.L1.profile",
+        "Applications.L1.profile_nonneg"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.radial_row",
+      "module": "Applications.L1RadialRows",
+      "kind": "theorem",
+      "start": 67,
+      "end": 79,
+      "signature": "∀ {d n : ℕ} {δ : ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))}\n  [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict Ω)],\n  0 < δ →\n    ∀ (D : ℕ → ℝ) {G : ℝ},\n      (∀ᵐ (x : EuclideanSpace ℝ (Fin d)) ∂MeasureTheory.volume.restrict Ω,\n          |∫ (y : EuclideanSpace ℝ (Fin d)) in Ω,\n                Applications.L1.Constrained.learned d n δ D x y| ≤\n            G) →\n        NonlocalKernel.KernelPerturbation.Rows (MeasureTheory.volume.restrict Ω)\n          (Applications.L1.Constrained.learned d n δ D)\n          (Applications.L1.Constrained.mass d n δ D) G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.base_rows",
+        "Applications.L1.Constrained.global_row_integrable",
+        "Applications.L1.Constrained.learned",
+        "Applications.L1.Constrained.mass",
+        "Applications.L1.profile",
+        "NonlocalKernel.KernelPerturbation.Rows"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.restricted",
+      "module": "Applications.L1SignedSpace",
+      "kind": "definition",
+      "start": 30,
+      "end": 32,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    {μ : MeasureTheory.Measure X} →\n      [MeasureTheory.SFinite μ] →\n        {k : X → X → ℝ} →\n          {A G : ℝ} →\n            NonlocalKernel.KernelPerturbation.Rows μ k A G →\n              (W : Submodule ℝ ↥(MeasureTheory.Lp ℝ 2 μ)) → ↥W →L[ℝ] ↥W →L[ℝ] ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.continuousForm"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.restricted_apply",
+      "module": "Applications.L1SignedSpace",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [inst_1 : MeasureTheory.SFinite μ] {k : X → X → ℝ} {A G : ℝ}\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G)\n  (W : Submodule ℝ ↥(MeasureTheory.Lp ℝ 2 μ)) (u v : ↥W),\n  ((Applications.L1.Constrained.restricted r W) u) v =\n    NonlocalKernel.KernelPerturbation.pairIntegral k ↑u ↑v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L1.Constrained.restricted",
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "Applications.L1.Constrained.weakForm",
+      "module": "Applications.L1SignedSpace",
+      "kind": "definition",
+      "start": 42,
+      "end": 43,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    (μ : MeasureTheory.Measure X) →\n      (X → X → ℝ) →\n        (X → X → ℝ) → ↥(MeasureTheory.Lp ℝ 2 μ) → ↥(MeasureTheory.Lp ℝ 2 μ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "Applications.L1.Model",
       "module": "Applications.L1",
       "kind": "inductive",
@@ -42460,7 +44061,51 @@
         "NonlocalKernel.Variational.solve",
         "NonlocalKernel.Variational.solve_norm_le"
       ],
-      "claim": "L1-result-1@1"
+      "claim": "L1-result-1@2"
+    },
+    {
+      "name": "Applications.L12.Moments",
+      "module": "Applications.L12Reference",
+      "kind": "inductive",
+      "start": 30,
+      "end": 37,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_2} →\n    {ι : Type u_3} →\n      [inst : NormedAddCommGroup Ω] →\n        [inst_1 : NormedSpace ℝ Ω] →\n          [inst_2 : MeasurableSpace Ω] →\n            [inst_3 : NormedAddCommGroup E] →\n              [inst_4 : InnerProductSpace ℝ E] →\n                [DecidableEq ι] →\n                  MeasureTheory.Measure Ω →\n                    (ι → Ω →L[ℝ] E) →\n                      (StrongDual ℝ E → StrongDual ℝ E → ℝ) →\n                        (StrongDual ℝ E → StrongDual ℝ E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L12.at_one_time",
+      "module": "Applications.L12Reference",
+      "kind": "theorem",
+      "start": 81,
+      "end": 103,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup Ω]\n  [inst_1 : NormedSpace ℝ Ω] [inst_2 : MeasurableSpace Ω] [BorelSpace Ω]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : InnerProductSpace ℝ E]\n  [inst_6 : MeasurableSpace E] [BorelSpace E] {P : MeasureTheory.Measure Ω} {φ : ℝ → ℝ}\n  {X : ι → Ω →L[ℝ] E} {B K : StrongDual ℝ E → StrongDual ℝ E → ℝ}\n  [ProbabilityTheory.IsGaussian P] [inst_9 : DecidableEq ι] {i j : ι} [CompleteSpace E]\n  [SecondCountableTopology E] [inst_12 : Fintype ι],\n  Applications.L12.Moments P X B K →\n    1 < Fintype.card ι →\n      i ≠ j →\n        Measurable φ →\n          MeasureTheory.MemLp (fun ω => ‖(X i) ω - (X j) ω‖ * φ ‖(X i) ω - (X j) ω‖) 2 P →\n            have D := ∫ (ω : Ω), ‖Applications.L12.force φ ((X i) ω - (X j) ω)‖ ^ 2 ∂P;\n            (↑(Fintype.card ι) - 1) / ↑(Fintype.card ι) ^ 2 * D ≤\n                Applications.L12.energy P X φ ∧\n              ∀ (k : ι),\n                i ≠ k →\n                  j ≠ k →\n                    ∀ (c : ℝ),\n                      c * D ≤\n                          ∫ (ω : Ω),\n                            inner ℝ (Applications.L12.force φ ((X i) ω - (X j) ω))\n                              (Applications.L12.force φ ((X i) ω - (X k) ω)) ∂P →\n                        Applications.L12.coefficient (Fintype.card ι) c * D ≤\n                          Applications.L12.energy P X φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.Moments",
+        "Applications.L12.coefficient",
+        "Applications.L12.contrast",
+        "Applications.L12.cross_entry",
+        "Applications.L12.diagonal",
+        "Applications.L12.distances",
+        "Applications.L12.distances_finite",
+        "Applications.L12.energy",
+        "Applications.L12.force",
+        "Applications.L12.gaussian_coercivity",
+        "Applications.L12.mixed",
+        "Applications.L12.obtain_reference",
+        "Applications.L12.row_entry",
+        "NonlocalKernel.GaussianContrasts.Profile"
+      ],
+      "claim": "L12-t3-1@2"
     },
     {
       "name": "Applications.L12.coefficient",
@@ -42469,6 +44114,20 @@
       "start": 48,
       "end": 49,
       "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.L12.contrast",
+      "module": "Applications.L12Reference",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_2} →\n    {ι : Type u_3} →\n      [inst : NormedAddCommGroup Ω] →\n        [inst_1 : NormedSpace ℝ Ω] →\n          [inst_2 : NormedAddCommGroup E] →\n            [inst_3 : InnerProductSpace ℝ E] → (ι → Ω →L[ℝ] E) → ι → ι → Ω →L[ℝ] E",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42533,6 +44192,25 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "Applications.L12.distances_finite",
+      "module": "Applications.L12Reference",
+      "kind": "theorem",
+      "start": 66,
+      "end": 78,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup Ω]\n  [inst_1 : NormedSpace ℝ Ω] [inst_2 : MeasurableSpace Ω] [BorelSpace Ω]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : InnerProductSpace ℝ E]\n  [inst_6 : MeasurableSpace E] [BorelSpace E] {P : MeasureTheory.Measure Ω} {φ : ℝ → ℝ}\n  {X : ι → Ω →L[ℝ] E} {B : StrongDual ℝ E → StrongDual ℝ E → ℝ}\n  [ProbabilityTheory.IsGaussian P] [inst_9 : DecidableEq ι] {i j : ι} [CompleteSpace E]\n  [SecondCountableTopology E] {ν : MeasureTheory.Measure E}\n  [ProbabilityTheory.IsGaussian ν],\n  NonlocalKernel.GaussianContrasts.Profile P X ν B →\n    i ≠ j →\n      Measurable φ →\n        MeasureTheory.MemLp (fun ω => ‖(X i) ω - (X j) ω‖ * φ ‖(X i) ω - (X j) ω‖) 2 P →\n          MeasureTheory.MemLp (fun r => r * φ r) 2 (Applications.L12.distances ν)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.distances",
+        "NonlocalKernel.GaussianContrasts.Profile",
+        "NonlocalKernel.GaussianContrasts.Profile.pair_law",
+        "NonlocalKernel.GaussianContrasts.pair"
+      ]
     },
     {
       "name": "Applications.L12.energy",
@@ -42680,6 +44358,24 @@
       ],
       "requires": [
         "Applications.L12.force"
+      ]
+    },
+    {
+      "name": "Applications.L12.obtain_reference",
+      "module": "Applications.L12Reference",
+      "kind": "theorem",
+      "start": 41,
+      "end": 62,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_2} {ι : Type u_3} [inst : NormedAddCommGroup Ω]\n  [inst_1 : NormedSpace ℝ Ω] [inst_2 : MeasurableSpace Ω] [BorelSpace Ω]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : InnerProductSpace ℝ E]\n  [inst_6 : MeasurableSpace E] [BorelSpace E] {P : MeasureTheory.Measure Ω}\n  {X : ι → Ω →L[ℝ] E} {B K : StrongDual ℝ E → StrongDual ℝ E → ℝ}\n  [ProbabilityTheory.IsGaussian P] [inst_9 : DecidableEq ι] {i j : ι},\n  Applications.L12.Moments P X B K →\n    i ≠ j →\n      NonlocalKernel.GaussianContrasts.Profile P X\n        (MeasureTheory.Measure.map (⇑(Applications.L12.contrast X i j)) P) B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.L12.Moments",
+        "Applications.L12.contrast",
+        "NonlocalKernel.GaussianContrasts.Profile"
       ]
     },
     {
@@ -48799,6 +50495,177 @@
       "requires": [
         "NonlocalKernel.DiscreteComparison.op"
       ]
+    },
+    {
+      "name": "Applications.N14.Cosine.error",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 77,
+      "end": 107,
+      "signature": "∀ {h : ℝ} {w : ℤ → ℝ} {s : Finset ℤ} (hs : s.Nonempty),\n  (∀ (i : ℤ), i ∈ s ↔ |↑i * h| < 1) →\n    Summable w →\n      (∀ (j : ℤ), 0 ≤ w j) →\n        (∀ (j : ℤ), w (-j) = w j) →\n          1 ≤ Applications.N14.Cosine.symbol w h →\n            ∀ (u v f : ℤ → ℝ),\n              (∀ i ∈ s,\n                  Summable\n                    (NonlocalKernel.DiscreteComparison.jump (fun x => w)\n                      (fun i j => i + j) u i)) →\n                (∀ i ∈ s,\n                    Summable\n                      (NonlocalKernel.DiscreteComparison.jump (fun x => w)\n                        (fun i j => i + j) v i)) →\n                  (∀ i ∈ s, Applications.N14.A w v i = f i) →\n                    (∀ i ∉ s, u i = v i) →\n                      (Applications.N14.maxNorm s hs fun i => u i - v i) ≤\n                        4 *\n                          Applications.N14.maxNorm s hs fun i =>\n                            Applications.N14.A w u i - f i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.A",
+        "Applications.N14.Cosine.on_grid",
+        "Applications.N14.Cosine.range_test",
+        "Applications.N14.Cosine.symbol",
+        "Applications.N14.Cosine.test",
+        "Applications.N14.Cosine.test_response",
+        "Applications.N14.Cosine.test_sum",
+        "Applications.N14.Cosine.theta",
+        "Applications.N14.maxNorm",
+        "NonlocalKernel.DiscreteComparison.errorBound",
+        "NonlocalKernel.DiscreteComparison.jump",
+        "NonlocalKernel.DiscreteComparison.op",
+        "NonlocalKernel.DiscreteComparison.op_le_extend",
+        "NonlocalKernel.DiscreteComparison.op_sub",
+        "NonlocalKernel.DiscreteComparison.restricted"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.from_consistency",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 110,
+      "end": 129,
+      "signature": "∀ {α : ℝ},\n  0 < α →\n    ∀ (W : ℝ → ℤ → ℝ),\n      Filter.Tendsto (fun h => Applications.N14.Cosine.symbol (W h) h)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds ((Real.pi / 3) ^ α)) →\n        ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n          ∀ (s : Finset ℤ) (hs : s.Nonempty),\n            (∀ (i : ℤ), i ∈ s ↔ |↑i * h| < 1) →\n              Summable (W h) →\n                (∀ (j : ℤ), 0 ≤ W h j) →\n                  (∀ (j : ℤ), W h (-j) = W h j) →\n                    ∀ (u v f : ℤ → ℝ),\n                      (∀ i ∈ s,\n                          Summable\n                            (NonlocalKernel.DiscreteComparison.jump (fun x => W h)\n                              (fun i j => i + j) u i)) →\n                        (∀ i ∈ s,\n                            Summable\n                              (NonlocalKernel.DiscreteComparison.jump (fun x => W h)\n                                (fun i j => i + j) v i)) →\n                          (∀ i ∈ s, Applications.N14.A (W h) v i = f i) →\n                            (∀ i ∉ s, u i = v i) →\n                              (Applications.N14.maxNorm s hs fun i => u i - v i) ≤\n                                4 *\n                                  Applications.N14.maxNorm s hs fun i =>\n                                    Applications.N14.A (W h) u i - f i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.A",
+        "Applications.N14.Cosine.error",
+        "Applications.N14.Cosine.symbol",
+        "Applications.N14.maxNorm",
+        "NonlocalKernel.DiscreteComparison.jump"
+      ],
+      "claim": "N14-t4-1@1"
+    },
+    {
+      "name": "Applications.N14.Cosine.on_grid",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 37,
+      "end": 43,
+      "signature": "∀ {h : ℝ} {i : ℤ}, |↑i * h| < 1 → 1 ≤ 2 * Real.cos (Applications.N14.Cosine.theta h i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.Cosine.theta"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.range_test",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 31,
+      "end": 35,
+      "signature": "∀ {h : ℝ} (i : ℤ),\n  0 ≤ Applications.N14.Cosine.test h i ∧ Applications.N14.Cosine.test h i ≤ 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.Cosine.test",
+        "Applications.N14.Cosine.theta"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.symbol",
+      "module": "Applications.N14Cosine",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "(ℤ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.Cosine.theta"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.test",
+      "module": "Applications.N14Cosine",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℝ → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.Cosine.theta"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.test_response",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 52,
+      "end": 72,
+      "signature": "∀ {h : ℝ} {w : ℤ → ℝ},\n  Summable w →\n    (∀ (j : ℤ), w (-j) = w j) →\n      ∀ (i : ℤ),\n        Applications.N14.A w (Applications.N14.Cosine.test h) i =\n          2 * Real.cos (Applications.N14.Cosine.theta h i) *\n            Applications.N14.Cosine.symbol w h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.A",
+        "Applications.N14.Cosine.symbol",
+        "Applications.N14.Cosine.test",
+        "Applications.N14.Cosine.test_sum",
+        "Applications.N14.Cosine.theta",
+        "NonlocalKernel.DiscreteComparison.jump",
+        "NonlocalKernel.DiscreteComparison.op"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.test_sum",
+      "module": "Applications.N14Cosine",
+      "kind": "theorem",
+      "start": 45,
+      "end": 50,
+      "signature": "∀ {h : ℝ} {w : ℤ → ℝ},\n  Summable w →\n    ∀ (i : ℤ),\n      Summable\n        (NonlocalKernel.DiscreteComparison.jump (fun x => w) (fun i j => i + j)\n          (Applications.N14.Cosine.test h) i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.N14.Cosine.range_test",
+        "Applications.N14.Cosine.test",
+        "NonlocalKernel.DiscreteComparison.jump",
+        "NonlocalKernel.DiscreteComparison.summableJump"
+      ]
+    },
+    {
+      "name": "Applications.N14.Cosine.theta",
+      "module": "Applications.N14Cosine",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "ℝ → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "Applications.N14.barrier",
@@ -82534,6 +84401,1546 @@
         "NonlocalKernel.Periodic.frequency",
         "NonlocalKernel.Periodic.odd",
         "NonlocalKernel.Periodic.odd_symbol"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Fields",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "definition",
+      "start": 91,
+      "end": 91,
+      "signature": "AddSubgroup (AddCircle 1 →ₘ[AddCircle.haarAddCircle] ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P6.Scaling.Profile",
+      "module": "Applications.P6Scaling",
+      "kind": "inductive",
+      "start": 27,
+      "end": 32,
+      "signature": "(ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P6.Scaling.Profile.half",
+      "module": "Applications.P6Scaling",
+      "kind": "theorem",
+      "start": 40,
+      "end": 56,
+      "signature": "∀ {ρ : ℝ → ℝ}, Applications.P6.Scaling.Profile ρ → 2 * ∫ (z : ℝ) in 0..1, ρ z = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Profile.halfMass",
+      "module": "Applications.P6Scaling",
+      "kind": "theorem",
+      "start": 58,
+      "end": 71,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ → NonlocalKernel.Periodic.HalfMass δ (Applications.P6.Scaling.scaled ρ δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.half",
+        "Applications.P6.Scaling.scaled",
+        "NonlocalKernel.Periodic.HalfMass"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Profile.mode_integrable",
+      "module": "Applications.P6Scaling",
+      "kind": "theorem",
+      "start": 73,
+      "end": 81,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (n : ℤ),\n        MeasureTheory.IntegrableOn\n          (fun z =>\n            ↑(Applications.P6.Scaling.scaled ρ δ z / z) *\n              NonlocalKernel.Periodic.odd.factor 1 n z)\n          (Set.Ioc 0 δ) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.scaled",
+        "NonlocalKernel.Periodic.HalfMass.integrable_ratio",
+        "NonlocalKernel.Periodic.Stencil.factor",
+        "NonlocalKernel.Periodic.frequency",
+        "NonlocalKernel.Periodic.odd",
+        "NonlocalKernel.Periodic.odd_factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Profile.scaled_even",
+      "module": "Applications.P6Scaling",
+      "kind": "theorem",
+      "start": 36,
+      "end": 38,
+      "signature": "∀ {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    ∀ (δ : ℝ), Function.Even (Applications.P6.Scaling.scaled ρ δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.scaled"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular",
+      "module": "Applications.P6PowerBound",
+      "kind": "inductive",
+      "start": 26,
+      "end": 31,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.absolute_bound",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 48,
+      "end": 54,
+      "signature": "∀ {δ ε c α D : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      δ ≤ D →\n        ∀ (n : ℤ),\n          n ≠ 0 →\n            2 * Applications.P6.Scaling.cutoff ε D * c ≤\n              |Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.positive_bound",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.factor_neg",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.antitone",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 42,
+      "end": 61,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ → AntitoneOn (Applications.P6.Scaling.ratio ρ δ) (Set.Ioc 0 δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.ratio",
+        "Applications.P6.Scaling.scaled",
+        "NonlocalKernel.Periodic.HalfMass"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.bounds",
+      "module": "Applications.P6PowerUpper",
+      "kind": "theorem",
+      "start": 101,
+      "end": 133,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∃ A B,\n        0 < A ∧\n          0 < B ∧\n            ∀ (n : ℤ),\n              0 < n →\n                A * ↑n ^ α ≤\n                    Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n ∧\n                  Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n ≤\n                    B * ↑n ^ α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.dilate",
+        "Applications.P6.Scaling.Singular.lower_mode",
+        "Applications.P6.Scaling.Singular.near",
+        "Applications.P6.Scaling.Singular.small_mass",
+        "Applications.P6.Scaling.Singular.upper_at",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.cutoff_pos",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.factor",
+        "NonlocalKernel.Periodic.sineMoment"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.dilate",
+      "module": "Applications.P6PowerUpper",
+      "kind": "theorem",
+      "start": 71,
+      "end": 78,
+      "signature": "∀ {ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    ∀ {x k : ℝ}, 0 < x → x < ε → 1 ≤ k → ρ (x / k) = k ^ α * ρ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.gap",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 73,
+      "end": 96,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∀ {a r : ℝ},\n        0 < a →\n          0 < r →\n            r < δ →\n              r / δ < ε →\n                a * r ≤ Real.pi / 2 →\n                  ∀ t ∈ Set.Ioc 0 (r / 2),\n                    Applications.P6.Scaling.scaled ρ δ r * a / Real.pi ≤\n                      Applications.P6.Scaling.ratio ρ δ t * Real.sin (a * t) -\n                        Applications.P6.Scaling.ratio ρ δ r * Real.sin (a * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.near",
+        "Applications.P6.Scaling.ratio",
+        "Applications.P6.Scaling.scaled"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.lower_at",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 98,
+      "end": 108,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∀ {a r : ℝ},\n        0 < a →\n          0 < r →\n            r < δ →\n              r / δ < ε →\n                a * r ≤ Real.pi / 2 →\n                  r * (Applications.P6.Scaling.scaled ρ δ r * a / Real.pi) ≤\n                    NonlocalKernel.Periodic.sineMoment δ\n                      (fun t => Applications.P6.Scaling.scaled ρ δ t / t) a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.antitone",
+        "Applications.P6.Scaling.Singular.gap",
+        "Applications.P6.Scaling.ratio",
+        "Applications.P6.Scaling.ratio_ae",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.sine_lower",
+        "NonlocalKernel.Periodic.HalfMass.integrable_ratio",
+        "NonlocalKernel.Periodic.sineMoment"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.lower_mode",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 116,
+      "end": 147,
+      "signature": "∀ {δ ε c α D : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      δ ≤ D →\n        ∀ (n : ℤ),\n          0 < n →\n            2 * Applications.P6.Scaling.cutoff ε D *\n                ρ (Applications.P6.Scaling.cutoff ε D / ↑n) ≤\n              Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.lower_at",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.cutoff_pos",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.factor",
+        "NonlocalKernel.Periodic.sineMoment"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.near",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 63,
+      "end": 71,
+      "signature": "∀ {ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    ∀ {x y : ℝ}, 0 < x → x ≤ y → y < ε → y ≤ 1 → c ≤ ρ y ∧ ρ y ≤ ρ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.positive_bound",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 33,
+      "end": 46,
+      "signature": "∀ {δ ε c α D : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      δ ≤ D →\n        ∀ (n : ℤ),\n          0 < n →\n            2 * Applications.P6.Scaling.cutoff ε D * c ≤\n              Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.lower_mode",
+        "Applications.P6.Scaling.Singular.near",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.cutoff_pos",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.small_mass",
+      "module": "Applications.P6PowerUpper",
+      "kind": "theorem",
+      "start": 80,
+      "end": 99,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∀ {β k : ℝ},\n        0 < β →\n          β < ε →\n            1 ≤ k →\n              ∫ (t : ℝ) in 0..β * δ / k, Applications.P6.Scaling.scaled ρ δ t =\n                k ^ α / k * ∫ (t : ℝ) in 0..β, ρ t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.dilate",
+        "Applications.P6.Scaling.scaled"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.upper_at",
+      "module": "Applications.P6PowerUpper",
+      "kind": "theorem",
+      "start": 26,
+      "end": 69,
+      "signature": "∀ {δ ε c α a r : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      0 < a →\n        0 < r →\n          r < δ →\n            NonlocalKernel.Periodic.sineMoment δ\n                (fun t => Applications.P6.Scaling.scaled ρ δ t / t) a ≤\n              2 *\n                ((a * ∫ (t : ℝ) in 0..r, Applications.P6.Scaling.scaled ρ δ t) +\n                  Applications.P6.Scaling.scaled ρ δ r / r * (a⁻¹ * 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.antitone",
+        "Applications.P6.Scaling.ratio",
+        "Applications.P6.Scaling.ratio_ae",
+        "Applications.P6.Scaling.scaled",
+        "NonlocalKernel.Periodic.HalfMass",
+        "NonlocalKernel.Periodic.HalfMass.integrable_ratio",
+        "NonlocalKernel.Periodic.sineMoment"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.Singular.weighted_bounds",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 32,
+      "end": 58,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∃ A B,\n        0 < A ∧\n          0 < B ∧\n            ∀ (x : ↥Applications.P6.Scaling.Fields) (n : ℤ),\n              A * Applications.P6.Scaling.weight α x n ≤\n                  Applications.P6.Scaling.value ρ δ x n ∧\n                Applications.P6.Scaling.value ρ δ x n ≤\n                  B * Applications.P6.Scaling.weight α x n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.bounds",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.factor_neg",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.value",
+        "Applications.P6.Scaling.weight",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.closure_coefficient",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 105,
+      "end": 119,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (n : ℤ) {p : ↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields},\n        p ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n          AddCircle.fourierCoeff (↑↑p.2) n =\n            Complex.I *\n                ↑(Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n) *\n              AddCircle.fourierCoeff (↑↑p.1) n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.coefficient",
+        "Applications.P6.Scaling.coefficient_continuous",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.factor",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.coefficient",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 84,
+      "end": 89,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ} {u : Applications.P6.Torus → ℂ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      Continuous u →\n        (ContDiff ℝ 1 fun r => u ↑r) →\n          ∀ (n : ℤ),\n            AddCircle.fourierCoeff\n                (Applications.P6.gradient δ (Applications.P6.Scaling.scaled ρ δ) u) n =\n              Complex.I *\n                  ↑(Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n) *\n                AddCircle.fourierCoeff u n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.joint",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.factor",
+        "Applications.P6.gradient",
+        "Applications.P6.symbolAndLimit"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.coefficient_continuous",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 99,
+      "end": 103,
+      "signature": "∀ (n : ℤ), Continuous fun u => AddCircle.fourierCoeff (↑↑u) n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.coefficient_norm",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 56,
+      "end": 61,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (n : ℤ) {p : ↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields},\n        p ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n          ‖AddCircle.fourierCoeff (↑↑p.2) n‖ =\n            |Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n| *\n              ‖AddCircle.fourierCoeff (↑↑p.1) n‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.coefficients",
+      "module": "Applications.P6Synthesis",
+      "kind": "definition",
+      "start": 59,
+      "end": 59,
+      "signature": "↥Applications.P6.Scaling.Fields → ℤ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.cosine_bound",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "theorem",
+      "start": 88,
+      "end": 99,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ},\n  0 < δ →\n    MeasureTheory.IntegrableOn (fun z => q z / z) (Set.Ioo 0 δ) MeasureTheory.volume →\n      ∀ {n : ℤ},\n        n ≠ 0 →\n          Continuous\n              (Applications.P6.Scaling.fullGradient δ q (Applications.P6.cosine n)) ∧\n            Applications.P6.Scaling.energy δ q (Applications.P6.cosine n) =\n              Applications.P6.factor δ q n ^ 2 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.energy",
+        "Applications.P6.Scaling.fullGradient",
+        "Applications.P6.Scaling.full_eq",
+        "Applications.P6.Scaling.increment",
+        "Applications.P6.Torus",
+        "Applications.P6.cosine",
+        "Applications.P6.cosine_continuous",
+        "Applications.P6.cosine_energy",
+        "Applications.P6.cosine_gradient",
+        "Applications.P6.factor",
+        "Applications.P6.realGradient",
+        "Applications.P6.sine"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.cosine_smooth",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "theorem",
+      "start": 74,
+      "end": 83,
+      "signature": "∀ (n : ℤ) (j : ℕ), ContDiff ℝ ↑j fun t => Applications.P6.cosine n ↑t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Torus",
+        "Applications.P6.cosine",
+        "NonlocalKernel.Periodic.frequency",
+        "NonlocalKernel.Periodic.wave_phase"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.cutoff",
+      "module": "Applications.P6PowerBound",
+      "kind": "definition",
+      "start": 110,
+      "end": 110,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P6.Scaling.cutoff_pos",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 112,
+      "end": 114,
+      "signature": "∀ {ε D : ℝ}, 0 < ε → 0 < D → 0 < Applications.P6.Scaling.cutoff ε D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.cutoff"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.difference_bound",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 37,
+      "end": 57,
+      "signature": "∀ {u : Applications.P6.Torus → ℂ} (δ : ℝ),\n  (ContDiff ℝ 1 fun r => u ↑r) →\n    ∃ C,\n      ∀ (x : Applications.P6.Torus),\n        ∀ z ∈ Set.Ioc 0 δ, ‖u (x + ↑z) - u (x - ↑z)‖ ≤ ↑C * (2 * z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.domain",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 69,
+      "end": 91,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∃ A B,\n        0 < A ∧\n          0 < B ∧\n            ∀ (x : ↥Applications.P6.Scaling.Fields),\n              ((∃ y, (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ)) ↔\n                  Summable (Applications.P6.Scaling.weight α x)) ∧\n                ∀ (y : ↥Applications.P6.Scaling.Fields),\n                  (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n                    A * ∑' (n : ℤ), Applications.P6.Scaling.weight α x n ≤\n                        ∫ (t : AddCircle 1), ‖↑↑y t‖ ^ 2 ∂AddCircle.haarAddCircle ∧\n                      ∫ (t : AddCircle 1), ‖↑↑y t‖ ^ 2 ∂AddCircle.haarAddCircle ≤\n                        B * ∑' (n : ℤ), Applications.P6.Scaling.weight α x n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.weighted_bounds",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.energy_sum",
+        "Applications.P6.Scaling.graph_of_summable",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Scaling.value",
+        "Applications.P6.Scaling.weight"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.energy",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "definition",
+      "start": 85,
+      "end": 86,
+      "signature": "ℝ → (ℝ → ℝ) → (Applications.P6.Torus → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.fullGradient",
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.energy_sum",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 60,
+      "end": 67,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ {x y : ↥Applications.P6.Scaling.Fields},\n        (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n          HasSum (Applications.P6.Scaling.value ρ δ x)\n            (∫ (t : AddCircle 1), ‖↑↑y t‖ ^ 2 ∂AddCircle.haarAddCircle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Scaling.value",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.factor_neg",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 29,
+      "end": 31,
+      "signature": "∀ (ρ : ℝ → ℝ) (δ : ℝ) (n : ℤ),\n  Applications.P6.factor δ ρ (-n) = -Applications.P6.factor δ ρ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.fullGradient",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "definition",
+      "start": 35,
+      "end": 36,
+      "signature": "ℝ → (ℝ → ℝ) → (Applications.P6.Torus → ℝ) → Applications.P6.Torus → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.increment",
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.full_eq",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "theorem",
+      "start": 38,
+      "end": 72,
+      "signature": "∀ {δ : ℝ} {q : ℝ → ℝ} {u : Applications.P6.Torus → ℝ},\n  0 < δ →\n    MeasureTheory.IntegrableOn (fun z => q z / z) (Set.Ioo 0 δ) MeasureTheory.volume →\n      Continuous u →\n        ∀ (x : Applications.P6.Torus),\n          IntervalIntegrable (Applications.P6.Scaling.increment q u x)\n              MeasureTheory.volume (-δ) δ ∧\n            Applications.P6.Scaling.fullGradient δ q u x =\n              Applications.P6.realGradient δ q u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.fullGradient",
+        "Applications.P6.Scaling.increment",
+        "Applications.P6.Torus",
+        "Applications.P6.realGradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.full_gradient",
+      "module": "Applications.P6FullGradient",
+      "kind": "theorem",
+      "start": 27,
+      "end": 79,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ} {u : Applications.P6.Torus → ℂ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      Continuous u →\n        (ContDiff ℝ 1 fun r => u ↑r) →\n          ∀ (x : Applications.P6.Torus),\n            IntervalIntegrable\n                (Applications.P6.Resonance.increment (Applications.P6.Scaling.scaled ρ δ)\n                  u x)\n                MeasureTheory.volume (-δ) δ ∧\n              Applications.P6.Resonance.fullGradient δ\n                  (Applications.P6.Scaling.scaled ρ δ) u x =\n                Applications.P6.gradient δ (Applications.P6.Scaling.scaled ρ δ) u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Resonance.fullGradient",
+        "Applications.P6.Resonance.increment",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.Profile.scaled_even",
+        "Applications.P6.Scaling.difference_bound",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient",
+        "NonlocalKernel.Periodic.HalfMass",
+        "NonlocalKernel.Periodic.Stencil",
+        "NonlocalKernel.Periodic.Stencil.action",
+        "NonlocalKernel.Periodic.Stencil.sample",
+        "NonlocalKernel.Periodic.odd",
+        "NonlocalKernel.Periodic.odd_sample"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.gradient_unique",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 146,
+      "end": 153,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ {x y z : ↥Applications.P6.Scaling.Fields},\n        (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n          (x, z) ∈ closure (Applications.P6.Scaling.testGraph δ ρ) → y = z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.sum_terms",
+        "Applications.P6.Scaling.terms",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.graphSq",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 157,
+      "end": 157,
+      "signature": "↥Applications.P6.Scaling.Fields → ↥Applications.P6.Scaling.Fields → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.l2Sq"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.graph_of_summable",
+      "module": "Applications.P6Synthesis",
+      "kind": "theorem",
+      "start": 66,
+      "end": 89,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (x : ↥Applications.P6.Scaling.Fields),\n        (Summable fun n =>\n            ‖Applications.P6.Scaling.multiplied ρ δ\n                  (Applications.P6.Scaling.coefficients x) n‖ ^\n              2) →\n          ∃ y, (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.partial_sum",
+        "Applications.P6.Scaling.polynomial",
+        "Applications.P6.Scaling.polynomial_gradient",
+        "Applications.P6.Scaling.polynomial_smooth",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.sum_terms",
+        "Applications.P6.Scaling.terms",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.highFrequency",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "theorem",
+      "start": 102,
+      "end": 127,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  0 < δ →\n    MeasureTheory.IntegrableOn (fun z => Applications.P6.Scaling.scaled ρ δ z / z)\n        (Set.Ioo 0 δ) MeasureTheory.volume →\n      Filter.Tendsto\n          (fun n => Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) ↑n)\n          Filter.atTop (nhds 0) ∧\n        ∀ (c : ℝ),\n          0 < c →\n            ∀ (N : ℕ),\n              ∃ n,\n                N < n ∧\n                  have u := Applications.P6.cosine ↑n;\n                  (∀ (j : ℕ), ContDiff ℝ ↑j fun r => u ↑r) ∧\n                    (∀ (x : Applications.P6.Torus),\n                        IntervalIntegrable\n                          (Applications.P6.Scaling.increment\n                            (Applications.P6.Scaling.scaled ρ δ) u x)\n                          MeasureTheory.volume (-δ) δ) ∧\n                      Continuous\n                          (Applications.P6.Scaling.fullGradient δ\n                            (Applications.P6.Scaling.scaled ρ δ) u) ∧\n                        ∫ (x : AddCircle 1), u x ∂AddCircle.haarAddCircle = 0 ∧\n                          ∫ (x : AddCircle 1), u x ^ 2 ∂AddCircle.haarAddCircle = 1 / 2 ∧\n                            Applications.P6.Scaling.energy δ\n                                (Applications.P6.Scaling.scaled ρ δ) u <\n                              c * ∫ (x : AddCircle 1), u x ^ 2 ∂AddCircle.haarAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.cosine_bound",
+        "Applications.P6.Scaling.cosine_smooth",
+        "Applications.P6.Scaling.energy",
+        "Applications.P6.Scaling.fullGradient",
+        "Applications.P6.Scaling.full_eq",
+        "Applications.P6.Scaling.increment",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.ValidAt",
+        "Applications.P6.cosine",
+        "Applications.P6.cosine_continuous",
+        "Applications.P6.cosine_mean",
+        "Applications.P6.factor",
+        "Applications.P6.highFrequencyLoss",
+        "Applications.P6.realGradient",
+        "Applications.P6.sine",
+        "Applications.P6.trig_mass"
+      ],
+      "claim": "P6-result-4@1"
+    },
+    {
+      "name": "Applications.P6.Scaling.increment",
+      "module": "Applications.P6SmoothLoss",
+      "kind": "definition",
+      "start": 31,
+      "end": 33,
+      "signature": "(ℝ → ℝ) → (Applications.P6.Torus → ℝ) → Applications.P6.Torus → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.joint",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 59,
+      "end": 82,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ} {u : Applications.P6.Torus → ℂ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      Continuous u →\n        (ContDiff ℝ 1 fun r => u ↑r) →\n          MeasureTheory.Integrable\n            (fun p =>\n              ↑(Applications.P6.Scaling.scaled ρ δ p.2 / p.2) *\n                (u (p.1 + ↑p.2) - u (p.1 - ↑p.2)))\n            (AddCircle.haarAddCircle.prod (MeasureTheory.volume.restrict (Set.Ioc 0 δ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.difference_bound",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "NonlocalKernel.Periodic.HalfMass"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.l2Sq",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 155,
+      "end": 155,
+      "signature": "↥Applications.P6.Scaling.Fields → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.l2Sq_nonneg",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 159,
+      "end": 160,
+      "signature": "∀ (x : ↥Applications.P6.Scaling.Fields), 0 ≤ Applications.P6.Scaling.l2Sq x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.l2Sq"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.lower_energy",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 63,
+      "end": 81,
+      "signature": "∀ {δ ε c α D : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      δ ≤ D →\n        ∀ {p : ↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields},\n          p ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n            ∫ (x : AddCircle 1), ↑↑p.1 x ∂AddCircle.haarAddCircle = 0 →\n              (2 * Applications.P6.Scaling.cutoff ε D * c) ^ 2 *\n                  ∫ (x : AddCircle 1), ‖↑↑p.1 x‖ ^ 2 ∂AddCircle.haarAddCircle ≤\n                ∫ (x : AddCircle 1), ‖↑↑p.2 x‖ ^ 2 ∂AddCircle.haarAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.Singular.absolute_bound",
+        "Applications.P6.Scaling.coefficient_norm",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.cutoff_pos",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.mean_zero",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 162,
+      "end": 174,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ} {x y : ↥Applications.P6.Scaling.Fields},\n  (x, y) ∈ closure (Applications.P6.Scaling.smoothGraph δ ρ) →\n    ∫ (t : AddCircle 1), ↑↑x t ∂AddCircle.haarAddCircle = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.coefficient_continuous",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.modeAndLimit",
+      "module": "Applications.P6Scaling",
+      "kind": "theorem",
+      "start": 83,
+      "end": 98,
+      "signature": "∀ {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    ∀ (n : ℤ),\n      (∀ δ > 0,\n          ∀ (x : Applications.P6.Torus),\n            MeasureTheory.IntegrableOn\n                (fun z =>\n                  ↑(Applications.P6.Scaling.scaled ρ δ z / z) *\n                    ((AddCircle.fourier n) (x + ↑z) - (AddCircle.fourier n) (x - ↑z)))\n                (Set.Ioc 0 δ) MeasureTheory.volume ∧\n              Applications.P6.gradient δ (Applications.P6.Scaling.scaled ρ δ)\n                  (⇑(AddCircle.fourier n)) x =\n                Complex.I *\n                    ↑(Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n) *\n                  (AddCircle.fourier n) x) ∧\n        Filter.Tendsto\n          (fun δ => Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * Real.pi * ↑n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.halfMass",
+        "Applications.P6.Scaling.Profile.mode_integrable",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.factor",
+        "Applications.P6.gradient",
+        "NonlocalKernel.Periodic.Stencil.action",
+        "NonlocalKernel.Periodic.Stencil.action_wave",
+        "NonlocalKernel.Periodic.Stencil.factor",
+        "NonlocalKernel.Periodic.Stencil.sample",
+        "NonlocalKernel.Periodic.Stencil.sample_wave",
+        "NonlocalKernel.Periodic.Stencil.symbol",
+        "NonlocalKernel.Periodic.frequency",
+        "NonlocalKernel.Periodic.odd",
+        "NonlocalKernel.Periodic.odd_sample",
+        "NonlocalKernel.Periodic.odd_symbol",
+        "NonlocalKernel.Periodic.sine_limit"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.multiplied",
+      "module": "Applications.P6Synthesis",
+      "kind": "definition",
+      "start": 48,
+      "end": 49,
+      "signature": "(ℝ → ℝ) → ℝ → (ℤ → ℂ) → ℤ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.factor"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.multiplierAndLimit",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "theorem",
+      "start": 122,
+      "end": 129,
+      "signature": "∀ {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    ∀ (n : ℤ),\n      (∀ δ > 0,\n          ∀ p ∈ closure (Applications.P6.Scaling.testGraph δ ρ),\n            AddCircle.fourierCoeff (↑↑p.2) n =\n              Complex.I *\n                  ↑(Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n) *\n                AddCircle.fourierCoeff (↑↑p.1) n) ∧\n        Filter.Tendsto\n          (fun δ => Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * Real.pi * ↑n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.modeAndLimit",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.factor",
+        "Applications.P6.gradient"
+      ],
+      "claim": "P6-result-2@1"
+    },
+    {
+      "name": "Applications.P6.Scaling.originalGraph",
+      "module": "Applications.P6FullGradient",
+      "kind": "definition",
+      "start": 83,
+      "end": 89,
+      "signature": "ℝ → (ℝ → ℝ) → Set (↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Resonance.fullGradient",
+        "Applications.P6.Resonance.increment",
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.originalMultiplierAndLimit",
+      "module": "Applications.P6FullGradient",
+      "kind": "theorem",
+      "start": 108,
+      "end": 119,
+      "signature": "∀ {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    ∀ (n : ℤ),\n      (∀ δ > 0,\n          ∀ p ∈ closure (Applications.P6.Scaling.originalGraph δ ρ),\n            AddCircle.fourierCoeff (↑↑p.2) n =\n              Complex.I *\n                  ↑(Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n) *\n                AddCircle.fourierCoeff (↑↑p.1) n) ∧\n        Filter.Tendsto\n          (fun δ => Applications.P6.factor δ (Applications.P6.Scaling.scaled ρ δ) n)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * Real.pi * ↑n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.modeAndLimit",
+        "Applications.P6.Scaling.originalGraph",
+        "Applications.P6.Scaling.original_eq",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.smooth_subset",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.factor",
+        "Applications.P6.gradient"
+      ],
+      "claim": "P6-result-2@1"
+    },
+    {
+      "name": "Applications.P6.Scaling.originalPoincare",
+      "module": "Applications.P6FullGradient",
+      "kind": "theorem",
+      "start": 122,
+      "end": 131,
+      "signature": "∀ {ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    ∀ {D : ℝ},\n      0 < D →\n        ∃ C,\n          0 < C ∧\n            ∀ δ > 0,\n              δ ≤ D →\n                ∀ p ∈ closure (Applications.P6.Scaling.originalGraph δ ρ),\n                  ∫ (x : AddCircle 1), ‖↑↑p.1 x‖ ^ 2 ∂AddCircle.haarAddCircle ≤\n                    C * ∫ (x : AddCircle 1), ‖↑↑p.2 x‖ ^ 2 ∂AddCircle.haarAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.mean_zero",
+        "Applications.P6.Scaling.originalGraph",
+        "Applications.P6.Scaling.original_eq",
+        "Applications.P6.Scaling.poincare",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.smooth_subset",
+        "Applications.P6.Scaling.testGraph"
+      ],
+      "claim": "P6-result-5@1"
+    },
+    {
+      "name": "Applications.P6.Scaling.originalSobolev",
+      "module": "Applications.P6FullGradient",
+      "kind": "theorem",
+      "start": 134,
+      "end": 144,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∃ A B,\n        0 < A ∧\n          0 < B ∧\n            ∀ (x : ↥Applications.P6.Scaling.Fields),\n              ((∃! y, (x, y) ∈ closure (Applications.P6.Scaling.originalGraph δ ρ)) ↔\n                  ∫ (t : AddCircle 1), ↑↑x t ∂AddCircle.haarAddCircle = 0 ∧\n                    Summable (Applications.P6.Scaling.weight α x)) ∧\n                ∀ (y : ↥Applications.P6.Scaling.Fields),\n                  (x, y) ∈ closure (Applications.P6.Scaling.originalGraph δ ρ) →\n                    A * Applications.P6.Scaling.sobolevSq α x ≤\n                        Applications.P6.Scaling.graphSq x y ∧\n                      Applications.P6.Scaling.graphSq x y ≤\n                        B * Applications.P6.Scaling.sobolevSq α x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.graphSq",
+        "Applications.P6.Scaling.originalGraph",
+        "Applications.P6.Scaling.original_eq",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.sobolev",
+        "Applications.P6.Scaling.sobolevSq",
+        "Applications.P6.Scaling.weight"
+      ],
+      "claim": "P6-result-6@1"
+    },
+    {
+      "name": "Applications.P6.Scaling.original_eq",
+      "module": "Applications.P6FullGradient",
+      "kind": "theorem",
+      "start": 91,
+      "end": 101,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      Applications.P6.Scaling.originalGraph δ ρ = Applications.P6.Scaling.smoothGraph δ ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Resonance.fullGradient",
+        "Applications.P6.Resonance.increment",
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.full_gradient",
+        "Applications.P6.Scaling.originalGraph",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.partial_sum",
+      "module": "Applications.P6Synthesis",
+      "kind": "theorem",
+      "start": 30,
+      "end": 40,
+      "signature": "∀ (a : ℤ → ℂ) (s : Finset ℤ),\n  ↑↑(∑ n ∈ s, Applications.P6.Scaling.terms a n) =ᵐ[AddCircle.haarAddCircle]\n    Applications.P6.Scaling.polynomial a s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.polynomial",
+        "Applications.P6.Scaling.terms"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.poincare",
+      "module": "Applications.P6Coercivity",
+      "kind": "theorem",
+      "start": 83,
+      "end": 93,
+      "signature": "∀ {ε c α D : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < D →\n      ∃ C,\n        0 < C ∧\n          ∀ δ > 0,\n            δ ≤ D →\n              ∀ p ∈ closure (Applications.P6.Scaling.testGraph δ ρ),\n                ∫ (x : AddCircle 1), ↑↑p.1 x ∂AddCircle.haarAddCircle = 0 →\n                  ∫ (x : AddCircle 1), ‖↑↑p.1 x‖ ^ 2 ∂AddCircle.haarAddCircle ≤\n                    C * ∫ (x : AddCircle 1), ‖↑↑p.2 x‖ ^ 2 ∂AddCircle.haarAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.cutoff",
+        "Applications.P6.Scaling.cutoff_pos",
+        "Applications.P6.Scaling.lower_energy",
+        "Applications.P6.Scaling.testGraph"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.polynomial",
+      "module": "Applications.P6Synthesis",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "(ℤ → ℂ) → Finset ℤ → Applications.P6.Torus → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.polynomial_gradient",
+      "module": "Applications.P6Synthesis",
+      "kind": "theorem",
+      "start": 51,
+      "end": 56,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (a : ℤ → ℂ) (s : Finset ℤ),\n        Applications.P6.gradient δ (Applications.P6.Scaling.scaled ρ δ)\n            (Applications.P6.Scaling.polynomial a s) =\n          Applications.P6.Scaling.polynomial (Applications.P6.Scaling.multiplied ρ δ a) s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Profile.mode_integrable",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.polynomial",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient",
+        "NonlocalKernel.Periodic.Stencil.action",
+        "NonlocalKernel.Periodic.Stencil.action_sum",
+        "NonlocalKernel.Periodic.Stencil.symbol",
+        "NonlocalKernel.Periodic.frequency",
+        "NonlocalKernel.Periodic.odd",
+        "NonlocalKernel.Periodic.odd_symbol"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.polynomial_smooth",
+      "module": "Applications.P6Synthesis",
+      "kind": "theorem",
+      "start": 42,
+      "end": 46,
+      "signature": "∀ (a : ℤ → ℂ) (s : Finset ℤ) (j : ℕ),\n  ContDiff ℝ ↑j fun t => Applications.P6.Scaling.polynomial a s ↑t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.polynomial"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.polynomial_zero",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 106,
+      "end": 122,
+      "signature": "∀ (a : ℤ → ℂ) (s : Finset ℤ),\n  a 0 = 0 →\n    ∫ (t : AddCircle 1),\n        Applications.P6.Scaling.polynomial a s t ∂AddCircle.haarAddCircle =\n      0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.polynomial",
+        "Applications.P6.Torus"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.primitive_nonnegative",
+      "module": "Applications.P6MonotoneTail",
+      "kind": "theorem",
+      "start": 25,
+      "end": 29,
+      "signature": "∀ {a : ℝ}, 0 < a → ∀ (x : ℝ), 0 ≤ ∫ (t : ℝ) in 0..x, Real.sin (a * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P6.Scaling.ratio",
+      "module": "Applications.P6PowerBound",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.scaled"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.ratio_ae",
+      "module": "Applications.P6PowerBound",
+      "kind": "theorem",
+      "start": 36,
+      "end": 40,
+      "signature": "∀ (ρ : ℝ → ℝ) (δ : ℝ),\n  Applications.P6.Scaling.ratio ρ δ =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 δ)]\n    fun t => Applications.P6.Scaling.scaled ρ δ t / t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.ratio",
+        "Applications.P6.Scaling.scaled"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.scaled",
+      "module": "Applications.P6Scaling",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.P6.Scaling.sine_lower",
+      "module": "Applications.P6MonotoneTail",
+      "kind": "theorem",
+      "start": 31,
+      "end": 83,
+      "signature": "∀ {q : ℝ → ℝ} {a r δ C : ℝ},\n  0 < a →\n    0 < r →\n      r ≤ δ →\n        a * r ≤ Real.pi / 2 →\n          0 ≤ q δ →\n            AntitoneOn q (Set.Ioc 0 δ) →\n              MeasureTheory.IntegrableOn (fun t => q t * Real.sin (a * t)) (Set.Ioc 0 δ)\n                  MeasureTheory.volume →\n                (∀ t ∈ Set.Ioc 0 (r / 2),\n                    C ≤ q t * Real.sin (a * t) - q r * Real.sin (a * t)) →\n                  r * C ≤ 2 * ∫ (t : ℝ) in Set.Ioc 0 δ, q t * Real.sin (a * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.primitive_nonnegative"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.smoothGraph",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 95,
+      "end": 100,
+      "signature": "ℝ → (ℝ → ℝ) → Set (↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.smooth_closure",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 124,
+      "end": 142,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Profile ρ →\n    0 < δ →\n      ∀ (x y : ↥Applications.P6.Scaling.Fields),\n        ∫ (t : AddCircle 1), ↑↑x t ∂AddCircle.haarAddCircle = 0 →\n          (x, y) ∈ closure (Applications.P6.Scaling.testGraph δ ρ) →\n            (x, y) ∈ closure (Applications.P6.Scaling.smoothGraph δ ρ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.closure_coefficient",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.multiplied",
+        "Applications.P6.Scaling.partial_sum",
+        "Applications.P6.Scaling.polynomial",
+        "Applications.P6.Scaling.polynomial_gradient",
+        "Applications.P6.Scaling.polynomial_smooth",
+        "Applications.P6.Scaling.polynomial_zero",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.sum_terms",
+        "Applications.P6.Scaling.terms",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.smooth_subset",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 102,
+      "end": 104,
+      "signature": "∀ {δ : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.smoothGraph δ ρ ⊆ Applications.P6.Scaling.testGraph δ ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.sobolev",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "theorem",
+      "start": 176,
+      "end": 205,
+      "signature": "∀ {δ ε c α : ℝ} {ρ : ℝ → ℝ},\n  Applications.P6.Scaling.Singular ρ ε c α →\n    0 < δ →\n      ∃ A B,\n        0 < A ∧\n          0 < B ∧\n            ∀ (x : ↥Applications.P6.Scaling.Fields),\n              ((∃! y, (x, y) ∈ closure (Applications.P6.Scaling.smoothGraph δ ρ)) ↔\n                  ∫ (t : AddCircle 1), ↑↑x t ∂AddCircle.haarAddCircle = 0 ∧\n                    Summable (Applications.P6.Scaling.weight α x)) ∧\n                ∀ (y : ↥Applications.P6.Scaling.Fields),\n                  (x, y) ∈ closure (Applications.P6.Scaling.smoothGraph δ ρ) →\n                    A * Applications.P6.Scaling.sobolevSq α x ≤\n                        Applications.P6.Scaling.graphSq x y ∧\n                      Applications.P6.Scaling.graphSq x y ≤\n                        B * Applications.P6.Scaling.sobolevSq α x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.Profile",
+        "Applications.P6.Scaling.Singular",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.domain",
+        "Applications.P6.Scaling.gradient_unique",
+        "Applications.P6.Scaling.graphSq",
+        "Applications.P6.Scaling.l2Sq",
+        "Applications.P6.Scaling.l2Sq_nonneg",
+        "Applications.P6.Scaling.mean_zero",
+        "Applications.P6.Scaling.smoothGraph",
+        "Applications.P6.Scaling.smooth_closure",
+        "Applications.P6.Scaling.smooth_subset",
+        "Applications.P6.Scaling.sobolevSq",
+        "Applications.P6.Scaling.testGraph",
+        "Applications.P6.Scaling.weight"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.sobolevSq",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 156,
+      "end": 156,
+      "signature": "ℝ → ↥Applications.P6.Scaling.Fields → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.l2Sq",
+        "Applications.P6.Scaling.weight"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.sum_terms",
+      "module": "Applications.P6Synthesis",
+      "kind": "theorem",
+      "start": 61,
+      "end": 64,
+      "signature": "∀ (x : ↥Applications.P6.Scaling.Fields),\n  HasSum (Applications.P6.Scaling.terms (Applications.P6.Scaling.coefficients x)) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.terms"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.terms",
+      "module": "Applications.P6Synthesis",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "(ℤ → ℂ) → ℤ → ↥Applications.P6.Scaling.Fields",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.testGraph",
+      "module": "Applications.P6CompletedGradient",
+      "kind": "definition",
+      "start": 93,
+      "end": 97,
+      "signature": "ℝ → (ℝ → ℝ) → Set (↥Applications.P6.Scaling.Fields × ↥Applications.P6.Scaling.Fields)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.scaled",
+        "Applications.P6.Torus",
+        "Applications.P6.gradient"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.value",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "(ℝ → ℝ) → ℝ → ↥Applications.P6.Scaling.Fields → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.coefficients",
+        "Applications.P6.Scaling.multiplied"
+      ]
+    },
+    {
+      "name": "Applications.P6.Scaling.weight",
+      "module": "Applications.P6FractionalSpace",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℝ → ↥Applications.P6.Scaling.Fields → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.P6.Scaling.Fields",
+        "Applications.P6.Scaling.coefficients"
       ]
     },
     {
@@ -137773,6 +141180,138 @@
       "requires": []
     },
     {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.add_first",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 62,
+      "end": 69,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [MeasureTheory.SFinite μ],\n  NonlocalKernel.KernelPerturbation.Rows μ k A G →\n    ∀ (u v w : ↥(MeasureTheory.Lp ℝ 2 μ)),\n      NonlocalKernel.KernelPerturbation.pairIntegral k (u + v) w =\n        NonlocalKernel.KernelPerturbation.pairIntegral k u w +\n          NonlocalKernel.KernelPerturbation.pairIntegral k v w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.crossEntry_integrable",
+        "NonlocalKernel.KernelPerturbation.bothEnds",
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.bilin",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "definition",
+      "start": 81,
+      "end": 84,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    {μ : MeasureTheory.Measure X} →\n      {k : X → X → ℝ} →\n        {A G : ℝ} →\n          [MeasureTheory.SFinite μ] →\n            NonlocalKernel.KernelPerturbation.Rows μ k A G →\n              ↥(MeasureTheory.Lp ℝ 2 μ) →ₗ[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ) →ₗ[ℝ] ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.add_first",
+        "NonlocalKernel.KernelPerturbation.pairIntegral",
+        "NonlocalKernel.KernelPerturbation.pairSymm",
+        "NonlocalKernel.KernelPerturbation.scalar_first"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.bilin_apply",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 86,
+      "end": 87,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [inst_1 : MeasureTheory.SFinite μ]\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G) (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  (r.bilin u) v = NonlocalKernel.KernelPerturbation.pairIntegral k u v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.bilin_bound",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 98,
+      "end": 122,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [inst_1 : MeasureTheory.SFinite μ]\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G) (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  ‖(r.bilin u) v‖ ≤ 2 * (A + G) * ‖u‖ * ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin",
+        "NonlocalKernel.KernelPerturbation.Rows.diagonal",
+        "NonlocalKernel.KernelPerturbation.pairSymm"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.continuousForm",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "definition",
+      "start": 124,
+      "end": 125,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    {μ : MeasureTheory.Measure X} →\n      {k : X → X → ℝ} →\n        {A G : ℝ} →\n          [MeasureTheory.SFinite μ] →\n            NonlocalKernel.KernelPerturbation.Rows μ k A G →\n              ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin_bound"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.continuousForm_apply",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 127,
+      "end": 128,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [inst_1 : MeasureTheory.SFinite μ]\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G) (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  (r.continuousForm u) v = NonlocalKernel.KernelPerturbation.pairIntegral k u v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.continuousForm",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.continuousForm_self",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 130,
+      "end": 131,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [inst_1 : MeasureTheory.SFinite μ]\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G) (u : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  (r.continuousForm u) u = NonlocalKernel.KernelPerturbation.energy μ k ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.continuousForm",
+        "NonlocalKernel.KernelPerturbation.energy",
+        "NonlocalKernel.KernelPerturbation.selfEntry"
+      ]
+    },
+    {
       "name": "NonlocalKernel.KernelPerturbation.Rows.cross",
       "module": "NonlocalKernel.KernelPerturbation",
       "kind": "theorem",
@@ -137787,6 +141326,48 @@
       "requires": [
         "NonlocalKernel.KernelPerturbation.Rows",
         "NonlocalKernel.KernelPerturbation.Rows.weighted"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.crossEntry_integrable",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 53,
+      "end": 60,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [MeasureTheory.SFinite μ],\n  NonlocalKernel.KernelPerturbation.Rows μ k A G →\n    ∀ (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n      MeasureTheory.Integrable (NonlocalKernel.KernelPerturbation.crossEntry k u v)\n        (μ.prod μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.energy_estimate",
+        "NonlocalKernel.KernelPerturbation.bothEnds",
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.energy"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.Rows.diagonal",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 89,
+      "end": 96,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {k : X → X → ℝ}\n  {A G : ℝ} [inst_1 : MeasureTheory.SFinite μ]\n  (r : NonlocalKernel.KernelPerturbation.Rows μ k A G) (u : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  |(r.bilin u) u| ≤ 2 * (A + G) * ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.Rows",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin",
+        "NonlocalKernel.KernelPerturbation.Rows.bilin_apply",
+        "NonlocalKernel.KernelPerturbation.Rows.energy_estimate",
+        "NonlocalKernel.KernelPerturbation.energy",
+        "NonlocalKernel.KernelPerturbation.pairIntegral",
+        "NonlocalKernel.KernelPerturbation.selfEntry"
       ]
     },
     {
@@ -137825,6 +141406,34 @@
       ]
     },
     {
+      "name": "NonlocalKernel.KernelPerturbation.bothEnds",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 47,
+      "end": 49,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {P : X → Prop},\n  (∀ᵐ (x : X) ∂μ, P x) → ∀ᵐ (p : X × X) ∂μ.prod μ, P p.1 ∧ P p.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.crossEntry",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    {μ : MeasureTheory.Measure X} →\n      (X → X → ℝ) → ↥(MeasureTheory.Lp ℝ 2 μ) → ↥(MeasureTheory.Lp ℝ 2 μ) → X × X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonlocalKernel.KernelPerturbation.energy",
       "module": "NonlocalKernel.KernelPerturbation",
       "kind": "definition",
@@ -137837,6 +141446,75 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.pairIntegral",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    {μ : MeasureTheory.Measure X} →\n      (X → X → ℝ) → ↥(MeasureTheory.Lp ℝ 2 μ) → ↥(MeasureTheory.Lp ℝ 2 μ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.crossEntry"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.pairSymm",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 38,
+      "end": 45,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} (k : X → X → ℝ)\n  (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  NonlocalKernel.KernelPerturbation.pairIntegral k u v =\n    NonlocalKernel.KernelPerturbation.pairIntegral k v u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.scalar_first",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 72,
+      "end": 79,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} (k : X → X → ℝ)\n  (a : ℝ) (u v : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  NonlocalKernel.KernelPerturbation.pairIntegral k (a • u) v =\n    a • NonlocalKernel.KernelPerturbation.pairIntegral k u v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.bothEnds",
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
+    },
+    {
+      "name": "NonlocalKernel.KernelPerturbation.selfEntry",
+      "module": "NonlocalKernel.SignedRows",
+      "kind": "theorem",
+      "start": 34,
+      "end": 36,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} (k : X → X → ℝ)\n  (u : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  NonlocalKernel.KernelPerturbation.pairIntegral k u u =\n    NonlocalKernel.KernelPerturbation.energy μ k ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.KernelPerturbation.crossEntry",
+        "NonlocalKernel.KernelPerturbation.energy",
+        "NonlocalKernel.KernelPerturbation.pairIntegral"
+      ]
     },
     {
       "name": "NonlocalKernel.L1Formula.bound",
@@ -159852,15 +163530,15 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1679,
-    "usedKernelTheorems": 1582,
-    "applicationTheorems": 3871,
-    "mappedTheorems": 816,
+    "kernelTheorems": 1690,
+    "usedKernelTheorems": 1592,
+    "applicationTheorems": 3982,
+    "mappedTheorems": 830,
     "targets": 625,
     "papers": 97
   },
   "files": {
-    "Applications.lean": "35669115626b987abdf5f1ad8af43450b2c7c62cf1008b97c300546dc5444d45",
+    "Applications.lean": "23f2320c3e8f68c2f90876258aa61b34853774dff295aba6e28a6d452f1c592a",
     "Applications/A7.lean": "e8bb7adb2f0165a730035ce2ac6d88c239331e1b5f8b5ff5c91e61954ae086ff",
     "Applications/A7Domain.lean": "42033f8dcee83702b6fefa966b067957d3d31f3979422d94eeff0c24ed857fda",
     "Applications/A7Limits.lean": "1d1d8e7a26a858176a8ac3a0c8845ce17fd367d6b129a356a78e2d038da6c718",
@@ -159922,12 +163600,15 @@
     "Applications/C10Translation.lean": "5fc8175914666b53a56147e20a81e250cb5a66e00be70d2047406676623c32cd",
     "Applications/C10WeakGraph.lean": "b5267f172e26f35fb89b04f3405e71197f3f0716abbb5aefb0f6b1d8de42ce11",
     "Applications/C13.lean": "9f534fedb7750adaf7822e40b0c482ce97e70f5731276be7402b116ecb90a1f3",
+    "Applications/C13CriticalSource.lean": "5f62d405d6941e0b6e00765a5f14373afd0c216a3418324bed12bd2d15961947",
     "Applications/C13PiolaGradient.lean": "5ebaaff9d4fb888a23b6af1ba6e6446df7f05974251659046f0b3dce590dc605",
     "Applications/C13PiolaHeat.lean": "67c3945e99d6d1d7fda2cef033c81932643d2e01fdcf2421c1dcb3a2150721c4",
     "Applications/C13PiolaMinor.lean": "d0279f15da8df5d894fb28d41a6ae1641c23d5dc10708ac070f0d559e3ac07a4",
     "Applications/C13Principal.lean": "7e2b0ba3932ef8b01df6667421800186e0765f3699ed794e615303a66f27b173",
     "Applications/C13RoundTwo.lean": "8d38cb99990d8f66cb70d19034399bdcfbdf11f83e0c728a1d0cc6a4247f700b",
-    "Applications/C13RoundTwoBounds.lean": "c4b55572b2800ceb63459aa330cb898f966218a2b3453e71e6da3280bdde2fc8",
+    "Applications/C13RoundTwoBounds.lean": "1bd0f7c273e64947316321c0f9ba2c7970de4c0b5b40a15934e4b24651bdfa62",
+    "Applications/C13Variation.lean": "c8fd4e6dce1944362db689ad07322e1612bebf995981a1fe5dd872f415d3d667",
+    "Applications/C13VariationTests.lean": "61bf51e3340e14da1a26300dd098f6d129e34fdebccc64ab272e2ceb8bc66af7",
     "Applications/C2.lean": "a66dd2ba3be4e5b69a35d853a0ba37ba3780c010eca8bfb53b70a4bd2c1996e6",
     "Applications/C2Boundary.lean": "1d010b9e6ee19ad6d8f4fed800636bc482b6d74dbeb4fd367c55bdf24f1191a5",
     "Applications/C2Commute.lean": "c7d771a9815bf7ff7490fef02b0e70243e934771fcb6b111fe56aa9159e723cd",
@@ -159962,6 +163643,12 @@
     "Applications/C7RoundTwo.lean": "cd2abfe23afcf722cc379682f82298f173a66073dccda8188a0b277bd23ab709",
     "Applications/C9.lean": "0670f4c41834dbca08a066133e6e0a8ec45333f2e4b0e49a6439bb3c8318d38f",
     "Applications/C9Composition.lean": "878ac08dbc1b420177c5c317194387a85b2632affc463603a6828a76e5fa249a",
+    "Applications/C9CriticalLocal.lean": "e3621d21d3d43a990be5a6a35e3fd73c535af8d5754824a6c677380a2a30b5b8",
+    "Applications/C9CriticalPointwise.lean": "124afe7149a9626cf8681abf71c0850b995f14acc0d826a837afffb1a103af62",
+    "Applications/C9CriticalSource.lean": "9100511a991e814fa0d954bb4413585a1d1d1dcfdda08b8642166cad8fe49c0a",
+    "Applications/C9CriticalSplit.lean": "1e6c8e1263a5bba4d7a83c92d5f76ef2ccb81829531517bbc4aff8e38b22cf57",
+    "Applications/C9CriticalTail.lean": "123c4b84fa7040d871a46689a261b94eadf997b00d0ebb438e78b93d14abb1e6",
+    "Applications/C9CriticalWeight.lean": "5bc22a90254bbc586ce48cc1005ea1869f4d90151d5d0f31f11b2a698e7ab0ac",
     "Applications/C9FourierDerivative.lean": "d93246aec0c04c4568f2b38fc60c58675040a3f0e28dbe5bf310cddf15bdf0f9",
     "Applications/C9Laplacian.lean": "57c6a34af5691ef6750905574fe155063c99ded9fc82511dba7877b60d8b258c",
     "Applications/C9Potential.lean": "b6318a93bc82119c9acf3eaa3b9aeb78f3fa4f62d9cedeff65b61447a641a214",
@@ -159970,7 +163657,7 @@
     "Applications/C9RieszKernel.lean": "f28ddfc84613a935e213c2e38728fd4268f87fc08fdc9647b055a475531ee2d6",
     "Applications/C9RoundTwo.lean": "1e4330059148d1ec4938760f90dce66824a7b3ce3cfdebb95c0f6e8f795f4176",
     "Applications/C9RoundTwoEnergy.lean": "6748c32e07d56e986532be2ea7c1fb6cd0e401a9c42bd1a3f5a99b80035cb9d4",
-    "Applications/C9RoundTwoEstimates.lean": "c95dc0e1f29aa81dcea2f00984c9aefc3655a41e00851ea282107dccee0cbe3d",
+    "Applications/C9RoundTwoEstimates.lean": "94c5970919b11906dfbdd9f3922f566d11bd90efc1f4e7fce96d5da957b67754",
     "Applications/C9SchwartzJumps.lean": "a6bce5526e92239522b7e49024296241fd5c122e74cbdf4fb754c8f6c6b33e61",
     "Applications/C9SchwartzSymbol.lean": "7a10645022dba38aca56351d49e3578a888b1e51e90007b7ac1c4dd09559aa69",
     "Applications/E1.lean": "206808dbbe2f3801f56c0b3a43558d646639e63279169f2900fd5f088982621d",
@@ -160091,6 +163778,7 @@
     "Applications/H8CompleteTime.lean": "b3bb6fca42075990713a9e14e2a302278751b992ef7a0065ac56af55d8b72909",
     "Applications/H8CompleteUniform.lean": "3b95600609051dd15030dc5868c70d998a939a7596559b324d7985e8db811965",
     "Applications/H8Series.lean": "35314a8313948efdc85052ecc48670a5b0baa884c9a504077037e2c71d206bd9",
+    "Applications/H8TimeSeries.lean": "ac9e7ba4d34986904d584b2727981eaee3b057b5f0b188a293783fc26e9ac61e",
     "Applications/H8Uniform.lean": "b69df67c15757c5849b8b9312534489aaec0a1250e3b121b16ffdba9b66b4aeb",
     "Applications/H9.lean": "d3b64ce2de88960a396d650b3769e183b01f8f2d40f993217f93956ca5c59660",
     "Applications/H9Generating.lean": "d9788427b4f7b6aeb1d294cc4d9ec1784903d50b05c85a8683a2377c1412de13",
@@ -160114,12 +163802,16 @@
     "Applications/I7Semidiscrete.lean": "289279565783c9ff32133e53be7cf8141e41bf1eca1ecc16c1e0659866bc324d",
     "Applications/I8.lean": "3c00968a4bfd6c810ab10ddf14d13c20169603862cfc7fc51246858d41252f84",
     "Applications/I8Penalty.lean": "26c3b05b1a4843082c48be9f8cf34c191a58dcdb1d7eb231c4dced4ffbf0f897",
-    "Applications/L1.lean": "869803e6b4920f2b0ab93770477f2dc2eee494d522a3d8069dd8b1806276ccd3",
+    "Applications/L1.lean": "0d51960ab9069a9a282320d133336b050a0fc132abffedf0bce7f2f57a4d9d86",
     "Applications/L12.lean": "34399e1f88d1001de65b401eacb45b2a82a9a49515a1b7b31b7943b37da82472",
     "Applications/L12Rate.lean": "a1285e65274052c9887bf885cec271257406cc7d41b1e8fc009326e0760bb9ae",
+    "Applications/L12Reference.lean": "6a7c94c36956d6f90d13b688dee1b2d56769b8ecd0025142c98a434d1ffb45fc",
     "Applications/L1Budget.lean": "1e9856c44013fbf977e6308d14fa4c54dd558d4c4199f0eb83b6eb73d0ae4042",
     "Applications/L1Fit.lean": "13b9c816d286f2d2dc2b0ae298408115cb919177a7d26f7beb5e7841dedd9b6b",
     "Applications/L1Frequency.lean": "68bb3bee0b5991910a40cdebe3129892169949f89692f2c99a7a93608a4694b5",
+    "Applications/L1Inverse.lean": "d1506508f5526d5ad9eb33451d2f4dd9d4aa1cf8d48763d2feb9e193711a4c4d",
+    "Applications/L1RadialRows.lean": "131593c60294c8a2ceee389f7f8327ebdc22564a5898977a28fd158b619b5def",
+    "Applications/L1SignedSpace.lean": "d9e9e2589813a4c678bd0804c4e4f3e5e583b40a90ed84cc83c3de06222e0e2b",
     "Applications/L1Tables.lean": "89ca4b3720bdd019e931b2cae1b1c91c87eb7129a5bea250dbf9084ad5e7263a",
     "Applications/M1.lean": "eff52a7a6113d2ea1106065980583cafabf3c3526396a34bb5127140ef2c143c",
     "Applications/M10.lean": "5797ebdb9f53bf6208ea10269c1267b5b8bd1101cb15fdb7c302dd060c36baae",
@@ -160160,6 +163852,7 @@
     "Applications/N12Symbol.lean": "1407f19f396e28261fe5732b3df6b0b881da247541cdb22a28698b4d4cc59ed8",
     "Applications/N12Weights.lean": "51b1270a49f6cb47b27cdc510ca2d6ae83a99c082d6ebe8336cda4c7ef184e9c",
     "Applications/N14.lean": "9862ba208732375a6e141d8967a2200f3b30cfc1a568577654f609ceac931509",
+    "Applications/N14Cosine.lean": "0b089ac66d36825ca10d286824fc2359b89652ee28450eacf49e9035353a7ccf",
     "Applications/N15.lean": "5b72b6fc5498d9bd1b6b9cd96c3414b79d5687bf56b2f624f9774466a91eded2",
     "Applications/N15Boundary.lean": "622f9142711802dc8838d87a5e664f1bfb4879e3c0089df415ed54b230ce1391",
     "Applications/N15EnergyError.lean": "ea3cb4250b163d1318971d1842dc3c69dd9d74a3965f7a8f533a0e2e487f1adb",
@@ -160410,9 +164103,19 @@
     "Applications/P5Compact.lean": "07046fb9f22a44cfaa9a52679c40248520eeb3353bc2e2ed151c16b505088b8d",
     "Applications/P5Gap.lean": "c889dba0a8c65af4d170bc884b90c5c6c09f6547908d3539587610b048a81038",
     "Applications/P6.lean": "da113ae8ae0145bfca4f5cc0a40cf9c3570ad15745241b9514ea2e8f77722919",
+    "Applications/P6Coercivity.lean": "44873b3b186808178a72033763e51348cb59d2e97f114e7ea7656a5d887eeb16",
+    "Applications/P6CompletedGradient.lean": "93eec59d3ea1ad5d03578af66491f1fd9effec08d5ade20a46272707616bf9ac",
     "Applications/P6Fractional.lean": "a1b910314e29d27b5f9d464ab029d4bf62198a3dbf01b4f62a108380d1a9904e",
+    "Applications/P6FractionalSpace.lean": "dcdfc5f4341f6bd8f17a59302ecb6bac3402338e85cfaf8b51a158240967bd7e",
+    "Applications/P6FullGradient.lean": "689f6f093974dd825b52c0f36eb70c95ec835efa087f56935206a18ccb04c647",
+    "Applications/P6MonotoneTail.lean": "c18f5d35bdd3a8f0e1f79b519f995ebef86ecc12cbea2e92a5d7265a789595b4",
+    "Applications/P6PowerBound.lean": "191e444ba1a16cad85dbe725a7cd90c01b5ba1ba0e5574bc9a3536220d47ce2c",
+    "Applications/P6PowerUpper.lean": "07cd4196077d8c17af46d687d74ea4f3853cb8ab3286c359009c3a40496eaeab",
     "Applications/P6Resonance.lean": "d4cc38d943f57a3d3adfe35c5e979d8782172daf8b2c55e8b504bc7c5cd1d38e",
+    "Applications/P6Scaling.lean": "de2a65c8ba6a48ba8eb72943e90ebc5c6abbd12e4fdc84cc54792c6b49493436",
     "Applications/P6Sine.lean": "cfc1ebe40e65d6263dfc656019b7516978dc1b240575bc68a07301e48d4e5794",
+    "Applications/P6SmoothLoss.lean": "8c4c627045256cfff02b8291210ef801bded3e7c622ec2b92847e2aaf9618a91",
+    "Applications/P6Synthesis.lean": "faca8779917fa98137591037a6ff98e624233263668e5eef8afcd24f2ad264e6",
     "Applications/P7.lean": "3d92adaac447c2ffba869576080d12d502f260e2f3f0d69d62cad4ba5d5df3a3",
     "Applications/P7Energy.lean": "5067f5dda7ad79acbd4afdb66e15bd99fc3070c8864bf21c715f47d59f295c37",
     "Applications/P7Mask.lean": "8c3cddd902f7e0c465df673794495253bc68031d987ad7f89c9a977cd7d0ad7b",
@@ -160626,7 +164329,7 @@
     "Applications/T2Limits.lean": "9e1b23c720d5db5b4b4472fffa51001b300b307469ae53fb65d9de1ac29d9cbf",
     "Applications/T2Quadrature.lean": "52a0b96b2929ef9faa4f0fb471abd1f3f1e2bed90a6a1fa553849024dd7b3eda",
     "Applications/T2Suprema.lean": "fda327d552ff3ede3240cb9431562907cd9971062ce30c87fac918e1a43a4111",
-    "NonlocalKernel.lean": "b4ffa879a119c0df33ce12ff53c0b91fe29a031cd09127876757eb512f2338f3",
+    "NonlocalKernel.lean": "cbb2800c098e5611a749efad1d91a91d22be1a7cb64d0290d522cac416c00da9",
     "NonlocalKernel/ACGrowth.lean": "e368ba7a47a2eb1c51662f63a2f592c8907620b0fbff3034ec8c5456fa0fa2f8",
     "NonlocalKernel/Angular.lean": "b78aa98c54b4b2a0b5215474fc17e5b65aeb5c73d2954c7f00a147888e949d20",
     "NonlocalKernel/AngularTransform.lean": "55f42498a8a600cff01d3ae5f781fd14c560c3601c03a9c6a653d353ea7adcab",
@@ -160829,6 +164532,7 @@
     "NonlocalKernel/ShellFlux.lean": "b51c2a86d0df2713028a572590e1aff4adfe70f05e21930a1363ccde2c4c78b2",
     "NonlocalKernel/SignTest.lean": "afcb49406ecbf10d1360348876ba413d79c16135b6f1460d74a6c6d08ed3ebb3",
     "NonlocalKernel/SignedEnergy.lean": "41d7bb7d7978d4baec32cce63691f84dd1a867a39051804d458717db13fc8a37",
+    "NonlocalKernel/SignedRows.lean": "0dc37be0098b1dfe5702f040378dad6560da787ceb140aa756d97760ebba2b9a",
     "NonlocalKernel/SignedTest.lean": "897e6f640c1afbda8b166205c8db8e706618846b9ee35f8fdc5a79c143514ade",
     "NonlocalKernel/SingularQuadrature.lean": "7da29edbd2122df04f36b8e25b81e866a4fd54e1f5061fe84b3df0cc469d7194",
     "NonlocalKernel/SmoothSeries.lean": "00a2c0c06bed6c6ce44e9dc6de4dd7e17386f47af9399358d8613ddc67875e63",
@@ -160876,7 +164580,7 @@
     "NonlocalKernel/WeakTimeOrder.lean": "321cac99172c8717d60a3caa714dc1fdc9ea3e2f5062bc36a274384f71e17c5d",
     "NonlocalKernel/WeightedCalculus.lean": "67573603d1cfdbfd31664558aadbeecba418b203791e566445cd6d272251685c",
     "NonlocalKernel/Wiener.lean": "d9085a868ebdbd8217d2b4df83ee902a7470ec604323907de8f26eae853b9a9a",
-    "editions.json": "d00a97856253a68f2ba17cf21b6d456b68b5b39198ce4329c7d927fa3e0bac91",
+    "editions.json": "b6d38c53d8147adc1db0fb8ed906e1f2554d68cc1d998418a1957198e2786aca",
     "lake-manifest.json": "1829aae35d9a5fdbdd9ec5e4bc64f4569ebf8cdded7c501e33c2753afd920978",
     "lakefile.toml": "723cde1ba7240f80320359cc16e6c1333ffd02c69a11053949003036888f265a",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -160885,7 +164589,7 @@
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "4d126df81b4daa145eb048ebbc2232bcccb6a177de44b1c332894f8f13e1bd61",
     "scripts/report.mjs": "fd8a067ae63987eaa310ced05a160e3a54d646fac0c98fdfa08f4b9811ba9bbe",
-    "targets.json": "1974033795a8a08e262390855a47e91b473adc1aed031c8dd91f3e201f91b928"
+    "targets.json": "07546b485a3d0ced3e6b9591abd0c04dc59962f9d6951a27cf9cb4e7e46b7687"
   },
-  "digest": "4a032ed3e3770879a7229d168c2c62f60020042b0e4c6acee7e4e46f7e8e219a"
+  "digest": "20f97e4e1c6d4f8f70ffbf4a78d29322e0a5b9fc205ae315a56215ba80e51aeb"
 }

@@ -19,7 +19,7 @@ namespace Applications.C13
 
 variable {n : ℕ}
 
--- claim: C13-t2-2@1
+-- claim: C13-t2-2@2
 /-- Theorem 2.2, critical case. From an exponential integral estimate on
 the normalized field u/M, deduce a quantitative moment bound of every
 finite positive order q. The Trudinger input, M proportional to the

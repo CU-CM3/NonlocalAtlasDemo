@@ -21804,6 +21804,87 @@
       "reviewNotes": [
         "The statement separates the unconditional diagonal term from the additional lower bound on the normalized cross term. Compactness in a space that permits collapse to zero needs a separate normalization argument."
       ]
+    },
+    {
+      "id": "L1-result-1@2",
+      "visibility": "public",
+      "paperId": "L1",
+      "version": 2,
+      "title": "A strict norm condition for invertible signed Bernstein kernels",
+      "number": "Equations (3.4), (3.10)–(3.12)",
+      "statement": "Every continuous load \\(f\\) on \\(V\\) has a unique solution \\(u\\in V\\) with \\[\\int_{\\widehat\\Omega^2}(\\rho+h)(y-x)(u(x)-u(y))(v(x)-v(y))\\,dx\\,dy=f(v)\\quad(v\\in V).\\] Moreover, \\(\\|u\\|_2\\le \\|f\\|_{V'}/(\\kappa^{-1}-2(A+G))\\).",
+      "assumptions": [
+        "Use the finite Bernstein representation (3.11)–(3.12) on \\(\\mathbb R^d\\). The real coefficient vectors \\(C,D\\) have a common degree, \\(C_i\\ge0\\), and \\(\\delta>0\\). On the ball of radius \\(\\delta\\), set \\(2\\rho(z)=\\delta^{-d-2}\\sum_i C_i B_{i,n}(|z|/\\delta)\\) and similarly \\(2h\\) with \\(D\\). Both vanish outside.",
+        "Take a measurable body with collar \\(\\widehat\\Omega\\) of finite volume and a closed real subspace \\(V\\subset L^2(\\widehat\\Omega)\\). Assume the base inequality (3.4) on \\(V\\) with \\(\\kappa>0\\), using the full constrained \\(L^2\\) norm. This agrees with the interior norm for zero exterior data.",
+        "Let \\(A=\\|h\\|_{L^1(\\mathbb R^d)}\\). Let \\(G\\ge0\\) bound \\(\\left|\\int_{\\widehat\\Omega}h(y-x)\\,dy\\right|\\) for almost every \\(x\\) in the body with collar. Require \\(A+G<1/(2\\kappa)\\)."
+      ],
+      "locator": "Atlas specialization of the forward problem in Sections 3.1–3.3, PDF pp. 7–10.",
+      "scope": "Forward solvability under the strict budget in (3.10). The calculation does not settle equality at the budget endpoint, fit the coefficients or infer injectivity of the inverse problem.",
+      "importance": "Find the constraint on the negative part of the kernel. Separate solvability of the forward equation from uniqueness of the fitted kernel.",
+      "sourceUrl": "https://arxiv.org/pdf/2005.10076v1",
+      "sourceVersion": "arXiv:2005.10076v1, 17 May 2020",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The abstract summarizes the constraint without the constants or the underlying space. This version fixes the finite Bernstein model, the constrained base estimate and the strict inequality of (3.10). The optimization rule at equality is separate."
+      ]
+    },
+    {
+      "id": "C9-t1-10@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Critical exponential estimate with controlled source mass",
+      "statement": "The exponential is integrable and \\[\\int_\\Omega \\exp\\!\\left(\\left(\\frac{|u(x)|}{M(B+A)}\\right)^q\\right)\\,dx\\le T.\\]",
+      "assumptions": [
+        "Let \\(n\\ge 1\\), \\(0<s<1\\), \\(1<p<\\infty\\), \\(sp=n\\), \\(q=p/(p-1)\\), and let \\(\\Omega\\subset\\mathbb R^n\\) be a measurable set of finite volume.",
+        "Assume a measurable real source \\(g\\) with \\(\\int_{\\mathbb R^n}|g|^p\\le 1\\) and \\(\\int_{\\mathbb R^n}|g|\\le B<\\infty\\). For some \\(|C|\\le M\\), \\(M>0\\), the measurable field \\(u\\) satisfies \\(u(x)=C\\int_{\\mathbb R^n}|x-y|^{s-n}g(y)\\,dy\\) almost everywhere on \\(\\Omega\\).",
+        "Write \\(\\sigma=n|B_1|\\), \\(A=(2e)^{1/p}[\\sigma(1+p/n)]^{1/q}\\), and \\(T=e[|\\Omega|+\\sigma(1+1/s)]\\)."
+      ],
+      "locator": "Atlas revision of Theorem 1.10. Theorem 1.10, PDF p. 7",
+      "scope": "Atlas revision of the critical estimate. For positive volume divide by \\(|\\Omega|\\) to get a mean bound. A gradient estimate follows only if the reconstruction has \\(M\\) proportional to the gradient norm with uniform \\(B\\).",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.10",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The normalized source has an explicit mass bound to control the contribution from distances greater than one. No exponential estimate or unrestricted whole-space reconstruction is assumed to follow from the gradient norm alone."
+      ]
+    },
+    {
+      "id": "C13-t2-2@2",
+      "visibility": "public",
+      "paperId": "C13",
+      "version": 2,
+      "title": "Finite local moments at the critical exponent with a normalized source",
+      "statement": "For every finite \\(r\\ge1\\), \\(|u|^r\\) is integrable on \\(\\Omega\\), and \\[\\int_\\Omega |u(x)|^r\\,dx\\le [M(B+A)]^r(r/q)^{r/q}\\,T.\\]",
+      "assumptions": [
+        "Let \\(n\\ge 1\\), \\(0<s<1\\), \\(1<p<\\infty\\), \\(sp=n\\), \\(q=p/(p-1)\\), and let \\(\\Omega\\subset\\mathbb R^n\\) be a measurable set of finite volume.",
+        "Assume a measurable real source \\(g\\) with \\(\\int_{\\mathbb R^n}|g|^p\\le 1\\) and \\(\\int_{\\mathbb R^n}|g|\\le B<\\infty\\). For some \\(|C|\\le M\\), \\(M>0\\), the measurable field \\(u\\) satisfies \\(u(x)=C\\int_{\\mathbb R^n}|x-y|^{s-n}g(y)\\,dy\\) almost everywhere on \\(\\Omega\\).",
+        "Write \\(\\sigma=n|B_1|\\), \\(A=(2e)^{1/p}[\\sigma(1+p/n)]^{1/q}\\), and \\(T=e[|\\Omega|+\\sigma(1+1/s)]\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.2. Theorem 2.2, PDF p. 5",
+      "scope": "The critical branch only. Taking the \\(r\\)-th root gives a local norm bound. Relating \\(M\\) to the fractional gradient requires the stated reconstruction at that scale.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2020.02.006.pdf",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The Atlas version specifies the reconstruction and the source mass that enter the exponential estimate. It isolates the critical regime and does not infer the supercritical endpoint or an estimate from the homogeneous gradient alone."
+      ]
     }
   ],
   "reviews": [
@@ -40788,6 +40869,39 @@
       "locator": "Atlas revision of Theorem 3.1. Theorem 3.1, PDF pp. 4–5",
       "source": "https://par.nsf.gov/servlets/purl/10101425",
       "rationale": "The statement separates the unconditional diagonal term from the additional lower bound on the normalized cross term. Compactness in a space that permits collapse to zero needs a separate normalization argument.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-L1-result-1-v2",
+      "kind": "repairs",
+      "from": "L1-result-1@2",
+      "to": "L1-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas specialization of the forward problem in Sections 3.1–3.3, PDF pp. 7–10.",
+      "source": "https://arxiv.org/pdf/2005.10076v1",
+      "rationale": "The abstract summarizes the constraint without the constants or the underlying space. This version fixes the finite Bernstein model, the constrained base estimate and the strict inequality of (3.10). The optimization rule at equality is separate.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C9-t1-10-v2",
+      "kind": "repairs",
+      "from": "C9-t1-10@2",
+      "to": "C9-t1-10@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 1.10. Theorem 1.10, PDF p. 7",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "rationale": "The normalized source has an explicit mass bound to control the contribution from distances greater than one. No exponential estimate or unrestricted whole-space reconstruction is assumed to follow from the gradient norm alone.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-C13-t2-2-v2",
+      "kind": "repairs",
+      "from": "C13-t2-2@2",
+      "to": "C13-t2-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.2. Theorem 2.2, PDF p. 5",
+      "source": "https://www.numdam.org/item/10.1016/j.anihpc.2020.02.006.pdf",
+      "rationale": "The Atlas version specifies the reconstruction and the source mass that enter the exponential estimate. It isolates the critical regime and does not infer the supercritical endpoint or an estimate from the homogeneous gradient alone.",
       "evidenceIds": []
     }
   ],

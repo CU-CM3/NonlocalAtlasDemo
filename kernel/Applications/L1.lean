@@ -61,7 +61,7 @@ theorem coerciveEstimate [SFinite μ] (h : Model μ k J B P c κ)
 
 variable [CompleteSpace E]
 
--- claim: L1-result-1@1
+-- claim: L1-result-1@2
 /-- A sufficient strict-budget version of the forward solvability assertion.
 Assume a continuous base form on a complete constrained real Hilbert space,
 coercivity with c > 0, the L² bound (3.4), and a continuous correction form

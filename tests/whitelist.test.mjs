@@ -88,6 +88,9 @@ test( 'The release omits withheld versions, stale references, old links and down
         'C9-t3-3@1',
         'N19-t2-9@1',
         'L12-t3-1@1',
+        'L1-result-1@1',
+        'C9-t1-10@1',
+        'C13-t2-2@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -107,7 +110,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1|L1-result-1@1|C9-t1-10@1|C13-t2-2@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -279,6 +282,20 @@ test( 'A documented repair keeps its index entry without restoring the supersede
     const missing = structuredClone( raw );
     missing.edges = missing.edges.filter( ( e ) => e.kind !== 'repairs' || e.from !== 'L12-t3-1@2' );
     assert( !publicData( missing ).papers.some( ( p ) => p.id === 'L12' ) );
+} );
+
+test( 'Critical and signed-kernel revisions state the quantitative restrictions', () => {
+    const c9 = site.claims.find( ( c ) => c.id === 'C9-t1-10@2' );
+    const c13 = site.claims.find( ( c ) => c.id === 'C13-t2-2@2' );
+    const signed = site.claims.find( ( c ) => c.id === 'L1-result-1@2' );
+    for ( const claim of [ c9, c13, signed ] ) {
+        assert.equal( claim.extractionStatus, 'repaired_statement' );
+        assert.equal( claim.verdict, 'unreviewed' );
+    }
+    assert.deepEqual( c9.assumptions, c13.assumptions );
+    assert( c9.assumptions.some( ( a ) => a.includes( 'measurable real source' ) && a.includes( '|g|' ) ) );
+    assert( c13.scope.includes( 'critical branch only' ) );
+    assert( signed.assumptions.some( ( a ) => a.includes( 'A+G<' ) ) );
 } );
 
 test( 'Revised exterior data, stability bounds and local inequalities retain their restrictions', () => {

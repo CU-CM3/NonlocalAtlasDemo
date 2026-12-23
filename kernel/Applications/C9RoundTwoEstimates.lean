@@ -122,7 +122,7 @@ theorem potentialOscillation {s C M r r' : ℝ} (hr : r.HolderConjugate r')
 def critical (r M : ℝ) (u : Space n → ℝ) (x : Space n) : ℝ :=
   Real.exp ((|u x| / M) ^ r)
 
--- claim: C9-t1-10@1
+-- claim: C9-t1-10@2
 /-- Theorem 1.10, exponential transfer for a nonzero reconstructed source.
 Using the component transform estimates, enlarge the denominator from the
 source norm to the gradient norm and transfer the mean bound. The critical

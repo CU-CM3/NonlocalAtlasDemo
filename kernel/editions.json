@@ -238,7 +238,7 @@
     "sha256": "d580062f39cd9160ec388588c727cb84b8f162e89ef94193dffdec0003d9b85b",
     "atlasSha256": "d580062f39cd9160ec388588c727cb84b8f162e89ef94193dffdec0003d9b85b",
     "steps": [
-      "C13-t2-2@1",
+      "C13-t2-2@2",
       "C13-t2-3@1",
       "C13-t3-6@1",
       "C13-t4-2@1",
@@ -254,6 +254,14 @@
         "source": "d580062f39cd9160ec388588c727cb84b8f162e89ef94193dffdec0003d9b85b",
         "proof": "136f6b2ff5e4e4994c278abb6f59ce4a6444fc6c14b4adae52cb42a6adbb66dd",
         "target": "6257e3715cb6783a55745fae0c2f67951347a38aec2e091cf7901fc98cf24ece"
+      },
+      "C13-t4-2@1": {
+        "name": "Applications.C13.Piola.fractionalPiola",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Theorem 4.2 with the minor and embedding of Definition 4.1. For every positive size and all increasing row and column selections, the fractional divergence of each embedded cofactor row vanishes pointwise. This includes absolute convergence of the tails and the centered principal value.",
+        "source": "d580062f39cd9160ec388588c727cb84b8f162e89ef94193dffdec0003d9b85b",
+        "proof": "c8d5f469946ae7bad145cb31adfe14064bd37d3f7682236a20f4e5e60256be06",
+        "target": "0250337e4944d89c9fb4ee59ef296d5ffd1063f6767cc563a876d8520a17b120"
       }
     }
   },
@@ -488,7 +496,7 @@
     "sha256": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
     "atlasSha256": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
     "steps": [
-      "C9-t1-10@1",
+      "C9-t1-10@2",
       "C9-t1-11@1",
       "C9-t1-12@1",
       "C9-t1-13@1",
@@ -519,6 +527,22 @@
         "source": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
         "proof": "d37beca3021a626834489e02bc2e7a0bc5fdee929b6daa987627191132149cb3",
         "target": "a2df65bb048c98b2967d784423a9ba9e8fa10d2f19f04bca69df65dce2b5a980"
+      },
+      "C9-t1-3@1": {
+        "name": "Applications.C9.iteratedDerivative",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Theorem 1.3. On real smooth compactly supported functions in every positive dimension, both weak derivatives use the normalized Riesz kernel. The second potential exists almost everywhere, and the negative sum agrees on every smooth compact test with the inverse Fourier formula for the fractional Laplacian.",
+        "source": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
+        "proof": "4ed9b322bb2b82c40bba26b9c964d3f347a8f4781c70dfe87f5b16fe9b5c4350",
+        "target": "9e0927d2e26786199a9f371ae3b4177c904d6c791971c9658e456d1c0090f20e"
+      },
+      "C9-t1-12@1": {
+        "name": "Applications.C9.reconstruction",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Theorem 1.12. The Riesz multiplier acts on the fractional derivative of the actual real smooth compactly supported input. The potential of the contracted field is absolutely convergent at every point and recovers the input. The identity is independent of p.",
+        "source": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
+        "proof": "0280ab1495f41925782925148ac9926f0c752f2b06b4a56079721aa68d96e745",
+        "target": "6cd768afeaa0a826e0a79179a1f08b79704d68a4e6dd277dd2d5d8ed69d3c8fc"
       }
     }
   },
@@ -691,7 +715,16 @@
       "F10-t3-9@2",
       "F10-t6-1@1"
     ],
-    "full": {}
+    "full": {
+      "F10-t6-1@1": {
+        "name": "Applications.F10.impossible",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Theorem 6.1, (6.1), pp. 409–411. Use the normalized flux ratio from (3.8). At a Lipschitz boundary point the proof constructs exterior points with a diverging denominator and controls the far contribution. Continuity and zero exterior values exclude even absolute normalized flux one everywhere outside the closure.",
+        "source": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
+        "proof": "58fcbc44393c8175ce81e91dad919c4b887dfc54d672c4b4891723b967936fc8",
+        "target": "51cc5a361e191b9c36d82d2b79e81a2be00b803baf96efc58a1fa596f25c3fa0"
+      }
+    }
   },
   "F2": {
     "year": 2007,
@@ -1096,6 +1129,7 @@
     "sha256": "37556cc550b5459ba2fc6e5bb86dd8c8203c56a5160610e1ccd4faec482cb54f",
     "atlasSha256": null,
     "steps": [
+      "L1-result-1@2",
       "L1-result-2@1",
       "L1-result-3@1"
     ]
@@ -1124,7 +1158,33 @@
       "M1-result-4@1",
       "M1-result-5@1",
       "M1-result-6@1"
-    ]
+    ],
+    "full": {
+      "M1-result-1@1": {
+        "name": "Applications.M1.Periodic.Grid.firstOrderDecay",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Theorem 4.2, the energy-decrease conclusion under (4.5). The nonlinear update, cell area and ε² term in (4.3) enter the argument on the actual grid. This verifies decay of SSI1 and makes no claim about the full remainder formula or SSI2 energy.",
+        "source": "409d56d78f93b1d157da74731e57d1c5faf64ff0cd78102551e832b99f2789b5",
+        "proof": "b4a61e3503f00fb0e2086348039f73668b3ba98ca30d893ca8591930948bf1ec",
+        "target": "03d12ea2f7660807edc1d20b91254d2c83671892b852c2481caa64f26ade8223"
+      },
+      "M1-result-2@1": {
+        "name": "Applications.M1.Periodic.Grid.spectrum",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Lemma 3.3. The proof constructs the two-dimensional transform and convolution on the periodic grid, computes every eigenvalue, and shows self-adjointness, nonnegativity and commutation with the Laplacian for the sampled kernel.",
+        "source": "409d56d78f93b1d157da74731e57d1c5faf64ff0cd78102551e832b99f2789b5",
+        "proof": "6574d44481b559d72e48045d37a301b36e26b986e32c9cdb2c71062f17102c0e",
+        "target": "b11d4db4f3b10e8931cc624ac54a524af3016b03757cd5370da79a0ef328ee63"
+      },
+      "M1-result-3@1": {
+        "name": "Applications.M1.Periodic.Grid.bothSchemes",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Propositions 4.1 and 4.3. On the physical grid with positive time step and stabilizer, SSI1 and SSI2 each determine exactly one new state and preserve the area-weighted mass. This does not require a separate energy bound.",
+        "source": "409d56d78f93b1d157da74731e57d1c5faf64ff0cd78102551e832b99f2789b5",
+        "proof": "dc9c6071f9214707e31067ed7160383395367c49f3328393f5d76c9b47046d7b",
+        "target": "68863285d12d60e4168d4dd821ad914f415f15b6fd3dc428704e995402841288"
+      }
+    }
   },
   "M10": {
     "year": 2020,
@@ -1162,7 +1222,25 @@
       "M5-t2-5@1",
       "M5-t3-1@2",
       "M5-t3-2@1"
-    ]
+    ],
+    "full": {
+      "M5-t2-2@1": {
+        "name": "Applications.M5.Rectangle.nonlocalScheme",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Equations (8)–(10) on the closed two-dimensional grid. The full tensor trapezoidal interaction and semi-implicit cubic reaction have a unique history, bounded uniformly by the initial maximum times exp(T(2C₁+1)), with C₁ controlled by the area and maximum absolute kernel value.",
+        "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
+        "proof": "2cbf5a4751651bf18f6c7932e4e3314c0700101d7af6e29dcebdec8a8034b5a6",
+        "target": "1039844336db54f17d5e5914135fe8fac7203d64fd3e3fef3e056c6a4ff7bf8b"
+      },
+      "M5-t3-1@2": {
+        "name": "Applications.M5.Rectangle.reflectedScheme",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 3.1. All updates including k = 0 and all four reflected boundaries enter the two-dimensional recurrence. Unique solvability holds without a time-step restriction. The bound by exp(T) times the continuous initial maximum uses rₓ + rᵧ ≤ 1/2.",
+        "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
+        "proof": "11fa8ebe19cb309758e27f58ad2a73521adb300cac5fd862982520e1fff2baf2",
+        "target": "31fa0e4d281a501ed8f78632b43ee70e6892a9917113a1a96e1148ef9b6bbe02"
+      }
+    }
   },
   "M7": {
     "year": 2021,
@@ -1230,7 +1308,17 @@
       "N15-result-5@1",
       "N15-result-6@1",
       "N15-result-7@1"
-    ]
+    ],
+    "full": {
+      "N15-result-5@1": {
+        "name": "Applications.N15.Fractional.energyError",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Lemma 5.1. Both functions are in the zero-exterior energy space for the same fractional kernel. The weak equations and conformity yield Galerkin orthogonality, integrability and nonnegativity of the load pairing, the squared identity and its square root. This covers loads given by the stated integral.",
+        "source": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
+        "proof": "193c5ab0395e79268bfd02446d0a7bb45d159304757996dcf2da40a7a1fc5a09",
+        "target": "f37202aae46744bf228a273678e6abac3fb94ea7d3d4ba977ea142b3fd89844e"
+      }
+    }
   },
   "N16": {
     "year": 2017,
@@ -1784,7 +1872,17 @@
       "P6-result-4@1",
       "P6-result-5@1",
       "P6-result-6@1"
-    ]
+    ],
+    "full": {
+      "P6-result-3@1": {
+        "name": "Applications.P6.Resonance.resonantGradient",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Section 5, pp. 8–10. For the even scaled kernel with constant ratio on the positive open half, the full increment of each resonant complex Fourier mode is integrable over the horizon. Its gradient is zero pointwise for every nonzero n with nδ integral.",
+        "source": "472f56b1c2b944c3cc86c34492718ce7869e39859f54a32a0917245b3f60a3e2",
+        "proof": "02d0f8eb2ff0f0aca33bc84337853343e80c6de067a3d3419c5fe0b069b380fe",
+        "target": "b4b103506001d5db184ae1055d7effb25b62f5da2daff138a844abce4f8ec7fe"
+      }
+    }
   },
   "P7": {
     "year": 2018,
@@ -1993,6 +2091,46 @@
         "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
         "proof": "e39a27584292320413e3b0ce2b7952e2e27bb512ba01b19ce0ad52cc0596b015",
         "target": "f17e8bcdf7c9f745388475dacc2e87796b6423f4da7a5b3b9c9c64cd7f55c5e7"
+      },
+      "S12-T4.1@2": {
+        "name": "Applications.S12.Interpolation.continuous_stability",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 4.1, pp. 12 and 16. A single inverse bound controls the full reconstructed trial norm by the interior collocation residual for all meshes below the fixed upper bound and all allowed horizons. The proof gives existence of the symmetric principal values on trial fields.",
+        "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
+        "proof": "1a07d0cd4a82bcbea8a5407db232506e5eeb1332aacd6e85cd2101c215c8f8f9",
+        "target": "f3b39b88d19012e483cfe667a8d99386631bab7302a03163b58a7a61d4cc087e"
+      },
+      "S12-T5.1@2": {
+        "name": "Applications.S12.Interpolation.finite_stability",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 5.1, pp. 21 and 25. The inverse bound is uniform for fixed horizon ratio and reflection-symmetric rules with the required moments. The theorem gives both the atomic-integral form and the physical finite sums of (28).",
+        "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
+        "proof": "95a372fc1258d5b03a3b080960e44bb2692646ed9a998e51f34bc2ca2c2a7cdb",
+        "target": "cc6a36cbb7ce09ed7e954ae330ad2133605089f233c18f143e37d6096efefaa4"
+      },
+      "S12-T4.8@2": {
+        "name": "Applications.S12.Interpolation.nonlocal_rate",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 4.8. On each fixed-horizon problem the exterior displacement is zero and the solution has uniformly bounded fourth derivatives in the open collar. The proof derives the stability constant, solves the grid equations and controls the L² error by a common multiple of the squared mesh size.",
+        "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
+        "proof": "87118671733a70585e9cc44b40aa048c0bf09da3e66220be1d7736738331ea46",
+        "target": "7acbd6127468cb92969abec22c799b1091106fbf4e24caf8006853eb16f4ec5a"
+      },
+      "S12-T4.10@2": {
+        "name": "Applications.S12.Interpolation.local_limit_rate",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 4.10. With the prescribed smooth extension on exterior sites and loads agreeing to second order, the reconstructed solution has L² error bounded by C(hmax² + δ²). No fixed ratio of grid size and horizon is required.",
+        "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
+        "proof": "3e6ecc6a6491a504931400da560fb2cdb0dfe5709fb295c1a30b464dfff3f8c7",
+        "target": "5cd9738c3b33e729a39b972be54dc6a593c8192677fc02729e0a951b50628568"
+      },
+      "S12-T5.6@2": {
+        "name": "Applications.S12.Interpolation.finite_limit_rate",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Atlas revision of Theorem 5.6. The finite rule satisfies the moment and coordinate-reflection conditions. The extension fixes exterior data, the loads agree to second order, and the error bound is uniform along the specified fixed-ratio family.",
+        "source": "57d04e8ee90118b1a0aad4cf33f4ec6480570be7a21907df8d3902988ccc5ae2",
+        "proof": "faa82d544ff5cb81e944e730637207c6b434a3efa90d25e84e44bffc37efbe91",
+        "target": "726354a8e180f6924eb2b3795fa1f18b1bd21865c8343fc6d2dfb9d8f3fbe2c6"
       }
     }
   },
@@ -2104,6 +2242,16 @@
       "T2-result-4@1",
       "T2-result-5@1",
       "T2-result-6@1"
-    ]
+    ],
+    "full": {
+      "T2-result-4@1": {
+        "name": "Applications.T2.Quadrature.Mesh.cellAverages",
+        "revision": "32cc4278611de13a5262ebeb26dca5ceef5b5549",
+        "correspondence": "Lemma 3.1 and (3.8)–(3.9). The initial state comes from the cell integrals of bounded data. With the two separate derivative suprema in the CFL condition, every iterate stays in the initial range and total variation is nonincreasing. The coordinate derivative assertion is checked for every pair of indices.",
+        "source": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
+        "proof": "ceee50d0a1589328bc0d2237cad95b754237b9613095587620f9832fa89eb93a",
+        "target": "b8d239085c8dab5a5149499bae86d588b6cad277b79c3de643dc8f8ded9933ac"
+      }
+    }
   }
 }

@@ -202,6 +202,7 @@ public import NonlocalKernel.Semigroup
 public import NonlocalKernel.ShellFlux
 public import NonlocalKernel.SignTest
 public import NonlocalKernel.SignedEnergy
+public import NonlocalKernel.SignedRows
 public import NonlocalKernel.SignedTest
 public import NonlocalKernel.SingularQuadrature
 public import NonlocalKernel.SmoothSeries
