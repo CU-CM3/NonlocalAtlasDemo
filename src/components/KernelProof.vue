@@ -286,17 +286,6 @@ defineExpose( { restore, remember, showRoot } );
                 <span v-else>Supporting declaration · no direct Atlas result link.</span>
             </p>
             <p v-if="intro" class="scope-copy">{{ intro }}</p>
-            <details class="checked-type" :key="item.name">
-                <summary>Type checked by Lean</summary>
-                <p>
-                    Lean includes variables and assumptions introduced above the excerpt. Its
-                    standard display can abbreviate proof terms.
-                </p>
-                <pre
-                    tabindex="0"
-                    :aria-label="item.name + ' type'"
-                ><code>{{ item.signature }}</code></pre>
-            </details>
             <div class="source-header">
                 <span>{{ moduleFile.filename }} · {{ item.start }}–{{ item.end }}</span>
                 <div class="switch">
@@ -329,6 +318,17 @@ defineExpose( { restore, remember, showRoot } );
                 :data-line="row.number"
                 :class="{ marked: full && item.start <= row.number && row.number <= item.end }"
                 ><span v-for="( token, index ) in row.tokens" :key="index" :class="token.type">{{ token.text }}</span></span></code></pre>
+            <details class="checked-type" :key="item.name">
+                <summary>Type checked by Lean</summary>
+                <p>
+                    Lean includes variables and assumptions introduced above the excerpt. Its
+                    standard display can abbreviate proof terms.
+                </p>
+                <pre
+                    tabindex="0"
+                    :aria-label="item.name + ' type'"
+                ><code>{{ item.signature }}</code></pre>
+            </details>
             <details v-if="item.requires.length" class="local-deps">
                 <summary>Local dependencies · {{ item.requires.length }}</summary>
                 <p>Open a declaration used in the Lean type or proof.</p>

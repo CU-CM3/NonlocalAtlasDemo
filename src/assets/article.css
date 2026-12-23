@@ -482,9 +482,95 @@
 [data-status='expert'] {
     --cell: #c4a0f4;
 }
-[data-status='lean'],
+[data-status='lean'] {
+    --cell: #144d90;
+}
 [data-status='reproducible'] {
-    --cell: #75b5ff;
+    --cell: #205c9c;
+}
+
+/* The tile is the original assessment. The narrow strip is a separate check. */
+[data-check='step'] {
+    --badge: #bfe6ff;
+    --badge-ink: #063d70;
+    --stroke: #16659c;
+}
+[data-check='full'] {
+    --badge: #144d90;
+    --badge-ink: white;
+    --stroke: #123962;
+}
+[data-check='model'],
+[data-check='experiment'] {
+    --badge: #edf0f5;
+    --badge-ink: #364963;
+    --stroke: #596d8a;
+}
+[data-check='counterexample'] {
+    --badge: #ffe1c4;
+    --badge-ink: #743606;
+    --stroke: #aa5618;
+}
+[data-check='some'] {
+    --badge: #bedfff;
+    --badge-ink: #133e68;
+    --stroke: #356895;
+}
+[data-check='run'] {
+    --badge: #205c9c;
+    --badge-ink: white;
+    --stroke: #143966;
+}
+.result-cell {
+    position: relative;
+}
+.tile-marks {
+    position: absolute;
+    inset: auto 5px 2px;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+}
+.tile-marks i,
+.check-key i[data-check] {
+    display: inline-block;
+    height: 6px;
+    border-radius: 2px;
+    border: 1px solid var(--stroke);
+    background: var(--badge);
+    box-shadow: 0 0 0 1px #fffc;
+}
+.tile-marks i {
+    height: 4px;
+    flex: 1;
+}
+.tile-marks i:is([data-check='model'], [data-check='experiment']),
+.check-key i[data-check='model'],
+.check-key i[data-check='experiment'] {
+    border-style: dashed;
+}
+.tile-marks i[data-check='experiment'],
+.check-key i[data-check='experiment'] {
+    border-radius: 50%;
+}
+.check-tag[data-check] {
+    background: var(--badge);
+    color: var(--badge-ink);
+    border: 1px solid var(--stroke);
+    padding: 2px 7px;
+    display: inline-block;
+    font:
+        600 12px/1.5 system-ui,
+        sans-serif;
+    border-radius: 4px;
+}
+.result-cell:has(.tile-marks),
+.result-tile:has(.tile-marks) {
+    padding-bottom: 4px;
+}
+.result-cell:is([data-status='lean'], [data-status='reproducible']) {
+    color: #fff;
 }
 
 .confidence-key i,
@@ -508,13 +594,32 @@
 /* Numbered contribution grids */
 
 .lean-jumps {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
     margin: 0 0 14px;
     font-size: 14px;
     color: var(--muted);
+}
+.result-matrix {
+    scroll-margin-top: 80px;
+}
+.verification-help {
+    font-size: 13px;
+    line-height: 1.55;
+}
+.run-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.lean-jumps summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.lean-jumps[open] summary {
+    margin-bottom: 8px;
+}
+.lean-jumps button {
+    margin: 2px 4px 2px 0;
 }
 
 .lean-jumps button {

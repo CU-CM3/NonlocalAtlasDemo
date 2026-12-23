@@ -2,6 +2,7 @@
 import { computed, inject, nextTick, onBeforeUnmount, ref } from 'vue';
 import { kernelHref, paperProof, proofScopes, targetProof } from '../kernel.js';
 import { safeExternalUrl } from '../reading.js';
+import { marks } from '../verification.js';
 import KernelProof from './KernelProof.vue';
 
 const { claim, section } = defineProps( {
@@ -23,8 +24,8 @@ const resumeName =
         ? savedPanel.state?.name
         : '';
 const selected = ref( [ request, resumeName ].find( ( name ) => proof.value?.names.includes( name ) ) || '' );
-const opened = ref( Boolean( selected.value ) );
-const expanded = ref( opened.value );
+// A result selection is already the reader's request to see its code.
+const expanded = ref( true );
 
 function choose( name ) {
     if ( !proof.value.names.includes( name ) ) return;
@@ -40,10 +41,11 @@ function bookmarkOpenProof() {
 defineExpose( { bookmarkOpenProof } );
 
 async function toggleProof( event ) {
-    if ( !event.currentTarget.isConnected ) return;
+    // The browser emits an initial toggle for an open details element.
+    // Never let that event change a paper URL, steal focus or erase a deep link.
+    if ( !event.currentTarget.isConnected || event.currentTarget.open === expanded.value ) return;
     expanded.value = event.currentTarget.open;
     if ( expanded.value ) {
-        opened.value = true;
         bookmarkOpenProof();
         await nextTick();
         panel.value?.restore();
@@ -54,18 +56,12 @@ async function toggleProof( event ) {
 }
 const file = computed( () => modules[ claim.paperId ] );
 const step = computed( () => file.value?.steps[ claim.id ] );
-const counterexample = computed( () => claim.id === 'N5-T2.1@1' && claim.verdict === 'refuted' );
 const memory = inject( 'leanReading' );
 const saved = memory.get( claim.id ) || { whole: false, positions: new Map() };
-const t = ref( saved.t ?? 19 );
 const whole = ref( saved.whole );
 const viewer = ref( null );
 const line = computed( () => file.value.source.slice( 0, step.value.start ).split( '\n' ).length );
 function remember() {
-    if ( counterexample.value ) {
-        saved.t = t.value;
-        memory.set( claim.id, saved );
-    }
     const pre = viewer.value;
     if ( !pre?.clientHeight ) return;
     saved.positions.set( whole.value, [ pre.scrollLeft, pre.scrollTop ] );
@@ -112,10 +108,21 @@ function download() {
         @toggle="toggleProof"
     >
         <summary>
-            Lean verification · {{ proofScopes[ proof.kind ].label }}
-            <span v-if="proof.names.length > 1">· {{ proof.names.length }} declarations</span>
+            <span class="check-tag" :data-check="proof.kind">{{ marks[ proof.kind ].label }}</span>
+            <span class="proof-count">
+                Checked code · {{ proof.names.length }}
+                {{ proof.names.length === 1 ? 'declaration' : 'declarations' }}
+            </span>
         </summary>
-        <p>{{ proofScopes[ proof.kind ].note }}</p>
+        <p class="scope-reminder">{{ proofScopes[ proof.kind ].note }}</p>
+        <KernelProof
+            ref="panel"
+            :key="claim.id"
+            :claim="claim"
+            :declaration="selected"
+            embedded
+            @choose="choose"
+        />
         <p class="cited-edition">
             {{ claim.sourceVersion }} · {{ claim.locator }}
             <a
@@ -127,75 +134,34 @@ function download() {
                 Open cited edition ↗
             </a>
         </p>
-        <KernelProof
-            v-if="opened"
-            ref="panel"
-            :key="claim.id"
-            :claim="claim"
-            :declaration="selected"
-            embedded
-            @choose="choose"
-        />
     </details>
     <p v-else-if="!kernel" class="no-lean" role="status">
         Lean index unavailable. Reload the page to check this version.
     </p>
-    <p v-else-if="kernel && !step" class="no-lean">
-        No Lean verification for this result version.
-        <a :href="kernelHref( claim.id )">View coverage</a>
-    </p>
-    <details
-        v-if="step"
-        class="lean-step"
-        :data-lean="claim.id"
-        :class="{ counterexample }"
-        @toggle="restore"
-    >
+    <div v-else-if="!step" class="no-lean" :data-unverified="claim.id">
+        <strong>Lean · Not verified</strong>
+        <p>No checked proof or draft is linked to this result version.</p>
+        <a :href="kernelHref( claim.id )">View statement and coverage ↗</a>
+    </div>
+    <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
         <summary>
-            {{ proof ? 'Earlier Lean version' : 'Lean 4' }} ·
-            {{ counterexample ? 'Counterexample to' : 'Checked lemma for' }}
-            {{ claim.number }}
+            {{ proof ? 'Earlier Lean version' : 'Lean 4' }} · Checked lemma for {{ claim.number }}
         </summary>
         <p>
-            <strong>{{ counterexample ? 'Checked counterexample' : 'Checked step' }}</strong>
+            <strong>Checked step</strong>
             · {{ step.summary }}
         </p>
         <p>
-            <strong>{{ counterexample ? 'Scope' : 'Still open' }}</strong>
+            <strong>Still open</strong>
             · {{ step.pending }}
         </p>
-        <div v-if="counterexample" class="witness">
-            <strong>Move the middle node toward the line through the other two</strong>
-            <p>
-                Keep (−¼, ¼) and (¼, ¼) fixed. Put the third point at (0, ¼ + 1/(4t)). Every t &gt;
-                1 gives a noncollinear triple. Exactness forces the middle weight to be −πt.
-            </p>
-            <label>
-                Parameter t = {{ t }}
-                <input type="range" min="2" max="163" step="1" v-model.number="t" />
-            </label>
-            <output>
-                Middle weight = −{{ t }}π · Absolute error =
-                {{ t === 3 ? '0' : Math.abs( t - 3 ) / 16 + 'π' }}
-            </output>
-            <p class="limits">
-                The illustration uses the disk integral π/4 and quadrature π(t + 1)/16. The proof
-                below works for arbitrarily large t without using the closed form of the integral.
-            </p>
-        </div>
-        <p v-else class="limits">
+        <p class="limits">
             Lean checked this lemma under its stated assumptions. The full paper theorem has not
             been verified here.
         </p>
         <div class="tools">
             <button type="button" @click="switchView">
-                {{
-                    whole
-                        ? counterexample
-                            ? 'Show main theorem'
-                            : 'Show selected lemma'
-                        : 'Show complete file'
-                }}
+                {{ whole ? 'Show selected lemma' : 'Show complete file' }}
             </button>
             <button type="button" @click="download">Download {{ claim.paperId }}.lean</button>
         </div>
@@ -237,13 +203,36 @@ function download() {
         sans-serif;
     color: #536262;
     margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid #d1d9de;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+.no-lean p {
+    margin: 4px 0;
+    font: inherit;
+}
+.proof-count {
+    margin-inline-start: 8px;
+    font-size: 13px;
+}
+.lean-step.release-step .scope-reminder {
+    margin: 8px 0;
+    font-size: 13px;
+}
+.lean-step.release-step .cited-edition {
+    font-size: 12px;
+    color: #536262;
+}
+.lean-step.release-step .cited-edition a {
+    color: #1c5781;
 }
 .no-lean a {
     color: #255e52;
 }
 .lean-step.release-step {
-    background: #f7fbfa;
-    border-color: #abc9bf;
+    background: #f6faff;
+    border-color: #b4cddd;
     padding: 13px 15px;
     text-align: left;
 }
@@ -319,30 +308,6 @@ function download() {
     color: inherit;
     background: none;
     font: inherit;
-}
-.lean-step.counterexample {
-    border-color: #d69986;
-    background: #fff8f5;
-}
-.counterexample summary,
-.counterexample button {
-    color: #893b29;
-}
-.witness {
-    margin: 14px 0;
-    padding-block: 10px;
-    border-block: 1px solid #c88c7c88;
-}
-.witness input {
-    display: block;
-    width: 100%;
-    margin: 6px 0 8px;
-    accent-color: #b45739;
-}
-.witness output {
-    display: block;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
 }
 .paper-galaxy .lean-step {
     background: #10283d;

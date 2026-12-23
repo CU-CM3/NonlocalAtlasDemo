@@ -2,7 +2,7 @@
 // All changes are isolated to in-memory copies of an existing, corrected result.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { publicData, readData } from '../scripts/model.mjs';
+import { publicData, readData, reviewData } from '../scripts/model.mjs';
 import { confidenceLabels, confidenceReason, contributions } from '../src/contributions.js';
 import { evidenceLink } from '../src/reading.js';
 import { leanModules } from './atlas.mjs';
@@ -15,7 +15,7 @@ const assessment = atlas.reviews.find(r => r.claimId === original.id && r.purpos
 const fix = atlas.corrections.find(c => c.reviewId === assessment.id && c.result === 'pass');
 
 test('N5 separates the estimate, formula, refinement limit and reported experiment', async () => {
-    const data = publicData(atlas);
+    const data = reviewData(atlas);
     const { theory, numerical } = contributions(data, 'N5');
     assert.deepEqual([...theory, ...numerical].map(r => [r.claim.id, r.status]), [
         ['N5-T2.1@1', 'refuted'], ['N5-Eq2.5@1', 'supported'],
@@ -78,7 +78,7 @@ function fixture() {
 }
 
 function row(data, id = original.id) {
-    return contributions(publicData(data), paper.id).theory.find(item => item.claim.id === id);
+    return contributions(reviewData(data), paper.id).theory.find(item => item.claim.id === id);
 }
 
 function review(result, evidenceIds = []) {

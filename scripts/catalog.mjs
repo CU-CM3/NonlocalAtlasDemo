@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { normalizeDoi } from '../src/discovery.js';
+import { withdrawnDois } from './model.mjs';
 
 const snapshot = new URL( '../src/data/catalog.json', import.meta.url );
 const text = ( value ) => typeof value === 'string' && value.trim().length > 0;
@@ -31,13 +32,14 @@ export async function readCatalog( atlas ) {
     if ( atlas.scope.catalogSource !== 'NonlocalAtlas' ) return { catalogSize: 0, papers: [] };
     const rows = bibliography( JSON.parse( await readFile( snapshot, 'utf8' ) ) );
     const mapped = new Set( atlas.papers.map( ( paper ) => normalizeDoi( paper.doi ) ) );
-    const papers = rows
+    const candidates = rows.filter( ( paper ) => !withdrawnDois.has( normalizeDoi( paper.doi ) ) );
+    const papers = candidates
         .filter( ( paper ) => !mapped.has( normalizeDoi( paper.doi ) ) )
         .map( ( paper ) => ( {
             ...paper,
             url: 'https://doi.org/' + paper.doi.split( '/' ).map( encodeURIComponent ).join( '/' ),
         } ) );
-    return { catalogSize: rows.length, papers };
+    return { catalogSize: candidates.length, papers };
 }
 
 // Only an explicit refresh needs the private NonlocalAtlas export.

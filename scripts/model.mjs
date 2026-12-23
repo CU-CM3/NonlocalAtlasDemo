@@ -798,23 +798,42 @@ function selectConnectedPapers( data ) {
         }
     }
 
+    restrictRecords( data, neighbors );
+}
+
+function restrictRecords( data, neighbors, withheld = new Set() ) {
     data.papers = data.papers.filter( ( p ) => neighbors.has( p.id ) );
     data.tasks = data.tasks.filter( ( task ) => neighbors.has( task.paperId ) );
-    data.claims = data.claims.filter( ( claim ) => neighbors.has( claim.paperId ) );
+    data.claims = data.claims.filter(
+        ( claim ) => neighbors.has( claim.paperId ) && !withheld.has( claim.id ),
+    );
     const claims = new Set( data.claims.map( ( claim ) => claim.id ) );
     data.reviews = data.reviews.filter( ( review ) => claims.has( review.claimId ) );
     const reviews = new Set( data.reviews.map( ( review ) => review.id ) );
     data.corrections = data.corrections.filter( ( fix ) => reviews.has( fix.reviewId ) );
     data.evidence = data.evidence.filter( ( item ) => claims.has( item.claimId ) );
     const endpoints = new Set( [ ...neighbors.keys(), ...claims ] );
-    data.edges = data.edges.filter( ( e ) => endpoints.has( e.from ) && endpoints.has( e.to ) );
-    data.relations = data.relations.filter( ( r ) => neighbors.has( r.from ) && neighbors.has( r.to ) );
+    const evidence = new Set( data.evidence.map( ( item ) => item.id ) );
+    data.edges = data.edges.filter(
+        ( e ) =>
+            endpoints.has( e.from ) &&
+            endpoints.has( e.to ) &&
+            e.evidenceIds.every( ( id ) => evidence.has( id ) ),
+    );
     const edges = new Set( data.edges.map( ( edge ) => edge.id ) );
+    data.relations = data.relations.filter(
+        ( r ) =>
+            neighbors.has( r.from ) &&
+            neighbors.has( r.to ) &&
+            r.edgeIds.every( ( id ) => edges.has( id ) ) &&
+            r.sources.every( ( s ) => s.claimIds.every( ( id ) => claims.has( id ) ) ),
+    );
     data.audits = data.audits.filter( ( a ) => neighbors.has( a.targetId ) || edges.has( a.targetId ) );
     data.groupNotes = data.groupNotes.filter( ( note ) => note.edgeIds.every( ( id ) => edges.has( id ) ) );
 }
 
-export function publicData( source ) {
+// Keep historical reviews reproducible even when a paper is withdrawn from the live atlas.
+export function reviewData( source ) {
     const data = validate( source );
     const result = {
         schemaVersion: data.schemaVersion,
@@ -842,9 +861,58 @@ export function publicData( source ) {
             .filter( ( row ) => row.visibility === 'public' )
             .map( ( row ) => exportRecord( collection, row ) );
     }
-    // Validate public references before selection and check the remaining evidence afterwards.
-    if ( result.scope.originalPaperIds ) selectConnectedPapers( validate( result ) );
     return validate( result );
+}
+
+// Only an independently evidenced issue-propagation edge carries a concern downstream.
+// Neither a citation nor the use of a different statement from the same paper does so.
+export function affectedResults( claims, edges, held = [] ) {
+    const blocked = new Set( claims.filter( ( c ) => c.verdict === 'refuted' ).map( ( c ) => c.id ) );
+    for ( const id of held ) blocked.add( id );
+    const downstream = new Map();
+    for ( const edge of edges ) {
+        if ( edge.kind !== 'propagates_issue' ) continue;
+        if ( !downstream.has( edge.to ) ) downstream.set( edge.to, [] );
+        downstream.get( edge.to ).push( edge.from );
+    }
+    for ( const id of blocked ) for ( const next of downstream.get( id ) || [] ) blocked.add( next );
+    return blocked;
+}
+
+// A withdrawn edition must also stay out of the local bibliography and search feed.
+export const withdrawnDois = new Set( [ '10.1016/j.cma.2018.08.016' ] );
+
+export function publicData( source ) {
+    const data = reviewData( source );
+    // A publication hold has no effect on the archived verdict or later versions.
+    const withheld = affectedResults( data.claims, data.edges, [ 'E8-t8-2@1' ] );
+    const excluded = data.papers.filter(
+        ( p ) => p.id === 'N5' || withdrawnDois.has( p.doi.toLowerCase() ),
+    );
+    const withdrawn = new Set( excluded.map( ( p ) => p.id ) );
+    const kept = new Set( data.papers.filter( ( p ) => !withdrawn.has( p.id ) ).map( ( p ) => p.id ) );
+    if ( excluded.length ) {
+        data.scope.excludedDois = [
+            ...new Set( [ ...( data.scope.excludedDois || [] ), ...excluded.map( ( p ) => p.doi ) ] ),
+        ];
+    }
+    for ( const paper of data.papers ) {
+        if ( !paper.theoremIndex ) continue;
+        const hidden = data.claims.filter( ( c ) => c.paperId === paper.id && withheld.has( c.id ) );
+        if ( !hidden.length ) continue;
+        const live = new Set(
+            data.claims
+                .filter( ( c ) => c.paperId === paper.id && !withheld.has( c.id ) )
+                .map( ( c ) => c.number ),
+        );
+        paper.theoremIndex = paper.theoremIndex.filter(
+            ( n ) => live.has( n ) || !hidden.some( ( c ) => c.number === n ),
+        );
+        if ( !paper.theoremIndex.length ) delete paper.theoremIndex;
+    }
+    restrictRecords( data, kept, withheld );
+    if ( data.scope.originalPaperIds ) selectConnectedPapers( validate( data ) );
+    return validate( data );
 }
 
 export async function readData( location = new URL( '../src/data/atlas.json', import.meta.url ) ) {

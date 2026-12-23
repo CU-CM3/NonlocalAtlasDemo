@@ -125,8 +125,9 @@ test('Wrong versions, duplicates, post-cutoff sources and insecure links fail cl
   assert.throws(() => verifyTargets(source(), {}, [id]), /Unbound/)
 })
 
-test('The counterexample, the example and partial results keep their own scope', () => {
-  assert.equal(targets['N5-T2.1@1'].kind, 'counterexample')
+test('Whitelist releases exclude counterexamples and distinguish examples from steps', () => {
+  assert.equal(Object.values(targets).some(t => t.kind === 'counterexample'), false)
+  assert.equal(audit.declarations.some(d => d.scope === 'counterexample'), false)
   assert.equal(targets['N3-interior-demo@1'].kind, 'experiment')
   const a = source()
   // The test fixture represents a new, unreviewed full-text entry.

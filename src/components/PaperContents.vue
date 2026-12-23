@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { confidenceExplanations, confidenceLabels } from '../contributions.js';
 import ExternalChecks from './ExternalChecks.vue';
+import VerificationKey from './VerificationKey.vue';
 
 const { page, index, prefix } = defineProps( {
     page: Object,
@@ -67,6 +68,13 @@ function jump( id ) {
                     <p v-if="explain">{{ confidenceExplanations[ status ] }}</p>
                 </li>
             </ul>
+            <template v-if="explain">
+                <VerificationKey />
+                <p class="verification-help">
+                    The square shows the review. The strip below its number shows the scope of a
+                    check. A dashed strip identifies a related model or example.
+                </p>
+            </template>
         </div>
         <ExternalChecks :paper="paper" :checks="external" :sources="index.sources" />
     </aside>

@@ -1,0 +1,93 @@
+// Tile fill is the historical assessment. A second, independent blue mark
+// indicates exactly how much the identified check establishes.
+export const marks = {
+    step: {
+        label: 'Lean · Partially verified',
+        hint: 'Checked proof step under stated assumptions',
+    },
+    full: { label: 'Lean · Fully verified', hint: 'Full statement and assumptions checked' },
+    model: { label: 'Lean · Model only', hint: 'Paper correspondence open' },
+    experiment: { label: 'Lean · Example only', hint: 'Property of a worked example' },
+    counterexample: { label: 'Lean · Counterexample', hint: 'Check the original hypotheses' },
+    some: { label: 'Numerical · Partial', hint: 'Selected cases reproduced' },
+    run: { label: 'Numerical · Reproducible', hint: 'Complete recorded experiment only' },
+};
+
+// A verified declaration can still be just a step in a proof. Counts of
+// declarations, even multiple proofs under one ID, never imply completeness.
+export function leanMark( record, id ) {
+    if (
+        !record ||
+        record.claimId !== id ||
+        !record.declarations?.length ||
+        !/^[a-f0-9]{64}$/.test( record.receipt )
+    )
+        return null;
+    return [ 'step', 'model', 'experiment', 'counterexample' ].includes( record.kind )
+        ? record.kind
+        : null;
+}
+
+// A run is scoped to an exact result version and artifact. The interior
+// midpoint demo is reproducible in full, with no claim about boundary tests.
+export function numericalMark( { claim, evidence = [], section } ) {
+    if ( section !== 'numerical' ) return null;
+    const runs = evidence.filter( ( e ) => e.claimId === claim.id && e.kind === 'numerical' );
+    if ( runs.some( ( r ) => r.status === 'failed' ) ) return null;
+    const passed = runs.filter(
+        ( r ) => r.status === 'passed' && r.scope?.trim() && /^[a-f0-9]{64}$/.test( r.artifactSha256 ),
+    );
+    if (
+        passed.some(
+            ( r ) =>
+                claim.id === 'N3-interior-demo@1' &&
+                r.id === 'evidence-N3-interior' &&
+                r.widget === 'interior-midpoint' &&
+                r.url === './data/experiment.json' &&
+                claim.extractionStatus === 'derived_example',
+        )
+    )
+        return 'run';
+    return passed.length ? 'some' : null;
+}
+
+export function resultMarks( row ) {
+    const scope = leanMark( row.lean, row.claim.id );
+    // Full verification needs an independent, exact-version formal evidence
+    // record with checked fidelity. Issuing a kernel receipt never grants it.
+    const formal =
+        row.section === 'theory' &&
+        row.status === 'lean' &&
+        row.evidence?.some(
+            ( item ) =>
+                item.claimId === row.claim.id &&
+                item.kind === 'formal' &&
+                item.status === 'passed' &&
+                item.fidelity === 'checked' &&
+                item.noSorry === true &&
+                /^[a-f0-9]{64}$/.test( item.artifactSha256 ) &&
+                Array.isArray( item.axioms ) &&
+                item.axioms.every( ( name ) =>
+                    [ 'propext', 'Classical.choice', 'Quot.sound' ].includes( name ),
+                ),
+        );
+    return [ formal ? 'full' : scope, numericalMark( row ) ].filter( Boolean );
+}
+
+export function markDescription( row ) {
+    const items = resultMarks( row );
+    const labels = items.map( ( key ) => marks[ key ].label );
+    if ( !row.lean ) labels.unshift( 'Lean index unavailable' );
+    else if ( !leanMark( row.lean, row.claim.id ) && !items.includes( 'full' ) )
+        labels.unshift( 'No linked Lean proof' );
+    return labels.join( ' · ' );
+}
+
+export function markCounts( rows ) {
+    const totals = new Map();
+    for ( const row of rows )
+        for ( const key of resultMarks( row ) ) totals.set( key, ( totals.get( key ) || 0 ) + 1 );
+    return Object.keys( marks )
+        .filter( ( key ) => totals.has( key ) )
+        .map( ( key ) => ( { key, count: totals.get( key ) } ) );
+}

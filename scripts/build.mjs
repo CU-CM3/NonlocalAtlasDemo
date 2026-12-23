@@ -48,6 +48,8 @@ export const outputFiles = [
     'assets/ResultMatrix.css',
     'assets/ResultNotes.js',
     'assets/ResultNotes.css',
+    'assets/VerificationKey.js',
+    'assets/VerificationKey.css',
     'assets/tex-mml.js',
     'assets/path-reader.js',
     'assets/InteriorExperiment.js',

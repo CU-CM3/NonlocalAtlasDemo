@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { affectedResults, publicData, readData, reviewData } from '../scripts/model.mjs';
+import { readCatalog } from '../scripts/catalog.mjs';
+import { contributions } from '../src/contributions.js';
+import { createPageIndex } from '../src/router/index.js';
+import { indexResults } from '../src/result-search.js';
+import { markDescription, markCounts, resultMarks } from '../src/verification.js';
+
+const raw = await readData();
+const archived = reviewData( raw );
+const view = publicData( raw );
+const file = ( name ) => readFileSync( new URL( '../dist/data/' + name, import.meta.url ) );
+const site = JSON.parse( file( 'public.json' ) );
+const rows = indexResults( site, createPageIndex( site ) );
+
+test( 'The release omits withheld versions, stale references, old links and downloadable proofs', async () => {
+    assert.equal( archived.claims.find( ( c ) => c.id === 'N5-T2.1@1' ).verdict, 'refuted' );
+    assert( archived.claims.some( ( c ) => c.id === 'E8-t8-2@1' ) );
+    assert( archived.papers.find( ( p ) => p.id === 'E8' ).theoremIndex.includes( 'Theorem 8.2' ) );
+    const discovery = await readCatalog( view );
+    const excluded = archived.papers.find( ( p ) => p.id === 'N5' );
+    assert( view.scope.excludedDois.includes( excluded.doi ) );
+    assert( !discovery.papers.some( ( p ) => p.doi === excluded.doi ) );
+    assert.deepEqual( discovery, JSON.parse( file( 'discovery.json' ) ) );
+    assert.deepEqual( site.claims, view.claims );
+    assert.deepEqual( site.edges, view.edges );
+    assert( !site.claims.some( ( c ) => c.verdict === 'refuted' ) );
+    assert( !site.papers.find( ( p ) => p.id === 'E8' ).theoremIndex.includes( 'Theorem 8.2' ) );
+    for ( const id of [ 'S08', 'S09', 'S10', 'S12', 'E8' ] )
+        assert( site.papers.some( ( p ) => p.id === id ) );
+    assert( site.claims.some( ( c ) => c.id === 'E8-t8-1@1' ) );
+    for ( const name of [ 'public.json', 'kernel.json', 'NonlocalKernel.zip' ] ) {
+        assert.doesNotMatch(
+            file( name ).toString( 'utf8' ),
+            /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1/,
+        );
+    }
+    assert( !Object.hasOwn( site.leanModules, 'N5' ) );
+    assert( !Object.hasOwn( site.kernel.byClaim, 'N5-T2.1@1' ) );
+} );
+
+test( 'Only documented issue propagation reaches other versions, including cycles', () => {
+    const root = { id: 'P-x@1', verdict: 'refuted' };
+    const edges = [
+        { from: 'B-b@1', to: 'A-a@1', kind: 'propagates_issue' },
+        { from: 'A-a@1', to: 'P-x@1', kind: 'propagates_issue' },
+        { from: 'A-a@1', to: 'B-b@1', kind: 'propagates_issue' },
+        { from: 'D-b@1', to: 'B-b@1', kind: 'uses' },
+        { from: 'P-x@2', to: 'P-x@1', kind: 'repairs' },
+        { from: 'Q', to: 'P', kind: 'cites' },
+    ];
+    assert.deepEqual( affectedResults( [ root ], edges ), new Set( [ 'P-x@1', 'A-a@1', 'B-b@1' ] ) );
+} );
+
+test( 'Every review retains its original color across the paper and matrix, independently of Lean', () => {
+    const without = { ...site, kernel: null };
+    const statuses = new Map();
+    for ( const paper of without.papers )
+        for ( const [ section, entries ] of Object.entries( contributions( without, paper.id ) ) )
+            for ( const row of entries ) statuses.set( section + row.claim.id, row.status );
+    for ( const row of rows ) {
+        const version = row.claim.id;
+        assert.equal( row.status, statuses.get( row.section + version ) );
+        const marks = resultMarks( row );
+        const kind = site.kernel.byClaim[ version ]?.kind;
+        if ( kind ) assert( marks.includes( kind ) );
+        else assert( !marks.some( ( m ) => [ 'step', 'model', 'experiment' ].includes( m ) ) );
+        if ( !row.evidence.some( ( e ) => e.kind === 'formal' && e.status === 'passed' ) )
+            assert( !marks.includes( 'full' ) );
+    }
+    const model = rows.find( ( row ) => row.claim.id === 'H5-t4-1@1' );
+    const step = rows.find( ( row ) => row.claim.id === 'H5-t3-2@1' );
+    assert.deepEqual( resultMarks( model ), [ 'model' ] );
+    assert.deepEqual( resultMarks( step ), [ 'step' ] );
+    assert.equal( step.lean.declarations.length, 2 );
+    assert.deepEqual( resultMarks( { ...step, lean: model.lean } ), [] );
+    assert.match( markDescription( { ...step, lean: undefined } ), /unavailable/ );
+    assert.equal( markCounts( [ model, step ] ).length, 2 );
+} );
+
+test( 'The numerical badge requires independent evidence tied to exactly this experiment', () => {
+    const demo = rows.find( ( r ) => r.claim.id === 'N3-interior-demo@1' );
+    assert.deepEqual( resultMarks( demo ), [ 'experiment', 'run' ] );
+    const other = rows.find( ( r ) => r.section === 'numerical' && r.lean?.kind && r !== demo );
+    assert( other );
+    assert( !resultMarks( { ...other, evidence: demo.evidence } ).includes( 'run' ) );
+    const check = { ...demo.evidence.find( ( e ) => e.kind === 'numerical' ), claimId: other.claim.id };
+    const marks = ( fields ) => resultMarks( { ...other, evidence: [ { ...check, ...fields } ] } );
+    assert( marks( {} ).includes( 'some' ) );
+    assert( !marks( { status: 'failed' } ).includes( 'some' ) );
+    assert( !marks( { artifactSha256: '' } ).includes( 'some' ) );
+    assert( !resultMarks( { ...demo, section: 'theory' } ).includes( 'run' ) );
+} );

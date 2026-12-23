@@ -70,7 +70,7 @@ onActivated( () => {
     }
     const selected = root.value.querySelector( '.result-cell[aria-expanded="true"]' );
     const proof = root.value.querySelector( 'details.release-step[open] > summary' );
-    if ( !position && proof ) {
+    if ( !position && proof && page.kind === 'paper' && page.claimId ) {
         proof.focus( { preventScroll: true } );
         proof.scrollIntoView( { block: 'center' } );
         return;

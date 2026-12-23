@@ -2,9 +2,9 @@
   "schema": 1,
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 6076,
+  "constants": 5759,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -260,6 +260,7 @@
     "Mathlib.Analysis.Normed.Group.Continuity",
     "Mathlib.Analysis.Normed.Group.Defs",
     "Mathlib.Analysis.Normed.Group.FunctionSeries",
+    "Mathlib.Analysis.Normed.Group.Indicator",
     "Mathlib.Analysis.Normed.Group.InfiniteSum",
     "Mathlib.Analysis.Normed.Group.Real",
     "Mathlib.Analysis.Normed.Group.Subgroup",
@@ -270,7 +271,6 @@
     "Mathlib.Analysis.Normed.Lp.PiLp",
     "Mathlib.Analysis.Normed.Lp.ProdLp",
     "Mathlib.Analysis.Normed.Lp.WithLp",
-    "Mathlib.Analysis.Normed.Module.Ball.Pointwise",
     "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv",
     "Mathlib.Analysis.Normed.Module.Basic",
     "Mathlib.Analysis.Normed.Module.Convex",
@@ -371,7 +371,6 @@
     "Mathlib.Data.Finset.Empty",
     "Mathlib.Data.Finset.Erase",
     "Mathlib.Data.Finset.Filter",
-    "Mathlib.Data.Finset.Image",
     "Mathlib.Data.Finset.Insert",
     "Mathlib.Data.Finset.Lattice.Fold",
     "Mathlib.Data.Finset.Max",
@@ -388,13 +387,11 @@
     "Mathlib.Data.Int.Cast.Basic",
     "Mathlib.Data.Int.Cast.Defs",
     "Mathlib.Data.Int.Cast.Lemmas",
-    "Mathlib.Data.Int.Interval",
     "Mathlib.Data.Int.Order.Basic",
     "Mathlib.Data.Matrix.Diagonal",
     "Mathlib.Data.Matrix.Mul",
     "Mathlib.Data.NNRat.Defs",
     "Mathlib.Data.Nat.Basic",
-    "Mathlib.Data.Nat.Cast.Basic",
     "Mathlib.Data.Nat.Cast.Defs",
     "Mathlib.Data.Nat.Cast.Order.Basic",
     "Mathlib.Data.Nat.Cast.Order.Ring",
@@ -435,7 +432,6 @@
     "Mathlib.LinearAlgebra.AffineSpace.AffineMap",
     "Mathlib.LinearAlgebra.AffineSpace.Slope",
     "Mathlib.LinearAlgebra.BilinearMap",
-    "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
     "Mathlib.LinearAlgebra.Complex.Module",
     "Mathlib.LinearAlgebra.CrossProduct",
     "Mathlib.LinearAlgebra.DFinsupp",
@@ -451,7 +447,6 @@
     "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
     "Mathlib.LinearAlgebra.Matrix.DotProduct",
     "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
-    "Mathlib.LinearAlgebra.Matrix.Notation",
     "Mathlib.LinearAlgebra.Matrix.Rank",
     "Mathlib.LinearAlgebra.Matrix.ToLin",
     "Mathlib.LinearAlgebra.Prod",
@@ -626,7 +621,6 @@
     "Mathlib.Probability.Distributions.Gaussian.Basic",
     "Mathlib.Probability.Moments.Covariance",
     "Mathlib.Probability.Moments.Variance",
-    "Mathlib.RingTheory.Artinian.Module",
     "Mathlib.RingTheory.Finiteness.Defs",
     "Mathlib.RingTheory.RootsOfUnity.Complex",
     "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
@@ -805,6 +799,8 @@
       "Applications.B7Parabolic",
       "Applications.B8",
       "Applications.C10",
+      "Applications.C10RoundTwo",
+      "Applications.C10RoundTwoOrders",
       "Applications.C13",
       "Applications.C2",
       "Applications.C2Boundary",
@@ -828,8 +824,10 @@
       "Applications.E5Derivative",
       "Applications.E5Mass",
       "Applications.E5Oleinik",
+      "Applications.E5Order",
       "Applications.E5Semigroup",
       "Applications.E6",
+      "Applications.E6Approx",
       "Applications.E6Derivative",
       "Applications.E6Extinction",
       "Applications.E6Local",
@@ -860,6 +858,7 @@
       "Applications.H3",
       "Applications.H4",
       "Applications.H5",
+      "Applications.H5RoundTwo",
       "Applications.H6",
       "Applications.H7",
       "Applications.H8",
@@ -903,15 +902,6 @@
       "Applications.N3Mixed",
       "Applications.N4",
       "Applications.N4Jumps",
-      "Applications.N5",
-      "Applications.N5Compatibility",
-      "Applications.N5Cubic",
-      "Applications.N5CubicMesh",
-      "Applications.N5MinimumNorm",
-      "Applications.N5Refinement",
-      "Applications.N5RefinementLimit",
-      "Applications.N5Repair",
-      "Applications.N5Weights",
       "Applications.N7",
       "Applications.N7Interior",
       "Applications.N9",
@@ -1014,6 +1004,18 @@
       "Mathlib.Tactic.Positivity",
       "NonlocalKernel.Fractional"
     ],
+    "Applications.C10RoundTwo": [
+      "Applications.C10",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Applications.C10RoundTwoOrders": [
+      "Applications.C10",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonlocalKernel.Increment"
+    ],
     "Applications.C13": [
       "Mathlib.Analysis.Calculus.ContDiff.RCLike",
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
@@ -1109,12 +1111,22 @@
       "NonlocalKernel.ImplicitFlow",
       "NonlocalKernel.OleinikTrace"
     ],
+    "Applications.E5Order": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Tactic.Linarith",
+      "NonlocalKernel.OrderGap"
+    ],
     "Applications.E5Semigroup": [
       "NonlocalKernel.ResolventStability"
     ],
     "Applications.E6": [
       "Mathlib.Tactic.Positivity",
       "NonlocalKernel.ImplicitEnergy"
+    ],
+    "Applications.E6Approx": [
+      "Applications.E6Strong",
+      "Mathlib.Tactic.Linarith",
+      "NonlocalKernel.ContractiveExtension"
     ],
     "Applications.E6Derivative": [
       "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
@@ -1254,6 +1266,11 @@
     "Applications.H5": [
       "Mathlib.MeasureTheory.Integral.Bochner.Set",
       "Mathlib.Tactic.Linarith"
+    ],
+    "Applications.H5RoundTwo": [
+      "Applications.H5",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Measurability"
     ],
     "Applications.H6": [
       "NonlocalKernel.InverseClock"
@@ -1523,83 +1540,6 @@
     ],
     "Applications.N4Jumps": [
       "NonlocalKernel.JumpEnergy"
-    ],
-    "Applications.N5": [
-      "Mathlib.Analysis.Calculus.ContDiff.Operations",
-      "Mathlib.Analysis.Complex.Basic",
-      "Mathlib.MeasureTheory.Function.LocallyIntegrable",
-      "Mathlib.MeasureTheory.Integral.Bochner.Set",
-      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
-      "Mathlib.MeasureTheory.Measure.Lebesgue.Complex",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Positivity",
-      "Mathlib.Tactic.Ring"
-    ],
-    "Applications.N5Compatibility": [
-      "Applications.N5Repair",
-      "Mathlib.Tactic.Ring",
-      "NonlocalKernel.DirichletSolve"
-    ],
-    "Applications.N5Cubic": [
-      "Applications.N5Compatibility",
-      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.FinCases",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Ring"
-    ],
-    "Applications.N5CubicMesh": [
-      "Applications.N5Cubic",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.Ring"
-    ],
-    "Applications.N5MinimumNorm": [
-      "Applications.N5Weights",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.FinCases",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Ring",
-      "NonlocalKernel.MinimumNorm"
-    ],
-    "Applications.N5Refinement": [
-      "Applications.N5MinimumNorm",
-      "Mathlib.Analysis.Normed.Module.Ball.Pointwise",
-      "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.FinCases",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Ring"
-    ],
-    "Applications.N5RefinementLimit": [
-      "Applications.N5Refinement",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.FinCases",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Ring"
-    ],
-    "Applications.N5Repair": [
-      "Applications.N5MinimumNorm",
-      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
-      "Mathlib.Tactic.Ring",
-      "NonlocalKernel.SingularQuadrature"
-    ],
-    "Applications.N5Weights": [
-      "Applications.N5",
-      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
-      "Mathlib.Tactic.FieldSimp",
-      "Mathlib.Tactic.FinCases",
-      "Mathlib.Tactic.Linarith",
-      "Mathlib.Tactic.NormNum",
-      "Mathlib.Tactic.Positivity",
-      "Mathlib.Tactic.Ring",
-      "NonlocalKernel.Quadrature"
     ],
     "Applications.N7": [
       "Mathlib.Tactic.Ring",
@@ -4153,6 +4093,61 @@
       "requires": []
     },
     {
+      "name": "Applications.C10.atomExcludesDensity",
+      "module": "Applications.C10RoundTwoOrders",
+      "kind": "theorem",
+      "start": 83,
+      "end": 102,
+      "signature": "∀ {s : ℝ},\n  0 < s →\n    s < 1 →\n      ∀ {a b : ℝ},\n        a ≠ b →\n          ¬∃ g,\n              MeasureTheory.Integrable g MeasureTheory.volume ∧\n                ∀ (E : Set ℝ),\n                  MeasurableSet E →\n                    ∫ (x : ℝ) in E, g x =\n                      ((MeasureTheory.Measure.dirac b).real E -\n                          (MeasureTheory.Measure.dirac a).real E) /\n                        Applications.C10.normalization 1 (-s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.normalization"
+      ],
+      "claim": "C10-t3-26@1"
+    },
+    {
+      "name": "Applications.C10.charField",
+      "module": "Applications.C10RoundTwo",
+      "kind": "definition",
+      "start": 72,
+      "end": 72,
+      "signature": "{n : ℕ} → Set (Applications.C10.Space n) → Applications.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space"
+      ]
+    },
+    {
+      "name": "Applications.C10.commonRegion",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 249,
+      "end": 282,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {B E : Set (Applications.C10.Space n)} {A : ℕ → Set (Applications.C10.Space n)},\n        MeasurableSet B →\n          MeasureTheory.volume B ≠ ⊤ →\n            MeasurableSet E →\n              E ⊆ B →\n                (∀ (k : ℕ), MeasurableSet (A k)) →\n                  (∀ (k : ℕ), A k ⊆ B) →\n                    Filter.Tendsto\n                        (fun k =>\n                          ∫ (x : Applications.C10.Space n) in B,\n                            ‖Applications.C10.charField (A k) x -\n                                Applications.C10.charField E x‖)\n                        Filter.atTop (nhds 0) →\n                      ∀ {M : ℝ},\n                        (∀ (k : ℕ),\n                            ∀\n                              a ∈\n                                Applications.C10.tests s\n                                  (Applications.C10.charField (A k)),\n                              a ≤ M) →\n                          Filter.Tendsto\n                              (fun k =>\n                                ∫ (x : Applications.C10.Space n),\n                                  ‖Applications.C10.charField (A k) x -\n                                      Applications.C10.charField E x‖)\n                              Filter.atTop (nhds 0) ∧\n                            BddAbove\n                                (Applications.C10.tests s\n                                  (Applications.C10.charField E)) ∧\n                              sSup\n                                  (Applications.C10.tests s\n                                    (Applications.C10.charField E)) ≤\n                                M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.charField",
+        "Applications.C10.div",
+        "Applications.C10.testConvergence",
+        "Applications.C10.tests",
+        "Applications.C10.tests_nonempty"
+      ],
+      "claim": "C10-t4-5@1"
+    },
+    {
       "name": "Applications.C10.div",
       "module": "Applications.C10",
       "kind": "definition",
@@ -4189,6 +4184,75 @@
         "NonlocalKernel.Fractional.kernel",
         "NonlocalKernel.Translation.gradient"
       ]
+    },
+    {
+      "name": "Applications.C10.layerBound",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 185,
+      "end": 244,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      MeasureTheory.Integrable f MeasureTheory.volume →\n        Measurable f →\n          (∀ (x : Applications.C10.Space n), 0 ≤ f x) →\n            ∀ {P : ℝ → ℝ},\n              MeasureTheory.IntegrableOn P (Set.Ioi 0) MeasureTheory.volume →\n                (∀ t > 0,\n                    ∀\n                      a ∈\n                        Applications.C10.tests s\n                          (Applications.C10.charField {x | t < f x}),\n                      a ≤ P t) →\n                  BddAbove (Applications.C10.tests s f) ∧\n                    sSup (Applications.C10.tests s f) ≤ ∫ (t : ℝ) in Set.Ioi 0, P t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.charField",
+        "Applications.C10.div",
+        "Applications.C10.normalization",
+        "Applications.C10.testControl",
+        "Applications.C10.tests",
+        "Applications.C10.tests_nonempty",
+        "NonlocalKernel.Fractional.kernel",
+        "NonlocalKernel.Fractional.measurable_kernel",
+        "NonlocalKernel.Translation.trace"
+      ],
+      "claim": "C10-t3-11@1"
+    },
+    {
+      "name": "Applications.C10.lowerBoundKernel",
+      "module": "Applications.C10RoundTwoOrders",
+      "kind": "definition",
+      "start": 20,
+      "end": 24,
+      "signature": "(n : ℕ) → ℝ → ℝ → Applications.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "NonlocalKernel.Fractional.majorant"
+      ]
+    },
+    {
+      "name": "Applications.C10.lowerOrder",
+      "module": "Applications.C10RoundTwoOrders",
+      "kind": "theorem",
+      "start": 27,
+      "end": 79,
+      "signature": "∀ {n : ℕ} [NeZero n] {s b : ℝ} {f : Applications.C10.Space n → ℝ},\n  0 < b →\n    b < s →\n      s < 1 →\n        Measurable f →\n          MeasureTheory.Integrable f MeasureTheory.volume →\n            ∀ {D : ℝ},\n              ∫ (x : Applications.C10.Space n), ‖f x‖ ≤ D →\n                (∀ (z : Applications.C10.Space n),\n                    ‖z‖ ≤ 1 →\n                      ∫ (x : Applications.C10.Space n),\n                          ‖NonlocalKernel.Increment.diff f z x‖ ≤\n                        D * ‖z‖ ^ s) →\n                  MeasureTheory.Integrable (Applications.C10.lowerBoundKernel n s b)\n                      MeasureTheory.volume ∧\n                    MeasureTheory.Integrable (NonlocalKernel.Fractional.jump b f)\n                        (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n                      Applications.C10.seminorm b f ≤\n                        D *\n                          ∫ (z : Applications.C10.Space n),\n                            Applications.C10.lowerBoundKernel n s b z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.lowerBoundKernel",
+        "Applications.C10.seminorm",
+        "NonlocalKernel.Fractional.jump",
+        "NonlocalKernel.Fractional.majorant",
+        "NonlocalKernel.Fractional.majorant_integrable",
+        "NonlocalKernel.Fractional.weight",
+        "NonlocalKernel.Increment.diff",
+        "NonlocalKernel.Increment.diff_bound",
+        "NonlocalKernel.Increment.integrable_diff"
+      ],
+      "claim": "C10-t3-32@1"
     },
     {
       "name": "Applications.C10.normalization",
@@ -4238,6 +4302,97 @@
       ]
     },
     {
+      "name": "Applications.C10.setFormula",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 75,
+      "end": 95,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {E : Set (Applications.C10.Space n)},\n        MeasurableSet E →\n          MeasureTheory.volume E ≠ ⊤ →\n            MeasureTheory.Integrable\n                (NonlocalKernel.Fractional.jump s (Applications.C10.charField E))\n                (MeasureTheory.volume.prod MeasureTheory.volume) →\n              BddAbove (Applications.C10.tests s (Applications.C10.charField E)) ∧\n                MeasureTheory.Integrable\n                    (Applications.C10.grad s (Applications.C10.charField E))\n                    MeasureTheory.volume ∧\n                  ∀ (φ : Applications.C10.Space n → Applications.C10.Space n),\n                    ContDiff ℝ (↑⊤) φ →\n                      HasCompactSupport φ →\n                        ∫ (x : Applications.C10.Space n) in E,\n                            Applications.C10.div s φ x =\n                          -∫ (x : Applications.C10.Space n),\n                              inner ℝ (φ x)\n                                (Applications.C10.grad s (Applications.C10.charField E) x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.charField",
+        "Applications.C10.div",
+        "Applications.C10.grad",
+        "Applications.C10.normalization",
+        "Applications.C10.seminorm",
+        "Applications.C10.tests",
+        "Applications.C10.variationOfJumps",
+        "NonlocalKernel.Fractional.jump"
+      ],
+      "claim": "C10-t4-2@1"
+    },
+    {
+      "name": "Applications.C10.strictConvergence",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 163,
+      "end": 180,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {u : ℕ → Applications.C10.Space n → ℝ},\n        MeasureTheory.Integrable f MeasureTheory.volume →\n          (∀ (k : ℕ), MeasureTheory.Integrable (u k) MeasureTheory.volume) →\n            Filter.Tendsto (fun k => ∫ (x : Applications.C10.Space n), ‖u k x - f x‖)\n                Filter.atTop (nhds 0) →\n              (∀ (k : ℕ), BddAbove (Applications.C10.tests s (u k))) →\n                (∀ (k : ℕ),\n                    sSup (Applications.C10.tests s (u k)) ≤\n                      sSup (Applications.C10.tests s f)) →\n                  Filter.Tendsto (fun k => sSup (Applications.C10.tests s (u k)))\n                    Filter.atTop (nhds (sSup (Applications.C10.tests s f)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.testConvergence",
+        "Applications.C10.tests",
+        "Applications.C10.tests_nonempty"
+      ],
+      "claim": "C10-t3-7@1"
+    },
+    {
+      "name": "Applications.C10.testControl",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 122,
+      "end": 142,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {φ : Applications.C10.Space n → Applications.C10.Space n},\n        ContDiff ℝ (↑⊤) φ →\n          HasCompactSupport φ →\n            (∀ (x : Applications.C10.Space n), ‖φ x‖ ≤ 1) →\n              ∃ B,\n                (∀ (x : Applications.C10.Space n), ‖Applications.C10.div s φ x‖ ≤ B) ∧\n                  ∀ (u : Applications.C10.Space n → ℝ),\n                    MeasureTheory.Integrable u MeasureTheory.volume →\n                      MeasureTheory.Integrable (fun x => u x * Applications.C10.div s φ x)\n                        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.normalization",
+        "Applications.C10.normalization_pos",
+        "NonlocalKernel.Fractional.kernel",
+        "NonlocalKernel.Fractional.majorant",
+        "NonlocalKernel.Fractional.majorant_integrable",
+        "NonlocalKernel.Fractional.majorizes",
+        "NonlocalKernel.Fractional.measurable_kernel",
+        "NonlocalKernel.Translation.test_integrable",
+        "NonlocalKernel.Translation.trace",
+        "NonlocalKernel.Translation.trace_integrable"
+      ]
+    },
+    {
+      "name": "Applications.C10.testConvergence",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 144,
+      "end": 160,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ {φ : Applications.C10.Space n → Applications.C10.Space n},\n        ContDiff ℝ (↑⊤) φ →\n          HasCompactSupport φ →\n            (∀ (x : Applications.C10.Space n), ‖φ x‖ ≤ 1) →\n              ∀ {u : ℕ → Applications.C10.Space n → ℝ},\n                MeasureTheory.Integrable f MeasureTheory.volume →\n                  (∀ (k : ℕ), MeasureTheory.Integrable (u k) MeasureTheory.volume) →\n                    Filter.Tendsto\n                        (fun k => ∫ (x : Applications.C10.Space n), ‖u k x - f x‖)\n                        Filter.atTop (nhds 0) →\n                      Filter.Tendsto\n                        (fun k =>\n                          ∫ (x : Applications.C10.Space n),\n                            u k x * Applications.C10.div s φ x)\n                        Filter.atTop\n                        (nhds\n                          (∫ (x : Applications.C10.Space n),\n                            f x * Applications.C10.div s φ x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.testControl"
+      ]
+    },
+    {
       "name": "Applications.C10.tests",
       "module": "Applications.C10",
       "kind": "definition",
@@ -4273,6 +4428,26 @@
       ]
     },
     {
+      "name": "Applications.C10.variationFromPolar",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 26,
+      "end": 49,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ}\n  (μ : MeasureTheory.Measure (Applications.C10.Space n)) [MeasureTheory.IsFiniteMeasure μ]\n  (θ : Applications.C10.Space n → Applications.C10.Space n),\n  MeasureTheory.AEStronglyMeasurable θ μ →\n    (∀ᵐ (x : Applications.C10.Space n) ∂μ, ‖θ x‖ ≤ 1) →\n      (∀ (φ : Applications.C10.Space n → Applications.C10.Space n),\n          ContDiff ℝ (↑⊤) φ →\n            HasCompactSupport φ →\n              ∫ (x : Applications.C10.Space n), f x * Applications.C10.div s φ x =\n                -∫ (x : Applications.C10.Space n), inner ℝ (φ x) (θ x) ∂μ) →\n        BddAbove (Applications.C10.tests s f) ∧\n          sSup (Applications.C10.tests s f) ≤ μ.real Set.univ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.tests",
+        "Applications.C10.tests_nonempty"
+      ],
+      "claim": "C10-t3-2@1"
+    },
+    {
       "name": "Applications.C10.variationOfJumps",
       "module": "Applications.C10",
       "kind": "theorem",
@@ -4302,6 +4477,49 @@
         "NonlocalKernel.Translation.integrable_gradient"
       ],
       "claim": "C10-t3-18@1"
+    },
+    {
+      "name": "Applications.C10.volumeFromSobolev",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 100,
+      "end": 118,
+      "signature": "∀ {n : ℕ} {s : ℝ},\n  2 ≤ n →\n    0 < s →\n      s < 1 →\n        ∀ {C : ℝ},\n          (∀ (u : Applications.C10.Space n → ℝ),\n              MeasureTheory.Integrable u MeasureTheory.volume →\n                BddAbove (Applications.C10.tests s u) →\n                  (∫ (x : Applications.C10.Space n), |u x| ^ (↑n / (↑n - s))) ^\n                      ((↑n - s) / ↑n) ≤\n                    C * sSup (Applications.C10.tests s u)) →\n            ∀ {E : Set (Applications.C10.Space n)},\n              MeasurableSet E →\n                MeasureTheory.volume E ≠ ⊤ →\n                  BddAbove (Applications.C10.tests s (Applications.C10.charField E)) →\n                    MeasureTheory.volume.real E ^ ((↑n - s) / ↑n) ≤\n                      C * sSup (Applications.C10.tests s (Applications.C10.charField E))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.charField",
+        "Applications.C10.tests"
+      ],
+      "claim": "C10-t4-4@1"
+    },
+    {
+      "name": "Applications.C10.weakGradientOfJumps",
+      "module": "Applications.C10RoundTwo",
+      "kind": "theorem",
+      "start": 54,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : Applications.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      MeasureTheory.StronglyMeasurable f →\n        MeasureTheory.Integrable f MeasureTheory.volume →\n          MeasureTheory.Integrable (NonlocalKernel.Fractional.jump s f)\n              (MeasureTheory.volume.prod MeasureTheory.volume) →\n            ∃ g,\n              MeasureTheory.Integrable g MeasureTheory.volume ∧\n                ∀ (φ : Applications.C10.Space n → Applications.C10.Space n),\n                  ContDiff ℝ (↑⊤) φ →\n                    HasCompactSupport φ →\n                      ∫ (x : Applications.C10.Space n), f x * Applications.C10.div s φ x =\n                        -∫ (x : Applications.C10.Space n), inner ℝ (φ x) (g x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.C10.Space",
+        "Applications.C10.div",
+        "Applications.C10.grad",
+        "Applications.C10.normalization",
+        "Applications.C10.seminorm",
+        "Applications.C10.tests",
+        "Applications.C10.variationOfJumps",
+        "NonlocalKernel.Fractional.jump"
+      ],
+      "claim": "C10-t3-31@1"
     },
     {
       "name": "Applications.C13.Space",
@@ -5843,6 +6061,73 @@
       "claim": "E5-t5-4@1"
     },
     {
+      "name": "Applications.E5Order.constitutive_bounds",
+      "module": "Applications.E5Order",
+      "kind": "theorem",
+      "start": 86,
+      "end": 102,
+      "signature": "∀ {m a b : ℝ},\n  0 < m →\n    m < 1 →\n      0 < a →\n        a ≤ b →\n          ∃ c C,\n            0 < c ∧\n              ∀ v ∈ Set.Icc a b, ∃ d ∈ Set.Icc c C, HasDerivAt (fun z => z ^ m⁻¹) d v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "E5-t5-3@1"
+    },
+    {
+      "name": "Applications.E5Order.contract_of_max",
+      "module": "Applications.E5Order",
+      "kind": "theorem",
+      "start": 43,
+      "end": 57,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  {f g u v w : X → ℝ},\n  MeasureTheory.Integrable f μ →\n    MeasureTheory.Integrable g μ →\n      MeasureTheory.Integrable u μ →\n        MeasureTheory.Integrable v μ →\n          MeasureTheory.Integrable w μ →\n            u ≤ᵐ[μ] w →\n              v ≤ᵐ[μ] w →\n                ∫ (x : X), w x ∂μ = ∫ (x : X), max (f x) (g x) ∂μ →\n                  ∫ (x : X), u x ∂μ = ∫ (x : X), f x ∂μ →\n                    ∫ (x : X), v x ∂μ = ∫ (x : X), g x ∂μ →\n                      NonlocalKernel.OrderGap.distance μ u v ≤\n                        NonlocalKernel.OrderGap.distance μ f g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.E5Order.one_side",
+        "NonlocalKernel.OrderGap.distance",
+        "NonlocalKernel.OrderGap.gap",
+        "NonlocalKernel.OrderGap.sum"
+      ],
+      "claim": "E5-t2-2@1"
+    },
+    {
+      "name": "Applications.E5Order.one_side",
+      "module": "Applications.E5Order",
+      "kind": "theorem",
+      "start": 20,
+      "end": 40,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  {f g u v w : X → ℝ},\n  MeasureTheory.Integrable f μ →\n    MeasureTheory.Integrable g μ →\n      MeasureTheory.Integrable u μ →\n        MeasureTheory.Integrable v μ →\n          MeasureTheory.Integrable w μ →\n            u ≤ᵐ[μ] w →\n              v ≤ᵐ[μ] w →\n                ∫ (x : X), w x ∂μ = ∫ (x : X), max (f x) (g x) ∂μ →\n                  ∫ (x : X), v x ∂μ = ∫ (x : X), g x ∂μ →\n                    NonlocalKernel.OrderGap.gap μ u v ≤ NonlocalKernel.OrderGap.gap μ f g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.OrderGap.gap",
+        "NonlocalKernel.SignTest.integrable_plus"
+      ]
+    },
+    {
+      "name": "Applications.E5Order.positive_from_reflection",
+      "module": "Applications.E5Order",
+      "kind": "theorem",
+      "start": 62,
+      "end": 81,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {w a : X → ℝ}\n  {C : ℝ},\n  0 < C →\n    0 ≤ᵐ[μ] w →\n      ¬w =ᵐ[μ] 0 →\n        (∀ (x : X), 0 < a x ∧ a x ≤ 1) →\n          MeasureTheory.Integrable (fun x => a x * w x) μ →\n            (∀ (x : X), C * ∫ (y : X), a y * w y ∂μ ≤ a x * w x) →\n              ∃ c > 0, ∀ (x : X), c ≤ w x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "E5-t5-2@1"
+    },
+    {
       "name": "Applications.E6.Tested",
       "module": "Applications.E6Strong",
       "kind": "inductive",
@@ -6244,6 +6529,93 @@
         "NonlocalKernel.TimeScaling.derivative"
       ],
       "claim": "E6-t8-1@1"
+    },
+    {
+      "name": "Applications.E6Approx.initial_trace",
+      "module": "Applications.E6Approx",
+      "kind": "theorem",
+      "start": 111,
+      "end": 130,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  {U : ℕ → ℝ → ↥(MeasureTheory.Lp ℝ 1 μ)} {u : ℝ → ↥(MeasureTheory.Lp ℝ 1 μ)}\n  {f : ↥(MeasureTheory.Lp ℝ 1 μ)},\n  Filter.Tendsto (fun n => U n 0) Filter.atTop (nhds f) →\n    (∀ (n : ℕ), ContinuousWithinAt (U n) (Set.Ioi 0) 0) →\n      (∀ t > 0, Filter.Tendsto (fun n => U n t) Filter.atTop (nhds (u t))) →\n        (∀ (n k : ℕ), ∀ t > 0, dist (U n t) (U k t) ≤ dist (U n 0) (U k 0)) →\n          Filter.Tendsto u (nhdsWithin 0 (Set.Ioi 0)) (nhds f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "E6-t8-3@1"
+    },
+    {
+      "name": "Applications.E6Approx.mass_limit",
+      "module": "Applications.E6Approx",
+      "kind": "theorem",
+      "start": 64,
+      "end": 73,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {U : ℕ → X → ℝ}\n  {u : X → ℝ},\n  NonlocalKernel.OrderGap.Approximates μ U u →\n    Filter.Tendsto (fun n => ∫ (x : X), U n x ∂μ) Filter.atTop (nhds (∫ (x : X), u x ∂μ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonlocalKernel.OrderGap.Approximates",
+        "NonlocalKernel.OrderGap.distance"
+      ]
+    },
+    {
+      "name": "Applications.E6Approx.strong_unique",
+      "module": "Applications.E6Approx",
+      "kind": "theorem",
+      "start": 90,
+      "end": 106,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.SFinite μ] {T m : ℝ},\n  0 < m →\n    ∀ {s : ℕ → ℝ},\n      (∀ (n : ℕ), 0 < s n ∧ s n ≤ T) →\n        ∀ {u v : ℝ → X → ℝ} {f : X → ℝ},\n          NonlocalKernel.OrderGap.Approximates μ (fun n => u (s n)) f →\n            NonlocalKernel.OrderGap.Approximates μ (fun n => v (s n)) f →\n              MeasureTheory.Integrable (u T) μ →\n                MeasureTheory.Integrable (v T) μ →\n                  (∀ (n : ℕ), Applications.E6.Tested μ m (s n) T u v) →\n                    (∀ (n : ℕ), Applications.E6.Tested μ m (s n) T v u) → u T =ᵐ[μ] v T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.E6.Tested",
+        "Applications.E6.Tested.decrease",
+        "NonlocalKernel.OrderGap.Approximates",
+        "NonlocalKernel.OrderGap.gap",
+        "NonlocalKernel.OrderGap.limit",
+        "NonlocalKernel.OrderGap.unique"
+      ],
+      "claim": "E6-t2-3@1"
+    },
+    {
+      "name": "Applications.E6Approx.transfer_mass",
+      "module": "Applications.E6Approx",
+      "kind": "theorem",
+      "start": 76,
+      "end": 85,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  {U F : ℕ → X → ℝ} {u f : X → ℝ},\n  NonlocalKernel.OrderGap.Approximates μ U u →\n    NonlocalKernel.OrderGap.Approximates μ F f →\n      (∀ (n : ℕ), ∫ (x : X), U n x ∂μ = ∫ (x : X), F n x ∂μ) →\n        ∫ (x : X), u x ∂μ = ∫ (x : X), f x ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.E6Approx.mass_limit",
+        "NonlocalKernel.OrderGap.Approximates"
+      ],
+      "claim": "E6-t2-2@1"
+    },
+    {
+      "name": "Applications.E6Approx.uniform_path",
+      "module": "Applications.E6Approx",
+      "kind": "theorem",
+      "start": 22,
+      "end": 60,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  {F : ℕ → ↥(MeasureTheory.Lp ℝ 1 μ)} {f : ↥(MeasureTheory.Lp ℝ 1 μ)},\n  Filter.Tendsto F Filter.atTop (nhds f) →\n    ∀ (U : ℕ → ℝ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n      (∀ (n : ℕ), ContinuousOn (U n) (Set.Ici 0)) →\n        (∀ (n : ℕ), U n 0 = F n) →\n          (∀ (n k : ℕ), ∀ t ≥ 0, dist (U n t) (U k t) ≤ dist (F n) (F k)) →\n            ∃ u,\n              u 0 = f ∧\n                ContinuousOn u (Set.Ici 0) ∧\n                  TendstoUniformlyOn U u Filter.atTop (Set.Ici 0) ∧\n                    (∀ (n : ℕ), ∀ t ≥ 0, dist (U n t) (u t) ≤ dist (F n) f) ∧\n                      ∀ (v : ℝ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n                        TendstoUniformlyOn U v Filter.atTop (Set.Ici 0) →\n                          Set.EqOn u v (Set.Ici 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [],
+      "claim": "E6-t2-1@1"
     },
     {
       "name": "Applications.E7.exponential",
@@ -7988,6 +8360,192 @@
       "requires": [
         "Applications.H5.tail"
       ]
+    },
+    {
+      "name": "Applications.H5RoundTwo.Law",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 65,
+      "end": 65,
+      "signature": "(X : Type u_2) → [MeasurableSpace X] → Type u_2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.H5RoundTwo.Restart",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "Type u_2 → Type u_2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Payoff"
+      ]
+    },
+    {
+      "name": "Applications.H5RoundTwo.age",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 71,
+      "end": 74,
+      "signature": "{X : Type u_1} →\n  [inst : MeasurableSpace X] →\n    [Add X] →\n      Applications.H5RoundTwo.Law X →\n        Applications.H5RoundTwo.Restart X → ℝ → ℝ → Applications.H5.Payoff X → X → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Payoff",
+        "Applications.H5.lagging",
+        "Applications.H5RoundTwo.Law",
+        "Applications.H5RoundTwo.Restart",
+        "Applications.H5RoundTwo.endpoint"
+      ]
+    },
+    {
+      "name": "Applications.H5RoundTwo.age_compose",
+      "module": "Applications.H5RoundTwo",
+      "kind": "theorem",
+      "start": 106,
+      "end": 156,
+      "signature": "∀ {X : Type u_1} {q s t v : ℝ} [inst : MeasurableSpace X] [inst_1 : Add X]\n  {K : Applications.H5RoundTwo.Law X} {O : Applications.H5RoundTwo.Restart X} {x : X}\n  (f : Applications.H5.Payoff X),\n  q ≤ s →\n    s ≤ t →\n      0 ≤ v →\n        (∀ a > 0, (K x (q - v)) (Applications.H5.tail a) ≠ ⊤) →\n          (0 < v →\n              MeasureTheory.IntegrableOn\n                (Applications.H5.reward (Applications.H5RoundTwo.endpoint O t) f x\n                  (v + (t - q)))\n                (Applications.H5.tail v) (K x (q - v))) →\n            (∀ a ≤ s,\n                ∀ (y : X), O a s (Applications.H5RoundTwo.age K O s t f) y = O a t f y) →\n              Applications.H5RoundTwo.age K O q s (Applications.H5RoundTwo.age K O s t f)\n                  x v =\n                Applications.H5RoundTwo.age K O q t f x v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Origin",
+        "Applications.H5.Payoff",
+        "Applications.H5.lagging",
+        "Applications.H5.mass_mul_lagging",
+        "Applications.H5.reward",
+        "Applications.H5.tail",
+        "Applications.H5.tail_measurable",
+        "Applications.H5RoundTwo.Law",
+        "Applications.H5RoundTwo.Restart",
+        "Applications.H5RoundTwo.age",
+        "Applications.H5RoundTwo.endpoint"
+      ],
+      "claim": "H5-t3-2@1"
+    },
+    {
+      "name": "Applications.H5RoundTwo.age_preserves_one_iff",
+      "module": "Applications.H5RoundTwo",
+      "kind": "theorem",
+      "start": 79,
+      "end": 101,
+      "signature": "∀ {X : Type u_1} {s t v : ℝ} [inst : MeasurableSpace X] [inst_1 : Add X]\n  {K : Applications.H5RoundTwo.Law X} {O : Applications.H5RoundTwo.Restart X} {x : X},\n  s ≤ t →\n    0 ≤ v →\n      (0 < v → (K x (s - v)) (Applications.H5.tail v) ≠ ⊤) →\n        (∀ a ≤ t, ∀ (y : X), O a t (fun x x_1 => 1) y = 1) →\n          (Applications.H5RoundTwo.age K O s t (fun x x_1 => 1) x v = 1 ↔\n            v = 0 ∨ 0 < (K x (s - v)) (Applications.H5.tail v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.reward",
+        "Applications.H5.supported_preserves_one",
+        "Applications.H5.tail",
+        "Applications.H5RoundTwo.Law",
+        "Applications.H5RoundTwo.Restart",
+        "Applications.H5RoundTwo.age",
+        "Applications.H5RoundTwo.endpoint"
+      ],
+      "claim": "H5-t3-2@1"
+    },
+    {
+      "name": "Applications.H5RoundTwo.crossing",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 160,
+      "end": 163,
+      "signature": "{X : Type u_1} → [Add X] → ℝ → (X × ℝ) × X × ℝ → X × X × ℝ × ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "Applications.H5RoundTwo.endpoint",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 67,
+      "end": 69,
+      "signature": "{X : Type u_1} → Applications.H5RoundTwo.Restart X → ℝ → Applications.H5.Origin X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Origin",
+        "Applications.H5RoundTwo.Restart"
+      ]
+    },
+    {
+      "name": "Applications.H5RoundTwo.joint_test",
+      "module": "Applications.H5RoundTwo",
+      "kind": "theorem",
+      "start": 166,
+      "end": 202,
+      "signature": "∀ {X : Type u_1} {t : ℝ} [inst : MeasurableSpace X] [inst_1 : Add X] [MeasurableAdd₂ X]\n  {Ω : Type u_2} [inst_3 : MeasurableSpace Ω] {τ : ℝ},\n  τ < t →\n    ∀ (P : MeasureTheory.Measure Ω) (C : Set Ω),\n      MeasurableSet C →\n        ∀ (state : Ω → X × X × ℝ × ℝ) (pos : Ω → X) (jump : Ω → (X × ℝ) × X × ℝ),\n          (∀ ω ∈ C, state ω = (pos ω, pos ω, 0, 0)) →\n            (∀ ω ∈ Cᶜ, state ω = Applications.H5RoundTwo.crossing t (jump ω)) →\n              ∀ (dx : MeasureTheory.Measure X) (d : X → ℝ)\n                (U : MeasureTheory.Measure (X × ℝ)) (J : Applications.H5RoundTwo.Law X)\n                (f : X × X × ℝ × ℝ → ℝ),\n                Measurable f →\n                  MeasureTheory.Integrable (fun ω => f (state ω)) P →\n                    ∀ (B : ℝ),\n                      (∀ (z : X × X × ℝ × ℝ), |f z| ≤ B) →\n                        (∀ (g : X → ℝ),\n                            Measurable g →\n                              (∀ (z : X), |g z| ≤ B) →\n                                ∫ (ω : Ω) in C, g (pos ω) ∂P = ∫ (x : X), g x * d x ∂dx) →\n                          (∀ (g : (X × ℝ) × X × ℝ → ℝ),\n                              Measurable g →\n                                (∀ (z : (X × ℝ) × X × ℝ), |g z| ≤ B) →\n                                  ∫ (ω : Ω) in Cᶜ, g (jump ω) ∂P =\n                                    ∫ (p : X × ℝ) in {z | z.2 ∈ Set.Icc τ t},\n                                      ∫ (w : X × ℝ) in Applications.H5.tail (t - p.2),\n                                        g (p, w) ∂J p.1 p.2 ∂U) →\n                            ∫ (ω : Ω), f (state ω) ∂P =\n                              ∫ (x : X), f (x, x, 0, 0) * d x ∂dx +\n                                ∫ (p : X × ℝ) in {z | z.2 ∈ Set.Icc τ t},\n                                  ∫ (w : X × ℝ) in Applications.H5.tail (t - p.2),\n                                    f\n                                      (p.1, p.1 + w.1, t - p.2,\n                                        w.2 - (t - p.2)) ∂J p.1 p.2 ∂U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.tail",
+        "Applications.H5RoundTwo.Law",
+        "Applications.H5RoundTwo.crossing"
+      ],
+      "claim": "H5-t2-3@1"
+    },
+    {
+      "name": "Applications.H5RoundTwo.residual",
+      "module": "Applications.H5RoundTwo",
+      "kind": "definition",
+      "start": 30,
+      "end": 33,
+      "signature": "{X : Type u_1} →\n  Applications.H5RoundTwo.Restart X → ℝ → ℝ → Applications.H5.Payoff X → X → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Payoff",
+        "Applications.H5RoundTwo.Restart"
+      ]
+    },
+    {
+      "name": "Applications.H5RoundTwo.residual_laws",
+      "module": "Applications.H5RoundTwo",
+      "kind": "theorem",
+      "start": 36,
+      "end": 59,
+      "signature": "∀ {X : Type u_1} {q s t : ℝ} (A : Applications.H5RoundTwo.Restart X)\n  (f : Applications.H5.Payoff X),\n  q ≤ s →\n    s ≤ t →\n      (∀ a ≤ t, ∀ (y : X), A a t (fun x x_1 => 1) y = 1) →\n        (∀ a ≤ s,\n            ∀ (y : X), A a s (Applications.H5RoundTwo.residual A s t f) y = A a t f y) →\n          ∀ (x : X) (r : ℝ),\n            0 ≤ r →\n              Applications.H5RoundTwo.residual A q t (fun x x_1 => 1) x r = 1 ∧\n                Applications.H5RoundTwo.residual A q s\n                    (Applications.H5RoundTwo.residual A s t f) x r =\n                  Applications.H5RoundTwo.residual A q t f x r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "Applications.H5.Payoff",
+        "Applications.H5RoundTwo.Restart",
+        "Applications.H5RoundTwo.residual"
+      ],
+      "claim": "H5-t3-1@1"
     },
     {
       "name": "Applications.H6.Leaves",
@@ -13289,3560 +13847,6 @@
         "NonlocalKernel.BondScale.shift"
       ],
       "claim": "N4-result-5@1"
-    },
-    {
-      "name": "Applications.N5.Triple",
-      "module": "Applications.N5",
-      "kind": "inductive",
-      "start": 87,
-      "end": 92,
-      "signature": "Type → Type",
-      "axioms": [],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5.admissible",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 106,
-      "end": 113,
-      "signature": "Applications.N5.Triple ℂ → Prop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.affine",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 43,
-      "end": 43,
-      "signature": "ℝ → ℝ → ℝ → ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5.affine_integrable",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 79,
-      "end": 82,
-      "signature": "∀ (a b c : ℝ),\n  MeasureTheory.IntegrableOn (Applications.N5.affine a b c) Applications.N5.disk\n    MeasureTheory.volume",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.integrable_disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.cost",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 97,
-      "end": 97,
-      "signature": "Applications.N5.Triple ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple"
-      ]
-    },
-    {
-      "name": "Applications.N5.disk",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 36,
-      "end": 37,
-      "signature": "Set ℂ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5.exactOnAffine",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 99,
-      "end": 100,
-      "signature": "Applications.N5.Triple ℂ → Applications.N5.Triple ℝ → Prop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.sample"
-      ]
-    },
-    {
-      "name": "Applications.N5.feasible",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 166,
-      "end": 178,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    Applications.N5.exactOnAffine (Applications.N5.nodes (Applications.N5.height t))\n      (Applications.N5.weights t)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.height",
-        "Applications.N5.integral_affine",
-        "Applications.N5.mass",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.weights"
-      ]
-    },
-    {
-      "name": "Applications.N5.height",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 153,
-      "end": 154,
-      "signature": "ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5.height_bounds",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 159,
-      "end": 164,
-      "signature": "∀ {t : ℝ}, 1 < t → 1 / 4 < Applications.N5.height t ∧ Applications.N5.height t < 1 / 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.height"
-      ]
-    },
-    {
-      "name": "Applications.N5.in_disk",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 119,
-      "end": 122,
-      "signature": "∀ (z : ℂ), z.re * z.re + z.im * z.im < 1 → z ∈ Applications.N5.disk",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.integrable_disk",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 50,
-      "end": 53,
-      "signature": "∀ {f : ℂ → ℝ},\n  Continuous f → MeasureTheory.IntegrableOn f Applications.N5.disk MeasureTheory.volume",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.integral_affine",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 67,
-      "end": 77,
-      "signature": "∀ (a b c : ℝ),\n  ∫ (z : ℂ) in Applications.N5.disk, Applications.N5.affine a b c z =\n    Applications.N5.mass * a",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.integrable_disk",
-        "Applications.N5.mass",
-        "Applications.N5.odd_integral"
-      ]
-    },
-    {
-      "name": "Applications.N5.mass",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 39,
-      "end": 39,
-      "signature": "ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.mass_pos",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 45,
-      "end": 48,
-      "signature": "0 < Applications.N5.mass",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.mass"
-      ]
-    },
-    {
-      "name": "Applications.N5.noUniformBound",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 205,
-      "end": 238,
-      "signature": "ContDiff ℝ 2 Applications.N5.test ∧\n  MeasureTheory.IntegrableOn Applications.N5.test Applications.N5.disk\n      MeasureTheory.volume ∧\n    (∀ (a b c : ℝ),\n        MeasureTheory.IntegrableOn (Applications.N5.affine a b c) Applications.N5.disk\n          MeasureTheory.volume) ∧\n      ∀ (C : ℝ),\n        0 ≤ C →\n          ∃ x w,\n            Applications.N5.admissible x ∧\n              Applications.N5.optimizer x w ∧\n                w.mid < 0 ∧\n                  (∀ (v : Applications.N5.Triple ℝ),\n                      Applications.N5.exactOnAffine x v → v = w) ∧\n                    C <\n                      |(∫ (z : ℂ) in Applications.N5.disk, Applications.N5.test z) -\n                          Applications.N5.sample x w Applications.N5.test|",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.admissible",
-        "Applications.N5.affine",
-        "Applications.N5.affine_integrable",
-        "Applications.N5.disk",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.feasible",
-        "Applications.N5.height",
-        "Applications.N5.height_bounds",
-        "Applications.N5.integrable_disk",
-        "Applications.N5.mass",
-        "Applications.N5.mass_pos",
-        "Applications.N5.nodes",
-        "Applications.N5.optimal",
-        "Applications.N5.optimizer",
-        "Applications.N5.sample",
-        "Applications.N5.sample_test",
-        "Applications.N5.test",
-        "Applications.N5.test_smooth",
-        "Applications.N5.unique_weights",
-        "Applications.N5.valid_nodes",
-        "Applications.N5.weights"
-      ],
-      "claim": "N5-T2.1@1"
-    },
-    {
-      "name": "Applications.N5.nodes",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 115,
-      "end": 117,
-      "signature": "ℝ → Applications.N5.Triple ℂ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple"
-      ]
-    },
-    {
-      "name": "Applications.N5.odd_integral",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 55,
-      "end": 65,
-      "signature": "∀ (f : ℂ → ℝ), (∀ (z : ℂ), f (-z) = -f z) → ∫ (z : ℂ) in Applications.N5.disk, f z = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk"
-      ]
-    },
-    {
-      "name": "Applications.N5.optimal",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 192,
-      "end": 197,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    Applications.N5.optimizer (Applications.N5.nodes (Applications.N5.height t))\n      (Applications.N5.weights t)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.cost",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.feasible",
-        "Applications.N5.height",
-        "Applications.N5.height_bounds",
-        "Applications.N5.nodes",
-        "Applications.N5.optimizer",
-        "Applications.N5.unique_weights",
-        "Applications.N5.weights"
-      ]
-    },
-    {
-      "name": "Applications.N5.optimizer",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 102,
-      "end": 104,
-      "signature": "Applications.N5.Triple ℂ → Applications.N5.Triple ℝ → Prop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.cost",
-        "Applications.N5.exactOnAffine"
-      ]
-    },
-    {
-      "name": "Applications.N5.sample",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 94,
-      "end": 95,
-      "signature": "Applications.N5.Triple ℂ → Applications.N5.Triple ℝ → (ℂ → ℝ) → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple"
-      ]
-    },
-    {
-      "name": "Applications.N5.sample_test",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 199,
-      "end": 202,
-      "signature": "∀ (t : ℝ),\n  Applications.N5.sample (Applications.N5.nodes (Applications.N5.height t))\n      (Applications.N5.weights t) Applications.N5.test =\n    Applications.N5.mass * (t + 1) / 16",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.height",
-        "Applications.N5.mass",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.test",
-        "Applications.N5.weights"
-      ]
-    },
-    {
-      "name": "Applications.N5.test",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 41,
-      "end": 41,
-      "signature": "ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5.test_smooth",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 84,
-      "end": 85,
-      "signature": "ContDiff ℝ 2 Applications.N5.test",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.test"
-      ]
-    },
-    {
-      "name": "Applications.N5.unique_weights",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 180,
-      "end": 190,
-      "signature": "∀ {r : ℝ},\n  1 / 4 < r →\n    ∀ {w v : Applications.N5.Triple ℝ},\n      Applications.N5.exactOnAffine (Applications.N5.nodes r) w →\n        Applications.N5.exactOnAffine (Applications.N5.nodes r) v → w = v",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.nodes",
-        "Applications.N5.sample"
-      ]
-    },
-    {
-      "name": "Applications.N5.valid_nodes",
-      "module": "Applications.N5",
-      "kind": "theorem",
-      "start": 124,
-      "end": 151,
-      "signature": "∀ {r : ℝ}, 1 / 4 < r → r < 1 / 2 → Applications.N5.admissible (Applications.N5.nodes r)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.admissible",
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.in_disk",
-        "Applications.N5.nodes"
-      ]
-    },
-    {
-      "name": "Applications.N5.weights",
-      "module": "Applications.N5",
-      "kind": "definition",
-      "start": 156,
-      "end": 157,
-      "signature": "ℝ → Applications.N5.Triple ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.mass"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh",
-      "module": "Applications.N5Compatibility",
-      "kind": "inductive",
-      "start": 43,
-      "end": 59,
-      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [NormedSpace ℝ E] →\n      [inst : MeasurableSpace E] →\n        [DecidableEq E] →\n          (ι : Type u_4) →\n            (κ : Type u_5) →\n              [Fintype ι] →\n                [Fintype κ] →\n                  MeasureTheory.Measure E →\n                    ℝ →\n                      ℝ →\n                        ℝ →\n                          ℝ →\n                            ℝ →\n                              ℝ → ℝ → ℕ → (E → ℝ) → (E → ℝ) → Type (max (max u_1 u_4) u_5)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Compatibility.rates",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.discrete",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 83,
-      "end": 84,
-      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : NormedAddCommGroup E] →\n        [inst_1 : NormedSpace ℝ E] →\n          [inst_2 : MeasurableSpace E] →\n            [inst_3 : Fintype ι] →\n              [inst_4 : Fintype κ] →\n                [inst_5 : DecidableEq E] →\n                  {μ : MeasureTheory.Measure E} →\n                    {δ α A L W C R : ℝ} →\n                      {n : ℕ} →\n                        {u f : E → ℝ} →\n                          Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f →\n                            (E → ℝ) → E → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.discrete_eq",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 87,
-      "end": 91,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] [inst_5 : DecidableEq E] {μ : MeasureTheory.Measure E}\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f) (v : E → ℝ) (x : E),\n  S.discrete v x =\n    δ ^ (-↑(Module.finrank ℝ E) - 1) *\n      NonlocalKernel.Quadrature.eval Finset.univ (S.w x) fun j =>\n        S.K x (S.z x j) * (v x - v (S.z x j))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.discrete",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.equation",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 75,
-      "end": 77,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] [inst_5 : DecidableEq E] {μ : MeasureTheory.Measure E}\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f),\n  ∀ x ∈ S.free,\n    NonlocalKernel.DiscreteComparison.op\n        (Applications.N5Compatibility.rates δ S.K S.z S.w) S.z 0 S.solution x =\n      f x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.Mesh.solvable",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.Solves",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.exterior",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 80,
-      "end": 81,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] [inst_5 : DecidableEq E] {μ : MeasureTheory.Measure E}\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f),\n  ∀ x ∉ S.free, S.solution x = u x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.Mesh.solvable",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.Solves",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.operator_error",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 93,
-      "end": 96,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  [inst_7 : DecidableEq E] {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure]\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f),\n  ∀ x ∈ S.free,\n    |S.discrete u x - Applications.N5Compatibility.continuum μ δ S.K u x| ≤\n      Applications.N5Compatibility.budget μ δ α A L W n",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.discrete",
-        "Applications.N5Compatibility.Mesh.discrete_eq",
-        "Applications.N5Compatibility.budget",
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "Applications.N5Repair.Fit.scaled",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.peak",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 110,
-      "end": 110,
-      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : NormedAddCommGroup E] →\n        [inst_1 : NormedSpace ℝ E] →\n          [inst_2 : MeasurableSpace E] →\n            [inst_3 : Fintype ι] →\n              [inst_4 : Fintype κ] →\n                [inst_5 : DecidableEq E] →\n                  {μ : MeasureTheory.Measure E} →\n                    {δ α A L W C R : ℝ} →\n                      {n : ℕ} →\n                        {u f : E → ℝ} →\n                          Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f →\n                            (E → ℝ) → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.peak_nonneg",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 113,
-      "end": 115,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] [inst_5 : DecidableEq E] {μ : MeasureTheory.Measure E}\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f) (e : E → ℝ),\n  0 ≤ S.peak e",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.peak"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.solution",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 72,
-      "end": 72,
-      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : NormedAddCommGroup E] →\n        [inst_1 : NormedSpace ℝ E] →\n          [inst_2 : MeasurableSpace E] →\n            [inst_3 : Fintype ι] →\n              [inst_4 : Fintype κ] →\n                [inst_5 : DecidableEq E] →\n                  {μ : MeasureTheory.Measure E} →\n                    {δ α A L W C R : ℝ} →\n                      {n : ℕ} →\n                        {u f : E → ℝ} →\n                          Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f →\n                            E → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.solvable",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.Solves"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.solution_error",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 98,
-      "end": 108,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  [inst_7 : DecidableEq E] {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure]\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f),\n  ∀ x ∈ S.free,\n    |S.solution x - u x| ≤ C * (Applications.N5Compatibility.budget μ δ α A L W n + R)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.equation",
-        "Applications.N5Compatibility.Mesh.exterior",
-        "Applications.N5Compatibility.Mesh.operator_error",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.budget",
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.errorBound",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.op",
-        "NonlocalKernel.DiscreteComparison.op_sub",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.Mesh.solvable",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 64,
-      "end": 70,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] [inst_5 : DecidableEq E] {μ : MeasureTheory.Measure E}\n  {δ α A L W C R : ℝ} {n : ℕ} {u f : E → ℝ}\n  (S : Applications.N5Compatibility.Mesh ι κ μ δ α A L W C R n u f),\n  ∃! v,\n    NonlocalKernel.DiscreteComparison.Solves S.free\n      (Applications.N5Compatibility.rates δ S.K S.z S.w) S.z 0 f u v",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.rates",
-        "NonlocalKernel.DiscreteComparison.Solves",
-        "NonlocalKernel.DiscreteComparison.dirichlet",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5Compatibility.budget",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 40,
-      "end": 41,
-      "signature": "{E : Type u_1} →\n  [NormedAddCommGroup E] →\n    [inst : MeasurableSpace E] → MeasureTheory.Measure E → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Compatibility.compatible",
-      "module": "Applications.N5Compatibility",
-      "kind": "theorem",
-      "start": 118,
-      "end": 147,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  [inst_7 : DecidableEq E] {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure]\n  {α A L W C : ℝ} {n : ℕ} {u f : E → ℝ} {M : ℝ},\n  0 < M →\n    ∀ {h r : ℕ → ℝ},\n      Filter.Tendsto h Filter.atTop (nhds 0) →\n        Filter.Tendsto r Filter.atTop (nhds 0) →\n          α < ↑n →\n            ∀\n              (T :\n                (k : ℕ) →\n                  Applications.N5Compatibility.Mesh ι κ μ (M * h k) α A L W C (r k) n u\n                    f),\n              Filter.Tendsto\n                  (fun k =>\n                    (T k).peak fun x =>\n                      (T k).discrete u x -\n                        Applications.N5Compatibility.continuum μ (M * h k) (T k).K u x)\n                  Filter.atTop (nhds 0) ∧\n                Filter.Tendsto (fun k => (T k).peak fun x => (T k).solution x - u x)\n                  Filter.atTop (nhds 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.discrete",
-        "Applications.N5Compatibility.Mesh.operator_error",
-        "Applications.N5Compatibility.Mesh.peak",
-        "Applications.N5Compatibility.Mesh.peak_nonneg",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.Mesh.solution_error",
-        "Applications.N5Compatibility.budget",
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Repair.Fit",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ],
-      "claim": "N5-R2@1"
-    },
-    {
-      "name": "Applications.N5Compatibility.continuum",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 36,
-      "end": 38,
-      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [NormedSpace ℝ E] →\n      [inst : MeasurableSpace E] →\n        MeasureTheory.Measure E → ℝ → (E → E → ℝ) → (E → ℝ) → E → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Compatibility.rates",
-      "module": "Applications.N5Compatibility",
-      "kind": "definition",
-      "start": 32,
-      "end": 34,
-      "signature": "{E : Type u_1} →\n  {κ : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [NormedSpace ℝ E] → ℝ → (E → E → ℝ) → (E → κ → E) → (E → κ → ℝ) → E → κ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.J",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 29,
-      "end": 29,
-      "signature": "Type",
-      "axioms": [],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.action",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 153,
-      "end": 162,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (v : ℝ → ℝ) (x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n          (Applications.N5Cubic.node δ) 0 v x =\n        (16 / 15 * (v x - v (x - δ / 2)) + 32 / 45 * (v x - v (x + 3 * δ / 4))) / δ ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.offset",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.weight",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.basis",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 37,
-      "end": 37,
-      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.continuum_cubic",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 133,
-      "end": 144,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5Compatibility.continuum MeasureTheory.volume δ\n          (Applications.N5Cubic.kernel δ) Applications.N5Cubic.cubic x =\n        Applications.N5Cubic.source x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.source"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.cubic",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 31,
-      "end": 31,
-      "signature": "ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.cubic_remainder",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 91,
-      "end": 102,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.SingularQuadrature.Remainder x δ 1 (↑2 + 1) 1 1\n        (Applications.N5Cubic.kernel δ x)\n        (fun y => Applications.N5Cubic.cubic x - Applications.N5Cubic.cubic y)\n        (Applications.N5Cubic.taylor x)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.taylor",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.design",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 64,
-      "end": 64,
-      "signature": "Matrix Applications.N5Cubic.J Applications.N5Cubic.J ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.offset"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.discrete_cubic",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 164,
-      "end": 169,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n          (Applications.N5Cubic.node δ) 0 Applications.N5Cubic.cubic x =\n        Applications.N5Cubic.source x - δ / 6",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.action",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.source",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.exact_defect",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 171,
-      "end": 174,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      |NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row δ)\n              (Applications.N5Cubic.node δ) 0 Applications.N5Cubic.cubic x -\n            Applications.N5Compatibility.continuum MeasureTheory.volume δ\n              (Applications.N5Cubic.kernel δ) Applications.N5Cubic.cubic x| =\n        δ / 6",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.continuum_cubic",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.discrete_cubic",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.source",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.fit",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 104,
-      "end": 122,
-      "signature": "{δ : ℝ} →\n  0 < δ →\n    (x : ℝ) →\n      Applications.N5Repair.Fit Applications.N5Cubic.J MeasureTheory.volume x δ 1 1 1 2\n        (Applications.N5Cubic.kernel δ x)\n        (fun y => Applications.N5Cubic.cubic x - Applications.N5Cubic.cubic y)\n        (Applications.N5Cubic.node δ x) (Applications.N5Cubic.weight δ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.cubic_remainder",
-        "Applications.N5Cubic.inside",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.least",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.taylor",
-        "Applications.N5Cubic.weight",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Repair.Fit",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.inside",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 42,
-      "end": 44,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ) (j : Applications.N5Cubic.J),\n      Applications.N5Cubic.node δ x j ∈ Metric.ball x δ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.offset"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.kernel",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 33,
-      "end": 33,
-      "signature": "ℝ → ℝ → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.least",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 78,
-      "end": 89,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      NonlocalKernel.MinimumNorm.IsMinimum\n        (Applications.N5MinimumNorm.samples (Applications.N5Cubic.basis δ x)\n          (Applications.N5Cubic.node δ x))\n        (Applications.N5MinimumNorm.moments (Applications.N5Cubic.basis δ x)\n          (MeasureTheory.volume.restrict (Metric.ball x δ)))\n        (Applications.N5Cubic.weight δ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis",
-        "Applications.N5Cubic.design",
-        "Applications.N5Cubic.lower",
-        "Applications.N5Cubic.moments_eq",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.offset",
-        "Applications.N5Cubic.samples_eq",
-        "Applications.N5Cubic.weight",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.independent_of_lower"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.lower",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 72,
-      "end": 76,
-      "signature": "∀ (c : Applications.N5Cubic.J → ℝ),\n  1 / 16 * NonlocalKernel.MinimumNorm.cost c ≤\n    NonlocalKernel.MinimumNorm.cost (Applications.N5Cubic.design.transpose.mulVec c)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.design",
-        "Applications.N5Cubic.offset",
-        "NonlocalKernel.MinimumNorm.cost"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.moments_eq",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 58,
-      "end": 62,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5MinimumNorm.moments (Applications.N5Cubic.basis δ x)\n          (MeasureTheory.volume.restrict (Metric.ball x δ)) =\n        ![2 * δ, 0, 2 * δ / 3]",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis",
-        "Applications.N5Cubic.relative_moment",
-        "Applications.N5MinimumNorm.moments"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.node",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 35,
-      "end": 35,
-      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.offset"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.offset",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 34,
-      "end": 34,
-      "signature": "Applications.N5Cubic.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.relative_moment",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 49,
-      "end": 56,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ) (i : Applications.N5Cubic.J),\n      ∫ (y : ℝ) in Metric.ball x δ, Applications.N5Cubic.basis δ x i y =\n        (δ ^ (↑i + 1) - (-δ) ^ (↑i + 1)) / (↑↑i + 1) / δ ^ ↑i",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.row",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 148,
-      "end": 148,
-      "signature": "ℝ → ℝ → Applications.N5Cubic.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.rates",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.weight"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.row_pos",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 150,
-      "end": 151,
-      "signature": "∀ {δ : ℝ},\n  0 < δ → ∀ (x : ℝ) (j : Applications.N5Cubic.J), 0 < Applications.N5Cubic.row δ x j",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.weight",
-        "Applications.N5Cubic.weight_pos"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.samples_eq",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 66,
-      "end": 70,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    ∀ (x : ℝ),\n      Applications.N5MinimumNorm.samples (Applications.N5Cubic.basis δ x)\n          (Applications.N5Cubic.node δ x) =\n        Applications.N5Cubic.design",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis",
-        "Applications.N5Cubic.design",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.offset",
-        "Applications.N5MinimumNorm.samples"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.source",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 32,
-      "end": 32,
-      "signature": "ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.stable",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 124,
-      "end": 131,
-      "signature": "∀ {δ : ℝ} (hd : 0 < δ) (x : ℝ), (Applications.N5Cubic.fit hd x).Stable 16",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.basis",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.design",
-        "Applications.N5Cubic.fit",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.lower",
-        "Applications.N5Cubic.moments_eq",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.samples_eq",
-        "Applications.N5Cubic.weight",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "NonlocalKernel.MinimumNorm.cost"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.taylor",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 38,
-      "end": 38,
-      "signature": "ℝ → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Cubic.weight",
-      "module": "Applications.N5Cubic",
-      "kind": "definition",
-      "start": 36,
-      "end": 36,
-      "signature": "ℝ → Applications.N5Cubic.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J"
-      ]
-    },
-    {
-      "name": "Applications.N5Cubic.weight_pos",
-      "module": "Applications.N5Cubic",
-      "kind": "theorem",
-      "start": 46,
-      "end": 47,
-      "signature": "∀ {δ : ℝ}, 0 < δ → ∀ (j : Applications.N5Cubic.J), 0 < Applications.N5Cubic.weight δ j",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.weight"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.cap",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 74,
-      "end": 75,
-      "signature": "ℝ → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5CubicMesh.cap_row",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 81,
-      "end": 86,
-      "signature": "∀ {d : ℝ},\n  0 < d →\n    ∀ (r x : ℝ),\n      NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n          (Applications.N5Cubic.node d) 0 (Applications.N5CubicMesh.cap r) x =\n        2 / 3",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.action",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5CubicMesh.cap",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.cap_upper",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 77,
-      "end": 79,
-      "signature": "∀ (r x : ℝ), Applications.N5CubicMesh.cap r x ≤ 1 / 4 + r + r ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.cap"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.center",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 50,
-      "end": 56,
-      "signature": "∀ (k : ℕ), 1 / 2 ∈ Applications.N5CubicMesh.grid k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.clipped_large",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 119,
-      "end": 131,
-      "signature": "∀ (k : ℕ) {x : ℝ},\n  x ∈ Applications.N5CubicMesh.grid k →\n    2 / 3 ≤\n      NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap (Applications.N5CubicMesh.radius k)) x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.cap_row",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.inside_grid",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_pos",
-        "Applications.N5CubicMesh.row_order",
-        "NonlocalKernel.DiscreteComparison.extend",
-        "NonlocalKernel.DiscreteComparison.op",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.clipped_small",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 95,
-      "end": 117,
-      "signature": "∀ (k : ℕ) {x : ℝ},\n  x ∈ Applications.N5CubicMesh.grid k →\n    NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap 0) x ≤\n      2 / 3",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.cap_row",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.grid_of_interior",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_pos",
-        "Applications.N5CubicMesh.row_order",
-        "NonlocalKernel.DiscreteComparison.extend",
-        "NonlocalKernel.DiscreteComparison.op",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.converges",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 241,
-      "end": 243,
-      "signature": "Filter.Tendsto Applications.N5CubicMesh.peak Filter.atTop (nhds 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.discrete",
-        "Applications.N5Compatibility.Mesh.peak",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.compatible",
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.source",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.h_limit",
-        "Applications.N5CubicMesh.mesh",
-        "Applications.N5CubicMesh.peak"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.err",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 162,
-      "end": 162,
-      "signature": "ℕ → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.source",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.mesh"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.error_equation",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 165,
-      "end": 174,
-      "signature": "∀ (k : ℕ),\n  ∀ x ∈ Applications.N5CubicMesh.grid k,\n    NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.err k) x =\n      Applications.N5CubicMesh.radius k / 6",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh.equation",
-        "Applications.N5Compatibility.Mesh.exterior",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.discrete_cubic",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.source",
-        "Applications.N5CubicMesh.err",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.mesh",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_pos",
-        "NonlocalKernel.DiscreteComparison.extend",
-        "NonlocalKernel.DiscreteComparison.extend_eq",
-        "NonlocalKernel.DiscreteComparison.jump",
-        "NonlocalKernel.DiscreteComparison.op",
-        "NonlocalKernel.DiscreteComparison.op_sub",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.grid",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 27,
-      "end": 28,
-      "signature": "ℕ → Finset ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.grid_of_interior",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 67,
-      "end": 72,
-      "signature": "∀ (k : ℕ) (i : ℤ),\n  0 < ↑i * Applications.N5CubicMesh.h k →\n    ↑i * Applications.N5CubicMesh.h k < 1 →\n      ↑i * Applications.N5CubicMesh.h k ∈ Applications.N5CubicMesh.grid k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.h_pos"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.h",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 25,
-      "end": 25,
-      "signature": "ℕ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5CubicMesh.h_limit",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 38,
-      "end": 44,
-      "signature": "Filter.Tendsto Applications.N5CubicMesh.h Filter.atTop (nhds 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.h_pos",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 30,
-      "end": 30,
-      "signature": "∀ (k : ℕ), 0 < Applications.N5CubicMesh.h k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.inside_grid",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 58,
-      "end": 65,
-      "signature": "∀ (k : ℕ) {x : ℝ}, x ∈ Applications.N5CubicMesh.grid k → 0 < x ∧ x < 1",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.h_pos"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.mesh",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 133,
-      "end": 160,
-      "signature": "(k : ℕ) →\n  Applications.N5Compatibility.Mesh Applications.N5Cubic.J Applications.N5Cubic.J\n    MeasureTheory.volume (4 * Applications.N5CubicMesh.h k) 1 1 1 16 5 0 2\n    Applications.N5Cubic.cubic Applications.N5Cubic.source",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.continuum",
-        "Applications.N5Compatibility.rates",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.continuum_cubic",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.fit",
-        "Applications.N5Cubic.kernel",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.row_pos",
-        "Applications.N5Cubic.source",
-        "Applications.N5Cubic.stable",
-        "Applications.N5Cubic.weight",
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.cap_upper",
-        "Applications.N5CubicMesh.center",
-        "Applications.N5CubicMesh.clipped_large",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.inside_grid",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_le",
-        "Applications.N5CubicMesh.radius_pos",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "NonlocalKernel.DiscreteComparison.restricted",
-        "NonlocalKernel.DiscreteComparison.restricted_scale"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.normalized_bounds",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 206,
-      "end": 231,
-      "signature": "∀ (k : ℕ),\n  1 / 16 ≤ Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k ∧\n    Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k ≤\n      (1 / 4 + Applications.N5CubicMesh.radius k +\n          Applications.N5CubicMesh.radius k ^ 2) /\n        4",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.cap_upper",
-        "Applications.N5CubicMesh.center",
-        "Applications.N5CubicMesh.err",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.inside_grid",
-        "Applications.N5CubicMesh.peak",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_pos",
-        "Applications.N5CubicMesh.sandwich",
-        "Applications.N5CubicMesh.trial",
-        "NonlocalKernel.DiscreteComparison.extend"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.normalized_limit",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 233,
-      "end": 239,
-      "signature": "Filter.Tendsto\n  (fun k => Applications.N5CubicMesh.peak k / Applications.N5CubicMesh.radius k)\n  Filter.atTop (nhds (1 / 16))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.normalized_bounds",
-        "Applications.N5CubicMesh.peak",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_limit"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.peak",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 163,
-      "end": 163,
-      "signature": "ℕ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.center",
-        "Applications.N5CubicMesh.err",
-        "Applications.N5CubicMesh.grid"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.radius",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 26,
-      "end": 26,
-      "signature": "ℕ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.radius_le",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 33,
-      "end": 36,
-      "signature": "∀ (k : ℕ), Applications.N5CubicMesh.radius k ≤ 1",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.radius"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.radius_limit",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 46,
-      "end": 48,
-      "signature": "Filter.Tendsto Applications.N5CubicMesh.radius Filter.atTop (nhds 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.h_limit",
-        "Applications.N5CubicMesh.radius"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.radius_pos",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 31,
-      "end": 31,
-      "signature": "∀ (k : ℕ), 0 < Applications.N5CubicMesh.radius k",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.h_pos",
-        "Applications.N5CubicMesh.radius"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.row_order",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 88,
-      "end": 93,
-      "signature": "∀ {d x : ℝ},\n  0 < d →\n    ∀ {a b : ℝ → ℝ},\n      a x = b x →\n        b (x - d / 2) ≤ a (x - d / 2) →\n          b (x + 3 * d / 4) ≤ a (x + 3 * d / 4) →\n            NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n                (Applications.N5Cubic.node d) 0 a x ≤\n              NonlocalKernel.DiscreteComparison.op (Applications.N5Cubic.row d)\n                (Applications.N5Cubic.node d) 0 b x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.action",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "NonlocalKernel.DiscreteComparison.op"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.sandwich",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 187,
-      "end": 204,
-      "signature": "∀ (k : ℕ),\n  Applications.N5CubicMesh.trial k 0 ≤ Applications.N5CubicMesh.err k ∧\n    Applications.N5CubicMesh.err k ≤\n      Applications.N5CubicMesh.trial k (Applications.N5CubicMesh.radius k)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Compatibility.Mesh",
-        "Applications.N5Compatibility.Mesh.exterior",
-        "Applications.N5Compatibility.Mesh.solution",
-        "Applications.N5Compatibility.rates",
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.cubic",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5Cubic.row_pos",
-        "Applications.N5Cubic.source",
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.clipped_large",
-        "Applications.N5CubicMesh.clipped_small",
-        "Applications.N5CubicMesh.err",
-        "Applications.N5CubicMesh.error_equation",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.h",
-        "Applications.N5CubicMesh.mesh",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.radius_pos",
-        "Applications.N5CubicMesh.trial",
-        "Applications.N5CubicMesh.trial_equation",
-        "NonlocalKernel.DiscreteComparison.compare",
-        "NonlocalKernel.DiscreteComparison.extend",
-        "NonlocalKernel.DiscreteComparison.restricted"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.trial",
-      "module": "Applications.N5CubicMesh",
-      "kind": "definition",
-      "start": 176,
-      "end": 177,
-      "signature": "ℕ → ℝ → ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.radius",
-        "NonlocalKernel.DiscreteComparison.extend"
-      ]
-    },
-    {
-      "name": "Applications.N5CubicMesh.trial_equation",
-      "module": "Applications.N5CubicMesh",
-      "kind": "theorem",
-      "start": 179,
-      "end": 185,
-      "signature": "∀ (k : ℕ) (r x : ℝ),\n  NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n      (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n      (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n      (Applications.N5CubicMesh.trial k r) x =\n    Applications.N5CubicMesh.radius k / 4 *\n      NonlocalKernel.DiscreteComparison.restricted (Applications.N5CubicMesh.grid k)\n        (Applications.N5Cubic.row (Applications.N5CubicMesh.radius k))\n        (Applications.N5Cubic.node (Applications.N5CubicMesh.radius k)) 0\n        (Applications.N5CubicMesh.cap r) x",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Cubic.J",
-        "Applications.N5Cubic.node",
-        "Applications.N5Cubic.row",
-        "Applications.N5CubicMesh.cap",
-        "Applications.N5CubicMesh.grid",
-        "Applications.N5CubicMesh.radius",
-        "Applications.N5CubicMesh.trial",
-        "NonlocalKernel.DiscreteComparison.extend",
-        "NonlocalKernel.DiscreteComparison.extend_eq",
-        "NonlocalKernel.DiscreteComparison.op",
-        "NonlocalKernel.DiscreteComparison.restricted",
-        "NonlocalKernel.DiscreteComparison.restricted_scale"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.basis",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "definition",
-      "start": 95,
-      "end": 98,
-      "signature": "Fin 3 → ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.affine"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.constraints",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 37,
-      "end": 44,
-      "signature": "∀ {ι : Type u_1} {κ : Type u_2} {X : Type u_3} [inst : Fintype κ]\n  [inst_1 : MeasurableSpace X] (p : ι → X → ℝ) (x : κ → X) (μ : MeasureTheory.Measure X)\n  (v : κ → ℝ),\n  (Applications.N5MinimumNorm.samples p x).mulVec v =\n      Applications.N5MinimumNorm.moments p μ ↔\n    ∀ (i : ι),\n      NonlocalKernel.Quadrature.eval Finset.univ v (p i ∘ x) = ∫ (z : X), p i z ∂μ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.diskData",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "definition",
-      "start": 103,
-      "end": 103,
-      "signature": "Fin 3 → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5MinimumNorm.basis",
-        "Applications.N5MinimumNorm.moments"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.diskMatrix",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "definition",
-      "start": 100,
-      "end": 101,
-      "signature": "ℝ → Matrix (Fin 3) (Fin 3) ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.height",
-        "Applications.N5.nodes",
-        "Applications.N5MinimumNorm.basis",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.disk_conditioning",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 144,
-      "end": 159,
-      "signature": "∀ {t σ : ℝ},\n  1 < t →\n    (∀ (c : Fin 3 → ℝ),\n        σ * NonlocalKernel.MinimumNorm.cost c ≤\n          NonlocalKernel.MinimumNorm.cost\n            ((Applications.N5MinimumNorm.diskMatrix t).transpose.mulVec c)) →\n      σ ≤ 1 / (17 * t ^ 2)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.height",
-        "Applications.N5.nodes",
-        "Applications.N5MinimumNorm.diskMatrix",
-        "Applications.N5MinimumNorm.synthesis",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.MinimumNorm.cost"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.disk_independent",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 111,
-      "end": 126,
-      "signature": "∀ {t : ℝ}, 1 < t → LinearIndependent ℝ (Applications.N5MinimumNorm.diskMatrix t).row",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.height",
-        "Applications.N5.height_bounds",
-        "Applications.N5.nodes",
-        "Applications.N5.valid_nodes",
-        "Applications.N5MinimumNorm.diskMatrix",
-        "Applications.N5MinimumNorm.synthesis",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.disk_weights",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 128,
-      "end": 142,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    NonlocalKernel.MinimumNorm.weights (Applications.N5MinimumNorm.diskMatrix t)\n        Applications.N5MinimumNorm.diskData =\n      Applications.N5Weights.index (Applications.N5.weights t)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.feasible",
-        "Applications.N5.height",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.weights",
-        "Applications.N5MinimumNorm.basis",
-        "Applications.N5MinimumNorm.constraints",
-        "Applications.N5MinimumNorm.diskData",
-        "Applications.N5MinimumNorm.diskMatrix",
-        "Applications.N5MinimumNorm.disk_independent",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Weights.eval_eq_sample",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.isMinimum_weights",
-        "NonlocalKernel.MinimumNorm.weights",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.minimum_norm_formula",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 61,
-      "end": 90,
-      "signature": "∀ {ι : Type u_1} {κ : Type u_2} {X : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ]\n  [inst_2 : MeasurableSpace X] [inst_3 : DecidableEq ι] (p : ι → X → ℝ) (x : κ → X)\n  (μ : MeasureTheory.Measure X),\n  (∀ (i : ι), MeasureTheory.Integrable (p i) μ) →\n    LinearIndependent ℝ (Applications.N5MinimumNorm.samples p x).row →\n      have B := Applications.N5MinimumNorm.samples p x;\n      have g := Applications.N5MinimumNorm.moments p μ;\n      have w := B.transpose.mulVec ((B * B.transpose)⁻¹.mulVec g);\n      have multiplier := -(B * B.transpose)⁻¹.mulVec g;\n      IsUnit (B * B.transpose).det ∧\n        w + B.transpose.mulVec multiplier = 0 ∧\n          B.mulVec w = g ∧\n            (∀ (i : ι),\n                NonlocalKernel.Quadrature.eval Finset.univ w (p i ∘ x) =\n                  ∫ (z : X), p i z ∂μ) ∧\n              (∀ (c : ι → ℝ),\n                  (NonlocalKernel.Quadrature.eval Finset.univ w fun j =>\n                      ∑ i, c i * p i (x j)) =\n                    ∫ (z : X), ∑ i, c i * p i z ∂μ) ∧\n                (∀ (v : κ → ℝ),\n                    B.mulVec v = g →\n                      NonlocalKernel.MinimumNorm.cost v =\n                        NonlocalKernel.MinimumNorm.cost w +\n                          NonlocalKernel.MinimumNorm.cost (v - w)) ∧\n                  ∀ (v : κ → ℝ), NonlocalKernel.MinimumNorm.IsMinimum B g v ↔ v = w",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.constraints",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5MinimumNorm.span_exact",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.IsMinimum.unique",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.cost_gap",
-        "NonlocalKernel.MinimumNorm.gram_invertible",
-        "NonlocalKernel.MinimumNorm.gram_solve",
-        "NonlocalKernel.MinimumNorm.isMinimum_weights",
-        "NonlocalKernel.MinimumNorm.weights",
-        "NonlocalKernel.Quadrature.eval"
-      ],
-      "claim": "N5-Eq2.5@1"
-    },
-    {
-      "name": "Applications.N5MinimumNorm.moments",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "definition",
-      "start": 33,
-      "end": 34,
-      "signature": "{ι : Type u_1} →\n  {X : Type u_3} →\n    [inst : MeasurableSpace X] → (ι → X → ℝ) → MeasureTheory.Measure X → ι → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5MinimumNorm.samples",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "definition",
-      "start": 30,
-      "end": 31,
-      "signature": "{ι : Type u_1} → {κ : Type u_2} → {X : Type u_3} → (ι → X → ℝ) → (κ → X) → Matrix ι κ ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5MinimumNorm.span_exact",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 46,
-      "end": 58,
-      "signature": "∀ {ι : Type u_1} {κ : Type u_2} {X : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ]\n  [inst_2 : MeasurableSpace X] (p : ι → X → ℝ) (x : κ → X) (μ : MeasureTheory.Measure X),\n  (∀ (i : ι), MeasureTheory.Integrable (p i) μ) →\n    ∀ {w : κ → ℝ},\n      (Applications.N5MinimumNorm.samples p x).mulVec w =\n          Applications.N5MinimumNorm.moments p μ →\n        ∀ (c : ι → ℝ),\n          (NonlocalKernel.Quadrature.eval Finset.univ w fun j => ∑ i, c i * p i (x j)) =\n            ∫ (z : X), ∑ i, c i * p i z ∂μ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "NonlocalKernel.MinimumNorm.exact_span",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5MinimumNorm.synthesis",
-      "module": "Applications.N5MinimumNorm",
-      "kind": "theorem",
-      "start": 105,
-      "end": 109,
-      "signature": "∀ (t : ℝ) (c : Fin 3 → ℝ) (j : Fin 3),\n  (Applications.N5MinimumNorm.diskMatrix t).transpose.mulVec c j =\n    Applications.N5.affine (c 0) (c 1) (c 2)\n      (Applications.N5Weights.index (Applications.N5.nodes (Applications.N5.height t)) j)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.affine",
-        "Applications.N5.height",
-        "Applications.N5.nodes",
-        "Applications.N5MinimumNorm.basis",
-        "Applications.N5MinimumNorm.diskMatrix",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.J",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 30,
-      "end": 30,
-      "signature": "Type",
-      "axioms": [],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Refinement.away",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 60,
-      "end": 66,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (j : Applications.N5Refinement.J),\n        δ / 32 ≤ dist (Applications.N5Refinement.nodes δ j) 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.basis",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 37,
-      "end": 38,
-      "signature": "Applications.N5Refinement.J → ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.covers",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 85,
-      "end": 90,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ y ∈ Metric.ball 0 δ, ∃ j, dist y (Applications.N5Refinement.nodes δ j) ≤ 2 * δ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.inside",
-        "Applications.N5Refinement.nodes"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.data",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 43,
-      "end": 43,
-      "signature": "Applications.N5Refinement.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.design",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 42,
-      "end": 42,
-      "signature": "ℝ → Matrix Applications.N5Refinement.J Applications.N5Refinement.J ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.exact_quadratic",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 163,
-      "end": 179,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (r a b c d e f : ℝ),\n        have P := fun z =>\n          r * (a + b * z.re + c * z.im + d * z.re ^ 2 + e * z.re * z.im + f * z.im ^ 2);\n        NonlocalKernel.Quadrature.eval Finset.univ (Applications.N5Refinement.physical δ)\n            (P ∘ Applications.N5Refinement.nodes δ) =\n          ∫ (z : ℂ) in Metric.ball 0 δ, P z",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5MinimumNorm.span_exact",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.optimizer",
-        "Applications.N5Refinement.physical",
-        "Applications.N5Refinement.tests",
-        "Applications.N5Refinement.tests_integrable",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.fitted",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 44,
-      "end": 44,
-      "signature": "ℝ → Applications.N5Refinement.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5Refinement.design",
-        "NonlocalKernel.MinimumNorm.weights"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.independent",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 117,
-      "end": 123,
-      "signature": "∀ {δ : ℝ},\n  0 < δ → δ ≤ 1 / 32 → LinearIndependent ℝ (Applications.N5Refinement.design δ).row",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.unisolvent"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.inside",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 56,
-      "end": 58,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (j : Applications.N5Refinement.J),\n        Applications.N5Refinement.nodes δ j ∈ Metric.ball 0 δ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.relative",
-        "Applications.N5Refinement.relative_inside"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.moments_scaled",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 131,
-      "end": 140,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    Applications.N5MinimumNorm.moments (Applications.N5Refinement.tests δ)\n        (MeasureTheory.volume.restrict (Metric.ball 0 δ)) =\n      δ ^ 2 • Applications.N5Refinement.data",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis",
-        "Applications.N5Refinement.data",
-        "Applications.N5Refinement.tests"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.nodes",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 35,
-      "end": 35,
-      "signature": "ℝ → Applications.N5Refinement.J → ℂ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.optimizer",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 142,
-      "end": 152,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      NonlocalKernel.MinimumNorm.IsMinimum\n        (Applications.N5MinimumNorm.samples (Applications.N5Refinement.tests δ)\n          (Applications.N5Refinement.nodes δ))\n        (Applications.N5MinimumNorm.moments (Applications.N5Refinement.tests δ)\n          (MeasureTheory.volume.restrict (Metric.ball 0 δ)))\n        (Applications.N5Refinement.physical δ)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.fitted",
-        "Applications.N5Refinement.independent",
-        "Applications.N5Refinement.moments_scaled",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.physical",
-        "Applications.N5Refinement.samples_scaled",
-        "Applications.N5Refinement.tests",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.isMinimum_weights",
-        "NonlocalKernel.MinimumNorm.weights"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.physical",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 45,
-      "end": 45,
-      "signature": "ℝ → Applications.N5Refinement.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.fitted"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.relative",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 32,
-      "end": 33,
-      "signature": "ℝ → Applications.N5Refinement.J → ℂ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.relative_inside",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 51,
-      "end": 54,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (j : Applications.N5Refinement.J),\n        Applications.N5Refinement.relative δ j ∈ Applications.N5.disk",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.in_disk",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.samples_scaled",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 126,
-      "end": 128,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    Applications.N5MinimumNorm.samples (Applications.N5Refinement.tests δ)\n        (Applications.N5Refinement.nodes δ) =\n      Applications.N5Refinement.design δ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.relative",
-        "Applications.N5Refinement.tests"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.separated",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 68,
-      "end": 83,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (i j : Applications.N5Refinement.J),\n        i ≠ j →\n          δ / 16 ≤\n            dist (Applications.N5Refinement.nodes δ i)\n              (Applications.N5Refinement.nodes δ j)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.synthesis",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 93,
-      "end": 98,
-      "signature": "∀ (δ : ℝ) (c : Applications.N5Refinement.J → ℝ) (j : Applications.N5Refinement.J),\n  (Applications.N5Refinement.design δ).transpose.mulVec c j =\n    c 0 + c 1 * (Applications.N5Refinement.relative δ j).re +\n            c 2 * (Applications.N5Refinement.relative δ j).im +\n          c 3 * (Applications.N5Refinement.relative δ j).re ^ 2 +\n        c 4 * (Applications.N5Refinement.relative δ j).re *\n          (Applications.N5Refinement.relative δ j).im +\n      c 5 * (Applications.N5Refinement.relative δ j).im ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.relative"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.tests",
-      "module": "Applications.N5Refinement",
-      "kind": "definition",
-      "start": 40,
-      "end": 40,
-      "signature": "ℝ → Applications.N5Refinement.J → ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.tests_integrable",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 155,
-      "end": 161,
-      "signature": "∀ (δ : ℝ) (i : Applications.N5Refinement.J),\n  MeasureTheory.Integrable (Applications.N5Refinement.tests δ i)\n    (MeasureTheory.volume.restrict (Metric.ball 0 δ))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.basis",
-        "Applications.N5Refinement.tests"
-      ]
-    },
-    {
-      "name": "Applications.N5Refinement.unisolvent",
-      "module": "Applications.N5Refinement",
-      "kind": "theorem",
-      "start": 100,
-      "end": 115,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      ∀ (c : Applications.N5Refinement.J → ℝ),\n        (Applications.N5Refinement.design δ).transpose.mulVec c = 0 → c = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.relative",
-        "Applications.N5Refinement.synthesis"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.FullFit",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 163,
-      "end": 167,
-      "signature": "ℝ → (Applications.N5Refinement.J → ℝ) → Prop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.coefficients",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 120,
-      "end": 123,
-      "signature": "ℝ → Applications.N5Refinement.J → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.constant_moment",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 49,
-      "end": 52,
-      "signature": "Applications.N5Refinement.data 0 = Applications.N5.mass",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.mass",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.continuum",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 32,
-      "end": 33,
-      "signature": "ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5RefinementLimit.integrand"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.continuum_value",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 96,
-      "end": 118,
-      "signature": "∀ {δ : ℝ},\n  0 < δ → Applications.N5RefinementLimit.continuum δ = Applications.N5Refinement.data 3",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.integrable_disk",
-        "Applications.N5.odd_integral",
-        "Applications.N5.test",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5RefinementLimit.continuum",
-        "Applications.N5RefinementLimit.integrand",
-        "Applications.N5RefinementLimit.oddTerm",
-        "Applications.N5RefinementLimit.profile",
-        "Applications.N5RefinementLimit.second_moment"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.defect",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 38,
-      "end": 38,
-      "signature": "ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.mass",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.defect_limit",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 150,
-      "end": 161,
-      "signature": "0 < Applications.N5RefinementLimit.defect ∧\n  Filter.Tendsto\n    (fun δ =>\n      Applications.N5RefinementLimit.discrete δ -\n        Applications.N5RefinementLimit.continuum δ)\n    (nhdsWithin 0 (Set.Ioi 0)) (nhds Applications.N5RefinementLimit.defect)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5RefinementLimit.continuum",
-        "Applications.N5RefinementLimit.continuum_value",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.defect_positive",
-        "Applications.N5RefinementLimit.discrete",
-        "Applications.N5RefinementLimit.discrete_value",
-        "Applications.N5RefinementLimit.slope"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.defect_positive",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 92,
-      "end": 94,
-      "signature": "0 < Applications.N5RefinementLimit.defect",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.mass",
-        "Applications.N5.mass_pos",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.lower_moment"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.discrete",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 35,
-      "end": 36,
-      "signature": "ℝ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.physical",
-        "Applications.N5RefinementLimit.integrand",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.discrete_value",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 131,
-      "end": 148,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      Applications.N5RefinementLimit.discrete δ =\n        Applications.N5Refinement.data 3 + Applications.N5RefinementLimit.defect +\n          δ * Applications.N5RefinementLimit.slope",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.mass",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.fitted",
-        "Applications.N5Refinement.independent",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.physical",
-        "Applications.N5Refinement.relative",
-        "Applications.N5RefinementLimit.coefficients",
-        "Applications.N5RefinementLimit.constant_moment",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.discrete",
-        "Applications.N5RefinementLimit.first_moment",
-        "Applications.N5RefinementLimit.identity",
-        "Applications.N5RefinementLimit.integrand",
-        "Applications.N5RefinementLimit.oddTerm",
-        "Applications.N5RefinementLimit.profile",
-        "Applications.N5RefinementLimit.slope",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.exact_span",
-        "NonlocalKernel.MinimumNorm.isMinimum_weights",
-        "NonlocalKernel.MinimumNorm.weights",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.envelope",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 44,
-      "end": 47,
-      "signature": "∀ {δ : ℝ}, 0 < δ → ∀ {z : ℂ}, z ∈ Metric.ball 0 δ → z ≠ 0 → |1 / δ| ≤ 1 / ‖z‖",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5RefinementLimit.fails_consistency",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 255,
-      "end": 258,
-      "signature": "¬Filter.Tendsto\n    (fun δ =>\n      Applications.N5RefinementLimit.discrete δ -\n        Applications.N5RefinementLimit.continuum δ)\n    (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5RefinementLimit.continuum",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.defect_limit",
-        "Applications.N5RefinementLimit.defect_positive",
-        "Applications.N5RefinementLimit.discrete"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.first_moment",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 54,
-      "end": 55,
-      "signature": "Applications.N5Refinement.data 1 = 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.odd_integral",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.identity",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 125,
-      "end": 129,
-      "signature": "∀ (δ : ℝ) (j : Applications.N5Refinement.J),\n  (Applications.N5Refinement.design δ).transpose.mulVec\n      (Applications.N5RefinementLimit.coefficients δ) j =\n    (Applications.N5Refinement.relative δ j).re ^ 2 -\n      δ * Applications.N5RefinementLimit.oddTerm (Applications.N5Refinement.relative δ j)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.relative",
-        "Applications.N5Refinement.synthesis",
-        "Applications.N5RefinementLimit.coefficients",
-        "Applications.N5RefinementLimit.oddTerm"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.integrand",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 30,
-      "end": 30,
-      "signature": "ℝ → ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5RefinementLimit.profile"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.lower_moment",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 59,
-      "end": 90,
-      "signature": "Applications.N5.mass / 64 ≤ Applications.N5Refinement.data 3",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.integrable_disk",
-        "Applications.N5.mass",
-        "Applications.N5.test",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5RefinementLimit.second_moment"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.moving_weight",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 214,
-      "end": 223,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      Applications.N5Refinement.fitted δ 4 * (δ * (δ - 1 / 8)) =\n        4 * Applications.N5RefinementLimit.defect",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.mass",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.fitted",
-        "Applications.N5Refinement.independent",
-        "Applications.N5Refinement.relative",
-        "Applications.N5Refinement.synthesis",
-        "Applications.N5RefinementLimit.constant_moment",
-        "Applications.N5RefinementLimit.defect",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.MinimumNorm.exact_span",
-        "NonlocalKernel.MinimumNorm.isMinimum_weights",
-        "NonlocalKernel.MinimumNorm.weights",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.normalized_test",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 169,
-      "end": 191,
-      "signature": "∀ (δ : ℝ) (i : Applications.N5Refinement.J),\n  ∃ a b c d e f,\n    Applications.N5Refinement.tests δ i = fun z =>\n      1 * (a + b * z.re + c * z.im + d * z.re ^ 2 + e * z.re * z.im + f * z.im ^ 2)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.tests"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.oddTerm",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 28,
-      "end": 28,
-      "signature": "ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5RefinementLimit.profile",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 29,
-      "end": 29,
-      "signature": "ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5RefinementLimit.oddTerm"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.second_moment",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 57,
-      "end": 57,
-      "signature": "Applications.N5Refinement.data 3 =\n  ∫ (z : ℂ) in Applications.N5.disk, Applications.N5.test z",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.disk",
-        "Applications.N5.test",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.slope",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "definition",
-      "start": 39,
-      "end": 39,
-      "signature": "ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.mass",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.data"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.smooth",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 41,
-      "end": 42,
-      "signature": "ContDiff ℝ (↑⊤) Applications.N5RefinementLimit.profile",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5RefinementLimit.profile"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.unique_full_fit",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 193,
-      "end": 212,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      Applications.N5RefinementLimit.FullFit δ (Applications.N5Refinement.physical δ) ∧\n        ∀ (v : Applications.N5Refinement.J → ℝ),\n          Applications.N5RefinementLimit.FullFit δ v →\n            v = Applications.N5Refinement.physical δ ∧\n              NonlocalKernel.MinimumNorm.cost (Applications.N5Refinement.physical δ) ≤\n                NonlocalKernel.MinimumNorm.cost v",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.constraints",
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.design",
-        "Applications.N5Refinement.exact_quadratic",
-        "Applications.N5Refinement.independent",
-        "Applications.N5Refinement.nodes",
-        "Applications.N5Refinement.optimizer",
-        "Applications.N5Refinement.physical",
-        "Applications.N5Refinement.samples_scaled",
-        "Applications.N5Refinement.tests",
-        "Applications.N5RefinementLimit.FullFit",
-        "Applications.N5RefinementLimit.normalized_test",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.variation_diverges",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 245,
-      "end": 253,
-      "signature": "Filter.Tendsto\n  (fun δ =>\n    NonlocalKernel.Quadrature.variation Finset.univ\n        (Applications.N5Refinement.physical δ) /\n      δ ^ 2)\n  (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.physical",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.defect_positive",
-        "Applications.N5RefinementLimit.variation_lower",
-        "NonlocalKernel.Quadrature.variation"
-      ]
-    },
-    {
-      "name": "Applications.N5RefinementLimit.variation_lower",
-      "module": "Applications.N5RefinementLimit",
-      "kind": "theorem",
-      "start": 225,
-      "end": 243,
-      "signature": "∀ {δ : ℝ},\n  0 < δ →\n    δ ≤ 1 / 32 →\n      32 * Applications.N5RefinementLimit.defect * δ⁻¹ ≤\n        NonlocalKernel.Quadrature.variation Finset.univ\n            (Applications.N5Refinement.physical δ) /\n          δ ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Refinement.J",
-        "Applications.N5Refinement.fitted",
-        "Applications.N5Refinement.physical",
-        "Applications.N5RefinementLimit.defect",
-        "Applications.N5RefinementLimit.defect_positive",
-        "Applications.N5RefinementLimit.moving_weight",
-        "NonlocalKernel.Quadrature.variation"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit",
-      "module": "Applications.N5Repair",
-      "kind": "inductive",
-      "start": 31,
-      "end": 43,
-      "signature": "{E : Type u_1} →\n  {κ : Type u_3} →\n    [NormedAddCommGroup E] →\n      [inst : MeasurableSpace E] →\n        [Fintype κ] →\n          (ι : Type u_4) →\n            [Fintype ι] →\n              MeasureTheory.Measure E →\n                E →\n                  ℝ →\n                    ℝ →\n                      ℝ →\n                        ℝ → ℕ → (E → ℝ) → (E → ℝ) → (κ → E) → (κ → ℝ) → Type (max u_1 u_4)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.Stable",
-      "module": "Applications.N5Repair",
-      "kind": "definition",
-      "start": 47,
-      "end": 53,
-      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    {κ : Type u_3} →\n      [inst : NormedAddCommGroup E] →\n        [NormedSpace ℝ E] →\n          [inst_2 : MeasurableSpace E] →\n            [inst_3 : Fintype ι] →\n              [inst_4 : Fintype κ] →\n                {μ : MeasureTheory.Measure E} →\n                  {x : E} →\n                    {δ α A L : ℝ} →\n                      {n : ℕ} →\n                        {K u : E → ℝ} →\n                          {z : κ → E} →\n                            {w : κ → ℝ} →\n                              Applications.N5Repair.Fit ι μ x δ α A L n K u z w → ℝ → Prop",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Repair.Fit",
-        "NonlocalKernel.MinimumNorm.cost"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.of_comparator",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 103,
-      "end": 115,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure] {x : E} {δ α A L : ℝ} {n : ℕ}\n  {K u : E → ℝ} {z : κ → E} {w : κ → ℝ}\n  (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w) (v : κ → ℝ),\n  (∀ (j : κ), 0 ≤ v j) →\n    ∑ j, v j = μ.real (Metric.ball x δ) →\n      (Applications.N5MinimumNorm.samples R.tests z).mulVec v =\n          Applications.N5MinimumNorm.moments R.tests (μ.restrict (Metric.ball x δ)) →\n        |∫ (y : E) in Metric.ball x δ, K y * u y ∂μ -\n              NonlocalKernel.Quadrature.eval Finset.univ w fun j => K (z j) * u (z j)| ≤\n          (μ.real (Metric.ball 0 1) + √↑(Fintype.card κ) * μ.real (Metric.ball 0 1)) *\n              (A * L) *\n            δ ^ (↑n + 1 - α + ↑(Module.finrank ℝ E))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.of_variation",
-        "Applications.N5Repair.ball_mass",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.Quadrature.eval",
-        "NonlocalKernel.Quadrature.variation",
-        "NonlocalKernel.Quadrature.variation_le_of_cost",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.of_variation",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 85,
-      "end": 94,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure] {x : E} {δ α A L W : ℝ} {n : ℕ}\n  {K u : E → ℝ} {z : κ → E} {w : κ → ℝ}\n  (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w),\n  NonlocalKernel.Quadrature.variation Finset.univ w ≤ W * δ ^ ↑(Module.finrank ℝ E) →\n    |∫ (y : E) in Metric.ball x δ, K y * u y ∂μ -\n          NonlocalKernel.Quadrature.eval Finset.univ w fun j => K (z j) * u (z j)| ≤\n      (μ.real (Metric.ball 0 1) + W) * (A * L) * δ ^ (↑n + 1 - α + ↑(Module.finrank ℝ E))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.reproduced",
-        "Applications.N5Repair.ball_mass",
-        "NonlocalKernel.Quadrature.eval",
-        "NonlocalKernel.Quadrature.variation",
-        "NonlocalKernel.SingularQuadrature.Remainder",
-        "NonlocalKernel.SingularQuadrature.Remainder.error"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.repaired",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 96,
-      "end": 101,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure] {x : E} {δ α A L W : ℝ} {n : ℕ}\n  {K u : E → ℝ} {z : κ → E} {w : κ → ℝ}\n  (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w),\n  R.Stable W →\n    |∫ (y : E) in Metric.ball x δ, K y * u y ∂μ -\n          NonlocalKernel.Quadrature.eval Finset.univ w fun j => K (z j) * u (z j)| ≤\n      (μ.real (Metric.ball 0 1) + W) * (A * L) * δ ^ (↑n + 1 - α + ↑(Module.finrank ℝ E))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "Applications.N5Repair.Fit.of_variation",
-        "Applications.N5Repair.Fit.variation",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.reproduced",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 56,
-      "end": 69,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : MeasurableSpace E] [BorelSpace E] [inst_3 : Fintype ι] [inst_4 : Fintype κ]\n  {μ : MeasureTheory.Measure E} {x : E} {δ α A L : ℝ} {n : ℕ} {K u : E → ℝ} {z : κ → E}\n  {w : κ → ℝ} (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w),\n  MeasureTheory.IntegrableOn (fun y => K y * R.polynomial y) (Metric.ball x δ) μ ∧\n    (NonlocalKernel.Quadrature.eval Finset.univ w fun j => K (z j) * R.polynomial (z j)) =\n      ∫ (y : E) in Metric.ball x δ, K y * R.polynomial y ∂μ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5MinimumNorm.span_exact",
-        "Applications.N5Repair.Fit",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.scaled",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 117,
-      "end": 128,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [FiniteDimensional ℝ E] [inst_5 : Fintype ι] [inst_6 : Fintype κ]\n  {μ : MeasureTheory.Measure E} [μ.IsAddHaarMeasure] {x : E} {δ α A L W : ℝ} {n : ℕ}\n  {K u : E → ℝ} {z : κ → E} {w : κ → ℝ}\n  (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w),\n  R.Stable W →\n    |δ ^ (-↑(Module.finrank ℝ E) - 1) * ∫ (y : E) in Metric.ball x δ, K y * u y ∂μ -\n          δ ^ (-↑(Module.finrank ℝ E) - 1) *\n            NonlocalKernel.Quadrature.eval Finset.univ w fun j => K (z j) * u (z j)| ≤\n      (μ.real (Metric.ball 0 1) + W) * (A * L) * δ ^ (↑n - α)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "Applications.N5Repair.Fit.repaired",
-        "NonlocalKernel.Quadrature.eval",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.Fit.variation",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 72,
-      "end": 76,
-      "signature": "∀ {E : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : NormedAddCommGroup E]\n  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : Fintype ι]\n  [inst_4 : Fintype κ] {μ : MeasureTheory.Measure E} {x : E} {δ α A L W : ℝ} {n : ℕ}\n  {K u : E → ℝ} {z : κ → E} {w : κ → ℝ}\n  (R : Applications.N5Repair.Fit ι μ x δ α A L n K u z w),\n  R.Stable W →\n    NonlocalKernel.Quadrature.variation Finset.univ w ≤ W * δ ^ ↑(Module.finrank ℝ E)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5MinimumNorm.moments",
-        "Applications.N5MinimumNorm.samples",
-        "Applications.N5Repair.Fit",
-        "Applications.N5Repair.Fit.Stable",
-        "NonlocalKernel.MinimumNorm.IsMinimum",
-        "NonlocalKernel.MinimumNorm.IsMinimum.variation_bound",
-        "NonlocalKernel.MinimumNorm.cost",
-        "NonlocalKernel.Quadrature.variation",
-        "NonlocalKernel.SingularQuadrature.Remainder"
-      ]
-    },
-    {
-      "name": "Applications.N5Repair.ball_mass",
-      "module": "Applications.N5Repair",
-      "kind": "theorem",
-      "start": 78,
-      "end": 82,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {δ : ℝ}\n  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] (x : E),\n  0 < δ → μ.real (Metric.ball x δ) = μ.real (Metric.ball 0 1) * δ ^ ↑(Module.finrank ℝ E)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Weights.absoluteWeights",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 72,
-      "end": 80,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    NonlocalKernel.Quadrature.variation Finset.univ\n        (Applications.N5Weights.index (Applications.N5.weights t)) =\n      Applications.N5.mass * (2 * t + 1)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.mass",
-        "Applications.N5.mass_pos",
-        "Applications.N5.weights",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.Quadrature.variation"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.errorOfGap",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 132,
-      "end": 162,
-      "signature": "∀ {t η : ℝ},\n  1 < t →\n    0 < η →\n      η ≤ Applications.N5.height t - 1 / 4 →\n        ∀ {f : ℂ → ℝ},\n          MeasureTheory.IntegrableOn f Applications.N5.disk MeasureTheory.volume →\n            ∀ {a b c ε : ℝ},\n              0 ≤ ε →\n                (∀ z ∈ Applications.N5.disk, |f z - Applications.N5.affine a b c z| ≤ ε) →\n                  |(∫ (z : ℂ) in Applications.N5.disk, f z) -\n                        Applications.N5.sample\n                          (Applications.N5.nodes (Applications.N5.height t))\n                          (Applications.N5.weights t) f| ≤\n                    (2 + 1 / (2 * η)) * Applications.N5.mass * ε",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.affine_integrable",
-        "Applications.N5.disk",
-        "Applications.N5.feasible",
-        "Applications.N5.height",
-        "Applications.N5.height_bounds",
-        "Applications.N5.mass",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.valid_nodes",
-        "Applications.N5.weights",
-        "Applications.N5Weights.eval_eq_sample",
-        "Applications.N5Weights.index",
-        "Applications.N5Weights.stabilityOfGap",
-        "NonlocalKernel.Quadrature.error_of_reproduction",
-        "NonlocalKernel.Quadrature.eval",
-        "NonlocalKernel.Quadrature.variation"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.eval_cost",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 38,
-      "end": 40,
-      "signature": "∀ (w : Applications.N5.Triple ℝ),\n  ∑ i, Applications.N5Weights.index w i ^ 2 = Applications.N5.cost w",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.cost",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.eval_eq_sample",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 34,
-      "end": 36,
-      "signature": "∀ (x : Applications.N5.Triple ℂ) (w : Applications.N5.Triple ℝ) (f : ℂ → ℝ),\n  NonlocalKernel.Quadrature.eval Finset.univ (Applications.N5Weights.index w)\n      (f ∘ Applications.N5Weights.index x) =\n    Applications.N5.sample x w f",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.sample",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.Quadrature.eval"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.extremizer",
-      "module": "Applications.N5Weights",
-      "kind": "definition",
-      "start": 82,
-      "end": 84,
-      "signature": "ℂ → ℝ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": []
-    },
-    {
-      "name": "Applications.N5Weights.extremizerBound",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 89,
-      "end": 91,
-      "signature": "∀ (z : ℂ), |Applications.N5Weights.extremizer z| ≤ 1",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Weights.extremizer"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.extremizerSmooth",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 86,
-      "end": 87,
-      "signature": "ContDiff ℝ 2 Applications.N5Weights.extremizer",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5Weights.extremizer"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.extremizerValue",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 93,
-      "end": 98,
-      "signature": "∀ (t : ℝ),\n  Applications.N5.sample (Applications.N5.nodes (Applications.N5.height t))\n      (Applications.N5.weights t) Applications.N5Weights.extremizer =\n    Applications.N5.mass * (2 * t + 1)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.height",
-        "Applications.N5.mass",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.weights",
-        "Applications.N5Weights.extremizer"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.index",
-      "module": "Applications.N5Weights",
-      "kind": "definition",
-      "start": 30,
-      "end": 32,
-      "signature": "{A : Type} → Applications.N5.Triple A → Fin 3 → A",
-      "axioms": [
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.mass_of_exact",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 42,
-      "end": 47,
-      "signature": "∀ {x : Applications.N5.Triple ℂ} {w : Applications.N5.Triple ℝ},\n  Applications.N5.exactOnAffine x w →\n    ∑ i, Applications.N5Weights.index w i = Applications.N5.mass",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.affine",
-        "Applications.N5.disk",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.integral_affine",
-        "Applications.N5.mass",
-        "Applications.N5.sample",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.noNonnegativeComparator",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 63,
-      "end": 70,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    ¬∃ v,\n        Applications.N5.exactOnAffine (Applications.N5.nodes (Applications.N5.height t))\n            v ∧\n          ∀ (i : Fin 3), 0 ≤ Applications.N5Weights.index v i",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.feasible",
-        "Applications.N5.height",
-        "Applications.N5.height_bounds",
-        "Applications.N5.mass",
-        "Applications.N5.mass_pos",
-        "Applications.N5.nodes",
-        "Applications.N5.unique_weights",
-        "Applications.N5.weights",
-        "Applications.N5Weights.index"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.sharpStability",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 100,
-      "end": 115,
-      "signature": "∀ {t : ℝ},\n  1 < t →\n    ∀ (C : ℝ),\n      Applications.N5.mass * (2 * t + 1) ≤ C ↔\n        ∀ (f : ℂ → ℝ),\n          ContDiff ℝ 2 f →\n            (∀ (z : ℂ), |f z| ≤ 1) →\n              |Applications.N5.sample (Applications.N5.nodes (Applications.N5.height t))\n                    (Applications.N5.weights t) f| ≤\n                C",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.height",
-        "Applications.N5.mass",
-        "Applications.N5.nodes",
-        "Applications.N5.sample",
-        "Applications.N5.weights",
-        "Applications.N5Weights.absoluteWeights",
-        "Applications.N5Weights.eval_eq_sample",
-        "Applications.N5Weights.extremizer",
-        "Applications.N5Weights.extremizerBound",
-        "Applications.N5Weights.extremizerSmooth",
-        "Applications.N5Weights.extremizerValue",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.Quadrature.eval",
-        "NonlocalKernel.Quadrature.variation",
-        "NonlocalKernel.Quadrature.variation_le_iff"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.stabilityOfComparator",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 49,
-      "end": 59,
-      "signature": "∀ {x : Applications.N5.Triple ℂ} {w v : Applications.N5.Triple ℝ},\n  Applications.N5.optimizer x w →\n    Applications.N5.exactOnAffine x v →\n      (∀ (i : Fin 3), 0 ≤ Applications.N5Weights.index v i) →\n        NonlocalKernel.Quadrature.variation Finset.univ (Applications.N5Weights.index w) ≤\n          √3 * Applications.N5.mass",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.Triple",
-        "Applications.N5.cost",
-        "Applications.N5.exactOnAffine",
-        "Applications.N5.mass",
-        "Applications.N5.optimizer",
-        "Applications.N5Weights.eval_cost",
-        "Applications.N5Weights.index",
-        "Applications.N5Weights.mass_of_exact",
-        "NonlocalKernel.Quadrature.variation",
-        "NonlocalKernel.Quadrature.variation_le_of_cost"
-      ]
-    },
-    {
-      "name": "Applications.N5Weights.stabilityOfGap",
-      "module": "Applications.N5Weights",
-      "kind": "theorem",
-      "start": 117,
-      "end": 130,
-      "signature": "∀ {t η : ℝ},\n  1 < t →\n    0 < η →\n      η ≤ Applications.N5.height t - 1 / 4 →\n        NonlocalKernel.Quadrature.variation Finset.univ\n            (Applications.N5Weights.index (Applications.N5.weights t)) ≤\n          Applications.N5.mass * (1 + 1 / (2 * η))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "requires": [
-        "Applications.N5.height",
-        "Applications.N5.mass",
-        "Applications.N5.mass_pos",
-        "Applications.N5.weights",
-        "Applications.N5Weights.absoluteWeights",
-        "Applications.N5Weights.index",
-        "NonlocalKernel.Quadrature.variation"
-      ]
     },
     {
       "name": "Applications.N7.alignedMesh",
@@ -62811,14 +59815,14 @@
   ],
   "counts": {
     "kernelTheorems": 1602,
-    "usedKernelTheorems": 1513,
-    "applicationTheorems": 660,
-    "mappedTheorems": 333,
-    "targets": 301,
-    "papers": 98
+    "usedKernelTheorems": 1489,
+    "applicationTheorems": 573,
+    "mappedTheorems": 350,
+    "targets": 317,
+    "papers": 97
   },
   "files": {
-    "Applications.lean": "f63210249582944215334c7226a0aaafaa86b0b6b1584512de47b04950481df3",
+    "Applications.lean": "4c58296bb81f4b346d59abc543714d0794acbd8e247e642082a80edd81a22739",
     "Applications/A7.lean": "e8bb7adb2f0165a730035ce2ac6d88c239331e1b5f8b5ff5c91e61954ae086ff",
     "Applications/A7Domain.lean": "42033f8dcee83702b6fefa966b067957d3d31f3979422d94eeff0c24ed857fda",
     "Applications/B2.lean": "32f68c6ade4886d3e749d5f1a36f0e99623c8c37756b4f47c444763c0e366a52",
@@ -62827,6 +59831,8 @@
     "Applications/B7Parabolic.lean": "0674494e0810542b9a6f8be93d85a31ba6f8020c6f496d6a59eb22e166d75e87",
     "Applications/B8.lean": "0577d935edbee711e31e45181e2c60d7005261cfae3335511e0cf18c3624e3af",
     "Applications/C10.lean": "4853df7c6926ef111bf64ec895c448b4a9c7318be5efc822ba7c9dfe3f684288",
+    "Applications/C10RoundTwo.lean": "67d668c2fec8b625ce6ba73f31bbfdc3ece46a06b66fcb48120795e5b45d5a8e",
+    "Applications/C10RoundTwoOrders.lean": "74c48d5bebda1f8a9fbf57f33c8e3cc72baad06892f584c35c8934ccbca84543",
     "Applications/C13.lean": "9f534fedb7750adaf7822e40b0c482ce97e70f5731276be7402b116ecb90a1f3",
     "Applications/C2.lean": "a66dd2ba3be4e5b69a35d853a0ba37ba3780c010eca8bfb53b70a4bd2c1996e6",
     "Applications/C2Boundary.lean": "1d010b9e6ee19ad6d8f4fed800636bc482b6d74dbeb4fd367c55bdf24f1191a5",
@@ -62850,8 +59856,10 @@
     "Applications/E5Derivative.lean": "8a686ebb1c0c532401e881b008ac5b6bd7aa0c2f4d371d98ff1d98841b685110",
     "Applications/E5Mass.lean": "a54fea55ee53ec7d9a86faaa1f6349ab0f007a154f837ae5fb759e5bbcacd1f1",
     "Applications/E5Oleinik.lean": "269b782af2bdf113fb73614ce5ce9a5b145358b4e170fe96c69f9d8069836f62",
+    "Applications/E5Order.lean": "64aeb455f766eb9530c10f53df45682ad735dff3e67d1b373e91f33c9bdb519a",
     "Applications/E5Semigroup.lean": "824530de7be38df0067b549b0aa11a201dfd6234989af5b515f9d967a99aaeea",
     "Applications/E6.lean": "10acbeca355e43d6da53cd44e8fb779a55c2b6f89bf87bcd8c49443d93bf7d85",
+    "Applications/E6Approx.lean": "41b0fbc024d3f47905e5f489b294fdd8b7725fd8d24d1d6cad4a98f8d8f449fa",
     "Applications/E6Derivative.lean": "0864e497d69b1095ff88a513a03131861cf76e5fab94b7343d5b280ed4345e72",
     "Applications/E6Extinction.lean": "f131f9e59b917e08088a709f6f6c0dacc755c656dda9dde6bc0831d97651d0df",
     "Applications/E6Local.lean": "cbc159ff74abed537ecf064da3a457b2cb6f0ee75951c52fb47d7f52e7f51cfa",
@@ -62882,6 +59890,7 @@
     "Applications/H3.lean": "53926e76c56ade642d28a632fdce92f1afb41e377514e6e3536df47d0feedc8b",
     "Applications/H4.lean": "487a8c0d6d7fcb576db391d89a339b35e3928a85d2cce7d75d50f513bb563bce",
     "Applications/H5.lean": "dae3ffe6d11e3225d494ac8c08a744c5bb4c4f7a8747ea13e6679fd763eeffb8",
+    "Applications/H5RoundTwo.lean": "64ed363840e1f5978f9807566fc270a50479c10ad1c24895edf0a97db6b06bf7",
     "Applications/H6.lean": "0071dd601327160dbb765ea25f46993d139d8944d753cdeb05f8b7af75c25982",
     "Applications/H7.lean": "3f17e972d40b39cdde68422c4ada8177ff3308d07ac762583d97dbd8be5286be",
     "Applications/H8.lean": "73d693200db3fe33147a28f90a03592ad158005e5041f892e724def94a7c2fbb",
@@ -62925,15 +59934,6 @@
     "Applications/N3Mixed.lean": "ba6e793eeef158642cd5e91fd4b1bcb519d48a794b5792fd03c88880bf33882a",
     "Applications/N4.lean": "308ee4d61fcda2789b54d4ea69e20bfa915ab49d3a6a0df18b7456b014321fc7",
     "Applications/N4Jumps.lean": "29fcf8274b273065fdd5929795a28e91502e7e02fd613fba9581401210ff8233",
-    "Applications/N5.lean": "64a1ce943e93186a557b0649ba20300ae5d3b9d552423db4950d0ac71bbc6bb9",
-    "Applications/N5Compatibility.lean": "dab3fddfce7d09fa19b7864363fa38bfcb604e9b9c238f0ff68e569a28ad81aa",
-    "Applications/N5Cubic.lean": "36ddb26f0406d28cedf306c74b8646328cc0a7f63f35f7a2d6c682a192a0f9f6",
-    "Applications/N5CubicMesh.lean": "6357c4b18e5c0a49fb849b7c4ebc6694d994a02d9d9df868df4fa8a9bceda9b3",
-    "Applications/N5MinimumNorm.lean": "de3993dddc5b5416213b32ef5e5888a9df6e24e7cd250fde951ee3ca28d4bc96",
-    "Applications/N5Refinement.lean": "e088b48f71e4008998a075cd67d2276305ac99b2df906f2a9ded99ff881f8e45",
-    "Applications/N5RefinementLimit.lean": "5cd8c65d019195dbab43e780c21e536511794db6fd76f23a0961d6874b5329fd",
-    "Applications/N5Repair.lean": "64e94856e6b1f30fc93cd0579a977ceff736f27bcf2ac8af8591e0c8883e9497",
-    "Applications/N5Weights.lean": "724037248a730e3d3a316b655a2fbcb6fbd401d75cd15db9eb9d1207f6a2e51f",
     "Applications/N7.lean": "c3586542e1c3c5b35506ec149a1752f0ae6bb61e986f63a35dd7873ada99bbb2",
     "Applications/N7Interior.lean": "77bcac46908070850522ef2b00f925edc358facd8829305e054b54820c7d43c2",
     "Applications/N9.lean": "24dc965036cd5c4a54118683af126d91a347764dcc1eb080845b95574046567a",
@@ -63223,16 +60223,16 @@
     "NonlocalKernel/WeakMinimum.lean": "465ad247a17794d8e8efe8a6e98ef715d6ffdede5cf7b4b173cd135682a6d0a4",
     "NonlocalKernel/WeightedCalculus.lean": "67573603d1cfdbfd31664558aadbeecba418b203791e566445cd6d272251685c",
     "NonlocalKernel/Wiener.lean": "d9085a868ebdbd8217d2b4df83ee902a7470ec604323907de8f26eae853b9a9a",
-    "editions.json": "c5be8bdec641de8a205ed6750b510b108872b8f9eb59ca8afbc33696d8bf339e",
+    "editions.json": "2e482cb8098c6377dad0901dd54ee8e89993c736f373135805142da78a57694a",
     "lake-manifest.json": "1829aae35d9a5fdbdd9ec5e4bc64f4569ebf8cdded7c501e33c2753afd920978",
-    "lakefile.toml": "14684310170c3ca4ac6997ae7f14504c86d0e1589cd20220565d878cbd8776b2",
+    "lakefile.toml": "723cde1ba7240f80320359cc16e6c1333ffd02c69a11053949003036888f265a",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "scripts/Inspect.lean": "942421862782d001903cd0e0ea6b2f06a0863eaaf4a7ec9b917f44b920cf5084",
     "scripts/audit.mjs": "b0c8e8827139440f894d137984b80bb91a6150e0b4006149fb6b15f3e363d9b5",
     "scripts/modules.mjs": "eff084e377a68eb2cc0139b18ce92a09090c76d2f7eb2b39e6be659212d187f1",
     "scripts/records.mjs": "a3c507b233ea305cb0e32bf3fc3188dd6aaffcc6aa397057decd06456f720599",
     "scripts/report.mjs": "82e51d8ca6addec83aecdde21550e346443c3e20d9e5eeff4034249b95d0c59e",
-    "targets.json": "e8b76cc848cf0c88211bc960425ef639f266c560cd1034403fc1c65bacd44393"
+    "targets.json": "a630a8a7cb81af3853b8afeab64bec789a5f395d9fbb6d3036ed1b72f3fb5f9f"
   },
-  "digest": "0aeabd8b61d93e3efde1319f8fed40f98c9ec0b7c49b243fb6d19f4b9d31f4dd"
+  "digest": "45b45ff7e2716a6f2428f33f5192c1efd2690d5ba0e9972c2dd461426ae59299"
 }

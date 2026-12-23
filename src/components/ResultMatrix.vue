@@ -7,6 +7,8 @@ import { pathFrom, readingGraph } from '../path-reader.js';
 import { adjacentResult, matrixLayout, mentionPartners } from '../result-matrix.js';
 import { resultKey } from '../search-location.js';
 import MatrixDetail from './MatrixDetail.vue';
+import VerificationKey from './VerificationKey.vue';
+import { markDescription, resultMarks } from '../verification.js';
 
 const { rows, matches, index, focus, first } = defineProps( {
     rows: Array,
@@ -63,6 +65,7 @@ function label( row ) {
     const parts = [ paper.id + ' ' + code ];
     if ( row.numbering.caption ) parts.push( row.numbering.caption );
     parts.push( textTitle( claim.title ), confidenceLabels[ status ] );
+    parts.push( markDescription( row ) );
     if ( row.related?.length ) parts.push( 'Cross-paper links' );
     if ( row.mentions?.length ) parts.push( 'Text mentions' );
     return parts.join( ' · ' );
@@ -167,6 +170,7 @@ defineExpose( { reveal, inspect, pathEntry } );
                 cross-paper {{ pairCount === 1 ? 'pair' : 'pairs' }} in view
             </span>
         </div>
+        <VerificationKey :rows="matches" />
         <p v-if="unavailable" role="status" tabindex="-1" class="matrix-notice">
             {{
                 catalog.has( focus )
@@ -262,6 +266,17 @@ defineExpose( { reveal, inspect, pathEntry } );
                                     @keydown="navigate( $event, row )"
                                 >
                                     {{ row.code }}
+                                    <span
+                                        v-if="resultMarks( row ).length"
+                                        class="tile-marks"
+                                        aria-hidden="true"
+                                    >
+                                        <i
+                                            v-for="kind in resultMarks( row )"
+                                            :key="kind"
+                                            :data-check="kind"
+                                        ></i>
+                                    </span>
                                 </button>
                             </div>
                         </div>
@@ -472,9 +487,13 @@ h3 small {
 .result-tile[data-status='fixed'] {
     border-color: #7eb69a;
 }
+.result-tile[data-status='lean'],
 .result-tile[data-status='reproducible'] {
-    border-color: #4989bc;
-    color: #112b42;
+    border-color: #13487c;
+    color: #fff;
+}
+.result-tile:has(.tile-marks) {
+    padding-bottom: 4px;
 }
 .result-tile[data-linked]::after {
     content: '';

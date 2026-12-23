@@ -4,6 +4,7 @@ import KernelProof from '../components/KernelProof.vue';
 import { rich, safeExternalUrl, textTitle } from '../reading.js';
 import { paperHref } from '../router/index.js';
 import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
+import { marks } from '../verification.js';
 import {
     addressMatches,
     exactFirst,
@@ -518,10 +519,10 @@ onBeforeUnmount( () => {
                                 <span class="identifier">{{ current.id }}</span>
                                 <span
                                     v-if="current.proof"
-                                    class="scope-tag"
-                                    :data-kind="current.proof.kind"
+                                    class="check-tag"
+                                    :data-check="current.proof.kind"
                                 >
-                                    Lean verification · {{ proofScopes[ current.proof.kind ].label }}
+                                    {{ marks[ current.proof.kind ].label }}
                                 </span>
                                 <span v-else class="pending">No Lean verification</span>
                             </div>
@@ -974,15 +975,6 @@ onBeforeUnmount( () => {
 .pending {
     color: #475c59;
     background: #edf0ef;
-}
-.scope-tag[data-kind='model'],
-.scope-tag[data-kind='experiment'] {
-    color: #344e77;
-    background: #eaf1f9;
-}
-.scope-tag[data-kind='counterexample'] {
-    color: #833a25;
-    background: #f9e8df;
 }
 .paper {
     font-size: 14px;

@@ -93,6 +93,7 @@ export function contributions( data, paperId ) {
         for ( const section of sections ) {
             const numerical = section === 'numerical';
             const item = {
+                section,
                 claim: mixed && numerical ? { ...claim, title: claim.numericalTitle } : claim,
                 code: resultCode( section, result[ section ].length ),
                 lean: proofRecord( data.kernel, claim.id ),

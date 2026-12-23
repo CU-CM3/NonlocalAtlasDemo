@@ -7,8 +7,8 @@ Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and re
 The [NonlocalKernel snapshot](kernel/README.md) contains a reusable Lean library and separate paper applications. Build or start the site as described below. Choose **Lean library**, or append `?lean=` to the local site address. Use **With Lean evidence** in [the results view](#browse-and-search) to restrict a search to exact result versions with a linked declaration. The searchable library also lists unverified versions.
 
 - Open `?lean=S02-lemma-1%401&declaration=Applications.S02.uniformSpectralError` to compare the Lean type with the paper statement and hypotheses. The paper link preserves the selected declaration. Use **Open cited edition** for the source of this result. The publication record can refer to another edition.
-- Open `?lean=N5-T2.1%401` to inspect a [counterexample](lean/N5.md). The construction tests an arrangement-independent bound. Its fit to the paper's hypotheses still needs independent review.
-- A proof step, related model, worked example and counterexample have different meanings. The link covers the displayed Lean type. It leaves the source verdict, corrections, and confidence color unchanged. A result without a link has no kernel verification here.
+- The public whitelist omits withdrawn papers, refuted versions and results linked through documented issue propagation. Citation alone has no effect on a result's status. Historical reviews remain available for regression checks outside the website.
+- Select a numbered square on a paper or in the results matrix. Linked code opens directly in the existing detail panel. Switch between declarations to inspect separate steps, or open the whole file for context. A proof step, related model and worked example have different meanings. The scope note explains what the displayed Lean type covers. A result without a link has no kernel verification here.
 - Select **Kernel** to browse reusable theorems, their dependencies and the results that use them. Download the source archive for a standalone Lake project.
 
 The site build checks the pinned [receipt](kernel/audit.json), [version bindings](kernel/targets.json), source hashes and archive without invoking Lean. The browser checks the public data against the digest in this build's HTML before showing Lean links. Use localhost or HTTPS for Web Crypto. After the site build, run the checks below from the repository root. The final command requires Lean and rebuilds the proofs.
@@ -18,7 +18,7 @@ node --test "tests/*.test.mjs" kernel/tests/audit.test.mjs lean/test.mjs lean/co
 node kernel/scripts/audit.mjs --atlas dist/data/public.json
 ```
 
-The [older five-paper snapshot](lean/README.md) contains 23 theorem records and has its own [audit](lean/audit.json). Its [external library examples](lean/extended/README.md) are uncompiled drafts. Keep those files for comparison. Follow the [current build instructions](kernel/README.md) for new work.
+The [older five-paper snapshot](lean/README.md) contains 23 theorem records and has its own [audit](lean/audit.json). Its [external library examples](lean/extended/README.md) are uncompiled drafts. Keep those files for comparison. Follow the [current build instructions](kernel/README.md) for new work. See the [acknowledgements](kernel/README.md#acknowledgements-and-provenance) for references to Mathlib, Tau Ceti and PDEAtlas and the distinction between dependencies and design references.
 
 ## Development Tracker
 
@@ -110,6 +110,8 @@ Keep proposed atlas corrections in `corrections`. Give each proposal a unique ve
 
 A citation in either direction counts once per neighbor when a primary bibliography audit confirms it. The build repeats the check after each removal. All candidate records and IDs stay in the source file.
 
+The reading edition omits withdrawn papers, results on hold, refuted versions and results connected to those versions by a documented chain of issue propagation. Citations, ordinary mathematical dependencies and independent repairs are evaluated separately. Archive tests run against the retained editorial records. The site, search index and downloadable kernel use the reading edition.
+
 ## Browse and search
 
 The map opens in **2D** with **Bundled** lines. Select a thick line to see its links. Choose **Original** for separate lines, **3D** to explore papers by year, or **Galaxy** to explore research areas.
@@ -124,9 +126,9 @@ Select a numbered square to read the result, assumptions, and evidence. White me
 | Medium green | Possibly correct | A favorable AI assessment can suffice. A passing analytical review alone also falls here. |
 | Dark green | Supported | The record has an explicit supported verdict with supporting checks or a passed analytical evidence record. Look at the argument and its assumptions. |
 
-These colors describe the evidence recorded for each version. Purple requires a passing analytical review with `expert: true`. Blue requires a passed Lean check for theory or a reproducible run for a numerical result. A Lean proof of a counterexample is recorded as evidence against the original estimate.
+The square keeps the original assessment. Purple requires a passing analytical review with `expert: true`. A separate light blue mark shows a checked proof step or a partial numerical reproduction. Dark blue is reserved for a faithful full proof or a reproducible instance of the stated numerical task. Read the label for the type of check. An outlined model or worked example has checked code, without a theorem-level guarantee.
 
-Provisional AI assessments use `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record. The N5 records include separate analytical reviews and an unchecked experiment.
+Provisional AI assessments use `method: "ai_review"` and `purpose: "correctness"`. A pass means the argument appears sound under the listed assumptions. A concern can identify a missing assumption, a proof gap, or a possible counterexample. Open the square to see which issue applies. These checks leave the atlas verdict unchanged. The interior experiment on the Neumann paper has its own assessment and reproducibility record.
 
 Paper pages count citations across the published map. The outgoing fraction compares mapped citations with the paper's recorded reference total. A preprint can differ from the published edition. Crossref can omit references. Other connections appear separately. Group pages retain the map filters that determined the count.
 

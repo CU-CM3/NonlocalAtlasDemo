@@ -1,10 +1,14 @@
 <script setup>
+import { marks } from '../verification.js';
 defineProps( { record: Object } );
 </script>
 
 <template>
     <div v-if="record" class="lean-reference">
-        <strong>{{ record.kind ? 'Lean verification · ' + record.label : record.label }}</strong>
+        <strong v-if="record.kind">
+            <span class="check-tag" :data-check="record.kind">{{ marks[ record.kind ].label }}</span>
+        </strong>
+        <strong v-else>{{ record.label }}</strong>
         <span>{{ record.scope }}</span>
         <a v-for="d in record.declarations" :key="d.name" :href="d.href">{{ d.name }} ↗</a>
         <a v-if="!record.kind" :href="record.href">View coverage ↗</a>

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
-import { kernelHref, matchDeclaration, proofScopes, targetProof } from '../kernel.js';
+import { kernelHref, matchDeclaration, targetProof } from '../kernel.js';
+import { marks } from '../verification.js';
 import { packetKey } from '../packet-selection.js';
 import SaveResult from '../components/SaveResult.vue';
 import { confidenceExplanations, confidenceLabels } from '../contributions.js';
@@ -458,7 +459,7 @@ function open( event ) {
                             )
                         "
                     >
-                        Lean · {{ proofScopes[ data.kernel.byClaim[ row.claim.id ].kind ].label }}
+                        {{ marks[ data.kernel.byClaim[ row.claim.id ].kind ].label }}
                     </a>
                     <button
                         type="button"

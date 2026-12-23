@@ -49,7 +49,7 @@ test( 'Public data, displayed scope and source catalog must match the release', 
     const stamp = html.match( /name="atlas-sha256" content="([0-9a-f]{64})"/ )[ 1 ];
     assert( await matchesDigest( bytes, stamp ) );
     const mixed = structuredClone( atlas );
-    const a = mixed.kernel.byClaim[ 'N5-T2.1@1' ];
+    const a = mixed.kernel.byClaim[ 'N3-interior-demo@1' ];
     const b = mixed.kernel.byClaim[ 'C2-T3.1@1' ];
     assert.notEqual( a.kind, b.kind );
     [ a.kind, b.kind ] = [ b.kind, a.kind ];

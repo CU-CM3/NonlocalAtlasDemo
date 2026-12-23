@@ -5,6 +5,24 @@ The library is designed to be imported one mathematical topic at a time.
 An application records one implication, special case, model, example, or obstruction at a time.
 A successful build alone says nothing about the equivalence of these statements to an entire paper.
 
+## Acknowledgements and provenance
+
+This release uses Lean 4.37.1 and directly imports selected modules from
+[Mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+The Lake manifest identifies its transitive dependencies. The code in this package
+does not vendor the upstream libraries.
+
+We thank the Tau Ceti contributors and the PDEAtlas team for their public Lean work.
+Earlier integration sketches used their interfaces. In particular, we studied
+[Galerkin orthogonality and Céa estimates](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/NumericalAnalysis/Galerkin/QuasiOptimality.lean),
+[Fourier multipliers](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/Fourier/Torus/Multiplier.lean)
+and [variational solution operators](https://github.com/lean-dojo/PDEAtlas/blob/31093401370ba22116568624ad96f6999631386e/PDE/Analysis/Variational/LaxMilgram.lean).
+The cited [Tau Ceti](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/LICENSE)
+and [PDEAtlas](https://github.com/lean-dojo/PDEAtlas/blob/31093401370ba22116568624ad96f6999631386e/LICENSE)
+versions use Apache 2.0. The released variational proofs build on Mathlib directly.
+Neither project is a package dependency of this release. The upstream authors have
+no responsibility for our formalizations or paper mappings.
+
 ## Build and use
 
 Install Git, Lean via elan, and Node 22.12 or later for the inspection scripts.

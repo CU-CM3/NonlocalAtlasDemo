@@ -130,7 +130,7 @@ export function recordDetails( { kind, evidence } ) {
             ${evidenceLink( url, kind )}
             ${command ? `<pre>${escapeText( command )}</pre>` : ''}
             ${environment ? `<p>${escapeText( environment )}</p>` : ''}
-            ${artifactSha256 ? `<p>${evidence.id === 'N5-counterexample@1' ? 'N5.lean (LF)' : 'Archived result'} SHA-256</p><code>${escapeText( artifactSha256 )}</code>` : ''}
+            ${artifactSha256 ? `<p>Archived result SHA-256</p><code>${escapeText( artifactSha256 )}</code>` : ''}
             ${formal.length ? richList( formal ) : ''}
         </details>`;
 }

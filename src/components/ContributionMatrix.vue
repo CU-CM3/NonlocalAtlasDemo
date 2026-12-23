@@ -19,6 +19,8 @@ import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
 import { proofScopes, targetProof } from '../kernel.js';
+import VerificationKey from './VerificationKey.vue';
+import { markDescription, marks, numericalMark, resultMarks } from '../verification.js';
 
 const { section, results, initialId, prefix } = defineProps( {
     section: String,
@@ -63,8 +65,12 @@ async function toggle( item ) {
     emit( 'select', selected.value ? { section, id: item.claim.id } : null );
     if ( !selected.value ) return;
     await nextTick();
-    if ( panel.value.getBoundingClientRect().top > window.innerHeight - 140 )
-        panel.value.closest( 'section' ).scrollIntoView();
+    const beside = panel.value.getBoundingClientRect().top;
+    if ( beside > window.innerHeight * 0.48 || beside < 64 )
+        panel.value
+            .closest( 'section' )
+            .querySelector( '.result-matrix' )
+            .scrollIntoView( { block: 'start' } );
 }
 
 async function showLean( item ) {
@@ -136,10 +142,9 @@ function mountDemo( element ) {
                     green indicates a supported verdict or passed analytical evidence.
                 </p>
             </details>
-            <nav v-if="proofs.length" class="lean-jumps" aria-label="Lean checks">
-                <strong>
-                    Lean evidence linked · {{ proofs.length }} of {{ results.length }} results
-                </strong>
+            <VerificationKey :rows="results" />
+            <details v-if="proofs.length" class="lean-jumps">
+                <summary>Lean code · {{ proofs.length }} of {{ results.length }} results</summary>
                 <button
                     v-for="item in proofs"
                     :key="item.claim.id"
@@ -160,7 +165,7 @@ function mountDemo( element ) {
                 >
                     {{ item.code }} · {{ item.claim.number }} · {{ scopeLabel( item ) }}
                 </button>
-            </nav>
+            </details>
             <div class="matrix-row" @pointerleave="preview = null">
                 <div class="result-matrix">
                     <button
@@ -170,6 +175,9 @@ function mountDemo( element ) {
                         class="result-cell"
                         :data-status="item.status"
                         :data-claim="item.claim.id"
+                        :title="
+                            ( item.numbering.caption || item.code ) + ' · ' + markDescription( item )
+                        "
                         :data-current="item === current"
                         :aria-expanded="selected === item"
                         :aria-controls="panelId"
@@ -179,12 +187,15 @@ function mountDemo( element ) {
                         @click="toggle( item )"
                     >
                         {{ item.code }}
+                        <span v-if="resultMarks( item ).length" class="tile-marks" aria-hidden="true">
+                            <i v-for="kind in resultMarks( item )" :key="kind" :data-check="kind"></i>
+                        </span>
                         <span class="sr-only">
                             <template v-if="item.numbering.caption">
                                 · {{ item.numbering.caption }}
                             </template>
-                            · {{ textTitle( item.claim.title ) }} ·
-                            {{ labels[ item.status ] }}
+                            · {{ textTitle( item.claim.title ) }} · {{ labels[ item.status ] }} ·
+                            {{ markDescription( item ) }}
                         </span>
                     </button>
                 </div>
@@ -204,7 +215,7 @@ function mountDemo( element ) {
                                 current.numbering.caption ||
                                 ( section === 'theory' ? 'Theoretical result' : 'Numerical work' )
                             }}
-                            · {{ labels[ current.status ] }}
+                            · {{ labels[ current.status ] }} · {{ markDescription( current ) }}
                         </small>
                         <span class="preview-title" v-html="rich( current.claim.title )"></span>
                     </span>
@@ -242,6 +253,12 @@ function mountDemo( element ) {
                     <p class="confidence-reason" :data-status="selected.status">
                         <strong>{{ labels[ selected.status ] }}</strong>
                         {{ confidenceReason( selected ) }}
+                    </p>
+                    <p v-if="numericalMark( selected )" class="run-note">
+                        <span class="check-tag" :data-check="numericalMark( selected )">
+                            {{ marks[ numericalMark( selected ) ].label }}
+                        </span>
+                        {{ marks[ numericalMark( selected ) ].hint }}
                     </p>
                     <LeanStep
                         ref="step"

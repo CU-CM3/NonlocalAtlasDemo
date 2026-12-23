@@ -18,6 +18,7 @@ import ResultNotes from '../galaxy/ResultNotes.vue';
 import MatchEvidence from './MatchEvidence.vue';
 import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
+import { marks, numericalMark } from '../verification.js';
 
 const { row, catalog, visible, first } = defineProps( {
     row: Object,
@@ -100,6 +101,12 @@ for ( const { key, links } of row.related || [] ) {
             </button>
             <SaveResult :row="row" compact />
         </div>
+        <p v-if="numericalMark( row )">
+            <span class="check-tag" :data-check="numericalMark( row )">
+                {{ marks[ numericalMark( row ) ].label }}
+            </span>
+            {{ marks[ numericalMark( row ) ].hint }}
+        </p>
         <p class="scope" v-html="rich( claim.scope )"></p>
         <p v-if="claim.locator" class="locator">{{ claim.locator }}</p>
         <div v-if="hasReview" class="matrix-review">

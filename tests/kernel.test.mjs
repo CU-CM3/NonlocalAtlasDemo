@@ -68,8 +68,16 @@ test( 'Every displayed proof comes from the pinned receipt for one exact Atlas r
     for ( const file of Object.values( atlas.leanModules ) ) {
         for ( const id of Object.keys( file.steps ) ) assert.ok( targetProof( kernel, id ), id );
     }
-    assert.equal( targetProof( kernel, 'N5-T2.1@1' ).kind, 'counterexample' );
-    assert.equal( labels.get( 'N5-T2.1@1' ).verdict, 'refuted' );
+    assert.equal( targetProof( kernel, 'N5-T2.1@1' ), null );
+    assert.equal( labels.has( 'N5-T2.1@1' ), false );
+    assert.equal(
+        [ ...labels.values() ].some( ( row ) => row.verdict === 'refuted' ),
+        false,
+    );
+    assert.equal(
+        Object.keys( kernel.byClaim ).some( ( key ) => key.startsWith( 'N5-' ) ),
+        false,
+    );
     assert.equal( targetProof( kernel, 'N3-interior-demo@1' ).kind, 'experiment' );
     assert.equal( targetProof( kernel, 'N5-T2.1@2' ), null );
     assert.equal( targetProof( kernel, '__proto__' ), null );

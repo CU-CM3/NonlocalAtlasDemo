@@ -25,6 +25,7 @@ async function start() {
             return;
         }
         data.kernel = null;
+        data.leanModules = {};
     }
     const Page = isLibrary ? ( await import( './views/KernelLibrary.vue' ) ).default : App;
     createApp( Page, { data } )
