@@ -2,14 +2,21 @@ module
 
 public import Applications.A7
 public import Applications.A7Domain
+public import Applications.A7Limits
+public import Applications.A7Profiles
 public import Applications.B2
+public import Applications.B2Galerkin
+public import Applications.B2Variational
 public import Applications.B7
 public import Applications.B7Maximum
 public import Applications.B7Parabolic
 public import Applications.B8
 public import Applications.C10
 public import Applications.C10RoundTwo
+public import Applications.C10RoundTwoBalls
+public import Applications.C10RoundTwoMeasures
 public import Applications.C10RoundTwoOrders
+public import Applications.C10RoundTwoRecovery
 public import Applications.C13
 public import Applications.C13RoundTwo
 public import Applications.C13RoundTwoBounds
@@ -139,6 +146,7 @@ public import Applications.I1Table
 public import Applications.I3
 public import Applications.I3Extension
 public import Applications.I4
+public import Applications.I4Blowup
 public import Applications.I5
 public import Applications.I6
 public import Applications.I6Discrete
@@ -154,6 +162,7 @@ public import Applications.L12
 public import Applications.L12Rate
 public import Applications.L1Budget
 public import Applications.L1Fit
+public import Applications.L1Tables
 public import Applications.M1
 public import Applications.M10
 public import Applications.M11
@@ -170,6 +179,7 @@ public import Applications.N14
 public import Applications.N15
 public import Applications.N16
 public import Applications.N18
+public import Applications.N18Bounds
 public import Applications.N19
 public import Applications.N19Modes
 public import Applications.N19Uniform
@@ -184,7 +194,9 @@ public import Applications.N3Mixed
 public import Applications.N4
 public import Applications.N4Jumps
 public import Applications.N7
+public import Applications.N7Cells
 public import Applications.N7Interior
+public import Applications.N7Limit
 public import Applications.N9
 public import Applications.N9Block
 public import Applications.N9Divergence
@@ -200,6 +212,7 @@ public import Applications.P12Energy
 public import Applications.P12Increment
 public import Applications.P12Theta
 public import Applications.P13
+public import Applications.P13Damage
 public import Applications.P18
 public import Applications.P18Compact
 public import Applications.P18Length
@@ -221,6 +234,7 @@ public import Applications.P19Unique
 public import Applications.P19Velocity
 public import Applications.P19Work
 public import Applications.P19Zone
+public import Applications.P1Cut
 public import Applications.P2
 public import Applications.P20
 public import Applications.P20Energy
@@ -233,6 +247,7 @@ public import Applications.P3Homogeneous
 public import Applications.P3Sobolev
 public import Applications.P3Static
 public import Applications.P4
+public import Applications.P4Elastic
 public import Applications.P5
 public import Applications.P5Compact
 public import Applications.P5Gap
@@ -242,6 +257,7 @@ public import Applications.P6Sine
 public import Applications.P7
 public import Applications.P7Energy
 public import Applications.P7Picard
+public import Applications.P7Tables
 public import Applications.P9
 public import Applications.P9Expansion
 public import Applications.S01
