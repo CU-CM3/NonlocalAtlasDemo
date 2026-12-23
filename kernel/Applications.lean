@@ -16,7 +16,10 @@ public import Applications.C10Average
 public import Applications.C10BVApproximation
 public import Applications.C10BallTests
 public import Applications.C10Decay
+public import Applications.C10Gaussian
+public import Applications.C10Inversion
 public import Applications.C10JumpApproximation
+public import Applications.C10Laplace
 public import Applications.C10LayerMeasures
 public import Applications.C10Layers
 public import Applications.C10Lebesgue
@@ -34,6 +37,7 @@ public import Applications.C10RoundTwoOrders
 public import Applications.C10RoundTwoRecovery
 public import Applications.C10RoundTwoStrict
 public import Applications.C10SobolevApproximation
+public import Applications.C10Symbol
 public import Applications.C13
 public import Applications.C13RoundTwo
 public import Applications.C13RoundTwoBounds
@@ -41,11 +45,23 @@ public import Applications.C2
 public import Applications.C2Boundary
 public import Applications.C2Commute
 public import Applications.C2CompleteBoundary
+public import Applications.C2CompleteCommute
+public import Applications.C2CompleteComponent
 public import Applications.C2CompleteDirac
 public import Applications.C2CompleteExchange
+public import Applications.C2CompleteExtension
+public import Applications.C2CompleteFields
+public import Applications.C2CompleteFirst
 public import Applications.C2CompleteGreen
+public import Applications.C2CompleteMoment
+public import Applications.C2CompleteNegative
 public import Applications.C2CompleteOperators
+public import Applications.C2CompletePhysical
+public import Applications.C2CompleteProfile
 public import Applications.C2CompleteRadial
+public import Applications.C2CompleteRows
+public import Applications.C2CompleteSecond
+public import Applications.C2CompleteSobolev
 public import Applications.C2CompleteWeighted
 public import Applications.C2Dirac
 public import Applications.C2Exchange
@@ -228,6 +244,7 @@ public import Applications.N10Scaling
 public import Applications.N11
 public import Applications.N12
 public import Applications.N12Areas
+public import Applications.N12NoMatch
 public import Applications.N12Stencil
 public import Applications.N12Symbol
 public import Applications.N12Weights
@@ -334,7 +351,10 @@ public import Applications.S04
 public import Applications.S05
 public import Applications.S06
 public import Applications.S08
+public import Applications.S08Boundary
+public import Applications.S08Corner
 public import Applications.S09
+public import Applications.S09Exchange
 public import Applications.S10
 public import Applications.S10Limit
 public import Applications.S12
@@ -350,5 +370,7 @@ public import Applications.S15Jump
 public import Applications.S15Order
 public import Applications.S15Stability
 public import Applications.T2
+public import Applications.T2Entropy
+public import Applications.T2Limits
 
 /-! Paper-specific applications. Importing NonlocalKernel alone never imports this layer. -/

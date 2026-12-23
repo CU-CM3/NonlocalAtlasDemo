@@ -56,6 +56,7 @@ public import NonlocalKernel.Cutoff
 public import NonlocalKernel.CutoffDilation
 public import NonlocalKernel.Delay
 public import NonlocalKernel.DelayedFlow
+public import NonlocalKernel.DenseEvolution
 public import NonlocalKernel.DiracBoundary
 public import NonlocalKernel.DiracKernel
 public import NonlocalKernel.Directional
@@ -243,6 +244,7 @@ public import NonlocalKernel.WeakClosure
 public import NonlocalKernel.WeakForm
 public import NonlocalKernel.WeakKinetic
 public import NonlocalKernel.WeakMinimum
+public import NonlocalKernel.WeakTimeOrder
 public import NonlocalKernel.WeightedCalculus
 public import NonlocalKernel.Wiener
 

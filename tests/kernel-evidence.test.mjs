@@ -175,10 +175,18 @@ test( 'Public data, displayed scope and source catalog must match the release', 
     assert( await matchesDigest( bytes, stamp ) );
     const mixed = structuredClone( atlas );
     const a = mixed.kernel.byClaim[ 'N3-interior-demo@1' ];
-    const b = mixed.kernel.byClaim[ 'C2-T3.1@1' ];
-    assert.notEqual( a.kind, b.kind );
+    const full = mixed.kernel.byClaim[ 'C2-T3.1@1' ];
+    assert.equal( full.kind, 'full' );
+    [ a.kind, full.kind ] = [ full.kind, a.kind ];
+    // The primary declaration and checked statement must agree with the full scope.
+    assert( !validIndex( mixed ) );
+    [ a.kind, full.kind ] = [ full.kind, a.kind ];
+    assert( validIndex( mixed ) );
+    const b = Object.values( mixed.kernel.byClaim ).find( ( entry ) => entry.kind === 'step' );
+    assert.equal( a.kind, 'experiment' );
+    assert.equal( b.kind, 'step' );
     [ a.kind, b.kind ] = [ b.kind, a.kind ];
-    // Counts and IDs alone cannot detect the swap.
+    // Counts and IDs alone cannot detect a swap between two non-full records.
     assert( validIndex( mixed ) );
     const changed = Buffer.from( JSON.stringify( mixed, null, 2 ) + '\n' );
     assert( !( await matchesDigest( changed, stamp ) ) );
@@ -290,7 +298,13 @@ test( 'Search, comparison and packet round trip carry typed Lean links outside t
     assert.equal( preview.additions[ 0 ].lean.receipt, kernel.digest );
     delete changed.results[ 0 ].lean;
     assert.deepEqual( previewPacket( changed, rows, [], base ).changes, [] );
-    const unmatched = rows.find( ( row ) => !row.lean.kind );
+    // An additional, as-yet unformalized version must never inherit its predecessor's code.
+    const next = { ...query[ 0 ].claim, id: 'S02-lemma-1@999', version: 999 };
+    const draft = { ...atlas, claims: [ ...atlas.claims, next ] };
+    const draftRows = indexResults( draft, createPageIndex( draft ) );
+    const unmatched = draftRows.find( ( row ) => row.claim.id === next.id );
+    assert.deepEqual( unmatched.lean, proofRecord( kernel, next.id ) );
     assert.equal( unmatched.lean.label, 'No Lean verification' );
     assert.deepEqual( unmatched.lean.declarations, [] );
+    assert( !findResults( draftRows, filters ).includes( unmatched ) );
 } );
