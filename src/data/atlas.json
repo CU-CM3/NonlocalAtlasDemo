@@ -20846,6 +20846,120 @@
       "claimKind": "theorem",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "S15-result-2@2",
+      "visibility": "public",
+      "paperId": "S15",
+      "version": 2,
+      "title": "Uniform stability with all overlapping basis functions",
+      "number": "Lemma 3.4",
+      "statement": "The constrained matrix for \\(-L_{h,\\delta}\\) is invertible. If \\(D\\subset[-M,M]^d\\), its inverse in the maximum norm satisfies \\(\\|(-L_{h,\\delta})^{-1}\\|_\\infty\\le d(M+A+H)^2+1\\). No lower bound on \\(\\delta/h\\) is needed.",
+      "assumptions": [
+        "In dimension \\(d\\ge 2\\), take finitely many free nodes of the uniform Cartesian grid in a fixed compact set \\(D\\), with mesh \\(0<h\\le H\\) and horizon \\(0<\\delta\\le A\\).",
+        "Use a nonnegative, nonincreasing radial kernel supported within the horizon, with second moment \\(d\\). The kernel mass can be infinite.",
+        "For \\(-L\\) take \\(\\sum_{j\\ne i}p_{ij}(v_i-v_j)\\) from (3.2), using multilinear interpolation, \\(W(z)=|z|^2/\\|z\\|_1\\) and (3.5). Include every positive weight, even when the hat center lies outside the interaction ball.",
+        "Give all exterior nodes value zero."
+      ],
+      "locator": "Atlas revision of Lemma 3.4. Lemma 3.4, equation (3.8), p. 612",
+      "scope": "Stability of the constrained linear system.",
+      "importance": "A uniform inverse bound prevents residual errors from growing as the horizon shrinks.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092959",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "Equation (3.2) weights basis functions by overlap. Restricting (3.4) literally to node centers inside the ball would omit all neighbors when δ < h. This version keeps the overlapping functions and specifies the sign."
+      ]
+    },
+    {
+      "id": "S15-result-4@2",
+      "visibility": "public",
+      "paperId": "S15",
+      "version": 2,
+      "title": "Second-order error with full interpolation weights",
+      "number": "Theorem 3.8",
+      "statement": "The discrete problem has a unique solution and \\(\\max_i|u_{h,\\delta}(x_i)-u_\\delta(x_i)|\\le C h^2\\) on the free nodes. This holds for fixed horizon and uniformly for the stated family of extensions.",
+      "assumptions": [
+        "In dimension \\(d\\ge 2\\), take finitely many free nodes of the uniform Cartesian grid in a fixed compact set \\(D\\), with mesh \\(0<h\\le H\\) and horizon \\(0<\\delta\\le A\\).",
+        "Use a nonnegative, nonincreasing radial kernel supported within the horizon, with second moment \\(d\\). The kernel mass can be infinite.",
+        "For \\(-L\\) take \\(\\sum_{j\\ne i}p_{ij}(v_i-v_j)\\) from (3.2), using multilinear interpolation, \\(W(z)=|z|^2/\\|z\\|_1\\) and (3.5). Include every positive weight, even when the hat center lies outside the interaction ball.",
+        "Take an extension \\(u_\\delta\\) of class \\(C^4\\) on a neighborhood of \\(D+[-A-H,A+H]^d\\). At each free node take \\(f=-L_\\delta u_\\delta\\) in the symmetric principal-value sense.",
+        "Match the extension at every exterior node with a positive weight in an interior row. Prescribed zero data require zero samples there.",
+        "For the estimate uniform in the horizon assume a common bound on the fourth derivative of the extensions throughout that region."
+      ],
+      "locator": "Atlas revision of Theorem 3.8. Theorem 3.8, equation (3.13), p. 616",
+      "scope": "Convergence to the nonlocal problem.",
+      "importance": "This measures mesh error separately from the effect of changing the model.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092959",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "This version makes the sign, stencil, exterior samples and uniform regularity precise. For fixed horizon and extension a fourth derivative bound follows from compactness."
+      ]
+    },
+    {
+      "id": "S15-result-5@2",
+      "visibility": "public",
+      "paperId": "S15",
+      "version": 2,
+      "title": "Poisson limit with independent horizon and mesh refinement",
+      "number": "Theorem 3.10",
+      "statement": "The discrete solution exists uniquely. Its maximum error on free nodes satisfies \\(\\max_i |u_{h,\\delta}(x_i)-u_0(x_i)|\\le C(h^2+\\delta^2)\\) with one constant for all the stated horizons and meshes.",
+      "assumptions": [
+        "In dimension \\(d\\ge 2\\), take finitely many free nodes of the uniform Cartesian grid in a fixed compact set \\(D\\), with mesh \\(0<h\\le H\\) and horizon \\(0<\\delta\\le A\\).",
+        "Use a nonnegative, nonincreasing radial kernel supported within the horizon, with second moment \\(d\\). The kernel mass can be infinite.",
+        "For \\(-L\\) take \\(\\sum_{j\\ne i}p_{ij}(v_i-v_j)\\) from (3.2), using multilinear interpolation, \\(W(z)=|z|^2/\\|z\\|_1\\) and (3.5). Include every positive weight, even when the hat center lies outside the interaction ball.",
+        "Fix \\(u_0\\) of class \\(C^4\\) on a neighborhood of \\(D+[-A-H,A+H]^d\\) and use \\(f=-\\Delta u_0\\) on the free nodes.",
+        "Match the extension at every exterior node with a positive weight in an interior row. Prescribed zero data require zero samples there."
+      ],
+      "locator": "Atlas revision of Theorem 3.10. Theorem 3.10, equation (3.16), p. 617",
+      "scope": "Local limit with independent horizon and grid refinement.",
+      "importance": "The estimate separates the second-order contributions of the grid and the horizon.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092959",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "This version uses the full interpolation rule and supplies the exterior samples even for cells which only partly intersect the horizon. The forcing uses the local Laplacian."
+      ]
+    },
+    {
+      "id": "S15-result-6@2",
+      "visibility": "public",
+      "paperId": "S15",
+      "version": 2,
+      "title": "A periodic Green measure for continuous mean-zero data",
+      "number": "Theorem 4.2",
+      "statement": "The series \\(G_y=C^{-1}\\sum_{n\\ge0}P^{*n}*(\\delta_y-m)\\) in (4.4) converges in the dual norm on continuous functions, with the zeroth convolution power acting as the identity. Its sum is a signed measure of mean zero with singular term \\(\\delta_y/C\\) and integrable remaining density. It satisfies the weak Green equation and gives the unique solution through \\(u(y)=\\int f\\,dG_y\\).",
+      "assumptions": [
+        "Use the periodic cell with Haar probability measure \\(m\\). In unit-period coordinates divide the physical coordinates by \\(2\\pi\\) and rescale the density to preserve its mass.",
+        "The kernel density \\(\\rho_\\delta\\) is measurable, even, nonnegative and integrable with \\(C=\\int\\rho_\\delta\\,dm>0\\). Use \\(-L_\\delta=C I-\\rho_\\delta *\\) as in Section 4.1 and let \\(P=\\rho_\\delta/C\\).",
+        "Take real continuous forcing and solutions of spatial mean zero."
+      ],
+      "locator": "Atlas revision of Theorem 4.2. Theorem 4.2, equation (4.4), pp. 619–620",
+      "scope": "Periodic diffusion with the constant mode removed.",
+      "importance": "Separating the point mass leaves a less singular component for numerical approximation.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092959",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "This version fixes the normalization from Section 4.1 and uses continuous data so evaluation at the pole is well-defined. With the factor two in (1.2) the pairing and inverse must both be divided by two."
+      ]
     }
   ],
   "reviews": [
@@ -39544,6 +39658,50 @@
       "locator": "Atlas revision of Theorem 3.13. Printed pp. 1656, PDF pp. 16.",
       "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8699-td14sinum.pdf",
       "rationale": "Specify the one-sided boundary charts, the shape of the cells, and conformity of the entire space of cellwise constants. Conformity is a substantive restriction for kernels singular at zero.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S15-result-2-v2",
+      "kind": "repairs",
+      "from": "S15-result-2@2",
+      "to": "S15-result-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Lemma 3.4. Lemma 3.4, equation (3.8), p. 612",
+      "source": "https://par.nsf.gov/servlets/purl/10092959",
+      "rationale": "Equation (3.2) weights basis functions by overlap. Restricting (3.4) literally to node centers inside the ball would omit all neighbors when δ < h. This version keeps the overlapping functions and specifies the sign.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S15-result-4-v2",
+      "kind": "repairs",
+      "from": "S15-result-4@2",
+      "to": "S15-result-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.8. Theorem 3.8, equation (3.13), p. 616",
+      "source": "https://par.nsf.gov/servlets/purl/10092959",
+      "rationale": "This version makes the sign, stencil, exterior samples and uniform regularity precise. For fixed horizon and extension a fourth derivative bound follows from compactness.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S15-result-5-v2",
+      "kind": "repairs",
+      "from": "S15-result-5@2",
+      "to": "S15-result-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.10. Theorem 3.10, equation (3.16), p. 617",
+      "source": "https://par.nsf.gov/servlets/purl/10092959",
+      "rationale": "This version uses the full interpolation rule and supplies the exterior samples even for cells which only partly intersect the horizon. The forcing uses the local Laplacian.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S15-result-6-v2",
+      "kind": "repairs",
+      "from": "S15-result-6@2",
+      "to": "S15-result-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.2. Theorem 4.2, equation (4.4), pp. 619–620",
+      "source": "https://par.nsf.gov/servlets/purl/10092959",
+      "rationale": "This version fixes the normalization from Section 4.1 and uses continuous data so evaluation at the pole is well-defined. With the factor two in (1.2) the pairing and inverse must both be divided by two.",
       "evidenceIds": []
     }
   ],

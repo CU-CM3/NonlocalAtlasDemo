@@ -37,6 +37,10 @@ test( 'The release omits withheld versions, stale references, old links and down
         'N2-lemma-3-3@1',
         'N2-theorem-3-8@1',
         'N2-theorem-3-13@1',
+        'S15-result-2@1',
+        'S15-result-4@1',
+        'S15-result-5@1',
+        'S15-result-6@1',
     ] ) {
         assert( archived.claims.some( ( c ) => c.id === id ) );
         assert( !view.claims.some( ( c ) => c.id === id ) );
@@ -56,7 +60,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1/;
+        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[2456]@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -181,6 +185,15 @@ test( 'The existing Lean verdict is used only for a reviewed complete result', (
         reading.assessments,
         full.reviews.filter( ( r ) => r.purpose === 'correctness' ),
     );
+} );
+
+test( 'The signed Cartesian scheme includes all nonzero interpolation weights', () => {
+    for ( const n of [ 2, 4, 5 ] ) {
+        const c = site.claims.find( ( r ) => r.id === 'S15-result-' + n + '@2' );
+        assert.equal( c.extractionStatus, 'repaired_statement' );
+        assert( c.assumptions.some( ( a ) => a.includes( 'every positive weight' ) ) );
+        if ( n !== 2 ) assert( c.assumptions.some( ( a ) => a.includes( 'every exterior node' ) ) );
+    }
 } );
 
 test( 'The numerical badge requires independent evidence tied to exactly this experiment', () => {

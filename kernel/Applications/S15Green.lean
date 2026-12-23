@@ -40,7 +40,7 @@ theorem partial_pairing {u f : E} (hC : C ≠ 0) (hf : f = C • (u - T u)) (N :
   intro n _
   rw [term, lin, map_smul, smul_eq_mul, mul_div_cancel_left₀ _ hC, map_sub]
 
--- claim: S15-result-6@1
+-- claim: S15-result-6@2
 /-- Pairing in (4.4) on a mean-zero space. With mass C, normalized
 convolution T and f = C(u − Tu), each term implements the centered
 point evaluation after the adjoint convolution. The series converges

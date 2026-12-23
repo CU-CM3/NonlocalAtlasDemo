@@ -62,7 +62,7 @@ theorem Data.grid (h : Data G μ φ R) : G.Control R := by
 
 variable [DecidableEq X]
 
--- claim: S15-result-2@1
+-- claim: S15-result-2@2
 /-- Lemma 3.4. For a finite set of free nodes, every load has a unique
 solution with zero exterior data. Its maximum norm is controlled by R+1
 times the load bound. This constant does not involve the spacing or the
@@ -80,7 +80,7 @@ theorem inverse_bound (h : Data G μ φ R) (f : X → ℝ) {B : ℝ} (hB : 0 ≤
   have r (x : X) (hx : x ∈ G.inside) : G.apply u x = f x := (hu.1 x hx).2
   simpa only [sub_zero] using e (fun x hx => by rw [z, sub_zero, r x hx]; exact hf x hx)
 
--- claim: S15-result-4@1
+-- claim: S15-result-4@2
 /-- Theorem 3.8. From the integral representation of the residual with
 the pointwise weighted interpolation estimate C h² |z|², integrate
 against the possibly singular kernel, then invert the quadrature operator
@@ -102,7 +102,7 @@ theorem nonlocal_error (h : Data G μ φ R) (u v : X → ℝ) (err : X → (D �
   refine (integral_mono_ae (hint x hx).abs (hz.const_mul (C * step ^ 2)) (hi x hx)).trans_eq ?_
   rw [integral_const_mul, h.moment.trace, mul_one]
 
--- claim: S15-result-5@1
+-- claim: S15-result-5@2
 /-- Theorem 3.10. The local load is the exact quadratic part on the
 stencil. Assume the central Taylor remainder is bounded by C |z|⁴
 and the squared displacement by A (δ² + h²). Using positivity and the

@@ -132,19 +132,28 @@ test('Whitelist releases exclude counterexamples and distinguish examples from s
   const a = source()
   // The test fixture represents a new, unreviewed full-text entry.
   assert.equal(bindTarget(a, id).kind, 'model')
-  const edition = JSON.parse(read('editions.json')).S02
+  // Exercise a checked step even when an earlier step gains a whole proof.
+  const editions = JSON.parse(read('editions.json'))
+  const key = Object.keys(targets).find(k => targets[k].kind === 'step' &&
+    k.endsWith('@1') && !targets[k.replace('@1', '@2')])
+  assert(key)
+  const paperId = targets[key].paperId
+  const edition = editions[paperId]
   const sample = source()
-  const key = 'S02-lemma-1@1'
-  Object.assign(sample.papers[0], { id: 'S02', sourceSha256: edition.atlasSha256 })
-  Object.assign(sample.claims[0], { id: key, paperId: 'S02',
+  Object.assign(sample.papers[0], { id: paperId, sourceSha256: edition.atlasSha256 })
+  Object.assign(sample.claims[0], { id: key, paperId,
     sourceUrl: edition.sourceUrl, sourceVersion: edition.sourceVersion })
   assert.equal(bindTarget(sample, key).kind, 'step')
   sample.claims[0].extractionStatus = 'abstract'
   assert.equal(bindTarget(sample, key).kind, 'model')
   sample.claims[0].extractionStatus = 'full_text_statement'
-  sample.claims[0].id = 'S02-lemma-1@2'
+  sample.claims[0].id = key.replace('@1', '@2')
   sample.claims[0].version = 2
   assert.equal(bindTarget(sample, sample.claims[0].id).kind, 'model')
+  const lemma = 'S02-lemma-1@1'
+  assert.equal(completeReview(lemma).name, 'Applications.S02.finite_inverse')
+  assert.equal(targets[lemma].kind, 'full')
+  assert.equal(targets['S02-lemma-1@2'], undefined)
   a.claims[0].extractionStatus = 'abstract'
   assert.equal(bindTarget(a, id).kind, 'model')
   for (const k of ['A7', 'G8', 'S10', 'I4']) {
