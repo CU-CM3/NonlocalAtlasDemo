@@ -18,12 +18,9 @@ const { claim, section } = defineProps( {
     section: String,
 } );
 const modules = inject( 'leanModules', {} );
-const replications = inject( 'replications', null );
 const interiorAvailable = inject( 'interiorAvailable', false );
-const replay = ref( null );
-const hasStudy = computed(
-    () => Object.hasOwn( studies, claim.id ) && ( section ?? claim.section ) === 'numerical',
-);
+const numerical = computed( () => ( section ?? claim.section ) === 'numerical' );
+const hasStudy = computed( () => numerical.value && Object.hasOwn( studies, claim.id ) );
 const kernel = inject( 'kernel', null );
 const proof = computed( () => targetProof( kernel, claim.id ) );
 const bookmark = inject( 'paperBookmark', null );
@@ -122,16 +119,16 @@ function download() {
 </script>
 
 <template>
-    <button
-        v-if="hasStudy && replications?.results[ claim.id ]"
-        class="jump-replay"
-        type="button"
-        @click="replay?.show()"
-    >
-        View numerical run ↓
-    </button>
+    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim" />
+    <p v-if="claim.id === interiorId && !interiorAvailable" class="no-lean" role="status">
+        The interior experiment file is unavailable or out of date. Reload to check this result.
+    </p>
+    <!-- Keep explicitly bookmarked declarations reachable without grading the experiment in Lean. -->
+    <p v-if="numerical && selected">
+        <a :href="kernelHref( claim.id, selected )">Open the related mathematical result ↗</a>
+    </p>
     <details
-        v-if="proof"
+        v-if="!numerical && proof"
         class="lean-step release-step"
         :data-lean="claim.id"
         :data-scope="shownKind"
@@ -166,19 +163,15 @@ function download() {
             </a>
         </p>
     </details>
-    <p v-else-if="!kernel" class="no-lean" role="status">
+    <p v-else-if="!numerical && !kernel" class="no-lean" role="status">
         Lean index unavailable. Reload the page to check this version.
     </p>
-    <div v-else-if="!step" class="no-lean" :data-unverified="claim.id">
+    <div v-else-if="!numerical && !step" class="no-lean" :data-unverified="claim.id">
         <strong>Lean · Not verified</strong>
         <p>No checked proof or draft is linked to this result version.</p>
         <a :href="kernelHref( claim.id )">View statement and coverage ↗</a>
     </div>
-    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim" ref="replay" />
-    <p v-if="claim.id === interiorId && !interiorAvailable" class="no-lean" role="status">
-        The interior experiment file is unavailable or out of date. Reload to check this result.
-    </p>
-    <details v-if="step" class="lean-step" :data-lean="claim.id" @toggle="restore">
+    <details v-if="!numerical && step" class="lean-step" :data-lean="claim.id" @toggle="restore">
         <summary>
             {{ proof ? 'Earlier Lean version' : 'Lean 4' }} · Checked lemma for {{ claim.number }}
         </summary>
@@ -232,22 +225,6 @@ function download() {
 </template>
 
 <style scoped>
-.jump-replay {
-    color: #1d5379;
-    font:
-        600 13px/1.3 system-ui,
-        sans-serif;
-    padding: 6px 10px;
-    margin-block-start: 6px;
-    border: 1px solid #afcbdf;
-    border-radius: 5px;
-    background: #f3f9ff;
-    cursor: pointer;
-}
-.jump-replay:hover,
-.jump-replay:focus-visible {
-    background: #dfedfa;
-}
 .no-lean {
     font:
         13px/1.55 system-ui,

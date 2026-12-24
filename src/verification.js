@@ -1,4 +1,4 @@
-import { isStudyRecord, recordedStudy } from './numerical.js';
+import { isStudyRecord, recordedStudy, studies } from './numerical.js';
 
 // Tile fill is the historical assessment. A second, independent blue mark
 // indicates exactly how much the identified check establishes.
@@ -75,7 +75,19 @@ export function numericalMark( { claim, evidence = [], section } ) {
     return passed.length ? 'some' : null;
 }
 
+// A replay panel has its own grade next to the recorded run. Other numerical
+// experiments, including the interior widget, need a stand-alone detail badge.
+export function numericalDetailMark( row ) {
+    return Object.hasOwn( studies, row.claim.id ) ? null : numericalMark( row );
+}
+
 export function resultMarks( row ) {
+    // A linked theorem can concern the model behind a run. Only the recorded
+    // experiment determines the badge on the numerical side of a result.
+    if ( row.section === 'numerical' ) {
+        const run = numericalMark( row );
+        return run ? [ run ] : [];
+    }
     const scope = leanMark( row.lean, row.claim.id );
     // Full verification needs an independent, exact-version formal evidence
     // record with checked fidelity. Issuing a kernel receipt never grants it.
@@ -97,12 +109,13 @@ export function resultMarks( row ) {
                     [ 'propext', 'Classical.choice', 'Quot.sound' ].includes( name ),
                 ),
         );
-    return [ scope === 'full' && !formal ? null : scope, numericalMark( row ) ].filter( Boolean );
+    return scope && ( scope !== 'full' || formal ) ? [ scope ] : [];
 }
 
 export function markDescription( row ) {
     const items = resultMarks( row );
     const labels = items.map( ( key ) => marks[ key ].label );
+    if ( row.section === 'numerical' ) return labels[ 0 ] || 'No verified numerical run';
     if ( !row.lean ) labels.unshift( 'Lean index unavailable' );
     else if ( !leanMark( row.lean, row.claim.id ) && !items.includes( 'full' ) )
         labels.unshift( 'No linked Lean proof' );

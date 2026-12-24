@@ -78,7 +78,7 @@ export function indexResults( data, index ) {
                 add( 'Evidence', item.summary );
                 add( 'Evidence', item.scope, 'Evidence scope' );
             }
-            if ( lean?.kind ) {
+            if ( section === 'theory' && lean?.kind ) {
                 add( 'Lean', 'Lean · ' + lean.label, 'Lean scope' );
                 for ( const declaration of lean.declarations )
                     add( 'Lean', declaration.name, 'Lean declaration' );
@@ -160,7 +160,7 @@ export function findResults( rows, filters ) {
         if ( area && paperGroupName( row.paper ) !== area ) continue;
         if ( section && section !== row.section ) continue;
         if ( status && status !== row.status ) continue;
-        if ( filters.leanOnly && !row.lean?.kind ) continue;
+        if ( filters.leanOnly && ( row.section !== 'theory' || !row.lean?.kind ) ) continue;
         if ( checkedOnly && !row.external.length ) continue;
         if ( connection === 'cross' && !row.related?.length ) continue;
         if ( connection === 'path' && !row.hasPath ) continue;

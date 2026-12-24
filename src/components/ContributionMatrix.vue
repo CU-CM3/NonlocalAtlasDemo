@@ -10,7 +10,11 @@ import {
     textTitle,
 } from '../reading.js';
 import { recordedChecks, recordDetails } from '../evidence-reader.js';
-import { confidenceReason, confidenceLabels as labels } from '../contributions.js';
+import {
+    confidenceReason,
+    confidenceLabels as labels,
+    resultDescription,
+} from '../contributions.js';
 import { matrixHref } from '../search-location.js';
 import { resultRowsKey } from '../result-search.js';
 import { pathFrom, readingGraph } from '../path-reader.js';
@@ -20,7 +24,13 @@ import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
 import { proofScopes, targetProof } from '../kernel.js';
 import VerificationKey from './VerificationKey.vue';
-import { markDescription, marks, numericalMark, resultMarks } from '../verification.js';
+import {
+    markDescription,
+    marks,
+    numericalDetailMark,
+    numericalMark,
+    resultMarks,
+} from '../verification.js';
 
 const { section, results, initialId, prefix } = defineProps( {
     section: String,
@@ -33,11 +43,14 @@ const assessments = results.flatMap( ( item ) => item.assessments );
 const counts = { pass: 0, fixed: 0, fail: 0, inconclusive: 0 };
 for ( const row of assessments ) counts[ row.correction ? 'fixed' : row.result ]++;
 const selected = shallowRef( results.find( ( item ) => item.claim.id === initialId ) );
+const run = computed( () => selected.value && numericalDetailMark( selected.value ) );
 const catalog = inject( resultRowsKey );
 const modules = inject( 'leanModules', {} );
 const kernel = inject( 'kernel', null );
 const proofs = results.filter(
-    ( { claim } ) => targetProof( kernel, claim.id ) || modules[ claim.paperId ]?.steps[ claim.id ],
+    ( { claim } ) =>
+        section === 'theory' &&
+        ( targetProof( kernel, claim.id ) || modules[ claim.paperId ]?.steps[ claim.id ] ),
 );
 function scopeLabel( item ) {
     const proof = targetProof( kernel, item.claim.id );
@@ -195,8 +208,7 @@ function mountDemo( element ) {
                             <template v-if="item.numbering.caption">
                                 · {{ item.numbering.caption }}
                             </template>
-                            · {{ textTitle( item.claim.title ) }} · {{ labels[ item.status ] }} ·
-                            {{ markDescription( item ) }}
+                            · {{ textTitle( item.claim.title ) }} · {{ resultDescription( item ) }}
                         </span>
                     </button>
                 </div>
@@ -216,7 +228,7 @@ function mountDemo( element ) {
                                 current.numbering.caption ||
                                 ( section === 'theory' ? 'Theoretical result' : 'Numerical work' )
                             }}
-                            · {{ labels[ current.status ] }} · {{ markDescription( current ) }}
+                            · {{ resultDescription( current ) }}
                         </small>
                         <span class="preview-title" v-html="rich( current.claim.title )"></span>
                     </span>
@@ -265,14 +277,14 @@ function mountDemo( element ) {
                         <strong>{{ labels[ selected.status ] }}</strong>
                         {{ confidenceReason( selected ) }}
                     </p>
-                    <p v-if="numericalMark( selected )" class="run-note">
-                        <span class="check-tag" :data-check="numericalMark( selected )">
-                            {{ marks[ numericalMark( selected ) ].label }}
+                    <p v-if="run" class="run-note">
+                        <span class="check-tag" :data-check="run">
+                            {{ marks[ run ].label }}
                         </span>
-                        {{ marks[ numericalMark( selected ) ].hint }}
+                        {{ marks[ run ].hint }}
                     </p>
                     <LeanStep
-                        v-if="!selected.lean?.kind"
+                        v-if="section === 'theory' && !selected.lean?.kind"
                         ref="step"
                         :key="'gap-' + selected.claim.id"
                         :claim="selected.claim"
@@ -281,7 +293,10 @@ function mountDemo( element ) {
                     <details
                         class="paper-statement"
                         :open="
-                            !selected.lean?.kind && !selected.assessments.some( ( a ) => a.correction )
+                            ( section === 'numerical'
+                                ? !numericalMark( selected )
+                                : !selected.lean?.kind ) &&
+                            !selected.assessments.some( ( a ) => a.correction )
                         "
                     >
                         <summary>
@@ -294,7 +309,7 @@ function mountDemo( element ) {
                         <div v-html="sourceResult( selected.claim, sectionId + '-' )"></div>
                     </details>
                     <LeanStep
-                        v-if="selected.lean?.kind"
+                        v-if="section === 'numerical' || selected.lean?.kind"
                         ref="step"
                         :key="selected.claim.id"
                         :claim="selected.claim"

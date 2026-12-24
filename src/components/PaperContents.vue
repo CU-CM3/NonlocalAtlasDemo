@@ -71,8 +71,9 @@ function jump( id ) {
             <template v-if="explain">
                 <VerificationKey />
                 <p class="verification-help">
-                    The square shows the review. The strip below its number shows the scope of a
-                    check. A dashed strip identifies a related model or example.
+                    The square shows the review. A strip below its number shows a Lean check for
+                    theory or a recorded run for a numerical result. A dashed strip marks a related
+                    mathematical model.
                 </p>
             </template>
         </div>

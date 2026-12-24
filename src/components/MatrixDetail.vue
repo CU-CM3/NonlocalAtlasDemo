@@ -18,7 +18,7 @@ import ResultNotes from '../galaxy/ResultNotes.vue';
 import MatchEvidence from './MatchEvidence.vue';
 import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
-import { marks, numericalMark } from '../verification.js';
+import { marks, numericalDetailMark } from '../verification.js';
 
 const { row, catalog, visible, first, requested } = defineProps( {
     requested: String,
@@ -32,6 +32,7 @@ const { row, catalog, visible, first, requested } = defineProps( {
 } );
 const emit = defineEmits( [ 'open', 'choose', 'compare', 'close', 'reveal', 'proof' ] );
 const { paper, claim, code, section, status } = row;
+const run = computed( () => numericalDetailMark( row ) );
 const declaration = ref( requested || '' );
 provide( 'matrixDeclaration', declaration );
 const selectionKey = ref( 0 );
@@ -121,18 +122,21 @@ for ( const { key, links } of row.related || [] ) {
             </button>
             <SaveResult :row="row" compact />
         </div>
-        <p v-if="numericalMark( row )">
-            <span class="check-tag" :data-check="numericalMark( row )">
-                {{ marks[ numericalMark( row ) ].label }}
+        <p v-if="run">
+            <span class="check-tag" :data-check="run">
+                {{ marks[ run ].label }}
             </span>
-            {{ marks[ numericalMark( row ) ].hint }}
+            {{ marks[ run ].hint }}
         </p>
         <p class="scope" v-html="rich( claim.scope )"></p>
         <p v-if="claim.locator" class="locator">{{ claim.locator }}</p>
         <div v-if="hasReview" class="matrix-review">
-            <ResultNotes :key="selectionKey" :site="{ claim, assessments, reviews: row.reviews }" />
+            <ResultNotes
+                :key="selectionKey"
+                :site="{ section, claim, assessments, reviews: row.reviews }"
+            />
         </div>
-        <LeanStep v-else :key="selectionKey" :claim="claim" />
+        <LeanStep v-else :key="selectionKey" :claim="claim" :section="section" />
         <p class="system-link">
             Star system ·
             <a

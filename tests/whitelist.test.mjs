@@ -4,10 +4,17 @@ import test from 'node:test';
 import { affectedResults, publicData, readData, reviewData, validate } from '../scripts/model.mjs';
 import { readCatalog } from '../scripts/catalog.mjs';
 import { makeZip, packageFiles } from '../scripts/kernel.mjs';
-import { contributions } from '../src/contributions.js';
+import { contributions, resultDescription } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
-import { markDescription, markCounts, resultMarks } from '../src/verification.js';
+import {
+    leanMark,
+    markDescription,
+    markCounts,
+    numericalMark,
+    numericalDetailMark,
+    resultMarks,
+} from '../src/verification.js';
 import { interiorRunScope } from '../src/experiment.js';
 import { matrixHref, readSearchLocation, searchHref } from '../src/search-location.js';
 
@@ -204,7 +211,7 @@ test( 'Every review retains its original color across the paper and matrix, inde
         assert.equal( row.status, statuses.get( row.section + version ) );
         const marks = resultMarks( row );
         const kind = site.kernel.byClaim[ version ]?.kind;
-        if ( kind ) assert( marks.includes( kind ) );
+        if ( kind && row.section === 'theory' ) assert( marks.includes( kind ) );
         else assert( !marks.some( ( m ) => [ 'step', 'model', 'experiment' ].includes( m ) ) );
         if ( !row.evidence.some( ( e ) => e.kind === 'formal' && e.status === 'passed' ) )
             assert( !marks.includes( 'full' ) );
@@ -237,9 +244,11 @@ test( 'The existing Lean verdict is used only for a reviewed complete result', (
     );
 } );
 
-test( 'A plotted multiplier opens the actual integral before its related model', () => {
+test( 'The plotted multiplier keeps its Lean references separate from numerical reproduction', () => {
     const item = rows.find( ( r ) => r.claim.id === 'N9-result-7@1' );
-    assert( resultMarks( item ).includes( 'step' ) );
+    assert.equal( item.section, 'numerical' );
+    assert.equal( leanMark( item.lean, item.claim.id ), 'step' );
+    assert.deepEqual( resultMarks( item ), [ 'some' ] );
     assert.equal(
         item.lean.declarations[ 0 ].name,
         'Applications.N9.LocalLimit.WeakKernels.figureCrossings',
@@ -253,7 +262,8 @@ test( 'A plotted multiplier opens the actual integral before its related model',
         ...item.lean,
         declarations: item.lean.declarations.filter( ( d ) => d.kind === 'model' ),
     };
-    assert( !resultMarks( { ...item, lean: unproven } ).includes( 'step' ) );
+    assert.equal( leanMark( unproven, item.claim.id ), null );
+    assert.deepEqual( resultMarks( { ...item, lean: unproven } ), [ 'some' ] );
 } );
 
 test( 'The two abstract summaries carry explicit theorem statements in the release', () => {
@@ -348,9 +358,33 @@ test( 'The signed Cartesian scheme includes all nonzero interpolation weights', 
     }
 } );
 
+test( 'Numerical tiles, descriptions and legends use only recorded runs, even with Lean links', () => {
+    const numerical = rows.filter( ( r ) => r.section === 'numerical' );
+    assert( numerical.some( ( r ) => r.lean?.kind && !numericalMark( r ) ) );
+    for ( const row of numerical ) {
+        const run = numericalMark( row );
+        const expected = run ? [ run ] : [];
+        assert.deepEqual( resultMarks( row ), expected );
+        assert.deepEqual( resultMarks( { ...row, lean: undefined } ), expected );
+        assert.deepEqual( resultMarks( { ...row, evidence: [] } ), [] );
+        assert.doesNotMatch( markDescription( row ), /Lean/i );
+        assert.doesNotMatch( resultDescription( row ), /Lean|Reproducible.*Reproducible/i );
+        assert.equal( markDescription( row ), markDescription( { ...row, lean: undefined } ) );
+    }
+    const totals = [ 'some', 'run' ].map( ( key ) => ( {
+        key,
+        count: numerical.filter( ( r ) => numericalMark( r ) === key ).length,
+    } ) );
+    assert.deepEqual( markCounts( numerical ), totals );
+    const theory = rows.filter( ( r ) => r.section === 'theory' );
+    assert.deepEqual( markCounts( rows ), [ ...markCounts( theory ), ...totals ] );
+} );
+
 test( 'The numerical badge requires independent evidence tied to exactly this experiment', () => {
     const demo = rows.find( ( r ) => r.claim.id === 'N3-interior-demo@1' );
-    assert.deepEqual( resultMarks( demo ), [ 'experiment', 'run' ] );
+    assert.equal( leanMark( demo.lean, demo.claim.id ), 'experiment' );
+    assert.deepEqual( resultMarks( demo ), [ 'run' ] );
+    assert.equal( numericalDetailMark( demo ), 'run' );
     const other = rows.find( ( r ) => r.section === 'numerical' && r.lean?.kind && r !== demo );
     assert( other );
     assert( !resultMarks( { ...other, evidence: demo.evidence } ).includes( 'run' ) );

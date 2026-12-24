@@ -20,8 +20,8 @@ import { runStudy } from '../src/replications.js';
 import { matchesDigest } from '../src/kernel.js';
 import { indexResults } from '../src/result-search.js';
 import { createPageIndex } from '../src/router/index.js';
-import { resultMarks, numericalMark } from '../src/verification.js';
-import { researchPacket } from '../src/research-packet.js';
+import { resultMarks, numericalMark, numericalDetailMark } from '../src/verification.js';
+import { packetPrompt, researchPacket } from '../src/research-packet.js';
 import { previewPacket } from '../src/packet-import.js';
 
 const source = publicData( await readData() );
@@ -57,7 +57,8 @@ test( 'Independent reruns reproduce the bundled source, numerical tables and cur
         assert.notDeepEqual( other.plot.points, saved.plot.points );
         assert.equal( numericalMark( item ), spec.grade );
         assert.equal( item.status === 'reproducible', spec.grade === 'run' );
-        assert( !resultMarks( item ).includes( 'full' ) );
+        assert.deepEqual( resultMarks( item ), [ spec.grade ] );
+        assert.equal( numericalDetailMark( item ), null );
         if ( spec.grade === 'run' ) assert( spec.paperSha256 );
     }
     assert.throws( () => runStudy( 'N7-result-5@2' ) );
@@ -103,7 +104,8 @@ test( 'Figure 1 checks every cell balance, both offsets and the three exact peak
     const exact = [ 21 / 512, 85 / 2048, 87381 / 2097152 ];
     assert.equal( plot.points.length, 1074 );
     assert.equal( numericalMark( row( id ) ), 'run' );
-    assert( resultMarks( row( id ) ).includes( 'step' ) );
+    assert.equal( row( id ).lean.kind, 'step' );
+    assert.deepEqual( resultMarks( row( id ) ), [ 'run' ] );
     for ( const [ j, [ n, offset, peak, gap, residual, error ] ] of rows.entries() ) {
         assert.equal( offset, 0 );
         assert( Math.abs( peak - exact[ j ] ) < 1e-13 && gap > 1 / 48 );
@@ -250,6 +252,39 @@ test( 'Browser rejects stale numerical bytes, changed source and duplicate recei
         ),
         /bundle mismatch/,
     );
+} );
+
+test( 'A separate failed check withdraws the badge while retaining the recorded replay', async ( t ) => {
+    const id = 'N3-figure-1@1';
+    const failure = { id: 'independent-failure', claimId: id, kind: 'numerical', status: 'failed' };
+    const conflict = { ...site, evidence: [ ...site.evidence, failure ] };
+    t.mock.method( globalThis, 'fetch', async () => new Response( blob ) );
+    const loaded = await readStudies( conflict, matchesDigest );
+    assert.deepEqual( loaded.results[ id ].run, data.results[ id ].run );
+    const checked = indexResults( conflict, createPageIndex( conflict ) );
+    const item = checked.find( ( r ) => r.section === 'numerical' && r.claim.id === id );
+    assert.equal( item.status, 'concern' );
+    assert.equal( numericalMark( item ), null );
+    assert.deepEqual( resultMarks( item ), [] );
+    assert.equal( numericalMark( checked.find( ( r ) => r.claim.id === interiorId ) ), 'run' );
+} );
+
+test( 'The numerical brief separates mathematical references from reproduction', () => {
+    const id = 'N3-figure-1@1';
+    const packet = researchPacket( [ row( id ) ], 'https://example.org/NonlocalAtlasDemo/' );
+    const text = packetPrompt( packet );
+    assert.deepEqual( packet.results[ 0 ].lean, row( id ).lean );
+    assert.match(
+        text,
+        /Related mathematics in Lean\. Only numerical run records establish reproduction\./,
+    );
+    assert.doesNotMatch( text, /- Lean · Proof step/ );
+    assert( text.includes( row( id ).lean.declarations[ 0 ].name ) );
+    assert( text.includes( 'replications.json' ) );
+    const mixed = row( 'N9-result-7@1' );
+    const brief = packetPrompt( researchPacket( [ mixed ], 'https://example.org/NonlocalAtlasDemo/' ) );
+    const model = mixed.lean.declarations.find( ( d ) => d.kind === 'model' );
+    assert( brief.includes( 'Related model · ' + model.name ) );
 } );
 
 test( 'Numerical sources travel with the selected version in an exported packet', () => {

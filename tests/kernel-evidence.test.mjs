@@ -272,7 +272,20 @@ test( 'Search, comparison and packet round trip carry typed Lean links outside t
     );
     const filters = { leanOnly: true };
     const found = findResults( rows, filters );
-    assert.equal( new Set( found.map( ( row ) => row.claim.id ) ).size, kernel.counts.targets );
+    const linked = rows.filter( ( row ) => row.section === 'theory' && row.lean?.kind );
+    assert.deepEqual(
+        found.map( ( row ) => row.claim.id ),
+        linked.map( ( row ) => row.claim.id ),
+    );
+    assert.deepEqual( findResults( rows, { ...filters, section: 'numerical' } ), [] );
+    for ( const row of rows.filter( ( r ) => r.section === 'numerical' ) ) {
+        assert( !row.text.some( ( field ) => field.name === 'Lean' ) );
+        const name = row.lean?.declarations[ 0 ]?.name;
+        if ( name ) {
+            assert.equal( resultDeclaration( row, name ), '' );
+            assert.equal( catalog.declarations.get( name ).claim, row.claim.id );
+        }
+    }
     assert( found.some( ( row ) => row.status !== 'lean' ) );
     assert( readSearchLocation( searchHref( 'results', filters ) ).filters.leanOnly );
     assert( !readSearchLocation( '#papers?withLean=1' ).filters.leanOnly );

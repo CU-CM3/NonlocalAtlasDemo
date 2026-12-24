@@ -1,7 +1,8 @@
 <script setup>
-import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
 import { studies, studyCommand } from '../numerical.js';
-import { marks } from '../verification.js';
+import { marks, numericalMark } from '../verification.js';
+import { resultRowsKey } from '../result-search.js';
 import { studySteps } from '../replications.js';
 
 const { claim } = defineProps( { claim: { type: Object, required: true } } );
@@ -11,13 +12,19 @@ const id = claim.id;
 const saved = memory.get( id );
 const record = data?.results[ id ];
 const spec = studies[ id ];
+// The archive can still be inspected after a separate check failed. Grade
+// the exact numerical row with all its evidence, as the matrix does.
+const rows = inject( resultRowsKey, null );
+const grade = computed( () => {
+    const row = rows?.value.find( ( item ) => item.section === 'numerical' && item.claim.id === id );
+    return row && numericalMark( row );
+} );
 const active = shallowRef( saved?.active || record?.run );
 const open = ref( saved?.open ?? true );
 const busy = ref( false );
 const notice = ref( saved?.notice || '' );
 const valueAt = ref( saved?.valueAt ?? 0 );
 const highlighted = ref( saved?.highlighted ?? -1 );
-const panel = ref( null );
 const palette = [ '#0e5385', '#b34b09', '#137254', '#764aa3', '#a33265', '#295f6c' ];
 const chart = ref( null );
 const width = ref( 610 );
@@ -43,15 +50,6 @@ onBeforeUnmount( () => {
         highlighted: highlighted.value,
     } );
 } );
-
-function show() {
-    open.value = true;
-    nextTick( () => {
-        panel.value?.scrollIntoView( { block: 'start' } );
-        panel.value?.querySelector( 'summary' )?.focus( { preventScroll: true } );
-    } );
-}
-defineExpose( { show } );
 
 function number( x, digits = 5 ) {
     if ( x === null ) return '—';
@@ -218,7 +216,6 @@ function pick( event ) {
     </p>
     <details
         v-else
-        ref="panel"
         :open="open"
         class="study"
         :data-replay="id"
@@ -227,9 +224,10 @@ function pick( event ) {
     >
         <summary>
             <span v-if="active.alternate" class="exploration">Exploration · ungraded</span>
-            <span v-else class="check-tag" :data-check="spec.grade">
-                {{ marks[ spec.grade ].label }}
+            <span v-else-if="grade" class="check-tag" :data-check="grade">
+                {{ marks[ grade ].label }}
             </span>
+            <span v-else class="exploration">No verified numerical run</span>
             <span>
                 {{ claim.number || 'Numerical comparison'
                 }}{{ active.alternate ? ' · changed inputs' : ' · recorded run' }}

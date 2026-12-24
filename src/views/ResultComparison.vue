@@ -155,7 +155,7 @@ function reference( { paper, claim, section, code, numbering } ) {
                             </details>
                         </template>
                         <template v-else-if="field === 'assessments'">
-                            <LeanReference :record="row.lean" />
+                            <LeanReference v-if="row.section === 'theory'" :record="row.lean" />
                             <p v-if="!row.reviews.length && !row.evidence.length">
                                 No separate reviews or earlier evidence recorded for this result
                                 version.

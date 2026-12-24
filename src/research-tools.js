@@ -1,4 +1,5 @@
 import { confidenceLabels } from './contributions.js';
+import { proofScopes } from './kernel.js';
 import { relationTypes } from './paper-relations.js';
 import { studyUrl } from './numerical.js';
 import { comparisonHref, paperHref } from './router/index.js';
@@ -297,14 +298,17 @@ export function paperLines( paper, result, external ) {
                     '  - AI check · ' + fix.check,
                 );
         }
-        if ( result.lean ) {
+        if ( result.lean && ( section === 'theory' || result.lean.declarations.length ) ) {
             const { label, scope, declarations, receipt } = result.lean;
-            lines.push( '- Lean · ' + label + '. ' + scope );
+            if ( section === 'numerical' ) {
+                lines.push(
+                    '- Related mathematics in Lean. Only numerical run records establish reproduction.',
+                );
+            } else lines.push( '- Lean · ' + label + '. ' + scope );
             if ( declarations.length ) {
                 lines.push( '  - Receipt · ' + receipt );
                 for ( const d of declarations ) {
-                    const coverage =
-                        d.kind === 'full' ? 'Full proof' : d.kind === 'step' ? 'Proof step' : label;
+                    const coverage = proofScopes[ d.kind ]?.label || label;
                     lines.push(
                         '  - ' +
                             coverage +

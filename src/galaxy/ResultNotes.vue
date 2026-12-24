@@ -18,7 +18,7 @@ function toggle( id, event ) {
 </script>
 
 <template>
-    <LeanStep :key="claim.id" :claim="claim" />
+    <LeanStep :key="claim.id" :claim="claim" :section="site.section" />
     <details
         v-for="check in analysis"
         :key="check.id"

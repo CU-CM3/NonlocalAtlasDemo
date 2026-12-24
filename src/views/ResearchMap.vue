@@ -755,7 +755,7 @@ onBeforeUnmount( () => {
                             {{ row.code }} · {{ row.numbering.caption || row.claim.number }}
                         </strong>
                         <span v-html="rich( row.claim.title )"></span>
-                        <span v-if="!row.lean?.kind">
+                        <span v-if="row.section === 'theory' && !row.lean?.kind">
                             {{ row.lean ? 'Lean · Not verified' : 'Lean index unavailable' }}
                         </span>
                         <span

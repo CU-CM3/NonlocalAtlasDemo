@@ -53,7 +53,13 @@ const pathLabel = computed( () =>
 const matrix = defineModel( 'matrix', { type: Object } );
 const statuses = computed( () =>
     Object.keys( confidenceLabels ).filter(
-        ( status ) => status === filters.value.status || rows.some( ( row ) => row.status === status ),
+        ( status ) =>
+            status === filters.value.status ||
+            rows.some(
+                ( row ) =>
+                    row.status === status &&
+                    ( !filters.value.section || row.section === filters.value.section ),
+            ),
     ),
 );
 const hasExternal = rows.some( ( row ) => row.external.length );
@@ -316,7 +322,10 @@ function open( event ) {
                     <input type="checkbox" v-model="filters.checkedOnly" />
                     Papers with external checks
                 </label>
-                <label v-if="data.kernel || filters.leanOnly" class="checks-filter">
+                <label
+                    v-if="( data.kernel && filters.section !== 'numerical' ) || filters.leanOnly"
+                    class="checks-filter"
+                >
                     <input type="checkbox" v-model="filters.leanOnly" />
                     With Lean evidence
                 </label>
@@ -329,7 +338,10 @@ function open( event ) {
             <p v-if="filters.status" class="level-description" role="status">
                 <strong>{{ confidenceLabels[ filters.status ] }}</strong>
                 {{ confidenceExplanations[ filters.status ] }}
-                <template v-if="filters.status === 'lean'">
+                <template v-if="filters.status === 'lean' && filters.section === 'numerical'">
+                    Choose “All levels” to view numerical results.
+                </template>
+                <template v-else-if="filters.status === 'lean'">
                     For partial steps and other checked declarations, clear the confidence filter
                     and select “With Lean evidence”.
                 </template>
@@ -396,6 +408,9 @@ function open( event ) {
         </header>
         <p v-if="filters.leanOnly && !data.kernel" role="alert">
             Reload the page or clear “With Lean evidence” to search without the Lean index.
+        </p>
+        <p v-else-if="filters.leanOnly && filters.section === 'numerical'">
+            Lean checks apply to theory. Clear “With Lean evidence” to view numerical results.
         </p>
         <p v-else-if="!matches.length">
             No results match these filters. Try fewer terms or clear the filters.
@@ -473,7 +488,7 @@ function open( event ) {
                         {{ marks[ numericalMark( row ) ].label }}
                     </a>
                     <a
-                        v-if="targetProof( data.kernel, row.claim.id )"
+                        v-if="row.section === 'theory' && targetProof( data.kernel, row.claim.id )"
                         class="lean-result check-tag"
                         :data-check="matchedKind( row )"
                         :href="

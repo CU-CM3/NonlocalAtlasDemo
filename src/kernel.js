@@ -125,6 +125,7 @@ export function matchDeclaration( proof, query = '', fallback = true ) {
 // Preserve a precise search match when opening the paper or the result matrix.
 // Ordinary topic searches retain the reader's previous choice of declaration.
 export function resultDeclaration( row, query ) {
+    if ( row?.section === 'numerical' ) return '';
     const names = row?.lean?.declarations?.map( ( item ) => item.name );
     if ( !names?.length || !query?.trim() ) return '';
     return matchDeclaration( { names }, query, false );

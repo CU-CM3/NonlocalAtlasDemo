@@ -1,7 +1,7 @@
 import { claimSection, orderedClaims, readingReviews } from './reading.js';
 import { proofRecord } from './kernel.js';
 import { resultNumber } from './result-numbers.js';
-import { numericalMark } from './verification.js';
+import { markDescription, numericalMark } from './verification.js';
 
 export const confidenceLabels = {
     unchecked: 'Unchecked',
@@ -28,6 +28,14 @@ export const confidenceExplanations = {
     lean: 'Lean checked a proof. Compare its statement with the paper.',
     reproducible: 'The recorded numerical test passed. Check its scope.',
 };
+
+// The dark numerical fill and its strip describe the same recorded run.
+// Announce it once in the preview and accessible name.
+export function resultDescription( row ) {
+    const check = markDescription( row );
+    if ( row.status === 'reproducible' && numericalMark( row ) === 'run' ) return check;
+    return confidenceLabels[ row.status ] + ' · ' + check;
+}
 
 // Only the selected result can explain the evidence behind its color.
 export function confidenceReason( { status, reviews, evidence } ) {

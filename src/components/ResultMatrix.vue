@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
-import { confidenceLabels } from '../contributions.js';
+import { confidenceLabels, resultDescription } from '../contributions.js';
 import { textTitle } from '../reading.js';
 import { mentionsIn, resultPairs } from '../result-search.js';
 import { pathFrom, readingGraph } from '../path-reader.js';
@@ -8,7 +8,7 @@ import { adjacentResult, matrixLayout, mentionPartners } from '../result-matrix.
 import { resultKey } from '../search-location.js';
 import MatrixDetail from './MatrixDetail.vue';
 import VerificationKey from './VerificationKey.vue';
-import { markDescription, resultMarks } from '../verification.js';
+import { resultMarks } from '../verification.js';
 import { resultDeclaration } from '../kernel.js';
 
 const { rows, matches, index, focus, first, query, proof } = defineProps( {
@@ -74,11 +74,10 @@ const actions = {
 };
 
 function label( row ) {
-    const { paper, code, claim, status } = row;
+    const { paper, code, claim } = row;
     const parts = [ paper.id + ' ' + code ];
     if ( row.numbering.caption ) parts.push( row.numbering.caption );
-    parts.push( textTitle( claim.title ), confidenceLabels[ status ] );
-    parts.push( markDescription( row ) );
+    parts.push( textTitle( claim.title ), resultDescription( row ) );
     if ( row.related?.length ) parts.push( 'Cross-paper links' );
     if ( row.mentions?.length ) parts.push( 'Text mentions' );
     return parts.join( ' · ' );

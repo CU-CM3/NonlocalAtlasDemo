@@ -36,7 +36,7 @@ const provisional = computed(
             </svg>
         </summary>
         <p>{{ confidenceReason( site ) }}</p>
-        <LeanReference :record="site.lean" />
+        <LeanReference v-if="site.section === 'theory'" :record="site.lean" />
         <p v-for="record in site.evidence" :key="record.id" class="recorded-evidence">
             <b>Recorded evidence</b>
             <span v-html="rich( record.scope )"></span>
