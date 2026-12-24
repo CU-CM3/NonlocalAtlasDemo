@@ -64,7 +64,7 @@ theorem exponential (hk : IsCompact K) (hc : Continuous (Function.uncurry u))
 
 #print axioms exponential
 
--- claim: E7-t6-1@1
+-- claim: E7-t6-1@2
 /-- Persistence for a continuous approximant on a compact ball. A
 positive initial bump is propagated up to T. At possible contacts
 require a positive solution value, a nonnegative product of radial

@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
     {Y : Type*} [MeasurableSpace Y] {ν : Measure Y} [IsFiniteMeasure ν]
     {D u f : E → ℝ} {F : E × Y → ℝ} {φ : ℕ → E → ℝ} {R : ℕ → ℝ} {σ m M : ℝ}
 
--- claim: E6-t9-3@1
+-- claim: E6-t9-3@2
 /-- Conservation for 0 < m < 1 and N(1−m) ≤ σ, including the critical
 endpoint. This is an alternative last step using a scaled Young inequality
 on space-time. The auxiliary resolvent estimates on p. 32 remain separate. We require the integrated weak test, integrable traces, an integrable
@@ -56,7 +56,7 @@ theorem criticalMass (hu : Integrable u μ) (hf : Integrable f μ)
     (Eventually.of_forall test)
 #print axioms criticalMass
 
--- claim: E6-t9-3@1
+-- claim: E6-t9-3@2
 /-- The integrable-power branch, covering m ≥ 1 for bounded solutions with
 finite space-time mass. Only integrability of the power is needed. The weak
 cutoff inequality is an input and the integral limit is proved directly. -/

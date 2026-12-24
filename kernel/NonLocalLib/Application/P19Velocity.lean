@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.P19
 variable {d : ℕ} {D : Set (Space d)} {ρ T L : ℝ} {b : ℝ → Field D}
     {η : Set ℝ} {P : η → Field D → ℝ} {u v a g : η → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P19-t6-6@1
+-- claim: P19-t6-6@2
 /-- Theorem 6.6, (6.35), PDF p. 25. Extract a weakly convergent
 subsequence of the velocities in L² in time with vector spatial L²
 values. Identify the limit by testing against all C¹ paths with

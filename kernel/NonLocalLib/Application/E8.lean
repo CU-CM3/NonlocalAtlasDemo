@@ -33,7 +33,7 @@ theorem profile (hm : 1 < m) (hd : 0 ≤ d)
 
 #print axioms profile
 
--- claim: E8-t2-5@1
+-- claim: E8-t2-5@2
 /-- From the comparison in §5.2 derive both a pointwise bound of
 order 1/τ after scaling and the L¹ bound (19) in time log(1+τ).
 The exact first-order coefficient for a delayed profile proves
@@ -51,7 +51,7 @@ theorem rates [MeasurableSpace X] {μ : Measure X} (hm : 1 < m) (ht : 1 ≤ t) (
 
 #print axioms rates
 
--- claim: E8-t2-6@1
+-- claim: E8-t2-6@2
 /-- Deduce the pointwise relative-error estimate (21), uniform in
 space, with the stated constant and including t = d. Here d is the
 delay. Require positive interior S and an available comparison at t.

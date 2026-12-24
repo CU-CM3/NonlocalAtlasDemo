@@ -48,7 +48,7 @@ theorem contraction {H X : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ 
 
 open Filter Topology Real
 
--- claim: E8-t5-2@1
+-- claim: E8-t5-2@2
 /-- Upper estimate only. If the rescaled positive-time profiles are
 monotone and converge pointwise to a stationary profile, any upper
 bound on its m-th power by the first eigenfunction descends to the

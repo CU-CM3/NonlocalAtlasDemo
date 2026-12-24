@@ -28,7 +28,7 @@ variable {Ω I E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityM
 def diagonal (μ : Measure Ω) (s w : I → ℝ) (N : I → Ω → ℝ) (b : I → ℝ) :=
   ∑ i, w i * ∫ ω, (s i - b i * (s i + N i ω))^2 ∂μ
 
--- claim: G1-t3-2@1
+-- claim: G1-t3-2@2
 /-- Theorem 3.2, (3.6)–(3.7) in coefficient space. Let w denote the
 squared basis norms and assume the coefficient noise moments on p. 15.
 For the sum of weighted squared errors derive the optimum and the exact
@@ -88,7 +88,7 @@ theorem empirical_residual {m : ℝ} (hm : 0 < m) (v : ℝ) :
     field_simp
     ring
 
--- claim: G1-t3-3@1
+-- claim: G1-t3-3@2
 /-- Theorem 3.3. Exact empirical Wiener residual in a finite window
 with positive threshold. The zero coefficient is included in the
 low-amplitude branch. E may be the scalar value at the center pixel. -/
@@ -106,7 +106,7 @@ theorem window (g : I → E) (a : I → ℝ) {m : ℝ} (hm : 0 < m) :
 
 #print axioms window
 
--- claim: G1-t3-4@1
+-- claim: G1-t3-4@2
 /-- Theorem 3.4. Hard threshold residual for a finite expansion.
 The coefficient at the threshold is retained. This is an equality
 of reconstructed signals in any real module. -/
@@ -120,7 +120,7 @@ theorem hard (g : I → E) (a : I → ℝ) (m : ℝ) :
 
 #print axioms hard
 
--- claim: G1-t3-5@1
+-- claim: G1-t3-5@2
 /-- Theorem 3.5 with an explicit no-tie hypothesis. The printed
 sums use strict inequalities on both sides. For coefficients equal
 in magnitude to the threshold, the soft rule also removes the entire
@@ -139,7 +139,7 @@ theorem soft (g : I → E) (a : I → ℝ) (m : ℝ) (ht : ∀ i, |a i| ≠ m) :
 
 #print axioms soft
 
--- claim: G1-t5-7@1
+-- claim: G1-t5-7@2
 /-- Theorem 5.7 in the equal-means setting used in the following
 paragraph. The displayed centering by E[Y] is retained. The proof
 requires finite second moments, positive predictor variance, and

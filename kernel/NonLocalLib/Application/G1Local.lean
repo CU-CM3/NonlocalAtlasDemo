@@ -21,7 +21,7 @@ public section
 namespace NonLocalLib.Application.G1Local
 open MeasureTheory
 
--- claim: G1-t2-5@1
+-- claim: G1-t2-5@2
 /-- First variation along a smooth direction. The TV derivative at
 the minimizer is minus the curvature pairing K. The derivative of
 the fidelity quadratic gives the sign and factor of the pairing

@@ -42,7 +42,7 @@ theorem Tested.decrease (h : Tested μ m a b u v) (hm : 0 < m) (hab : a ≤ b) :
   intro z
   exact sub_pos.trans ((pressure_strict hm).lt_iff_lt.trans sub_pos.symm)
 
--- claim: E6-t6-2@1
+-- claim: E6-t6-2@2
 /-- From the smooth sign inequalities for the signed power, obtain
 (6.1), including an initial time of zero by right continuity. This
 requires absolutely continuous time representatives a.e. in space on

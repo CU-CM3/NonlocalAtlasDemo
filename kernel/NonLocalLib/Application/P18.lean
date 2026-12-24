@@ -47,7 +47,7 @@ theorem work {u v a g db : ℝ → Field D} {P : Field D → ℝ}
 
 variable {P : ℝ → Field D → ℝ} {u v a g : ℕ → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P18-t4-1@1
+-- claim: P18-t4-1@2
 /-- Theorem 4.1, (4.4), p. 36. Along the dyadic horizons, obtain one
 mechanical energy bound from the equation of motion, common initial data
 and the initial potential bound (4.7). A square-root estimate replaces
@@ -65,7 +65,7 @@ theorem uniformEnergy (hρ : 0 < ρ) (hb : ContinuousOn b (Icc 0 T))
 
 #print axioms uniformEnergy
 
--- claim: P18-t4-2@1
+-- claim: P18-t4-2@2
 /-- Theorem 4.2, (4.8), p. 36. The common initial potential bound
 and nonnegative differentiable energies imply a single time Lipschitz
 constant in scalar L² for all dyadic horizons. The equation of motion

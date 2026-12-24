@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.P18
 variable {D : Set Plane} {ρ T L : ℝ} {b : ℝ → Field D}
     {P : ℝ → Field D → ℝ} {u v a g : ℕ → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P18-t4-3@1
+-- claim: P18-t4-3@2
 /-- Theorem 4.3, (4.19), PDF p. 18. Extract a weakly convergent
 subsequence of the velocities in L² in time with scalar spatial L²
 values. Identify the limit by testing against all C¹ paths with

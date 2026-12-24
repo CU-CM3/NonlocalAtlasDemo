@@ -14,7 +14,7 @@ open scoped NNReal
 
 namespace NonLocalLib.Application.P19
 
--- claim: P19-t6-1@1
+-- claim: P19-t6-1@2
 /-- Theorem 6.1, (6.1)–(6.3), PDF pp. 19–20. For fixed horizon,
 deduce uniqueness of both vector displacement and velocity by
 lifting the Lipschitz gradient to phase space and applying Grönwall.

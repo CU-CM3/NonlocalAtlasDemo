@@ -88,7 +88,7 @@ theorem fixed (ht : 0 ≤ T) (hh : 0 < h) (hC : 0 ≤ C) (k : ℕ)
 def rate (k : ℕ) (h : ℝ) := if k = 0 then √h else h^k
 def power (k : ℕ) := if k = 0 then 1 else 2*k
 
--- claim: S14-result-3@1
+-- claim: S14-result-3@2
 /-- Theorem 4.2, estimate (4.23). A single constant works for
 every mesh and kernel satisfying the residual bounds with the
 same C and P. The uniform-grid, degree-zero case gives √h,

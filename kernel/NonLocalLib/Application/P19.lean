@@ -27,7 +27,7 @@ abbrev Field {d : ℕ} (D : Set (Space d)) := Lp (Space d) 2 (volume.restrict D)
 variable {d : ℕ} {D : Set (Space d)} {ρ T L : ℝ} {b : ℝ → Field D}
     {η : Set ℝ} {P : η → Field D → ℝ} {u v a g : η → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P19-t2-2@1
+-- claim: P19-t2-2@2
 /-- Theorem 2.2, (2.16), p. 152. For classical motions in vector L²,
 derive the common kinetic plus cohesive energy bound from the equation,
 common data and initial comparison (6.10). The estimate controls the
@@ -45,7 +45,7 @@ theorem uniformEnergy (hρ : 0 < ρ) (hb : ContinuousOn b (Icc 0 T))
 
 #print axioms uniformEnergy
 
--- claim: P19-t2-3@1
+-- claim: P19-t2-3@2
 /-- Theorem 2.3, (2.17), p. 152. A single Lipschitz constant in time
 controls the full vector L² norm at every horizon in the family. Uses
 nonnegative differentiable cohesive potentials, the equation along
@@ -61,7 +61,7 @@ theorem uniformTime (hρ : 0 < ρ) (hb : ContinuousOn b (Icc 0 T))
 
 #print axioms uniformTime
 
--- claim: P19-t2-4@1
+-- claim: P19-t2-4@2
 /-- Theorem 2.4, (2.18)–(2.20), p. 152. At each horizon, differentiating
 the kinetic, cohesive and negative load terms and integrating in time
 gives the work balance. Vector L² pairings represent the spatial

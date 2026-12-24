@@ -42,7 +42,7 @@ def imageAt (n : ℕ) :=
 def cost (u : Image I) :=
   (∑ i, ‖grad (root w) u i‖) + a * ‖u - f‖^2
 
--- claim: G2-t5-1@1
+-- claim: G2-t5-1@2
 /-- Theorem 5.1. For a finite symmetric nonnegative weight matrix,
 positive fidelity and 0 < τ with τ ‖div‖² ≤ 1, the recovered images
 converge in norm to the unique global minimizer of the isotropic graph

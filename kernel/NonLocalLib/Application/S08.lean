@@ -10,7 +10,7 @@ namespace NonLocalLib.Application.S08
 
 variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [CompactSpace X]
 
--- claim: S08-result-2@1
+-- claim: S08-result-2@2
 /-- Theorem 4.5, (4.22), p. S834. Combine the two strip exponents with a
 proved maximum argument for the positive jump operator to obtain a uniform
 quadratic error bound. The bulk and tangential terms must have positive

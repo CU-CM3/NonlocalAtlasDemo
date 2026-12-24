@@ -18,7 +18,7 @@ variable {X : Type*} [MeasurableSpace X] {μ ν : Measure X} [SFinite μ] [SFini
 
 def envelope (k : X → X → ℝ) (x y : X) := max (k x y) (k y x)
 
--- claim: E2-t2-2@1
+-- claim: E2-t2-2@2
 /-- Theorem 2.2 and the one-sided extension. The original kernel
 remains on the left. The cutoff and exterior bounds use the larger
 of the two directional weights. For real p > 1 derive each truncated

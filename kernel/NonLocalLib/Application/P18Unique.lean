@@ -14,7 +14,7 @@ open scoped NNReal
 
 namespace NonLocalLib.Application.P18
 
--- claim: P18-t2-1@1
+-- claim: P18-t2-1@2
 /-- Theorem 2.1 and §4.1, (2.9) and (4.1)–(4.3). For fixed horizon,
 deduce uniqueness of both antiplane displacement and velocity by
 lifting the Lipschitz gradient to phase space and applying Grönwall.

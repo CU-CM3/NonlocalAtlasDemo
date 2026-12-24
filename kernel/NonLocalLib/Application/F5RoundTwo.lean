@@ -152,7 +152,7 @@ theorem limitMinimizer (s : ℝ) (hb : MeasurableSet B) (he : MeasurableSet E)
 
 #print axioms limitMinimizer
 
--- claim: F5-t4-1@1
+-- claim: F5-t4-1@2
 /-- Theorem 4.1, the De Giorgi iteration after (4.1). For exponent
 a = (n−s)/n and the dyadic ball masses v, derive a universal lower bound
 on the initial mass from nonvanishing in the half-ball and the stated

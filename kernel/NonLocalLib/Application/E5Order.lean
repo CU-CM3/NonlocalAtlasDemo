@@ -58,7 +58,7 @@ theorem contract_of_max {f g u v w : X → ℝ}
 
 #print axioms contract_of_max
 
--- claim: E5-t5-2@1
+-- claim: E5-t5-2@2
 /-- The positive-integral step on a fixed ball of the reflected
 extension. A positive measurable weight preserves nontriviality
 of an integrable nonnegative profile. The assumed lower estimate

@@ -38,7 +38,7 @@ theorem projectedCount [SFinite σ] [IsFiniteMeasure μ]
     integral_const, smul_eq_mul, mul_div_cancel_right₀ _ (by positivity)]
 #print axioms projectedCount
 
--- claim: P19-t2-1@1
+-- claim: P19-t2-1@2
 /-- Theorem 2.1, passage from (6.127) to an upper bound of the form
 (6.134). In product coordinates, integrate the per-slice upper bound,
 exchange bulk integrations and convert the average number of jumps to

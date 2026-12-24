@@ -90,7 +90,7 @@ theorem centroid_area (hC : 0 ≤ C) (hα : α < 1) (hδ : 0 < δ)
     rw [hemp, measure_empty]
     exact bot_le
 
--- claim: P18-t2-3@1
+-- claim: P18-t2-3@2
 /-- Theorem 2.3, (2.25)–(2.28) and §4.5.4. From the uniform integrated
 fraction estimate (4.84) for measurable weighted damage fractions,
 derive nested centroid sets, the linear area estimate for fully failed

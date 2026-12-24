@@ -11,7 +11,7 @@ noncomputable section
 namespace NonLocalLib.Application.P12Energy
 open NonLocalLib.Application.P12 NonLocalLib.Kernel.Trajectory Set
 
--- claim: P12-t5@1
+-- claim: P12-t5@2
 /-- Theorem 5, (58)–(61). For the reconstructed L² trajectory, assume
 a nonnegative differentiable strain energy and the sampling error estimate
 (60). Derive the energy inequality by differentiating the total energy

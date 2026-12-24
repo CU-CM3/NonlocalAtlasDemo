@@ -37,7 +37,7 @@ theorem pixel_variance (w : ι → ℝ)
   refine sum_congr rfl fun i hi => ?_
   rw [variance_const_mul, var i hi]
 
--- claim: G1-t2-2@1
+-- claim: G1-t2-2@2
 /-- Theorem 2.2 for a finite set of pixels with cell averages G.
 Compute variance exactly under pairwise independence and transfer
 an absolute quadrature discrepancy for the squared averages to the

@@ -11,7 +11,7 @@ namespace NonLocalLib.Application.S09
 
 variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [CompactSpace X]
 
--- claim: S09-result-1@1
+-- claim: S09-result-1@2
 /-- Theorem 1, (3.12), pp. 14–16. Iterate the envelope for the weighted
 backward Euler error and add the local time-discretization error at Mτ.
 The positive jump measure includes αₙₗ and the negative of the paper's

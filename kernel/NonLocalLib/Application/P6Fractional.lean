@@ -54,7 +54,7 @@ theorem transfer {f g : ℕ → ℝ} {K : ℝ}
   rw [← tsum_mul_left]
   exact ⟨hi, hi.tsum_le_tsum hle (hs.mul_left K)⟩
 
--- claim: P6-result-6@1
+-- claim: P6-result-6@2
 /-- Theorem 4 at a fixed horizon. Given the two tail symbol estimates,
 derive equivalent inhomogeneous Fourier energies and equal finiteness
 domains with constants independent of the field. u n combines the two

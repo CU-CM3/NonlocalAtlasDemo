@@ -75,7 +75,7 @@ theorem quadraticBalance (symm : ∀ u v, dot (L u) v = dot (L v) u)
   rw [h]
   linarith only [e, polarization L symm x y, polarization L symm (x-z) (y-x)]
 
--- claim: M1-result-4@1
+-- claim: M1-result-4@2
 /-- Theorem 4.4 with the additional condition A ≥ 2/3. From SSI2
 and the two printed bounds (4.9), derive the two-level energy estimate
 for a symmetric positive semidefinite L and a dissipative Laplacian.

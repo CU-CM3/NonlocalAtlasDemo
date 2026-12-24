@@ -152,7 +152,7 @@ theorem fixedTrialLimit (A : E →L[ℝ] E →L[ℝ] ℝ) (B : ι → E →L[ℝ
 
 #print axioms fixedTrialLimit
 
--- claim: N4-result-1@1
+-- claim: N4-result-1@2
 /-- Theorem 16, p. 1375, supporting the abstract's joint-limit statement.
 Use arbitrary simultaneous paths of expanding radius and mesh refinement.
 The proof needs a common energy space, positive discarded energy, uniform

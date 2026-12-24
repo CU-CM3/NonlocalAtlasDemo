@@ -130,7 +130,7 @@ theorem originalPoincare (H : Singular ρ ε c α) {D : ℝ} (hD : 0 < D) :
   rw [original_eq H.toProfile hd] at hp
   exact h δ hd hδ p (closure_mono smooth_subset hp) (mean_zero hp)
 
--- claim: P6-result-6@1
+-- claim: P6-result-6@2
 /-- Theorem 4. At a fixed positive horizon the periodic Sobolev domain
 uses the zero-mean convention of p. 8. The closed graph determines a unique
 gradient and gives both directions of the norm comparison. -/

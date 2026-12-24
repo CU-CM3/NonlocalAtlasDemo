@@ -37,7 +37,7 @@ theorem zero_error (hu : Integrable (U t)) (hv : Integrable (V t)) :
   exact ⟨fun h => h.mono (fun _ e => sub_eq_zero.mp (abs_eq_zero.mp e)),
     fun h => h.mono (fun _ e => abs_eq_zero.mpr (sub_eq_zero.mpr e))⟩
 
--- claim: T2-result-2@1
+-- claim: T2-result-2@2
 /-- Time-test step of Theorem 2.3. Nonnegative smooth time tests
 give contraction (2.11) and uniqueness of each time slice up to
 null sets, including the traces. The passage from the two entropy
@@ -82,7 +82,7 @@ def translate (U : Field) (h : ℝ) : Field := fun t x => U t (x+h)
 def variationBound (U : Field) (t C : ℝ) :=
   ∀ h : ℝ, (∫ x, |U t x - U t (x+h)|) ≤ C * |h|
 
--- claim: T2-result-6@1
+-- claim: T2-result-6@2
 /-- Order preservation follows from contraction and conservation.
 Using the same entropy comparison with each spatial translate
 also propagates the L¹ translation bound for BV data. This step

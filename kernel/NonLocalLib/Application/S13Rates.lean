@@ -120,7 +120,7 @@ theorem iterate {N : ℕ} (e : ℕ → ι → ℝ) {D : ℝ} (hτ : 0 < τ) (hD 
 
 variable {N : ℕ} {U X Y : ℕ → ι → ℝ}
 
--- claim: S13-result-2@1
+-- claim: S13-result-2@2
 /-- Theorems 4.1–4.2, (4.10) and (4.16)–(4.18). For R=h², starting
 from the sampled data and the two local defects, obtain the maximum
 error bounds for the two exact stage schemes. Both stability factors
@@ -159,7 +159,7 @@ theorem globalRates (hw : ∀ i j, 0 ≤ w i j) (hκ : 2 ≤ κ) (hτ : 0 < τ) 
 
 #print axioms globalRates
 
--- claim: S13-result-3@1
+-- claim: S13-result-3@2
 /-- Theorem 4.3, (4.19)–(4.22). On each time step compare the numerical
 schemes to samples of the local solution. The same local forcing G is
 compared with both endpoint interpolants. Three separate terms account

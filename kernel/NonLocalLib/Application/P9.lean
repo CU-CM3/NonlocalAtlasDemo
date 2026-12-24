@@ -64,7 +64,7 @@ end Abstract
 
 variable {d : ℕ} {Ω : Set (V d)} {T ℓ σ : ℝ}
 
--- claim: P9-t2-2@1
+-- claim: P9-t2-2@2
 /-- Theorem 2.2, p. 855. Given a bounded vector L∞ generator satisfying
 (2.11), construct the unique solution for a time-integrable load in the
 integrated acceleration formulation. Prove continuous velocity, the
@@ -79,7 +79,7 @@ theorem boundedData (A : Field ∞ Ω →L[ℝ] Field ∞ Ω) (x y : Field ∞ �
 
 #print axioms boundedData
 
--- claim: P9-t2-4@1
+-- claim: P9-t2-4@2
 /-- Theorem 2.4, p. 856. In vector L², (2.16) suffices for existence,
 uniqueness, continuous velocity and a quantitative data bound for
 integrable loads. Continuous loads give a continuous acceleration.
@@ -94,7 +94,7 @@ theorem squareData (A : Field 2 Ω →L[ℝ] Field 2 Ω) (x y : Field 2 Ω)
 
 #print axioms squareData
 
--- claim: P9-t2-6@1
+-- claim: P9-t2-6@2
 /-- Theorem 2.6, (2.18), pp. 857–858. The displacement and velocity
 bound uses the time integral of the squared load and an initial energy bound
 X. It is independent of the operator norm and hence of the horizon for

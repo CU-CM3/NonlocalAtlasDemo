@@ -72,7 +72,7 @@ theorem First.preserve (step : First w κ τ x y) (hw : ∀ i j, 0 ≤ w i j)
     ∀ i, |y i| ≤ 1 :=
   Stage.preserve step hw hκ hτ hx (fun i _ _ => reaction_bound hκ (hx i))
 
--- claim: S13-result-1@1
+-- claim: S13-result-1@2
 /-- Theorems 3.4–3.5 in exact ODE stage form. Even a mixture of ETD1 and
 ETDRK2 steps preserves the box. We prove the finite maximum principle and
 the cubic bound. The grid-weight construction and equivalence between the

@@ -24,7 +24,7 @@ tests the critical threshold without division on the diagonal. -/
 def amplitude (ε : ℝ) (S : Space d × Space d → ℝ) (z : Space d × Space d) : ℝ :=
   Real.sqrt (ε * ‖z.2‖) * |S z|
 
--- claim: P19-t4-1@1
+-- claim: P19-t4-1@2
 /-- Theorem 4.1, (4.5), and §6.7, (6.107)–(6.113). At any given time
 derive the process-zone volume with the stated factor 1/2 from the
 weighted potential budget and monotonicity of the cohesive law.

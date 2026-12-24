@@ -68,7 +68,7 @@ def charge (h B j : ℝ) := (Icc (j-h) j).indicator (fun _ => B/h)
 def cost (h : ℝ) (f u : ℝ → ℝ) (t : ℝ) :=
   f (h * ((u (t+h) - u t)/h)^2) / h
 
--- claim: P19-t6-9@1
+-- claim: P19-t6-9@2
 /-- Theorem 6.9, (6.119)–(6.126), finite-jump slices on the whole
 line. A is the tangent slope at zero, B the saturation bound. Use
 the fundamental theorem only on intervals missing the finite jump set.

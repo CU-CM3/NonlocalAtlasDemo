@@ -90,7 +90,7 @@ theorem regression_ratio {X : Type*} {J : Set X} {f r : X → ℝ} {G F : ℕ �
 
 #print axioms regression_ratio
 
--- claim: G1-t5-6@1
+-- claim: G1-t5-6@2
 /-- Fix a conditional probability law of the center pixel given its
 noisy neighborhood. Assume conditional centering of the additive and
 multiplicative noise contributions separately. Compute the common
