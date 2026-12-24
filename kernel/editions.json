@@ -6,11 +6,37 @@
     "sha256": "f0e2a62df469b08d28692d9c858a0e220ff463fb9b7c81fcf61eb1d34d9cd04f",
     "atlasSha256": "f0e2a62df469b08d28692d9c858a0e220ff463fb9b7c81fcf61eb1d34d9cd04f",
     "steps": [
-      "B7-t3-5@1",
+      "B7-t3-5@2",
       "B7-t4-1@1",
       "B7-t4-4@1",
       "B7-t5-3@1"
-    ]
+    ],
+    "full": {
+      "B7-t3-5@2": {
+        "name": "NonLocalLib.Application.B7Cancellation.exterior",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Revised Theorem 3.5, pp. 12–15. The scalar projected difference uses e = 1. A lower bound on truncated cancellation rows gives the nonnegative antisymmetric contribution needed for coercivity. The lifting argument gives a unique correction, exterior equality and an incident-pair energy estimate.",
+        "source": "f0e2a62df469b08d28692d9c858a0e220ff463fb9b7c81fcf61eb1d34d9cd04f",
+        "proof": "ece60295101a9c2f6553c23ed60f64e68d0b13f76b976dbc941d5cfb508040d3",
+        "target": "d0b7350277085afb5ba553aa70ab346c011178d653db05f8e9077e6c77e27175"
+      },
+      "B7-t4-1@1": {
+        "name": "NonLocalLib.Application.B7Principle.maximum",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.1 on p. 16, with the supremum interpreted essentially for a zero-exterior energy-space representative. The proof realizes (4.2) on the scalar graph, tests with positive truncations, proves a uniform lower bound for the mass of nonempty superlevel sets and eliminates the top level via a vanishing pair error. The positive fractional comparison constant absorbs α(2−α), 1−4q represents the strict relative bound (4.1), and D² controls the row ratio in (K). No sign assumption on the truncated skew rows is used.",
+        "source": "f0e2a62df469b08d28692d9c858a0e220ff463fb9b7c81fcf61eb1d34d9cd04f",
+        "proof": "faa3500dba9a30a2d951abf5a974e6bd3845f709448e0d5d41ce4d609e2e4513",
+        "target": "b34eef4cab4fe51b4612e7ff9d005c417ac6142dde4ab6c08685635e06817402"
+      },
+      "B7-t4-4@1": {
+        "name": "NonLocalLib.Application.B7Fredholm.dirichlet",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.4 and (4.8), pp. 20–21. For Dirichlet data with finite Ω mass and Ω×ℝᵈ energy, write the solution as the given lift plus its unique zero-exterior energy correction. The proof constructs the compact interior embedding via ball averages, applies the maximum principle to the kernel of the form and undoes the coercive shift by Fredholm theory. The estimate controls the local energy and retains both L² terms of (4.8). The ratio and order constants have the same normalizations as in Theorem 4.1.",
+        "source": "f0e2a62df469b08d28692d9c858a0e220ff463fb9b7c81fcf61eb1d34d9cd04f",
+        "proof": "e607b65c5d7df0242528531457586cd674baaf4bdbe8c80fe8c7be91bdc433c0",
+        "target": "477dc16655e7be8229f5ecc087614dada4f4a7c68d24694831688869648d7e9b"
+      }
+    }
   },
   "B8": {
     "year": 2015,
@@ -489,13 +515,47 @@
     "sha256": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
     "atlasSha256": null,
     "steps": [
-      "C7-result-2@1",
+      "C7-result-2@2",
       "C7-result-3@1",
       "C7-result-4@1",
-      "C7-result-5@1",
+      "C7-result-5@2",
       "C7-result-6@1",
       "C7-result-7@1"
-    ]
+    ],
+    "full": {
+      "C7-result-2@2": {
+        "name": "NonLocalLib.Application.C7Cancellation.zero_exterior",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Revised Theorem 2.5, pp. 7–9. The antisymmetric energy converges from symmetric cuts. On each cut the mixed excess is odd under exchange, leaving the projected row quadratic form. A common lower bound justifies passing to nonnegative integral cancellation. Poincaré–Korn and the closed graph realization then give existence and uniqueness.",
+        "source": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
+        "proof": "e4eb92d484b41a9a1c8f7305dcb35c7abedeeef95f8c4ddc912c81cc92a453be",
+        "target": "780af231531985e7eb2122e4264450c929b3ea838acff807345c8f84d9a54eb9"
+      },
+      "C7-result-3@1": {
+        "name": "NonLocalLib.Application.C7Korn.fractional_korn",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Lemma 2.9 and (2.15), pp. 12–14. The whole-space Hˢ seminorm is the Gagliardo double integral over the base point x and displacement h. A ball in the open cone supplies two long bonds for each h, and their projections bound the full difference up to an absorbable squared error. The two-sided estimate has the same constants for all positive cutoffs, with a tail coefficient tending to zero. The case r = 0 denotes the unrestricted cone and has zero tail. This also proves equivalence of finite seminorms for measurable L² vector fields.",
+        "source": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
+        "proof": "9a863f3f99f893a2c9caf5b1daaeb6f09f9baf324c3046c9196804f5fdedecdc",
+        "target": "d3ef6c87dca6e6df3996da9f585b2bea09678b77fe5d8e4d697af8aafd2d0a56"
+      },
+      "C7-result-4@1": {
+        "name": "NonLocalLib.Application.C7Shift.shifted",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Proposition 2.10, p. 15. The zero-exterior projected-bond space is realized as a closed graph in a product of L² spaces. Conditions (2.1) and (2.2) give bounded comparison maps, whose scalar product recovers the antisymmetric term of Definition 2.1. A shift β ≥ A₁A₂ + 1/2 yields coercivity and a unique weak solution for every dual load.",
+        "source": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
+        "proof": "72bb7eb76a58218230f6e399978f9f0fe934aacbcb0ea3394305f0bbb59afc30",
+        "target": "320b1e5d87438000753aba4ac3f2dc7194211b2a3bb06a010b6d5bb4db5ecea7"
+      },
+      "C7-result-5@2": {
+        "name": "NonLocalLib.Application.C7Lifting.exterior",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Revised Theorem 2.11, p. 16. For a given displacement lifting, encode its two weighted projected gradients on ordered pairs incident to the domain. Solve for the unique zero-exterior correction, reconstruct the gradient fields of the sum and obtain a squared bound by the dual load and the lifting energy.",
+        "source": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
+        "proof": "2a92cf231fe139e60beb2049bdaa643e795e286336cae387f45cdcb4c48bb491",
+        "target": "5c45c1f562d32a48b44314442fcb4b8c2121c2606d32d5712597ae7dcdcbf7c5"
+      }
+    }
   },
   "C9": {
     "year": 2016,
@@ -572,9 +632,17 @@
       "E1-t1-1@1",
       "E1-t1-2@1",
       "E1-t1-4@1",
-      "E1-t2-3@1"
+      "E1-t2-3@2"
     ],
     "full": {
+      "E1-t1-1@1": {
+        "name": "NonLocalLib.Application.E1Interior.boundedness",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 1.1, (1.6), PDF p. 3. Specialize the fixed normed space and Haar measure to Euclidean space with Lebesgue measure. The proof derives the cutoff estimates from the one-sided weak inequality (2.5) and the two-sided kernel bounds (2.1). The uniform constant precedes the solution, domain, ball and interpolation parameter. The support argument is local and also covers sp ≥ n. The supremum is essential, as required for measurable Sobolev representatives.",
+        "source": "465a018a97cdbc82d19867fef7d7066997676607fc7c044ae009bf435aea175d",
+        "proof": "02bc272d8ab6622792fffd1f2ecfa7145b120a32d48525ffa1f6c7b6055d34eb",
+        "target": "7dc4c1cb8147d72ec0e920dfa7ec5e9efcf36be897092b6df622b112c02714d7"
+      },
       "E1-t1-4@1": {
         "name": "NonLocalLib.Application.E1Energy.caccioppoli",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -582,6 +650,14 @@
         "source": "465a018a97cdbc82d19867fef7d7066997676607fc7c044ae009bf435aea175d",
         "proof": "9d4d1a50c150287aea0c0868ebb73c1ce90d26e27ec7c0de9fc801e8e471a883",
         "target": "4c4acdd59510d754dfc6c08d78f032d54f525409ea79294e7cb787c922922ea0"
+      },
+      "E1-t2-3@2": {
+        "name": "NonLocalLib.Application.E1Dirichlet.dirichlet",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.3, PDF pp. 5–6, with p > 1 and the whole-space zero-exterior convention for the test space. A scalar midpoint estimate yields existence and uniqueness in the closed range of weighted increments. One exterior row fixes the additive constant. Continuity of the moving pairing and the two convex secant bounds prove both variational implications for all admissible tests.",
+        "source": "465a018a97cdbc82d19867fef7d7066997676607fc7c044ae009bf435aea175d",
+        "proof": "104ee5e0498536d43a4f1696e0aa403cdd6b128cb6e064f6d10b8567b02567cb",
+        "target": "a11de4427a91d5daa279cfee4bd3c8e688289ffbf8980a5e4dc78408554d752b"
       }
     }
   },
@@ -595,7 +671,7 @@
       "E2-t1-1@1",
       "E2-t1-2@1",
       "E2-t2-2@2",
-      "E2-t2-4@1"
+      "E2-t2-4@2"
     ],
     "full": {
       "E2-t2-2@2": {
@@ -605,6 +681,14 @@
         "source": "a12ff111cc3756395ae21170d4ff478b747f3e4bb779dc9f4d54bf430dcdb251",
         "proof": "a35f19d775f14294a1ab54f29b7ad60f3c3a474460b7d32d806a1a261c993969",
         "target": "7defcc9d1bc1d080093de8ff998835164c6f67040282599d704998647926f8e9"
+      },
+      "E2-t2-4@2": {
+        "name": "NonLocalLib.Application.E2Interior.boundedness",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.4, (2.12), PDF p. 8, with p > 1. The proof derives integrability of the test pairing, proves invariance under symmetrizing a possibly nonsymmetric kernel, and applies the proved one-sided inequality to its symmetric average. The constant is independent of the interpolation parameter, ball and solution.",
+        "source": "a12ff111cc3756395ae21170d4ff478b747f3e4bb779dc9f4d54bf430dcdb251",
+        "proof": "7b06369e08dc7bf9d2f1d52ca1cb12a53acdb5e64c8c74f2fc55ec96c3853d2a",
+        "target": "3ff6c24d4784a0a6eb98496d65ccc65526b892bbfc1d8d9a08897561f00132c8"
       }
     }
   },
@@ -634,6 +718,14 @@
         "source": "5295fe66204b229dbf5b6dacf5986e24f2e965adc09c007270069d1f6ee5c9d4",
         "proof": "3c7e3be88db1f83e2c635c527d87929524da604c39dcd706b8e39b14bc5c8373",
         "target": "c9925fc76121f95c544b951ba1b367e09085902a3bd97d4a392cf54a35758631"
+      },
+      "E3-t2-2@1": {
+        "name": "NonLocalLib.Application.E3Interior.boundedness",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.2, (2.1), PDF p. 11, for each fixed p > 1 as in the listed claim. Starting from the smooth distributional equation, the proof freezes the scalar constitutive factor and extends the pairing to compact Sobolev tests. Both signs use that same frozen coefficient, then its symmetric average. The tail coefficient is one. The diagonal is assigned zero. This does not give uniformity over p. The supremum is essential, with the estimate holding almost everywhere on the half ball.",
+        "source": "5295fe66204b229dbf5b6dacf5986e24f2e965adc09c007270069d1f6ee5c9d4",
+        "proof": "e841e9b5d1ce49a777081a0a293243b20317f7f5fc853bb0f33a98b06af280f7",
+        "target": "1b5e8d1ae70726fbda7df4614a2db8bd23adff7b5929dfd32dd57502780bd8a7"
       }
     }
   },
@@ -673,18 +765,50 @@
       "E5-t2-1@1",
       "E5-t2-2@1",
       "E5-t2-3@1",
-      "E5-t2-4@1",
-      "E5-t2-5@1",
+      "E5-t2-4@2",
+      "E5-t2-5@2",
       "E5-t2-6@1",
-      "E5-t3-1@1",
+      "E5-t3-1@2",
       "E5-t3-2@1",
-      "E5-t5-1@1",
+      "E5-t5-1@2",
       "E5-t5-2@2",
       "E5-t5-3@1",
-      "E5-t5-4@1",
+      "E5-t5-4@2",
       "E5-t7-1@1"
     ],
     "full": {
+      "E5-t2-4@2": {
+        "name": "NonLocalLib.Application.E5SmoothingEuler.smoothing",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.4, (2.7), PDF p. 7, for the order-one jump approximation of the boundary equation. The signed order-contraction argument at p = 1 and the explicit time-grid barrier give both powers without any input bound on the solution. The harmonic-extension identification is not asserted.",
+        "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
+        "proof": "22dd8dc38cccfd253fa06439077ccfd3f458b1796bc7d32dbbfb05509b69363d",
+        "target": "4745adf658580612f978eaae4324b8778bda8f63e7932a945ffba5fa8222ce4a"
+      },
+      "E5-t2-5@2": {
+        "name": "NonLocalLib.Application.E5TraceEvolution.contraction",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.5, PDF pp. 7 and 27, in the time-integrated jump-energy formulation. Lean constructs the stationary solver, proves comparison for each step and estimates the weak-trajectory error against each fixed test. Right continuity gives both endpoints. Equivalence with the bulk harmonic-extension formulation is outside this result.",
+        "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
+        "proof": "37ace269c8937ce169054f9918b88b9e63a433f6ac50173204fdbbf563a7c412",
+        "target": "510b502b5f60da07ed0e10a3d035babbc6cc44868a66a1a7bff21ff759670893"
+      },
+      "E5-t3-1@2": {
+        "name": "NonLocalLib.Application.E5TraceResolvent.resolvent",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.1, PDF pp. 9–11, reformulated as the homogeneous order-one jump equation on the boundary. The complete trace-space resolvent is constructed by direct minimization. Both energy and trace integrability are proved. A sign limit gives L¹, level tests give L∞ and comparison gives uniqueness and positivity on the boundary. No full-half-space L² bound, bulk harmonic extension or equivalence with that bulk formulation is asserted.",
+        "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
+        "proof": "0009d963ff0d9ba79769cfe12fa032b78cfb4bfd17d2824fd20a516df0b42d19",
+        "target": "125f8f1bf4435dbafb75f9bbb81c75525c328a8a52e6534661a152406ab87f41"
+      },
+      "E5-t5-1@2": {
+        "name": "NonLocalLib.Application.E5Tensor.mass",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.1 on pp. 15–16 for the weak energy solution on each finite time slab. Uses (2.3) in endpoint form, the weak gradient on the evenly reflected half-space, and the Poisson representation on p. 13 specified by duality. The L² pressure trace for m ≥ 1 is an input from Definition 2.2. Lean derives the Laplacian identity, L¹ and uniform bounds on the averaged test, scaling, exhaustion and mass equality for signed data. The trace theorem and identification of the harmonic extension with its Poisson representation are not reproved.",
+        "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
+        "proof": "fbf58c0377551d74fe7790254ddb4da199b87ddda38d2bca3aa62d3b150f9be6",
+        "target": "5a2772cf7294d74a471ae8f7876ce7abaeff35872822fd627a51f5fe2668b3e5"
+      },
       "E5-t5-2@2": {
         "name": "NonLocalLib.Application.E5Poisson.positivity",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -692,6 +816,14 @@
         "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
         "proof": "06505b4c3aab2ae19d68da212abc689d8fa9cce5380ff80780493ab5a73224c0",
         "target": "6f7cba1ddbcca7d6dd85d54cb818836b2d44ccc7182b33d084a4ab6c0f2a6484"
+      },
+      "E5-t5-4@2": {
+        "name": "NonLocalLib.Application.E5Rate.strong",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.4, PDF p. 22, with the positive-strip representative, time regularity of the power from Proposition 5.3 and scaling comparison specified as inputs. The proof recovers absolute continuity of the solution, derives (5.7) by varying the scaling amplitude and using Fatou, integrates the bound and identifies the weak boundary flux. It does not reprove Proposition 5.3.",
+        "source": "1733ffa92765e8e14fa16b15eb498521d99b8c19c5647881eb47924b8d5b27aa",
+        "proof": "e66e151ff112e396b3fb5b26bb203250d52b07965139b5afab241e1377fb1a9b",
+        "target": "e782ab1f31c2e271f642b54373f68c457f14e47e946ba92bca46861c19691581"
       }
     }
   },
@@ -710,21 +842,29 @@
       "E6-t2-4@1",
       "E6-t4-1@1",
       "E6-t4-2@1",
-      "E6-t6-1@1",
+      "E6-t6-1@2",
       "E6-t6-2@2",
       "E6-t7-1@1",
       "E6-t7-2@1",
       "E6-t7-3@1",
       "E6-t8-1@1",
-      "E6-t8-2@1",
+      "E6-t8-2@2",
       "E6-t8-3@1",
       "E6-t8-4@1",
-      "E6-t9-1@1",
+      "E6-t9-1@2",
       "E6-t9-2@1",
       "E6-t9-3@2",
-      "E6-t9-4@1"
+      "E6-t9-4@2"
     ],
     "full": {
+      "E6-t6-1@2": {
+        "name": "NonLocalLib.Application.E6TraceUniqueness.uniqueness",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 6.1, PDF p. 16, under the stated fractional jump-energy formulation. Positive-strip comparison gives both orders for equal data and equality at every time. The stationary solver used by comparison is constructed by minimization. Equivalence with the weighted extension and existence of the time-dependent solutions are separate.",
+        "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
+        "proof": "8fa40a1fd011d664c969028ba563f3721c4e237a74ab4dfb41c313034963d31f",
+        "target": "491151eb9e919a848c11d75b08f9dc157a88920217c573f9b5a23fc1c4f651b4"
+      },
       "E6-t6-2@2": {
         "name": "NonLocalLib.Application.E6Extension.contraction",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -733,6 +873,30 @@
         "proof": "d736f955b500b10651f41aaeb3b4ab60b64f3171227930793362a47256f2cc00",
         "target": "0ba2c3221ba8b11f09447ff4841e95accf9210ce883169f9f3d7eafb77c07a12"
       },
+      "E6-t8-2@2": {
+        "name": "NonLocalLib.Application.E6SmoothingEuler.smoothing",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 8.2, (8.5), PDF pp. 24–26, in the convergent jump-resolvent formulation. Each step decreases the p-th moment. A signed level test and a ball estimate give an implicit upper barrier, and its inverse-power iteration gives the exponents in (8.5). No smoothing or moment bound is an input. Identification of this limit with another weak-solution class is separate.",
+        "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
+        "proof": "78a49c33cd4a6db6028be1e6fa1e8d8ae04ae5b19e09608cac39a221f88987dc",
+        "target": "e68e820b0aa69a3e7a4ffaa262c278db647ace2c8ae7bdbeca0ad5b24205ef3f"
+      },
+      "E6-t8-4@1": {
+        "name": "NonLocalLib.Application.E6EulerFull.general_data",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 8.4, PDF p. 28, (1.1) and (1.3) p. 3. The natural jump resolvent, bounded-data flow, Euler convergence, time continuity and the very weak spacetime identity (8.8) are derived. No strong solution or prior generation hypothesis is needed. Take Euclidean space with volume and half the positive principal-value coefficient in the symmetric second difference. The proof works for all positive normalizations. Mild means the continuous L¹ limit of the implicit formula. Uniqueness is independent of the chosen stationary solver and is asserted in the mild class, not among arbitrary very weak solutions.",
+        "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
+        "proof": "686fd117783a37200db92c1bf987429839d4dc9a35029a671dfee9b3a86561c5",
+        "target": "8f02fd62ab0f6f4ce9e5bccc6b364f33565949cff7c0dbc4c9be6d40e47ba42b"
+      },
+      "E6-t9-1@2": {
+        "name": "NonLocalLib.Application.E6Persistent.dichotomy",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 9.1 on PDF p. 30 with positive-time continuity, the scaling comparison (9.1) and a pointwise time-integrated jump equation. Scaling propagates a trace zero to a one-sided time interval. The strictly positive kernel acting on the accumulated pressure then contradicts persistence of that zero if a positive value survives anywhere. No derivation of the integrated representative from a weak solution is claimed.",
+        "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
+        "proof": "8c8446d50112933badad54f007156058d4b356e2a890767476b73489014788bb",
+        "target": "2ee4ab7a23d0673060a801a19565f2934f9aa273f2781b50d249f864e13881ee"
+      },
       "E6-t9-3@2": {
         "name": "NonLocalLib.Application.E6Conservation.conservation",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -740,6 +904,14 @@
         "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
         "proof": "e8e44006369eec795e7f0f3439013fd7c05b659cb59da684b53ac6077d9d4d9a",
         "target": "89a1c7dfffb794407e58dada6b0ef0d22443b7d9e52def55387f779427918e24"
+      },
+      "E6-t9-4@2": {
+        "name": "NonLocalLib.Application.E6ExtinctionFull.extinction",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 9.4, PDF p. 33, with a concrete positive-time realization of the tested strong equation. Proves admissibility of trimmed pressure tests, the limiting pairing, critical coercivity by a level-set argument, the absolute-continuity chain rule and extinction at every later time. The Fourier-to-energy representation, regularity of solutions and general admissibility of bounded L² energy tests are explicit inputs.",
+        "source": "0e97ec416a842660760f7e0d31aa751537ec9835ac9c6c57074ed279eea639b1",
+        "proof": "fe0698fbfd13cd5501a7353582e9a9dc3defe18e939d33e247deb5677bcbe789",
+        "target": "251bc2db806fceadfafe5f539ef28fb55e6db686c2e1178d2c4fb8be08196b4c"
       }
     }
   },
@@ -780,10 +952,10 @@
       "E8-t2-5@2",
       "E8-t2-6@2",
       "E8-t5-2@2",
-      "E8-t7-1@1",
+      "E8-t7-1@2",
       "E8-t7-2@1",
       "E8-t7-3@1",
-      "E8-t7-5@1",
+      "E8-t7-5@2",
       "E8-t8-1@1"
     ],
     "full": {
@@ -811,12 +983,36 @@
         "proof": "caadbfae6123b65f2d2ab4ce4107d9db9b571b4e056a00cae2d7d8a55cb552c8",
         "target": "0ad77d87847410a2a7b5c38ca8b7a4bfa9dcbf2eb6307123082ce30a550097f3"
       },
+      "E8-t7-1@2": {
+        "name": "NonLocalLib.Application.E8Collar.extension",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Equation (97) on PDF p. 30 for a common exponent and 0 < s < 1. A geometric collar with a Lipschitz folding map and controlled volume distortion is supplied. Lean constructs the distance cutoff and extension, proves both transformed integral bounds and estimates crossing pairs by a finite radial integral. Does not infer collar existence from smoothness, switch exponents or treat the local endpoint s = 1.",
+        "source": "5839b14d0dec1ae8eb38a8fa5c035739b4971066d2b645fdf73545b17cec6ae6",
+        "proof": "4602ba1e8af5c9d24c270c2d54bc6478f9e26384e6c2ef1e2e63ac6ba0cd72d8",
+        "target": "cb02ef70cbc70e4f4abc3b784a07fbef5806895c806d24c0b32b873fa4cf3073"
+      },
+      "E8-t7-3@1": {
+        "name": "NonLocalLib.Application.E8Identification.sobolev",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 7.3, PDF p. 33. Use the extension property stated on p. 28, (97) at p = 2, the ambient norm comparison (87), and the restriction description (103)–(104). For measurable representatives Lean proves both domain norm inequalities through the actual infimum, identifies the two spaces and transfers all bounded linear functionals in both directions. The folded specialization discharges extension via a geometric fold and uses the permitted ambient Gagliardo norm. The Plancherel and interpolation characterizations are upstream inputs.",
+        "source": "5839b14d0dec1ae8eb38a8fa5c035739b4971066d2b645fdf73545b17cec6ae6",
+        "proof": "9b7940573be20484cf67c420ab465f7979c25ff12c05bddd362ee323fd4d5f5e",
+        "target": "17f273a143a7b2ca777ccab9954737dedd15a9093edc68f21f2cb55e6750d4b2"
+      },
+      "E8-t7-5@2": {
+        "name": "NonLocalLib.Application.E8Sobolev.embedding",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 7.5, PDF p. 35, in the range d > 2s. The proof derives the critical estimate by truncation and a two-point level-set argument, then obtains lower exponents and explicit norming tests for the converse dual implication. Specializations cover the zero-extension energy and the intrinsic norm with a fold. The dual bound is stated by pairing, including the essential bound at q = 1. No spectral representation of the dual or estimate of the Green operator is assumed proved.",
+        "source": "5839b14d0dec1ae8eb38a8fa5c035739b4971066d2b645fdf73545b17cec6ae6",
+        "proof": "816a0385215019aed7022f648186bbe58ff7ff2f2b351dd57c3c2d1fed77f8bd",
+        "target": "bc8dd3aa0a149c43f60de5cc359848f7054ec274c21a21bd90488668ee2e1a94"
+      },
       "E8-t8-1@1": {
         "name": "NonLocalLib.Application.E8J.interpolation",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Appendix 2, (131)–(133), PDF p. 38. In logarithmic time r = log t the representation is the pair of strongly measurable weighted coordinates. The maximum product norm gives the weighted J norm, including q = infinity. For a compatible real Banach couple embedded in its Banach sum, Lean proves graph closedness, bounded Bochner reconstruction, the exact quotient infimum, completeness, and both continuous injections. Uses the directions of the listed inclusions. No reversed norm estimates or unconditional nontriviality for a zero intersection are asserted.",
         "source": "5839b14d0dec1ae8eb38a8fa5c035739b4971066d2b645fdf73545b17cec6ae6",
-        "proof": "61594d4a66e699fe1353a68d506ebce1587cf2274141f8cd08511ac36c512f95",
+        "proof": "a7f715475731fd6e324ce5ce2c62680fd92c7939e5c6334088ea2e282d8a2214",
         "target": "092b22ef8f1c59ebc2c24da88e25035f2c7761b7076f9ca2c97dafddf63a27a7"
       }
     }
@@ -849,17 +1045,33 @@
     "sha256": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
     "atlasSha256": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
     "steps": [
-      "F10-t3-11@1",
+      "F10-t3-11@2",
       "F10-t3-9@2",
       "F10-t6-1@1"
     ],
     "full": {
+      "F10-t3-11@2": {
+        "name": "NonLocalLib.Application.F10Spectrum.spectrum",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.11, pp. 395–397, in the sense of Definition 3.6 on p. 389. Whole-ball averages give the compact interior embedding. The compact Gram map supplies all nonzero modes, enumerated with multiplicity. Smooth tests and disjoint open subsets prove completeness and infinitude, and coercivity on the centered subspace isolates the constant mode. An exterior signed test and the weighted extension give absolutely convergent zero flux at every point off the closure.",
+        "source": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
+        "proof": "80c643e6355cd9e9cc9d94fd9fea8e74593482c6e418c8fbdb6fb1a4dcaf8072",
+        "target": "0bdd20638170e936a71c3b1e55cbae6456094496788cf4ac750d097810984d5a"
+      },
+      "F10-t3-9@2": {
+        "name": "NonLocalLib.Application.F10Neumann.neumann",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.9, p. 391, with the bounded C² lift required by Atlas revision 2. Ordered incident pairs realize the weak form of Definition 3.6. Compact derivative bounds, the Lipschitz boundary layer and symmetric regularization give the Green identity for bounded tests. Truncation gives the load on every weighted test and establishes equivalence with the energy-space equation. The compatibility condition and uniqueness modulo constants hold a.e. in the whole space for arbitrary positive normalization.",
+        "source": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
+        "proof": "905b37e94737dbc6e6c1dc04fd947f2f7da2d12669e3cea37562dd1b521b50e4",
+        "target": "2b3eff959c6d605bf3082adb58cf47f752a58b7f76fd84ca8713d6b561afce4c"
+      },
       "F10-t6-1@1": {
         "name": "NonLocalLib.Application.F10.impossible",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Theorem 6.1, (6.1), pp. 409–411. Use the normalized flux ratio from (3.8). At a Lipschitz boundary point the proof constructs exterior points with a diverging denominator and controls the far contribution. Continuity and zero exterior values exclude even absolute normalized flux one everywhere outside the closure.",
         "source": "3ba9df2f07a94d22329c8880c0cb5abbb16bdf470fa4e8c8d40bdf137d4bd772",
-        "proof": "8fd3441ff085672563faedec4192fdc2d01760d8c24f8de873e0d8713f71adea",
+        "proof": "83bbcebff87613380a6d906260789d18462009aad31b1ed5b37149c6ab97f7fd",
         "target": "51cc5a361e191b9c36d82d2b79e81a2be00b803baf96efc58a1fa596f25c3fa0"
       }
     }
@@ -934,6 +1146,14 @@
       "F5-t9-6@1"
     ],
     "full": {
+      "F5-t10-1@1": {
+        "name": "NonLocalLib.Application.F5Cylinder.cylinder",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 10.1 on p. 28, with the directed perimeter of Definitions 2.1 and 2.2 on p. 3. The product uses coordinates (x,t) and (y,t+h) with squared distance ‖x−y‖²+h². Horizontal threshold sets of a vertical profile prove minimality on boxes, then localization gives every bounded measurable domain. In the other direction a long product competitor has a vanishing end cost per unit height. This direct perimeter proof uses no extension characterization.",
+        "source": "1ae5695752b82e7bae23831533d5807e777666ebf9661a0e894f7496806ee608",
+        "proof": "69aed4307ed26fa6bd94416d9eb268681bec17562922d3cec430abbcf3d11e59",
+        "target": "58ea15aaf239e9d4e30f4286716d3a01b32ea6b80b213d13f969ca767d4b2a3c"
+      },
       "F5-t3-2@1": {
         "name": "NonLocalLib.Application.F5Finite.existence",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1000,6 +1220,14 @@
         "proof": "e35d5178bc651ee036627a0b70ae483484d31c62226ee2a823c86f20ec4d7384",
         "target": "d54ced92ad739a66da9c6bd0cd77f2b57cd6f46bdd379c303cf44c38f7d4a8d8"
       },
+      "F7-result-4@1": {
+        "name": "NonLocalLib.Application.F7Extension.extension",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.4, p. 36. A finite cover of the compact Lipschitz frontier supports local graph reflections with bounded measure distortion. The fractional cutoff estimate controls their whole-space energies and the remainder vanishing on the boundary. The conclusion gives equality on the domain and a uniform bound for the p-th power of the norm, even for exterior domains.",
+        "source": "9c766906f32852c89caf6b9aec08fd3d6ef134bee939e3bd70046b1b20da5c32",
+        "proof": "a7344cf7ef0f2111a9bc5969fddbb30704951b3c1c017371429ddd0e7b3e8c73",
+        "target": "99f5b18c9529afd99ffdf17164d736affeea6b90d1ea7ad730d302a16a43c47b"
+      },
       "F7-result-5@1": {
         "name": "NonLocalLib.Application.F7Critical.embedding",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1035,10 +1263,20 @@
     "steps": [
       "F8-t1-4@1",
       "F8-t1-5@1",
-      "F8-t1-6@1",
+      "F8-t1-6@2",
       "F8-t1-7@1",
       "F8-t4-2@1"
-    ]
+    ],
+    "full": {
+      "F8-t1-6@2": {
+        "name": "NonLocalLib.Application.F8Energy.uniform_energy",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 1.6, p. 482, and Definition 1.1, p. 480. For small ε, a lattice comparison with a radial transition controls all unit-ball pairs including exterior interactions. Polar integration yields the subcritical, logarithmic and supercritical normalizations directly. No large-ball estimate from reference [23] is assumed.",
+        "source": "31377319d421409a907452b67c3f44f97bf90da62c1aa9655442416fbd6e042c",
+        "proof": "83a3a3548558cb9a094a2259f7b1c119fa9ee450d5906451c487799e74aca747",
+        "target": "ecae50bd8c08fdb5d6b02f17e356eb6e94618af6400a4ae7ec5881d713276037"
+      }
+    }
   },
   "F9": {
     "year": 2012,
@@ -1244,7 +1482,7 @@
       "G7-t2@1",
       "G7-t3@1",
       "G7-t4@1",
-      "G7-t5@1",
+      "G7-t5@2",
       "G7-t6@1",
       "G7-t7@1"
     ],
@@ -1264,6 +1502,14 @@
         "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
         "proof": "8d9c8a1fe1682b0ce9fc817cf14c702afe512ebdaaf6f28113af079616514052",
         "target": "3a7a3fc6856665e716d43438f33f4e6e3f4df6b515ab3217b1ac8367f5782f4b"
+      },
+      "G7-t5@2": {
+        "name": "NonLocalLib.Application.G7Flat.consistency",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5, pp. 13–14, equations (35)–(37). The flat sampling law uses centered shortest-displacement coordinates with density specified on the injectivity ball. N = n+1 is the sample size. A single measurable event controls both inequalities over all vertices away from labels and all local C³ tests. The proof conditions on each sampled center, retains the self-loop, excludes collisions, bounds all finite profile moments and their Taylor errors, and treats the remaining bandwidths by deterministic estimates. The weighted divergence is written as the expanded trace and drift.",
+        "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
+        "proof": "24b6a34c4e71bdb90b044440ea6620f8bbe0c4b42b8bbeee50f103779edddf37",
+        "target": "8e0127ae6bb8701576d879da755d39cc4a1a6a39612181650998536d4676041a"
       },
       "G7-t6@1": {
         "name": "NonLocalLib.Application.G7Infinity.torus",
@@ -1306,9 +1552,35 @@
     "atlasSha256": "404a71348e24122894eac0535efd22332d16005271b3bacab3663b7e2b380fed",
     "steps": [
       "H6-t1-1@1",
-      "H6-t2-3@1",
+      "H6-t2-3@2",
       "H6-t3-1@1"
-    ]
+    ],
+    "full": {
+      "H6-t1-1@1": {
+        "name": "NonLocalLib.Application.H6Markov.markov",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 1.1 and (1.5), p. 3. Conditional on the independent inverse clock, the Markov transition operators are averaged against its law in B. This yields the unique Banach-space solution with the drift κ retained. The proof gives all continuous linear observations and the independent product formula for integrable scalar realizations, without treating point evaluation on Lᵖ classes as continuous.",
+        "source": "404a71348e24122894eac0535efd22332d16005271b3bacab3663b7e2b380fed",
+        "proof": "ee30317f44e90eb498f9e29d2ae239263e166cf3096454bd2507a9cff80f7ce4",
+        "target": "dba43a622acea42d4c10d07546ea8abc677e86a818db2255d27a9f40497d858c"
+      },
+      "H6-t2-3@2": {
+        "name": "NonLocalLib.Application.H6Cauchy.cauchy",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.3 on pp. 6–7, with κ restored in (ii) as in equation (2.8). The domain is defined by the right derivative of the semigroup at zero. The proof derives the tail transform, inverse-clock transform, resolvent identity and Banach-valued Laplace uniqueness. Both u and Lu are bounded and continuous, the memory integral converges absolutely and its combined derivative with κu is Lu.",
+        "source": "404a71348e24122894eac0535efd22332d16005271b3bacab3663b7e2b380fed",
+        "proof": "088af16783643568485e89269402d66a6ba6d9e257876ca68b10314c2a3b7931",
+        "target": "1c94442a84d58aede2620f2b569d20c0ec94ebaf723aee7b86ab040d7c24b32e"
+      },
+      "H6-t3-1@1": {
+        "name": "NonLocalLib.Application.H6Subordinator.occupation_identity",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.1 on p. 12. The subordinator increment transform and Lévy exponent formula with infinite measure yield strictly increasing, divergent paths on one conull set. Exponential discount identifies the inverse occupation law, and monotone convergence removes the discount. Under the independent product law this proves the stated identity for every nonnegative measurable observable, including indicators, with arbitrary lifetime and the extended derivative φ′(0) also identified as the clock mean at one.",
+        "source": "404a71348e24122894eac0535efd22332d16005271b3bacab3663b7e2b380fed",
+        "proof": "3e29364a3848d0f882ee3407cf9659030198f9ba4ce74d5da35b443abff7e308",
+        "target": "ec433ad748e96afd4be8913fcaba657eff87b8fa4c3575fe81fba924dd9fdec3"
+      }
+    }
   },
   "H7": {
     "year": 2014,
@@ -1382,11 +1654,20 @@
     "sha256": "2e1b84d4e9392f1a100d4efc8a897db27d72c496a4c25d55fff0263d99d1b9c8",
     "atlasSha256": null,
     "steps": [
+      "I1-result-1@2",
       "I1-result-2@1",
       "I1-result-3@1",
       "I1-result-4@1"
     ],
     "full": {
+      "I1-result-1@2": {
+        "name": "NonLocalLib.Application.I1.Coefficient.existence",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "On the compact pair domain, Arzelà–Ascoli is applied to the closed, equi-Lipschitz class with pointwise bounds. Its representatives map continuously to L∞. Coercivity and continuity of the nonlocal form follow from multiplication by those coefficients in the gradient norm. Constructing the weak states and minimizing their observation error produces a feasible optimal pair.",
+        "source": "2e1b84d4e9392f1a100d4efc8a897db27d72c496a4c25d55fff0263d99d1b9c8",
+        "proof": "6dc994f72b7cd13ac1e74cd831e3b9686ee5fcffdf1e88165719fe13c8692b9d",
+        "target": "b10e38e7e3f796992cba1da314b7c6aaab1021818ec998350ead7540263175de"
+      },
       "I1-result-2@1": {
         "name": "NonLocalLib.Application.I1.Coefficient.twoPointSensitivity",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1420,10 +1701,20 @@
     "sha256": "0d864891b7486552537ed50dc6c9c547526231b44cf298963380f24f359a57da",
     "atlasSha256": "0d864891b7486552537ed50dc6c9c547526231b44cf298963380f24f359a57da",
     "steps": [
-      "I3-t1-1@1",
+      "I3-t1-1@2",
       "I3-t1-2@1",
       "I3-t1-3@1"
-    ]
+    ],
+    "full": {
+      "I3-t1-1@2": {
+        "name": "NonLocalLib.Application.I3.Sobolev.recover",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Realize the bounded potentials as multiplication operators on L²(Ω). With compact interior restriction and the exterior unique-continuation input of Theorem 1.2, derive the compact shift, solve both Dirichlet problems, obtain both density results and the measurement identity, and identify the potentials almost everywhere.",
+        "source": "0d864891b7486552537ed50dc6c9c547526231b44cf298963380f24f359a57da",
+        "proof": "69ab15c287dbc2a31a28c94c95fe32ed3f3b43e0cb39ab3036679664e8c0a192",
+        "target": "b7cfe2f54e6de880a316c15229bab79db94341efb4a5312eb725ed27880a04f5"
+      }
+    }
   },
   "I6": {
     "year": 2015,
@@ -1451,12 +1742,24 @@
     "sha256": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
     "atlasSha256": null,
     "steps": [
+      "I7-result-1@2",
       "I7-result-2@1",
-      "I7-result-3@1",
-      "I7-result-4@1",
-      "I7-result-5@1"
+      "I7-result-3@2",
+      "I7-result-4@2",
+      "I7-result-5@2"
     ],
     "full": {
+      "I7-result-1@2": {
+        "name": "NonLocalLib.Application.I7.Approximation.both",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Represent the full background load f by its energy Riesz element F, keeping the affine offset in every equation. Orthogonal projection constructs the primal and adjoint Galerkin equations. The variational inequality and genuine cell averaging yield the control and energy-state error bounds for the two minimizing pairs, with only the continuous adjoint needed in the cell defect.",
+        "source": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
+        "proof": "bedb7132aef2960a8002c2274225fcdb1d415f51b764e7b47ad31c7ce8e0c1c1",
+        "target": "18a1e5931fc93bba185f65caeaa0e7c73bd16607744a3aa472729b59697541d8",
+        "models": [
+          "NonLocalLib.Application.I7Semidiscrete.variational"
+        ]
+      },
       "I7-result-2@1": {
         "name": "NonLocalLib.Application.I7.Source.characterization",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1464,6 +1767,30 @@
         "source": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
         "proof": "8157125375be66b1994bde9e112f89a701dc5088f4b49d5bfaa962c97ccd40b3",
         "target": "4da24801536bf8fcccbb6dd8770bd4fac241c14b41b46a3cc700662d56de0c04"
+      },
+      "I7-result-3@2": {
+        "name": "NonLocalLib.Application.I7.Approximation.regularControl",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Start from the optimal L² box control and weak state equation. Use (19) as the single-solve regularity input for the Sobolev load scale, with an independent background distribution. Obtain the adjoint and clipping formula from the minimum. Prove preservation of the Gagliardo seminorm class and the order-one upper-gradient condition, then iterate the two solves to reach the claimed exponent.",
+        "source": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
+        "proof": "662000a37bc25864dfdebcbc180945200f44e7a5333ccb4a92066f6fae9a4850",
+        "target": "8ace05b3e6cfda400806ece942071a0082228da853981b34d0d1cffd514743c0"
+      },
+      "I7-result-4@2": {
+        "name": "NonLocalLib.Application.I7.Approximation.smooth",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Minimization yields both variational inequalities, including the projected box constraint. Compare the cell averages of the continuous adjoint using its double integral. Orthogonality gives the dual interpolation gain for the state and adjoint. With the full load retained in the state, these estimates imply the two powers of h in (50)–(51).",
+        "source": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
+        "proof": "f972bc19cc4a337eb6d7314e651f2aade5bbbb6a20a080de5e63621a7e05148a",
+        "target": "fa543d1d753178fc115e9aa26cdbd02130f0ee4193b6261f7c49d1ce8f2d01c4"
+      },
+      "I7-result-5@2": {
+        "name": "NonLocalLib.Application.I7.Approximation.graded",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Sum the squared local energy contributions over boundary-distance layers under grading (32), then use the node count (33). A two-point gradient bound for the continuous adjoint controls its cell averages. The variational inequalities, Galerkin response and duality estimate then give the L² control and energy-state rates with the actual logarithmic factor.",
+        "source": "9683aaed9a353598b627dbbde1d0356ad4484b1025930b7cac1f5798cd65df4b",
+        "proof": "f31866e432a6f060e678f0e3b258553664c05b0d31384b50c4eac10b0796db02",
+        "target": "93b9f40865806b38fd4fda4478c4723f1d2d61c830839ff3d55a2b983cef5ee4"
       }
     }
   },
@@ -1474,34 +1801,54 @@
     "sha256": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
     "atlasSha256": null,
     "steps": [
-      "I8-result-2@1",
+      "I8-result-1@2",
+      "I8-result-2@2",
       "I8-result-3@1",
       "I8-result-4@1",
       "I8-result-5@1"
     ],
     "full": {
+      "I8-result-1@2": {
+        "name": "NonLocalLib.Application.I8.Penalty.robinLimit",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The isometric energy realization uses the fractional weighted difference and the observed exterior restriction R. The minimal-energy Dirichlet state is the orthogonal projection away from ker R. Robin penalties are self-adjoint, uniformly bounded solution maps. Density of the range of the trace adjoint in (ker R)⊥ gives strong convergence, also along moving liftings. The quadratic optimality inequalities then imply strong convergence of the minimizers and states.",
+        "source": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
+        "proof": "d6b4b297628407f80a3afbe5cecbeb8abd7f1470e510c70f29dde69767d53e44",
+        "target": "b0f318ca449aec3edaf1986a93eb60bdbfe748355bd78b90b17c2cf7ff206380",
+        "models": [
+          "NonLocalLib.Application.I8Penalty.robinRate"
+        ]
+      },
+      "I8-result-2@2": {
+        "name": "NonLocalLib.Application.I8.Cross.Energy.weighted",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Split the zero-extension Dirichlet energy into its interior differences and its exterior-interior part. With K(y,x)=C(N,s)|y-x|^(-N-2s), square-integrability of √K(y,x)z(y) allows the normal pairing by Cauchy–Schwarz and Fubini. The Riesz representative in the energy space yields a very-weak solution, uniqueness by testing against the energy solution for every L² source, and (3.4) with a weighted data norm.",
+        "source": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
+        "proof": "049a11ce1e4b46cac1611ae396c1f7dc3d3799cc18296c834984d1f616980674",
+        "target": "e38037deb81e161a35d75e80105a9307a3cbbea0f1dc22374d3c0866a93ec359"
+      },
       "I8-result-3@1": {
         "name": "NonLocalLib.Application.I8.dirichletMinimum",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Theorem 4.1, printed p. 14, (4.1). In exterior and interior L² the bounded linear Dirichlet state map is given as in the listed statement. The proof derives weak continuity in Riesz coordinates and existence for a nonempty closed convex admissible set under either size condition. It proves the listed uniqueness branch with convex cost and positive penalty. No zero-penalty uniqueness is claimed.",
         "source": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
-        "proof": "d1710c578e5df4ac38c8ed4edafc0c5f1823270c782b1c55e474408e616bad99",
+        "proof": "948913b234e21273f016674f8ebc5e549fa3c6025a3c023cddb8a98e34b5233d",
         "target": "3a91f45196b3029aa3143dd528f0363f3c7f84b9c475f6dbee0b02c4de819dc8"
       },
       "I8-result-4@1": {
         "name": "NonLocalLib.Application.I8.Projection.dirichlet",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Lemma 4.2 and Theorem 4.3, pp. 15–16. Construct the zero-exterior adjoint. Use the defining transposition identity of the bounded very weak state map and the stipulated L² normal derivative. Identify the adjoint action, the projection center Nₛp/ξ and the convex converse. The existence of a bounded state map for every fractional order is outside this statement.",
         "source": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
-        "proof": "440c7e574ff1d7583dd54cb65750272f4142107a1ee347b80407cc148ca29a22",
+        "proof": "a9c0cefa03cd2c01b45735fed1aaf4fd718c6c1c1bfb642cd36e5ecc4edbe5ad",
         "target": "7107cca9e233c1daac1793899e2884c4e285789ea4897badc5409d7ac3738989"
       },
       "I8-result-5@1": {
         "name": "NonLocalLib.Application.I8.Projection.robin",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Definition 3.8, Lemma 5.2 and Theorem 5.3. The exterior Robin condition here is the weak equation (3.17) with the trace pairing in L²(κ dx). In that energy space the proof constructs state and adjoint, derives the negative projection center and proves sufficiency for convex cost. It gives no pointwise boundary regularity.",
         "source": "40eb0c9f1920524bd846ffabd3aaff9bcf1a38810c6f56d85fde3cbdf70ce6f7",
-        "proof": "694f94af222ff18755ae2e5881835080ed33664580e2ec8705456d64ae4a0b2b",
+        "proof": "66981afe4fd3e88ef747c7a5554e86f06a4dcf4b7633fe98919990cc45622c10",
         "target": "5da678c31da47eb7907329b1afd560e2989d3e4344a2508d99406960e962979b"
       }
     }
@@ -1514,7 +1861,7 @@
     "atlasSha256": null,
     "steps": [
       "L1-result-1@2",
-      "L1-result-2@1",
+      "L1-result-2@2",
       "L1-result-3@1"
     ],
     "full": {
@@ -1525,6 +1872,14 @@
         "source": "37556cc550b5459ba2fc6e5bb86dd8c8203c56a5160610e1ccd4faec482cb54f",
         "proof": "862ce86160a6b5d7fbfea28937a91595c4445377a0a1bd08f1059945670fb8b7",
         "target": "bd7bc7fbd207fead62817533975da9bf302d8097ef3944f4315fb378471207f5"
+      },
+      "L1-result-2@2": {
+        "name": "NonLocalLib.Application.L1.Constrained.Regression.regression",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "For the regression specification (3.11)–(3.14), the two Bernstein sums recover the base and signed correction with the required halves. The row norm and whole-space mass give exactly N(D). For integrable training inputs and linear readout into the residual normed space, the merged kernel and the two operators have identical mean squared objectives, feasible sets and minimizers. This equivalence does not assert attainment or forward well-posedness at equality.",
+        "source": "37556cc550b5459ba2fc6e5bb86dd8c8203c56a5160610e1ccd4faec482cb54f",
+        "proof": "77fea9ed3f801d654adea8d958df5ed7ba135c63140f0c9a347ae7dbcb6614b6",
+        "target": "afd760712b94c874114cb5d7dfa1b53848578520bb9417e31344770c4193903a"
       }
     }
   },
@@ -1536,7 +1891,7 @@
     "atlasSha256": "56f3107d81f4e5f1249d3f5ac35a7f2c4a1df9ce43e1a7eba62e2df075d0ced0",
     "steps": [
       "L12-t3-1@2",
-      "L12-t3-3@1"
+      "L12-t3-3@2"
     ],
     "full": {
       "L12-t3-1@2": {
@@ -1546,6 +1901,14 @@
         "source": "56f3107d81f4e5f1249d3f5ac35a7f2c4a1df9ce43e1a7eba62e2df075d0ced0",
         "proof": "ff302f4065db041916332bb7fde1a53ba85e0e38a406ca44cf32606e54992476",
         "target": "f258156cd880b65abe0042135f4a758071846dd759411ef943f8dcc26160852c"
+      },
+      "L12-t3-3@2": {
+        "name": "NonLocalLib.Application.L12.Sampling.expected",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Write out the normalized empirical squared discrepancy of the exact particle fields in (1). A uniform approximant gives small discrepancy even in the observed sample. Least-squares optimality and the inverse lower singular value on trial-space differences control the weighted population law error. Integrating the random bound and substituting the selected dimension gives the exponent in (7).",
+        "source": "56f3107d81f4e5f1249d3f5ac35a7f2c4a1df9ce43e1a7eba62e2df075d0ced0",
+        "proof": "5155d53e5cb2d449bc3ce7e8fed8cb8cd3b9bf53fe8bfa2cf5cab56e7a6b8025",
+        "target": "e96e53550b7313c6bf2f0f12d743ba7b73ba78e2ee93e2100238cf3896cee176"
       }
     }
   },
@@ -1596,6 +1959,14 @@
         "proof": "a7cc0abf6f0c2699f835bce7c12d664751391ea880b6552d295f042e11ee9792",
         "target": "045d833cd8bc96ed6497a8c95efecb60203b34889e88257bd085435f23b661a1"
       },
+      "M1-result-5@1": {
+        "name": "NonLocalLib.Application.M1.GaussianLimit.localLimit",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "With full periodization, (5.1) acts on the periodic extension by offsets δz/√2 with standard Gaussian z and mass 4/δ². Compactness of a period cell bounds both the function and its Hessian. The compensated Taylor quotient converges under an integrable Gaussian second-moment bound. The covariance identity evaluates the trace and gives the negative Laplacian.",
+        "source": "409d56d78f93b1d157da74731e57d1c5faf64ff0cd78102551e832b99f2789b5",
+        "proof": "a4f3feeee03f1f9759a175c797028fdae824cd20c520cd17765cf38fa0659923",
+        "target": "88b5074b5849d36479e939cbf5e0e66335a59c4fabe8a0fc3bfdaa4137964982"
+      },
       "M1-result-6@1": {
         "name": "NonLocalLib.Application.M1.periodicEquilibrium",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1639,26 +2010,42 @@
     "atlasSha256": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
     "steps": [
       "M5-t2-2@1",
-      "M5-t2-5@1",
+      "M5-t2-5@2",
       "M5-t3-1@2",
-      "M5-t3-2@1"
+      "M5-t3-2@2"
     ],
     "full": {
       "M5-t2-2@1": {
         "name": "NonLocalLib.Application.M5.Rectangle.nonlocalScheme",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Equations (8)–(10) on the closed two-dimensional grid. The full tensor trapezoidal interaction and semi-implicit cubic reaction have a unique history, bounded uniformly by the initial maximum times exp(T(2C₁+1)), with C₁ controlled by the area and maximum absolute kernel value.",
         "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
-        "proof": "c530203bc1c1981334f73a9372a8004284edafd2ddb0e3177f3ca08c74d20ee6",
+        "proof": "b3edc8ad4bc9d0df8000e18fb05be07b7936df3b8c3d3d4bdfa1ab57d3d54127",
         "target": "1039844336db54f17d5e5914135fe8fac7203d64fd3e3fef3e056c6a4ff7bf8b"
+      },
+      "M5-t2-5@2": {
+        "name": "NonLocalLib.Application.M5.Accuracy.Grid.trapezoidal",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The tensor hat partition reproduces constants and coordinates. A Taylor estimate against its weights bounds the actual nonlocal spatial residual, including signed kernels. The coefficient bound and the frozen-cubic time residual are derived separately, and the error estimate is uniform over nodes and time steps.",
+        "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
+        "proof": "bfd6f8d553dcbd81b2a66682e1b54a71009b314823f321155e998469c191c9bd",
+        "target": "610f920203d8b72478a2792d3113629e2323a1669e5e48d1b2680c10af92c039"
       },
       "M5-t3-1@2": {
         "name": "NonLocalLib.Application.M5.Rectangle.reflectedScheme",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Atlas revision of Theorem 3.1. All updates including k = 0 and all four reflected boundaries enter the two-dimensional recurrence. Unique solvability holds without a time-step restriction. The bound by exp(T) times the continuous initial maximum uses rₓ + rᵧ ≤ 1/2.",
         "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
-        "proof": "f9e6bad261a8fe853b41d73ba1ce7677c4d0b87fc88ca7a09ae32c0cb86754ac",
+        "proof": "4ffd8b712f023c6a8a7e0a4a222e7213cc5882d878c295d2a6cda2d51022865a",
         "target": "31fa0e4d281a501ed8f78632b43ee70e6892a9917113a1a96e1148ef9b6bbe02"
+      },
+      "M5-t3-2@2": {
+        "name": "NonLocalLib.Application.M5.Accuracy.reflected",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "An even fourth-order extension through a reflected boundary provides the two neighboring samples there. Four mean-value estimates on the symmetric difference give the spatial consistency constant, with no residual assumed. The CFL bound makes the stencil nonexpansive, and explicit control of the frozen cubic gives the full rate for all nodal times.",
+        "source": "52ecf7e7ca67fc5da4ae0aca1d0dfd53d646628f5c05e57693a99e7e84c2ddb0",
+        "proof": "b6ba49062120730dc01f685ce3ca63ee924aec7e2acdfe854998adabf9930910",
+        "target": "3b9496ebe23fa5b037097d7f40d4458550d55b0f1edc14ab29fedb7f7bb903d2"
       }
     }
   },
@@ -1669,20 +2056,56 @@
     "sha256": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
     "atlasSha256": null,
     "steps": [
+      "M7-result-1@2",
       "M7-result-2@1",
       "M7-result-3@1",
       "M7-result-4@1",
       "M7-result-5@1",
-      "M7-result-6@1"
+      "M7-result-6@2"
     ],
     "full": {
+      "M7-result-1@2": {
+        "name": "NonLocalLib.Application.M7.Sign.sharp",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Apply the double-integral reduction of the second equation of (P) at almost every time. The spatial obstacle argument yields all three sign cases for the actual driving field. The null-set condition removes the zero case and product-measure integration gives the pure-phase assertion on the cylinder.",
+        "source": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
+        "proof": "8cc491b2c0668dd82e2454d0c35d6abfb0dbb41427272b9907bf297c534581b1",
+        "target": "9e35f7bb6e48381131af3355d9261cdaed6057b2d8174513d199945bc2780ceb",
+        "models": [
+          "NonLocalLib.Application.M7.sharpSeparation"
+        ]
+      },
+      "M7-result-2@1": {
+        "name": "NonLocalLib.Application.M7.Phases.existence",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Construct the L² obstacle at fixed mass. Test the exterior equation with the excess to prove the extension bound. Truncate integrable rows and pass to the limit against bounded phases to prove weak continuity of the convolution energy. Apply the direct method and first variation to the actual gap and Green penalty at any positive step.",
+        "source": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
+        "proof": "d163f7bb36d3247c0bc3f992bface94662cb5477e6070fcc6013ec2e6922aa6b",
+        "target": "2fb0b0c8df4a13ef59f9dc0ca5e5df9877db0aa805e588573de5bb7106c078a3"
+      },
+      "M7-result-3@1": {
+        "name": "NonLocalLib.Application.M7.Phases.Smooth.unique",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Use the interior variable with Neumann extension or zero collar. Test the two mass-constrained obstacle inequalities against each other. With the weak Green identity and differentiated convolution as in (H2), the row and column estimates in L² and the exterior Poincaré test give the two step-size bounds in Corollary 3.1. The product form also covers a vanishing derivative bound.",
+        "source": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
+        "proof": "d182522184c6c869b55f9161c532c4ec2ca22604ba4b48f50f1a32cf40f4029d",
+        "target": "adc13ff4ef714944a1d2505aff4cb1b62b763df83cfb2fb101c8f8082ffda905"
+      },
       "M7-result-4@1": {
         "name": "NonLocalLib.Application.M7.Sign.zeroGap",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Theorem 3.8 (3.13), p. 16. Use the actual double-integral second equation of (Pᵏ) and the interior extension property of §2.2. Derive integrability by bounded kernel masses, prove the pairing by symmetry and zero exterior flux, then use cγ = cF to obtain the two endpoint cases, the pointwise interval at zero and purity a.e. for a null zero set. The other step equation and total mass still constrain selections. The extension property enters as a hypothesis.",
         "source": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
-        "proof": "7fc41b36adef5e22e0f916e6c2927563ce98e58539aa2d4e005322b57ebd81ef",
+        "proof": "c36a0038e844d8892a33070d5cadc12867bc38036cc23632d10a4a53493c1da5",
         "target": "9ec4352100b6c33c85bba986fea4c6c2b2799c5fc5f41d92bd392a8fbfee125c"
+      },
+      "M7-result-6@2": {
+        "name": "NonLocalLib.Application.M7.Phases.Smooth.stability",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Compare equal-mass weak evolutions with a uniform positive gap as in (4.5). Express the first equation in the ∇G realization of the dual and differentiate its squared norm, retaining the factor 1/2 from (2.6). Cross-testing the two obstacle inequalities and estimating the differentiated convolution gives the exponential bound and almost-everywhere phase uniqueness.",
+        "source": "8923b26f5aaef15734197a18b677171635a97bdeec8bd6d7c36f6ccceb97f8e6",
+        "proof": "63d9e5c81c4d8c617be650640d1bbc09407dadc624ba062d510ffbf0dceb9c9e",
+        "target": "17470387f9b0a422d43071f2aba5c76a9e111a9e97ef71ee3cc459fe2658b90e"
       }
     }
   },
@@ -1693,12 +2116,54 @@
     "sha256": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
     "atlasSha256": null,
     "steps": [
-      "N10-result-2@1",
-      "N10-result-3@1",
-      "N10-result-4@1",
-      "N10-result-5@1",
-      "N10-result-6@1"
-    ]
+      "N10-result-2@2",
+      "N10-result-3@2",
+      "N10-result-4@2",
+      "N10-result-5@2",
+      "N10-result-6@2"
+    ],
+    "full": {
+      "N10-result-2@2": {
+        "name": "NonLocalLib.Application.N10.Planar.interface",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Survey §5.2. The proof integrates the squared step difference over the normal coordinate and all projected directions per unit tangential area. For cosine c the crossing interval has length rc. Absolute integrability reduces to the first radial moment. The fractional power test includes divergence at the endpoint and above it.",
+        "source": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
+        "proof": "4100b2c3608b6df34004e1c023e225f058ed8dedad61c3f4c2c62bde8a33da17",
+        "target": "6b8c67594504b3dae3cc0533adb4cc1328b62925924d8a1001c1a72c5ba6b534"
+      },
+      "N10-result-3@2": {
+        "name": "NonLocalLib.Application.N10.Power.both_limits",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Equations (5.13)–(5.14) and Figure 5.2. Two mean value arguments and the modulus of the directional second derivative control the centered quotient. Angular averaging yields the trace divided by dimension. Boundedness supplies a tail majorant. The two normalizations then give the stated operator limits.",
+        "source": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
+        "proof": "5a8cfe297990ebf06a149a9dee796be181e5e3ab8d68b59583b2e39690efe582",
+        "target": "6d6a4b7a4d18bc787543e364b3c3ce2e7d298d08d1619102f0e5c5321af670fd"
+      },
+      "N10-result-4@2": {
+        "name": "NonLocalLib.Application.N10.Cylinder.Slices.truncation",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Survey §7.1, p. 44. The exponential multiplier flattened at half height preserves the trace. Its product rule gives the weighted energy identity. The gap and Cauchy inequality control the mixed term. A linear ramp gives an admissible competitor with uniform cutoff cost. Testing both equations gives orthogonality. The full equation controls the energy by the trace load. No decay input is used.",
+        "source": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
+        "proof": "e3ecbd0e18f6d45b9f190ec931cc302b5fe9e65111f67a70eb740103a4ed6edc",
+        "target": "4f670aa088d10f03c11fb63f525321a73eaff1b5c850ba7340ad5e7e872b5416"
+      },
+      "N10-result-5@2": {
+        "name": "NonLocalLib.Application.N10.modal_solution",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Survey §9.1, (9.9)–(9.10). Diagonalization in the mass metric gives every shifted solution. The scalar resolvent integral at exponent 1−s and parameter 1/k evaluates the multiplier to k^s and establishes integrability. Each diagonal equation then gives a modal coefficient. Summing the recurrence and counting tensor lines gives the bound, with n = log₂(N)/d.",
+        "source": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
+        "proof": "c4213eaf95027bad6ffe50cc28e194ed27308e54ac241cd5760b386a267ee71d",
+        "target": "68e8a6ba8bf34c64491a4ccd898912bc74f99ed49f27fcb3fecbc2192d3764d4"
+      },
+      "N10-result-6@2": {
+        "name": "NonLocalLib.Application.N10.Scaling.graded",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Survey §12.2, p. 73. Cauchy on the active differences controls assembled energy by the diagonal with overlap factor M. Finite power means give the N^(2s/d) loss. The hat bounds relate the diagonal to a weighted coefficient sum. Only the unscaled estimate compares this sum to the extreme mesh sizes. The proof derives positivity of the diagonal metric and bounds all generalized eigenvalue ratios.",
+        "source": "6656b9c50439581688ad361452fd72a7353214dcd85ecf6bd3af69dad89a1c24",
+        "proof": "d649664135b9f1d0e5c323c1b7c884d458d9dfe2efae40618385061c561dd8d5",
+        "target": "bfcdf2b82f1b78bfce4abf1dedeba3ccda009a525de666d4bbe7be8327937362"
+      }
+    }
   },
   "N12": {
     "year": 2016,
@@ -1732,14 +2197,50 @@
     "sha256": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
     "atlasSha256": null,
     "steps": [
-      "N15-result-2@1",
-      "N15-result-3@1",
-      "N15-result-4@1",
+      "N15-result-1@2",
+      "N15-result-2@2",
+      "N15-result-3@2",
+      "N15-result-4@2",
       "N15-result-5@1",
       "N15-result-6@1",
       "N15-result-7@1"
     ],
     "full": {
+      "N15-result-1@2": {
+        "name": "NonLocalLib.Application.N15.Fractional.graded_rate",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.9 and (H), pp. 17–18. Both radial denominators are bounded away from zero at fixed κ. Control the first layer and interior scales by the same power of h, absorb the exponent loss into exp(4), then use both node-count inequalities. The older abstract node conversion remains a separate comparison.",
+        "source": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
+        "proof": "b88e19169fc679a0570c8ce0369c3f430a67b3feaa383bbae67426fb77c2a95f",
+        "target": "c8ac0627e249acafb35f4d5bc0da3443429a8f94ed735ec4788d57fda9120b60",
+        "models": [
+          "NonLocalLib.Application.N15.graded"
+        ]
+      },
+      "N15-result-2@2": {
+        "name": "NonLocalLib.Application.N15.Fractional.low",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Proposition 3.6, p. 9, (3.1)–(3.6). Split the angular integral at the distance to the boundary and integrate the two resulting powers. Both leave the boundary exponent −1+2ε. Apply the layer estimate to nonnegative integrals and only then pass to the real-valued seminorm.",
+        "source": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
+        "proof": "b759d5164c79749a2359e524c702f8159dc9656e59958e959288684e33b551ef",
+        "target": "b6f593f7f49e45b72d717bdf32855114db2ba9f7c418c4cbb87238377a53ceaa"
+      },
+      "N15-result-3@2": {
+        "name": "NonLocalLib.Application.N15.Fractional.global_weighted",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Propositions 3.12 and 3.16, p. 12, with the norm on p. 5. Substitute the order and weight into the two radial powers. Integrate both using the positive margins 4ε and 2s−4ε, then use the boundary layer bound. Combine the resulting weighted seminorm with the first-order norm.",
+        "source": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
+        "proof": "496407f517146d9e7b1b40c90925ae63418e51ed1c7bd1ca204a43cb97e5c168",
+        "target": "57434d800059864947a04a61ec8c9d4a8bb60c26a6d370dc85ea91174a93cafc"
+      },
+      "N15-result-4@2": {
+        "name": "NonLocalLib.Application.N15.Fractional.uniform_rate",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.6, pp. 15–16. Work directly with the zero-exterior fractional energy and obtain best approximation by orthogonality. The radial estimate above half order has a fixed denominator. Below half order the denominator costs a further factor of ε. Localize, sum the squared errors and use the explicit logarithmic choice.",
+        "source": "5c25ff0970a30e9c88b123f3a3cfab1c5fe6990aabcf8c0dff528b59bcf9c453",
+        "proof": "de62ba2b231ad0e80c9a106e74adcb5fb07e645406609692dc94914c7bbb4bc1",
+        "target": "fe1f949cdf00d9a042ff03cfec345d60e9bf16f38dc6b8cb78600e848a6dc983"
+      },
       "N15-result-5@1": {
         "name": "NonLocalLib.Application.N15.Fractional.energyError",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -1768,9 +2269,35 @@
     "atlasSha256": "0bde60a1746144c1c4d978666bf713c509a4011219a0ecdf5cd6f14a98d79b0f",
     "steps": [
       "N18-t2-1@1",
-      "N18-t3-5@1",
-      "N18-t4-3@1"
-    ]
+      "N18-t3-5@2",
+      "N18-t4-3@2"
+    ],
+    "full": {
+      "N18-t2-1@1": {
+        "name": "NonLocalLib.Application.N18.CompactPair.bochner",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "For the compact dense inclusion J of H¹ into H⁰, the variational resolvents are constructed on H¹ and tested against arbitrary w. Coercivity gives invertibility and continuity off zero. The compact spectral theorem applied to J J* gives a total positive eigenfamily. Using the spectral definition of the fractional power, one obtains the unsplit and split Bochner formulas with the normalization π/(2 sin(πβ)) in (12), evaluated by the beta integral and reflection formula.",
+        "source": "0bde60a1746144c1c4d978666bf713c509a4011219a0ecdf5cd6f14a98d79b0f",
+        "proof": "d0b520564932fdccfa273fdae3946f434ee83d75cb67ba0b5efdef9eac19bd2b",
+        "target": "050074f0e713e0292c0ce508c67c3e6c83900488988016b1fe642ebe5a6d8f3a"
+      },
+      "N18-t3-5@2": {
+        "name": "NonLocalLib.Application.N18Bounds.Quadrature.three",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.5, PDF pp. 16–17, with (13) on p. 5 and (37) on p. 14. The proof evaluates the operator sums termwise, verifies the exponential multiplier, divides the scalar bounds by the positive normalizer, then applies the orthonormal expansion. The check at exp(y) = 2 and eigenvalue one distinguishes the two resolvent arguments. No proof of the preceding scalar quadrature lemmas is claimed.",
+        "source": "0bde60a1746144c1c4d978666bf713c509a4011219a0ecdf5cd6f14a98d79b0f",
+        "proof": "7c98f6234afb3fd9692501a5d3b53fbb895e9fe6d90a5cc75fdf5ec76b4be468",
+        "target": "80bbd0db9787b8a5f32a03232b8bafb6e1ca5cafe417ab8a82123915e19991ee"
+      },
+      "N18-t4-3@2": {
+        "name": "NonLocalLib.Application.N18Bounds.Spatial.spatial_error",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.3, equations (49)–(56). The projected resolvent identity follows from the two shifted equations and the discrete left inverse, without simultaneous diagonalization. Split the first integral at h^(α/β), use contraction below the split and the two scale estimates above it. The second integral uses the base-norm elliptic error. Evaluating all three integrals produces the stated logarithmic and positive-gap bounds.",
+        "source": "0bde60a1746144c1c4d978666bf713c509a4011219a0ecdf5cd6f14a98d79b0f",
+        "proof": "5977c79d99e0fdb8b17f0a9eddca7722a1ee2f83143a6648e388159a43edf6e1",
+        "target": "620e7e8578c488f6fa048368f71f172e42287707c25cb2b3f7ab59235fe68508"
+      }
+    }
   },
   "N19": {
     "year": 2014,
@@ -1780,18 +2307,116 @@
     "atlasSha256": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
     "steps": [
       "N19-t2-6@1",
-      "N19-t2-7@1",
+      "N19-t2-7@2",
       "N19-t2-9@2",
       "N19-t3-5@1",
       "N19-t4-1@1",
-      "N19-t4-6@1",
-      "N19-t4-7@1",
-      "N19-t4-8@1",
-      "N19-t4-9@1",
-      "N19-t5-1@1",
-      "N19-t5-4@1",
-      "N19-t7-1@1"
-    ]
+      "N19-t4-6@2",
+      "N19-t4-7@2",
+      "N19-t4-8@2",
+      "N19-t4-9@2",
+      "N19-t5-1@2",
+      "N19-t5-4@2",
+      "N19-t7-1@2"
+    ],
+    "full": {
+      "N19-t2-6@1": {
+        "name": "NonLocalLib.Application.N19.Spectral.distributional",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.6, (2.23)–(2.25), pp. 9–11. Take the Dirichlet Hilbert basis of L²(Ω) and the given spectral solution (2.24) with boundary datum in ℍˢ. The argument proves the strong trace and differentiates the expansion in L² at positive heights using a local square-summable majorant. Pairing the weighted derivative with every ℍˢ test vector gives the asserted limit with the exact Gamma constant, hence the distributional formula. The spectral resolution and the representation of the given harmonic extension are the starting point.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "abeac8eccf5700c4b90b0a52b1b4380561195e73d11a255822dba6f41dc1ae61",
+        "target": "171f4ba45f2cb7483e8492f860a0286421d816406f4c9f4c5cc50c350d8210e0"
+      },
+      "N19-t2-7@2": {
+        "name": "NonLocalLib.Application.N19.Spectral.regularity",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.7, pp. 12–13, and Remark 2.10. Strong vertical differentiation follows from square-summable bounds on local difference quotients. The exact horizontal identity is summed mode by mode. Scaling the Gamma integral and using the spectral gap gives exponential decay times a power, integrable for every admissible β. At half order the mode equation identifies the second vertical derivative with the horizontal multiplier, and Parseval and Tonelli give the unweighted bound.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "2f01d73933e5b80df3febcc608ae37a3bc2a19b338b2f81c254bcb9c052c245c",
+        "target": "3b01bffc748d1aa11d5e53c26f259c440de5ee01b1e3b0f5a3895c21b14cf902"
+      },
+      "N19-t2-9@2": {
+        "name": "NonLocalLib.Application.N19.Spectral.layerEstimate",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.9, (2.43), pp. 13–14. Use H = L²(Ω), a horizontal Dirichlet Hilbert basis, and the coefficient representation (2.24) of the solution to (2.26). A local mean-value bound and dominated convergence of squared coefficients produce both strong derivatives in H. Parseval and the Gamma-profile estimate bound their vertical density, which is integrated up to either endpoint, including a = 0. This proves the vertical statement of revision 2 without the mixed estimate (2.42).",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "620876b2de1c85415a95469e13edd7886a025b3bfb320fbc3af213ad8cb72beb",
+        "target": "78f6583396786baa4b6ad2c5fc3b97af11b13ee11343a3d1235dc748437882f1"
+      },
+      "N19-t3-5@1": {
+        "name": "NonLocalLib.Application.N19.Extension.globalError",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.5, (3.11)–(3.12), pp. 16–17. Use the infinite-cylinder energy inner product, measure y^α dy, the spectral trace space and the zero-extended top-zero subspace. The slice realization takes the trace bound, weak multiplier rules and horizontal Poincaré inequality with gap √λ₁ as background. With g = dₛ f, the two weak equations give the global error by the exponential test and the cutoff comparison. The proof also gives a logarithmic height for each tolerance, with constants independent of height and load.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "8222c3260a5d648fee2cad41aac4a82a63379b7820f957826c1b42aa9a0f77f5",
+        "target": "e3d97793ba01e798ade75fc1a9fc0fa564a3e184fe9549fbeade9e0c65cefdf2"
+      },
+      "N19-t4-1@1": {
+        "name": "NonLocalLib.Application.N19.Extension.decomposition",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.1, (4.6)–(4.7), p. 19. In the slice realization of (3.3), the spectral trace map sends the zero-extended trial vector of (4.4) to (4.5). Apply its norm bound to the difference. Theorem 3.5 with the chosen height bounds the truncation error. The triangle inequality separates it from the finite element error. Galerkin orthogonality gives the best approximation bound for every trial vector.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "014a21a5d3ee42fa0ab98fe1e3ac8b3411aae19c036c682a2039291083562aba",
+        "target": "8a6c86b5e694cf39a67f3ebe39a0d38fd25130d2c5f1a4b400c340bc4024b9d5"
+      },
+      "N19-t4-6@2": {
+        "name": "NonLocalLib.Application.N19.Local.interior",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.6, p. 24, (4.23)–(4.27). After integration by parts, the nodal values are paired with weighted dual vectors. Compute the two vertical integrals and bound their product by AM–GM. Sum the resulting shape bounds and subtract a reproduced scalar to control the error.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "6a2652e30cf31876deb3ff5211805d4d8b87b306f5d8efa6856c86c46002febc",
+        "target": "e34a1f52574330058f3c53cf6adfeb21b6e053adb0f3ab1b767d1d464829190b"
+      },
+      "N19-t4-7@2": {
+        "name": "NonLocalLib.Application.N19.Local.derivatives",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.7, pp. 25–30. Use the vertex pairing of (4.31) to cancel the differentiated shapes and each directional step size. The vertical power integrals bound the product of the shape and moment norms. Sum squares over horizontal axes and subtract reproduced scalar derivatives for the error.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "6e080e110ea70960925490edfc8c8377d330e227bd2724e0f6b1d1bc9ee72e03",
+        "target": "2e9589d1b0face384603f8859395f0dbf1e383451ee166166bff5afc2b6b16e7"
+      },
+      "N19-t4-8@2": {
+        "name": "NonLocalLib.Application.N19.Local.lateral",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.8, pp. 31–33, (4.47)–(4.50). Pair the nodes and estimate the differentiated shapes using the computed reciprocal-weight product. In the normal direction subtract a reproduced constant. In tangential directions apply the boundary inequality without assuming reproduction.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "b33c7eb948b51960e3f97848787ebf1a3a31151576d042fcd240fca9fbd1d462",
+        "target": "c37c799edcc987962aabd0d52c9d80bc2ea060efa6b47a245e5e1c18b22d2821"
+      },
+      "N19-t4-9@2": {
+        "name": "NonLocalLib.Application.N19.Local.boundary",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.9, p. 33, (4.52)–(4.53). The explicit reciprocal-weight estimate bounds the contributions from the unconstrained vertices. Combine with restriction and the zero-trace patch inequality. This proof does not require reproduction of nonzero constants at a Dirichlet boundary.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "0f7d32cb5d19e52a49c57296a2fc79d1ca127b7bf73465298d83da8e407a2509",
+        "target": "bea718db9a3c4c82e6bcdd827002673168093c2b8cf1d94e06a78bdd3340b24d"
+      },
+      "N19-t5-1@2": {
+        "name": "NonLocalLib.Application.N19.Extension.quasi",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.1, p. 34, (5.2)–(5.5). Galerkin orthogonality and the cubic cutoff control truncation. Parseval, the derivative identities and power integrals bound the lower and upper vertical terms separately. The mixed energy identity controls the horizontal term. This proof does not infer the endpoint rate under the paper’s hypotheses alone.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "b3202f9a971f14449035115b1f0da111b80b7315f60f18e07a274d724b83e5bb",
+        "target": "be1b6a40bcd9f338e0770641e2e8373e39e98fbee2f9d00321512bdec8173f6b"
+      },
+      "N19-t5-4@2": {
+        "name": "NonLocalLib.Application.N19.Extension.graded",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.4, pp. 36–37, (5.10). From the mode derivatives, bound the mixed and curvature moments at power 2−2/γ using the spectral gap. Control the bottom strip separately, balance all three mesh powers, and use the layer count to obtain the cell exponent. The exponential term comes from a weak cutoff test.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "86c06f04319e955d86d2fc15f5a70991194efcf073b8a3635814e17c0efb337b",
+        "target": "6c4d8cbf21af7586089e969d39b76bf06d501eb87b9bb5ea38eb29ba9e9f62c2"
+      },
+      "N19-t7-1@2": {
+        "name": "NonLocalLib.Application.N19.Extension.operators",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 7.1, p. 43, (7.5)–(7.8). The coefficient energy supplies the inner product, the slice norm and the Galerkin equation. Apply the graded moment bound, absorb the exponential tail at the stated height, and use both sides of the ellipticity comparison to pass to the physical gradient and the trace.",
+        "source": "3fc64605a3c8408d2d962188cffd95219f4d6ac7b632bc946fa3287d8e81ff6a",
+        "proof": "277a61f2cd342daa0b9d4764432972f8f71270fbb63b62b347b33b2c6cbdafb7",
+        "target": "4acbf1a3b13a575a743937e8c7e9476a6f203e23d35f59fcbf8de94dabbc771e"
+      }
+    }
   },
   "N2": {
     "year": 2014,
@@ -1928,11 +2553,45 @@
     "sha256": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
     "atlasSha256": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
     "steps": [
-      "N20-t3-1@1",
+      "N20-t3-1@2",
       "N20-t4-1@1",
-      "N20-t5-3@1",
-      "N20-t6-3@1"
-    ]
+      "N20-t5-3@2",
+      "N20-t6-3@2"
+    ],
+    "full": {
+      "N20-t3-1@2": {
+        "name": "NonLocalLib.Application.N20.Grid.error",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 3.1, p. 10, with (2.5) and the graded construction (3.16). Count the tensor cells and verify the lower height condition. The proof then uses the cutoff, spectral moments, Galerkin comparison and cell count estimates formalized for N19 to obtain the logarithmic rate.",
+        "source": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
+        "proof": "9d68ca2c37de4861a708d9523025d8b512d2e43f066c130fe6dc58c8e4a2b3de",
+        "target": "59fb9afeca01c85278a4c2e6d0cc89b5a7c2bc7fb3549215a834d414baee7ff1"
+      },
+      "N20-t4-1@1": {
+        "name": "NonLocalLib.Application.N20.XZ.identity",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.1, (4.4), p. 12. A list of subspaces with orthogonal projections represents V₀ through Vⱼ in the energy Hilbert space. Cost recursively splits a vector into the current component and its strict tail, adding the squared projection of that tail. The projection identity gives a lower bound for every split. Uniform boundedness and algebraic spanning give strict contraction of the sweep. Inverting I − F*F constructs an attaining split for each vector, and matching unit-sphere bounds give the identity for the adjoint product in printed order. No dimensional bound or assumed contraction constant is used.",
+        "source": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
+        "proof": "63569c414c662ccd4036f25f43169720e885467e505172ed30cf5f50ce6669db",
+        "target": "1dd804d815866201d3d39d7bea52d313dc838631a06f6893a8176af51082a55d"
+      },
+      "N20-t5-3@2": {
+        "name": "NonLocalLib.Application.N20.XZ.points",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 5.3, pp. 14–15. Form the telescoping level differences in (5.4). The overlap matrix controls the Gram sums and the ordered within-level tails. Combining the nodal mass and inverse inequalities bounds the squared energies uniformly per level. Applying the proved XZ identity to the lexicographic product gives the explicit norm bound for the symmetric cycle.",
+        "source": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
+        "proof": "82063cf8cd602721596654b3c10b1d12146aeeb6b0339c127aa5fce67db0f5a2",
+        "target": "c7546e6d852f28e79deb63e180ddd315a1d6e9809b1448d66b8745392c67d3e7"
+      },
+      "N20-t6-3@2": {
+        "name": "NonLocalLib.Application.N20.XZ.lines",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 6.3 and (6.4)–(6.10), pp. 17–18. The proof builds the strict tails in lexicographic order. A two-sided overlap bound controls the projected Gram sums. The horizontal inverse and mass estimates give the term with 1+G, and interpolation stability controls the vertical term. The general XZ identity yields the symmetric cycle estimate without a count of spatial degrees of freedom.",
+        "source": "d45e29e4385b78948622b7d369af47a456038046545a4ea714739d45fc7dac0c",
+        "proof": "5559e4b1305b28493c4fc252396eb96d38b8cb73242eb9896f0897cfb00cfda9",
+        "target": "03c92ba7a10898dadc9d19242f74cf80dc51b7a63b76a7ea933495cc19269ed0"
+      }
+    }
   },
   "N3": {
     "year": 2017,
@@ -2118,11 +2777,39 @@
     "sha256": "2d674182350e3909a9f9cf7bc45fbe53a5540c7e7a764cd299b1e1fc9fda44c9",
     "atlasSha256": null,
     "steps": [
-      "N7-result-2@1",
+      "N7-result-1@2",
+      "N7-result-2@2",
       "N7-result-3@1",
       "N7-result-4@1"
     ],
     "full": {
+      "N7-result-1@2": {
+        "name": "NonLocalLib.Application.N7.Aligned.independent_limits",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Section 3(ii), p. 9. On the discrete test I_h u₀ − u_h, the normalized residual controls the failure of orthogonality. The interpolation increment vanishes outside a fixed length-three interval and is bounded by the Lipschitz constant times the offset. Both the resulting energy upper bound and the support-based lower bound carry the same positive second moment. Cancelling it gives constants independent of the horizon. A squeeze argument proves convergence.",
+        "source": "2d674182350e3909a9f9cf7bc45fbe53a5540c7e7a764cd299b1e1fc9fda44c9",
+        "proof": "78eac9e3db09f41410c89c3b8a31069a655bcd506b81bdde02726f4d31620fb2",
+        "target": "6ba46487526578af8584d1707f065988b6b0074d55c080273ee495e4d15425b0",
+        "models": [
+          "NonLocalLib.Application.N7Limit.simultaneous"
+        ]
+      },
+      "N7-result-2@2": {
+        "name": "NonLocalLib.Application.N7Interior.interior_cutoff",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 2.2, equations (2.6)–(2.7). The normalized equation first gives a convolution plus the load. With the kernel gradient in the convolution, the Lipschitz bound times the absolute solution is an integrable majorant. Translation and reflection preserve null sets. Differentiation under the integral and dominated convergence give a continuous derivative. This avoids differentiating the unknown solution or taking traces of its derivative.",
+        "source": "2d674182350e3909a9f9cf7bc45fbe53a5540c7e7a764cd299b1e1fc9fda44c9",
+        "proof": "444b77b5d51d9843f744705770860ff4c259bb9a0d1d433eb191cc13f9fa130a",
+        "target": "3135ce81692a2881252bdb1b22b75849dfdac56e19c4bc08a2983dbd1e1a2853"
+      },
+      "N7-result-3@1": {
+        "name": "NonLocalLib.Application.N7.Aligned.estimate",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Theorem 4.3, (4.6), PDF p. 12. Interface nodes place each cell within one H² interval. Use the continuous one-dimensional representative with absolutely continuous derivative and square-integrable second derivative. Grid.Data records its fundamental theorem of calculus, nodal interpolation and the affine Galerkin field, with homogeneous exterior errors. Orthogonal is the error equation on the admissible test I_h u − u_h. The proof derives interpolation and inverse bounds, uses the second kernel moment for coercivity, then sums the cell integrals. Its broken second-derivative seminorm is bounded by the sum of the three H² norms. The Galerkin solution is given.",
+        "source": "2d674182350e3909a9f9cf7bc45fbe53a5540c7e7a764cd299b1e1fc9fda44c9",
+        "proof": "af30fe1cc8b6f8a94c184a817c8b2fe9b819f7a0734e0ad4ad30bc0d6b0e210a",
+        "target": "456f4c4c24919cf104a3df9264ab47935a13ee145cc5fc6994564f1b52adebd0"
+      },
       "N7-result-4@1": {
         "name": "NonLocalLib.Application.N7.FixedKernel.fixedKernelBound",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -2239,6 +2926,22 @@
         "source": "22b45b76a7e02009335f8da9dab7dd73a141eed4e56f5d38a99b4f86326c2df3",
         "proof": "d74b4bc2af394e09100cf648dd1b48c2208e844f9d77675ae6f7f7de627a8685",
         "target": "4f82ad694933a7b2fed5ea1c16a94c3b782be7979b228965d2a5f9ee9a02b862"
+      },
+      "P10-t4-3@1": {
+        "name": "NonLocalLib.Application.P10.Moments.Scales.uniform",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Normalize each integrable offset measure to probability and include its mass in the bounded contrast. Translation and Jensen estimates construct bounded maps on the Lᵖ quotient for the rank-one bond force, dilatation and two outer state terms. The moduli and the positive lower bound of Remark 4.2 supply the common coefficient bounds. Combining both scales gives a uniform operator norm.",
+        "source": "22b45b76a7e02009335f8da9dab7dd73a141eed4e56f5d38a99b4f86326c2df3",
+        "proof": "cf3af82d924a7d88246eb04baa34ec14c81d88c02eea098936f906b6bddb7e39",
+        "target": "778f88c7c2d5a4017125c0f362a455c3e3b6956b33ca007f5c26c0278d6d6609"
+      },
+      "P10-t4-6@1": {
+        "name": "NonLocalLib.Application.P10.Moments.Scales.limit",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "On space-time use the shift (Δ,0). Retaining both bond forces and only the long state moments gives the auxiliary operator on p. 1445. Each suppressed composition contains a first moment supported within ε times the reference radius. The integral operator bounds therefore yield an explicit O(ε) norm discrepancy and the limit for any family of scales tending to zero.",
+        "source": "22b45b76a7e02009335f8da9dab7dd73a141eed4e56f5d38a99b4f86326c2df3",
+        "proof": "36e7126044250cb7360afd96c11a947d320c3a0ed12a88db53248a044b037291",
+        "target": "ca6e05b190bfb5607293d61bf0cfb0ca04e81b7f9663b5c6506eb12d3e5a255b"
       }
     }
   },
@@ -2249,18 +2952,42 @@
     "sha256": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
     "atlasSha256": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
     "steps": [
-      "P12-t1@1",
-      "P12-t3@1",
-      "P12-t4@1",
+      "P12-t1@2",
+      "P12-t3@2",
+      "P12-t4@2",
       "P12-t5@2"
     ],
     "full": {
+      "P12-t1@2": {
+        "name": "NonLocalLib.Application.P12.Cohesion.vectorField",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The unit-offset force is controlled by integrating a four-point estimate for the profile derivative against the first and three-halves moments. The resulting bounds cover both the supremum and the Hölder seminorm, including the zero condition at the cutoff.",
+        "source": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
+        "proof": "945af211f38fa61c685e7ce3590b11394c815c85f6e3a303f1e578a9288aa6d8",
+        "target": "05a93b10b05b539c48c50e40ed608e10ffcc8e61503f24506323a2b41ecd386b"
+      },
+      "P12-t3@2": {
+        "name": "NonLocalLib.Application.P12.Cohesion.Scheme.forward",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "For the velocity-first rule the discrete force evaluated at a center differs from the exact force there by at most the integral Lipschitz constant times the uniform reconstruction error. Combining this estimate with two endpoint time defects and iterating the resulting recurrence gives a uniform L² bound and a vanishing joint mesh limit.",
+        "source": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
+        "proof": "e47d1b9519b269e6aafb4f87159d0c8bd4823feda2b6288aa94ed04c2c2e239f",
+        "target": "21c89cca36a89f7eb3517a70e446ddd25cb4c10cf25b345c05d54f76c3b1436f"
+      },
+      "P12-t4@2": {
+        "name": "NonLocalLib.Application.P12.Cohesion.Scheme.theta",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The two component inequalities for the same endpoint weight give a recurrence for the total center error. Absorbing the implicit part and estimating the spatial reconstruction yields uniform L² convergence. The midpoint weight uses a separate proof of the trapezoidal defect from bounded third derivatives.",
+        "source": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
+        "proof": "a98d06b087843ba6b6a0398351bb52c23d24233910c63ab76d4bafb23708a374",
+        "target": "3e56eeb1acda53765c726baaffe4e67a094e4350a56bea9325e38074d74a6248"
+      },
       "P12-t5@2": {
         "name": "NonLocalLib.Application.P12.Cohesion.Law.energy",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "For the unit-offset integral (62) the sampled force is bounded independently of the evaluation point. Translation invariance and the L²-to-L¹ estimate control the change of potential with the same coefficient. Applying the two bounds to the reconstructed semidiscrete equation gives (58) with the constant (63).",
         "source": "09dbf61a85491924881025947be42ce6f82c36b9a3524d052ed9cd915d074b4f",
-        "proof": "a105f251c292490c4747b26a4826708f14a84c614b2b643fde902030a35b5717",
+        "proof": "4c855c6e8f3b10fa20161106b1b509bc9546bf2e432d7d858c14e9256a7484cd",
         "target": "6c816724d7e2e056c05ac3c0e151d2c22b57c61e3dd1ba8cf732f463c8ecd6b0"
       }
     }
@@ -2303,34 +3030,34 @@
       },
       "P18-t2-3@2": {
         "name": "NonLocalLib.Application.P18.Antiplane.unstableSets",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The physical-offset instability threshold and length-weighted probability (2.23) give (4.84) from the mechanical bound. Markov estimates summed over dyadic radii yield a linear area bound for fully failed cells and vanishing limiting area at all stated exponents.",
         "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
-        "proof": "c8584e956144ffa13e62998ab4d18b3a8f9d705a01cab01b99cfc55a9655b08f",
+        "proof": "d71a8251239f68e9f2b6fd65b55a9f23b0b8ca16fda9f8ac7cac6c1dd22fba65",
         "target": "e483549f93a0e8e9cda996321a8be52ac630ab83bc1205d552119a5afbe9b266"
       },
       "P18-t4-1@2": {
         "name": "NonLocalLib.Application.P18.Antiplane.energyBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The initial bond integral is bounded by splitting into exceptional and elastic segments, integrating translated strain, then canceling the horizon powers. The variational gradient along the motion and the square-root energy estimate give a uniform mechanical bound.",
         "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
-        "proof": "65ef2423b3301e4e13b8c11539cb1d41c2cb3568b29b93921aefb05813c56c11",
+        "proof": "3b13bdb46871551b8f8effc697e2ab4614cd3852fcfb3d3cd8b569ec59ad92c3",
         "target": "2baf3bda18ce54b3df2bb8667a0f81ba4204224e414f26d1070bad95944834f7"
       },
       "P18-t4-2@2": {
         "name": "NonLocalLib.Application.P18.Antiplane.timeBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The full mechanical estimate gives a uniform velocity bound. Integrating the velocity on any subinterval gives the desired Lipschitz estimate in spatial L².",
         "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
-        "proof": "4a60c16d77cd32bbe214ab32ad749c88a89a3b9118c79e5fff9c4cf797d574d7",
+        "proof": "2b25049f3ad80070bd185cf86c12499cbecc25f798826b8ecaf78e5775755c1e",
         "target": "2ed88c5eeb880521dc812a38045c786e6a119423933bae643328bb7e1e622d11"
       },
       "P18-t4-3@2": {
         "name": "NonLocalLib.Application.P18.Antiplane.weakLimit",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "A uniform bound for kinetic energy gives weak compactness of the velocities in Bochner L². Testing the derivative identity against C¹ paths vanishing at both endpoints identifies the weak limit along a further subsequence. This result assumes the displacement limit.",
         "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
-        "proof": "f9db707f2b5b800aeb738be428b76f50a9c0589b1058d381a6b9b2ccc356da26",
+        "proof": "9be8abdb5c68b6107314240450a13ccb0f9565ff01370317e95595f8e69f7faf",
         "target": "3409049d2a1b0162917b816f25e5129840065604eefd8cea594b2f5b92a14a0c"
       }
     }
@@ -2347,14 +3074,14 @@
       "P19-t2-3@2",
       "P19-t2-4@2",
       "P19-t4-1@2",
-      "P19-t5-1@1",
+      "P19-t5-1@2",
       "P19-t5-2@1",
       "P19-t5-3@1",
       "P19-t5-4@1",
       "P19-t6-10@1",
       "P19-t6-11@1",
       "P19-t6-1@2",
-      "P19-t6-2@1",
+      "P19-t6-2@2",
       "P19-t6-3@1",
       "P19-t6-4@1",
       "P19-t6-5@1",
@@ -2368,26 +3095,26 @@
     "full": {
       "P19-t2-1@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.fractureBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The upper tangent controls intact segments, and saturation controls the exceptional set. Integrating both contributions gives a non-sharp bulk plus surface bound uniform in the horizon. Monotonicity gives the same estimate for (1.3).",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "894ade92ad793945eeb12cde8af311a533c105f3c6496acc8f2d5796723202bc",
+        "proof": "151cf6f26a967893dde3c0df8692264ae5798fab5e46c4d50e9f5650821c903b",
         "target": "31bd30883c2f3b9dcbdbb83e60b72d6d3cb74db0fdaac4a7165d9df1a4d61ace"
       },
       "P19-t2-2@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.energyBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The initial bond integral is bounded by splitting into exceptional and elastic segments, integrating translated strain, then canceling the horizon powers. The variational gradient along the motion and the square-root energy estimate give a uniform mechanical bound. Restriction of the base points recovers the bound for (1.3) as well.",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "9ab93fe45d66b431920094e6962439def61901398d6b740893760bb7faa07fa7",
+        "proof": "4eb0eec9f166a25459933cda89d7d9b3e2b9cf9146beaf8de9a7ee2e9221b46b",
         "target": "a0dcf80da9828bdbaedd23844c5fd9d13fb8b2b1ddc3d6b6bdfc9323d8d008bd"
       },
       "P19-t2-3@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.timeBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "The full mechanical estimate gives a uniform velocity bound. Integrating the velocity on any subinterval gives the desired Lipschitz estimate in spatial L².",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "fd24c604c90de4e2c1e253504016eb2f11e0422811cb142db41193a7aff5a1d9",
+        "proof": "680c617d29cf7318cd00b83484c45fc10a2a6323a5778ea30ab5f0e92cb065c0",
         "target": "dafa849ec46bd63afad2f39197f0b0a390e606501f3b90ce3cef3288c884c8f0"
       },
       "P19-t2-4@2": {
@@ -2400,11 +3127,19 @@
       },
       "P19-t4-1@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.volumeBound",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Integrating the actual cohesive profile controls the failed fraction. The physical-offset probability (4.2) is the force measure multiplied by εωd/m. Markov’s inequality gives the corrected volume estimate with a common mechanical energy bound.",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "723f953595bf969439669f69c5bf4026be3defcc576fda68d7639550158f6d62",
+        "proof": "f2f883a252f426dfe0f6bf2a3a513900c894347ab0349441e2f24f5a039f622b",
         "target": "d471d9630a68eb5bd4a61230174b28904df43484400664fd687f013a51bd2a7e"
+      },
+      "P19-t5-1@2": {
+        "name": "NonLocalLib.Application.P19.Steps.convergence",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Prove uniform L² convergence and a strong initial right derivative for prepared data. Exact subdivision supplies the spatial compactness. Test the force against Lipschitz approximants to the initial velocity by differentiating a concavity estimate for energy increments. Subtract the initial momentum pairing from total energy to obtain the common velocity modulus at zero.",
+        "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
+        "proof": "c9625a8d5e2c0a4e79d9e68931e2d82a4a47ec43e22c42584d31bfa2838705a7",
+        "target": "0fc87a65c38a692376dbe9fd0521c78c9fa23f2e2edfd2a270c48d64a4b45f47"
       },
       "P19-t6-1@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.existence",
@@ -2414,20 +3149,28 @@
         "proof": "0e8127c733afdf81978eea5743c7b06f16c363fe9cb75555f54f1a078a17a9f5",
         "target": "3bbc1353d86d3c2e0e8f4a4cc0ade21fa10168e408668ee8e17f521251bbf5e5"
       },
+      "P19-t6-2@2": {
+        "name": "NonLocalLib.Application.P19.Steps.spatial",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Subdivide projected differences along each direction. Concavity makes one long-bond energy no larger than the sum of the short-bond energies. Reversal controls the full-space integral by twice the body energy. Factorial indices align the horizons exactly with each fixed smoothing scale. Radial reconstruction and compact fixed-scale convolutions then give a strongly convergent subsequence, without using a uniform Korn bound or (6.26).",
+        "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
+        "proof": "1ea2c63bc4cd6d9ab10f9fd364da583e02dc97839411210858af1af93d096ec1",
+        "target": "65c455e92b121041a05840f16afb2160eba0311998e6d04beff5d736ba54d551"
+      },
       "P19-t6-6@2": {
         "name": "NonLocalLib.Application.P19.Cohesive.weakLimit",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "A uniform bound for kinetic energy gives weak compactness of the velocities in Bochner L². Testing the derivative identity against C¹ paths vanishing at both endpoints identifies the weak limit along a further subsequence. This result assumes the displacement limit.",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "b0db965c74d0bd3fbbc66767eb472abd615cedcd2f89cb39adf3dbf829abd707",
+        "proof": "1f05ef81913e410b8d0ef6da1e579501ac7be343c8bb9125190a5def3cbed0ab",
         "target": "9646b2275785338be1ddb2896d2b6fae2706a9d638b4460c45b7a1fdf0275113"
       },
       "P19-t6-9@2": {
         "name": "NonLocalLib.Application.P19.Section.upper",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "On every segment missing the full extended jump set, absolute continuity supplies the increment formula. The L² assumptions supply cost integrability, finite-interval derivative integrability and Fubini. Charging an interval of length h for each jump, then restricting the cost integral, yields the corrected bound.",
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
-        "proof": "52bedcc0fe85b0790bb0ffb1a632fdd60750126472239cb7f765bf2437b5ebf8",
+        "proof": "4189d2823abba5d60b9b7cb6434439097344b2891b3fa00438069f2506ccbb5c",
         "target": "957407ad232c9e209b7bb58774ccf64373d8097b00f9240679f28819874c40a3"
       }
     }
@@ -2454,9 +3197,27 @@
     "sha256": "c6caf02c4fd72753e5ac49b39d474e4f6aea273a9d08dd9e9022becddd0dbf19",
     "atlasSha256": "c6caf02c4fd72753e5ac49b39d474e4f6aea273a9d08dd9e9022becddd0dbf19",
     "steps": [
-      "P20-t2@1",
+      "P20-t2@2",
       "P20-t3@1"
-    ]
+    ],
+    "full": {
+      "P20-t2@2": {
+        "name": "NonLocalLib.Application.P20.State.stability",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Integrate the pair potential and the actual volumetric potential of the state (4), (11), with unit-offset measure J(|ξ|)dξ/ωd. Both center-sampled forces in (13)–(15) are bounded before time integration. In the quadratic case, moving every center by the same offset selects a common displacement of the grid indices. Two L² averaging estimates yield the coefficient 4β J̄₀²/ε². A differentiable upper bound gives (33) and (34), with T in the weighted forcing integral, without assuming the power identity or a sampled force discrepancy estimate.",
+        "source": "c6caf02c4fd72753e5ac49b39d474e4f6aea273a9d08dd9e9022becddd0dbf19",
+        "proof": "5a28340edd2d86e3e4c36dfcbba3544963ef45457a1af3d393c3d3f66e9b0aec",
+        "target": "c3c030360ab137ba4b59c09aa8a041f0539873affd155275c35a49479b6f7e47"
+      },
+      "P20-t3@1": {
+        "name": "NonLocalLib.Application.P20.State.Sampled.forward",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Use the unit-ball influence measure J(|ξ|) dξ/ωd. The integral (2) controls changes of hydrostatic state. Composing it with g′ and combining (14)–(15) gives a pointwise force bound with coefficient 4(Lf J̄1 + Lg J̄0²)/ε² for bounds on f″ and g″. Nodal Taylor defects and spatial Hölder reconstruction give a uniform L² error of the stated order at fixed horizon for (35)–(36), with exact initial samples. This proves the rate in (37), without claiming the particular prefactor in (38).",
+        "source": "c6caf02c4fd72753e5ac49b39d474e4f6aea273a9d08dd9e9022becddd0dbf19",
+        "proof": "adc36cb283d37067f3c9635be2cf989c6336e95bd910afb9e118e18ff2f7657d",
+        "target": "255e4b91666b403767a36f1f071848ed1446d71cfd31530e2fb5223bf2473ad1"
+      }
+    }
   },
   "P3": {
     "year": 2011,
@@ -2468,9 +3229,51 @@
       "P3-t2-14@1",
       "P3-t2-19@1",
       "P3-t2-22@1",
-      "P3-t2-24@1",
+      "P3-t2-24@2",
       "P3-t2-25@1"
-    ]
+    ],
+    "full": {
+      "P3-t2-14@1": {
+        "name": "NonLocalLib.Application.P3.Moment.Radial.PowerLaw.equivalent",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Use the horizon as length unit and let k include the normalization and Jacobian in (2.3). Multiplying the two inequalities of (2.25) by the reciprocal factors gives the bounds on k(r)r². Comparison to the fractional symbol gives the upper estimate. Rescaling the same kernel and using its fourth angular moment gives the lower estimate at high frequency. The positive identity controls low frequencies. The Fourier energy and squared graph densities are compared directly with Sobolev weights H=1+|ξ|^{2α} and H².",
+        "source": "3ef9eca48ad1b3d595c3845d9f3f9557bb663f8599d3e927fd74097bfa9d06c8",
+        "proof": "de96a5928cbe8a510b0e1b4f331863f293d37ee802208b65f9ae1b4e62fd84f4",
+        "target": "b4fe29694c067d3ed7128994838398561caca9e5e3f8e529edc0d881926be879"
+      },
+      "P3-t2-19@1": {
+        "name": "NonLocalLib.Application.P3.Moment.Radial.stationary",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "In angular-frequency variables, the radial coefficient is the horizon-truncated cδ/σ. Its fourth moment τδ is finite and tends to 2d(d+2)μ with positive Lamé modulus μ. Normalizing this density proves the exact isotropic tensor identity. A cosine remainder bounded by τδδ²|ξ|⁴/24 and a resolvent estimate imply convergence in the varying graph norm and in L² for the measurable Fourier representatives solving (2.30) and (2.31). As usual, the tail of any shrinking sequence has δ≤1 and τδ>0. The Navier tensor uses the positive Lamé modulus μ of (2.8)–(2.9), as specified on PDF p. 6.",
+        "source": "3ef9eca48ad1b3d595c3845d9f3f9557bb663f8599d3e927fd74097bfa9d06c8",
+        "proof": "f288b35f9af1e430bb2aa0878834bffaa2a59490f1277e18a487317351321461",
+        "target": "a504cd233e9275f742429dc536893e58553d87c129677cc841fc5dba43ded6e7"
+      },
+      "P3-t2-22@1": {
+        "name": "NonLocalLib.Application.P3.Spectral.propagation",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "In the spectral coordinates of (2.35), a is the square root of each nonnegative eigenvalue, with the measure including polarizations and real/imaginary components. Integrating a Wronskian yields the Duhamel formula (2.36), i.e. the Fourier multiplier meaning of (2.37), and the derivative (2.40) including zero frequency. A uniform bound for L² loads and dominated convergence give the asserted energy continuity and space-time L² velocity, with uniqueness on a common full-measure set.",
+        "source": "3ef9eca48ad1b3d595c3845d9f3f9557bb663f8599d3e927fd74097bfa9d06c8",
+        "proof": "cc1f1752df95d9c37291edd9c6b20a0a2665fa14553da9f542ad5bfc15cba7d7",
+        "target": "1943911df674b5841e3de339f2085f07c8313cb92c9b8488ae4409d768d70e42"
+      },
+      "P3-t2-24@2": {
+        "name": "NonLocalLib.Application.P3.Spectral.transferred",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Take a measurable, nowhere-zero spectral multiplier p in the diagonal coordinates of (2.35). The data only need finite energy after multiplication by p. Applying the scalar intertwining identity to the inverse multiplier constructs a unique measurable solution in the transported space. The pointwise identity for p = 1/√(1+a²) gives precisely L² displacement and negative-order velocity.",
+        "source": "3ef9eca48ad1b3d595c3845d9f3f9557bb663f8599d3e927fd74097bfa9d06c8",
+        "proof": "7b0168ee160d02b5aadb5bc3696b3a4f293ec04cb0c356aeef477a0a8cc703e1",
+        "target": "585aa60a5fddc55f7a45a080901d398bcf2a58aece68ab6b33f6d8f10da83dd0"
+      },
+      "P3-t2-25@1": {
+        "name": "NonLocalLib.Application.P3.Moment.Wave.dynamic",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "For the solutions in the angular-frequency representation (2.35), use measurable displacement and velocity fields and the integrated momentum equation at almost every frequency. The L² body force is retained through an absolutely continuous kinetic-energy argument. The fourth moment gives multiplier convergence and comparison with the Navier energy. Subtracting the forced equations and applying dominated convergence first in time and then in frequency yields the combined squared Mσ displacement and L² velocity limit. The Navier tensor uses the positive Lamé modulus μ of (2.8)–(2.9), as specified on PDF p. 6.",
+        "source": "3ef9eca48ad1b3d595c3845d9f3f9557bb663f8599d3e927fd74097bfa9d06c8",
+        "proof": "fc1ec02bdf3cdb60af29c7162d29d77db4f1978630a12ecb391a561bd11ce05d",
+        "target": "eb627e2ea796c38bb6946bcc6f1ba1301877f83e78f79879bbc664b2d10e1842"
+      }
+    }
   },
   "P4": {
     "year": 2013,
@@ -2492,6 +3295,7 @@
     "sha256": "472f56b1c2b944c3cc86c34492718ce7869e39859f54a32a0917245b3f60a3e2",
     "atlasSha256": null,
     "steps": [
+      "P6-result-1@2",
       "P6-result-2@1",
       "P6-result-3@1",
       "P6-result-4@1",
@@ -2499,6 +3303,17 @@
       "P6-result-6@2"
     ],
     "full": {
+      "P6-result-1@2": {
+        "name": "NonLocalLib.Application.P6.Scaling.Examples.contrast",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Both kernels are explicitly normalized, even, nonnegative and supported in the open unit interval. For the fractional profile, the original two-sided integral controls the L² norm throughout the closed mean-zero graph. For the linear profile, smooth real cosine modes of fixed positive mass violate every proposed coercivity constant at any fixed horizon.",
+        "source": "472f56b1c2b944c3cc86c34492718ce7869e39859f54a32a0917245b3f60a3e2",
+        "proof": "f1a57dda87e690a30dcca257483f46d087f2c925ec771dac04f32c8b948ef2f2",
+        "target": "4792716707cf508eba04d91572219f2c3043cee17feebd4d62a0bd2b4a7a25a8",
+        "models": [
+          "NonLocalLib.Application.P6Sine.flatCoercive"
+        ]
+      },
       "P6-result-2@1": {
         "name": "NonLocalLib.Application.P6.Scaling.originalMultiplierAndLimit",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -2548,10 +3363,45 @@
     "sha256": "6cbc914572533fbd93b4e2e0aaba0c32cf1155db96db3313adb65dbf06ee572d",
     "atlasSha256": null,
     "steps": [
+      "P7-result-1@2",
       "P7-result-2@1",
       "P7-result-3@1",
-      "P7-result-4@1"
-    ]
+      "P7-result-4@2"
+    ],
+    "full": {
+      "P7-result-1@2": {
+        "name": "NonLocalLib.Application.P7.Fracture.Material.wellposed",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "A continuous representative and a measurable running supremum give the full damaged bond integral on L∞. The sliding history uses a constant extension before time zero. Picard iterates on displacement–velocity paths contract by the factorial estimate, then the fundamental theorem of calculus identifies the two time derivatives. A bounded linear exterior projection proves both components vanish off the body.",
+        "source": "6cbc914572533fbd93b4e2e0aaba0c32cf1155db96db3313adb65dbf06ee572d",
+        "proof": "c78219ef9d6a94a462af6becc0d4f2545359b608a3d4f565a8bdbb6fc7d731c6",
+        "target": "b73853938fbb836df46e8e060b5f70d0dceae0c1d253c1cd3aa9c338d9313b4f"
+      },
+      "P7-result-2@1": {
+        "name": "NonLocalLib.Application.P7.Fracture.regularity",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "For the exact laws (6), splitting the affine pieces by clipped distances proves a force bound by the larger absolute plateau threshold and a Lipschitz constant equal to the maximum absolute piecewise slope. The damage stays in [0,1] and is Lipschitz with the reciprocal tensile transition width. The proof includes zero tensile onset and collapse.",
+        "source": "6cbc914572533fbd93b4e2e0aaba0c32cf1155db96db3313adb65dbf06ee572d",
+        "proof": "6b59dc1d54b646b7c9d49462aa1377964a4e2fb50302bf6cb1bfef7a4e410ecf",
+        "target": "5719666a08788005df54fd09d9d2805ddbead0ecba75108f8783acf14e2c7381"
+      },
+      "P7-result-3@1": {
+        "name": "NonLocalLib.Application.P7.Fracture.Material.quotient",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Continuous paths of L∞ equivalence classes have measurable spatial representatives continuous in time and bounded by the path norm. Taking the stretch supremum on a dense set yields measurability. The full force integral is independent of that choice. The inverse-length moment gives both Lipschitz and growth estimates, and masking the kernel preserves zero exterior values.",
+        "source": "6cbc914572533fbd93b4e2e0aaba0c32cf1155db96db3313adb65dbf06ee572d",
+        "proof": "f176e8791457d9634ee95847096757e6a15e4dc3ae86d4f2babcf2604b50fb78",
+        "target": "46d079b27482d124993cf8425308ab288dfa6d2c2554bdd94d9c30d1a5a90f94"
+      },
+      "P7-result-4@2": {
+        "name": "NonLocalLib.Application.P7.Account.Motion.dissipation",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The scalar primitive and the peak-dependent damage factor use (6) exactly. The bond proof covers collapse and proves absolute continuity and the sign of history loss. For a measurable classical trajectory of (7), integrate the kinetic and fixed-load work and interchange the endpoints of each bond. This cancels the reversible contribution and proves monotonicity of the full energy (14) without assuming its power identity.",
+        "source": "6cbc914572533fbd93b4e2e0aaba0c32cf1155db96db3313adb65dbf06ee572d",
+        "proof": "1d425ecd1f9609743afef4bacd1a00b99f5b8f650239a1712393962464d9e32e",
+        "target": "b419dcd2470ae453d33da7594c3d178dae4b7db99630859914067c81e56a7945"
+      }
+    }
   },
   "P9": {
     "year": 2007,
@@ -2568,27 +3418,35 @@
     "full": {
       "P9-t2-2@2": {
         "name": "NonLocalLib.Application.P9.Linear.boundedData",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Construct the signed radial rank-one operator on L∞ by row domination. Polar integration gives M=σdℓ. The unique mild evolution is bounded by the exact hyperbolic coefficient (2.13), comparing its two norm inequalities with the scalar Volterra system. Continuous loading supplies continuous acceleration.",
         "source": "14b4a1b2642c3151163d26e23835b350efba01320f9a4e3aac88a31cb79f29d9",
-        "proof": "bc3c8fbe413a35d9368abae95ab1324b7a323df1a38cef28da9dc5f097b0058b",
+        "proof": "e71b59fecdd95146acfcb9239de78970543a9c433cac9f2573d58586702e643c",
         "target": "36e18260487bd0d2ea32b6ebb54e615da557eda8ca7096761e0fc8bf0aaff342"
       },
       "P9-t2-4@2": {
         "name": "NonLocalLib.Application.P9.Linear.squareData",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Construct the signed radial rank-one operator on L² by a weighted two-endpoint square estimate. Polar integration gives M=σdℓ. The unique mild evolution is bounded by the exact hyperbolic coefficient (2.13), comparing its two norm inequalities with the scalar Volterra system. Continuous loading supplies continuous acceleration.",
         "source": "14b4a1b2642c3151163d26e23835b350efba01320f9a4e3aac88a31cb79f29d9",
-        "proof": "e2cba1b1ae6da57f990f0b691fc953d1ae3f2f27ffeb7a10b40e061b377fa5d5",
+        "proof": "3b643aca37a2e08d309af75a92d915d9fb740eb03a7e8760ab833690ef6c2e6e",
         "target": "d0099917a016c2cc04b9367df7b43d017a0478c0c8fb79b6d0e4dedf49ebd631"
       },
       "P9-t2-6@2": {
         "name": "NonLocalLib.Application.P9.Linear.Kernel.stable",
-        "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
         "correspondence": "Pair reversal yields a symmetric dissipative rank-one generator. A full-space Fourier translation estimate for each coordinate of the initial extension bounds the pair energy in terms of the fourth moment alone. The energy estimate then gives a stability constant independent of the horizon.",
         "source": "14b4a1b2642c3151163d26e23835b350efba01320f9a4e3aac88a31cb79f29d9",
-        "proof": "8b7b086c0dcb7c0a7f7288476e71b3f906403de283ac93c7683412d272a5c051",
+        "proof": "c903668d8208ddac0ea4441511ef5409c0038086af732d5c0723a88ee2b092b5",
         "target": "57e3070b0c272063c61d2d099294a03087dae30d4171093f27fce7faf988d4b2"
+      },
+      "P9-t3-2@1": {
+        "name": "NonLocalLib.Application.P9.Linear.Kernel.interiorLimit",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Use a compact tube contained in the body around all interior observations. The absolute second moment is σdℓ and the signed fourth moment is 2d(d+2)μ by (2.10). A uniform Taylor estimate derived from C^m regularity and cancellation of odd terms gives the exact uncontracted higher directional integrals on p. 860. Polarization of the signed fourth moment gives μΔ+2μ grad div. Both remainder rates and the uniform C² limit follow.",
+        "source": "14b4a1b2642c3151163d26e23835b350efba01320f9a4e3aac88a31cb79f29d9",
+        "proof": "3f3e8c9bb203399952b230d96890a815f2b8d279f345a17940934ca7da3ab387",
+        "target": "5dd6d3f6a8b01c3b71ba87f86cf8b6d7362ed5a56699705e95b974dd1c31eb90"
       }
     }
   },
@@ -2684,6 +3542,84 @@
       }
     }
   },
+  "S03": {
+    "sourceUrl": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/192/8700-trace1r.pdf",
+    "sha256": "f987aa1365fedf3c5454736f46dc22f7cf421a918f00d38a2b132e359c2b1968",
+    "year": 2017,
+    "sourceVersion": "Author manuscript, January 2017, YMSC archive",
+    "atlasSha256": null,
+    "steps": [
+      "S03-result-1@2"
+    ],
+    "full": {
+      "S03-result-1@2": {
+        "name": "NonLocalLib.Application.S03.Strip.strip_trace",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "A comparison rectangle inside the two interaction discs controls both a halving in height and a tangential translation. Integrating the recursion absorbs the height term with factor 3/4. Short horizontal shifts then follow from the energy and the normal bound, while the long-shift tail is integrated explicitly. The separate one-dimensional calculation is retained as a related model.",
+        "source": "f987aa1365fedf3c5454736f46dc22f7cf421a918f00d38a2b132e359c2b1968",
+        "proof": "d33f36a06fe240a24024142413519494e907ad7c3e130d87bf3b1ccc1e2a1166",
+        "target": "62f7848c3a4ad829f0f9a82a8d8cd7e96ede9475c8ad5eac6a49711181af7f90",
+        "models": [
+          "NonLocalLib.Application.S03.trace"
+        ]
+      }
+    }
+  },
+  "S05": {
+    "sourceUrl": "https://arxiv.org/pdf/1704.00348v2",
+    "sha256": "a7ae00790d3d05ffca98e7180e0a6a64bad40811e6a7ce194b8309caa206b5be",
+    "year": 2017,
+    "sourceVersion": "arXiv:1704.00348v2, 4 December 2017",
+    "atlasSha256": null,
+    "steps": [
+      "S05-result-1@2",
+      "S05-result-2@2"
+    ],
+    "full": {
+      "S05-result-1@2": {
+        "name": "NonLocalLib.Application.S05.Reconstruction.interface",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Swapping the two integrals in (2.2) gives the minimum formula. An integrable local Lipschitz bound justifies differentiation even for singular densities at zero. Differentiating the local flux and applying the Taylor estimate to the actual tail yields the bound and affine cancellation.",
+        "source": "a7ae00790d3d05ffca98e7180e0a6a64bad40811e6a7ce194b8309caa206b5be",
+        "proof": "2fe6d4cbff726ecc4e4bf3334f5a0796c832307b5663a8646ff3909e9378936c",
+        "target": "f4bb18fa9985588d950bdbd0731149c6f38e7077d809b1cbac1e8c8e7b03bcef"
+      },
+      "S05-result-2@2": {
+        "name": "NonLocalLib.Application.S05.Reconstruction.dirichlet",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "On each positive offset, telescope at most the ceiling of 2/s translated increments to reach the zero extension. Integration gives a uniform Poincaré bound by the second moment. The fundamental theorem of calculus and the square-mean estimate compare reconstructed and ordinary bonds. Continuity extends the inequality from the core. Lax–Milgram supplies existence, uniqueness and the stated bound.",
+        "source": "a7ae00790d3d05ffca98e7180e0a6a64bad40811e6a7ce194b8309caa206b5be",
+        "proof": "01bde3ae68dd507b2ccd40d4076e454fce4f950268521b3d086b3025ef820e15",
+        "target": "ecadb1759426a2a2800c16a6d20f850b03a8d2e4bd18d86fbb4c681b564b99b7",
+        "models": [
+          "NonLocalLib.Application.S05.stability"
+        ]
+      }
+    }
+  },
+  "S06": {
+    "sourceUrl": "https://www.osti.gov/servlets/purl/1429643",
+    "sha256": "8f73138ceeedcf24320c77e5bc4d0b51ba4da93096090471e96b8858405ef85d",
+    "year": 2017,
+    "sourceVersion": "SAND2017-10571J, manuscript dated 27 September 2017",
+    "atlasSha256": null,
+    "steps": [
+      "S06-result-2@2"
+    ],
+    "full": {
+      "S06-result-2@2": {
+        "name": "NonLocalLib.Application.S06.Mixed.convergence",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Starting from the fine residual problem, a Céa estimate controls the error of the reconstructed reference vector. Testing the coarse problem against the difference of corrected fields bounds the remaining error by the fine approximation and the change of operator at the exact solution. Coercivity gives uniqueness and the two vanishing terms yield convergence.",
+        "source": "8f73138ceeedcf24320c77e5bc4d0b51ba4da93096090471e96b8858405ef85d",
+        "proof": "239677afb569b7c608719bb62039a0a2fb918124118c13222065c52ae8912a63",
+        "target": "5a1ba330a14e245de1c822c160a2c6c81b881358e8073faee4aab13044bedd2a",
+        "models": [
+          "NonLocalLib.Application.S06.mixedError"
+        ]
+      }
+    }
+  },
   "S08": {
     "year": 2021,
     "sourceVersion": "Published version (2021)",
@@ -2696,6 +3632,14 @@
       "S08-result-3@1"
     ],
     "full": {
+      "S08-result-1@1": {
+        "name": "NonLocalLib.Application.S08.Collar.neumann",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "Equations (2.2)–(2.4), pp. S814–S815. Insert the two normal extensions at signed distances −b and n−b and the contour approximation L−κg. Integration gives the corrected interior row and load, for arbitrary normal flux g. For measurable evaluation regions, integrable rows and a contour staying inside, the correction is independent of every exterior field value. This proves the model identity and its sampling property. It supplies no convergence or truncation rate for inhomogeneous flux.",
+        "source": "00331a73661575af6c896c83d5c2c501180ad0cf6c18a4eefe76479cfa8d4314",
+        "proof": "de1500723ef2c34325d26e159f7fc70ab2818123bbad60443d8d258b3aa2d33e",
+        "target": "e524faa53fa4be95c8680de52ab3a6fcc16ed9295dca33b2fd1f6998a93bbb81"
+      },
       "S08-result-2@2": {
         "name": "NonLocalLib.Application.S08.Moments.mixed_local_limit",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -2724,6 +3668,26 @@
         "source": "69f44ef95227747dbcdaddef2164549ca4c994fcdef85c795fee093f854d5123",
         "proof": "dbc9211d6ed636cd1c73421d83dc1e76d49e8df4883fa0d750f3813e8032ea2a",
         "target": "b046b64144261f4a5e86ba709d6185850582a3a2bc03f0eee1a1c79a78d03193"
+      }
+    }
+  },
+  "S10": {
+    "sourceUrl": "https://arxiv.org/pdf/1907.12031v3",
+    "sha256": "b4fc85851d3cbf82eeb93549b9a5cc8fa8b916cd294d38fe27ae0294f564d604",
+    "year": 2020,
+    "sourceVersion": "arXiv:1907.12031v3, 25 August 2020",
+    "atlasSha256": null,
+    "steps": [
+      "S10-result-1@2"
+    ],
+    "full": {
+      "S10-result-1@2": {
+        "name": "NonLocalLib.Application.S10.Stability.cartesian",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The zero alias gives a lower bound for the reconstructed norm by the sine inequality on the base cube. A translated-increment argument gives Galerkin coercivity from the support width and second moment. The nonnegative multiplier and fourth-to-eighth-power comparison transfer the bound to collocation. The norm comparison is applied on both sides.",
+        "source": "b4fc85851d3cbf82eeb93549b9a5cc8fa8b916cd294d38fe27ae0294f564d604",
+        "proof": "7fa0a3e13291f2549cc4536203fef241fec205e6517722016b82bfc774cf5d6e",
+        "target": "1c3949570a565762f2fd204173e994b6e3f7e89b454741edf36e031352952719"
       }
     }
   },
@@ -3000,13 +3964,25 @@
     "sha256": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
     "atlasSha256": null,
     "steps": [
+      "T2-result-1@2",
       "T2-result-2@2",
       "T2-result-3@1",
       "T2-result-4@1",
-      "T2-result-5@1",
+      "T2-result-5@2",
       "T2-result-6@2"
     ],
     "full": {
+      "T2-result-1@2": {
+        "name": "NonLocalLib.Application.T2.Upwind.transport",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The gain is the integral of translation isometries. An integrating factor cancels growth from its total mass. Translation averages provide a dense class with a differentiable orbit. The first-moment identity controls the residual there, and contraction extends the uniform limit to all L¹ data.",
+        "source": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
+        "proof": "754abe33e692d69184b27cb78288a75032430cc80bc75587801946e812c74c77",
+        "target": "99ac22212d380cbfa3d7bdd3dec5fbc375131dc93de04b9c93e106569199dc3d",
+        "models": [
+          "NonLocalLib.Application.T2.Limits.transfer"
+        ]
+      },
       "T2-result-2@2": {
         "name": "NonLocalLib.Application.T2.Flow.strong_contraction",
         "revision": "35dfb79af8e143070ba99f72e81e34ed887207ac",
@@ -3022,6 +3998,14 @@
         "source": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
         "proof": "1618ee4c89f63c51bd3913f4e76c85d9a784ec34e853f09f4f3250175018665a",
         "target": "b8d239085c8dab5a5149499bae86d588b6cad277b79c3de643dc8f8ded9933ac"
+      },
+      "T2-result-5@2": {
+        "name": "NonLocalLib.Application.T2.Upwind.two_limits",
+        "revision": "fd1ed7c9c59cbd65673cf88728ce2fdcaea68b91",
+        "correspondence": "The mass of a bin divided by its grid offset gives the weight in (3.2). For the resulting Euler step, CFL implies L¹ contraction. The fixed-horizon rounding error is bounded by the spacing times the total rate and a translation derivative norm. For the joint limit the first moment alone controls the error. Commutation with shifts, telescoping over time cells and a dense class of differentiable translation orbits give both limits for all L¹ inputs.",
+        "source": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
+        "proof": "b5bf182fe32687fb8b032d6c7e47645a53ae9e8d398bd73f59c4df5869864852",
+        "target": "f8ab1249ed2d0d35b2201a5212e294a8aff47923d07ce58b894fe3d97c6790e7"
       },
       "T2-result-6@2": {
         "name": "NonLocalLib.Application.T2.Flow.strong_regularity",

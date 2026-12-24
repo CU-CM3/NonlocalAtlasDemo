@@ -52,6 +52,13 @@ for (const [paperId, entry] of Object.entries(editions)) {
     assert.match(match.revision, /^[a-f0-9]{40}$/)
     assert.match(match.proof, /^[0-9a-f]{64}$/)
     assert.match(match.name, /^NonLocalLib\.Application\.[A-Z][a-zA-Z0-9_.']+$/)
+    if (Object.hasOwn(match, 'models')) {
+      const models = match.models
+      assert(Array.isArray(models) && models.length && models.every(name =>
+        typeof name === 'string' && name.startsWith('NonLocalLib.Application.') && name !== match.name),
+        'A complete proof cannot also be a model ' + id)
+      assert.deepEqual(models, unique(models), 'Duplicate or unsorted related models ' + id)
+    }
     assert(typeof match.correspondence === 'string' && match.correspondence.trim(), 'Missing correspondence ' + id)
   }
   for (const [id, names] of Object.entries(entry.checkedSteps ?? {})) {
@@ -88,6 +95,7 @@ export function declarationScope(id, name) {
   const kind = registeredKind(id)
   const steps = reviewed.get(id)?.checkedSteps?.[id]
   if (steps) return steps.includes(name) ? 'step' : 'model'
+  if (kind === 'full' && completeReview(id).models?.includes(name)) return 'model'
   return kind === 'full' && completeReview(id).name !== name ? 'step' : kind
 }
 
@@ -104,6 +112,12 @@ export function proofIndex(id, names) {
   if (kind !== 'full') return { kind, names }
   const primary = completeReview(id).name
   assert(names.includes(primary), 'Missing complete proof ' + id)
+  const models = completeReview(id).models
+  if (models) {
+    assert(models.every(name => names.includes(name)), 'Missing related model ' + id)
+    const steps = names.filter(name => name !== primary && !models.includes(name))
+    return { kind, primary, names: [primary, ...steps, ...models], models }
+  }
   return { kind, primary, names: [primary, ...names.filter(name => name !== primary)] }
 }
 

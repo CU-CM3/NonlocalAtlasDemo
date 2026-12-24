@@ -45,7 +45,9 @@ export function leanMark( record, id ) {
     if (
         !record ||
         record.claimId !== id ||
-        !record.declarations?.length ||
+        !Array.isArray( record.declarations ) ||
+        !record.declarations.length ||
+        record.declarations.some( ( d ) => typeof d?.name !== 'string' || !d.name.trim() ) ||
         !/^[a-f0-9]{64}$/.test( record.receipt )
     )
         return null;

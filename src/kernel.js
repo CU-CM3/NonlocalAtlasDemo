@@ -52,6 +52,7 @@ export function declarationKind( proof, name ) {
     if ( !proof ) return null;
     if ( proof.steps && name ) return proof.steps.includes( name ) ? 'step' : 'model';
     if ( proof.kind !== 'full' ) return proof.kind;
+    if ( name && proof.models?.includes( name ) ) return 'model';
     return !name || name === proof.primary ? 'full' : 'step';
 }
 
@@ -84,6 +85,7 @@ export function proofRecord( kernel, id ) {
         receipt: kernel.digest,
         kind: proof?.kind || null,
         ...( proof?.primary ? { primary: proof.primary } : {} ),
+        ...( proof?.models ? { models: [ ...proof.models ] } : {} ),
         label: scope?.label || 'No Lean verification',
         scope: scope?.note || 'No checked Lean declaration is linked to this version.',
         href: kernelHref( id ),
@@ -238,6 +240,19 @@ export function validIndex( data ) {
                 !proof.steps.length ||
                 proof.steps.length >= proof.names.length ||
                 proof.steps.some( ( n, i ) => n !== proof.names[ i ] ) )
+        )
+            return false;
+        if (
+            Object.hasOwn( proof, 'models' ) &&
+            ( proof.kind !== 'full' ||
+                !Array.isArray( proof.models ) ||
+                !proof.models.length ||
+                proof.models.length >= proof.names.length ||
+                proof.models.some(
+                    ( n, i ) =>
+                        n !== proof.names[ proof.names.length - proof.models.length + i ] ||
+                        n === proof.primary,
+                ) )
         )
             return false;
         if ( proof.kind === 'full' ) {

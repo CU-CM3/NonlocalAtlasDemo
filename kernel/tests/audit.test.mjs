@@ -321,3 +321,21 @@ test('Kernel and application names resolve under one library without path aliase
   assert.deepEqual(audit.imports.NonLocalLib, ['NonLocalLib.Kernel'])
   assert.throws(() => verifyReport(edited(r => { r.imports.NonLocalLib.push('NonLocalLib.Application.N14') }), targets), /Reverse dependency/)
 })
+
+test('A separate related model keeps its scope even beside a complete revised proof', () => {
+  const id = 'S05-result-2@2'
+  const primary = 'NonLocalLib.Application.S05.Reconstruction.dirichlet'
+  const other = 'NonLocalLib.Application.S05.stability'
+  const names = audit.declarations.filter(d => d.claim === id).map(d => d.name)
+  assert(names.includes(primary) && names.includes(other))
+  const idx = proofIndex(id, names)
+  assert.equal(idx.primary, primary)
+  assert.equal(idx.kind, 'full')
+  assert.deepEqual(idx.models, [other])
+  assert.equal(idx.names[0], primary)
+  assert.equal(idx.names.at(-1), other)
+  assert.equal(declarationScope(id, primary), 'full')
+  assert.equal(declarationScope(id, other), 'model')
+  assert.throws(() => proofIndex(id, [primary]), /Missing related model/)
+  assert.throws(() => proofIndex(id, [other]), /Missing complete proof/)
+})

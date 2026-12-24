@@ -116,7 +116,9 @@ test( 'The release omits withheld versions, stale references, old links and down
     assert( !site.papers.find( ( p ) => p.id === 'E8' ).theoremIndex.includes( 'Theorem 8.2' ) );
     for ( const id of [ 'S08', 'S09', 'S10', 'S12', 'E8' ] )
         assert( site.papers.some( ( p ) => p.id === id ) );
-    for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
+    assert( !site.claims.some( ( c ) => c.id === 'P12-t3@1' ) );
+    assert( !Object.hasOwn( site.kernel.byClaim, 'P12-t3@1' ) );
+    for ( const id of [ 'E8-t8-1@1', 'P12-t3@2', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
         /\bN5\b|(?:Applications|Application)[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1|L1-result-1@1|C9-t1-10@1|C13-t2-2@1/;
@@ -231,7 +233,11 @@ test( 'Every review retains its original color across the paper and matrix, inde
 
 test( 'The existing Lean verdict is used only for a reviewed complete result', () => {
     const full = rows.find( ( row ) => row.claim.id === 'F7-result-3@1' );
-    const partial = rows.find( ( row ) => row.claim.id === 'F7-result-4@1' );
+    const next = rows.find( ( row ) => row.claim.id === 'F7-result-4@1' );
+    assert.equal( next.status, 'lean' );
+    assert.deepEqual( resultMarks( next ), [ 'full' ] );
+    assert.deepEqual( resultMarks( { ...full, evidence: next.evidence } ), [] );
+    const partial = rows.find( ( row ) => row.claim.id === 'H5-t3-2@1' );
     assert.equal( full.status, 'lean' );
     assert.deepEqual( resultMarks( full ), [ 'full' ] );
     assert.deepEqual( resultMarks( { ...full, evidence: [] } ), [] );

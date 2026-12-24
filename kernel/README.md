@@ -147,6 +147,17 @@ The proof fingerprint covers the checked type, toolchain, package lock and trans
 project sources. Changing a reviewed statement or any of these proof inputs requires a
 fresh review before the full status can be retained.
 
+A full record can retain a sorted `models` list of older, related declarations. The primary
+declaration alone establishes the displayed result. A name on the model list still describes
+a related model, even when the result now has a full proof. The remaining linked declarations
+are supporting steps. For a partially verified result with both models and steps, the
+`checkedSteps` list identifies just the checked steps. Review each declaration separately
+before changing its scope. The Atlas checks these lists against the compiled catalog.
+
+Numerical cards use the reproduction record for the exact experiment. A model or worked
+example in this package does not demonstrate that a simulation was reproduced. Its Lean
+source is still searchable from the library.
+
 When adding a module, run `node scripts/modules.mjs --write`. To add a new mapping, use a
 standalone `-- claim: ID@version` on the line before the theorem's doc comment. State the
 scope in that comment and include a following `#print axioms theoremName`. Run

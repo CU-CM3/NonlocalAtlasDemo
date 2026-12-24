@@ -410,10 +410,58 @@ test( 'Reviewed examples listed alongside a full proof stay models', () => {
     assert.equal( leanMark( record, 'sample@1' ), null );
     for ( const models of [ [], null, [ 'main' ], [ 'other' ], [ 'step' ], [ 'example', 'example' ] ] )
         assert.equal( leanMark( { ...record, models }, id ), null );
+    for ( const declarations of [
+        [ null ],
+        [ undefined ],
+        [ 'main' ],
+        [ { name: '   ' } ],
+        [ { name: 42 } ],
+        { length: 1 },
+        null,
+        [],
+    ] ) {
+        for ( const kind of [ 'full', 'model', 'step' ] ) {
+            assert.equal( leanMark( { ...record, kind, declarations }, id ), null );
+            assert.equal( leanMark( { claimId: id, receipt, kind, declarations }, id ), null );
+        }
+    }
     const unlisted = structuredClone( record );
     delete unlisted.models;
     assert.equal( leanMark( unlisted, id ), null );
     const wrong = structuredClone( record );
     wrong.declarations[ 2 ].kind = 'step';
     assert.equal( leanMark( wrong, id ), null );
+} );
+
+test( 'Completing a revised proof does not promote an earlier related model', () => {
+    const key = 'S05-result-2@2';
+    const proof = kernel.byClaim[ key ];
+    const main = 'NonLocalLib.Application.S05.Reconstruction.dirichlet';
+    const other = 'NonLocalLib.Application.S05.stability';
+    assert.equal( proof.kind, 'full' );
+    assert.equal( proof.primary, main );
+    assert.deepEqual( proof.models, [ other ] );
+    assert.equal( declarationKind( proof, main ), 'full' );
+    assert.equal( declarationKind( proof, other ), 'model' );
+    const claim = atlas.claims.find( ( item ) => item.id === key );
+    assert.match( scopeDescription( claim, proof, main ), /Atlas revision/ );
+    assert.match( scopeDescription( claim, proof, other ), /related model/i );
+    const record = proofRecord( kernel, key );
+    assert.deepEqual( record.models, [ other ] );
+    assert.equal( leanMark( record, key ), 'full' );
+    assert.match( scopeDescription( claim, proof, other ), /Atlas revision/ );
+    assert.equal( record.declarations.find( ( d ) => d.name === other ).kind, 'model' );
+    for ( const change of [
+        ( row ) => ( row.models = [] ),
+        ( row ) => ( row.models = [ main ] ),
+        ( row ) => ( row.models = [ other, other ] ),
+        ( row ) => ( row.models = [ 'NonLocalLib.Application.Unknown' ] ),
+    ] ) {
+        const k = structuredClone( kernel );
+        change( k.byClaim[ key ] );
+        assert( !validIndex( { ...atlas, kernel: k } ) );
+    }
+    const altered = read( 'kernel.json' );
+    altered.declarations.find( ( d ) => d.name === other ).scope = 'step';
+    assert.throws( () => indexCatalog( kernel, altered ), /scope mismatch/ );
 } );
