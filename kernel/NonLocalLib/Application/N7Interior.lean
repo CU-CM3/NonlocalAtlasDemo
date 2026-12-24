@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.N7Interior
 open MeasureTheory Set ContinuousLinearMap
 open scoped Convolution
 
--- claim: N7-result-2@1
+-- claim: N7-result-2@2
 /-- Theorem 2.2, (2.4)–(2.7), pp. 4–5, with a stronger kernel
 hypothesis. Derive the convolution identity from the pointwise
 normalized integral equation, then differentiate the kernel, without

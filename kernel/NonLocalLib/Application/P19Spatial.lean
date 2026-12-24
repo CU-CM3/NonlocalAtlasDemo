@@ -54,7 +54,7 @@ theorem averaging_compact {u : ℕ → Field D}
   exact (dist_triangle _ (A k (u n)) _).trans_lt
     ((add_lt_add hnear hdist).trans_eq (add_halves _))
 
--- claim: P19-t6-2@1
+-- claim: P19-t6-2@2
 /-- Theorem 6.2, (6.12)–(6.13), using the squared translation bound
 (6.28) after restriction to the chosen horizon subsequence. Jensen's
 inequality controls approximation by averaging in vector L². Finite

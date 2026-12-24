@@ -18,7 +18,7 @@ open scoped NNReal
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
--- claim: E5-t2-5@1
+-- claim: E5-t2-5@2
 /-- The inequality at every pair of times for trajectories identified
 with the continuous extensions of a bounded-data contraction semigroup.
 The PDE identification and bounded-data estimate are inputs. -/

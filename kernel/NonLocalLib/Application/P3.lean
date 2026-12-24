@@ -26,7 +26,7 @@ abbrev Field (d : ℕ) := Lp (V d) 2 (volume : Measure (V d))
 
 variable {d : ℕ} {x y : Field d} {b z w g : ℝ → Field d} {T : ℝ}
 
--- claim: P3-t2-24@1
+-- claim: P3-t2-24@2
 /-- Theorem 2.24, p. 232. For a bounded generator and bounded commuting
 map P, construct the unique integrated evolution and prove that applying
 P gives the unique evolution for the transformed displacement, velocity

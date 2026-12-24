@@ -41,7 +41,7 @@ theorem identified_limit (U : GridFamily X K T) (P : X → (Window T → Local K
   obtain ⟨V,h,s,_⟩ := NonLocalLib.Kernel.DenseEvolution.extend hd hu bv
   exact ⟨V,fun x => ⟨hp x _ (h x),h x⟩,s⟩
 
--- claim: T2-result-5@1
+-- claim: T2-result-5@2
 /-- Theorem 4.3, density argument in the local L¹ norm uniformly
 in time. Starting with the two BV convergence statements and
 contractions, pass to every datum in the prescribed L¹ class.
@@ -74,7 +74,7 @@ theorem horizon_limit {D : Set X} (hd : Dense D)
   rw [dist_comm (V y t)] at h₂
   linarith only [h₁,h₂,hu n x y t,hv x y t,close,hn t]
 
--- claim: T2-result-1@1
+-- claim: T2-result-1@2
 /-- A stability model for the abstract. If each positive-horizon
 solution is obtained as a uniform limit of contractive grids,
 its contraction passes to the limit. Vanishing-horizon convergence

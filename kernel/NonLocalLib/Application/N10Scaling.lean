@@ -48,7 +48,7 @@ theorem spread {A D : E →ₗ[ℝ] E} {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
 
 #print axioms spread
 
--- claim: N10-result-6@1
+-- claim: N10-result-6@2
 /-- Given the two form estimates in §12.2, p. 73, bound every eigenvalue
 ratio before and after scaling, in particular the extreme ratio. Write
 q = N_h^(2s/d), m = d−2s. The diagonal estimate uses D as the metric.

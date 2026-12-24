@@ -77,7 +77,7 @@ theorem compatibility [MeasurableSpace X] (μ : Measure X) (Ω : Set X) (f g : X
 
 #print axioms compatibility
 
--- claim: F10-t3-11@1
+-- claim: F10-t3-11@2
 /-- Theorem 3.11, pp. 395–397. In the mean-zero pivot space construct
 a compact self-adjoint solution operator, prove completeness and mutual
 orthogonality of its eigenspaces, and lift every eigenvector to the weak

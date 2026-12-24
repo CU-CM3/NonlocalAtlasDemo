@@ -82,7 +82,7 @@ theorem recovery (H : Submodule ℝ E) (direct : IsCompl H W) :
   refine ⟨iff, u, (iff u).mpr ?_, fun v h => (unique v _ ((iff v).mp h)).1⟩
   rw [reconstruct, ← sub, total]
 
--- claim: S06-result-2@1
+-- claim: S06-result-2@2
 /-- Conditional mixed-model estimate for the abstract. A fine correction
 annihilates the fine residual. Bounding the remaining coarse residual by
 ε times the coarse test norm and assuming a bounded splitting P gives an

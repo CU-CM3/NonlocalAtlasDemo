@@ -41,7 +41,7 @@ lemma rescale {a h : ℝ} (hh : 0 < h) (q : ℝ → ℝ) :
   unfold truncated f
   field_simp
 
--- claim: N10-result-3@1
+-- claim: N10-result-3@2
 /-- Figure 5.2 and (5.13)–(5.14), pp. 40–41. For a fixed 0 < s < 1,
 the same paired integral tends to the whole half-line integral at
 infinity with the fractional normalization, and to q(0) at zero after

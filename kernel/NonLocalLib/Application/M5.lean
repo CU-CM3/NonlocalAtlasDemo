@@ -37,7 +37,7 @@ theorem nonlocalStable [Fintype ι] (w : ι → ι → ℝ) (hτ : 0 ≤ τ)
     (by intro i; simp [spatial, FiniteDiffusion.diffusion]) u init steps
 #print axioms nonlocalStable
 
--- claim: M5-t2-5@1
+-- claim: M5-t2-5@2
 /-- Nonlocal error propagation. A local residual of order τ + dx² + dy²
 gives a uniform global rate on a bounded time interval. Taylor remainder
 bounds for the sampled PDE solution and the coefficient bound D are inputs,
@@ -100,7 +100,7 @@ theorem localStable (g : Neighbours ι) {rx ry : ℝ} (hx : 0 ≤ rx) (hy : 0 �
     (by intro i; simp [stencil]) u init steps
 #print axioms localStable
 
--- claim: M5-t3-2@1
+-- claim: M5-t3-2@2
 /-- The local error recursion under the CFL bound of Theorem 3.1. This
 explicit restriction, the consistency rate including boundary points, and
 the bound D are assumptions here. No regularity implication is inferred. -/

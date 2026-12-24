@@ -71,7 +71,7 @@ theorem stored (q : Thresholds) (x : ℝ) :
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
     exact (signForce q r).2 hr.2
 
--- claim: P7-result-4@1
+-- claim: P7-result-4@2
 /-- Theorem 4. For continuous bond stretches the running maximum
 makes the specified damage factor nonincreasing. Using the primitive
 of the printed force, derive energy decay for an absolutely continuous

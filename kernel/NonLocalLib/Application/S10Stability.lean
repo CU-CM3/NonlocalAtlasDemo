@@ -63,7 +63,7 @@ theorem compare (ξ : Frequency d) (hw : ∀ j, 0 ≤ w ξ j)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- claim: S10-result-1@1
+-- claim: S10-result-1@2
 /-- In the Cartesian alias model, a coercive Galerkin form
 with the eighth power response gives the same lower bound on
 the norm of the fourth power collocation operator. Inputs are

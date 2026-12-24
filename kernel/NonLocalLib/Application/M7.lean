@@ -38,7 +38,7 @@ theorem discreteSign {g u : X → ℝ} (hg : Measurable g) (hi : Integrable g μ
 
 #print axioms discreteSign
 
--- claim: M7-result-1@1
+-- claim: M7-result-1@2
 /-- Theorem 4.3, (4.10). With a null zero set on almost every time slice,
 the weak box inequality forces pure phases for product-almost-every point.
 Joint measurability, the slice inequalities and their L¹ bounds are inputs.
@@ -109,7 +109,7 @@ theorem uniqueStep [NormedSpace ℝ E] (K : Set E) (A : E →ₗ[ℝ] E →ₗ[�
 
 #print axioms uniqueStep
 
--- claim: M7-result-6@1
+-- claim: M7-result-6@2
 /-- Equation (4.5). Under a *uniform* positive gap and absolute continuity
 of the squared dual distance, integrate the almost everywhere mixed estimate.
 The constant C includes the exterior extension bound. The derivation of the

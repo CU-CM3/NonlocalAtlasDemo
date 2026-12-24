@@ -20,7 +20,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {u v : ℝ → X → ℝ} {g : ℝ → H} {T m : ℝ}
 
--- claim: E6-t6-1@1
+-- claim: E6-t6-1@2
 /-- Uniqueness from the Oleinik test. Integrate the fractional flux
 over the ordered triangle, prove coincidence in space-time and lift it
 to each time slice. All positive powers work once the displayed test,

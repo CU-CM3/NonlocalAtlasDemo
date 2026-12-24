@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.I7Regularity
 
 open MeasureTheory NonLocalLib.Kernel.Optimality
 
--- claim: I7-result-3@1
+-- claim: I7-result-3@2
 /-- Theorem 3, pp. 7–8. Starting from an L² control, prove the
 regularity exponent preceding (21) for all 0 < s < 1 by finitely
 many state and adjoint steps. Fractional clipping uses an actual

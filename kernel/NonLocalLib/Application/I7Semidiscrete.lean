@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
--- claim: I7-result-1@1
+-- claim: I7-result-1@2
 /-- The variational branch, Theorem 9, (38)–(40). Test the two
 optimality inequalities against each other's controls, separate the
 fixed-input error, and retain the nonnegative state response. A

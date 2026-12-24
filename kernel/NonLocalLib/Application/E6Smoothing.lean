@@ -15,7 +15,7 @@ public section
 namespace NonLocalLib.Application.E6Smoothing
 open NonLocalLib.Kernel.MomentGrowth Filter Topology
 
--- claim: E6-t8-2@1
+-- claim: E6-t8-2@2
 /-- Write T = log t and L n for the log of the L^pₙ norm at step n.
 Allow an exponential loss in n in the one-step Moser inequality.
 The limit gives the initial exponent (σ p)/(σ p + N(m−1)) and time

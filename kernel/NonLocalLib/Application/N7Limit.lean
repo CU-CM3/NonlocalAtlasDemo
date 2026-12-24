@@ -15,7 +15,7 @@ namespace NonLocalLib.Application.N7Limit
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
--- claim: N7-result-1@1
+-- claim: N7-result-1@2
 /-- As the horizon and mesh shrink along any common sequence, suppose
 the continuum solutions tend to the local solution, which itself can be
 approximated from the trial spaces. For uniformly stable forms, testing

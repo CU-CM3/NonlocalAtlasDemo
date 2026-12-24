@@ -117,7 +117,7 @@ theorem positiveCutoff (s δ : ℝ) (hε : 0 < ε) :
     continuousOn_id.rpow_const fun h hh => Or.inl (hε.trans_le hh.1).ne'
   exact (hc.integrableOn_compact isCompact_Icc).mono_set Ioo_subset_Icc_self
 
--- claim: N10-result-2@1
+-- claim: N10-result-2@2
 /-- A single one-dimensional unit jump has finite face energy for every
 measurable integrable kernel on (0,δ). For the fractional kernel h^(-1-2s)
 we prove the sharp threshold s < 1/2, including divergence at the endpoint,

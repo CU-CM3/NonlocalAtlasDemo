@@ -44,7 +44,7 @@ private theorem outer (hs : s ∈ Ioo (0 : ℝ) 1) (hm : 0 < m) (hh : 0 < h) (f 
   rw [eq, show 2 - 2 * s = -(2 * s - 2) by ring, div_neg]
   ring
 
--- claim: N19-t5-1@1
+-- claim: N19-t5-1@2
 /-- Theorem 5.1, p. 34, vertical part of (5.2). On every patch above
 height h, use the explicit mode estimate for the second derivative.
 Summing the weighted integrals from h to infinity, including the mesh

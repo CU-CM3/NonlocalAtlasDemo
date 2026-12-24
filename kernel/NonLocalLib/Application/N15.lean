@@ -32,7 +32,7 @@ theorem loadIdentity {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X →
 
 #print axioms loadIdentity
 
--- claim: N15-result-4@1
+-- claim: N15-result-4@2
 /-- Theorem 4.6, pp. 15–16. Combine best approximation with the explicit
 choice ε = 1 / |log h|. The logarithmic power is one up to and including
 s = 1/2, and one half above the threshold. Input C contains the data norm
@@ -60,7 +60,7 @@ theorem quasiUniform (g : Galerkin W u v) {h s C σ : ℝ} (hh : 0 < h)
 
 #print axioms quasiUniform
 
--- claim: N15-result-1@1
+-- claim: N15-result-1@2
 /-- Theorem 4.9, p. 18. Derive the node-count rate on a graded mesh
 using two-sided comparability a N^(-1/n) ≤ h ≤ b N^(-1/n), including the
 constant from the lower bound inside the logarithm. Assumes the graded

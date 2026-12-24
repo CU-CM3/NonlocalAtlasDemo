@@ -19,7 +19,7 @@ public section
 namespace NonLocalLib.Application.G7Consistency
 open Filter Topology Real Set
 
--- claim: G7-t5@1
+-- claim: G7-t5@2
 /-- Convert bounds on the normalized errors in all first and
 second moments into a single error bound on the expansion in (36).
 The remainder R absorbs the third order Taylor error, with h ≤ δ.

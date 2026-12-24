@@ -221,6 +221,7 @@ public import NonLocalLib.Kernel.SpectralSeries
 public import NonLocalLib.Kernel.Stability
 public import NonLocalLib.Kernel.StoppedIntegral
 public import NonLocalLib.Kernel.StrongGap
+public import NonLocalLib.Kernel.SupportedShift
 public import NonLocalLib.Kernel.Symbol
 public import NonLocalLib.Kernel.SymmetricMoments
 public import NonLocalLib.Kernel.Synthesis

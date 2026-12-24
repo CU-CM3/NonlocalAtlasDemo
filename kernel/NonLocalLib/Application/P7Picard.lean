@@ -73,7 +73,7 @@ theorem powerEstimate (h : IntegralMap W L F P) (U V : Paths T E) (n : ℕ)
       have hf : 0 < (n.factorial : ℝ) := by positivity
       field_simp
 
--- claim: P7-result-1@1
+-- claim: P7-result-1@2
 /-- Equation (12) and Theorem 2. On any bounded time interval, from
 a causal Lipschitz force and a continuous-path integral map, obtain a
 unique solution using an iterate that contracts by (LT)^n/n!. The

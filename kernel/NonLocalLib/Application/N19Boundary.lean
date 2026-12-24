@@ -19,7 +19,7 @@ namespace NonLocalLib.Application.N19Boundary
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
--- claim: N19-t4-8@1
+-- claim: N19-t4-8@2
 /-- Theorem 4.8, (4.50)–(4.51), pp. 31–32. The first and third
 vertical basis derivatives cancel on a rectangle. For a layer of
 height b, the exact product of the two weight integrals absorbs
@@ -51,7 +51,7 @@ theorem vertical {α a b M R : ℝ} (hl : -1 < α) (hr : α < 1)
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
--- claim: N19-t4-9@1
+-- claim: N19-t4-9@2
 /-- Theorem 4.9, p. 33, (4.53). Derive the boundary Taylor coefficient
 from the zero trace on almost every horizontal slice. Here X, Y are
 patch coordinates, W the horizontal sections and dy the vertical

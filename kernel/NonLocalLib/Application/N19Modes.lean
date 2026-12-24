@@ -38,7 +38,7 @@ theorem conormalLimit (hs : s ∈ Ioo (0 : ℝ) 1) (he : ∀ n, 0 < e n)
 
 #print axioms conormalLimit
 
--- claim: N19-t2-7@1
+-- claim: N19-t2-7@2
 /-- Theorem 2.7, identity (2.37), pp. 11–13. Integrate the mode energy
 by the improper fundamental theorem and sum the horizontal and mixed
 energies to obtain the exact factor d_s. The expression is in spectral

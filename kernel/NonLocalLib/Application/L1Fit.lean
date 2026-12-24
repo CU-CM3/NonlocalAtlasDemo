@@ -46,7 +46,7 @@ theorem expansion (n : ℕ) (C D : ℕ → ℝ) (t r : ℝ) :
   rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
--- claim: L1-result-2@1
+-- claim: L1-result-2@2
 /-- Constrained least squares (3.12)–(3.14). Given linear sampling F
 and the two linear maps in N, any negative residual correlation allows
 a strictly feasible signed correction with smaller loss. The base

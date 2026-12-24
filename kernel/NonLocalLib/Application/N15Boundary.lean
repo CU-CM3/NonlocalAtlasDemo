@@ -77,7 +77,7 @@ theorem bound (he : 0 < ε) (hC : 0 ≤ C) (hD : 0 ≤ D)
     _ ≤ C * (2/ε * (D/ε)) := by gcongr; exact h.cost
     _ = _ := by ring
 
--- claim: N15-result-2@1
+-- claim: N15-result-2@2
 /-- Proposition 3.6, p. 9. Insert θ = s + 1/2 − ε and
 β = 1/2 − s into the near and far radial bounds. Given those
 bounds and the boundary-distance estimate, the square-root
@@ -95,7 +95,7 @@ theorem low_order (_hs : 0 < s) (_hs' : s < 1/2) (he : 0 < ε) (he' : ε ≤ 1/4
   exact m.trans (mul_le_mul_of_nonneg_left
     (common_power hx he (by linarith) (by linarith) (by ring) (by ring)) hC)
 
--- claim: N15-result-3@1
+-- claim: N15-result-3@2
 /-- Propositions 3.12 and 3.16. For α = 1/2 − ε, β = 1 − s
 and ℓ = 1 + s − 2ε the near radial exponent is 4ε−1.
 The far bound can include the zero-extension pairs. Both rows

@@ -19,7 +19,7 @@ open MeasureTheory NonLocalLib.Kernel ImplicitFlow OrderGap
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {u v f g : X → ℝ} {U G : Y → ℝ} {m : ℝ}
 
--- claim: E5-t3-1@1
+-- claim: E5-t3-1@2
 /-- Inequality (3.10) and its order consequence. From the elliptic
 weak inequalities for a concrete family of smooth sign tests, prove
 the positive-part estimate and a.e. comparison for arbitrary m > 0.

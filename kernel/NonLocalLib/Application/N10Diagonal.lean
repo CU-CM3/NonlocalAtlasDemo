@@ -44,7 +44,7 @@ theorem solveShift {n : ℕ} (b : OrthonormalBasis (Fin n) ℝ E)
 
 #print axioms solveShift
 
--- claim: N10-result-5@1
+-- claim: N10-result-5@2
 /-- Survey preprint §9.1, (9.9)–(9.10). With the mass inner product on
 the finite-dimensional trial space and the symmetric nonnegative stiffness
 operator in that metric, construct a single basis diagonalizing both forms.

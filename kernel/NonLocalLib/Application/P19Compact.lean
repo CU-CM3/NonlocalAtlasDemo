@@ -16,7 +16,7 @@ namespace NonLocalLib.Application.P19
 variable {d : ℕ} {D : Set (Space d)} {ρ T L : ℝ} {b : ℝ → Field D}
     {η : Set ℝ} {P : η → Field D → ℝ} {u v a g : η → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P19-t5-1@1
+-- claim: P19-t5-1@2
 /-- Theorem 5.1, PDF p. 16, and (6.29)–(6.30), p. 24.
 The mechanical estimate and pointwise spatial compactness yield
 a common subsequence converging in the uniform L² topology. Closed

@@ -19,7 +19,7 @@ namespace NonLocalLib.Application.I1Minimum
 
 open NonLocalLib.Kernel.Variational
 
--- claim: I1-result-1@1
+-- claim: I1-result-1@2
 /-- Take the coefficient space to be a nonempty compact metric class.
 Under uniform coercivity and Lipschitz dependence of the diffusion
 forms on the coefficients, the observed state has a best fit to any

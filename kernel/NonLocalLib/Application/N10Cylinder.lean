@@ -62,7 +62,7 @@ theorem moment (hk : 0 < k) (_he : Integrable e μ)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- claim: N10-result-4@1
+-- claim: N10-result-4@2
 /-- Survey preprint §7.1, p. 44. From the exponential test identity
 for the weak equation and a cutoff competitor v, derive the quarter
 exponent for the Galerkin error with k = √λ₀. The hypotheses retain

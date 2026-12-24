@@ -28,7 +28,7 @@ theorem cost_le (R : V →L[ℝ] W) {v : V} {u : W} (h : R v = u) :
   apply csInf_le _ (show ‖v‖ ∈ {c : ℝ | ∃ v, R v = u ∧ c = ‖v‖} from ⟨v,h,rfl⟩)
   exact ⟨0, by rintro _ ⟨w,_,rfl⟩; exact norm_nonneg _⟩
 
--- claim: E8-t7-1@1
+-- claim: E8-t7-1@2
 /-- The fixed-exponent implication (97) to (98). A contractive
 restriction and lifts bounded by C yield both sides of the infimum
 norm comparison. This does not construct the lifts or assert any
@@ -74,7 +74,7 @@ theorem dual_identification (R : V →L[ℝ] W) (S : W →L[ℝ] V)
 
 #print axioms dual_identification
 
--- claim: E8-t7-5@1
+-- claim: E8-t7-5@2
 /-- Equivalence of the primal and dual bounds (123)–(124) with the
 same constant in the normed-space setting. Apply to the embedding
 of the energy space in L^q after proving that embedding and identifying

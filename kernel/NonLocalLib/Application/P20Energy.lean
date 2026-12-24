@@ -12,7 +12,7 @@ namespace NonLocalLib.Application.P20Energy
 open NonLocalLib.Application.P20 Set
 open scoped RealInnerProductSpace
 
--- claim: P20-t2@1
+-- claim: P20-t2@2
 /-- The convex-concave case in (33), (166)–(169). From the sampled
 force error control and differential energy identity derive an L²
 energy bound with the actual terminal integration time. The force
@@ -40,7 +40,7 @@ theorem production {E b u v A B : ℝ} (hA : 0 ≤ A)
   linarith only [mul_le_mul_of_nonneg_left hq (show 0 ≤ A+1 by positivity),
     mul_nonneg hA hp, sq_nonneg (b-v/2), sq_nonneg (B-v/2), hv]
 
--- claim: P20-t2@1
+-- claim: P20-t2@2
 /-- The quadratic case of Theorem 2. Assuming the scalar production
 estimate (170) with reconstructed L² norms and (171), derive (172)
 and integrate to (173), which uses t as the upper limit. The separate

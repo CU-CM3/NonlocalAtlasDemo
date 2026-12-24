@@ -135,7 +135,7 @@ theorem flatBound {δ : ℝ} (hd : 0 < δ) (hu : δ ≤ 1)
       (sub_nonneg.mpr ((div_le_iff₀ pi_pos).mpr (by linarith [Real.pi_gt_three]))) hu).trans
         (integralHigh h)
 
--- claim: P6-result-1@1
+-- claim: P6-result-1@2
 /-- A kernel with a coercive Fourier energy. For the flat normalized
 profile on the horizon, prove a uniform spectral gap and sum over all
 positive modes with nonnegative modal masses. Opposite modes can be

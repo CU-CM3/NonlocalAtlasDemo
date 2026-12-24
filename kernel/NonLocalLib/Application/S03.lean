@@ -136,7 +136,7 @@ theorem hardy (u : ℝ → ℝ) (hu : Continuous u) (hd : DifferentiableAt ℝ u
   have pos : x ≠ 0 := hx.1.ne'
   field_simp
 
--- claim: S03-result-1@1
+-- claim: S03-result-1@2
 /-- One-dimensional trace model for the abstract, using the Hardy
 estimate of Proposition 3.1 in the separate 2017 author manuscript.
 For a continuous function differentiable at zero, bound its endpoint

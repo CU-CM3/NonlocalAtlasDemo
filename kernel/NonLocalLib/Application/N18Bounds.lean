@@ -19,7 +19,7 @@ namespace NonLocalLib.Application.N18Bounds
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- claim: N18-t3-5@1
+-- claim: N18-t3-5@2
 /-- Theorem 3.5, pp. 16–17. Each quadrature has a reduced scalar value
 q on an eigenvalue μ. A common bound B for its scalar errors yields
 the same operator norm bound without a dimension factor. The three
@@ -63,7 +63,7 @@ theorem transfer (v : OrthonormalBasis ι ℝ E) (Tβ Q : E →L[ℝ] E)
 def integralFactor (h α β r : ℝ) :=
   ∫ t in h ^ (α / β)..(1 : ℝ), t ^ (-1 + 2 * r)
 
--- claim: N18-t4-3@1
+-- claim: N18-t4-3@2
 /-- Theorem 4.3, (51)–(56), pp. 21–22. Starting at t₀ = h^(α/β),
 the integral in the middle region gives exactly the borderline log.
 Above the threshold it has a bound independent of h, for each positive

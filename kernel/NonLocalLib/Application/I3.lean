@@ -63,7 +63,7 @@ theorem runge [CompleteSpace H] (W F : Submodule ℝ E) [CompleteSpace W]
 
 #print axioms runge
 
--- claim: I3-t1-1@1
+-- claim: I3-t1-1@2
 /-- Theorem 1.1, proof on p. 466. From equality of the two exterior
 pairings and the variational equations, derive the vanishing potential
 pairing. Extend it using density on both sides. The two Runge hypotheses,

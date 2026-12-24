@@ -28,7 +28,7 @@ theorem segmentDiff {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1)
   apply (abs_add_le _ _).trans
   rw [abs_mul, abs_mul, abs_of_nonneg hr.1, abs_of_nonneg (sub_nonneg.mpr hr.2)]
 
--- claim: P12-t1@1
+-- claim: P12-t1@2
 /-- Equations (79)–(83). For two sites and two displacements, bound
 the weighted force increment by the increment of the strain difference,
 the cutoff variation, and the coefficient variation. Uniform bounds

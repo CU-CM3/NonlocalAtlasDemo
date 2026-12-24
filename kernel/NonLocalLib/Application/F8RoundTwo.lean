@@ -92,7 +92,7 @@ theorem scaleGrowth (hε : ε ∈ Ioo (0:ℝ) 1) (n : ℕ) (s : ℝ) :
     ring
   · rw [h,Real.rpow_one]
 
--- claim: F8-t1-6@1
+-- claim: F8-t1-6@2
 /-- Theorem 1.6, pp. 3-4. Scale the actual interior and exterior pair
 integrals and the well potential. The three large-ball bounds transfer
 to one constant on the unit ball, including the logarithmic normalization.

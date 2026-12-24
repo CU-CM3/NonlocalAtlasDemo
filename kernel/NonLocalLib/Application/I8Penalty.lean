@@ -27,7 +27,7 @@ theorem cancel {x y : ℝ} (hx : 0 ≤ x) (h : x^2 ≤ x*y) (hy : 0 ≤ y) : x �
   · rwa [← hx]
   · exact le_of_mul_le_mul_left (by simpa only [sq] using h) hx
 
--- claim: I8-result-1@1
+-- claim: I8-result-1@2
 /-- Robin-to-Dirichlet approximation in Theorem 6.3(a), (6.17)–(6.23).
 Use the tested exterior penalty bound, the residual flux identity and a
 stable dual test with zero exterior trace to obtain the 1/n rate inside

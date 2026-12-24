@@ -18,7 +18,7 @@ namespace NonLocalLib.Application.N20
 variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
 
--- claim: N20-t3-1@1
+-- claim: N20-t3-1@2
 /-- Theorem 3.1, p. 10. Combine a tensor-product cell count N = M G,
 best approximation and logarithmic balancing. The interpolant estimate
 before the choice of height, based on the weighted regularity and local
@@ -164,7 +164,7 @@ theorem scaledDifference (R : E →ₗ[ℝ] H) {u v w : E} {h A : ℝ} (hh : 0 <
   rw [div_le_iff₀ hh, show w - v = u - v - (u - w) from (sub_sub_sub_cancel_left _ _ _).symm, map_sub]
   exact ((norm_sub_le _ _).trans (add_le_add left right)).trans_eq (by ring)
 
--- claim: N20-t5-3@1
+-- claim: N20-t5-3@2
 /-- Theorem 5.3, (5.3)–(5.4), pp. 14–15. Telescope the levels of the
 symmetric point smoother. Bound the scaled level difference by two pivot
 space approximation estimates. The local overlap, nodal stability and
@@ -191,7 +191,7 @@ theorem pointSmoother (R : E →ₗ[ℝ] H) {h : ℕ → ℝ} {A C S : ℝ}
 
 #print axioms pointSmoother
 
--- claim: N20-t6-3@1
+-- claim: N20-t6-3@2
 /-- Theorem 6.3, (6.4)–(6.10), pp. 17–18. Use the horizontal inverse
 scale for the pivot norm and control the vertical derivative separately
 by stability in the energy space. The anisotropic approximation and local

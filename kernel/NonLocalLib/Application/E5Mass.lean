@@ -24,7 +24,7 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {u f : X → ℝ} {W : Y → ℝ}
     {φ : ℕ → X → ℝ} {A : ℕ → Set Y} {R : ℕ → ℝ} {C K V N m : ℝ}
 
--- claim: E5-t5-1@1
+-- claim: E5-t5-1@2
 /-- The sublinear branch with m > (N−1)/N. Integrating the power estimate
 on the shell directly gives the negative exponent N(1−m)−1. We use the
 integrated weak cutoff estimate and the extension power bound as hypotheses.
@@ -51,7 +51,7 @@ theorem shellMass (hφ : Exhausts μ φ) (hu : Integrable u μ) (hf : Integrable
   ring
 #print axioms shellMass
 
--- claim: E5-t5-1@1
+-- claim: E5-t5-1@2
 /-- The branch where the L¹ mass of the extension integrated up to height
 2R is bounded by K R. In particular this finishes the m > 1 argument after
 the boundedness and extension estimates on p. 16. -/

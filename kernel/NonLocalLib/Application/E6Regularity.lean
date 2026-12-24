@@ -14,7 +14,7 @@ public section
 namespace NonLocalLib.Application.E6Regularity
 open MeasureTheory Set Real Filter Topology
 
--- claim: E6-t9-1@1
+-- claim: E6-t9-1@2
 /-- For the nonzero branch, a local lower bound for u^m from the
 reflected extension gives a uniform positive lower bound for u on a
 compact set, even without knowing continuity of u. Each patch supplies

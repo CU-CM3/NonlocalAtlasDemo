@@ -21,7 +21,7 @@ open NonLocalLib.Kernel.Lifting
 variable {E Y F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] [AddCommGroup Y] [NormedAddCommGroup F]
 
--- claim: B7-t3-5@1
+-- claim: B7-t3-5@2
 /-- Theorem 3.5, pp. 13–15. Deduce coercivity from a Poincaré bound and
 nonnegative cancellation, lift the exterior data and prove a squared energy
 estimate. The concrete kernel estimates on the symmetric and antisymmetric

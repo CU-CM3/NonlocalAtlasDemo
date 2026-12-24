@@ -42,7 +42,7 @@ theorem patch (ν : Measure ℝ) (x a b : ℝ) :
   rw [integral_const_mul]
   ring
 
--- claim: S05-result-1@1
+-- claim: S05-result-1@2
 /-- Model of patch consistency, guided by Lemma 2.2 and Corollary 2.1 of
 the separate 2017 preprint. Using a positive tail measure, its second
 moment and the flux formula in mixed, prove exact affine cancellation,
@@ -127,7 +127,7 @@ theorem segment (g : ℝ → ℝ) (hg : Continuous g) (d : ℝ)
     intervalIntegral.integral_const_mul, mean, unit] at pos
   linarith only [pos]
 
--- claim: S05-result-2@1
+-- claim: S05-result-2@2
 /-- Model for the stability argument of the abstract and the separate
 preprint, §3. A bond increment is the mean of the derivative along its
 segment. The reconstructed energy dominates the original energy and

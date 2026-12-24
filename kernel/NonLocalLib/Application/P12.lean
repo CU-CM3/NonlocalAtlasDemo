@@ -24,7 +24,7 @@ namespace NonLocalLib.Application.P12
 abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
 abbrev Field {d : ℕ} (D : Set (Space d)) := Lp (Space d) 2 (volume.restrict D)
 
--- claim: P12-t3@1
+-- claim: P12-t3@2
 /-- Theorem 3, p. 913. For the velocity-first scheme (14)–(15), prove a
 bound uniform in the time index with the factor in (17) and a separate
 projection term. Uses the sampled force estimate (41), a combined local

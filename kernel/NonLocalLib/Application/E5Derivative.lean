@@ -20,7 +20,7 @@ open NonLocalLib.Kernel.TimeScaling MeasureTheory Real Filter Topology
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 variable {S : ℝ → Lp ℝ 1 μ → Lp ℝ 1 μ} {f : Lp ℝ 1 μ} {u : ℝ → X → ℝ} {m t : ℝ}
 
--- claim: E5-t5-4@1
+-- claim: E5-t5-4@2
 /-- The full constant in (5.7) for m ≠ 1, from a homogeneous contractive
 flow and a representative differentiable almost everywhere in space
 at the specified time. The existence of that derivative and the

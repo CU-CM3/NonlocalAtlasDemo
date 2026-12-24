@@ -40,7 +40,7 @@ theorem exponent {N σ m : ℝ} (hσ : 0 < σ) (hN : σ < N)
   · field_simp
     ring
 
--- claim: E6-t9-4@1
+-- claim: E6-t9-4@2
 /-- Derive finite extinction at every positive time above the explicit
 threshold from the post-Sobolev moment inequality. Here N is the dimension
 and p = (1−m) N/σ. Continuity, integrability and the derivative estimate for

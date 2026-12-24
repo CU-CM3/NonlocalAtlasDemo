@@ -76,7 +76,7 @@ theorem annuli {δ α s p M : ℝ} (hd : 0 < δ) (hd' : δ < 1)
 
 #print axioms annuli
 
--- claim: E1-t2-3@1
+-- claim: E1-t2-3@2
 /-- Weak solution implies minimization for p = m+1 > 1. Use the
 measure on pairs weighted by K, take u and v to be the edge
 differences of the solution and competitor. Integrate the supporting

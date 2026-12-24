@@ -31,7 +31,7 @@ theorem absorb {x y θ τ L R η : ℝ}
   linarith only [hsub, mul_le_mul_of_nonneg_right (Real.add_one_le_exp (τ*(L/η))) hx,
     le_mul_of_one_le_left (show 0 ≤ τ*(R/η) by positivity) h1]
 
--- claim: P12-t4@1
+-- claim: P12-t4@2
 /-- Theorem 4, (18)–(19). Estimate the error recursion for the
 implicit θ update on pairs of reconstructed L² fields. Here F combines
 the velocity and sampled acceleration, and r collects the reference

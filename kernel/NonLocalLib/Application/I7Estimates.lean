@@ -18,7 +18,7 @@ namespace NonLocalLib.Application.I7Estimates
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {W : Submodule ℝ H} [W.HasOrthogonalProjection] {z w p : H}
 
--- claim: I7-result-4@1
+-- claim: I7-result-4@2
 /-- Theorem 11, pp. 17–19. Project the continuous control into the
 discrete space, use the two optimality inequalities and retain the
 nonnegative state response. With half the requested positive loss in
@@ -58,7 +58,7 @@ theorem quasiUniform {μ s h ε P A L : ℝ} (hμ : 0 < μ) (he : 0 < ε)
 
 #print axioms quasiUniform
 
--- claim: I7-result-5@1
+-- claim: I7-result-5@2
 /-- Theorem 12, (65)–(70), pp. 19–20. A graded-mesh error scale R
 for the projection and fixed-input estimates transfers to both controls
 and states in energy norm. For (65)–(66), R includes the data norm and

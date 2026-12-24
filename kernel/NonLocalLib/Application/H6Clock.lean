@@ -21,7 +21,7 @@ open MeasureTheory Real Filter Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
--- claim: H6-t2-3@1
+-- claim: H6-t2-3@2
 /-- Along a convergent sequence of times, the expectations in (i)
 converge in the Banach space if the clock converges a.s. and the
 orbit is bounded and continuous. Apply this to both f and Lf.

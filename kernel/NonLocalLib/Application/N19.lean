@@ -75,7 +75,7 @@ theorem traceAndEnergy (J : E →L[ℝ] H) (trunc : Galerkin W u v)
 
 #print axioms traceAndEnergy
 
--- claim: N19-t5-4@1
+-- claim: N19-t5-4@2
 /-- Theorem 5.4, (5.10), pp. 36–37. Sum the singular vertical derivative
 terms with p = γ(1−α) at least three and pass from M layers to the total
 number N of cells. Assume the interpolation error splits into a regular
@@ -114,7 +114,7 @@ theorem gradedExtension (gal : Galerkin V u w) {z u₀ : E} (hz : z ∈ V)
 
 #print axioms gradedExtension
 
--- claim: N19-t7-1@1
+-- claim: N19-t7-1@2
 /-- Theorem 7.1, p. 43, with the choice of height in Remark 5.5, p. 37.
 Balance the two energy contributions at logarithmic height and bound the
 trace. The general operator still needs weighted derivative estimates, a

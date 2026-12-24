@@ -21,7 +21,7 @@ open NonLocalLib.Kernel.Lifting NonLocalLib.Kernel.Variational Filter Topology M
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E]
 
--- claim: C7-result-2@1
+-- claim: C7-result-2@2
 /-- Theorem 2.5, pp. 7–9. For the truncated antisymmetric quadratic
 densities q, prove nonnegativity of their limiting integral by controlling
 the negative parts. Then use Poincaré–Korn and Lax–Milgram. The common
@@ -84,7 +84,7 @@ theorem shiftedProblem (B M : E →L[ℝ] E →L[ℝ] ℝ) (p d : E → ℝ)
 
 #print axioms shiftedProblem
 
--- claim: C7-result-5@1
+-- claim: C7-result-5@2
 /-- Theorem 2.11, (2.19), p. 16. Use a whole-space lifting and the
 homogeneous projected bond estimates to obtain existence, uniqueness and
 a squared bound for nonzero exterior data. An admissible extension, the

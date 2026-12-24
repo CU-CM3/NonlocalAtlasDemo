@@ -78,7 +78,7 @@ theorem raise_exponent {t t₀ κ B : ℝ} (ht : 0 < t) (h0 : 0 < t₀)
 
 #print axioms raise_exponent
 
--- claim: E2-t2-4@1
+-- claim: E2-t2-4@2
 /-- Balance the two terms of (2.12) for positive local mean L and
 tail T ≥ L. For p > 1 the loss exponent a is (p−1)n/(s p²).
 This gives an explicit interpolated estimate after the adjustable

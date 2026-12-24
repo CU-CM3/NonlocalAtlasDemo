@@ -16,7 +16,7 @@ public section
 namespace NonLocalLib.Application.E5Smoothing
 open NonLocalLib.Kernel.MomentGrowth Filter Topology
 
--- claim: E5-t2-4@1
+-- claim: E5-t2-4@2
 /-- Superlinear case with N > 1, written in logarithms of positive
 norms. Put B = N(m−1), s = N/(N−1), M = log ‖f‖₁, T = log t and
 Lmax = log ‖u(t)‖∞. Derive the sharp time and mass powers by iterating

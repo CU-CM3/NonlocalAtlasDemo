@@ -22,7 +22,7 @@ namespace NonLocalLib.Application.N19Interior
 variable {ι E F : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
--- claim: N19-t4-6@1
+-- claim: N19-t4-6@2
 /-- Theorem 4.6, p. 24. Starting from local coefficient estimates of
 the form (4.26)–(4.27) after cancelling the horizontal scale, assemble
 the interpolant, prove (4.23), then subtract a reproduced constant for
@@ -72,7 +72,7 @@ theorem stability (R P : E →ₗ[ℝ] F) (basis : ι → F) (nodal : ι → E �
 
 #print axioms stability
 
--- claim: N19-t4-7@1
+-- claim: N19-t4-7@2
 /-- Theorem 4.7, equation (4.40) and the estimate below it, p. 28.
 The two families are the horizontal derivatives of the lower and upper
 layer basis functions, including the respective vertical factors. The

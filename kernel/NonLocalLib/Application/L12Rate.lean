@@ -37,7 +37,7 @@ theorem variance {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbability
   unfold c at hp
   linarith only [hp]
 
--- claim: L12-t3-3@1
+-- claim: L12-t3-3@2
 /-- Theorem 3.3. Given an expected squared-error oracle inequality
 for the weighted interaction-law error f, recover the first-moment
 rate with explicit dependence on coercivity. A real or rounded

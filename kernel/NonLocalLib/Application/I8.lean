@@ -27,7 +27,7 @@ variable {E H Z : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
 
--- claim: I8-result-2@1
+-- claim: I8-result-2@2
 /-- Theorem 3.5, (3.4), printed p. 9. Use transposition to construct the
 unique interior state and bound its norm from the load and exterior data.
 The test operator L must be a bounded isomorphism and the exterior normal
