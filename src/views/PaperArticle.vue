@@ -22,7 +22,8 @@ function previousChoice( id ) {
     return names.includes( name ) && name !== names[ 0 ] ? name : undefined;
 }
 const invalid = ref(
-    ( params.has( 'section' ) && ( params.getAll( 'section' ).length !== 1 || !page.claimSection ) ) ||
+    page.invalidTarget ||
+        ( params.has( 'section' ) && ( params.getAll( 'section' ).length !== 1 || !page.claimSection ) ) ||
         ( params.has( 'proof' ) &&
             ( !page.claimId ||
                 !targetProof( kernel, page.claimId )?.names.includes(
@@ -81,9 +82,18 @@ provide( 'paperBookmark', bookmark );
     <article class="paper-article" :data-tone="index.tones.get( group )">
         <div v-if="invalid" class="lean-address" role="alert" tabindex="-1">
             <strong>Result link unavailable</strong>
-            <p>
+            <p v-if="page.invalidTarget">
+                The requested result version is unavailable in this paper.
+            </p>
+            <p v-else>
                 This section or proof does not match the requested version. Select a result below.
             </p>
+            <a
+                v-if="page.alternative"
+                :href="paperHref( page.paper.id, page.alternative.id, page.alternative.section )"
+            >
+                View revised statement {{ page.alternative.id }} and its assumptions
+            </a>
             <a
                 v-for="key in recovery"
                 :key="key"

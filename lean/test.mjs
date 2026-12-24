@@ -45,8 +45,8 @@ test( '23 versioned proof steps have distinct declarations and do not grant a ve
         const proof = atlas.kernel?.byClaim?.[ id ];
         assert.equal( formal.length, proof?.kind === 'full' ? 1 : 0 );
         for ( const e of formal ) {
-            assert.match( e.url, /\/kernel\/Applications\/[^/]+\.lean#L\d+-L\d+$/ );
-            assert.match( proof.primary, /^Applications\./ );
+            assert.match( e.url, /\/kernel\/NonLocalLib\/Application\/[^/]+\.lean#L\d+-L\d+$/ );
+            assert.match( proof.primary, /^NonLocalLib\.Application\./ );
             assert( e.summary.startsWith( 'Lean checked ' + proof.primary + '. ' ) );
             assert.equal( e.fidelity, 'checked' );
             assert.equal( e.noSorry, true );

@@ -1,3 +1,4 @@
+import { canonicalDeclaration } from './kernel.js';
 import { confidenceLabels } from './contributions.js';
 
 const paths = { discovery: '#papers', results: '#results', resultMap: '#map/results' };
@@ -92,7 +93,7 @@ export function readSearchLocation( hash ) {
                                 proof:
                                     ( params.getAll( 'proof' ).length === 1 &&
                                         params.getAll( 'focus' ).length === 1 &&
-                                        params.get( 'proof' ) ) ||
+                                        canonicalDeclaration( params.get( 'proof' ) ) ) ||
                                     '-',
                             }
                           : {} ),

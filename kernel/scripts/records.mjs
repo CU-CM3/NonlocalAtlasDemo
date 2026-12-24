@@ -3,29 +3,29 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { read, root } from './modules.mjs'
+import { read, root, groups } from './modules.mjs'
 
 export const hash = text => createHash('sha256').update(text, 'utf8').digest('hex')
 export const unique = values => [...new Set(values)].sort()
 export const claimPattern = /^-- claim: ([A-Z0-9]+-[a-zA-Z0-9_.-]+@[1-9][0-9]*)$/gm
 export const modulePath = name => {
-  assert.match(name, /^(NonlocalKernel|Applications)(\.[A-Z][A-Za-z0-9_]*)?$/)
-  return name.replace('.', '/') + '.lean'
+  assert.match(name, /^NonLocalLib(?:\.(Kernel|Application)(?:\.[A-Z][A-Za-z0-9_]*)?)?$/)
+  return name.replaceAll('.', '/') + '.lean'
 }
 
 // Only the explicitly named modules in the two entry files may be released.
 // A separate completeness check catches forgotten modules at release time.
 export function entryNames() {
-  return ['NonlocalKernel', 'Applications'].flatMap(group => {
+  return ['NonLocalLib', ...groups.flatMap(group => {
     const children = [...read(modulePath(group)).matchAll(/^public import (\S+)$/gm)].map(m => m[1])
     assert(children.length && children.every(x => x.startsWith(group + '.')), group)
     assert.deepEqual(children, unique(children), 'Duplicate or unsorted imports in ' + group)
     return [group, ...children]
-  })
+  })]
 }
 
 export function boundIds(names = entryNames()) {
-  return unique(names.filter(n => n.startsWith('Applications.')).flatMap(name => {
+  return unique(names.filter(n => n.startsWith('NonLocalLib.Application.')).flatMap(name => {
     const text = read(modulePath(name))
     const ids = [...text.matchAll(claimPattern)].map(m => m[1])
     assert.equal(ids.length, (text.match(/^\s*--\s*claim\s*:/gmi) || []).length, name + ' invalid claim comment')
@@ -51,13 +51,13 @@ for (const [paperId, entry] of Object.entries(editions)) {
     assert.match(match.target, /^[0-9a-f]{64}$/)
     assert.match(match.revision, /^[a-f0-9]{40}$/)
     assert.match(match.proof, /^[0-9a-f]{64}$/)
-    assert.match(match.name, /^Applications\.[A-Z][a-zA-Z0-9_.']+$/)
+    assert.match(match.name, /^NonLocalLib\.Application\.[A-Z][a-zA-Z0-9_.']+$/)
     assert(typeof match.correspondence === 'string' && match.correspondence.trim(), 'Missing correspondence ' + id)
   }
   for (const [id, names] of Object.entries(entry.checkedSteps ?? {})) {
     assert(entry.steps.includes(id) && !entry.full?.[id] && id !== entry.counterexample,
       'Mixed scopes require partial coverage ' + id)
-    assert(Array.isArray(names) && names.length && names.every(x => typeof x === 'string' && x.startsWith('Applications.')),
+    assert(Array.isArray(names) && names.length && names.every(x => typeof x === 'string' && x.startsWith('NonLocalLib.Application.')),
       'Missing named steps ' + id)
     assert.deepEqual(names, unique(names), 'Invalid named steps ' + id)
   }

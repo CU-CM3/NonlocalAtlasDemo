@@ -63,7 +63,7 @@ export const outputFiles = [
     'THIRD_PARTY_LICENSES.md',
     'data/public.json',
     'data/kernel.json',
-    'data/NonlocalKernel.zip',
+    'data/NonLocalLib.zip',
     'data/discovery.json',
     studyFile,
     experimentFile,
@@ -117,7 +117,7 @@ export async function checkOutput( directory = dist ) {
     for await ( const name of listFiles( directory ) ) {
         if ( !expected.delete( name ) ) throw new Error( 'Unexpected output file: ' + name );
         const bytes = await readFile( path.join( directory, name ) );
-        if ( name === 'data/kernel.json' || name === 'data/NonlocalKernel.zip' ) {
+        if ( name === 'data/kernel.json' || name === 'data/NonLocalLib.zip' ) {
             const digest = createHash( 'sha256' ).update( bytes ).digest( 'hex' );
             const expectedHash = name.endsWith( '.zip' )
                 ? atlas.kernel.archiveSha256

@@ -16,6 +16,7 @@ export function pin() {
   const toolchain = read('lean-toolchain').trim()
   const manifest = JSON.parse(read('lake-manifest.json'))
   const mathlib = manifest.packages.find(p => p.name === 'mathlib')
+  assert.equal(manifest.name, 'NonLocalLib')
   assert.equal(toolchain, 'leanprover/lean4:v4.37.1')
   assert.equal(mathlib.inputRev, 'v4.37.1')
   assert.equal(mathlib.rev, '58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf')
@@ -45,8 +46,8 @@ export function sources() {
 function bindNamespace(d, target) {
   assert.match(target.paperId, /^[A-Z]+[0-9]+$/)
   // P1 cannot take a P10 lemma. A named companion module such as
-  // Applications.N3Interior may supply its own sub-namespace.
-  const pattern = new RegExp('^Applications\\.' + target.paperId + '(?:[A-Z][A-Za-z0-9_]*)?\\.')
+  // NonLocalLib.Application.N3Interior may supply its own sub-namespace.
+  const pattern = new RegExp('^NonLocalLib\\.Application\\.' + target.paperId + '(?:[A-Z][A-Za-z0-9_]*)?\\.')
   assert.match(d.name, pattern, 'Wrong application namespace for ' + d.name)
   assert.match(d.module + '.', pattern, 'Wrong application module for ' + d.name)
 }
@@ -117,7 +118,7 @@ export function collect(raw, src, targets) {
     const id = [...(text[start - 2] ?? '').matchAll(claimPattern)][0]?.[1]
     if (id) {
       assert.equal(d.kind, 'theorem')
-      assert(d.module.startsWith('Applications.'))
+      assert(d.module.startsWith('NonLocalLib.Application.'))
       assert(targets[id], 'Unregistered claim ' + id)
       bindNamespace(d, targets[id])
       const proof = text.slice(start - 1, end).join('\n')
@@ -134,8 +135,8 @@ export function collect(raw, src, targets) {
   assert.deepEqual(unique(labels), Object.keys(targets).sort(), 'Claim ids differ from targets.json')
   const imports = Object.fromEntries(raw.modules.sort((a,b) => a.name < b.name ? -1 : 1)
     .map(x => [x.name, unique(x.imports.filter(n => n !== 'Init'))]))
-  for (const n of names.filter(n => n.startsWith('NonlocalKernel'))) {
-    assert(!imports[n].some(i => i.startsWith('Applications')), 'Kernel imports a paper in ' + n)
+  for (const n of names.filter(n => n === 'NonLocalLib' || n.startsWith('NonLocalLib.Kernel'))) {
+    assert(!imports[n].some(i => i.startsWith('NonLocalLib.Application')), 'Kernel imports a paper in ' + n)
   }
   return { ...pin(), leanCommit: raw.leanCommit, constants: raw.declarations.length,
     mathlibModulesUsed: unique(raw.mathlib), imports, declarations }
@@ -159,7 +160,7 @@ export function closure(declarations, starts) {
 export function counts(report, targets) {
   const theorems = report.declarations.filter(r => r.kind === 'theorem')
   const mapped = theorems.filter(r => r.claim)
-  const kernel = theorems.filter(r => r.module.startsWith('NonlocalKernel.'))
+  const kernel = theorems.filter(r => r.module.startsWith('NonLocalLib.Kernel.'))
   const used = new Set(closure(report.declarations, mapped.map(r => r.name)))
   return {
     kernelTheorems: kernel.length,
@@ -218,8 +219,8 @@ export function verifyReport(report, targets, atlas) {
   assert(Number.isSafeInteger(report.constants) && report.constants >= report.declarations.length)
   for (const [name, imports] of Object.entries(report.imports)) {
     assert(!imports.includes('Mathlib'), 'Unscoped import in ' + name)
-    if (name.startsWith('NonlocalKernel')) {
-      assert(!imports.some(i => i.startsWith('Applications')), 'Reverse dependency in ' + name)
+    if (name === 'NonLocalLib' || name.startsWith('NonLocalLib.Kernel')) {
+      assert(!imports.some(i => i.startsWith('NonLocalLib.Application')), 'Reverse dependency in ' + name)
     }
   }
   const env = pin()

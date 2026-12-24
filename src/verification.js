@@ -15,6 +15,30 @@ export const marks = {
     run: { label: 'Numerical · Reproducible', hint: 'Complete recorded experiment only' },
 };
 
+// The paper matrix reports proof coverage for theory only. The library
+// additionally links mathematics associated with numerical examples.
+export function libraryScope( claim, proof ) {
+    if ( !proof ) return null;
+    return claim.section === 'numerical' ? 'numerical' : proof.kind;
+}
+
+export function libraryCoverage( claims, kernel ) {
+    const counts = {
+        full: 0,
+        step: 0,
+        model: 0,
+        experiment: 0,
+        counterexample: 0,
+        numerical: 0,
+        missing: 0,
+    };
+    for ( const claim of claims ) {
+        const key = libraryScope( claim, kernel.byClaim[ claim.id ] );
+        counts[ key ?? 'missing' ]++;
+    }
+    return counts;
+}
+
 // A verified declaration can still be just a step in a proof. Counts of
 // declarations, even multiple proofs under one ID, never imply completeness.
 export function leanMark( record, id ) {
@@ -25,12 +49,35 @@ export function leanMark( record, id ) {
         !/^[a-f0-9]{64}$/.test( record.receipt )
     )
         return null;
+    if ( Object.hasOwn( record, 'models' ) ) {
+        const { models, declarations } = record;
+        if (
+            record.kind !== 'full' ||
+            !Array.isArray( models ) ||
+            !models.length ||
+            models.length >= declarations.length ||
+            new Set( models ).size !== models.length ||
+            models.some(
+                ( name, i ) =>
+                    !name ||
+                    name === record.primary ||
+                    name !== declarations[ declarations.length - models.length + i ].name,
+            )
+        )
+            return null;
+    }
     if (
         record.kind === 'full' &&
         ( !record.primary ||
             record.declarations[ 0 ].name !== record.primary ||
             record.declarations.some(
-                ( d ) => d.kind !== ( d.name === record.primary ? 'full' : 'step' ),
+                ( d ) =>
+                    d.kind !==
+                    ( d.name === record.primary
+                        ? 'full'
+                        : record.models?.includes( d.name )
+                          ? 'model'
+                          : 'step' ),
             ) ||
             record.declarations.filter( ( d ) => d.name === record.primary ).length !== 1 )
     )

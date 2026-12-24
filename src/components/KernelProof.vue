@@ -10,6 +10,7 @@ import {
     watch,
 } from 'vue';
 import {
+    declarationKind,
     visibleExcerpt,
     kernelHref,
     proofScopes,
@@ -261,16 +262,13 @@ defineExpose( { restore, remember, showRoot } );
                 aria-label="Checked statements"
             >
                 <button
-                    v-for="( name, i ) in choices"
+                    v-for="name in choices"
                     :key="name"
                     type="button"
                     :aria-pressed="!path.length && name === current"
                     @click="select( name, 'choice' )"
                 >
-                    <template v-if="entry.primary">
-                        {{ name === entry.primary ? 'Full proof' : 'Step' }}
-                    </template>
-                    <template v-else>{{ i + 1 }}</template>
+                    {{ proofScopes[ declarationKind( entry, name ) ].label }}
                     · {{ name.split( '.' ).at( -1 ) }}
                 </button>
             </div>

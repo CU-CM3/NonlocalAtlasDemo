@@ -1,6 +1,6 @@
 module
 
-public import NonlocalKernel.Profile
+public import NonLocalLib.Kernel.Profile
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
@@ -12,7 +12,7 @@ application. The density 1/x² is singular at zero but its weighted moment is 1.
 @[expose] public section
 noncomputable section
 namespace Client
-open NonlocalKernel.Symbol Set MeasureTheory
+open NonLocalLib.Kernel.Symbol Set MeasureTheory
 
 def density (x : ℝ) := 1 / x ^ 2
 

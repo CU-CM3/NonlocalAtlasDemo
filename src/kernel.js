@@ -58,10 +58,15 @@ export function declarationKind( proof, name ) {
 export function scopeDescription( claim, proof, name ) {
     const kind = declarationKind( proof, name );
     if ( !kind ) return '';
-    if ( kind === 'model' ) return proofScopes.model.note;
+    const revised = claim?.extractionStatus === 'repaired_statement';
+    const context = revised ? 'Atlas revision · ' : '';
+    if ( kind === 'model' ) return context + proofScopes.model.note;
     if ( proof.kind === 'full' && kind === 'step' )
-        return 'Supporting step. Choose the full proof to see the declaration that establishes the complete result.';
-    if ( claim?.extractionStatus === 'repaired_statement' )
+        return (
+            context +
+            'Supporting step. Choose the full proof for the complete statement under the listed assumptions.'
+        );
+    if ( revised )
         return kind === 'full'
             ? 'Atlas revision · Lean verified this revised statement under the conditions shown here. The original version is separate.'
             : 'Atlas revision · This proof step uses the assumptions of the revised statement.';
@@ -139,6 +144,16 @@ export function exactFirst( matches, query ) {
     return [ matches[ index ], ...matches.slice( 0, index ), ...matches.slice( index + 1 ) ];
 }
 
+// Only URL readers translate historical names. Evidence always uses the
+// exact current ID and declaration, including every step of a dependency path.
+export function canonicalDeclaration( name ) {
+    if ( name?.startsWith( 'Applications.' ) )
+        return 'NonLocalLib.Application.' + name.slice( 'Applications.'.length );
+    if ( name?.startsWith( 'NonlocalKernel.' ) )
+        return 'NonLocalLib.Kernel.' + name.slice( 'NonlocalKernel.'.length );
+    return name;
+}
+
 // A repeated selector can change meaning when a router reorders its query.
 export function paperProof( params, section ) {
     if (
@@ -148,7 +163,7 @@ export function paperProof( params, section ) {
         params.getAll( 'proof' ).length !== 1
     )
         return null;
-    return params.get( 'proof' ) || null;
+    return canonicalDeclaration( params.get( 'proof' ) ) || null;
 }
 
 export function addressMatches( kernel, id, name ) {
@@ -240,7 +255,11 @@ export function validIndex( data ) {
         scopes[ proof.kind ] = ( scopes[ proof.kind ] || 0 ) + 1;
         papers.add( claims.get( id ) );
         for ( const name of proof.names ) {
-            if ( typeof name !== 'string' || !name.startsWith( 'Applications.' ) || names.has( name ) )
+            if (
+                typeof name !== 'string' ||
+                !name.startsWith( 'NonLocalLib.Application.' ) ||
+                names.has( name )
+            )
                 return false;
             names.add( name );
         }
@@ -369,10 +388,10 @@ export function saveFile( body, filename, type = 'text/plain;charset=utf-8' ) {
 }
 
 export async function downloadPackage( kernel ) {
-    const bytes = await verifiedBytes( './data/NonlocalKernel.zip', kernel.archiveSha256 );
+    const bytes = await verifiedBytes( './data/NonLocalLib.zip', kernel.archiveSha256 );
     saveFile(
         bytes,
-        'NonlocalKernel-' + kernel.version + '-' + kernel.digest.slice( 0, 8 ) + '.zip',
+        'NonLocalLib-' + kernel.version + '-' + kernel.digest.slice( 0, 8 ) + '.zip',
         'application/zip',
     );
 }

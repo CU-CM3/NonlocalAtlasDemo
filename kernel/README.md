@@ -1,4 +1,4 @@
-# NonlocalKernel
+# NonLocalLib
 
 A Lean 4 library for nonlocal analysis and a separate collection of paper-specific proofs.
 The library is designed to be imported one mathematical topic at a time.
@@ -30,8 +30,8 @@ Run these commands in the directory containing this README. Allow network access
 build for the toolchain, pinned packages, and the Mathlib binary cache.
 
 ```sh
-lake build NonlocalKernel
-lake build Applications
+lake build NonLocalLib
+lake build +NonLocalLib.Application
 node scripts/audit.mjs
 node --test tests/audit.test.mjs
 ```
@@ -39,19 +39,20 @@ node --test tests/audit.test.mjs
 For a client with no paper imports, see [Examples/Client](Examples/Client/Client.lean).
 After building the library, run `lake build Client` from that directory.
 The example proves the weighted normalization and a frequency estimate for the singular density
-`1 / x^2`. It imports just `NonlocalKernel.Profile`. A separate Lake project can use the
+`1 / x^2`. It imports just `NonLocalLib.Kernel.Profile`. A separate Lake project can use the
 same toolchain and declare a dependency on the directory of this package.
 
 ```toml
 [[require]]
-name = "NonlocalKernel"
-path = "../NonlocalKernel"
+name = "NonLocalLib"
+path = "../NonLocalLib"
 ```
 
-The files [NonlocalKernel.lean](NonlocalKernel.lean) and [Applications.lean](Applications.lean)
-list the reusable modules and the paper applications, respectively. A regular `lake build`
-builds the library. The applications have their own build target. They may depend on the
-library, never the other way around. Mathematical assumptions appear in the Lean types,
+`import NonLocalLib` provides the reusable library through
+[NonLocalLib.Kernel](NonLocalLib/Kernel.lean). A regular `lake build` builds this layer.
+[NonLocalLib.Application](NonLocalLib/Application.lean) lists the independent paper files.
+For example, `import NonLocalLib.Application.N14` imports a single application.
+The application layer can use the reusable library. The reverse direction is checked by the audit. Mathematical assumptions appear in the Lean types,
 including assumptions supplied by the caller such as solution regularity, Fourier representation,
 or integrability. Read the doc comment, the definitions, and the type before using a proof.
 
@@ -61,7 +62,7 @@ or integrability. Read the doc comment, the definitions, and the type before usi
    recorded paper edition, source, locator, mathematical text, hypotheses, scope, and notation.
 2. In `audit.json`, find declarations with that `claim`. There can be more than one.
    Source lines are inclusive and start at 1. For example, build a module with
-   `lake build Applications.S02Spatial` and open [the file](Applications/S02Spatial.lean).
+   `lake build +NonLocalLib.Application.S02Spatial` and open [the file](NonLocalLib/Application/S02Spatial.lean).
 3. Run `node scripts/audit.mjs`. The script builds both targets, checks pinned Git revisions
    and tracked dependency changes, imports the compiled modules into Lean, and computes
    transitive axiom sets and local dependencies. It then compares the result with the receipt.
@@ -76,27 +77,27 @@ or integrability. Read the doc comment, the definitions, and the type before usi
 
 ## Inspect three proof paths
 
-- [S12, Theorems 4.10 and 5.6](Applications/S12InterpolationLocalRates.lean)
+- [S12, Theorems 4.10 and 5.6](NonLocalLib/Application/S12InterpolationLocalRates.lean)
   compare the reconstructed displacement with a smooth local solution on a fixed
-  neighborhood. Start with the [grid norm](Applications/S12NormEquivalence.lean)
-  and [stability estimates](Applications/S12InterpolationStability.lean).
+  neighborhood. Start with the [grid norm](NonLocalLib/Application/S12NormEquivalence.lean)
+  and [stability estimates](NonLocalLib/Application/S12InterpolationStability.lean).
   The exact-integration estimate allows independent refinements. The finite sum
   uses a fixed ratio and a reflection-symmetric rule. Both specify which extension
   supplies the exterior values. The Atlas entries are explicit revisions.
 
-- [N3, Theorem 3.10](Applications/N3Mixed.lean) has two estimates in the original
-  coordinates. Read [the row definition](NonlocalKernel/HalfCoordinates.lean), the
-  [Taylor estimates](NonlocalKernel/HalfTaylor.lean), and the
-  [one-sided defect bound](NonlocalKernel/HalfRow.lean). For a finite-mass kernel,
-  [an approximate extremum](NonlocalKernel/HalfSupremum.lean) suffices for a bounded
+- [N3, Theorem 3.10](NonLocalLib/Application/N3Mixed.lean) has two estimates in the original
+  coordinates. Read [the row definition](NonLocalLib/Kernel/HalfCoordinates.lean), the
+  [Taylor estimates](NonLocalLib/Kernel/HalfTaylor.lean), and the
+  [one-sided defect bound](NonLocalLib/Kernel/HalfRow.lean). For a finite-mass kernel,
+  [an approximate extremum](NonLocalLib/Kernel/HalfSupremum.lean) suffices for a bounded
   pointwise solution on the open interval. The constant is `8 * (12*A + 1)` when A
   bounds the first derivative of the load and its Lipschitz constant on the specified
-  extension. The [other route](NonlocalKernel/HalfComparison.lean) allows infinite
+  extension. The [other route](NonLocalLib/Kernel/HalfComparison.lean) allows infinite
   interaction mass with different endpoint and continuity requirements. Neither proof
   invokes the expansion in Lemma 3.8. Existence and the transition from weak solutions
   to these pointwise hypotheses are open here.
-- [E5](Applications/E5Semigroup.lean) and [E6](Applications/E6Semigroup.lean) share
-  [extension by density](NonlocalKernel/ContractiveExtension.lean). On L¹, the norm of the
+- [E5](NonLocalLib/Application/E5Semigroup.lean) and [E6](NonLocalLib/Application/E6Semigroup.lean) share
+  [extension by density](NonLocalLib/Kernel/ContractiveExtension.lean). On L¹, the norm of the
   positive part is continuous, and adding it in the two orders gives the distance.
   Given a semigroup on bounded integrable data with this directed contraction, the
   library constructs its extension. The paper applications use the semigroup law,

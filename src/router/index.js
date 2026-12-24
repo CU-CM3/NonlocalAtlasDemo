@@ -277,6 +277,26 @@ export function createPageIndex( data ) {
             )?.claimId;
         }
         const page = paperPage( paper, claimId );
+        if ( kind === 'paper' && ( parts.length > 3 || ( target && target !== claimId ) ) ) {
+            // Keep the paper open. A newer revision always requires a separate selection.
+            page.invalidTarget = true;
+            page.claimId = undefined;
+            const version = parts.length === 3 && /^(.+)@([1-9]\d*)$/.exec( target );
+            if ( version ) {
+                const replacements = [];
+                for ( const key of [ 'theory', 'numerical' ] ) {
+                    for ( const { claim } of page[ key ] ) {
+                        if (
+                            claim.id === version[ 1 ] + '@' + claim.version &&
+                            claim.version > Number( version[ 2 ] )
+                        )
+                            replacements.push( { id: claim.id, section: key } );
+                    }
+                }
+                if ( replacements.length === 1 ) page.alternative = replacements[ 0 ];
+            }
+            return page;
+        }
         const section = new URLSearchParams( query ).get( 'section' );
         if (
             [ 'theory', 'numerical' ].includes( section ) &&

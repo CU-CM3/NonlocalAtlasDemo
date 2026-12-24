@@ -13,7 +13,7 @@ import {
 import { inputs, verifyReport, sources } from '../kernel/scripts/report.mjs';
 
 export const catalogName = 'data/kernel.json';
-export const archiveName = 'data/NonlocalKernel.zip';
+export const archiveName = 'data/NonLocalLib.zip';
 
 // The allowlist is determined by the two checked Lean entry points and a
 // small, fixed set of build files. Never walk the checkout while publishing.
@@ -60,7 +60,7 @@ export function makeZip( files ) {
     for ( const [ name, text ] of files ) {
         assert.match( name, /^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/ );
         assert( name.split( '/' ).every( ( part ) => part !== '..' && part !== '.' ) );
-        const filename = Buffer.from( 'NonlocalKernel/' + name );
+        const filename = Buffer.from( 'NonLocalLib/' + name );
         const body = Buffer.from( text );
         const entry = Buffer.alloc( 30 );
         entry.writeUInt32LE( 0x04034b50, 0 );

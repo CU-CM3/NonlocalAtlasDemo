@@ -7576,6 +7576,36 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "S08-result-2@2",
+      "visibility": "public",
+      "paperId": "S08",
+      "version": 2,
+      "title": "Mixed boundary limit under row moment and continuation conditions",
+      "number": "Contribution",
+      "statement": "With constants uniform in \\(\\delta\\), the error at each point, including the collar, satisfies \\(|u_\\delta(x)-v(x)|\\le D(9AB+A)\\delta^2\\).",
+      "assumptions": [
+        "Use \\(Ju_\\delta=q f\\) on the free region, \\(-\\Delta v=f\\), and prescribe the same Taylor-compatible continuation \\(u_\\delta=v\\) on the Dirichlet collar.",
+        "Use a compact domain with Dirichlet collar and a positive row measure \\(\\kappa_x\\) on it. In the tangent and outward normal frame write \\((p,n)\\) for the displacement to a row point, \\(0\\le b\\le\\delta\\) for the depth, \\(F=-\\int n\\,d\\kappa_x\\ge0\\) and \\(1/2\\le q(x)\\le2\\). Write \\(Ju(x)=\\int(u(x)-u(y))\\,d\\kappa_x(y)\\).",
+        "Set \\(w=\\delta^2(1+F)\\). For the eight modes \\(p,p^2,n^2-2bn,pn,p^3,p^2n,pn^2,n^3\\), the row moments differ from \\((0,2q,2q,0,0,0,0,0)\\) componentwise by at most \\(Bw\\), and \\(\\int(p^2+n^2)^2\\,d\\kappa_x\\le Bw\\). Require all these rows integrable, constants \\(A,B\\ge0\\), \\(K\\ge1\\) and \\(9KB\\delta^2\\le1\\).",
+        "A continuous function \\(0\\le\\phi\\le D\\) has row increments \\(a p+d n+p^2+n^2-2bn\\) with \\(|a|\\le K\\) and \\(d\\le-2\\) wherever \\(F>0\\). For example these are the increments of a squared distance with a suitably placed exterior center. All row integrals exist and the solution difference is continuous.",
+        "At each free point the comparison field \\(v\\) has a cubic Taylor expansion in the eight modes with coefficients \\(|c_i|\\le A\\) (numbered from zero), plus \\(d_v n\\), with pointwise remainder bounded by \\(A(p^2+n^2)^2\\) almost everywhere on the row. Write \\(\\Delta v=2(c_1+c_2)\\). If \\(F>0\\) the normal derivative \\(N\\) along \\([0,b]\\) satisfies \\(N(0)=d_v-2bc_2\\), \\(N(b)=0\\) and \\(|N'(r)-2c_2|\\le A\\delta\\)."
+      ],
+      "notation": [],
+      "locator": "§4; Eq. (4.14); Theorem 4.5, Eq. (4.22), pp. S830–S834",
+      "scope": "A zero exterior collar can introduce a first-order error even with zero boundary trace. The revision uses a compatible continuation, explicit row moment bounds and a fourth-order Taylor remainder. It does not infer those tests from convexity, the junction condition (4.14) or continuity of the load alone.",
+      "importance": "The boundary contribution and the scope of the proof are explicit, enabling a point-by-point comparison with N3.",
+      "sourceUrl": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
+      "sourceVersion": "Published version (2021)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "A zero exterior collar can introduce a first-order error even with zero boundary trace. The revision uses a compatible continuation, explicit row moment bounds and a fourth-order Taylor remainder. It does not infer those tests from convexity, the junction condition (4.14) or continuity of the load alone."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
       "id": "S08-result-3@1",
       "visibility": "public",
       "paperId": "S08",
@@ -7626,6 +7656,37 @@
       "reviewNotes": [
         "The Robin parameter optimization concerns the discrete system analyzed. Check whether it extends to other time steps and interface geometries.",
         "Assess stability, time error, and spatial error of the full coupling algorithm separately."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S09-result-1@2",
+      "visibility": "public",
+      "paperId": "S09",
+      "version": 2,
+      "title": "Heat limit for corrected backward Euler rows",
+      "number": "Contribution",
+      "statement": "At any final step \\(M\\), the pointwise error satisfies \\(|U_M(x)-v(M\\tau,x)|\\le D((9AB+A)\\delta^2+2H\\tau/\\alpha)\\). This concerns the Neumann heat subproblem alone.",
+      "assumptions": [
+        "Use a difference in (3.6). At every step \\(q(U_{i+1}-U_i)+\\tau\\alpha J U_{i+1}=\\tau q f_{i+1}\\), with \\(\\alpha,\\tau>0\\). Start with matching data and use the same Taylor-compatible Dirichlet continuation at every step.",
+        "The comparison field has time derivative \\(W\\) on each slab, satisfies \\(W-\\alpha\\Delta v=f\\) at its right endpoint and obeys \\(|W(r)-W(\\tau)|\\le H\\tau\\) in slab coordinates \\(0\\le r\\le\\tau\\), with \\(H\\ge0\\). The spatial hypotheses below hold at every right endpoint, with uniform constants.",
+        "Use a compact domain with Dirichlet collar and a positive row measure \\(\\kappa_x\\) on it. In the tangent and outward normal frame write \\((p,n)\\) for the displacement to a row point, \\(0\\le b\\le\\delta\\) for the depth, \\(F=-\\int n\\,d\\kappa_x\\ge0\\) and \\(1/2\\le q(x)\\le2\\). Write \\(Ju(x)=\\int(u(x)-u(y))\\,d\\kappa_x(y)\\).",
+        "Set \\(w=\\delta^2(1+F)\\). For the eight modes \\(p,p^2,n^2-2bn,pn,p^3,p^2n,pn^2,n^3\\), the row moments differ from \\((0,2q,2q,0,0,0,0,0)\\) componentwise by at most \\(Bw\\), and \\(\\int(p^2+n^2)^2\\,d\\kappa_x\\le Bw\\). Require all these rows integrable, constants \\(A,B\\ge0\\), \\(K\\ge1\\) and \\(9KB\\delta^2\\le1\\).",
+        "A continuous function \\(0\\le\\phi\\le D\\) has row increments \\(a p+d n+p^2+n^2-2bn\\) with \\(|a|\\le K\\) and \\(d\\le-2\\) wherever \\(F>0\\). For example these are the increments of a squared distance with a suitably placed exterior center. All row integrals exist and the solution difference is continuous.",
+        "At each free point the comparison field \\(v\\) has a cubic Taylor expansion in the eight modes with coefficients \\(|c_i|\\le A\\) (numbered from zero), plus \\(d_v n\\), with pointwise remainder bounded by \\(A(p^2+n^2)^2\\) almost everywhere on the row. Write \\(\\Delta v=2(c_1+c_2)\\). If \\(F>0\\) the normal derivative \\(N\\) along \\([0,b]\\) satisfies \\(N(0)=d_v-2bc_2\\), \\(N(b)=0\\) and \\(|N'(r)-2c_2|\\le A\\delta\\)."
+      ],
+      "notation": [],
+      "locator": "arXiv v1 (2019); §3.1, Theorem 1, Eq. (3.12), pp. 15–16",
+      "scope": "The printed sum in (3.6) fails to annihilate constants. Use the intended difference and match the local continuation on the collar. State the spatial row and regularity tests explicitly, including at junctions. The argument does not claim they follow from the original Hölder and geometry assumptions.",
+      "importance": "Distinguishes the subproblem theorem, the coupling algorithm, and numerical evidence for the full algorithm.",
+      "sourceUrl": "https://arxiv.org/pdf/1912.06270v1",
+      "sourceVersion": "arXiv:1912.06270v1 · 2019-12-13",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The printed sum in (3.6) fails to annihilate constants. Use the intended difference and match the local continuation on the collar. State the spatial row and regularity tests explicitly, including at junctions. The argument does not claim they follow from the original Hölder and geometry assumptions."
       ],
       "priority": "support",
       "section": "theory",
@@ -7747,6 +7808,33 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "S13-result-1@2",
+      "visibility": "public",
+      "paperId": "S13",
+      "version": 2,
+      "title": "First- and second-order ETD preserve the discrete maximum bound for any time step",
+      "number": "Contribution",
+      "statement": "For either ETD1 or ETDRK2 with any positive time step, the maximum absolute value of the grid solution remains at most one at every time level.",
+      "assumptions": [
+        "Use the periodic problem (1.1), its nonnegative kernel with second-moment normalization (1.3) and (2.2)–(2.3).",
+        "Apply (2.9) or (2.11) with stabilization parameter at least two. Each entry of the initial grid vector lies in the closed interval from minus one to one."
+      ],
+      "notation": [],
+      "locator": "Theorems 3.4–3.5, PDF p. 9. Spatial setting on pp. 5–7.",
+      "scope": "Require the unit bound at the actual grid points. An essential bound by itself allows changes on a null set, including the sampling nodes. A continuous initial function with that bound satisfies the sampling condition.",
+      "importance": "The public full text and explicit theorem numbers support tracing the work from core theory through the algorithm and stability to the three-parameter limit. This entry goes beyond the abstract.",
+      "sourceUrl": "https://arxiv.org/pdf/1902.04998v1",
+      "sourceVersion": "arXiv:1902.04998v1, 2019-02-13. The theorem and page numbers refer to this version.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Require the unit bound at the actual grid points. An essential bound by itself allows changes on a null set, including the sampling nodes. A continuous initial function with that bound satisfies the sampling condition."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
       "id": "S13-result-2@1",
       "visibility": "public",
       "paperId": "S13",
@@ -7778,6 +7866,35 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "S13-result-2@2",
+      "visibility": "public",
+      "paperId": "S13",
+      "version": 2,
+      "title": "Fixed-horizon ETD error bounds on complete interpolation cells",
+      "number": "Contribution",
+      "statement": "For fixed \\(\\delta>0\\), the maximum error against samples of the nonlocal solution at \\(t_n=n\\tau\\) is at most \\(Ce^{t_n}(h^2+\\tau)\\) for ETD1 and \\((\\kappa+2)Ce^{t_n}(h^2+\\tau^2)\\) for ETDRK2. Here \\(C=2\\epsilon^2BKd+2A\\).",
+      "assumptions": [
+        "Use the smooth periodic solution of (1.1), with absolute value at most one at the sampling nodes. Start from the sampled values and use (2.9) or (2.11) with \\(\\kappa\\ge2,\\ \\tau>0\\), and \\(\\tau\\le1\\) for ETDRK2. Bound the first time derivative of the shifted reaction by \\(A\\), also its second for ETDRK2.",
+        "The nonnegative radial kernel has second moment \\(2d\\) and integrates every quadratic form to twice its trace on the horizon ball. Use paired periodic shifts and weights (2.2)–(2.3), including \\(\\epsilon^2\\), with \\(\\sum_k c_k y_k y_k^\\top=\\epsilon^2 I\\). All terms integrated below must be integrable.",
+        "At each displacement \\(s\\) the tensor hats form a partition of unity, reproduce the coordinates and \\(\\|s\\|_1\\), and use nodes with \\(|y_k-s|^2\\le Kh^2\\). Include the hat at zero with zero stencil coefficient when needed.",
+        "At each grid point \\(p\\) and time, let \\(D(z)=u(p+z)+u(p-z)-2u(p)\\). For some quadratic form \\(Q\\) let \\(r(z)=(D(z)-Q(z))\\|z\\|_1/|z|^2\\), with \\(r(0)=0\\). On each active ray \\(s+t(y_k-s)\\), \\(0\\le t\\le1\\), the initial derivative comes from a common linear functional on \\(y_k-s\\). Bound the second derivative by \\(B|y_k-s|^2(\\|y_k\\|_1+\\|s\\|_1)\\). Uniform rates require uniform constants."
+      ],
+      "notation": [],
+      "locator": "Theorems 4.1–4.2, Eqs. (4.1) and (4.12), PDF pp. 10 and 12",
+      "scope": "Lemma 2.1 states spatial consistency without a proof for this periodic grid. Specify complete interpolation cells and quadratic exactness, including the boundary of the horizon. The extra derivative bound is imposed on the normalized remainder. Its deduction from the original smoothness assumption alone is not claimed.",
+      "importance": "The public full text and explicit theorem numbers support tracing the work from core theory through the algorithm and stability to the three-parameter limit. This entry goes beyond the abstract.",
+      "sourceUrl": "https://arxiv.org/pdf/1902.04998v1",
+      "sourceVersion": "arXiv:1902.04998v1, 2019-02-13. The theorem and page numbers refer to this version.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Lemma 2.1 states spatial consistency without a proof for this periodic grid. Specify complete interpolation cells and quadratic exactness, including the boundary of the horizon. The extra derivative bound is imposed on the normalized remainder. Its deduction from the original smoothness assumption alone is not claimed."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
       "id": "S13-result-3@1",
       "visibility": "public",
       "paperId": "S13",
@@ -7801,6 +7918,34 @@
         "The sources, assumptions, and theorem locations have been checked. A line-by-line proof review and independent numerical reproduction remain open.",
         "For second-order ETDRK2, Theorem 5.2 bounds the energy increment and gives boundedness under an additional step-size relation. It does not establish the unconditional monotonic energy dissipation of ETD1.",
         "Citations to earlier core papers C1 and N1 do not establish that this paper shares any issue with them. Any claimed proof dependency requires a separate check."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S13-result-3@2",
+      "visibility": "public",
+      "paperId": "S13",
+      "version": 2,
+      "title": "Local-limit error bounds for moment-exact ETD stencils",
+      "number": "Contribution",
+      "statement": "For the samples of the local Allen–Cahn solution at \\(t_n=n\\tau\\), the maximum grid error is bounded by \\(Ce^{t_n}(\\delta^2+h^2+\\tau)\\) for ETD1 and \\((\\kappa+2)Ce^{t_n}(\\delta^2+h^2+\\tau^2)\\) for ETDRK2. One can take \\(C=Bd\\epsilon^2K+2A\\).",
+      "assumptions": [
+        "Use the periodic local equation (1.5), the sampled initial data, and (2.9) or (2.11) with \\(\\kappa\\ge2\\). Take \\(\\tau>0\\), with \\(\\tau\\le1\\) for ETDRK2. Use a smooth solution bounded by one in absolute value at the nodes.",
+        "For nonnegative (2.2)–(2.3) coefficients \\(c_k\\) including \\(\\epsilon^2\\), use inverse periodic shifts for \\(\\pm y_k\\). Require \\(\\sum_k c_k y_k y_k^\\top=\\epsilon^2 I\\) and \\(|y_k|^2\\le K(\\delta^2+h^2)\\).",
+        "On each step let the first time derivative of the shifted reaction, and its second for ETDRK2, be bounded by \\(A\\). For each node \\(p\\), require the fourth derivative of the centered difference along \\(p\\pm s y_k\\), \\(0\\le s\\le1\\), bounded by \\(B|y_k|^4\\). At zero the first and third derivatives vanish and the second is twice the directional Hessian. Use uniform \\(A,B,K\\) for a uniform estimate."
+      ],
+      "notation": [],
+      "locator": "Theorem 4.3, Eq. (4.22), PDF p. 14",
+      "scope": "State the stencil moment test explicitly. A list restricted to nonzero mesh points strictly inside the horizon can be empty when the horizon is smaller than the spacing. Kernel normalization alone then does not imply the required discrete moments.",
+      "importance": "The public full text and explicit theorem numbers support tracing the work from core theory through the algorithm and stability to the three-parameter limit. This entry goes beyond the abstract.",
+      "sourceUrl": "https://arxiv.org/pdf/1902.04998v1",
+      "sourceVersion": "arXiv:1902.04998v1, 2019-02-13. The theorem and page numbers refer to this version.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "State the stencil moment test explicitly. A list restricted to nonzero mesh points strictly inside the horizon can be empty when the horizon is smaller than the spacing. Kernel normalization alone then does not imply the required discrete moments."
       ],
       "priority": "support",
       "section": "theory",
@@ -7924,6 +8069,34 @@
         "A proof-level review of Theorems 4.1 and 4.2 must specify the function spaces and parameter-uniform norms behind “smooth enough.” The current record does not fully formalize the assumptions.",
         "The conclusion lists optimal \\(h^{k+1}\\) convergence for general nonintegrable kernels as an open theoretical problem. The numerical observations do not establish a theorem.",
         "The analysis is semidiscrete. The numerical experiments use second-order TVD RK. The authors explicitly leave analysis of time discretization to another paper."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed"
+    },
+    {
+      "id": "S14-result-3@2",
+      "visibility": "public",
+      "paperId": "S14",
+      "version": 2,
+      "title": "Uniform DG error and transfer of the continuum limit under test-space estimates",
+      "number": "Contribution",
+      "statement": "At fixed \\(T\\), the periodic DG state satisfies \\(\\|u(T)-u_h(T)\\|_2\\le Cr_k(h)\\), with \\(r_0(h)=\\sqrt h\\) and \\(r_k(h)=h^k\\) for \\(k\\ge1\\). The constant depends only on \\(T\\), the period and the common bounds below. Along any path with \\(h\\to0\\), convergence of the exact nonlocal states in \\(L^2\\) to the local solution implies the same limit for the discrete states.",
+      "assumptions": [
+        "Use (3.9)–(3.10), the periodic weak evolution, the initial orthogonal projection \\(P\\), \\(0<h\\le1\\), and nonnegative kernels with \\(\\int_0^\\delta s^2\\gamma(s)\\,ds\\le D\\). Write \\(T_s\\) for translation, \\(J_s=T_s-I\\). Assume all weak pairings are finite and state trajectories are continuous with the indicated interior derivatives.",
+        "For the exact state and its normalized differences \\(J_s u/s\\), let \\(\\|(I-P)v\\|_\\infty\\le A h^{k+1}\\). For \\(k=0\\) also require \\(\\|(I-P)J_{-h}v\\|_\\infty\\le A h^2\\). Use uniform constants over the tested states, times and positive offsets.",
+        "For positive degree, test functions satisfy \\(h\\|J_s w\\|_1\\le K|s|\\|w\\|_2\\). At degree zero require both whole-cell shifts to preserve the test space. Each translate of a test function must have the form \\(T_s w=v+J_h g\\), with \\(v\\) in that space and \\(h\\|g\\|_1\\le K|s|\\|w\\|_2\\). Both tests use all signed shifts."
+      ],
+      "notation": [],
+      "locator": "Theorem 4.2, journal pp. 139–140 (PDF pp. 17–18). For the asymptotic compatibility argument, see §4.5, p. 134.",
+      "scope": "This version spells out the translation estimates used by the proof. For piecewise constants the proof uses the orthogonal projection and a one-cell difference estimate in place of the two Radau projections. These mesh and regularity conditions are hypotheses of this version.",
+      "importance": "The public journal full text and traceable citations cover the design rationale, dissipation identity, fixed-horizon error, and uniform error in the limit.",
+      "sourceUrl": "https://par.nsf.gov/servlets/purl/10092908",
+      "sourceVersion": "Published version (2019), first published electronically on 2018-04-12. Theorem page numbers follow the journal.",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This version spells out the translation estimates used by the proof. For piecewise constants the proof uses the orthogonal projection and a one-cell difference estimate in place of the two Radau projections. These mesh and regularity conditions are hypotheses of this version."
       ],
       "priority": "support",
       "section": "theory",
@@ -8273,6 +8446,33 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "N4-result-1@2",
+      "visibility": "public",
+      "paperId": "N4",
+      "version": 2,
+      "title": "Independent limits for interaction range and mesh size",
+      "number": "Contribution",
+      "statement": "Along any simultaneous refinement \\(h_j\\to0\\), \\(\\lambda_j\\to\\infty\\), the Galerkin solutions \\(u_{\\lambda_j,h_j}\\) converge to the fractional solution \\(u_\\infty\\) in \\(H^\\alpha(\\mathbb R^n)\\), with no prescribed coupling of the two parameters.",
+      "assumptions": [
+        "Take \\(0<\\alpha<1\\), a bounded domain with piecewise planar boundary, zero exterior data and a common load \\(f\\in L^2(\\Omega)\\).",
+        "Use the truncated and full fractional bilinear forms of (7) and (9), with the normalized pair kernel \\(C_{n,\\alpha}|x-y|^{-n-2\\alpha}/2\\).",
+        "Use conforming polynomial trial spaces as in (13) on regular triangulations, with the full energy approximation property (14)."
+      ],
+      "locator": "Section 4, Theorem 16, p. 1375 (PDF p. 15), equations (7), (9), (13)–(14).",
+      "scope": "The abstract only summarizes the joint limit. Theorem 16 supplies the precise norm, the common load and the conforming approximation hypothesis needed to state and prove it.",
+      "importance": "Compare the growing interaction radius here with the shrinking radius in the local limit of N2.",
+      "sourceUrl": "https://www.columbia.edu/~qd2125/Res/tdg16acm.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The abstract only summarizes the joint limit. Theorem 16 supplies the precise norm, the common load and the conforming approximation hypothesis needed to state and prove it."
+      ]
+    },
+    {
       "id": "N4-result-2@1",
       "visibility": "public",
       "paperId": "N4",
@@ -8548,6 +8748,34 @@
       "section": "theory",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "P6-result-6@2",
+      "visibility": "public",
+      "paperId": "P6",
+      "version": 2,
+      "title": "Fractional regularity at a fixed horizon",
+      "number": "Theorem 4",
+      "statement": "For every fixed \\(\\delta>0\\), \\(V_\\delta=\\{v\\in H^\\alpha_{\\mathrm{per}}(0,1):\\int_0^1 v=0\\}\\), with equivalent norms. The constants of equivalence may depend on \\(\\delta\\).",
+      "assumptions": [
+        "The scalar field has period one. The kernel \\(\\rho_\\delta(s)\\) = ρ(s/δ)/δ uses an even nonnegative unit-mass profile supported on [−1, 1].",
+        "On (0, 1), ρ(s)/s is nonincreasing. For small positive s, \\(\\rho(s)=c/s^\\alpha\\) with \\(c>0\\) and \\(0<\\alpha<1\\).",
+        "Fix a positive horizon δ.",
+        "Use the closure of smooth mean-zero periodic functions specified at the start of Section 5."
+      ],
+      "locator": "Section 5, p. 12, Theorem 4",
+      "scope": "Section 5 (p. 8) imposes zero mean. Theorem 4 (p. 12) is read on the corresponding mean-zero periodic Sobolev subspace, since constants outside that subspace cannot be approximated in the graph norm.",
+      "importance": "The exponent of the kernel near zero determines the order of spatial regularity.",
+      "sourceUrl": "https://arxiv.org/pdf/1710.05119v1",
+      "sourceVersion": "arXiv:1710.05119v1, 14 October 2017",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "Section 5 (p. 8) imposes zero mean. Theorem 4 (p. 12) is read on the corresponding mean-zero periodic Sobolev subspace, since constants outside that subspace cannot be approximated in the graph norm."
+      ]
     },
     {
       "id": "B2-result-1@1",
@@ -9859,6 +10087,32 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "T2-result-2@2",
+      "visibility": "public",
+      "paperId": "T2",
+      "version": 2,
+      "title": "Contraction for strong pair-interaction solutions",
+      "number": "Theorem 2.3",
+      "statement": "For the same equation and every \\(0\\le t\\le T\\), \\(\\|u(t)-v(t)\\|_1\\le\\|u(0)-v(0)\\|_1\\). Equal initial data give equal solutions almost everywhere at every time.",
+      "assumptions": [
+        "Pair-interaction equation (1.3) on \\(\\mathbb R\\). Take a common nonnegative s-finite displacement rate \\(\\mu\\) (in the paper, \\(\\omega_\\delta(h)\\,dh/h\\) on \\((0,\\delta]\\)) and a measurable \\(g\\) nondecreasing in its first input and nonincreasing in the second, with Lipschitz constant \\(L\\) in the sum norm.",
+        "Use measurable spatial representatives continuous in time into \\(L^1(\\mathbb R)\\) up to both endpoints. For each \\(0<t\\le T\\), the flux difference \\(J_u(h,x)=g(u(x),u(x+h))-g(u(x-h),u(x))\\) at time \\(t\\) is integrable in \\((h,x)\\) against \\(\\mu\\otimes dx\\). Each solution has left derivative \\(-\\int J_u(h,\\cdot)\\,d\\mu(h)\\) in \\(L^1\\) at every such \\(t\\)."
+      ],
+      "locator": "Section 2.3, p. 5, inequality (2.11)",
+      "scope": "The shifts in the doubled-variable argument (2.12) need not keep its mollifier fixed. This revision works directly with the strong equation and joint integrability of the flux difference. These conditions are not inferred from the entropy inequality (2.7). Uniqueness in the general entropy class remains outside the proof.",
+      "importance": "An initial perturbation cannot grow in the integral norm.",
+      "sourceUrl": "https://arxiv.org/pdf/1611.08726v1",
+      "sourceVersion": "arXiv:1611.08726v1, 26 November 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The shifts in the doubled-variable argument (2.12) need not keep its mollifier fixed. This revision works directly with the strong equation and joint integrability of the flux difference. These conditions are not inferred from the entropy inequality (2.7). Uniqueness in the general entropy class remains outside the proof."
+      ]
+    },
+    {
       "id": "T2-result-3@1",
       "visibility": "public",
       "paperId": "T2",
@@ -9953,6 +10207,33 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "T2-result-6@2",
+      "visibility": "public",
+      "paperId": "T2",
+      "version": 2,
+      "title": "Order, interval bounds and time regularity for strong solutions",
+      "number": "Theorem 4.10",
+      "statement": "Order holds almost everywhere at each time if it holds at time zero. Each initial interval bound \\(\\ell\\le u(0)\\le r\\) with \\(\\ell\\le 0\\le r\\) persists almost everywhere. If \\(\\|u(0,\\cdot+h)-u(0)\\|_1\\le C|h|\\) for all \\(h\\), the same estimate holds at every \\(t\\) and \\(\\|u(t)-u(s)\\|_1\\le 2LCM(t-s)\\) for \\(0\\le s\\le t\\le T\\).",
+      "assumptions": [
+        "Pair-interaction equation (1.3) on \\(\\mathbb R\\). Take a common nonnegative s-finite displacement rate \\(\\mu\\) (in the paper, \\(\\omega_\\delta(h)\\,dh/h\\) on \\((0,\\delta]\\)) and a measurable \\(g\\) nondecreasing in its first input and nonincreasing in the second, with Lipschitz constant \\(L\\) in the sum norm.",
+        "Use measurable spatial representatives continuous in time into \\(L^1(\\mathbb R)\\) up to both endpoints. For each \\(0<t\\le T\\), the flux difference \\(J_u(h,x)=g(u(x),u(x+h))-g(u(x-h),u(x))\\) at time \\(t\\) is integrable in \\((h,x)\\) against \\(\\mu\\otimes dx\\). Each solution has left derivative \\(-\\int J_u(h,\\cdot)\\,d\\mu(h)\\) in \\(L^1\\) at every such \\(t\\).",
+        "The first absolute moment \\(M=\\int |h|\\,d\\mu(h)\\) is finite. The initial translation constant is required only for the variation and time estimates."
+      ],
+      "locator": "Section 4, p. 19, Theorem 4.10(a), (c) and (d)",
+      "scope": "The revision specifies the strong solution class and uses the L¹ translation characterization of spatial variation. It avoids the disputed entropy contraction argument. It does not construct solutions or infer strong differentiability from the entropy inequality.",
+      "importance": "These continuum estimates describe how the solution evolves after the discrete limit.",
+      "sourceUrl": "https://arxiv.org/pdf/1611.08726v1",
+      "sourceVersion": "arXiv:1611.08726v1, 26 November 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The revision specifies the strong solution class and uses the L¹ translation characterization of spatial variation. It avoids the disputed entropy contraction argument. It does not construct solutions or infer strong differentiability from the entropy inequality."
+      ]
+    },
+    {
       "id": "M1-result-1@1",
       "visibility": "public",
       "paperId": "M1",
@@ -10042,6 +10323,33 @@
       "section": "theory",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "M1-result-4@2",
+      "visibility": "public",
+      "paperId": "M1",
+      "version": 2,
+      "title": "A modified energy bound for the second-order update",
+      "number": "Theorem 4.4",
+      "statement": "For every SSI2 step the modified energy on p. 11 satisfies \\(\\mathcal E_h(u^{n+1},u^n)\\le\\mathcal E_h(u^n,u^{n-1})+A\\|u^{n+1}-u^n\\|_2^2\\). The right side permits an increase.",
+      "assumptions": [
+        "Use the Fourier collocation grid on a periodic rectangle with a real, even, nonnegative integrable kernel, a positive time step and fixed stabilizer \\(A\\).",
+        "Use the SSI2 update (4.8) with both nodal bounds (4.9) at every step.",
+        "In addition, either \\(A\\ge 2/3\\) or the initial pair \\((u^0,u^1)\\) satisfies the SSI1 stability bound (4.5) at every grid node."
+      ],
+      "locator": "Section 4.2, p. 11, Theorem 4.4 and (4.9)",
+      "scope": "The square dropped on p. 13 need not have a nonnegative coefficient under (4.9) alone. Keeping both squares only requires \\(S=b^2+c^2+(b+c)^2\\le 6A+4\\) for the two earlier nodal values. If \\(A\\ge2/3\\), (4.9) gives this directly. With the startup bound (4.5), the current and preceding nodal bounds give \\(S\\le6A+2\\) even at the first step.",
+      "importance": "The distinction between the two energies matters when interpreting a computed energy curve.",
+      "sourceUrl": "https://ira.lib.polyu.edu.hk/bitstream/10397/77829/1/Qiao_Stabilized_Linear_Semi-Implicit.pdf",
+      "sourceVersion": "PolyU prepublication manuscript of the 2018 article",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The square dropped on p. 13 need not have a nonnegative coefficient under (4.9) alone. Keeping both squares only requires \\(S=b^2+c^2+(b+c)^2\\le 6A+4\\) for the two earlier nodal values. If \\(A\\ge2/3\\), (4.9) gives this directly. With the startup bound (4.5), the current and preceding nodal bounds give \\(S\\le6A+2\\) even at the first step."
+      ]
     },
     {
       "id": "M1-result-5@1",
@@ -13267,6 +13575,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F5-t4-1@2",
+      "visibility": "public",
+      "paperId": "F5",
+      "version": 2,
+      "title": "Uniform density near the boundary",
+      "statement": "There exists \\(c=c(n,s)>0\\) such that \\(|E\\cap B_r(x)|\\ge c r^n\\) whenever \\(E\\) is a variational subsolution and \\(E\\cap B_r(x)\\subseteq\\Omega\\). For a finite-energy minimizer the same estimate applies separately to \\(E\\) and \\(E^c\\) when the corresponding portion of the ball is contained in \\(\\Omega\\).",
+      "assumptions": [
+        "Take \\(n\\ge1\\), \\(0<s<1\\), measurable \\(E\\subseteq\\mathbb R^n\\), and \\(r>0\\). Use the kernel \\(|y-z|^{-n-s}\\) and the variational inequality (2.2) for every measurable deletion.",
+        "At \\(x\\), every ball meets both phases in sets of positive measure, as specified on p. 6. For the two-phase conclusion take \\(\\Omega\\) measurable and require \\(J_\\Omega(E)<\\infty\\) together with minimality under fixed exterior data."
+      ],
+      "locator": "Theorem 4.1, PDF p. 6",
+      "scope": "State the normalized boundary convention from p. 6 and finite energy for minimizers explicitly. Deriving (2.2) by canceling the common energy requires that it be finite. The standalone subsolution estimate needs no such cancellation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "sourceVersion": "arXiv:0905.1183v1 (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "State the normalized boundary convention from p. 6 and finite energy for minimizers explicitly. Deriving (2.2) by canceling the common energy requires that it be finite. The standalone subsolution estimate needs no such cancellation."
+      ]
+    },
+    {
       "id": "F5-t5-1@1",
       "visibility": "public",
       "paperId": "F5",
@@ -13839,6 +14173,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E2-t2-2@2",
+      "visibility": "public",
+      "paperId": "E2",
+      "version": 2,
+      "title": "Energy inequality with a cutoff",
+      "statement": "Both truncations \\(w_\\pm=(u-k)_\\pm\\) satisfy (2.11), with \\(K\\) in the energy and \\(\\bar K(x,y)=\\max(K(x,y),K(y,x))\\) in both terms on the right. Constants depend only on \\(p\\).",
+      "assumptions": [
+        "Take \\(0<s<1\\), \\(1<p<\\infty\\), the nonnegative measurable kernel of (2.1), \\(u\\in W^{s,p}(\\mathbb R^n)\\), \\(B_r\\subset\\Omega\\) and \\(0\\le\\phi\\in C_c^\\infty(B_r)\\).",
+        "Use a weak solution of (2.4), with flux zero at tied pairs. Only the equation on \\(C_c^\\infty(\\Omega)\\) tests is needed."
+      ],
+      "locator": "Theorem 2.2, PDF p. 7",
+      "scope": "At p = 1 the flux used by the source is undefined at ties. The corrected range restores continuity at zero. A direct smooth-test approximation removes any reliance on identifying different conventions for the test space.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "sourceUrl": "https://cvgmt.sns.it/media/doc/paper/2385/DiCastro-Kuusi-Palatucci_JFA_2014.pdf",
+      "sourceVersion": "CVGMT manuscript (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "At p = 1 the flux used by the source is undefined at ties. The corrected range restores continuity at zero. A direct smooth-test approximation removes any reliance on identifying different conventions for the test space."
+      ]
     },
     {
       "id": "E2-t2-4@1",
@@ -14490,6 +14850,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E5-t5-2@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Strict positivity of the extension",
+      "statement": "If \\(\\int f>0\\), then \\(u(t,x)>0\\) and \\(w(t,x,y)>0\\) for all \\(t>0\\), \\(x\\in\\mathbb R^N\\), \\(y\\ge0\\). If \\(\\int f=0\\) both functions vanish throughout the same range.",
+      "assumptions": [
+        "Use \\(f\\ge0\\) bounded and integrable, \\(m>(N-1)/N\\), and a nonnegative solution with continuous bounded spatial slices at positive times and conserved finite mass. Write \\(P_y(x)=C_N y/(|x|^2+y^2)^{(N+1)/2}\\). Take \\(w(t,\\cdot,y)=P_y*u(t)^m\\) and \\(w(t,\\cdot,0)=u(t)^m\\).",
+        "Assume comparison with rescaled solutions \\(u(t,x)\\le k u(k^{m-1}t,x)\\) for every \\(k\\ge1\\). In the linear case use \\(u(t)=P_t*f\\).",
+        "Assume the integrated pointwise normal law \\(\\int_a^b(w(t,x,y)-w(t,x,0))\\,dt=\\int_0^y(P_s*(u(b)-u(a)))(x)\\,ds\\) for \\(0<a<b\\), \\(y>0\\). Use finite Poisson integrals and integrable time slices of the extension on those intervals."
+      ],
+      "locator": "Theorem 5.2, PDF p. 17",
+      "scope": "The zero datum violates the original strict assertion. The additional integrated boundary law makes the passage from the weak equation to a pointwise trace argument explicit. It replaces the disputed boundary inference without assuming positivity.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.2",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The zero datum violates the original strict assertion. The additional integrated boundary law makes the passage from the weak equation to a pointwise trace argument explicit. It replaces the disputed boundary inference without assuming positivity."
+      ]
+    },
+    {
       "id": "E5-t5-3@1",
       "visibility": "public",
       "paperId": "E5",
@@ -14741,6 +15128,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E6-t6-2@2",
+      "visibility": "public",
+      "paperId": "E6",
+      "version": 2,
+      "title": "Order contraction for strong solutions",
+      "statement": "For \\(0\\le t_1<t_2\\), \\(\\Vert(u_1-u_2)_+(t_2)\\Vert_1\\le\\Vert(u_1-u_2)_+(t_1)\\Vert_1\\).",
+      "assumptions": [
+        "Consider the whole-space equation \\(\\partial_tu+(-\\Delta)^{\\sigma/2}(u^m)=0\\) with \\(0<\\sigma<2\\) and \\(m>0\\). Set \\(m_*=(N-\\sigma)_+/N\\).",
+        "Let \\(u_1,u_2\\) be strong solutions for data \\(f_1,f_2\\in L^1(\\mathbb R^N)\\).",
+        "Use the weighted extension formulation (3.6). On every positive time strip, use almost-everywhere absolutely continuous time representatives with integrable derivative. Realize the extension energy space (3.7) by compact \\(C^1\\) approximants whose gradients converge in weighted space-time \\(L^2\\) and whose traces converge almost everywhere to the signed power \\(|u|^{m-1}u\\)."
+      ],
+      "locator": "Theorem 6.2, (6.1), PDF p. 17. See also Definition 3.2 and (3.6)–(3.7), PDF pp. 9–10.",
+      "scope": "This version specifies the realization of the strong solution and its energy trace. The proof works from (3.6) and the stated convergence. It does not construct the representatives from the Fourier formulation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.2",
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "sourceVersion": "arXiv:1104.0306v1 (2011)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This version specifies the realization of the strong solution and its energy trace. The proof works from (3.6) and the stated convergence. It does not construct the representatives from the Fourier formulation."
+      ]
+    },
+    {
       "id": "E6-t7-1@1",
       "visibility": "public",
       "paperId": "E6",
@@ -14966,6 +15380,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E6-t9-3@2",
+      "visibility": "public",
+      "paperId": "E6",
+      "version": 2,
+      "title": "Mass conservation including the critical case",
+      "statement": "For every \\(t>0\\), \\(\\int_{\\mathbb R^N}u(x,t)\\,dx=\\int_{\\mathbb R^N}f(x)\\,dx\\).",
+      "assumptions": [
+        "Consider the whole-space equation \\(\\partial_tu+(-\\Delta)^{\\sigma/2}(u^m)=0\\) with \\(0<\\sigma<2\\) and \\(m>0\\). Set \\(m_*=(N-\\sigma)_+/N\\).",
+        "Let \\(m\\ge m_*\\) and use the solution with integrable initial data \\(f\\) in Section 9.",
+        "Use the signed power \\(|u|^{m-1}u\\) and the symmetric singular-integral realization of the fractional Laplacian on smooth compactly supported tests. At every positive time take an integrable slice, with \\(L^1\\) initial trace \\(f\\). On each closed positive time strip assume absolutely continuous time representatives almost everywhere in space, space-time integrability of the solution, its time derivative and the tested nonlinear term, the tested equation almost everywhere in time, and essential boundedness on the strip if \\(m\\ge 1\\)."
+      ],
+      "locator": "Theorem 9.3, PDF p. 31 and the formulation of (1.3).",
+      "scope": "The proof starts from these representatives of a strong solution. It does not derive the regularity or identify the Fourier and singular-integral formulations.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 9.3",
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "sourceVersion": "arXiv:1104.0306v1 (2011)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The proof starts from these representatives of a strong solution. It does not derive the regularity or identify the Fourier and singular-integral formulations."
+      ]
+    },
+    {
       "id": "E6-t9-4@1",
       "visibility": "public",
       "paperId": "E6",
@@ -15169,6 +15610,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E7-t6-1@2",
+      "visibility": "public",
+      "paperId": "E7",
+      "version": 2,
+      "title": "Persistence of positivity at a point",
+      "statement": "At any \\(T>0\\) at which the origin is a spatial Lebesgue point of \\(u(T)\\), one has \\(u(T,0)\\ge c\\exp(-n\\int_0^T L(s)\\,ds)>0\\). Translate \\(x_0\\) to the origin.",
+      "assumptions": [
+        "Work in a finite-dimensional real inner product space of dimension \\(n\\) with Haar measure. Assume \\(u(0),u(T)\\in L^1\\), \\(u\\ge0\\) almost everywhere and \\(u(0)\\ge c>0\\) almost everywhere on \\(B_R(0)\\), \\(R>0\\).",
+        "Write \\(b=-\\nabla Ku\\) in the pressure problem. Require \\(x\\cdot b(s,x)\\le L(s)|x|^2\\) almost everywhere in the ball, with \\(0\\le L\\in L^1(0,T)\\).",
+        "Use endpoint representatives satisfying the weak continuity equation \\(\\partial_t u+\\operatorname{div}(ub)=0\\) for all radial tests \\(Q(\\int_0^t H,|x|^2)\\) with \\(H\\in L^1(0,T)\\), \\(Q\\in C^1\\), support in a smaller fixed ball, and integrable transport terms."
+      ],
+      "locator": "Theorem 6.1, PDF p. 26",
+      "scope": "Pointwise contact does not determine a nonlocal pressure. A bound on the actual outward velocity and admissible moving tests replace the unsupported pressure substitution. The pointwise claim is restricted to Lebesgue representatives.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.1",
+      "sourceUrl": "https://arxiv.org/pdf/1001.0410v2",
+      "sourceVersion": "arXiv:1001.0410v2 (2010)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Pointwise contact does not determine a nonlocal pressure. A bound on the actual outward velocity and admissible moving tests replace the unsupported pressure substitution. The pointwise claim is restricted to Lebesgue representatives."
+      ]
+    },
+    {
       "id": "E8-t2-2@1",
       "visibility": "public",
       "paperId": "E8",
@@ -15237,6 +15705,35 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E8-t2-5@2",
+      "visibility": "public",
+      "paperId": "E8",
+      "version": 2,
+      "title": "Decay rate toward the stationary profile",
+      "statement": "For \\(\\tau\\ge\\max(1,T)\\), \\(U(\\tau,x)=S(x)/\\tau^a\\), \\(t=\\log(1+\\tau)\\) and \\(v(t,x)=(1+\\tau)^a u(\\tau,x)\\), one has \\(\\tau^a|u(\\tau,x)-U(\\tau,x)|\\le adR/\\tau\\) uniformly and \\(\\|v(t)-S\\|_1\\le 2a(d+2^a)\\|S\\|_1 e^{-t}\\).",
+      "assumptions": [
+        "For \\(m>1\\) use a nonnegative solution \\(u\\), positive interior functions \\(S,\\Phi\\) and \\(M=\\int\\Phi u(0)>0\\). Set \\(a=1/(m-1)\\) and assume \\(t^a u(t,x)\\) increases to \\(S(x)\\) at each point.",
+        "For positive constants \\(c,B\\), the Green kernel satisfies \\(G(x,y)\\ge c\\Phi(x)\\Phi(y)\\), \\(G[S]=(m-1)S^m\\) and \\(S^m\\le B\\Phi\\). Write \\(G[f](x)=\\int G(x,y)f(y)\\,dy\\).",
+        "Fix \\(0<L<K\\) with \\(cK^a\\ge4(m-1)B\\). Put \\(t_*=LM^{1-m}\\) and \\(T=KM^{1-m}\\). Require \\(\\int\\Phi u(t_*)\\ge M/2\\), \\(G[u(t_*)]-G[u(T)]=\\int_{t_*}^T u(s)^m\\,ds\\) pointwise, and integrability of all displayed terms and \\(G(x,\\cdot)u(t,\\cdot)\\) for \\(t>0\\).",
+        "Assume order comparison with every translate \\(S/(t+d)^a\\) for \\(d>0\\) from any positive initial time. Set \\(A=c(L^a)^m/(4K)\\) and \\(d=(1+(B^{1/m}/A^{1/m})^{m-1})T\\).",
+        "Require \\(S\\le R\\), \\(S\\in L^1\\) and \\(u(t)\\in L^1\\) at every positive time."
+      ],
+      "locator": "Theorem 2.5, PDF p. 6",
+      "scope": "A spectral boundary layer can obstruct the original uniform rate. This version supplies separate analytic assumptions for a delayed comparison and specifies constants for both norms.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.5",
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "A spectral boundary layer can obstruct the original uniform rate. This version supplies separate analytic assumptions for a delayed comparison and specifies constants for both norms."
+      ]
+    },
+    {
       "id": "E8-t2-6@1",
       "visibility": "public",
       "paperId": "E8",
@@ -15260,6 +15757,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E8-t2-6@2",
+      "visibility": "public",
+      "paperId": "E8",
+      "version": 2,
+      "title": "Uniform relative error after a waiting time",
+      "statement": "With \\(U(t,x)=S(x)/t^a\\), the delay \\(d\\) is positive and for every \\(t\\ge d\\) one has \\(|u(t,x)/U(t,x)-1|\\le 2d/((m-1)(t+d))\\) uniformly in \\(x\\).",
+      "assumptions": [
+        "For \\(m>1\\) use a nonnegative solution \\(u\\), positive interior functions \\(S,\\Phi\\) and \\(M=\\int\\Phi u(0)>0\\). Set \\(a=1/(m-1)\\) and assume \\(t^a u(t,x)\\) increases to \\(S(x)\\) at each point.",
+        "For positive constants \\(c,B\\), the Green kernel satisfies \\(G(x,y)\\ge c\\Phi(x)\\Phi(y)\\), \\(G[S]=(m-1)S^m\\) and \\(S^m\\le B\\Phi\\). Write \\(G[f](x)=\\int G(x,y)f(y)\\,dy\\).",
+        "Fix \\(0<L<K\\) with \\(cK^a\\ge4(m-1)B\\). Put \\(\\tau=LM^{1-m}\\) and \\(T=KM^{1-m}\\). Require \\(\\int\\Phi u(\\tau)\\ge M/2\\), \\(G[u(\\tau)]-G[u(T)]=\\int_\\tau^T u(s)^m\\,ds\\) pointwise, and integrability of all displayed terms and \\(G(x,\\cdot)u(t,\\cdot)\\) for \\(t>0\\).",
+        "Assume order comparison with every translate \\(S/(t+d)^a\\) for \\(d>0\\) from any positive initial time. Set \\(A=c(L^a)^m/(4K)\\) and \\(d=(1+(B^{1/m}/A^{1/m})^{m-1})T\\)."
+      ],
+      "locator": "Theorem 2.6, PDF p. 7",
+      "scope": "The unqualified spectral assertion lacks matching boundary powers. This version spells out the analytic inputs and derives a delay proportional to the weighted mass raised to 1-m.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.6",
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The unqualified spectral assertion lacks matching boundary powers. This version spells out the analytic inputs and derives a delay proportional to the weighted mass raised to 1-m."
+      ]
+    },
+    {
       "id": "E8-t5-2@1",
       "visibility": "public",
       "paperId": "E8",
@@ -15281,6 +15806,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E8-t5-2@2",
+      "visibility": "public",
+      "paperId": "E8",
+      "version": 2,
+      "title": "Global Harnack bounds for porous medium flow",
+      "statement": "For \\(t\\ge T\\) and \\(A=c(L^a)^m/(4K)\\) one has \\(A^{1/m}\\Phi(x)^{1/m}t^{-a}\\le u(t,x)\\le B^{1/m}\\Phi(x)^{1/m}t^{-a}\\) with both constants positive.",
+      "assumptions": [
+        "For \\(m>1\\) use a nonnegative solution \\(u\\), positive interior functions \\(S,\\Phi\\) and \\(M=\\int\\Phi u(0)>0\\). Set \\(a=1/(m-1)\\) and assume \\(t^a u(t,x)\\) increases to \\(S(x)\\) at each point.",
+        "For positive constants \\(c,B\\), the Green kernel satisfies \\(G(x,y)\\ge c\\Phi(x)\\Phi(y)\\), \\(G[S]=(m-1)S^m\\) and \\(S^m\\le B\\Phi\\). Write \\(G[f](x)=\\int G(x,y)f(y)\\,dy\\).",
+        "Fix \\(0<L<K\\) with \\(cK^a\\ge4(m-1)B\\). Put \\(\\tau=LM^{1-m}\\) and \\(T=KM^{1-m}\\). Require \\(\\int\\Phi u(\\tau)\\ge M/2\\), \\(G[u(\\tau)]-G[u(T)]=\\int_\\tau^T u(s)^m\\,ds\\) pointwise, and integrability of all displayed terms and \\(G(x,\\cdot)u(t,\\cdot)\\) for \\(t>0\\)."
+      ],
+      "locator": "Theorem 5.2, PDF p. 18",
+      "scope": "The original spectral lower estimate fails for some orders. This conditional version specifies the boundary behavior and the two-time potential identity needed to derive the lower estimate, without assuming a pointwise lower bound on the solution.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.2",
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The original spectral lower estimate fails for some orders. This conditional version specifies the boundary behavior and the two-time potential identity needed to derive the lower estimate, without assuming a pointwise lower bound on the solution."
+      ]
     },
     {
       "id": "E8-t7-1@1",
@@ -17819,6 +18371,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P9-t2-2@2",
+      "visibility": "public",
+      "paperId": "P9",
+      "version": 2,
+      "title": "Initial value problem for bounded data",
+      "statement": "The unit-density problem (2.8), (2.2) has a unique mild solution \\(u\\in C^1([0,T];X)\\). With \\(L=2M\\) and \\(C=\\max(1,T,TL)\\cosh(T\\sqrt{L})\\), \\(\\max(\\|u(t)\\|,\\|u'(t)\\|)\\le C(\\|u_0\\|+\\|v_0\\|+\\|b\\|_{L^1_t X})\\) for all \\(t\\in[0,T]\\). If \\(b\\) is continuous then \\(u\\) is twice continuously differentiable.",
+      "assumptions": [
+        "Use unit mass density on a body \\(V\\subset\\mathbb R^d\\), \\(d\\ge1\\). For a fixed \\(\\delta>0\\) take a measurable radial modulus \\(\\lambda(r)\\) vanishing for \\(r\\ge\\delta\\), with finite absolute moment \\(M=\\int_{\\mathbb R^d}|\\lambda(|z|)|\\,|z|^2dz\\). The operator in (2.8) is \\((Au)(x)=\\int_V \\lambda(|y-x|)(y-x)\\otimes(y-x)\\,(u(y)-u(x))\\,dy\\).",
+        "Take \\(T\\ge0\\), \\(X=L^{\\infty}(V;\\mathbb R^d)\\), \\(u_0,v_0\\in X\\) and \\(b\\in L^1(0,T;X)\\). Assume the body has finite volume."
+      ],
+      "locator": "Theorem 2.2 and (2.11)–(2.14), printed p. 855, PDF p. 5. See (2.8), PDF p. 4.",
+      "scope": "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "sourceUrl": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate."
+      ]
+    },
+    {
       "id": "P9-t2-4@1",
       "visibility": "public",
       "paperId": "P9",
@@ -17841,6 +18419,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P9-t2-4@2",
+      "visibility": "public",
+      "paperId": "P9",
+      "version": 2,
+      "title": "Initial value problem for square-integrable data",
+      "statement": "The unit-density problem (2.8), (2.2) has a unique mild solution \\(u\\in C^1([0,T];X)\\). With \\(L=2M\\) and \\(C=\\max(1,T,TL)\\cosh(T\\sqrt{L})\\), \\(\\max(\\|u(t)\\|,\\|u'(t)\\|)\\le C(\\|u_0\\|+\\|v_0\\|+\\|b\\|_{L^1_t X})\\) for all \\(t\\in[0,T]\\). If \\(b\\) is continuous then \\(u\\) is twice continuously differentiable.",
+      "assumptions": [
+        "Use unit mass density on a body \\(V\\subset\\mathbb R^d\\), \\(d\\ge1\\). For a fixed \\(\\delta>0\\) take a measurable radial modulus \\(\\lambda(r)\\) vanishing for \\(r\\ge\\delta\\), with finite absolute moment \\(M=\\int_{\\mathbb R^d}|\\lambda(|z|)|\\,|z|^2dz\\). The operator in (2.8) is \\((Au)(x)=\\int_V \\lambda(|y-x|)(y-x)\\otimes(y-x)\\,(u(y)-u(x))\\,dy\\).",
+        "Take \\(T\\ge0\\), \\(X=L^{2}(V;\\mathbb R^d)\\), \\(u_0,v_0\\in X\\) and \\(b\\in L^1(0,T;X)\\)."
+      ],
+      "locator": "Theorem 2.4 and (2.16), printed pp. 855–856, PDF pp. 5–6. See (2.8), PDF p. 4.",
+      "scope": "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.4",
+      "sourceUrl": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate."
+      ]
+    },
+    {
       "id": "P9-t2-6@1",
       "visibility": "public",
       "paperId": "P9",
@@ -17861,6 +18465,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P9-t2-6@2",
+      "visibility": "public",
+      "paperId": "P9",
+      "version": 2,
+      "title": "Stability independent of the horizon",
+      "statement": "The unique unit-density solution is twice continuously differentiable in \\(L^2(V;\\mathbb R^d)\\). At all times, \\(\\|u(t)\\|_2+\\|u_t(t)\\|_2\\le 2e^T\\big(\\sqrt{\\|u_0\\|_2^2+(M_4/2)\\sum_i(2\\pi\\|g_i\\|_2)^2}+\\|v_0\\|_2+\\|b\\|_{L^2_tL^2_x}\\big)\\). The coefficient does not involve the horizon-dependent absolute second moment.",
+      "assumptions": [
+        "Use unit mass density on a body \\(V\\subset\\mathbb R^d\\), \\(d\\ge1\\). For a fixed \\(\\delta>0\\) take a measurable radial modulus \\(\\lambda(r)\\) vanishing for \\(r\\ge\\delta\\), with finite absolute moment \\(M=\\int_{\\mathbb R^d}|\\lambda(|z|)|\\,|z|^2dz\\). The operator in (2.8) is \\((Au)(x)=\\int_V \\lambda(|y-x|)(y-x)\\otimes(y-x)\\,(u(y)-u(x))\\,dy\\).",
+        "The modulus is nonnegative, with integrable fourth moment \\(\\int_{\\mathbb R^d}\\lambda(|z|)|z|^4\\,dz\\le M_4\\) uniformly in the horizon. Take \\(T\\ge0\\), \\(v_0\\in L^2\\) and \\(b\\in C([0,T];L^2)\\).",
+        "Assume each component of \\(u_0\\in L^2\\) is the restriction to \\(V\\) of a whole-space \\(H^1\\) field with Fourier transform \\(g_i(\\xi)/(1+|\\xi|^2)^{1/2}\\), \\(g_i\\in L^2\\), in the cycles convention."
+      ],
+      "locator": "Theorem 2.6 and (2.18), printed pp. 857–858, PDF pp. 7–8. Pairing (2.17), PDF p. 6. Moment (2.10), PDF p. 4.",
+      "scope": "The original proof handles the density as a scalar. Fix it to one and use an explicit H¹ extension of the initial field. The estimate is in the extension norm and does not assume that every domain admits a bounded extension operator.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.6",
+      "sourceUrl": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The original proof handles the density as a scalar. Fix it to one and use an explicit H¹ extension of the initial field. The estimate is in the extension norm and does not assume that every domain admits a bounded extension operator."
+      ]
     },
     {
       "id": "P9-t3-2@1",
@@ -18247,6 +18878,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P12-t5@2",
+      "visibility": "public",
+      "paperId": "P12",
+      "version": 2,
+      "title": "Energy bound for the spatial discretization",
+      "statement": "For \\(E(t)=\\frac12\\|\\hat v(t)\\|_2^2+\\epsilon^{-1}\\int_D\\int W(x,\\xi)\\phi(r_{\\hat u(t)})\\,d\\mu\\,dx\\), \\(E(t)\\le(\\sqrt{E(0)}+TC/\\epsilon^{3/2}+\\int_0^T\\|\\hat b(s)\\|_2\\,ds)^2\\) for \\(0\\le t\\le T\\), with \\(C=4C_1\\bar J_{1/2}\\sqrt{|D|}\\).",
+      "assumptions": [
+        "Use the unit-density equation on a measurable body \\(D\\subset\\mathbb R^d\\) and the zero extension convention. Write \\(d\\mu(\\xi)=J(|\\xi|)\\,d\\xi/\\omega_d\\) on the unit ball, \\(\\epsilon>0\\), \\(e_\\xi=\\xi/|\\xi|\\), \\(W(x,\\xi)=\\omega(x)\\omega(x+\\epsilon\\xi)\\) with measurable \\(0\\le\\omega\\le1\\), and \\(r_u=(u(x+\\epsilon\\xi)-u(x))\\cdot e_\\xi/\\sqrt{\\epsilon|\\xi|}\\). Assume \\(\\mu\\) finite with \\(\\bar J_{1/2}=\\int|\\xi|^{-1/2}\\,d\\mu<\\infty\\).",
+        "Use a differentiable nonnegative bounded profile \\(\\phi(r)=f(r^2)\\) with measurable derivative and \\(|\\phi'|\\le C_1\\). The cohesive force is \\(F(u)(x)=\\frac2\\epsilon\\int W(x,\\xi)\\phi'(r_u)e_\\xi/\\sqrt{\\epsilon|\\xi|}\\,d\\mu\\).",
+        "Assume \\(D\\) has finite volume. Use a classical reconstructed solution of (56)–(57) with continuous acceleration and sampled load in \\(L^2\\). With cell-center map \\(\\pi\\) and specified piecewise constant zero-extended representative \\(w\\) of \\(\\hat u\\), require \\(w(t,x)=w(t,\\pi x)\\) for every \\(x\\in D\\) and \\(\\hat u_{tt}(t,x)-\\hat b(t,x)=F(w(t))(\\pi x)\\) for almost every \\(x\\in D\\)."
+      ],
+      "locator": "Theorem 5, (56)–(63), printed pp. 924–926, PDF pp. 19–21. Compare (4)–(7), PDF p. 4.",
+      "scope": "The kinetic term in (4) is missing the square used by (5) and by the energy argument. This version squares the velocity norm and makes the bounded profile derivative in (62) explicit.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/FiniteDiffNonLocal.pdf",
+      "sourceVersion": "Published version (2018)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The kinetic term in (4) is missing the square used by (5) and by the energy argument. This version squares the velocity norm and makes the bounded profile derivative in (62) explicit."
+      ]
+    },
+    {
       "id": "P12-t6@1",
       "visibility": "public",
       "paperId": "P12",
@@ -18292,6 +18950,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P18-t2-1@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Unique evolution for a fixed horizon",
+      "statement": "At every fixed positive horizon the antiplane motion equation \\(\\rho u_{tt}=-\\nabla PD^\\epsilon(u)+b\\) with the prescribed displacement and velocity has a unique \\(C^2\\) solution in the zero-extension \\(L^2\\) space on \\([0,T]\\).",
+      "assumptions": [
+        "Use the two-dimensional antiplane potential (1.1), (1.5), a measurable body, zero exterior displacement, positive density \\(\\rho\\) and a nonnegative bounded measurable radial influence on the unit disk.",
+        "Use the data of (2.7) and \\(b\\in C^1([0,T];L^2(D))\\). The argument in fact works for arbitrary \\(L^2\\) initial data and a continuous force.",
+        "For the rescaled scalar energy \\(\\phi(r)=f(r^2)\\), assume \\(\\phi(0)=0\\), \\(\\phi\\ge0\\) and a globally Lipschitz derivative \\(\\phi'\\) with \\(\\phi'(0)=0\\). Use the variational gradient of the body-based bond energy."
+      ],
+      "locator": "Theorem 2.1, (2.9), printed p. 28 (PDF p. 8), and §4.1.",
+      "scope": "Smoothness on bounded intervals alone does not supply the global force estimate. The additional Lipschitz hypothesis makes the fixed-horizon argument valid without asserting the printed horizon dependence. The nonzero load remains in the integral equation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Smoothness on bounded intervals alone does not supply the global force estimate. The additional Lipschitz hypothesis makes the fixed-horizon argument valid without asserting the printed horizon dependence. The nonzero load remains in the integral equation."
+      ]
+    },
+    {
       "id": "P18-t2-2@1",
       "visibility": "public",
       "paperId": "P18",
@@ -18335,6 +19020,36 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P18-t2-3@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Concentration of unstable neighborhoods",
+      "statement": "The fully failed centroid sets \\(C_{\\delta,t}^0\\) of (2.26) shrink as \\(\\delta\\) decreases, with area at most \\(L\\delta\\) for a common constant \\(L\\). For every \\(0\\le\\alpha<1\\) and every time the intersection of \\(C_{\\delta,t}^\\alpha\\) over all \\(\\delta>0\\) has zero area.",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^2\\) with scalar zero extension, put \\(r_u(x,z)=(u(x+z)-u(x))/\\sqrt{|z|}\\). For any sequence of positive horizons use \\(P^\\epsilon(u)=\\epsilon^{-3}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_D\\phi(r_u(x,z))\\,dx\\,dz\\).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary.",
+        "Use dyadic horizons \\(\\epsilon_n=2^{-n-1}\\) for \\(n\\ge0\\) and a common positive normalizer \\(m\\) making \\(|z|J(|z|/\\epsilon)\\,dz/(m\\epsilon^3)\\) on \\(B_\\epsilon\\) a probability. A bond is unstable when \\(|r_u|>\\bar r\\), where \\(\\phi\\ge c>0\\) on this range.",
+        "Use (2.25) for \\(0<\\alpha<1\\) and (2.26), fraction exactly one, for \\(\\alpha=0\\)."
+      ],
+      "locator": "Theorem 2.3 and (2.21)–(2.28), printed pp. 30–31, PDF pp. 10–11. See also (4.81)–(4.84), PDF p. 28.",
+      "scope": "Use the explicit zero-extension segment hypothesis to control the initial energy including exterior jumps. Use the fraction-one definition at exponent zero without identifying it with the intersection of the positive-exponent definitions.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.3",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Use the explicit zero-extension segment hypothesis to control the initial energy including exterior jumps. Use the fraction-one definition at exponent zero without identifying it with the intersection of the positive-exponent definitions."
+      ]
     },
     {
       "id": "P18-t3-1@1",
@@ -18450,6 +19165,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P18-t4-1@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Uniform mechanical energy bound",
+      "statement": "There is a constant \\(C\\) independent of the horizon and \\(t\\in[0,T]\\) such that \\(P^\\epsilon(u(t))+\\rho\\|v(t)\\|_2^2/2\\le C\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^2\\) with scalar zero extension, put \\(r_u(x,z)=(u(x+z)-u(x))/\\sqrt{|z|}\\). For any sequence of positive horizons use \\(P^\\epsilon(u)=\\epsilon^{-3}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_D\\phi(r_u(x,z))\\,dx\\,dz\\).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary."
+      ],
+      "locator": "Theorem 4.1, (4.4)–(4.7), printed p. 36, PDF p. 16.",
+      "scope": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed."
+      ]
+    },
+    {
       "id": "P18-t4-2@1",
       "visibility": "public",
       "paperId": "P18",
@@ -18473,6 +19216,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P18-t4-2@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Uniform continuity in time in the mean-square norm",
+      "statement": "For all horizons and times in the interval there is one constant \\(K\\) such that \\(\\|u(t)-u(s)\\|_2\\le K|t-s|\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^2\\) with scalar zero extension, put \\(r_u(x,z)=(u(x+z)-u(x))/\\sqrt{|z|}\\). For any sequence of positive horizons use \\(P^\\epsilon(u)=\\epsilon^{-3}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_D\\phi(r_u(x,z))\\,dx\\,dz\\).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary."
+      ],
+      "locator": "Theorem 4.2, (4.8)–(4.9), printed p. 36, PDF p. 16.",
+      "scope": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.2",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed."
+      ]
+    },
+    {
       "id": "P18-t4-3@1",
       "visibility": "public",
       "paperId": "P18",
@@ -18493,6 +19264,35 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P18-t4-3@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Weak limit of the velocities",
+      "statement": "Along a further subsequence the velocities converge weakly in \\(L^2(0,T;L^2(D))\\) to the distributional derivative of the limiting displacement. For every \\(C^1\\) spatial \\(L^2\\)-valued path \\(\\psi\\) vanishing at both endpoints, \\(\\int_0^T\\langle u_t^0,\\psi\\rangle=-\\int_0^T\\langle u^0,\\psi_t\\rangle\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^2\\) with scalar zero extension, put \\(r_u(x,z)=(u(x+z)-u(x))/\\sqrt{|z|}\\). For any sequence of positive horizons use \\(P^\\epsilon(u)=\\epsilon^{-3}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_D\\phi(r_u(x,z))\\,dx\\,dz\\).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary.",
+        "Assume strong spatial \\(L^2\\) convergence to \\(u^0\\) at every time along a given subsequence of the displacements."
+      ],
+      "locator": "Theorem 4.3, (4.19)–(4.21), printed p. 38, PDF p. 18.",
+      "scope": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.3",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed."
+      ]
     },
     {
       "id": "P18-t4-4@1",
@@ -18541,6 +19341,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t2-1@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Upper bound by linear elastic fracture energy",
+      "statement": "For every positive horizon the interior-base energy of (1.3) and the potential over all base points satisfy \\(PD^\\epsilon(u_0)\\le P^\\epsilon(u_0)\\le U(A\\int_{\\mathbb R^d}g\\,dx+BH)\\), where \\(U\\) bounds \\(J\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^d\\), \\(d\\ge2\\), extend vector fields by zero. Put \\(r_u(x,z)=(u(x+z)-u(x))\\cdot(z/|z|)/\\sqrt{|z|}\\). For positive horizons use \\(P^\\epsilon(u)=(\\epsilon |B_\\epsilon|)^{-1}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_{\\mathbb R^d}\\phi(r_u(x,z))\\,dx\\,dz\\), including both orientations of crossing bonds as required by (2.13).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary.",
+        "Take \\(u_0\\in L^2(D;\\mathbb R^d)\\), with zero extension."
+      ],
+      "locator": "Theorem 2.1, (2.6)–(2.7), printed p. 151, PDF p. 9. Compare (1.3), PDF p. 3.",
+      "scope": "The interior LEFM quantity in (2.6) misses jumps of the zero extension across the boundary. This revised non-sharp comparison uses an explicit full-space segment condition, charges boundary crossings and makes no claim for the printed interior-only constants.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The interior LEFM quantity in (2.6) misses jumps of the zero extension across the boundary. This revised non-sharp comparison uses an explicit full-space segment condition, charges boundary crossings and makes no claim for the printed interior-only constants."
+      ]
+    },
+    {
       "id": "P19-t2-2@1",
       "visibility": "public",
       "paperId": "P19",
@@ -18561,6 +19389,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t2-2@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Kinetic and cohesive energy bound",
+      "statement": "There is a constant \\(C\\) independent of the horizon and \\(t\\in[0,T]\\) such that \\(P^\\epsilon(u(t))+\\rho\\|v(t)\\|_2^2/2\\le C\\). The same bound holds for the interior-base energy in (1.3).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^d\\), \\(d\\ge2\\), extend vector fields by zero. Put \\(r_u(x,z)=(u(x+z)-u(x))\\cdot(z/|z|)/\\sqrt{|z|}\\). For positive horizons use \\(P^\\epsilon(u)=(\\epsilon |B_\\epsilon|)^{-1}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_{\\mathbb R^d}\\phi(r_u(x,z))\\,dx\\,dz\\), including both orientations of crossing bonds as required by (2.13).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary."
+      ],
+      "locator": "Theorem 2.2, (2.16), printed p. 152, PDF p. 10. See also (1.3) and (2.13).",
+      "scope": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed."
+      ]
     },
     {
       "id": "P19-t2-3@1",
@@ -18585,6 +19441,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t2-3@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Lipschitz dependence on time",
+      "statement": "For all horizons and times in the interval there is one constant \\(K\\) such that \\(\\|u(t)-u(s)\\|_2\\le K|t-s|\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^d\\), \\(d\\ge2\\), extend vector fields by zero. Put \\(r_u(x,z)=(u(x+z)-u(x))\\cdot(z/|z|)/\\sqrt{|z|}\\). For positive horizons use \\(P^\\epsilon(u)=(\\epsilon |B_\\epsilon|)^{-1}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_{\\mathbb R^d}\\phi(r_u(x,z))\\,dx\\,dz\\), including both orientations of crossing bonds as required by (2.13).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary."
+      ],
+      "locator": "Theorem 2.3, (2.17), printed p. 152, PDF p. 10.",
+      "scope": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.3",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed."
+      ]
+    },
+    {
       "id": "P19-t2-4@1",
       "visibility": "public",
       "paperId": "P19",
@@ -18605,6 +19489,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t2-4@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Work balance for vector displacements",
+      "statement": "With \\(P(u)=\\int\\phi(r_u(x,z))\\,d\\mu\\) and \\(E(t)=P(u(t))+\\rho\\|v(t)\\|_H^2/2-\\langle b(t),u(t)\\rangle\\), one has \\(E(t)=E(0)-\\int_0^t\\langle b'(s),u(s)\\rangle\\,ds\\) for all \\(t\\in[0,T]\\).",
+      "assumptions": [
+        "Let \\(D\\subset\\mathbb R^d\\) be measurable, \\(d\\ge2\\), \\(\\epsilon,\\rho>0\\) fixed, \\(T\\ge0\\), and \\(u_0,v_0\\in H=L^2(D;\\mathbb R^d)\\) with zero extension. Write \\(e_z=z/|z|\\), \\(r_u(x,z)=(u(x+z)-u(x))\\cdot e_z/\\sqrt{|z|}\\).",
+        "Use \\(d\\mu=J(|z|/\\epsilon)\\,dz\\,dx/(\\epsilon|B_\\epsilon|)\\) on \\(B_\\epsilon\\times\\mathbb R^d\\) with measurable nonnegative bounded \\(J\\) on \\([0,1]\\). The cohesive profile \\(\\phi(r)=f(r^2)\\) is differentiable and nonnegative, \\(\\phi(0)=0\\), with measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\).",
+        "Keep the force (2.13), characterized by \\(\\langle G(u),w\\rangle=-2\\int\\phi'(r_u(x,z))\\,w(x)\\cdot e_z/\\sqrt{|z|}\\,d\\mu\\).",
+        "Take \\(b\\in C^1([0,T];H)\\) and a classical solution of \\(u'=v\\), \\(\\rho v'=b-G(u)\\) with the given data. In \\(P\\) count both orientations of each bond crossing the boundary, integrating over all base points after zero extension."
+      ],
+      "locator": "Theorem 2.4 and (2.13), (2.18)–(2.20), printed p. 152, PDF p. 10. Compare (1.3), PDF p. 3.",
+      "scope": "The interior-base potential (1.3) counts a crossing bond once, whereas the force (2.13) counts it twice. Including the reverse orientation in the potential restores the work cancellation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.4",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The interior-base potential (1.3) counts a crossing bond once, whereas the force (2.13) counts it twice. Including the reverse orientation in the potential restores the work cancellation."
+      ]
     },
     {
       "id": "P19-t4-1@1",
@@ -18628,6 +19540,35 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t4-1@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Volume of the process zone",
+      "statement": "There exists a common upper bound \\(C>0\\) on mechanical energy for which, at each horizon and time and every \\(\\theta>0\\), the process zone of (4.1)–(4.2) has volume at most \\(\\epsilon\\omega_d C/(\\theta m c)\\).",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^d\\), \\(d\\ge2\\), extend vector fields by zero. Put \\(r_u(x,z)=(u(x+z)-u(x))\\cdot(z/|z|)/\\sqrt{|z|}\\). For positive horizons use \\(P^\\epsilon(u)=(\\epsilon |B_\\epsilon|)^{-1}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_{\\mathbb R^d}\\phi(r_u(x,z))\\,dx\\,dz\\), including both orientations of crossing bonds as required by (2.13).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary.",
+        "Write \\(\\omega_d=|B_1|\\) and take a common \\(m>0\\) normalizing \\(J(|z|/\\epsilon)\\,dz/(m\\epsilon^d)\\) on \\(B_\\epsilon\\) to a probability. Let \\(\\phi(a)\\ge c>0\\) when \\(|a|>\\bar r\\). The zone consists of points in the body where the probability of the event \\(|r_u|>\\bar r\\) exceeds \\(\\theta\\)."
+      ],
+      "locator": "Theorem 4.1 and (4.1)–(4.4), printed pp. 155–156, PDF pp. 13–14. See (6.108)–(6.113), PDF p. 36.",
+      "scope": "The conversion from (1.2) to (6.109) requires the unit-ball volume. Use a uniform mechanical bound obtained from the zero-extension segment estimate, including the boundary contribution missed by an interior-only crack energy. No use is made of the printed C(t) in (4.4).",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The conversion from (1.2) to (6.109) requires the unit-ball volume. Use a uniform mechanical bound obtained from the zero-extension segment estimate, including the boundary contribution missed by an interior-only crack energy. No use is made of the printed C(t) in (4.4)."
+      ]
     },
     {
       "id": "P19-t5-1@1",
@@ -18743,6 +19684,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t6-1@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Existence for the mesoscopic system",
+      "statement": "For each fixed horizon the initial value problem \\(u'=v\\), \\(\\rho v'=b-G(u)\\) with \\((u(0),v(0))=(u_0,v_0)\\) has a unique \\(C^1\\) solution in \\(H\\times H\\) on \\([0,T]\\).",
+      "assumptions": [
+        "Let \\(D\\subset\\mathbb R^d\\) be measurable, \\(d\\ge2\\), \\(\\epsilon,\\rho>0\\) fixed, \\(T\\ge0\\), and \\(u_0,v_0\\in H=L^2(D;\\mathbb R^d)\\) with zero extension. Write \\(e_z=z/|z|\\), \\(r_u(x,z)=(u(x+z)-u(x))\\cdot e_z/\\sqrt{|z|}\\).",
+        "Use \\(d\\mu=J(|z|/\\epsilon)\\,dz\\,dx/(\\epsilon|B_\\epsilon|)\\) on \\(B_\\epsilon\\times\\mathbb R^d\\) with measurable nonnegative bounded \\(J\\) on \\([0,1]\\). The cohesive profile \\(\\phi(r)=f(r^2)\\) is differentiable and nonnegative, \\(\\phi(0)=0\\), with measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\).",
+        "Keep the force (2.13), characterized by \\(\\langle G(u),w\\rangle=-2\\int\\phi'(r_u(x,z))\\,w(x)\\cdot e_z/\\sqrt{|z|}\\,d\\mu\\).",
+        "Assume \\(\\phi'\\) is globally Lipschitz and \\(b\\in C([0,T];H)\\)."
+      ],
+      "locator": "Theorem 6.1 and (6.1)–(6.3), printed pp. 161–162, PDF pp. 19–20. Force (2.13), PDF p. 10.",
+      "scope": "Estimate (6.3) does not justify the stated inverse-horizon scaling. This version uses a Lipschitz profile derivative and a finite operator norm at each fixed horizon, without asserting a bound of order \\(\\epsilon^{-1}\\).",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Estimate (6.3) does not justify the stated inverse-horizon scaling. This version uses a Lipschitz profile derivative and a finite operator norm at each fixed horizon, without asserting a bound of order \\(\\epsilon^{-1}\\)."
+      ]
+    },
+    {
       "id": "P19-t6-2@1",
       "visibility": "public",
       "paperId": "P19",
@@ -18854,6 +19823,35 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t6-6@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Weak convergence of cohesive velocities",
+      "statement": "Along a further subsequence the velocities converge weakly in \\(L^2(0,T;L^2(D))\\) to the distributional derivative of the limiting displacement. For every \\(C^1\\) spatial \\(L^2\\)-valued path \\(\\psi\\) vanishing at both endpoints, \\(\\int_0^T\\langle u_t^0,\\psi\\rangle=-\\int_0^T\\langle u^0,\\psi_t\\rangle\\). Here the spatial fields have \\(d\\) components.",
+      "assumptions": [
+        "On a measurable body \\(D\\subset\\mathbb R^d\\), \\(d\\ge2\\), extend vector fields by zero. Put \\(r_u(x,z)=(u(x+z)-u(x))\\cdot(z/|z|)/\\sqrt{|z|}\\). For positive horizons use \\(P^\\epsilon(u)=(\\epsilon |B_\\epsilon|)^{-1}\\int_{|z|<\\epsilon} J(|z|/\\epsilon)\\int_{\\mathbb R^d}\\phi(r_u(x,z))\\,dx\\,dz\\), including both orientations of crossing bonds as required by (2.13).",
+        "Use a differentiable nonnegative profile \\(\\phi(r)=f(r^2)\\) with \\(\\phi(0)=0\\), measurable derivative satisfying \\(|\\phi'(r)|\\le M|r|\\), and \\(\\phi(r)\\le\\min(Ar^2,B)\\) for finite nonnegative constants \\(A,B,M\\). The radial influences on the unit ball are measurable and nonnegative with a common finite upper bound.",
+        "Use common \\(L^2\\) initial data, density \\(\\rho>0\\) and a continuous \\(L^2\\) load \\(b\\) on \\([0,T]\\). At each horizon take a classical motion \\(u_t=v\\), \\(\\rho v_t=b-\\nabla P^\\epsilon(u)\\) for that potential.",
+        "For the zero-extended initial field assume a nonnegative \\(g\\in L^1(\\mathbb R^d)\\) and a finite \\(H\\ge0\\). For almost every offset \\(z\\), a measurable exceptional set \\(B_z\\) has volume at most \\(H|z|\\). For almost every \\(x\\notin B_z\\), require \\(r_{u_0}(x,z)^2\\le |z|\\int_0^1 g(x+sz)\\,ds\\). Include boundary jumps in the exceptional segments when necessary.",
+        "Assume strong spatial \\(L^2\\) convergence to \\(u^0\\) at every time along a given sequence of horizons tending to zero."
+      ],
+      "locator": "Theorem 6.6, (6.35), printed p. 167, PDF p. 25.",
+      "scope": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.6",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed."
+      ]
+    },
+    {
       "id": "P19-t6-7@1",
       "visibility": "public",
       "paperId": "P19",
@@ -18920,6 +19918,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t6-9@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Energy bound on one-dimensional slices",
+      "statement": "For \\(h>0\\) the slice energy satisfies \\(\\int_D h^{-1} f\\big(h((u(t+h)-u(t))/h)^2\\big)\\,dt\\le A\\int_{\\mathbb R}|u'(t)|^2\\,dt+B\\#J\\).",
+      "assumptions": [
+        "Take the one-dimensional zero-extended slice \\(u\\) of (6.119), measurable on the full line, with \\(u,u'\\in L^2(\\mathbb R)\\). Use a finite jump set \\(J\\) including all endpoint jumps. Assume \\(u\\) is absolutely continuous on every closed interval missing \\(J\\). The integral on the left restricts the base point to the section \\(D\\).",
+        "Assume \\(f\\) is measurable, \\(A,B\\ge0\\) and \\(0\\le f(r)\\le\\min(Ar,B)\\) for every \\(r\\ge0\\), as in (6.122)."
+      ],
+      "locator": "Theorem 6.9, (6.118)–(6.126), printed pp. 180–181, PDF pp. 38–39.",
+      "scope": "A forward segment may cross an endpoint of the section without meeting an interior jump. The corrected bound charges the jump set of the entire zero extension, including those endpoints.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.9",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "A forward segment may cross an endpoint of the section without meeting an interior jump. The corrected bound charges the jump set of the entire zero extension, including those endpoints."
+      ]
     },
     {
       "id": "P19-t6-10@1",
@@ -19527,6 +20551,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G1-t2-2@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Noise variance after Gaussian convolution",
+      "statement": "For \\(r_n=\\varepsilon_n/h_n\\), the variance of the Gaussian-filtered noise at the origin divided by \\(r_n^2\\) tends to \\(\\sigma^2/(8\\pi)\\). Each pixel weight is the integral of the Gaussian kernel over that pixel.",
+      "assumptions": [
+        "At each resolution take a finite family of disjoint half-open square pixels of side \\(r_n>0\\) in bandwidth units, with \\(r_n\\to0\\). Each fixed point of the rescaled plane eventually lies in the observed window.",
+        "Pixel values are pairwise independent with common finite variance \\(\\sigma^2\\) at each resolution."
+      ],
+      "locator": "Theorem 2.2, PDF p. 6",
+      "scope": "The whole-plane constant requires avoiding a persistent boundary truncation. The scaled windows exhaust the plane for interior sampling as the bandwidth tends to zero. This also specifies the asymptotic meaning of the approximation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The whole-plane constant requires avoiding a persistent boundary truncation. The scaled windows exhaust the plane for interior sampling as the bandwidth tends to zero. This also specifies the asymptotic meaning of the approximation."
+      ]
+    },
+    {
       "id": "G1-t2-3@1",
       "visibility": "public",
       "paperId": "G1",
@@ -19591,6 +20641,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G1-t2-5@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Method noise of total variation minimization",
+      "statement": "A finite-variation image \\(w\\) minimizes \\(\\operatorname{TV}(v)+\\lambda\\|v-u\\|_2^2\\) over all finite-variation competitors if and only if there is a weak curvature \\(k\\in-\\partial\\operatorname{TV}(w)\\) satisfying \\(u-w=-(2\\lambda)^{-1}k\\).",
+      "assumptions": [
+        "Work in the real \\(L^2\\) image space with \\(\\lambda>0\\). Define \\(\\operatorname{TV}(v)=\\sup_{z\\in K}\\langle z,v\\rangle\\) using the divergences of compactly supported smooth test fields of magnitude at most one. The proof allows any test set \\(K\\) containing zero.",
+        "Use the finite domain of this support function. Weak curvature means \\(\\operatorname{TV}(w)+\\langle-k,v-w\\rangle\\le\\operatorname{TV}(v)\\) for every such competitor."
+      ],
+      "locator": "Theorem 2.5, PDF p. 9",
+      "scope": "Pointwise level-line curvature can be undefined on flat regions. A negative L² subgradient gives a meaningful residual there and preserves the sign and factor in the formula.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.5",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Pointwise level-line curvature can be undefined on flat regions. A negative L² subgradient gives a meaningful residual there and preserves the sign and factor in the formula."
+      ]
     },
     {
       "id": "G1-t2-8@1",
@@ -19659,6 +20735,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G1-t3-2@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Minimum risk for a diagonal estimator",
+      "statement": "Write \\(a_i=\\sum_x g_i(x)u(x)\\) and \\(w_i=\\sum_x g_i(x)^2\\). Among fixed real diagonal multipliers on the noisy coefficients, \\(b_i=a_i^2/(a_i^2+w_i\\sigma^2)\\) minimizes the expected squared pixel error. Its value is \\(\\sum_i w_i^2a_i^2\\sigma^2/(a_i^2+w_i\\sigma^2)\\). Choose zero in a null coordinate with zero denominator.",
+      "assumptions": [
+        "Use a finite real image grid, a deterministic image \\(u\\), and an orthogonal family \\(g_i\\) with the same analysis and synthesis vectors. Require \\(\\sum_i\\langle g_i,v\\rangle g_i=v\\) for every image \\(v\\) as in (3.1). For an orthogonal basis this fixes unit normalization.",
+        "Pixel noises are pairwise independent and centered with common finite variance \\(\\sigma^2\\). Multipliers are fixed before observing the noise."
+      ],
+      "locator": "Theorem 3.2, PDF pp. 15–16",
+      "scope": "The same dot products and synthesis vectors require the reconstruction identity. Rescaling the basis independently can invalidate that identity. Data-dependent multipliers are outside the quadratic minimization.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The same dot products and synthesis vectors require the reconstruction identity. Rescaling the basis independently can invalidate that identity. Data-dependent multipliers are outside the quadratic minimization."
+      ]
+    },
+    {
       "id": "G1-t3-3@1",
       "visibility": "public",
       "paperId": "G1",
@@ -19679,6 +20781,31 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G1-t3-3@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Residual of the empirical Wiener filter",
+      "statement": "With \\(a_j\\) the coordinates of the observed window \\(v\\), the residual at the center \\(i\\) is \\(v(i)-\\operatorname{EWF}(v)(i)=\\sum_{|a_j|<\\mu}a_jg_j(i)+\\sum_{|a_j|\\ge\\mu}\\mu^2a_jg_j(i)/a_j^2\\). The zero-input contribution is zero.",
+      "assumptions": [
+        "Take a finite real basis of the selected window, using inverse synthesis coordinates. An orthonormal window transform is a special case. Use \\(\\mu\\ge0\\) and the multiplier \\(\\max(0,(a_j^2-\\mu^2)/a_j^2)\\) with zero output on a zero coefficient."
+      ],
+      "locator": "Theorem 3.3, PDF p. 17",
+      "scope": "Subtract the filtered observation from the observed center value. Using the clean image in the first term leaves an additional noise term.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.3",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Subtract the filtered observation from the observed center value. Using the clean image in the first term leaves an additional noise term."
+      ]
     },
     {
       "id": "G1-t3-4@1",
@@ -19703,6 +20830,31 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G1-t3-4@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Components removed by hard thresholding",
+      "statement": "For \\(a_j\\) the input image coordinates, hard thresholding removes \\(\\sum_{|a_j|\\le\\mu}a_jg_j\\).",
+      "assumptions": [
+        "Use a finite real wavelet basis and a threshold \\(\\mu\\ge0\\). Keep a coefficient exactly when \\(|a_j|>\\mu\\) as in Section 3.2."
+      ],
+      "locator": "Theorem 3.4, PDF p. 18",
+      "scope": "The strict retention rule discards coefficients exactly at the threshold. The residual must include equality.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.4",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The strict retention rule discards coefficients exactly at the threshold. The residual must include equality."
+      ]
+    },
+    {
       "id": "G1-t3-5@1",
       "visibility": "public",
       "paperId": "G1",
@@ -19723,6 +20875,31 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G1-t3-5@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Components removed by soft thresholding",
+      "statement": "For \\(a_j\\) the input image coordinates, soft thresholding removes \\(\\sum_{|a_j|\\le\\mu}a_j g_j+\\mu\\sum_{|a_j|>\\mu}\\operatorname{sgn}(a_j)g_j\\).",
+      "assumptions": [
+        "Use a finite real wavelet basis and \\(\\mu\\ge0\\). Keep \\(a_j-\\mu\\operatorname{sgn}(a_j)\\) if \\(|a_j|>\\mu\\) and zero otherwise."
+      ],
+      "locator": "Theorem 3.5, PDF p. 18",
+      "scope": "The two printed strict sums omit the full signed contribution when the coefficient magnitude equals the threshold.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.5",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The two printed strict sums omit the full signed contribution when the coefficient magnitude equals the threshold."
+      ]
     },
     {
       "id": "G1-t3-6@1",
@@ -19791,6 +20968,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G1-t5-6@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Conditional prediction from the neighboring pixels",
+      "statement": "For \\(V=U+A+g(U)B\\) at the center, \\(\\mathbb E[V\\mid\\mathcal M]=M:=\\mathbb E[U\\mid\\mathcal M]\\) almost surely. For any square-integrable patch predictor \\(Y\\), the conditional excess mean squared error over \\(M\\) equals \\((M-Y)^2\\) almost surely, so \\(M\\) also minimizes unconditional squared error.",
+      "assumptions": [
+        "The patch information \\(\\mathcal M\\) excludes the center. It is contained in a sigma-algebra \\(\\mathcal H\\) also containing the clean center \\(U\\in L^2\\). The centered integrable center noises \\(A,B\\) are measurable with respect to a sigma-algebra independent of \\(\\mathcal H\\).",
+        "Take a measurable \\(g\\) with \\(g(U)B\\) integrable. Each comparison predictor is \\(\\mathcal M\\)-measurable."
+      ],
+      "locator": "Theorem 5.6, PDF p. 25",
+      "scope": "Independence of the two noises from one another does not imply joint independence from the noisy neighbors and clean image. The revision supplies this exogeneity and uses almost-sure conditional identities to avoid arbitrary values on null patches.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.6",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Independence of the two noises from one another does not imply joint independence from the noisy neighbors and clean image. The revision supplies this exogeneity and uses almost-sure conditional identities to avoid arbitrary values on null patches."
+      ]
+    },
+    {
       "id": "G1-t5-7@1",
       "visibility": "public",
       "paperId": "G1",
@@ -19813,6 +21016,31 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G1-t5-7@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Affine least squares estimate",
+      "statement": "The unique affine minimizer of \\(\\mathbb E(Y-a-bX)^2\\) predicts \\(\\mathbb E Y+b_0(X-\\mathbb E X)\\), where \\(b_0=\\operatorname{Cov}(X,Y)/\\operatorname{Var}X\\).",
+      "assumptions": [
+        "Let \\(X\\) and \\(Y\\) be square-integrable real random variables with \\(\\operatorname{Var}X>0\\). The intercept and slope are arbitrary real constants."
+      ],
+      "locator": "Theorem 5.7, PDF p. 28",
+      "scope": "The predictor must be centered by its own mean to satisfy the intercept normal equation. The two means agree in the subsequent additive centered-noise example but may differ in general.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.7",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The predictor must be centered by its own mean to satisfy the intercept normal equation. The two means agree in the subsequent additive centered-noise example but may differ in general."
+      ]
+    },
+    {
       "id": "G2-t5-1@1",
       "visibility": "public",
       "paperId": "G2",
@@ -19833,6 +21061,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G2-t5-1@2",
+      "visibility": "public",
+      "paperId": "G2",
+      "version": 2,
+      "title": "Convergence of the discrete projection algorithm",
+      "statement": "For the row-normalized iteration, \\(\\operatorname{div}_{wd}p^n\\) converges to the divergence of a feasible optimal flux \\(p\\). The images converge to \\(u=f-(2\\lambda)^{-1}\\operatorname{div}_{wd}p\\), the unique minimizer of \\(\\sum_i\\sqrt{\\sum_j w_{ij}(u_j-u_i)^2}+\\lambda\\sum_i(u_i-f_i)^2\\).",
+      "assumptions": [
+        "Use a finite grid with symmetric nonnegative weights, \\(\\lambda>0\\), \\(p^0=0\\) and \\(0<\\tau\\le1/\\|\\operatorname{div}_{wd}\\|^2\\).",
+        "Set \\(d^n=\\nabla_{wd}(\\operatorname{div}_{wd}p^n-2\\lambda f)\\) using (5.1)–(5.2). In (5.3) use \\(p_i^{n+1}=(p_i^n+\\tau d_i^n)/(1+\\tau\\|d_i^n\\|_2)\\) with one Euclidean denominator shared by the entire row."
+      ],
+      "locator": "Theorem 5.1, PDF p. 11",
+      "scope": "The isotropic dual constraint is a Euclidean ball for each row. Componentwise absolute values would produce a different constraint and algorithm.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.1",
+      "sourceUrl": "https://ww3.math.ucla.edu/camreport/cam07-23.pdf",
+      "sourceVersion": "UCLA CAM Report 07-23 (2007)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The isotropic dual constraint is a Euclidean ball for each row. Componentwise absolute values would produce a different constraint and algorithm."
+      ]
     },
     {
       "id": "G5-t1-1@1",
@@ -35542,6 +36796,512 @@
   ],
   "edges": [
     {
+      "id": "repair-E2-t2-2-v2",
+      "kind": "repairs",
+      "from": "E2-t2-2@2",
+      "to": "E2-t2-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.2 (Theorem 2.2, PDF p. 7).",
+      "source": "https://cvgmt.sns.it/media/doc/paper/2385/DiCastro-Kuusi-Palatucci_JFA_2014.pdf",
+      "rationale": "At p = 1 the flux used by the source is undefined at ties. The corrected range restores continuity at zero. A direct smooth-test approximation removes any reliance on identifying different conventions for the test space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E5-t5-2-v2",
+      "kind": "repairs",
+      "from": "E5-t5-2@2",
+      "to": "E5-t5-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.2 (Theorem 5.2, PDF p. 17).",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "rationale": "The zero datum violates the original strict assertion. The additional integrated boundary law makes the passage from the weak equation to a pointwise trace argument explicit. It replaces the disputed boundary inference without assuming positivity.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E6-t6-2-v2",
+      "kind": "repairs",
+      "from": "E6-t6-2@2",
+      "to": "E6-t6-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.2 (Theorem 6.2, PDF p. 17).",
+      "source": "https://arxiv.org/pdf/1104.0306v1",
+      "rationale": "This version specifies the realization of the strong solution and its energy trace. The proof works from (3.6) and the stated convergence. It does not construct the representatives from the Fourier formulation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E6-t9-3-v2",
+      "kind": "repairs",
+      "from": "E6-t9-3@2",
+      "to": "E6-t9-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 9.3 (Theorem 9.3, PDF p. 31).",
+      "source": "https://arxiv.org/pdf/1104.0306v1",
+      "rationale": "The proof starts from these representatives of a strong solution. It does not derive the regularity or identify the Fourier and singular-integral formulations.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E7-t6-1-v2",
+      "kind": "repairs",
+      "from": "E7-t6-1@2",
+      "to": "E7-t6-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.1 (Theorem 6.1, PDF p. 26).",
+      "source": "https://arxiv.org/pdf/1001.0410v2",
+      "rationale": "Pointwise contact does not determine a nonlocal pressure. A bound on the actual outward velocity and admissible moving tests replace the unsupported pressure substitution. The pointwise claim is restricted to Lebesgue representatives.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E8-t2-5-v2",
+      "kind": "repairs",
+      "from": "E8-t2-5@2",
+      "to": "E8-t2-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.5 (Theorem 2.5, PDF p. 6).",
+      "source": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "rationale": "A spectral boundary layer can obstruct the original uniform rate. This version supplies separate analytic assumptions for a delayed comparison and specifies constants for both norms.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E8-t2-6-v2",
+      "kind": "repairs",
+      "from": "E8-t2-6@2",
+      "to": "E8-t2-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.6 (Theorem 2.6, PDF p. 7).",
+      "source": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "rationale": "The unqualified spectral assertion lacks matching boundary powers. This version spells out the analytic inputs and derives a delay proportional to the weighted mass raised to 1-m.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E8-t5-2-v2",
+      "kind": "repairs",
+      "from": "E8-t5-2@2",
+      "to": "E8-t5-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.2 (Theorem 5.2, PDF p. 18).",
+      "source": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "rationale": "The original spectral lower estimate fails for some orders. This conditional version specifies the boundary behavior and the two-time potential identity needed to derive the lower estimate, without assuming a pointwise lower bound on the solution.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-F5-t4-1-v2",
+      "kind": "repairs",
+      "from": "F5-t4-1@2",
+      "to": "F5-t4-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.1 (Theorem 4.1, PDF p. 6).",
+      "source": "https://arxiv.org/pdf/0905.1183v1",
+      "rationale": "State the normalized boundary convention from p. 6 and finite energy for minimizers explicitly. Deriving (2.2) by canceling the common energy requires that it be finite. The standalone subsolution estimate needs no such cancellation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t2-2-v2",
+      "kind": "repairs",
+      "from": "G1-t2-2@2",
+      "to": "G1-t2-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.2 (Theorem 2.2, PDF p. 6).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "The whole-plane constant requires avoiding a persistent boundary truncation. The scaled windows exhaust the plane for interior sampling as the bandwidth tends to zero. This also specifies the asymptotic meaning of the approximation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t2-5-v2",
+      "kind": "repairs",
+      "from": "G1-t2-5@2",
+      "to": "G1-t2-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.5 (Theorem 2.5, PDF p. 9).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "Pointwise level-line curvature can be undefined on flat regions. A negative L² subgradient gives a meaningful residual there and preserves the sign and factor in the formula.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t3-2-v2",
+      "kind": "repairs",
+      "from": "G1-t3-2@2",
+      "to": "G1-t3-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.2 (Theorem 3.2, PDF pp. 15–16).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "The same dot products and synthesis vectors require the reconstruction identity. Rescaling the basis independently can invalidate that identity. Data-dependent multipliers are outside the quadratic minimization.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t3-3-v2",
+      "kind": "repairs",
+      "from": "G1-t3-3@2",
+      "to": "G1-t3-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.3 (Theorem 3.3, PDF p. 17).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "Subtract the filtered observation from the observed center value. Using the clean image in the first term leaves an additional noise term.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t3-4-v2",
+      "kind": "repairs",
+      "from": "G1-t3-4@2",
+      "to": "G1-t3-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.4 (Theorem 3.4, PDF p. 18).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "The strict retention rule discards coefficients exactly at the threshold. The residual must include equality.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t3-5-v2",
+      "kind": "repairs",
+      "from": "G1-t3-5@2",
+      "to": "G1-t3-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.5 (Theorem 3.5, PDF p. 18).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "The two printed strict sums omit the full signed contribution when the coefficient magnitude equals the threshold.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t5-6-v2",
+      "kind": "repairs",
+      "from": "G1-t5-6@2",
+      "to": "G1-t5-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.6 (Theorem 5.6, PDF p. 25).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "Independence of the two noises from one another does not imply joint independence from the noisy neighbors and clean image. The revision supplies this exogeneity and uses almost-sure conditional identities to avoid arbitrary values on null patches.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G1-t5-7-v2",
+      "kind": "repairs",
+      "from": "G1-t5-7@2",
+      "to": "G1-t5-7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.7 (Theorem 5.7, PDF p. 28).",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "rationale": "The predictor must be centered by its own mean to satisfy the intercept normal equation. The two means agree in the subsequent additive centered-noise example but may differ in general.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G2-t5-1-v2",
+      "kind": "repairs",
+      "from": "G2-t5-1@2",
+      "to": "G2-t5-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.1 (Theorem 5.1, PDF p. 11).",
+      "source": "https://ww3.math.ucla.edu/camreport/cam07-23.pdf",
+      "rationale": "The isotropic dual constraint is a Euclidean ball for each row. Componentwise absolute values would produce a different constraint and algorithm.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-M1-result-4-v2",
+      "kind": "repairs",
+      "from": "M1-result-4@2",
+      "to": "M1-result-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.4 (Section 4.2, p. 11, Theorem 4.4 and (4.9)).",
+      "source": "https://ira.lib.polyu.edu.hk/bitstream/10397/77829/1/Qiao_Stabilized_Linear_Semi-Implicit.pdf",
+      "rationale": "The square dropped on p. 13 need not have a nonnegative coefficient under (4.9) alone. Keeping both squares only requires \\(S=b^2+c^2+(b+c)^2\\le 6A+4\\) for the two earlier nodal values. If \\(A\\ge2/3\\), (4.9) gives this directly. With the startup bound (4.5), the current and preceding nodal bounds give \\(S\\le6A+2\\) even at the first step.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N4-result-1-v2",
+      "kind": "repairs",
+      "from": "N4-result-1@2",
+      "to": "N4-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (Abstract, pp. 1363–1364).",
+      "source": "https://www.columbia.edu/~qd2125/Res/tdg16acm.pdf",
+      "rationale": "The abstract only summarizes the joint limit. Theorem 16 supplies the precise norm, the common load and the conforming approximation hypothesis needed to state and prove it.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P12-t5-v2",
+      "kind": "repairs",
+      "from": "P12-t5@2",
+      "to": "P12-t5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5 (Theorem 5, PDF p. 19).",
+      "source": "https://www.math.lsu.edu/~lipton/FiniteDiffNonLocal.pdf",
+      "rationale": "The kinetic term in (4) is missing the square used by (5) and by the energy argument. This version squares the velocity norm and makes the bounded profile derivative in (62) explicit.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P18-t2-1-v2",
+      "kind": "repairs",
+      "from": "P18-t2-1@2",
+      "to": "P18-t2-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.1 (Theorem 2.1, PDF p. 8).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "Smoothness on bounded intervals alone does not supply the global force estimate. The additional Lipschitz hypothesis makes the fixed-horizon argument valid without asserting the printed horizon dependence. The nonzero load remains in the integral equation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P18-t2-3-v2",
+      "kind": "repairs",
+      "from": "P18-t2-3@2",
+      "to": "P18-t2-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.3 (Theorem 2.3, PDF p. 11).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "Use the explicit zero-extension segment hypothesis to control the initial energy including exterior jumps. Use the fraction-one definition at exponent zero without identifying it with the intersection of the positive-exponent definitions.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P18-t4-1-v2",
+      "kind": "repairs",
+      "from": "P18-t4-1@2",
+      "to": "P18-t4-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.1 (Theorem 4.1, PDF p. 16).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P18-t4-2-v2",
+      "kind": "repairs",
+      "from": "P18-t4-2@2",
+      "to": "P18-t4-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.2 (Theorem 4.2, PDF p. 16).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P18-t4-3-v2",
+      "kind": "repairs",
+      "from": "P18-t4-3@2",
+      "to": "P18-t4-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.3 (Theorem 4.3, PDF p. 18).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "An interior jump estimate alone may miss the trace on the boundary. Use an explicit segment estimate for the zero extension, including boundary crossings. No deduction of this geometric condition from interior SBV alone is claimed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t2-1-v2",
+      "kind": "repairs",
+      "from": "P19-t2-1@2",
+      "to": "P19-t2-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.1 (Theorem 2.1, PDF p. 9).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "The interior LEFM quantity in (2.6) misses jumps of the zero extension across the boundary. This revised non-sharp comparison uses an explicit full-space segment condition, charges boundary crossings and makes no claim for the printed interior-only constants.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t2-2-v2",
+      "kind": "repairs",
+      "from": "P19-t2-2@2",
+      "to": "P19-t2-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.2 (Theorem 2.2, PDF p. 10).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t2-3-v2",
+      "kind": "repairs",
+      "from": "P19-t2-3@2",
+      "to": "P19-t2-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.3 (Theorem 2.3, PDF p. 10).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t2-4-v2",
+      "kind": "repairs",
+      "from": "P19-t2-4@2",
+      "to": "P19-t2-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.4 (Theorem 2.4, PDF p. 10).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "The interior-base potential (1.3) counts a crossing bond once, whereas the force (2.13) counts it twice. Including the reverse orientation in the potential restores the work cancellation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t4-1-v2",
+      "kind": "repairs",
+      "from": "P19-t4-1@2",
+      "to": "P19-t4-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.1 (Theorem 4.1, PDF p. 14).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "The conversion from (1.2) to (6.109) requires the unit-ball volume. Use a uniform mechanical bound obtained from the zero-extension segment estimate, including the boundary contribution missed by an interior-only crack energy. No use is made of the printed C(t) in (4.4).",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t6-1-v2",
+      "kind": "repairs",
+      "from": "P19-t6-1@2",
+      "to": "P19-t6-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.1 (Theorem 6.1, PDF p. 19).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "Estimate (6.3) does not justify the stated inverse-horizon scaling. This version uses a Lipschitz profile derivative and a finite operator norm at each fixed horizon, without asserting a bound of order \\(\\epsilon^{-1}\\).",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t6-6-v2",
+      "kind": "repairs",
+      "from": "P19-t6-6@2",
+      "to": "P19-t6-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.6 (Theorem 6.6, PDF p. 25).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "Use the segment condition on the zero extension to account for boundary jumps. The motion uses the all-base-point energy corresponding to force (2.13). No estimate for boundary jumps from interior SBD alone is assumed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t6-9-v2",
+      "kind": "repairs",
+      "from": "P19-t6-9@2",
+      "to": "P19-t6-9@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.9 (Theorem 6.9, PDF p. 38).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "A forward segment may cross an endpoint of the section without meeting an interior jump. The corrected bound charges the jump set of the entire zero extension, including those endpoints.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P6-result-6-v2",
+      "kind": "repairs",
+      "from": "P6-result-6@2",
+      "to": "P6-result-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4 (Section 5, p. 12, Theorem 4).",
+      "source": "https://arxiv.org/pdf/1710.05119v1",
+      "rationale": "Section 5 (p. 8) imposes zero mean. Theorem 4 (p. 12) is read on the corresponding mean-zero periodic Sobolev subspace, since constants outside that subspace cannot be approximated in the graph norm.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P9-t2-2-v2",
+      "kind": "repairs",
+      "from": "P9-t2-2@2",
+      "to": "P9-t2-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.2 (Theorem 2.2, PDF p. 5).",
+      "source": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "rationale": "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P9-t2-4-v2",
+      "kind": "repairs",
+      "from": "P9-t2-4@2",
+      "to": "P9-t2-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.4 (Theorem 2.4, PDF p. 6).",
+      "source": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "rationale": "The printed constant (2.13) does not account for variable mass density. This version fixes density one, as in the operator series. Use the maximum of the two component norms for the C¹ estimate.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P9-t2-6-v2",
+      "kind": "repairs",
+      "from": "P9-t2-6@2",
+      "to": "P9-t2-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.6 (Theorem 2.6, PDF pp. 7–8).",
+      "source": "https://intlpress.com/site/pub/files/_fulltext/journals/cms/2007/0005/0004/CMS-2007-0005-0004-a006.pdf",
+      "rationale": "The original proof handles the density as a scalar. Fix it to one and use an explicit H¹ extension of the initial field. The estimate is in the extension norm and does not assume that every domain admits a bounded extension operator.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S08-result-2-v2",
+      "kind": "repairs",
+      "from": "S08-result-2@2",
+      "to": "S08-result-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (§4; Eq. (4.14); Theorem 4.5, Eq. (4.22), pp. S830–S834).",
+      "source": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
+      "rationale": "A zero exterior collar can introduce a first-order error even with zero boundary trace. The revision uses a compatible continuation, explicit row moment bounds and a fourth-order Taylor remainder. It does not infer those tests from convexity, the junction condition (4.14) or continuity of the load alone.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S09-result-1-v2",
+      "kind": "repairs",
+      "from": "S09-result-1@2",
+      "to": "S09-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (arXiv v1 (2019); §3.1, Theorem 1, Eq. (3.12), pp. 15–16).",
+      "source": "https://arxiv.org/pdf/1912.06270v1",
+      "rationale": "The printed sum in (3.6) fails to annihilate constants. Use the intended difference and match the local continuation on the collar. State the spatial row and regularity tests explicitly, including at junctions. The argument does not claim they follow from the original Hölder and geometry assumptions.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S13-result-1-v2",
+      "kind": "repairs",
+      "from": "S13-result-1@2",
+      "to": "S13-result-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (Theorems 3.4–3.5, PDF p. 9. Spatial setting on pp. 5–7).",
+      "source": "https://arxiv.org/pdf/1902.04998v1",
+      "rationale": "Require the unit bound at the actual grid points. An essential bound by itself allows changes on a null set, including the sampling nodes. A continuous initial function with that bound satisfies the sampling condition.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S13-result-2-v2",
+      "kind": "repairs",
+      "from": "S13-result-2@2",
+      "to": "S13-result-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (Theorems 4.1–4.2, Eqs. (4.1) and (4.12), PDF pp. 10 and 12).",
+      "source": "https://arxiv.org/pdf/1902.04998v1",
+      "rationale": "Lemma 2.1 states spatial consistency without a proof for this periodic grid. Specify complete interpolation cells and quadratic exactness, including the boundary of the horizon. The extra derivative bound is imposed on the normalized remainder. Its deduction from the original smoothness assumption alone is not claimed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S13-result-3-v2",
+      "kind": "repairs",
+      "from": "S13-result-3@2",
+      "to": "S13-result-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (Theorem 4.3, Eq. (4.22), PDF p. 14).",
+      "source": "https://arxiv.org/pdf/1902.04998v1",
+      "rationale": "State the stencil moment test explicitly. A list restricted to nonzero mesh points strictly inside the horizon can be empty when the horizon is smaller than the spacing. Kernel normalization alone then does not imply the required discrete moments.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-S14-result-3-v2",
+      "kind": "repairs",
+      "from": "S14-result-3@2",
+      "to": "S14-result-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Contribution (Theorem 4.2, journal pp. 139–140 (PDF pp. 17–18). For the asymptotic compatibility argument, see §4.5, p. 134).",
+      "source": "https://par.nsf.gov/servlets/purl/10092908",
+      "rationale": "This version spells out the translation estimates used by the proof. For piecewise constants the proof uses the orthogonal projection and a one-cell difference estimate in place of the two Radau projections. These mesh and regularity conditions are hypotheses of this version.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-T2-result-2-v2",
+      "kind": "repairs",
+      "from": "T2-result-2@2",
+      "to": "T2-result-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.3 (Section 2.3, p. 5, inequality (2.11)).",
+      "source": "https://arxiv.org/pdf/1611.08726v1",
+      "rationale": "The shifts in the doubled-variable argument (2.12) need not keep its mollifier fixed. This revision works directly with the strong equation and joint integrability of the flux difference. These conditions are not inferred from the entropy inequality (2.7). Uniqueness in the general entropy class remains outside the proof.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-T2-result-6-v2",
+      "kind": "repairs",
+      "from": "T2-result-6@2",
+      "to": "T2-result-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.10 (Section 4, p. 19, Theorem 4.10(a), (c) and (d)).",
+      "source": "https://arxiv.org/pdf/1611.08726v1",
+      "rationale": "The revision specifies the strong solution class and uses the L¹ translation characterization of spatial variation. It avoids the disputed entropy contraction argument. It does not construct solutions or infer strong differentiability from the entropy inequality.",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-H8-t2-1-v2",
       "kind": "repairs",
       "from": "H8-t2-1@2",
@@ -48938,7 +50698,7 @@
       "basis": "curated_comparison",
       "importanceScore": 2,
       "label": "Periodic nonlocal Allen–Cahn equation",
-      "detail": "Both papers study periodic nonlocal Allen–Cahn evolution and its local limit. The common model admits different algorithms.",
+      "detail": "Both studies compare the periodic nonlocal Allen–Cahn equation with its local limit. S13 uses a fully discrete scheme. Its local-limit estimate here requires exact second moments of the discrete stencil.",
       "importanceReason": "The equation and its local limit are the direct subject of the main results in both papers.",
       "edgeIds": [],
       "sources": [
@@ -48955,7 +50715,7 @@
           "url": "https://arxiv.org/pdf/1902.04998v1",
           "locator": "Theorem 4.3, Eq. (4.22), PDF p. 14",
           "claimIds": [
-            "S13-result-3@1"
+            "S13-result-3@2"
           ]
         }
       ]
@@ -48969,7 +50729,7 @@
       "basis": "curated_comparison",
       "importanceScore": 3,
       "label": "Spectral semidiscretization and fully discrete ETD",
-      "detail": "S02 compares the nonlocal and local Fourier semidiscrete evolutions. S13 bounds the fully discrete error in terms of \\(\\delta^2+h^2+\\tau^p\\) and separately proves a discrete maximum bound.",
+      "detail": "S02 compares nonlocal and local Fourier semidiscrete evolutions. For S13 the local-limit estimate of order \\(\\delta^2+h^2+\\tau^p\\) here uses the stated discrete moment condition. The maximum principle uses a unit bound at the actual sampling nodes.",
       "importanceReason": "The comparison identifies the principal numerical construction in each paper and where time discretization enters.",
       "edgeIds": [],
       "sources": [
@@ -48986,7 +50746,7 @@
           "url": "https://arxiv.org/pdf/1902.04998v1",
           "locator": "Theorems 3.4–3.5, PDF p. 9. Spatial setting on pp. 5–7.",
           "claimIds": [
-            "S13-result-1@1"
+            "S13-result-1@2"
           ]
         },
         {
@@ -48994,7 +50754,7 @@
           "url": "https://arxiv.org/pdf/1902.04998v1",
           "locator": "Theorem 4.3, Eq. (4.22), PDF p. 14",
           "claimIds": [
-            "S13-result-3@1"
+            "S13-result-3@2"
           ]
         }
       ]
@@ -49051,7 +50811,7 @@
       "basis": "curated_comparison",
       "importanceScore": 2,
       "label": "Neumann boundaries and the local limit",
-      "detail": "Both papers address nonlocal Neumann constraints and obtain second-order local limits under their respective assumptions. The hypotheses differ.",
+      "detail": "Both papers study Neumann data and second-order local limits. Their hypotheses differ. The S08 estimate here requires a compatible continuation across the Dirichlet boundary and quantitative conditions on the corrected row, including at junctions.",
       "importanceReason": "Boundary constraints and the local limit are central questions in both papers.",
       "edgeIds": [],
       "sources": [
@@ -49068,7 +50828,7 @@
           "url": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
           "locator": "§4; Eq. (4.14); Theorem 4.5, Eq. (4.22), pp. S830–S834",
           "claimIds": [
-            "S08-result-2@1"
+            "S08-result-2@2"
           ]
         }
       ]
@@ -49082,7 +50842,7 @@
       "basis": "curated_comparison",
       "importanceScore": 3,
       "label": "One-dimensional load correction and two-dimensional boundary correction",
-      "detail": "The quantitative result extracted from N3 concerns a one-dimensional mixed problem with a corrected load. S08 compensates for missing interactions in a two-dimensional boundary layer through normal flux and tangential terms. Its theorem has additional restrictions on homogeneous flux, geometry, and regularity.",
+      "detail": "N3 treats a one-dimensional mixed problem with a corrected load. In two dimensions S08 uses normal flux and tangential differences to compensate for missing interactions. The S08 rate shown here is for a revised version with a matching exterior continuation and explicit tests on row moments and smoothness.",
       "importanceReason": "The dimension, boundary construction, and additional assumptions determine the scope of each second-order result.",
       "edgeIds": [],
       "sources": [
@@ -49115,7 +50875,7 @@
           "url": "https://www.numdam.org/item/10.1051/m2an/2020058.pdf",
           "locator": "§4; Eq. (4.14); Theorem 4.5, Eq. (4.22), pp. S830–S834",
           "claimIds": [
-            "S08-result-2@1"
+            "S08-result-2@2"
           ]
         }
       ]

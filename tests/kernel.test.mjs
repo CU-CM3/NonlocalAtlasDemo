@@ -106,7 +106,7 @@ test( 'Lean metadata never grants an Atlas verdict or changes its evidence', () 
 
 test( 'Target and declaration stay paired across search and addresses', () => {
     const pair = targetProof( kernel, 'S02-lemma-1@1' );
-    const name = 'Applications.S02.uniformSpectralError';
+    const name = 'NonLocalLib.Application.S02.uniformSpectralError';
     assert.equal( matchDeclaration( pair, name ), name );
     assert.equal( matchDeclaration( pair, 'S02 uniformspectral' ), name );
     assert.equal( matchDeclaration( pair, '' ), pair.names[ 0 ] );
@@ -164,10 +164,13 @@ test( 'UTF-8 display, selected lines and dependency links preserve the actual Le
         }
     }
     assert.ok( count );
-    const href = kernelHref( 'N3-interior-demo@1', 'Applications.N3Interior.interiorDemo' );
+    const href = kernelHref(
+        'N3-interior-demo@1',
+        'NonLocalLib.Application.N3Interior.interiorDemo',
+    );
     const params = new URL( href, 'https://example.org/project/' ).searchParams;
     assert.equal( params.get( 'lean' ), 'N3-interior-demo@1' );
-    assert.equal( params.get( 'declaration' ), 'Applications.N3Interior.interiorDemo' );
+    assert.equal( params.get( 'declaration' ), 'NonLocalLib.Application.N3Interior.interiorDemo' );
 } );
 
 test( 'The downloadable ZIP contains precisely the portable snapshot and intact file contents', () => {
@@ -183,9 +186,9 @@ test( 'The downloadable ZIP contains precisely the portable snapshot and intact 
         const size = data.readUInt16LE( position + 26 );
         const start = position + 30;
         const name = data.subarray( start, start + size ).toString();
-        assert.match( name, /^NonlocalKernel\// );
+        assert.match( name, /^NonLocalLib\// );
         assert.doesNotMatch( name, /(?:\.scratch|\.lake|\.git\/|\.pdf|\.olean|\.env|private)/i );
-        const relative = name.slice( 'NonlocalKernel/'.length );
+        const relative = name.slice( 'NonLocalLib/'.length );
         assert.ok( !names.has( relative ) );
         names.add( relative );
         const payload = data.subarray( start + size, start + size + length );
@@ -213,7 +216,7 @@ test( 'Local server exposes release assets only, without opening raw repository 
     assert.deepEqual( await json.json(), content );
     for ( const path of [
         'kernel/audit.json',
-        'kernel/Applications/C2.lean',
+        'kernel/NonLocalLib/Application/C2.lean',
         'src/data/atlas.json',
         'kernel/.scratch/constants.json',
         '.git/config',

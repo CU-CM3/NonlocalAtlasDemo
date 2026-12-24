@@ -4,9 +4,11 @@ import { resolve } from 'node:path'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const read = (path) => readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n')
+export const groups = ['NonLocalLib.Kernel', 'NonLocalLib.Application']
 
 export function modules(group) {
-  return readdirSync(resolve(root, group), { withFileTypes: true })
+  if (!groups.includes(group)) throw Error('Unexpected module group ' + group)
+  return readdirSync(resolve(root, ...group.split('.')), { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.endsWith('.lean'))
     .map(({ name }) => {
       if (!/^[A-Z][A-Za-z0-9_]*\.lean$/.test(name)) throw Error('Unexpected module ' + name)
@@ -16,21 +18,24 @@ export function modules(group) {
 }
 
 export function entry(group, names) {
-  const title = group === 'NonlocalKernel'
+  const title = group === 'NonLocalLib.Kernel'
     ? 'Reusable nonlocal analysis. Import a single submodule for a smaller dependency closure.'
-    : 'Paper-specific applications. Importing NonlocalKernel alone never imports this layer.'
+    : 'Paper-specific applications. Importing NonLocalLib alone never imports this layer.'
   return 'module\n\n' + names.map(n => 'public import ' + n).join('\n') +
     '\n\n/-! ' + title + ' -/\n'
 }
 
 export function syncEntries(write = false) {
-  for (const group of ['NonlocalKernel', 'Applications']) {
-    const names = modules(group)
-    const file = group + '.lean'
-    const body = entry(group, names)
+  function check(file, body) {
     if (write) writeFileSync(resolve(root, file), body)
-    if (!names.length || read(file) !== body) throw Error('Update ' + file + ' with node scripts/modules.mjs --write')
-    console.log(file + ' imports ' + names.length + ' modules.')
+    if (read(file) !== body) throw Error('Update ' + file + ' with node scripts/modules.mjs --write')
+  }
+  check('NonLocalLib.lean', 'module\n\npublic import NonLocalLib.Kernel\n')
+  for (const group of groups) {
+    const names = modules(group)
+    if (!names.length) throw Error('Empty group ' + group)
+    check(group.replaceAll('.', '/') + '.lean', entry(group, names))
+    console.log(group + ' imports ' + names.length + ' modules.')
   }
 }
 

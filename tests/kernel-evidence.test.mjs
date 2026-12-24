@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import {
+    canonicalDeclaration,
     claimQuery,
     exactFirst,
     declarationKind,
@@ -20,6 +21,7 @@ import { itemInspector, mapResultIndex } from '../src/item-inspector.js';
 import { createPageIndex, paperHref } from '../src/router/index.js';
 import { indexResults, findResults, resultHref, exportResults } from '../src/result-search.js';
 import { readSearchLocation, searchHref } from '../src/search-location.js';
+import { leanMark } from '../src/verification.js';
 import { packetPrompt, researchPacket } from '../src/research-packet.js';
 import { previewPacket } from '../src/packet-import.js';
 test( 'The research inspector and the paper share versioned rows and confidence', () => {
@@ -50,7 +52,7 @@ const kernel = atlas.kernel;
 const catalog = indexCatalog( kernel, read( 'kernel.json' ) );
 const base = 'https://example.org/atlas/';
 const id = 'S02-lemma-1@1';
-const second = 'Applications.S02.uniformSpectralError';
+const second = 'NonLocalLib.Application.S02.uniformSpectralError';
 
 test( 'Inline code starts on the real declaration line and keeps the original proof bytes', () => {
     for ( const d of catalog.declarations.values() ) {
@@ -116,8 +118,8 @@ test( 'A full proof has a matching evidence record for one checked source and ed
 test( 'The primary theorem and the other steps retain different scopes in every export', () => {
     const key = 'N3-t3-3@1';
     const b = kernel.byClaim[ key ];
-    assert.equal( b.primary, 'Applications.N3.intervalInverse' );
-    const secondary = 'Applications.N3.inverseBound';
+    assert.equal( b.primary, 'NonLocalLib.Application.N3.intervalInverse' );
+    const secondary = 'NonLocalLib.Application.N3.inverseBound';
     assert( b.names.includes( secondary ) );
     assert.equal( declarationKind( b, secondary ), 'step' );
     assert.equal( declarationKind( b, '' ), 'full' );
@@ -196,9 +198,9 @@ test( 'Public data, displayed scope and source catalog must match the release', 
 test( 'A precise Lean name wins over case-insensitive and prefix matches', () => {
     const rows = [ ...catalog.declarations.values() ].map( ( d ) => ( { id: d.name } ) );
     for ( const name of [
-        'NonlocalKernel.Regional.margin',
-        'NonlocalKernel.Neumann.bounds',
-        'NonlocalKernel.FourierWeight.absolute',
+        'NonLocalLib.Kernel.Regional.margin',
+        'NonLocalLib.Kernel.Neumann.bounds',
+        'NonLocalLib.Kernel.FourierWeight.absolute',
     ] ) {
         const found = rows.filter( ( row ) => row.id.toLowerCase().includes( name.toLowerCase() ) );
         assert( found.length > 1 );
@@ -213,11 +215,14 @@ test( 'Search, matrix and paper use a single declaration from this version', () 
         ( entry ) => entry.claim.id === 'H5-t3-2@1',
     );
     const found = resultDeclaration( row, 'age_preserves_one_iff' );
-    assert.equal( found, 'Applications.H5RoundTwo.age_preserves_one_iff' );
+    assert.equal( found, 'NonLocalLib.Application.H5RoundTwo.age_preserves_one_iff' );
     assert.equal( resultDeclaration( row, 'age_' ), '' );
     assert.equal( resultDeclaration( row, 'H5' ), '' );
     assert.equal( resultHref( row, found ), paperHref( 'H5', row.claim.id, 'theory', found ) );
-    assert.equal( resultHref( row, 'Applications.S02.uniformSpectralError' ), resultHref( row ) );
+    assert.equal(
+        resultHref( row, 'NonLocalLib.Application.S02.uniformSpectralError' ),
+        resultHref( row ),
+    );
 } );
 
 test( 'The paper address can preserve the active declaration and section', () => {
@@ -229,7 +234,7 @@ test( 'The paper address can preserve the active declaration and section', () =>
     const params = new URLSearchParams( url.split( '?' )[ 1 ] );
     assert.equal( paperProof( params, 'theory' ), second );
     assert.equal( paperProof( params, 'numerical' ), null );
-    params.append( 'proof', 'Applications.N5.noUniformBound' );
+    params.append( 'proof', 'NonLocalLib.Application.N5.noUniformBound' );
     assert.equal( paperProof( params, 'theory' ), null );
     params.set( 'proof', second );
     params.append( 'section', 'theory' );
@@ -252,8 +257,8 @@ test( 'Exact paper IDs win over unrelated paper names, formulas and DOI fragment
 } );
 
 test( 'A shared dependency link follows real direct uses starting at the displayed theorem', () => {
-    const root = 'Applications.N3.meanCompact';
-    const child = 'Applications.N3.meanPoincare';
+    const root = 'NonLocalLib.Application.N3.meanCompact';
+    const child = 'NonLocalLib.Application.N3.meanPoincare';
     const href = new URL( kernelHref( 'N3-l3-4@1', root, [ child ] ), base );
     assert.deepEqual( href.searchParams.getAll( 'via' ), [ child ] );
     assert( followsDependencies( catalog, root, [ child ] ) );
@@ -289,7 +294,14 @@ test( 'Search, comparison and packet round trip carry typed Lean links outside t
     assert( found.some( ( row ) => row.status !== 'lean' ) );
     assert( readSearchLocation( searchHref( 'results', filters ) ).filters.leanOnly );
     assert( !readSearchLocation( '#papers?withLean=1' ).filters.leanOnly );
-    const pair = index.resolve( '#compare/theory/S02-lemma-1%401/theory/E8-t2-6%401' ).results;
+    // The result comparison is versioned. A link to the older statement
+    // must not silently select the revision with a new proof.
+    const retired = index.resolve( '#compare/theory/S02-lemma-1%401/theory/E8-t2-6%401' );
+    assert( !retired.results );
+    assert( !kernel.byClaim[ 'E8-t2-6@1' ] );
+    const pair = index.resolve( '#compare/theory/S02-lemma-1%401/theory/E8-t2-6%402' ).results;
+    assert.equal( pair.length, 2 );
+    assert.equal( pair[ 1 ].claim.id, 'E8-t2-6@2' );
     const exported = exportResults( query, filters, base );
     const packet = researchPacket( pair, base );
     const proof = proofRecord( kernel, id );
@@ -320,4 +332,88 @@ test( 'Search, comparison and packet round trip carry typed Lean links outside t
     assert.equal( unmatched.lean.label, 'No Lean verification' );
     assert.deepEqual( unmatched.lean.declarations, [] );
     assert( !findResults( draftRows, filters ).includes( unmatched ) );
+} );
+
+test( 'Earlier declaration links resolve only to their exact new names', () => {
+    const old = 'Applications.S02.uniformSpectralError';
+    assert.equal( canonicalDeclaration( old ), second );
+    assert.equal( canonicalDeclaration( second ), second );
+    assert.equal(
+        canonicalDeclaration( 'NonlocalKernel.Profile.norm' ),
+        'NonLocalLib.Kernel.Profile.norm',
+    );
+    assert.equal( canonicalDeclaration( 'xApplications.S02.example' ), 'xApplications.S02.example' );
+    const p = new URLSearchParams( { section: 'theory', proof: old } );
+    assert.equal( paperProof( p, 'theory' ), second );
+    p.append( 'proof', second );
+    assert.equal( paperProof( p, 'theory' ), null );
+    const link = '#results?view=matrix&focus=first&proof=' + old;
+    assert.equal( readSearchLocation( link ).matrix.proof, second );
+    assert.equal( readSearchLocation( link + '&proof=' + old ).matrix.proof, '-' );
+} );
+
+test( 'An old paper bookmark with no section cannot acquire a newer proof', () => {
+    const index = createPageIndex( atlas );
+    const expired = index.resolve( '#paper/P6/P6-result-6%401' );
+    assert.equal( expired.invalidTarget, true );
+    assert.equal( expired.claimId, undefined );
+    assert.deepEqual( expired.alternative, { id: 'P6-result-6@2', section: 'theory' } );
+    for ( const link of [
+        '#paper/P6/S02-lemma-1%401',
+        '#paper/P6/P6-result-6%4099',
+        '#paper/P6/P6-result-6%402/extra',
+    ] ) {
+        const unknown = index.resolve( link );
+        assert.equal( unknown.invalidTarget, true );
+        assert.equal( unknown.claimId, undefined );
+        assert.equal( unknown.alternative, undefined );
+    }
+    const current = index.resolve( '#paper/P6/P6-result-6%402' );
+    assert.equal( current.claimId, 'P6-result-6@2' );
+    assert( !current.invalidTarget );
+    assert( !index.resolve( '#paper/P6' ).invalidTarget );
+} );
+
+test( 'Revised results keep their scope when readers select an auxiliary declaration', () => {
+    let checked = 0;
+    for ( const claim of atlas.claims ) {
+        const entry = kernel.byClaim[ claim.id ];
+        if ( claim.extractionStatus !== 'repaired_statement' || entry?.kind !== 'full' ) continue;
+        for ( const name of entry.names ) {
+            const note = scopeDescription( claim, entry, name );
+            assert.match( note, /Atlas revision/ );
+            if ( name !== entry.primary ) {
+                assert.match( note, /Supporting step|related model/i );
+                checked++;
+            }
+        }
+    }
+    assert( checked > 0 );
+} );
+
+test( 'Reviewed examples listed alongside a full proof stay models', () => {
+    const id = 'sample@2';
+    const receipt = 'a'.repeat( 64 );
+    const record = {
+        claimId: id,
+        receipt,
+        kind: 'full',
+        primary: 'main',
+        models: [ 'example' ],
+        declarations: [
+            { name: 'main', kind: 'full' },
+            { name: 'step', kind: 'step' },
+            { name: 'example', kind: 'model' },
+        ],
+    };
+    assert.equal( leanMark( record, id ), 'full' );
+    assert.equal( leanMark( record, 'sample@1' ), null );
+    for ( const models of [ [], null, [ 'main' ], [ 'other' ], [ 'step' ], [ 'example', 'example' ] ] )
+        assert.equal( leanMark( { ...record, models }, id ), null );
+    const unlisted = structuredClone( record );
+    delete unlisted.models;
+    assert.equal( leanMark( unlisted, id ), null );
+    const wrong = structuredClone( record );
+    wrong.declarations[ 2 ].kind = 'step';
+    assert.equal( leanMark( wrong, id ), null );
 } );

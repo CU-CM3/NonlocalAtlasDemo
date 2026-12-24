@@ -32,18 +32,18 @@ function edited(mutate) {
 }
 
 test('Siblings cannot silently shadow one another with a duplicate source constant', () => {
-  const [a, b] = ['NonlocalKernel.A', 'NonlocalKernel.B']
-  const declarations = [a, b].map(module => ({ name: 'NonlocalKernel.same', module }))
+  const [a, b] = ['NonLocalLib.Kernel.A', 'NonLocalLib.Kernel.B']
+  const declarations = [a, b].map(module => ({ name: 'NonLocalLib.Kernel.same', module }))
   const raw = { modules: [{ name: a }, { name: b }], lean: '4.37.1', leanCommit: audit.leanCommit, declarations }
   assert.throws(() => collect(raw, { [a]: '', [b]: '' }, {}),
-    /Duplicate constant NonlocalKernel\.same in NonlocalKernel\.A and NonlocalKernel\.B/)
+    /Duplicate constant NonLocalLib\.Kernel\.same in NonLocalLib\.Kernel\.A and NonLocalLib\.Kernel\.B/)
 })
 
 test('Theorem-like prose inside a Lean doc comment does not consume a declaration', () => {
-  const name = 'Applications.E5.resolventLimit'
+  const name = 'NonLocalLib.Application.E5.resolventLimit'
   const row = audit.declarations.find(d => d.name === name)
   assert.equal(row?.claim, 'E5-t7-1@1')
-  const module = 'NonlocalKernel.Check'
+  const module = 'NonLocalLib.Kernel.Check'
   const raw = { modules: [{ name: module, imports: [] }], lean: '4.37.1',
     leanCommit: audit.leanCommit, mathlib: [], declarations: [{
       name: module + '.actual', module, kind: 'theorem', lines: [1, 5], public: true,
@@ -65,13 +65,13 @@ test('The checked receipt and the sources agree', () => {
   for (const paper of ['N2', 'C2', 'N3', 'S02', 'S12']) {
     const starts = audit.declarations.filter(d => d.claim && targets[d.claim]?.paperId === paper)
     const deps = closure(audit.declarations, starts.map(d => d.name))
-    assert(deps.some(n => n.startsWith('NonlocalKernel.')), paper + ' does not use the library')
+    assert(deps.some(n => n.startsWith('NonLocalLib.Kernel.')), paper + ' does not use the library')
   }
 })
 
 test('Lean reports the instantiated section variables and the local hypotheses', () => {
   for (const d of audit.declarations) assert(d.signature?.trim(), d.name)
-  const d = audit.declarations.find(row => row.name === 'Applications.E3.signedEnergy')
+  const d = audit.declarations.find(row => row.name === 'NonLocalLib.Application.E3.signedEnergy')
   for (const term of ['MeasurableSpace X', 'MeasureTheory.SFinite μ', '1 < p',
     'EffectiveWeight.Law Φ p L', 'SignedTest.FiniteTest']) assert(d.signature.includes(term), term)
   const localUrl = new URL('file:/fixture.lean').href
@@ -151,7 +151,7 @@ test('Whitelist releases exclude counterexamples and distinguish examples from s
   sample.claims[0].version = 2
   assert.equal(bindTarget(sample, sample.claims[0].id).kind, 'model')
   const lemma = 'S02-lemma-1@1'
-  assert.equal(completeReview(lemma).name, 'Applications.S02.finite_inverse')
+  assert.equal(completeReview(lemma).name, 'NonLocalLib.Application.S02.finite_inverse')
   assert.equal(targets[lemma].kind, 'full')
   assert.equal(targets['S02-lemma-1@2'], undefined)
   a.claims[0].extractionStatus = 'abstract'
@@ -212,23 +212,23 @@ test('Full coverage is bound to the exact statement, compiled type and transitiv
 
 test('A real symbol calculation and a reduced model keep distinct scopes', () => {
   const claim = 'N9-result-7@1'
-  const step = 'Applications.N9.LocalLimit.WeakKernels.figureCrossings'
-  const model = 'Applications.N9Zeros.crossing'
+  const step = 'NonLocalLib.Application.N9.LocalLimit.WeakKernels.figureCrossings'
+  const model = 'NonLocalLib.Application.N9Zeros.crossing'
   const names = audit.declarations.filter(d => d.claim === claim).map(d => d.name)
   assert(names.includes(step) && names.includes(model))
   const row = proofIndex(claim, [model, step])
   assert.deepEqual(row, {kind: 'step', names: [step, model], steps: [step]})
   assert.equal(declarationScope(claim, step), 'step')
   assert.equal(declarationScope(claim, model), 'model')
-  assert.equal(declarationScope(claim, 'Applications.New.unknown'), 'model')
+  assert.equal(declarationScope(claim, 'NonLocalLib.Application.New.unknown'), 'model')
   assert.throws(() => proofIndex(claim, [model]), /Missing named step/)
 })
 
 test('Only the named primary theorem can carry a full proof among supporting steps', () => {
   const id = 'N3-t3-3@1'
   const names = audit.declarations.filter(d => d.claim === id).map(d => d.name)
-  const primary = 'Applications.N3.intervalInverse'
-  const secondary = 'Applications.N3.inverseBound'
+  const primary = 'NonLocalLib.Application.N3.intervalInverse'
+  const secondary = 'NonLocalLib.Application.N3.inverseBound'
   assert(names.includes(primary) && names.includes(secondary))
   const row = proofIndex(id, [secondary, primary])
   assert.deepEqual(row, {kind: 'full', primary, names: [primary, secondary]})
@@ -256,22 +256,22 @@ test('Even a recomputed digest cannot upgrade scope or hide an invalid source ra
   const edits = [
     r => { r.files['lake-manifest.json'] = '0'.repeat(64) },
     r => { r.leanCommit = '0'.repeat(40) },
-    r => { r.imports.NonlocalKernel.push('Applications.P1') },
-    r => { r.imports.NonlocalKernel.push('Mathlib') },
+    r => { r.imports['NonLocalLib.Kernel'].push('NonLocalLib.Application.P1') },
+    r => { r.imports['NonLocalLib.Kernel'].push('Mathlib') },
     (r, d) => { d.axioms.push('sorryAx') },
     (r, d) => { d.start = 0 },
     (r, d) => { d.start += 0.1 },
     (r, d) => { d.end = 1e8 },
     (r, d) => { d.requires.push('Invented.theorem') },
-    (r, d) => { d.name = 'Applications.P100.' + d.name.split('.').at(-1) },
+    (r, d) => { d.name = 'NonLocalLib.Application.P100.' + d.name.split('.').at(-1) },
     (r, d) => { delete d.claim },
   ]
   for (const edit of edits) assert.throws(() => verifyReport(edited(edit), targets), edit.toString())
 })
 
 test('Package selection only admits named Lean modules', () => {
-  for (const n of ['A', 'NonlocalKernel...x', 'Applications.123', '../foo', 'Applications./x',
-    'NonlocalKernel.x.lean', 'Applications.Private.notes']) assert.throws(() => modulePath(n))
+  for (const n of ['A', 'NonLocalLib.Kernel...x', 'NonLocalLib.Application.123', '../foo', 'NonLocalLib.Application./x',
+    'NonLocalLib.Kernel.x.lean', 'NonLocalLib.Application.Private.notes']) assert.throws(() => modulePath(n))
   assert(entryNames().every(n => Object.hasOwn(audit.files, modulePath(n))))
   assert.throws(() => closure(audit.declarations, ['Missing.theorem']), /Unknown declaration/)
 })
@@ -310,4 +310,14 @@ test('The cited edition has its own cutoff, scope, bytes and source URL', () => 
   assert.throws(() => bindTarget(sample, key), /digest changed/)
   sample.claims[0].sourceUrl = 'https://example.org/another'
   assert.throws(() => bindTarget(sample, key), /URL changed/)
+})
+
+test('Kernel and application names resolve under one library without path aliases', () => {
+  assert.equal(modulePath('NonLocalLib'), 'NonLocalLib.lean')
+  assert.equal(modulePath('NonLocalLib.Kernel.Profile'), 'NonLocalLib/Kernel/Profile.lean')
+  assert.equal(modulePath('NonLocalLib.Application.N14'), 'NonLocalLib/Application/N14.lean')
+  for (const old of ['NonlocalKernel', 'Applications.N14', 'NonLocalLib.Applications.N14', 'NonLocalLib.Kernel.A.B'])
+    assert.throws(() => modulePath(old))
+  assert.deepEqual(audit.imports.NonLocalLib, ['NonLocalLib.Kernel'])
+  assert.throws(() => verifyReport(edited(r => { r.imports.NonLocalLib.push('NonLocalLib.Application.N14') }), targets), /Reverse dependency/)
 })

@@ -11,7 +11,7 @@ library theorems through intermediate proof terms.
 open Lean
 
 private def isProject (n : Name) : Bool :=
-  `NonlocalKernel == n.getRoot || `Applications == n.getRoot
+  `NonLocalLib == n.getRoot
 
 private def kindOf (c : ConstantInfo) : String :=
   match c with
@@ -32,9 +32,13 @@ run_cmd do
   let mut external : NameSet := {}
   let mut generated : NameMap ConstantInfo := {}
   let mut repeats : Nat := 0
+  let progress := fun (n k : Nat) => IO.FS.writeFile ".scratch/inspection-progress.txt"
+    s!"{n} modules, {k} declarations\n"
+  progress 0 0
   for idx in [:env.header.moduleNames.size] do
     let modName := env.header.moduleNames[idx]!
     unless isProject modName do continue
+    if modules.size % 50 == 0 then progress modules.size rows.size
     let md := env.header.moduleData[idx]!
     modules := modules.push <| Json.mkObj [
       ("name", toJson modName.toString),
@@ -81,6 +85,7 @@ run_cmd do
         ("signature", toJson signature),
         ("axioms", toJson (axs.map (·.toString))),
         ("requires", toJson ((deps.toArray.qsort Name.lt).map (·.toString)))]
+  progress modules.size rows.size
   let report := Json.mkObj [
     ("lean", toJson Lean.versionString), ("leanCommit", toJson Lean.githash),
     ("modules", toJson modules), ("declarations", toJson rows),

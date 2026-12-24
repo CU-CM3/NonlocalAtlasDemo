@@ -8,6 +8,8 @@ import { contributions, resultDescription } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
 import {
+    libraryCoverage,
+    libraryScope,
     leanMark,
     markDescription,
     markCounts,
@@ -40,7 +42,7 @@ test( 'Older reading notes preserve their scope without contradicting later chec
 
 test( 'A declaration round-trips with a filtered matrix bookmark, independently of the short code', () => {
     const row = rows.find( ( r ) => r.claim.id === 'N3-t3-3@1' && r.section === 'theory' );
-    const name = 'Applications.N3.inverseBound';
+    const name = 'NonLocalLib.Application.N3.inverseBound';
     const url = matrixHref( row, { query: 'inverse', section: 'theory', leanOnly: true }, name );
     const { filters, matrix } = readSearchLocation( url );
     assert.deepEqual( matrix, { focus: 'theory/N3-t3-3@1', proof: name } );
@@ -117,7 +119,7 @@ test( 'The release omits withheld versions, stale references, old links and down
     for ( const id of [ 'E8-t8-1@1', 'P12-t3@1', 'P20-t3@1' ] )
         assert( site.claims.some( ( c ) => c.id === id ) );
     const excludedText =
-        /\bN5\b|Applications[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1|L1-result-1@1|C9-t1-10@1|C13-t2-2@1/;
+        /\bN5\b|(?:Applications|Application)[./]N5[A-Z]|E8-t8-2@1|P12-t[26]@1|P20-t1@1|C2-P7\.[12]@1|H8-t(?:2-1|5-3)@1|N3-l3-8@1|N2-theorem-(?:2-[579]|3-(?:8|12|13)|4-5)@1|N2-lemma-3-3@1|S15-result-[12456]@1|N9-result-1@1|C2-(?:P5\.6|C5\.[45]|L5\.2)@1|S12-L(?:4\.[79]|5\.[45])@1|S02-theorem-4@1|C9-t1-4@1|S12-T(?:4\.(?:1|8|10)|5\.[16])@1|M5-t3-1@1|F10-t3-9@1|C9-t3-3@1|N19-t2-9@1|L12-t3-1@1|L1-result-1@1|C9-t1-10@1|C13-t2-2@1/;
     for ( const name of [ 'public.json', 'kernel.json' ] )
         assert.doesNotMatch( file( name ).toString( 'utf8' ), excludedText );
 
@@ -126,12 +128,13 @@ test( 'The release omits withheld versions, stale references, old links and down
     // independently so a match at the start or end of a file is caught too.
     const release = JSON.parse( readFileSync( new URL( '../kernel/release.json', import.meta.url ) ) );
     const entries = packageFiles( release );
-    assert( makeZip( entries ).equals( file( 'NonlocalKernel.zip' ) ), 'Unexpected ZIP bytes' );
+    assert( makeZip( entries ).equals( file( 'NonLocalLib.zip' ) ), 'Unexpected ZIP bytes' );
     for ( const [ name, content ] of entries ) {
         assert.doesNotMatch( name, excludedText );
         assert.doesNotMatch( content, excludedText, name );
     }
     assert.match( 'Applications/N5New.lean', excludedText );
+    assert.match( 'NonLocalLib/Application/N5New.lean', excludedText );
     assert.match( '-- claim: H8-t5-3@1', excludedText );
     assert( !Object.hasOwn( site.leanModules, 'N5' ) );
     assert( !Object.hasOwn( site.kernel.byClaim, 'N5-T2.1@1' ) );
@@ -251,11 +254,12 @@ test( 'The plotted multiplier keeps its Lean references separate from numerical 
     assert.deepEqual( resultMarks( item ), [ 'some' ] );
     assert.equal(
         item.lean.declarations[ 0 ].name,
-        'Applications.N9.LocalLimit.WeakKernels.figureCrossings',
+        'NonLocalLib.Application.N9.LocalLimit.WeakKernels.figureCrossings',
     );
     assert.equal( item.lean.declarations[ 0 ].kind, 'step' );
     assert.equal(
-        item.lean.declarations.find( ( d ) => d.name === 'Applications.N9Zeros.crossing' ).kind,
+        item.lean.declarations.find( ( d ) => d.name === 'NonLocalLib.Application.N9Zeros.crossing' )
+            .kind,
         'model',
     );
     const unproven = {
@@ -406,4 +410,29 @@ test( 'The numerical badge requires independent evidence tied to exactly this ex
     assert( !marks( { status: 'failed' } ).includes( 'some' ) );
     assert( !marks( { artifactSha256: '' } ).includes( 'some' ) );
     assert( !resultMarks( { ...demo, section: 'theory' } ).includes( 'run' ) );
+} );
+
+test( 'Library filters count only theoretical proofs and separate links to numerical examples', () => {
+    const counts = libraryCoverage( site.claims, site.kernel );
+    const numerical = site.claims.filter(
+        ( c ) => c.section === 'numerical' && site.kernel.byClaim[ c.id ],
+    );
+    assert.equal( counts.numerical, numerical.length );
+    assert( counts.numerical > 0 );
+    assert.equal(
+        Object.values( counts ).reduce( ( sum, n ) => sum + n, 0 ),
+        site.claims.length,
+    );
+    for ( const c of numerical )
+        assert.equal( libraryScope( c, site.kernel.byClaim[ c.id ] ), 'numerical' );
+    for ( const kind of [ 'full', 'step', 'model' ] ) {
+        const expected = rows.filter(
+            ( row ) => row.section === 'theory' && resultMarks( row ).includes( kind ),
+        );
+        assert.equal( counts[ kind ], expected.length );
+    }
+    const draft = { id: 'new@1', section: 'theory' };
+    const missing = libraryCoverage( [ ...site.claims, draft ], site.kernel );
+    assert.equal( missing.missing, counts.missing + 1 );
+    assert.equal( libraryScope( draft, null ), null );
 } );

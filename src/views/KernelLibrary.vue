@@ -4,9 +4,10 @@ import KernelProof from '../components/KernelProof.vue';
 import { rich, safeExternalUrl, textTitle } from '../reading.js';
 import { paperHref } from '../router/index.js';
 import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
-import { marks } from '../verification.js';
+import { libraryCoverage, libraryScope, marks } from '../verification.js';
 import {
     addressMatches,
+    canonicalDeclaration,
     exactFirst,
     claimQuery,
     followsDependencies,
@@ -41,11 +42,7 @@ const failed = ref( false );
 const downloadState = ref( '' );
 const missing = ref( '' );
 const counts = kernel.counts;
-const steps = new Set(
-    data.claims
-        .filter( ( c ) => [ 'full', 'step' ].includes( targetProof( kernel, c.id )?.kind ) )
-        .map( ( c ) => c.paperId ),
-);
+const coverage = libraryCoverage( data.claims, kernel );
 const lean = kernel.toolchain.split( ':v' ).at( -1 );
 const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format(
     kernel.archiveBytes / 1e6,
@@ -53,7 +50,7 @@ const bytes = new Intl.NumberFormat( 'en', { maximumFractionDigits: 1 } ).format
 const tabs = [
     { id: 'proofs', label: 'Linked results', count: counts.targets },
     { id: 'library', label: 'Kernel', count: counts.kernelTheorems },
-    { id: 'pending', label: 'Unverified', count: data.claims.length - counts.targets },
+    { id: 'pending', label: 'No linked code', count: coverage.missing },
 ];
 
 const claims = computed( () =>
@@ -79,7 +76,10 @@ const claims = computed( () =>
             proof,
             section: proof ? 'proofs' : 'pending',
             label: textTitle( claim.title ),
-            caption: paper.id + ' · ' + claim.number,
+            caption:
+                paper.id +
+                ( claim.section === 'numerical' ? ' · Numerical · ' : ' · ' ) +
+                claim.number,
             search: searchable.join( ' ' ).toLowerCase(),
             href: kernelHref( claim.id ),
         };
@@ -89,7 +89,7 @@ const libraryRows = computed( () =>
     !catalog.value
         ? []
         : Array.from( catalog.value.declarations.values(), ( d ) => {
-              const isKernel = d.module.startsWith( 'NonlocalKernel.' );
+              const isKernel = d.module.startsWith( 'NonLocalLib.Kernel.' );
               const topic = d.module.split( '.' ).at( -1 );
               const doc = scopeNote( catalog.value, d );
               const kind = isKernel
@@ -117,10 +117,14 @@ const categories = computed( () =>
               [ 'definition', 'Definitions & structures' ],
               [ 'application', 'Application declarations' ],
           ]
-        : Object.entries( proofScopes ).map( ( [ key, entry ] ) => [
-              key,
-              entry.label + ' (' + kernel.scopes[ key ] + ')',
-          ] ),
+        : [
+              ...Object.entries( proofScopes )
+                  .filter( ( [ key ] ) => coverage[ key ] )
+                  .map( ( [ key, entry ] ) => [ key, entry.label + ' (' + coverage[ key ] + ')' ] ),
+              ...( coverage.numerical
+                  ? [ [ 'numerical', 'Numerical links (' + coverage.numerical + ')' ] ]
+                  : [] ),
+          ],
 );
 
 const result = computed( () => {
@@ -130,7 +134,11 @@ const result = computed( () => {
     const base = library ? libraryRows.value : claims.value;
     const matches = base.filter( ( row ) => {
         if ( row.section !== section.value ) return false;
-        if ( scope.value && scope.value !== ( library ? row.kind : row.proof?.kind ) ) return false;
+        if (
+            scope.value &&
+            scope.value !== ( library ? row.kind : libraryScope( row.claim, row.proof ) )
+        )
+            return false;
         return library ? tokens.every( ( word ) => row.search.includes( word ) ) : matchesClaim( row );
     } );
     return exactFirst( matches, search.value );
@@ -274,7 +282,7 @@ function changeFilter() {
 
 function readAddress() {
     const params = new URLSearchParams( location.search );
-    const name = params.get( 'declaration' );
+    const name = canonicalDeclaration( params.get( 'declaration' ) );
     const id = params.get( 'lean' );
     const saved = history.state?.library;
     if ( saved?.release === kernel.digest ) {
@@ -287,7 +295,7 @@ function readAddress() {
     } else {
         switchTab( 'proofs', false );
     }
-    const path = params.getAll( 'via' );
+    const path = params.getAll( 'via' ).map( canonicalDeclaration );
     if (
         ( id && !claims.value.some( ( c ) => c.id === id ) ) ||
         ( name && !catalog.value?.declarations.has( name ) ) ||
@@ -377,7 +385,7 @@ onBeforeUnmount( () => {
             <section class="intro" aria-labelledby="library-title">
                 <div>
                     <p class="kicker">Lean {{ lean }} · Release {{ kernel.version }}</p>
-                    <h1 id="library-title">NonlocalKernel</h1>
+                    <h1 id="library-title">NonLocalLib</h1>
                     <p>
                         Explore checked steps in the papers or reuse a theorem in your own project.
                     </p>
@@ -403,10 +411,14 @@ onBeforeUnmount( () => {
             <details class="release">
                 <summary>Coverage and build instructions</summary>
                 <p>
-                    {{ kernel.scopes.full }} complete result versions and
-                    {{ kernel.scopes.step }} versions with a proof step are linked across
-                    {{ steps.size }} papers. The other {{ counts.papers - steps.size }} linked
-                    papers have related models or examples only.
+                    The theory results include {{ coverage.full }} fully proved versions,
+                    {{ coverage.step }} partial proofs and {{ coverage.model }} related models. A
+                    full proof applies to the listed version, including any revised conditions.
+                </p>
+                <p>
+                    The library also links mathematical code for {{ coverage.numerical }}
+                    numerical results. Open the experiment in the paper to check which runs were
+                    reproduced.
                 </p>
                 <p>
                     {{ counts.mappedTheorems }} checked Lean declarations correspond to
@@ -418,9 +430,9 @@ onBeforeUnmount( () => {
                 </p>
                 <p>
                     The ZIP contains the library, applications, pinned dependencies manifest, audit,
-                    tests and a small example project. Extract it, enter the NonlocalKernel folder,
-                    and run
-                    <code>lake build NonlocalKernel Applications</code>
+                    tests and a small example project. Extract it, enter the NonLocalLib folder, and
+                    run
+                    <code>lake build NonLocalLib +NonLocalLib.Application</code>
                     followed by
                     <code>node scripts/audit.mjs</code>
                     . The first build requires Git, Lean via elan and network access to fetch
@@ -527,7 +539,13 @@ onBeforeUnmount( () => {
                             <div class="tag-row">
                                 <span class="identifier">{{ current.id }}</span>
                                 <span
-                                    v-if="current.proof"
+                                    v-if="current.proof && current.claim.section === 'numerical'"
+                                    class="pending"
+                                >
+                                    Numerical result · {{ proofScopes[ activeKind ].label }}
+                                </span>
+                                <span
+                                    v-else-if="current.proof"
                                     class="check-tag"
                                     :data-check="activeKind"
                                 >
@@ -585,7 +603,15 @@ onBeforeUnmount( () => {
                                 </a>
                             </details>
                             <p v-if="current.proof" class="scope-note" :data-kind="activeKind">
-                                {{ scopeDescription( current.claim, current.proof, activeProof ) }}
+                                <template v-if="current.claim.section === 'numerical'">
+                                    This code checks a mathematical property. Reproduction is
+                                    reported in the experiment.
+                                </template>
+                                <template v-else>
+                                    {{
+                                        scopeDescription( current.claim, current.proof, activeProof )
+                                    }}
+                                </template>
                             </p>
                             <p v-else class="scope-note">
                                 This release has no checked Lean declaration linked to this version.
@@ -668,7 +694,7 @@ onBeforeUnmount( () => {
                             @click.left.exact.prevent="jump( otherTab.id )"
                         >
                             Open {{ otherTab.id }} in
-                            {{ otherTab.proof ? 'Linked results' : 'Unverified' }} ↗
+                            {{ otherTab.proof ? 'Linked results' : 'No linked code' }} ↗
                         </a>
                         <p v-else>Try a different search or scope in this list.</p>
                         <button type="button" @click="switchTab( section )">Reset filters</button>

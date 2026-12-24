@@ -17,10 +17,10 @@ const scratch = resolve(root, '.scratch')
 mkdirSync(scratch, { recursive: true })
 if (!flags.includes('--entries-only')) syncEntries()
 
-function run(tool, args) {
+function run(tool, args, environment = {}) {
   const result = spawnSync(tool, args, {
     cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024,
-    env: { ...process.env, LEAN_NUM_THREADS: process.env.LEAN_NUM_THREADS || '2' },
+    env: { ...process.env, ...environment, LEAN_NUM_THREADS: process.env.LEAN_NUM_THREADS || '2' },
   })
   if (result.error) throw result.error
   const output = result.stdout + result.stderr
@@ -45,7 +45,7 @@ function audit() {
   const files = sourceHashes()
   const src = sources()
   console.log('Running the joint Lean build.')
-  run('lake', ['build', 'NonlocalKernel', 'Applications'])
+  run('lake', ['build', 'NonLocalLib', '+NonLocalLib.Application'])
   checkPackages()
   const inspector = ['module', 'import Lean', ...entryNames().map(n => 'import all ' + n),
     read('scripts/Inspect.lean')].join('\n')
@@ -54,7 +54,15 @@ function audit() {
   const rawFile = resolve(scratch, 'constants.json')
   // A previous successful run cannot stand in for a failed or empty inspection.
   writeFileSync(rawFile, '')
-  console.log(run('lake', ['env', 'lean', '.scratch/Inspect.lean']))
+  // On Windows, release Lake's address space before loading every private
+  // proof body. Run Lean in the same pinned checkout, using Lake's own path.
+  if (process.platform === 'win32') {
+    const LEAN_PATH = run('lake', ['env', 'node', '-p', 'process.env.LEAN_PATH'])
+    assert(LEAN_PATH && LEAN_PATH !== 'undefined', 'Lake did not return a search path')
+    console.log(run('lean', ['.scratch/Inspect.lean'], { LEAN_PATH }))
+  } else {
+    console.log(run('lake', ['env', 'lean', '.scratch/Inspect.lean']))
+  }
   const raw = JSON.parse(readFileSync(rawFile, 'utf8'))
   const checked = collect(raw, src, targets)
   assert.deepEqual(sourceHashes(), files, 'Source changed during inspection. Run the audit again.')
