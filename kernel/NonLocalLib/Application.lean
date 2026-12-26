@@ -782,6 +782,7 @@ public import NonLocalLib.Application.G8MinimumWeighted
 public import NonLocalLib.Application.G8MinimumWindows
 public import NonLocalLib.Application.G8Radial
 public import NonLocalLib.Application.G8Recovery
+public import NonLocalLib.Application.G8Representative
 public import NonLocalLib.Application.G8Saturation
 public import NonLocalLib.Application.G8Shrinking
 public import NonLocalLib.Application.G8Trace

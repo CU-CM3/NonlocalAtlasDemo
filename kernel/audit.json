@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 33941,
+  "constants": 33956,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -1873,6 +1873,7 @@
       "NonLocalLib.Application.G8MinimumWindows",
       "NonLocalLib.Application.G8Radial",
       "NonLocalLib.Application.G8Recovery",
+      "NonLocalLib.Application.G8Representative",
       "NonLocalLib.Application.G8Saturation",
       "NonLocalLib.Application.G8Shrinking",
       "NonLocalLib.Application.G8Trace",
@@ -8788,6 +8789,9 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.G8Holes"
+    ],
+    "NonLocalLib.Application.G8Representative": [
+      "NonLocalLib.Application.G8WeakLabels"
     ],
     "NonLocalLib.Application.G8Saturation": [
       "Mathlib.Analysis.Calculus.Deriv.MeanValue",
@@ -129486,6 +129490,27 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.ClassicalNearHoles",
+      "module": "NonLocalLib.Application.G8Representative",
+      "kind": "definition",
+      "start": 80,
+      "end": 89,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : MeasurableSpace E] →\n      {μ : MeasureTheory.Measure E} →\n        {Ω : Set E} →\n          {ι : Type u_2} →\n            [inst_2 : InnerProductSpace ℝ E] →\n              [inst_3 : FiniteDimensional ℝ E] →\n                {γ ρ : E → ℝ} →\n                  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ) →\n                    (ι → E) → ℝ → ℝ → ℝ → ℝ → ↥D.scale.graph → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Densities",
       "module": "NonLocalLib.Application.G8MinimumDensity",
       "kind": "inductive",
@@ -131944,6 +131969,34 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.hole_boundary",
+      "module": "NonLocalLib.Application.G8Representative",
+      "kind": "theorem",
+      "start": 92,
+      "end": 119,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E}\n  [inst_3 : InnerProductSpace ℝ E] [inst_4 : FiniteDimensional ℝ E] [μ.IsAddHaarMeasure]\n  {γ ρ : E → ℝ} {a b R : ℝ}\n  {D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ} {g : ι → ℝ} {r : ℝ}\n  {x : ↥D.scale.graph},\n  0 < r →\n    r ≤ R →\n      (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n        NonLocalLib.Application.G8.Balls.Variational.HoleMinimum D.scale p g r x →\n          NonLocalLib.Application.G8.Balls.Variational.ClassicalNearHoles D p a b R r x →\n            NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles D p g a b R r x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.ClassicalNearHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.interpolate_sq",
       "module": "NonLocalLib.Application.G8MinimumAlgebra",
       "kind": "theorem",
@@ -132263,6 +132316,36 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.paste_estimate",
+      "module": "NonLocalLib.Application.G8Representative",
+      "kind": "theorem",
+      "start": 38,
+      "end": 72,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} [Fintype ι] {p : ι → E}\n  {u v : E → ℝ} [μ.IsOpenPosMeasure],\n  IsOpen Ω →\n    u =ᵐ[μ.restrict Ω] v →\n      ContinuousOn v (Ω \\ Set.range p) →\n        ∃ w,\n          u =ᵐ[μ.restrict Ω] w ∧\n            (∀ (i : ι), w (p i) = u (p i)) ∧\n              (∀ z ∈ Ω \\ Set.range p, w =ᶠ[nhds z] v) ∧\n                ∀ (β C : ℝ),\n                  0 < β →\n                    (∀ (i : ι), ∀ z ∈ Ω, |u z - u (p i)| ≤ C * ‖z - p i‖ ^ β) →\n                      ∀ (i : ι), ∀ z ∈ Ω, |w z - w (p i)| ≤ C * ‖z - p i‖ ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.pointwise_on_open"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.pointwise_on_open",
+      "module": "NonLocalLib.Application.G8Representative",
+      "kind": "theorem",
+      "start": 26,
+      "end": 36,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {u v : E → ℝ} [μ.IsOpenPosMeasure] {A : Set E},\n  IsOpen A →\n    ContinuousOn u A →\n      ContinuousOn v A → (∀ᵐ (z : E) ∂μ.restrict A, u z ≤ v z) → ∀ z ∈ A, u z ≤ v z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.propagate",
       "module": "NonLocalLib.Application.G8MinimumConnected",
       "kind": "theorem",
@@ -132528,6 +132611,35 @@
       "requires": [
         "NonLocalLib.Application.G8.Balls.Variational.joint_approx"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.solution_representative",
+      "module": "NonLocalLib.Application.G8Representative",
+      "kind": "theorem",
+      "start": 122,
+      "end": 173,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} [Fintype ι] {p : ι → E}\n  [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E] [Nontrivial E]\n  [Nonempty ι] [μ.IsAddHaarMeasure] {γ ρ : E → ℝ} {a b s R : ℝ} {ε : ℕ → ℝ},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsPreconnected Ω →\n        NonLocalLib.Application.G8.Balls.Variational.Charts Ω →\n          ∀ (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n            NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n              ContinuousOn γ (closure Ω \\ Set.range p) →\n                ∀ (g : ι → ℝ),\n                  (∀ (i : ι), ContDiffAt ℝ 1 ρ (p i)) →\n                    (∀ (i : ι), 0 < ρ (p i)) →\n                      0 < R →\n                        (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n                          (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                            Filter.Tendsto ε Filter.atTop (nhds 0) →\n                              (∀ᶠ (n : ℕ) in Filter.atTop,\n                                  ∀ (v : ↥D.scale.graph),\n                                    NonLocalLib.Application.G8.Balls.Variational.HoleMinimum\n                                        D.scale p g (ε n) v →\n                                      NonLocalLib.Application.G8.Balls.Variational.ClassicalNearHoles\n                                        D p a b R (ε n) v) →\n                                (∀ (x : ↥D.scale.graph),\n                                    NonLocalLib.Application.G8.Balls.Variational.WeakField\n                                        D p g x →\n                                      ∃ v,\n                                        ↑↑(↑x).1 =ᵐ[μ.restrict Ω] v ∧\n                                          ContinuousOn v (Ω \\ Set.range p)) →\n                                  ∃ x,\n                                    NonLocalLib.Application.G8.Balls.Variational.WeakField\n                                        D p g x ∧\n                                      ∃ w,\n                                        ↑↑(↑x).1 =ᵐ[μ.restrict Ω] w ∧\n                                          (∀ (i : ι), w (p i) = g i) ∧\n                                            ContinuousOn w Ω ∧\n                                              (∀ (β : ℝ),\n                                                  0 < β →\n                                                    β < a + 2 - ↑(Module.finrank ℝ E) →\n                                                      ∃ C > 0,\n                                                        ∀ (i : ι),\n                                                          ∀ z ∈ Ω,\n                                                            |w z - w (p i)| ≤\n                                                              C * ‖z - p i‖ ^ β) ∧\n                                                ∀ (A : Set E) (v : E → ℝ),\n                                                  IsOpen A →\n                                                    A ⊆ Ω →\n                                                      ContinuousOn v A →\n                                                        ↑↑(↑x).1 =ᵐ[μ.restrict A] v →\n                                                          ∀ z ∈ A, w =ᶠ[nhds z] v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Charts",
+        "NonLocalLib.Application.G8.Balls.Variational.ClassicalNearHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.WeakField",
+        "NonLocalLib.Application.G8.Balls.Variational.hole_boundary",
+        "NonLocalLib.Application.G8.Balls.Variational.paste_estimate",
+        "NonLocalLib.Application.G8.Balls.Variational.weak_label_estimate",
+        "NonLocalLib.Application.G8.Barrier.continuous_at_label"
+      ],
+      "claim": "G8-t2-10@2"
     },
     {
       "name": "NonLocalLib.Application.G8.Balls.Variational.sq_minus",
@@ -331542,14 +331654,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 9394,
-    "mappedTheorems": 1114,
+    "applicationTheorems": 9398,
+    "mappedTheorems": 1115,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "250f1b4b17527d98b986eadd5ccc1852b8667de01ba0a2a80922143004f9fd40",
+    "NonLocalLib/Application.lean": "bd97811f9fff757b0badd08efd7fe2fcf5a0f2aa163bf7761bc94cfe5ea10ab5",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -332332,6 +332444,7 @@
     "NonLocalLib/Application/G8MinimumWindows.lean": "45b2c472e40159882a5ebe98de7146fb77d7c2866e46824d00e6d83922f21c57",
     "NonLocalLib/Application/G8Radial.lean": "2dccf9dd257bc51923392d2d5182ae2633c68f80c314910fda9b214cdf76dccd",
     "NonLocalLib/Application/G8Recovery.lean": "a70d4aae3e2b92e622c67a7b9a82d2e004275445441d715f513b9ec066df2e8f",
+    "NonLocalLib/Application/G8Representative.lean": "4007fe232a9ff67c913b5a2b9d78177d8c4efa9726fce96534d790846b3d6dba",
     "NonLocalLib/Application/G8Saturation.lean": "247d63c880d9c54fbf37f08eb8b1b69d7ae1ff6c06c94b3a59cae00d6e832b26",
     "NonLocalLib/Application/G8Shrinking.lean": "d56fe2b55f50a454fd56308b4737b1955a67b9035017ba99ed283036ad6460cc",
     "NonLocalLib/Application/G8Trace.lean": "bd92ff69ca529e7fc22fa80f51fadc129b1b325669793cd7a70181cbe8c9a64c",
@@ -333634,7 +333747,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "474210f8bc9ef892b50a83c434c9b971c88710fd97803f9a091f606522a93102",
+    "editions.json": "667b02fcc53855ced84031f7e7c416267423610d751aca92c672588e9c39fd64",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -333645,5 +333758,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "14fd470a253456c364f9afaf040b8b235a771e73d823819d8fa496079cd7af94"
   },
-  "digest": "6d8e7559f85bfaa42b9149b9ff82afe694e333599f8b9c1b1786141dd6c3d748"
+  "digest": "7ef40ff618cd4686d4ada9f382097861ff75280e31cb53238813d3aa4cf0ccf9"
 }
