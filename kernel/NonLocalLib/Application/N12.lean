@@ -70,7 +70,7 @@ theorem quadraticBalance (hh : 0 < h) (hV : V ≠ 0) (K α a b c x : ℝ) :
   rw [balanceAsNormalized hh, hp]
   ring
 
--- claim: N12-result-3@1
+-- claim: N12-result-3@2
 /-- In the one-dimensional interior model of §3.3 with h = δ > 0 and α < 3,
 the half-interval integral in (20) is positive. Using the same nonzero
 neighbor volume in its one-node quadrature and in the two-neighbor balance

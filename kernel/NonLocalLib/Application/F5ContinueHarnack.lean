@@ -156,7 +156,7 @@ theorem height_control (hs : Stationary v g) (h0 : v 0 = 0)
   exact two_steps (minor_pos n) ((minor_pos n).trans (minor_lt_major n)) (volUnit_nn n)
     he hw.2 h₁ h₂
 
--- claim: F5-t6-4@1
+-- claim: F5-t6-4@2
 /-- Theorem 6.4, PDF p. 14, for a stationary classical graph over the
 unit horizontal disk. From a slab and contact at the origin, obtain
 a strictly narrower slab over the half-disk. Neither an a priori inner

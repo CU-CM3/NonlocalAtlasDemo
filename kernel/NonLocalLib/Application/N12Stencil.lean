@@ -40,7 +40,7 @@ theorem clipped_factor (hh : 0 < h) (hr : 0 < r) (ha : α < 3)
   have hp : 0 < 3 - α := sub_pos.mpr ha
   field_simp
 
--- claim: N12-result-1@1
+-- claim: N12-result-1@2
 /-- Interior one-dimensional comparison. Even at a smooth quadratic,
 the clipped rule with δ = h and constant influence gives 3 instead of 2.
 Replacing the analytical moment by the discrete one gives the exact
@@ -77,7 +77,7 @@ theorem roots_exhaust {a b : ℝ} (ha : 0 < a) (hab : a < b)
   have nz : r + a + b ≠ 0 := by linarith
   simpa only [mul_eq_zero, sub_eq_zero] using (mul_eq_zero.mp prod).resolve_right nz
 
--- claim: N12-result-2@1
+-- claim: N12-result-2@2
 /-- Equation (14) for α = 0, 1 and 2. There are exactly two
 positive roots for constant influence, one for inverse distance,
 and none for inverse square distance. Both enclosed roots lie

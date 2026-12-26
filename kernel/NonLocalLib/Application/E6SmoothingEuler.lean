@@ -45,7 +45,7 @@ theorem exponent_pos (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [add_comm,← neg_lt_iff_pos_add,lt_div_iff₀ hd]
   linarith only [h]
 
--- claim: E6-t8-2@2
+-- archived version: E6-t8-2@2
 /-- Estimate (8.5) for the L¹ limit of the implicit formula for the
 whole-space fractional jump resolvent. For the paper take Euclidean
 space, volume, and c equal to half the principal-value constant. -/

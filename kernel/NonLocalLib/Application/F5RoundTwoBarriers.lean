@@ -158,7 +158,7 @@ theorem contraction {v : Base n → ℝ} (hv : ContinuousOn v (closedBall 0 1))
       linarith)
   exact (curvature he he' hz₀.le).not_ge hc
 
--- claim: F5-t6-4@1
+-- claim: F5-t6-4@2
 /-- Theorem 6.4, p. 14, a conditional Harnack step for a graphical
 boundary. Given the radial viscosity inequalities for the minimal
 surface equation and an initial two-sided improvement on the inner

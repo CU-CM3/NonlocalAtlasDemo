@@ -219,7 +219,7 @@ variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
     [MeasurableSpace Y] [BorelSpace Y]
     {ν : Measure Y} {ι : X → Y} {G : Y × ℝ → Y}
 
--- claim: E5-t5-4@2
+-- archived version: E5-t5-4@2
 /-- The time derivative on any positive strip is an L¹ function
 representing the boundary flux. Its spatial norm obeys (5.7).
 At an exceptional time the scalar deriv convention returns zero

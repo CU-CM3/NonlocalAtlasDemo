@@ -44,7 +44,7 @@ theorem tilted {S : Set X} {r a δ : ℝ} {e w : X}
   rw [h, abs_mul, abs_of_pos ha]
   exact mul_le_mul_of_nonneg_left (ht x hx hr) ha.le
 
--- claim: F5-t6-3@1
+-- claim: F5-t6-3@2
 /-- Theorem 6.3, the limiting-graph step for classical surfaces. A
 differentiable normalized height with horizontal slope and uniform
 approximation on the half-ball imply improved flatness in rotated

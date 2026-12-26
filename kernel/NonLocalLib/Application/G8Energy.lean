@@ -20,7 +20,7 @@ public section
 namespace NonLocalLib.Application.G8Energy
 open MeasureTheory Real Filter Topology
 
--- claim: G8-t2-7@1
+-- claim: G8-t2-7@2
 /-- Model with the density γρ² absorbed into μ. If two gradient
 fields minimize energy against their midpoint, they agree a.e.
 This does not remove distinct additive constants on components

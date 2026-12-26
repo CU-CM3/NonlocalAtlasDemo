@@ -60,7 +60,7 @@ theorem traceOnChord (l : X →L[ℝ] ℝ) (B : X →L[ℝ] X →L[ℝ] ℝ)
 #print axioms traceOnChord
 
 
--- claim: F5-t6-5@1
+-- claim: F5-t6-5@2
 /-- Theorem 6.5, p. 15, viscosity test at a regular classical point.
 Assume paired tangential boundary chords whose rescaled normal
 displacements have zero sum in the limit (zero mean curvature), and a

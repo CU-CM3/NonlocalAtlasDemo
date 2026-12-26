@@ -131,7 +131,7 @@ theorem quarterOscillation (u : E → ℝ) {B α : ℝ}
 
 #print axioms quarterOscillation
 
--- claim: F4-t8-7@1
+-- claim: F4-t8-7@2
 /-- Theorem 8.7, pp. 25-26, finite disjoint stopping cover of the contact
 set K. Index the retained open cubes (those meeting K in closure) by ι.
 Good encodes the diameter, gradient-image and density tests. Assume a

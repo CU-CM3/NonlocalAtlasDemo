@@ -18,7 +18,7 @@ open scoped NNReal
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
--- claim: E5-t2-5@2
+-- archived version: E5-t2-5@2
 /-- The inequality at every pair of times for trajectories identified
 with the continuous extensions of a bounded-data contraction semigroup.
 The PDE identification and bounded-data estimate are inputs. -/
@@ -29,7 +29,7 @@ theorem laterComparison (T : Flow (bounded μ)) {s t : ℝ≥0} (hst : s ≤ t)
 
 #print axioms laterComparison
 
--- claim: E5-t2-6@1
+-- claim: E5-t2-6@2
 /-- A time-continuous, positive-part contractive semigroup on bounded
 integrable data extends uniquely to an order-preserving, strongly
 continuous contraction semigroup on L¹. This does not construct the initial

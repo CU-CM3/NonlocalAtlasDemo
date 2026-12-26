@@ -106,7 +106,7 @@ theorem hardy {a D : ℝ} {Y b : ℕ → ℝ} {F : ℕ → X → ℝ} {f : X →
 
 #print axioms hardy
 
--- claim: G8-t2-10@1
+-- claim: G8-t2-10@2
 /-- Local sign for the barrier of Proposition 2.9, used in
 Theorem 2.10. In the radial expansion of the weighted divergence,
 bound the log-density derivative contribution by C r (1+r^α).

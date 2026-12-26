@@ -101,7 +101,7 @@ theorem barrierOfTruncatedMoment (hw : Summable w) (hp : ∀ j, 0 ≤ w j)
 
 variable {s : Finset ℤ}
 
--- claim: N14-t4-1@1
+-- claim: N14-t4-1@2
 /-- Theorem 4.1 as a stability implication for the full integer grid.
 For nonnegative summable jump weights, assume the paper's barrier inequality
 A[(4−x²)₊] ≥ 1 on the free grid, convergent rows on both states, an exact

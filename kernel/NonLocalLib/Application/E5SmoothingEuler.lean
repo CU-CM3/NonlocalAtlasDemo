@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def gamma (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (m : ℝ) :=
   (m-1 + 1/(finrank ℝ E:ℝ))⁻¹
 
--- claim: E5-t2-4@2
+-- archived version: E5-t2-4@2
 /-- The mass-based bound for signed bounded data for any endpoint
 obtained by the order-one jump resolvent formula. -/
 theorem smoothing (μ : Measure E) [μ.IsAddHaarMeasure] (hm : 0 < m) (hc : 0 < c)

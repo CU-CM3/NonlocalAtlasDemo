@@ -207,7 +207,7 @@ theorem trace_power (hm : 1 ≤ m) (h : Integrable F (μ.prod ν))
   · exact (le_self_pow₀ (one_le_rpow h' hh) (by decide : (2:ℕ) ≠ 0)).trans
       (le_add_of_nonneg_left (abs_nonneg _))
 
--- claim: E5-t5-1@2
+-- archived version: E5-t5-1@2
 /-- Take ν to be time on (0,t), f and u the data at 0 and t, and F
 the boundary solution. The pressure trace is used only when m ≥ 1. -/
 theorem mass [Nontrivial E] (hm : 0 < m)

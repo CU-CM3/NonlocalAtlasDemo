@@ -51,7 +51,7 @@ theorem inverse_square (δ : ℝ) (hh : 0 < h) :
     field_simp
   exact ⟨a,a⟩
 
--- claim: N12-result-4@1
+-- claim: N12-result-4@2
 /-- Starting with the two moment weights and (58), the radial
 power law gives a positive pair with the stated ratio for every
 α below four. The eight entries coincide at α = 2 and δ = h. -/
@@ -91,7 +91,7 @@ theorem row_match {K G U V : ℝ} (hg : 0 < G) (hv : 0 < V) :
     rw [div_self (by positivity)]
     ring
 
--- claim: N12-result-7@1
+-- claim: N12-result-7@2
 /-- In (103)–(104) write U = ω(h) A_L and V = ω(√2 h) A_D.
 Equality for all derivative triples is equivalent to (54),
 even after an arbitrary common positive scaling of these weights.

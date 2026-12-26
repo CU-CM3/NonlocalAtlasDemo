@@ -209,7 +209,7 @@ structure Solution (μ : Measure E) (σ m c p : ℝ) (u : ℝ → E → ℝ) : P
   regular : ∀ a b, 0 < a → a < b → Strip μ a b u
   equation : ∀ᵐ t ∂volume, 0 < t → Equation μ σ m c (u t) (fun x => speed u (x,t))
 
--- claim: E6-t9-4@2
+-- archived version: E6-t9-4@2
 /-- Extinction in the range of Theorem 9.4 for the above realization
 of the strong equation. In particular no higher regularity at zero,
 initial moment derivative or persistence after extinction is assumed. -/

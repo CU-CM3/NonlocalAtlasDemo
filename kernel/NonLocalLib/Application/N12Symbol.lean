@@ -71,7 +71,7 @@ theorem quadratic_nonnegative {a b c : ℝ} (ha : |b| ≤ a) (hc : |b| ≤ c) (x
   · rw [abs_of_nonpos h] at h₁ h₂
     linarith only [h₁,h₂,mul_nonneg (neg_nonneg.mpr h) (sq_nonneg (x-y))]
 
--- claim: N12-result-6@1
+-- claim: N12-result-6@2
 /-- Starting with the Fourier matrices in (72) and the following
 display, both real symmetric quadratic forms are nonnegative on
 every real mode, including points where a diagonal vanishes.

@@ -324,7 +324,7 @@ theorem initial_limit (hf : Integrable f μ) (hi : ∀ t > 0, Integrable (U t) �
   rw [← integral_sub (hi _ hs) hf]
   simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (fun x => U s x - f x) (μ := μ)
 
--- claim: E6-t9-3@2
+-- archived version: E6-t9-3@2
 /-- Equation (9.2) for arbitrary spatial tests follows from the strong
 equation. The cutoff family, (9.3), both kernel estimates, the critical
 limit and the passage to the L¹ initial datum are all derived. -/

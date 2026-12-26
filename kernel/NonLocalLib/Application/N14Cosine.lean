@@ -106,7 +106,7 @@ theorem error (hs : s.Nonempty) (hgrid : ∀ i, i ∈ s ↔ |(i : ℝ) * h| < 1)
   rw [hsolve j hj]
   exact hR j hj
 
--- claim: N14-t4-1@1
+-- claim: N14-t4-1@2
 /-- Theorem 4.1, pp. 13–16. A different barrier proves the factor four
 using consistency only on cos(πx/3) at the origin. This step takes that
 single consistency limit, e.g. from Lemma 3, and nonnegative symmetric

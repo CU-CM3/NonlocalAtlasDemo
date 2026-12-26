@@ -21,7 +21,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {κ : Measure (X × X)
     {m t : ℝ} {u v : ℝ → X → ℝ}
     {G F : ℝ → Energy κ} {f : X → ℝ}
 
--- claim: E6-t6-1@2
+-- archived version: E6-t6-1@2
 /-- Uniqueness for a prescribed L¹ datum, at every nonnegative time.
 Individual slices at almost every positive time are integrable and bounded. -/
 theorem uniqueness (hu : Solution μ κ m (Regular μ) u G) (hv : Solution μ κ m (Regular μ) v F)

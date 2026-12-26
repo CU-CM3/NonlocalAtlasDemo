@@ -265,7 +265,7 @@ theorem solvable (hm : 0 < m) (hk : κ ≪ μ.prod μ) :
   have hs := E6TraceStep.finite hr hm hh hf
   exact ⟨u,G,⟨hs.finite,B,hB,E6Elliptic.maximum hm hh hB hs hr.meas hf hf'⟩,hs⟩
 
--- claim: E5-t2-5@2
+-- archived version: E5-t2-5@2
 /-- Order contraction for the two time-integrated energy equations.
 The initial datum need not be bounded. Boundedness of individual slices
 is needed at almost every strictly positive time. -/

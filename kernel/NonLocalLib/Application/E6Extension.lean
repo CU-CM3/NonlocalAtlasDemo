@@ -318,7 +318,7 @@ theorem positive_time [SFinite μ] (hi : Measurable ι) (hm : 0 < m)
     ((hu.finite b hb.le).sub (hv.finite b hb.le)) (hG.finite.sub hH.finite)
     (pressure_meas hu hv) (sign_limit hi hab.le hG hH hP hQ)
 
--- claim: E6-t6-2@2
+-- archived version: E6-t6-2@2
 /-- Equation (6.1), including a=0. Use the weighted extension
 completion (3.7) with realizing traces and equation (3.6) against
 ordinary compact tests. The sign tests are derived on each strip. -/
