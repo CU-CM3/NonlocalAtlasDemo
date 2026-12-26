@@ -713,6 +713,8 @@ public import NonLocalLib.Application.G7Sampling
 public import NonLocalLib.Application.G7Taylor
 public import NonLocalLib.Application.G7Tests
 public import NonLocalLib.Application.G8
+public import NonLocalLib.Application.G8Annular
+public import NonLocalLib.Application.G8Chain
 public import NonLocalLib.Application.G8ContinueCompare
 public import NonLocalLib.Application.G8ContinueDyadic
 public import NonLocalLib.Application.G8ContinueEstimate
@@ -729,6 +731,9 @@ public import NonLocalLib.Application.G8ContinueUniform
 public import NonLocalLib.Application.G8ContinueWeighted
 public import NonLocalLib.Application.G8ContinueZero
 public import NonLocalLib.Application.G8Energy
+public import NonLocalLib.Application.G8Holes
+public import NonLocalLib.Application.G8Labels
+public import NonLocalLib.Application.G8MaxPrinciple
 public import NonLocalLib.Application.G8Minimizers
 public import NonLocalLib.Application.G8MinimumAdmissible
 public import NonLocalLib.Application.G8MinimumAlgebra
@@ -775,7 +780,12 @@ public import NonLocalLib.Application.G8MinimumVanishing
 public import NonLocalLib.Application.G8MinimumWeak
 public import NonLocalLib.Application.G8MinimumWeighted
 public import NonLocalLib.Application.G8MinimumWindows
+public import NonLocalLib.Application.G8Radial
+public import NonLocalLib.Application.G8Recovery
+public import NonLocalLib.Application.G8Saturation
+public import NonLocalLib.Application.G8Shrinking
 public import NonLocalLib.Application.G8Trace
+public import NonLocalLib.Application.G8WeakLabels
 public import NonLocalLib.Application.H1
 public import NonLocalLib.Application.H10
 public import NonLocalLib.Application.H10ContinueCells

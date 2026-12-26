@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 33738,
+  "constants": 33941,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -68,6 +68,7 @@
     "Mathlib.Algebra.Group.Semigroup",
     "Mathlib.Algebra.Group.Subgroup.Defs",
     "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+    "Mathlib.Algebra.Group.Submonoid.BigOperators",
     "Mathlib.Algebra.Group.Submonoid.Defs",
     "Mathlib.Algebra.Group.Subsemigroup.Defs",
     "Mathlib.Algebra.Group.Torsion",
@@ -330,6 +331,7 @@
     "Mathlib.Analysis.InnerProductSpace.Spectrum",
     "Mathlib.Analysis.InnerProductSpace.Subspace",
     "Mathlib.Analysis.InnerProductSpace.Symmetric",
+    "Mathlib.Analysis.InnerProductSpace.Trace",
     "Mathlib.Analysis.InnerProductSpace.l2Space",
     "Mathlib.Analysis.LocallyConvex.WithSeminorms",
     "Mathlib.Analysis.Matrix.Hermitian",
@@ -623,6 +625,7 @@
     "Mathlib.LinearAlgebra.Quotient.Defs",
     "Mathlib.LinearAlgebra.Span.Basic",
     "Mathlib.LinearAlgebra.Span.Defs",
+    "Mathlib.LinearAlgebra.Trace",
     "Mathlib.Logic.Embedding.Basic",
     "Mathlib.Logic.Encodable.Basic",
     "Mathlib.Logic.Equiv.Basic",
@@ -1801,6 +1804,8 @@
       "NonLocalLib.Application.G7Taylor",
       "NonLocalLib.Application.G7Tests",
       "NonLocalLib.Application.G8",
+      "NonLocalLib.Application.G8Annular",
+      "NonLocalLib.Application.G8Chain",
       "NonLocalLib.Application.G8ContinueCompare",
       "NonLocalLib.Application.G8ContinueDyadic",
       "NonLocalLib.Application.G8ContinueEstimate",
@@ -1817,6 +1822,9 @@
       "NonLocalLib.Application.G8ContinueWeighted",
       "NonLocalLib.Application.G8ContinueZero",
       "NonLocalLib.Application.G8Energy",
+      "NonLocalLib.Application.G8Holes",
+      "NonLocalLib.Application.G8Labels",
+      "NonLocalLib.Application.G8MaxPrinciple",
       "NonLocalLib.Application.G8Minimizers",
       "NonLocalLib.Application.G8MinimumAdmissible",
       "NonLocalLib.Application.G8MinimumAlgebra",
@@ -1863,7 +1871,12 @@
       "NonLocalLib.Application.G8MinimumWeak",
       "NonLocalLib.Application.G8MinimumWeighted",
       "NonLocalLib.Application.G8MinimumWindows",
+      "NonLocalLib.Application.G8Radial",
+      "NonLocalLib.Application.G8Recovery",
+      "NonLocalLib.Application.G8Saturation",
+      "NonLocalLib.Application.G8Shrinking",
       "NonLocalLib.Application.G8Trace",
+      "NonLocalLib.Application.G8WeakLabels",
       "NonLocalLib.Application.H1",
       "NonLocalLib.Application.H10",
       "NonLocalLib.Application.H10ContinueCells",
@@ -8263,6 +8276,23 @@
     "NonLocalLib.Application.G8": [
       "NonLocalLib.Kernel.Gamma"
     ],
+    "NonLocalLib.Application.G8Annular": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Trace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Radial"
+    ],
+    "NonLocalLib.Application.G8Chain": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Saturation"
+    ],
     "NonLocalLib.Application.G8ContinueCompare": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.Linarith",
@@ -8387,6 +8417,28 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.G8Holes": [
+      "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8MinimumEquation"
+    ],
+    "NonLocalLib.Application.G8Labels": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Annular"
+    ],
+    "NonLocalLib.Application.G8MaxPrinciple": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Chain"
     ],
     "NonLocalLib.Application.G8Minimizers": [
       "Mathlib.Topology.MetricSpace.Basic",
@@ -8720,6 +8772,39 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.G8MinimumControl"
     ],
+    "NonLocalLib.Application.G8Radial": [
+      "Mathlib.Analysis.Calculus.Gradient.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.LinearAlgebra.Trace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.G8Recovery": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Holes"
+    ],
+    "NonLocalLib.Application.G8Saturation": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Shrinking"
+    ],
+    "NonLocalLib.Application.G8Shrinking": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Recovery"
+    ],
     "NonLocalLib.Application.G8Trace": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
@@ -8727,6 +8812,14 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.G8WeakLabels": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Labels",
+      "NonLocalLib.Application.G8MaxPrinciple"
     ],
     "NonLocalLib.Application.H1": [
       "Mathlib.Tactic.Ring",
@@ -129325,6 +129418,26 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.AnnularSolution",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "definition",
+      "start": 69,
+      "end": 76,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          {μ : MeasureTheory.Measure E} →\n            {Ω : Set E} →\n              {γ ρ : E → ℝ} →\n                {ι : Type u_2} →\n                  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ) →\n                    (ι → E) →\n                      (ι → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ↥D.scale.graph → (E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Bounds",
       "module": "NonLocalLib.Application.G8MinimumControl",
       "kind": "inductive",
@@ -129459,6 +129572,33 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.exist_holes",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "theorem",
+      "start": 86,
+      "end": 92,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {a b s : ℝ} {ε : ℕ → ℝ} [Nontrivial E] [μ.IsAddHaarMeasure] [Fintype ι] [Nonempty ι]\n  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n      ∀ (Z : (i : ι) → D.scale.Site (p i)) (g : ι → ℝ),\n        (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n          Filter.Tendsto ε Filter.atTop (nhds 0) →\n            ∀ᶠ (n : ℕ) in Filter.atTop,\n              ∃! v,\n                NonLocalLib.Application.G8.Balls.Variational.HoleMinimum D.scale p g (ε n)\n                  v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.collars",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_exists",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_mono",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.minimum_fixed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.finite",
       "module": "NonLocalLib.Application.G8MinimumEnergy",
       "kind": "theorem",
@@ -129547,6 +129687,74 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.recovery",
+      "module": "NonLocalLib.Application.G8Recovery",
+      "kind": "theorem",
+      "start": 89,
+      "end": 126,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {g : ι → ℝ} {a b s : ℝ}\n  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ)\n  [inst_5 : μ.IsAddHaarMeasure] [inst_6 : Nontrivial E] [Fintype ι],\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n      ContinuousOn γ (closure Ω \\ Set.range p) →\n        ∀ (Z : (i : ι) → D.scale.Site (p i)) (x : ↥D.scale.graph),\n          (∀ (i : ι), (D.scale.evaluate (Z i)) x = g i) →\n            ∀ {δ : ℝ},\n              0 < δ → ∃ r > 0, ∃ y ∈ D.scale.fixed p g r, ‖(↑x).2 - (↑y).2‖ ^ 2 < δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.H1",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.collars",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.finite",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.residual",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.unpack",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_exists",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_label",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.admissible",
+        "NonLocalLib.Application.G8.Balls.Variational.graph_h1",
+        "NonLocalLib.Application.G8.Balls.Variational.hPairs",
+        "NonLocalLib.Application.G8.Balls.Variational.jetError",
+        "NonLocalLib.Application.G8.Balls.Variational.labelClosure",
+        "NonLocalLib.Application.G8.Balls.Variational.trace_characterization",
+        "NonLocalLib.Application.G8.Balls.Weighted",
+        "NonLocalLib.Application.G8.Balls.trace"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.residual",
+      "module": "NonLocalLib.Application.G8Recovery",
+      "kind": "theorem",
+      "start": 36,
+      "end": 85,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ}\n  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ)\n  [μ.IsAddHaarMeasure],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      ∀ (w : ↥D.scale.graph) {f : E → ℝ},\n        ContDiff ℝ (↑⊤) f →\n          MeasureTheory.IntegrableOn\n              (NonLocalLib.Application.G8.Balls.Variational.jetError γ (↑↑(↑w).1)\n                (↑↑(D.unpack w).2) f)\n              Ω μ →\n            ∃ v,\n              (↑↑(↑v).1 =ᵐ[μ.restrict Ω] fun t => ↑↑(↑w).1 t - f t) ∧\n                ‖(↑v).2‖ ^ 2 ≤\n                  (D.hi ^ 2 + 1) *\n                    ∫ (t : E) in Ω,\n                      NonLocalLib.Application.G8.Balls.Variational.jetError γ (↑↑(↑w).1)\n                        (↑↑(D.unpack w).2) f t ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.covers",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.energy",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.finite",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.unpack",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.admissible",
+        "NonLocalLib.Application.G8.Balls.Variational.control_smooth",
+        "NonLocalLib.Application.G8.Balls.Variational.hPairs",
+        "NonLocalLib.Application.G8.Balls.Variational.jetError",
+        "NonLocalLib.Application.G8.Balls.Variational.objective",
+        "NonLocalLib.Application.G8.Balls.Variational.smoothPairs"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
       "module": "NonLocalLib.Application.G8MinimumDensity",
       "kind": "definition",
@@ -129589,6 +129797,36 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.strong_holes",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "theorem",
+      "start": 58,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {g : ι → ℝ} {a b s : ℝ} {ε : ℕ → ℝ} [inst_5 : Nontrivial E]\n  [inst_6 : μ.IsAddHaarMeasure] [Fintype ι] [Nonempty ι]\n  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n      ContinuousOn γ (closure Ω \\ Set.range p) →\n        ∀ (Z : (i : ι) → D.scale.Site (p i)) (x : ↥D.scale.graph),\n          (∀ (i : ι), (D.scale.evaluate (Z i)) x = g i) →\n            (∀ (y : ↥D.scale.graph),\n                (∀ (i : ι), (D.scale.evaluate (Z i)) y = g i) →\n                  D.scale.cost x ≤ D.scale.cost y) →\n              (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                Filter.Tendsto ε Filter.atTop (nhds 0) →\n                  ∀ (X : ℕ → ↥D.scale.graph),\n                    (∀ᶠ (n : ℕ) in Filter.atTop,\n                        NonLocalLib.Application.G8.Balls.Variational.HoleMinimum D.scale p\n                          g (ε n) (X n)) →\n                      Filter.Tendsto X Filter.atTop (nhds x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.recovery",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.anchored_bound",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_label",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_mono",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.gap",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Densities.unpack",
       "module": "NonLocalLib.Application.G8MinimumEnergy",
       "kind": "definition",
@@ -129604,6 +129842,25 @@
         "NonLocalLib.Application.G8.Balls.Variational.Densities",
         "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
         "NonLocalLib.Application.G8.Balls.Variational.Scale.gradient",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "definition",
+      "start": 33,
+      "end": 37,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          {μ : MeasureTheory.Measure E} →\n            {Ω : Set E} →\n              {ι : Type u_2} →\n                (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) →\n                  (ι → E) → (ι → ℝ) → ℝ → ↥W.graph → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
         "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
       ]
     },
@@ -129923,6 +130180,446 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "definition",
+      "start": 131,
+      "end": 136,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          {μ : MeasureTheory.Measure E} →\n            {Ω : Set E} →\n              {γ ρ : E → ℝ} →\n                {ι : Type u_2} →\n                  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ) →\n                    (ι → E) → (ι → ℝ) → ℝ → ℝ → ℝ → ℝ → ↥D.scale.graph → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.chain",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 139,
+      "end": 149,
+      "signature": "∀ (l h : ℝ) {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] {μ : MeasureTheory.Measure E}\n  [inst_3 : MeasureTheory.IsFiniteMeasure μ] {v : ↥(MeasureTheory.Lp ℝ 2 μ)}\n  {G : ↥(MeasureTheory.Lp (E →L[ℝ] ℝ) 2 μ)},\n  (v, G) ∈ NonLocalLib.Application.G8.Balls.Variational.hPairs μ →\n    (NonLocalLib.Application.G8.Balls.Variational.Saturation.clip l h v,\n        NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h v G) ∈\n      NonLocalLib.Application.G8.Balls.Variational.hPairs μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip_continuous",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_limit",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth_chain",
+        "NonLocalLib.Application.G8.Balls.Variational.approximated",
+        "NonLocalLib.Application.G8.Balls.Variational.hPairs",
+        "NonLocalLib.Application.G8.Balls.Variational.smoothPairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "{S : Type u_1} →\n  [inst : MeasurableSpace S] →\n    {ν : MeasureTheory.Measure S} →\n      ℝ →\n        ℝ →\n          [MeasureTheory.IsFiniteMeasure ν] →\n            ↥(MeasureTheory.Lp ℝ 2 ν) → ↥(MeasureTheory.Lp ℝ 2 ν)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip_mem"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip_continuous",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 45,
+      "end": 54,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} (l h : ℝ)\n  [inst_1 : MeasureTheory.IsFiniteMeasure ν],\n  Continuous (NonLocalLib.Application.G8.Balls.Variational.Saturation.clip l h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.contraction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip_mem",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 30,
+      "end": 38,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} (l h : ℝ)\n  [MeasureTheory.IsFiniteMeasure ν] (u : ↥(MeasureTheory.Lp ℝ 2 ν)),\n  MeasureTheory.MemLp\n    (fun z => NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h (↑↑u z)) 2\n    ν",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.contraction",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_clip",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 42,
+      "end": 43,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} (l h : ℝ)\n  [inst_1 : MeasureTheory.IsFiniteMeasure ν] (u : ↥(MeasureTheory.Lp ℝ 2 ν)),\n  ↑↑(NonLocalLib.Application.G8.Balls.Variational.Saturation.clip l h u) =ᵐ[ν] fun z =>\n    NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h (↑↑u z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip_mem"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 67,
+      "end": 69,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (l h : ℝ)\n  (u : ↥(MeasureTheory.Lp ℝ 2 ν)) (v : ↥(MeasureTheory.Lp V 2 ν)),\n  ↑↑(NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h u v) =ᵐ[ν] fun z =>\n    NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h (↑↑u z) • ↑↑v z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_mem",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 33,
+      "end": 38,
+      "signature": "∀ (l h : ℝ),\n  Continuous (NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.contraction",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 59,
+      "end": 65,
+      "signature": "∀ (l h x y : ℝ),\n  ‖NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h x -\n        NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h y‖ ≤\n    ‖x - y‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.derivative",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.norm_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.derivative",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 49,
+      "end": 52,
+      "signature": "∀ (l h x : ℝ),\n  HasDerivAt (NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h)\n    (NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h x) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.fixed_iff",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 77,
+      "end": 100,
+      "signature": "∀ (l h x : ℝ),\n  l ≤ h →\n    (NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h x = x ↔\n      x ∈ Set.Icc l h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.range_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed_lt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.fixed_vector",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 79,
+      "end": 108,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (l h : ℝ)\n  {U : ℕ → ↥(MeasureTheory.Lp ℝ 2 ν)} {u : ↥(MeasureTheory.Lp ℝ 2 ν)}\n  (v : ↥(MeasureTheory.Lp V 2 ν)),\n  (∀ᵐ (z : S) ∂ν, Filter.Tendsto (fun n => ↑↑(U n) z) Filter.atTop (nhds (↑↑u z))) →\n    Filter.Tendsto\n      (fun n => NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h (U n) v)\n      Filter.atTop\n      (nhds (NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h u v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_norm",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+        "NonLocalLib.Application.G8.Balls.Variational.sq_minus",
+        "NonLocalLib.Application.G8.Balls.Variational.sq_norm"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.norm_speed",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 45,
+      "end": 47,
+      "signature": "∀ (l h x : ℝ), ‖NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h x‖ ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.range_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.range_speed",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 40,
+      "end": 43,
+      "signature": "∀ (l h x : ℝ),\n  NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h x ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "definition",
+      "start": 65,
+      "end": 65,
+      "signature": "{S : Type u_1} →\n  [inst : MeasurableSpace S] →\n    {ν : MeasureTheory.Measure S} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [NormedSpace ℝ V] →\n            ℝ →\n              ℝ →\n                ↥(MeasureTheory.Lp ℝ 2 ν) →\n                  ↥(MeasureTheory.Lp V 2 ν) → ↥(MeasureTheory.Lp V 2 ν)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_mem",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_contraction",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 71,
+      "end": 77,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (l h : ℝ)\n  (u : ↥(MeasureTheory.Lp ℝ 2 ν)) (v w : ↥(MeasureTheory.Lp V 2 ν)),\n  ‖NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h u v -\n        NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h u w‖ ≤\n    ‖v - w‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_norm",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_limit",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 110,
+      "end": 121,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (l h : ℝ)\n  {U : ℕ → ↥(MeasureTheory.Lp ℝ 2 ν)} {u : ↥(MeasureTheory.Lp ℝ 2 ν)}\n  {G : ℕ → ↥(MeasureTheory.Lp V 2 ν)} {v : ↥(MeasureTheory.Lp V 2 ν)},\n  (∀ᵐ (z : S) ∂ν, Filter.Tendsto (fun n => ↑↑(U n) z) Filter.atTop (nhds (↑↑u z))) →\n    Filter.Tendsto G Filter.atTop (nhds v) →\n      Filter.Tendsto\n        (fun n =>\n          NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h (U n) (G n))\n        Filter.atTop\n        (nhds (NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h u v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.fixed_vector",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_contraction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_mem",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 60,
+      "end": 63,
+      "signature": "∀ {S : Type u_1} [inst : MeasurableSpace S] {ν : MeasureTheory.Measure S} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] (l h : ℝ)\n  (u : ↥(MeasureTheory.Lp ℝ 2 ν)) (v : ↥(MeasureTheory.Lp V 2 ν)),\n  MeasureTheory.MemLp\n    (fun z =>\n      NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h (↑↑u z) • ↑↑v z)\n    2 ν",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_norm",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_norm",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 56,
+      "end": 58,
+      "signature": "∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (l h s : ℝ)\n  (v : V), ‖NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h s • v‖ ≤ ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.norm_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 54,
+      "end": 57,
+      "signature": "∀ (l h : ℝ),\n  ContDiff ℝ 1 (NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp l h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.continuous_speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.derivative",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth_chain",
+      "module": "NonLocalLib.Application.G8Chain",
+      "kind": "theorem",
+      "start": 128,
+      "end": 137,
+      "signature": "∀ (l h : ℝ) {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] {μ : MeasureTheory.Measure E}\n  [inst_3 : MeasureTheory.IsFiniteMeasure μ]\n  {x : ↥(MeasureTheory.Lp ℝ 2 μ) × ↥(MeasureTheory.Lp (E →L[ℝ] ℝ) 2 μ)},\n  x ∈ NonLocalLib.Application.G8.Balls.Variational.smoothPairs μ →\n    (NonLocalLib.Application.G8.Balls.Variational.Saturation.clip l h x.1,\n        NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h x.1 x.2) ∈\n      NonLocalLib.Application.G8.Balls.Variational.smoothPairs μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.derivative",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.smooth",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+        "NonLocalLib.Application.G8.Balls.Variational.smoothPairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed_lt",
+      "module": "NonLocalLib.Application.G8Saturation",
+      "kind": "theorem",
+      "start": 67,
+      "end": 75,
+      "signature": "∀ (l h : ℝ) {x : ℝ},\n  x ∉ Set.Icc l h →\n    NonLocalLib.Application.G8.Balls.Variational.Saturation.speed l h x < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Scale",
       "module": "NonLocalLib.Application.G8MinimumScale",
       "kind": "inductive",
@@ -130035,6 +130732,36 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.bound_fixed",
+      "module": "NonLocalLib.Application.G8MaxPrinciple",
+      "kind": "theorem",
+      "start": 57,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E} {g : ι → ℝ} {r : ℝ}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) [Nontrivial E]\n  [μ.IsAddHaarMeasure] [Nonempty ι],\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    ∀ (Z : (i : ι) → W.Site (p i)) {l h : ℝ},\n      l ≤ h →\n        (∀ (i : ι), g i ∈ Set.Icc l h) →\n          0 < r →\n            ∀ (x : ↥W.graph),\n              NonLocalLib.Application.G8.Balls.Variational.HoleMinimum W p g r x →\n                ∀ᵐ (z : E) ∂μ.restrict Ω, ↑↑(↑x).1 z ∈ Set.Icc l h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clamp",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.fixed_iff",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.contract_cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.contracted",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.minimum_fixed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.closed",
       "module": "NonLocalLib.Application.G8MinimumWeighted",
       "kind": "theorem",
@@ -130052,6 +130779,24 @@
         "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
         "NonLocalLib.Application.G8.Balls.Variational.hPairs",
         "NonLocalLib.Application.G8.Balls.Variational.smoothPairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.closed_fixed",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 39,
+      "end": 50,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) (p : ι → E) (g : ι → ℝ)\n  (r : ℝ), IsClosed (W.fixed p g r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
       ]
     },
     {
@@ -130090,6 +130835,52 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.contract_cost",
+      "module": "NonLocalLib.Application.G8MaxPrinciple",
+      "kind": "theorem",
+      "start": 48,
+      "end": 53,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) (x : ↥W.graph) (l h : ℝ),\n  ‖NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h (↑x).1 (↑x).2‖ ≤\n    ‖(↑x).2‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale_norm",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.contracted",
+      "module": "NonLocalLib.Application.G8MaxPrinciple",
+      "kind": "theorem",
+      "start": 34,
+      "end": 45,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω)\n  [inst_4 : MeasureTheory.IsFiniteMeasure (μ.restrict Ω)] (x : ↥W.graph) (l h : ℝ),\n  (NonLocalLib.Application.G8.Balls.Variational.Saturation.clip l h (↑x).1,\n      NonLocalLib.Application.G8.Balls.Variational.Saturation.scale l h (↑x).1 (↑x).2) ∈\n    W.graph",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.chain",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.clip",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.coe_scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Saturation.speed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.coe",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.gradient",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.hPairs"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.control_value",
       "module": "NonLocalLib.Application.G8MinimumAdmissible",
       "kind": "theorem",
@@ -130123,6 +130914,24 @@
         "NonLocalLib.Application.G8.Balls.decayC",
         "NonLocalLib.Application.G8.Balls.energy",
         "NonLocalLib.Application.G8.Balls.zero_mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.convex_fixed",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 53,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) (p : ι → E) (g : ι → ℝ)\n  (r : ℝ), Convex ℝ (W.fixed p g r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
       ]
     },
     {
@@ -130215,6 +131024,84 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "definition",
+      "start": 34,
+      "end": 36,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          {μ : MeasureTheory.Measure E} →\n            {Ω : Set E} →\n              {ι : Type u_2} →\n                (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) →\n                  (ι → E) → (ι → ℝ) → ℝ → Set ↥W.graph",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_exists",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 79,
+      "end": 120,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) [μ.IsAddHaarMeasure]\n  [Fintype ι],\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    W.collar p → ∀ (g : ι → ℝ), ∃ r > 0, ∃ x, x ∈ W.fixed p g r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.annulus",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.collar",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.smooth_member"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_label",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 64,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E} {g : ι → ℝ} {r : ℝ}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) [inst_5 : Nontrivial E]\n  [inst_6 : μ.IsAddHaarMeasure] {x : ↥W.graph},\n  0 < r → x ∈ W.fixed p g r → ∀ (i : ι) (Z : W.Site (p i)), (W.evaluate Z) x = g i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.plateau"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_mono",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 123,
+      "end": 125,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E} {g : ι → ℝ} {r : ℝ}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) {s : ℝ},\n  s ≤ r → W.fixed p g r ⊆ W.fixed p g s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.flat_deriv",
       "module": "NonLocalLib.Application.G8MinimumBump",
       "kind": "theorem",
@@ -130245,6 +131132,27 @@
         "NonLocalLib.Application.G8.Balls.Variational.Scale.coe",
         "NonLocalLib.Application.G8.Balls.Variational.Scale.gradient",
         "NonLocalLib.Application.G8.Balls.Variational.Scale.γ"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.gap",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "theorem",
+      "start": 39,
+      "end": 51,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E} {g : ι → ℝ}\n  [inst_5 : Nontrivial E] [inst_6 : μ.IsAddHaarMeasure]\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω)\n  (Z : (i : ι) → W.Site (p i)) (x : ↥W.graph),\n  (∀ (i : ι), (W.evaluate (Z i)) x = g i) →\n    (∀ (y : ↥W.graph), (∀ (i : ι), (W.evaluate (Z i)) y = g i) → W.cost x ≤ W.cost y) →\n      ∀ (z : ↥W.graph),\n        (∀ (i : ι), (W.evaluate (Z i)) z = g i) →\n          ‖(↑x).2 - (↑z).2‖ ^ 2 = 2 * (W.cost z - W.cost x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.first_variation",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
       ]
     },
     {
@@ -130372,6 +131280,34 @@
         "NonLocalLib.Application.G8.Balls.mean",
         "NonLocalLib.Application.G8.Balls.restrict_square",
         "NonLocalLib.Application.G8.Balls.trace"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.Scale.minimum_fixed",
+      "module": "NonLocalLib.Application.G8Holes",
+      "kind": "theorem",
+      "start": 130,
+      "end": 142,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {ι : Type u_2} {p : ι → E} {g : ι → ℝ} {r : ℝ}\n  (W : NonLocalLib.Application.G8.Balls.Variational.Scale μ Ω) [Nontrivial E]\n  [μ.IsAddHaarMeasure] [Nonempty ι],\n  NonLocalLib.Application.G8.Balls.Variational.Region Ω →\n    ∀ (Z : (i : ι) → W.Site (p i)),\n      0 < r →\n        (W.fixed p g r).Nonempty →\n          ∃! x, x ∈ W.fixed p g r ∧ ∀ y ∈ W.fixed p g r, W.cost x ≤ W.cost y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.anchored_bound",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.closed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.closed_fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.convex_fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.fixed_label",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.minimize"
       ]
     },
     {
@@ -130512,6 +131448,29 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.WeakField",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "definition",
+      "start": 96,
+      "end": 102,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          {μ : MeasureTheory.Measure E} →\n            {Ω : Set E} →\n              {γ ρ : E → ℝ} →\n                {ι : Type u_2} →\n                  (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ) →\n                    (ι → E) → (ι → ℝ) → ↥D.scale.graph → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.unpack",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.admissible",
+        "NonLocalLib.Application.G8.Balls.Variational.labelClosure",
+        "NonLocalLib.Application.G8.Balls.Variational.variation",
+        "NonLocalLib.Application.G8.Balls.trace"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.admissible",
       "module": "NonLocalLib.Application.G8MinimumEnergy",
       "kind": "definition",
@@ -130566,6 +131525,36 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.bounded_solution",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "theorem",
+      "start": 160,
+      "end": 203,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {g : ι → ℝ} {r a b s : ℝ} [Nontrivial E] [μ.IsAddHaarMeasure] [Fintype ι] {R M : ℝ}\n  [Nonempty ι],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsPreconnected Ω →\n        NonLocalLib.Application.G8.Balls.Variational.Charts Ω →\n          ∀ (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n            NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n              (∀ (i : ι), |g i| ≤ M) →\n                0 ≤ M →\n                  (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n                    0 < r →\n                      ∀ (x : ↥D.scale.graph),\n                        NonLocalLib.Application.G8.Balls.Variational.HoleMinimum D.scale p\n                            g r x →\n                          NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles D p\n                              g a b R r x →\n                            ∃ U,\n                              NonLocalLib.Application.G8.Balls.Variational.AnnularSolution\n                                D p g a b R M r x U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.AnnularSolution",
+        "NonLocalLib.Application.G8.Balls.Variational.Charts",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.clip_equation",
+        "NonLocalLib.Application.G8.Balls.Variational.label_bounds",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.budget",
       "module": "NonLocalLib.Application.G8MinimumCarry",
       "kind": "definition",
@@ -130596,6 +131585,25 @@
         "NonLocalLib.Application.G8.Balls.Variational.control",
         "NonLocalLib.Application.G8.Balls.Variational.reached",
         "NonLocalLib.Application.G8.Balls.Variational.slide"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.clip_equation",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "theorem",
+      "start": 139,
+      "end": 156,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {r R : ℝ} {z : E} {V W U : E → ℝ} {t : ℝ},\n  NonLocalLib.Application.G8.Barrier.Punctured W U z t r R →\n    ContinuousOn V (NonLocalLib.Application.G8.Barrier.annulus z r R) →\n      (∀ (x : E), r < ‖x - z‖ → ‖x - z‖ < R → V x = U x) →\n        (∀ (x : E), ‖x - z‖ = r → V x = t) →\n          NonLocalLib.Application.G8.Barrier.Punctured W V z t r R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div"
       ]
     },
     {
@@ -130641,6 +131649,44 @@
         "NonLocalLib.Application.G8.Balls.size",
         "NonLocalLib.Application.G8.Balls.trace"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.cluster_estimate",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "theorem",
+      "start": 79,
+      "end": 129,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {g : ι → ℝ} {a b : ℝ} {ε : ℕ → ℝ} [Fintype ι] {R M β : ℝ}\n  {D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ}\n  {X : ℕ → ↥D.scale.graph} {U : ℕ → E → ℝ} {u : E → ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          (∀ (i : ι), ContDiffAt ℝ 1 ρ (p i)) →\n            (∀ (i : ι), 0 < ρ (p i)) →\n              0 < R →\n                (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n                  0 ≤ M →\n                    (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                      Filter.Tendsto ε Filter.atTop (nhds 0) →\n                        (∀ᶠ (n : ℕ) in Filter.atTop,\n                            NonLocalLib.Application.G8.Balls.Variational.AnnularSolution D\n                              p g a b R M (ε n) (X n) (U n)) →\n                          (∀ z ∈ Ω,\n                              ∃ σ,\n                                StrictMono σ ∧\n                                  Filter.Tendsto (fun n => U (σ n) z) Filter.atTop\n                                    (nhds (u z))) →\n                            (∀ (i : ι), u (p i) = g i) ∧\n                              (∃ C > 0,\n                                  ∀ (i : ι),\n                                    ∀ z ∈ Ω, |u z - u (p i)| ≤ C * ‖z - p i‖ ^ β) ∧\n                                ∀ (i : ι), ContinuousWithinAt u Ω (p i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.AnnularSolution",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.continuous_at_label",
+        "NonLocalLib.Application.G8.Barrier.uniform_estimate",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.cluster_rep",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "theorem",
+      "start": 39,
+      "end": 67,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] {μ : MeasureTheory.Measure E} {Ω : Set E}\n  {M : ℝ} {X : ℕ → ↥(MeasureTheory.Lp ℝ 2 (μ.restrict Ω))}\n  {x : ↥(MeasureTheory.Lp ℝ 2 (μ.restrict Ω))} {U : ℕ → E → ℝ},\n  Filter.Tendsto X Filter.atTop (nhds x) →\n    (∀ᶠ (n : ℕ) in Filter.atTop, ↑↑(X n) =ᵐ[μ.restrict Ω] U n ∧ ∀ z ∈ Ω, |U n z| ≤ M) →\n      ∃ u,\n        ↑↑x =ᵐ[μ.restrict Ω] u ∧\n          ∀ z ∈ Ω,\n            ∃ σ,\n              StrictMono σ ∧ Filter.Tendsto (fun n => U (σ n) z) Filter.atTop (nhds (u z))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Application.G8.Balls.Variational.compact_integral",
@@ -130975,6 +132021,34 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.label_bounds",
+      "module": "NonLocalLib.Application.G8MaxPrinciple",
+      "kind": "theorem",
+      "start": 85,
+      "end": 95,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {g : ι → ℝ} {r : ℝ} [Nontrivial E] [μ.IsAddHaarMeasure] [Fintype ι] [Nonempty ι]\n  {a b s l h : ℝ},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsPreconnected Ω →\n        NonLocalLib.Application.G8.Balls.Variational.Charts Ω →\n          ∀ (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n            NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n              l ≤ h →\n                (∀ (i : ι), g i ∈ Set.Icc l h) →\n                  0 < r →\n                    ∀ (x : ↥D.scale.graph),\n                      NonLocalLib.Application.G8.Balls.Variational.HoleMinimum D.scale p g\n                          r x →\n                        ∀ᵐ (z : E) ∂μ.restrict Ω, ↑↑(↑x).1 z ∈ Set.Icc l h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.Charts",
+        "NonLocalLib.Application.G8.Balls.Variational.Charts.inward",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.sites",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.Inward",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.bound_fixed",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph"
+      ],
+      "claim": "G8-t2-10@2"
+    },
+    {
       "name": "NonLocalLib.Application.G8.Balls.Variational.leftCost",
       "module": "NonLocalLib.Application.G8MinimumComparison",
       "kind": "definition",
@@ -131301,6 +132375,54 @@
         "NonLocalLib.Application.G8.Balls.trace",
         "NonLocalLib.Application.G8.Balls.traceC"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.shrinking_holes",
+      "module": "NonLocalLib.Application.G8Shrinking",
+      "kind": "theorem",
+      "start": 105,
+      "end": 131,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {a b s : ℝ} {ε : ℕ → ℝ} [Nontrivial E] [μ.IsAddHaarMeasure] [Fintype ι] [Nonempty ι],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsPreconnected Ω →\n        NonLocalLib.Application.G8.Balls.Variational.Charts Ω →\n          ∀ (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n            NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n              ContinuousOn γ (closure Ω \\ Set.range p) →\n                ∀ (g : ι → ℝ),\n                  (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                    Filter.Tendsto ε Filter.atTop (nhds 0) →\n                      (∀ᶠ (n : ℕ) in Filter.atTop,\n                          ∃! v,\n                            NonLocalLib.Application.G8.Balls.Variational.HoleMinimum\n                              D.scale p g (ε n) v) ∧\n                        ∃ x,\n                          NonLocalLib.Application.G8.Balls.Variational.WeakField D p g x ∧\n                            ∀ (X : ℕ → ↥D.scale.graph),\n                              (∀ᶠ (n : ℕ) in Filter.atTop,\n                                  NonLocalLib.Application.G8.Balls.Variational.HoleMinimum\n                                    D.scale p g (ε n) (X n)) →\n                                Filter.Tendsto X Filter.atTop (nhds x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.H1",
+        "NonLocalLib.Application.G8.Balls.Variational.Charts",
+        "NonLocalLib.Application.G8.Balls.Variational.Charts.inward",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.collars",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.covers",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.exist_holes",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.finite",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.pair",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.sites",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.strong_holes",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.unpack",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.Inward",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.Region",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.Site",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.attained",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.cost",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.evaluate",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.first_variation",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.WeakField",
+        "NonLocalLib.Application.G8.Balls.Variational.admissible",
+        "NonLocalLib.Application.G8.Balls.Variational.graph_h1",
+        "NonLocalLib.Application.G8.Balls.Variational.hPairs",
+        "NonLocalLib.Application.G8.Balls.Variational.labelClosure",
+        "NonLocalLib.Application.G8.Balls.Variational.trace_characterization",
+        "NonLocalLib.Application.G8.Balls.Variational.variation",
+        "NonLocalLib.Application.G8.Balls.Weighted",
+        "NonLocalLib.Application.G8.Balls.trace"
+      ],
+      "claim": "G8-t2-10@2"
     },
     {
       "name": "NonLocalLib.Application.G8.Balls.Variational.slide",
@@ -131654,6 +132776,37 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Balls.Variational.weak_label_estimate",
+      "module": "NonLocalLib.Application.G8WeakLabels",
+      "kind": "theorem",
+      "start": 206,
+      "end": 258,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {Ω : Set E} {γ ρ : E → ℝ} {ι : Type u_2} {p : ι → E}\n  {a b s : ℝ} {ε : ℕ → ℝ} [Nontrivial E] [μ.IsAddHaarMeasure] [Fintype ι] {R : ℝ}\n  [Nonempty ι],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsPreconnected Ω →\n        NonLocalLib.Application.G8.Balls.Variational.Charts Ω →\n          ∀ (D : NonLocalLib.Application.G8.Balls.Variational.Densities μ Ω γ ρ),\n            NonLocalLib.Application.G8.Balls.Variational.LabelData μ Ω γ p a b s →\n              ContinuousOn γ (closure Ω \\ Set.range p) →\n                ∀ (g : ι → ℝ),\n                  (∀ (i : ι), ContDiffAt ℝ 1 ρ (p i)) →\n                    (∀ (i : ι), 0 < ρ (p i)) →\n                      0 < R →\n                        (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n                          (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                            Filter.Tendsto ε Filter.atTop (nhds 0) →\n                              (∀ᶠ (n : ℕ) in Filter.atTop,\n                                  ∀ (v : ↥D.scale.graph),\n                                    NonLocalLib.Application.G8.Balls.Variational.HoleMinimum\n                                        D.scale p g (ε n) v →\n                                      NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles\n                                        D p g a b R (ε n) v) →\n                                ∃ x,\n                                  NonLocalLib.Application.G8.Balls.Variational.WeakField D\n                                      p g x ∧\n                                    ∃ u,\n                                      ↑↑(↑x).1 =ᵐ[μ.restrict Ω] u ∧\n                                        (∀ (i : ι), u (p i) = g i) ∧\n                                          (∀ (i : ι), ContinuousWithinAt u Ω (p i)) ∧\n                                            ∀ (β : ℝ),\n                                              0 < β →\n                                                β < a + 2 - ↑(Module.finrank ℝ E) →\n                                                  ∃ C > 0,\n                                                    ∀ (i : ι),\n                                                      ∀ z ∈ Ω,\n                                                        |u z - u (p i)| ≤\n                                                          C * ‖z - p i‖ ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Balls.Variational.AnnularSolution",
+        "NonLocalLib.Application.G8.Balls.Variational.Charts",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities",
+        "NonLocalLib.Application.G8.Balls.Variational.Densities.scale",
+        "NonLocalLib.Application.G8.Balls.Variational.HoleMinimum",
+        "NonLocalLib.Application.G8.Balls.Variational.LabelData",
+        "NonLocalLib.Application.G8.Balls.Variational.RegularOnHoles",
+        "NonLocalLib.Application.G8.Balls.Variational.Scale.graph",
+        "NonLocalLib.Application.G8.Balls.Variational.WeakField",
+        "NonLocalLib.Application.G8.Balls.Variational.bounded_solution",
+        "NonLocalLib.Application.G8.Balls.Variational.cluster_estimate",
+        "NonLocalLib.Application.G8.Balls.Variational.cluster_rep",
+        "NonLocalLib.Application.G8.Balls.Variational.shrinking_holes",
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ],
+      "claim": "G8-t2-10@2"
     },
     {
       "name": "NonLocalLib.Application.G8.Balls.Variational.weak_solution",
@@ -133335,6 +134488,605 @@
         "NonLocalLib.Application.G8.Balls.volume_formula",
         "NonLocalLib.Application.G8.Balls.weighted_oscillation"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.Punctured",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "definition",
+      "start": 38,
+      "end": 46,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] → (E → ℝ) → (E → ℝ) → E → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.Represents",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "definition",
+      "start": 31,
+      "end": 34,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [InnerProductSpace ℝ E] → (E → ℝ) → (E → ℝ) → (E → E) → E → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.Represents.affine",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 94,
+      "end": 105,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : E}\n  {u W : E → ℝ} {F V : E → E} {w : E → ℝ},\n  NonLocalLib.Application.G8.Barrier.Represents W u F x →\n    NonLocalLib.Application.G8.Barrier.Represents W w V x →\n      ∀ (s C g : ℝ),\n        NonLocalLib.Application.G8.Barrier.Represents W (fun z => s * (u z - g) - C * w z)\n          (s • F - C • V) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.annulus",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "definition",
+      "start": 123,
+      "end": 123,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → E → ℝ → ℝ → Set E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.annulus_max",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 125,
+      "end": 148,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [FiniteDimensional ℝ E] {x y : E} {u W : E → ℝ} {F : E → E} {ε R : ℝ},\n  ContinuousOn u (NonLocalLib.Application.G8.Barrier.annulus y ε R) →\n    (∀ (z : E), ‖z - y‖ = ε → u z ≤ 0) →\n      (∀ (z : E), ‖z - y‖ = R → u z ≤ 0) →\n        (∀ (z : E),\n            ε < ‖z - y‖ →\n              ‖z - y‖ < R →\n                NonLocalLib.Application.G8.Barrier.Represents W u F z ∧\n                  0 < NonLocalLib.Application.G8.Barrier.div F z) →\n          x ∈ NonLocalLib.Application.G8.Barrier.annulus y ε R → u x ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.max_div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.barrier",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 148,
+      "end": 172,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {y : E} {ρ : E → ℝ} {a b β : ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          ContDiffAt ℝ 1 ρ y →\n            0 < ρ y →\n              ∃ c > 0,\n                ∀ (x : E),\n                  0 < ‖x - y‖ →\n                    ‖x - y‖ ≤ c →\n                      NonLocalLib.Application.G8.Barrier.div\n                            (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) x ≤\n                          -(β / 2 * (a + 2 - β - ↑(Module.finrank ℝ E)) * ρ x ^ 2 *\n                                b ^ a *\n                              ‖x - y‖ ^ (β - a - 2)) ∧\n                        NonLocalLib.Application.G8.Barrier.div\n                            (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) x <\n                          0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.excess",
+        "NonLocalLib.Application.G8.Barrier.excess_continuous",
+        "NonLocalLib.Application.G8.Barrier.excess_identity",
+        "NonLocalLib.Application.G8.Barrier.excess_negative",
+        "NonLocalLib.Application.G8.Barrier.flux"
+      ],
+      "claim": "G8-t2-10@2"
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.compare_power",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 53,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x y : E} {ρ u : E → ℝ} {a b β c g ε C : ℝ},\n  0 < β →\n    0 < ε →\n      0 < C →\n        NonLocalLib.Application.G8.Barrier.Punctured\n            (NonLocalLib.Application.G8.Barrier.weight ρ y b a) u y g ε c →\n          (∀ (z : E),\n              0 < ‖z - y‖ →\n                ‖z - y‖ ≤ c →\n                  0 < NonLocalLib.Application.G8.Barrier.weight ρ y b a z ∧\n                    NonLocalLib.Application.G8.Barrier.div\n                        (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) z <\n                      0) →\n            (∀ (z : E), ‖z - y‖ = c → |u z - g| ≤ C * c ^ β) →\n              x ∈ NonLocalLib.Application.G8.Barrier.annulus y ε c →\n                |u x - g| ≤ C * ‖x - y‖ ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.Represents",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.comparison",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.power_diff",
+        "NonLocalLib.Application.G8.Barrier.represents_current",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.comparison",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 150,
+      "end": 172,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [FiniteDimensional ℝ E] {x y : E} {u W : E → ℝ} {F V : E → E} {w : E → ℝ} {ε R g C : ℝ},\n  ContinuousOn u (NonLocalLib.Application.G8.Barrier.annulus y ε R) →\n    ContinuousOn w (NonLocalLib.Application.G8.Barrier.annulus y ε R) →\n      0 < C →\n        (∀ (z : E), ‖z - y‖ = ε → |u z - g| ≤ C * w z) →\n          (∀ (z : E), ‖z - y‖ = R → |u z - g| ≤ C * w z) →\n            (∀ (z : E),\n                ε < ‖z - y‖ →\n                  ‖z - y‖ < R →\n                    NonLocalLib.Application.G8.Barrier.Represents W u F z ∧\n                      DifferentiableAt ℝ F z ∧\n                        NonLocalLib.Application.G8.Barrier.div F z = 0 ∧\n                          NonLocalLib.Application.G8.Barrier.Represents W w V z ∧\n                            NonLocalLib.Application.G8.Barrier.div V z < 0) →\n              x ∈ NonLocalLib.Application.G8.Barrier.annulus y ε R → |u x - g| ≤ C * w x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents",
+        "NonLocalLib.Application.G8.Barrier.Represents.affine",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.annulus_max",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.strict_div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.continuous_at_label",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 158,
+      "end": 170,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] {y : E} {u : E → ℝ} {Ω : Set E} {β C : ℝ},\n  0 < β → (∀ z ∈ Ω, |u z - u y| ≤ C * ‖z - y‖ ^ β) → ContinuousWithinAt u Ω y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.current",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → (E → ℝ) → (E → ℝ) → E → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.diag_nonpos",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 37,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : E}\n  {u W : E → ℝ} {F : E → E},\n  IsLocalMax u x →\n    (∀ᶠ (z : E) in nhds x, NonLocalLib.Application.G8.Barrier.Represents W u F z) →\n      DifferentiableAt ℝ F x → ∀ (v : E), inner ℝ v ((fderiv ℝ F x) v) ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.div",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "definition",
+      "start": 51,
+      "end": 53,
+      "signature": "{E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E → E) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.div_radial",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 55,
+      "end": 63,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [FiniteDimensional ℝ E] {x : E} {f : E → ℝ} {L : E →L[ℝ] ℝ},\n  HasFDerivAt f L x →\n    ∀ (y : E),\n      NonLocalLib.Application.G8.Barrier.div (fun z => f z • (z - y)) x =\n        ↑(Module.finrank ℝ E) * f x + L (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.excess",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "definition",
+      "start": 107,
+      "end": 112,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [InnerProductSpace ℝ E] → (E → ℝ) → E → ℝ → ℝ → ℝ → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.excess_continuous",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 128,
+      "end": 134,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {y : E}\n  {ρ : E → ℝ} {a : ℝ},\n  0 ≤ a →\n    ∀ (b β : ℝ),\n      ContDiffAt ℝ 1 ρ y →\n        ContinuousAt (NonLocalLib.Application.G8.Barrier.excess ρ y b a β) y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.excess"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.excess_identity",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 136,
+      "end": 145,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x y : E} {ρ : E → ℝ} {b : ℝ},\n  0 < b →\n    ∀ (a β : ℝ),\n      x ≠ y →\n        DifferentiableAt ℝ ρ x →\n          NonLocalLib.Application.G8.Barrier.div\n                (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) x +\n              β / 2 * (a + 2 - β - ↑(Module.finrank ℝ E)) * ρ x ^ 2 * b ^ a *\n                ‖x - y‖ ^ (β - a - 2) =\n            β * ‖x - y‖ ^ (β - a - 2) *\n              NonLocalLib.Application.G8.Barrier.excess ρ y b a β x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.excess",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.flux_div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.excess_negative",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 115,
+      "end": 125,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {y : E}\n  {ρ : E → ℝ} {a b β : ℝ},\n  0 < b →\n    0 ≤ a →\n      β < a + 2 - ↑(Module.finrank ℝ E) →\n        0 < ρ y → NonLocalLib.Application.G8.Barrier.excess ρ y b a β y < 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.excess"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.factor",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "definition",
+      "start": 69,
+      "end": 70,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → E → ℝ → ℝ → ℝ → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.flux",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "definition",
+      "start": 65,
+      "end": 67,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] → (E → ℝ) → E → ℝ → ℝ → ℝ → E → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.flux_div",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 88,
+      "end": 105,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x y : E} {ρ : E → ℝ} {b : ℝ},\n  0 < b →\n    ∀ (a β : ℝ),\n      x ≠ y →\n        DifferentiableAt ℝ ρ x →\n          NonLocalLib.Application.G8.Barrier.div\n              (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) x =\n            β *\n              (ρ x ^ 2 *\n                  ((↑(Module.finrank ℝ E) + β - 2) * ‖x - y‖ ^ (β - 2) +\n                    (↑(Module.finrank ℝ E) + β - a - 2) * b ^ a * ‖x - y‖ ^ (β - a - 2)) +\n                2 * ρ x * (fderiv ℝ ρ x) (x - y) *\n                  (‖x - y‖ ^ (β - 2) + b ^ a * ‖x - y‖ ^ (β - a - 2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.div_radial",
+        "NonLocalLib.Application.G8.Barrier.factor",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.flux_eq",
+        "NonLocalLib.Application.G8.Barrier.power_diff",
+        "NonLocalLib.Application.G8.Barrier.power_radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.flux_eq",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 72,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x y : E} {ρ : E → ℝ} {b : ℝ},\n  0 < b →\n    ∀ (a β : ℝ),\n      x ≠ y →\n        NonLocalLib.Application.G8.Barrier.flux ρ y b a β x =\n          NonLocalLib.Application.G8.Barrier.factor ρ y b a β x • (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.factor",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.power_grad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.limit_at_labels",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 196,
+      "end": 242,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {ρ u : E → ℝ} {Ω : Set E} {a b β R M : ℝ} {ε : ℕ → ℝ}\n  {U : ℕ → E → ℝ} {ι : Type u_2} [Fintype ι] {p : ι → E} {g : ι → ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          (∀ (i : ι), ContDiffAt ℝ 1 ρ (p i)) →\n            (∀ (i : ι), 0 < ρ (p i)) →\n              0 < R →\n                (∀ (i : ι), Metric.closedBall (p i) R ⊆ Ω) →\n                  (∀ (i j : ι), i ≠ j → 2 * R < ‖p i - p j‖) →\n                    0 ≤ M →\n                      (∀ (i : ι), |g i| ≤ M) →\n                        (∀ᶠ (n : ℕ) in Filter.atTop, 0 < ε n) →\n                          Filter.Tendsto ε Filter.atTop (nhds 0) →\n                            (∀ (i : ι),\n                                ∀ᶠ (n : ℕ) in Filter.atTop,\n                                  NonLocalLib.Application.G8.Barrier.Punctured\n                                    (NonLocalLib.Application.G8.Barrier.weight ρ (p i) b\n                                      a)\n                                    (U n) (p i) (g i) (ε n) R) →\n                              (∀ᶠ (n : ℕ) in Filter.atTop,\n                                  ∀ z ∈ Ω, (∀ (i : ι), ε n ≤ ‖z - p i‖) → |U n z| ≤ M) →\n                                (∀ (i : ι), u (p i) = g i) →\n                                  (∀ z ∈ Ω,\n                                      z ∉ Set.range p →\n                                        Filter.Tendsto (fun n => U n z) Filter.atTop\n                                          (nhds (u z))) →\n                                    (∃ C > 0,\n                                        ∀ (i : ι),\n                                          ∀ z ∈ Ω, |u z - u (p i)| ≤ C * ‖z - p i‖ ^ β) ∧\n                                      ∀ (i : ι), ContinuousWithinAt u Ω (p i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.continuous_at_label",
+        "NonLocalLib.Application.G8.Barrier.misses_eventually",
+        "NonLocalLib.Application.G8.Barrier.misses_holes",
+        "NonLocalLib.Application.G8.Barrier.pass_to_limit",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ],
+      "claim": "G8-t2-10@2"
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.max_div",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 86,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [FiniteDimensional ℝ E] {x : E} {u W : E → ℝ} {F : E → E},\n  IsLocalMax u x →\n    (∀ᶠ (z : E) in nhds x, NonLocalLib.Application.G8.Barrier.Represents W u F z) →\n      NonLocalLib.Application.G8.Barrier.div F x ≤ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents",
+        "NonLocalLib.Application.G8.Barrier.diag_nonpos",
+        "NonLocalLib.Application.G8.Barrier.div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.misses_eventually",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 187,
+      "end": 193,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] {x : E} {ε : ℕ → ℝ} {ι : Type u_2}\n  [Fintype ι] {p : ι → E},\n  Filter.Tendsto ε Filter.atTop (nhds 0) →\n    x ∉ Set.range p → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (i : ι), ε n ≤ ‖x - p i‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.misses_holes",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 175,
+      "end": 184,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] {x : E} {R : ℝ} {ι : Type u_2} {p : ι → E},\n  (∀ (i j : ι), i ≠ j → 2 * R < ‖p i - p j‖) →\n    ∀ {r : ℝ},\n      r ≤ R →\n        ∀ (i : ι),\n          x ∈ NonLocalLib.Application.G8.Barrier.annulus (p i) r R →\n            ∀ (j : ι), r ≤ ‖x - p j‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.annulus"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.pass_to_limit",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 125,
+      "end": 155,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {y : E} {ρ u : E → ℝ} {Ω : Set E} {a b β R M g : ℝ}\n  {ε : ℕ → ℝ} {U : ℕ → E → ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          ContDiffAt ℝ 1 ρ y →\n            0 < ρ y →\n              0 < R →\n                0 ≤ M →\n                  Filter.Tendsto ε Filter.atTop (nhds 0) →\n                    (∀ᶠ (n : ℕ) in Filter.atTop,\n                        0 < ε n ∧\n                          NonLocalLib.Application.G8.Barrier.Punctured\n                              (NonLocalLib.Application.G8.Barrier.weight ρ y b a) (U n) y\n                              g (ε n) R ∧\n                            ∀ z ∈ NonLocalLib.Application.G8.Barrier.annulus y (ε n) R,\n                              |U n z - g| ≤ M) →\n                      u y = g →\n                        (∀ z ∈ Ω,\n                            z ≠ y →\n                              ‖z - y‖ ≤ R →\n                                Filter.Tendsto (fun n => U n z) Filter.atTop\n                                  (nhds (u z))) →\n                          (∀ z ∈ Ω, R < ‖z - y‖ → |u z - g| ≤ M) →\n                            ∃ C > 0, ∀ z ∈ Ω, |u z - u y| ≤ C * ‖z - y‖ ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.uniform_estimate",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.positive_radius",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 76,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {y : E} {ρ : E → ℝ} {a b β R : ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          ContDiffAt ℝ 1 ρ y →\n            0 < ρ y →\n              0 < R →\n                ∃ c > 0,\n                  c ≤ R ∧\n                    ∀ (z : E),\n                      0 < ‖z - y‖ →\n                        ‖z - y‖ ≤ c →\n                          0 < NonLocalLib.Application.G8.Barrier.weight ρ y b a z ∧\n                            NonLocalLib.Application.G8.Barrier.div\n                                (NonLocalLib.Application.G8.Barrier.flux ρ y b a β) z <\n                              0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.barrier",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.power_diff",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 28,
+      "end": 41,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x y : E}\n  (p : ℝ),\n  x ≠ y →\n    HasFDerivAt (fun z => ‖z - y‖ ^ p) ((p * ‖x - y‖ ^ (p - 2)) • (innerSL ℝ) (x - y)) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.power_grad",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 43,
+      "end": 49,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x y : E} (p : ℝ),\n  x ≠ y → gradient (fun z => ‖z - y‖ ^ p) x = (p * ‖x - y‖ ^ (p - 2)) • (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.power_diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.power_radial",
+      "module": "NonLocalLib.Application.G8Radial",
+      "kind": "theorem",
+      "start": 81,
+      "end": 86,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x y : E}\n  (p : ℝ),\n  x ≠ y → ((p * ‖x - y‖ ^ (p - 2)) • (innerSL ℝ) (x - y)) (x - y) = p * ‖x - y‖ ^ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.represents_current",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 31,
+      "end": 36,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {x : E} {u W : E → ℝ},\n  0 < W x →\n    DifferentiableAt ℝ u x →\n      NonLocalLib.Application.G8.Barrier.Represents W u\n        (NonLocalLib.Application.G8.Barrier.current W u) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Represents",
+        "NonLocalLib.Application.G8.Barrier.current"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.smaller",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 48,
+      "end": 51,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {y : E} {u W : E → ℝ} {g ε R c : ℝ},\n  NonLocalLib.Application.G8.Barrier.Punctured W u y g ε R →\n    c ≤ R → NonLocalLib.Application.G8.Barrier.Punctured W u y g ε c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.current",
+        "NonLocalLib.Application.G8.Barrier.div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.strict_div",
+      "module": "NonLocalLib.Application.G8Annular",
+      "kind": "theorem",
+      "start": 108,
+      "end": 121,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {x : E}\n  {F V : E → E},\n  DifferentiableAt ℝ F x →\n    NonLocalLib.Application.G8.Barrier.div F x = 0 →\n      NonLocalLib.Application.G8.Barrier.div V x < 0 →\n        ∀ (s : ℝ) {C : ℝ},\n          0 < C → 0 < NonLocalLib.Application.G8.Barrier.div (s • F - C • V) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.div"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.uniform_estimate",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "theorem",
+      "start": 94,
+      "end": 119,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] {y : E} {ρ : E → ℝ} {a b β R M : ℝ},\n  0 < b →\n    0 ≤ a →\n      0 < β →\n        β < a + 2 - ↑(Module.finrank ℝ E) →\n          ContDiffAt ℝ 1 ρ y →\n            0 < ρ y →\n              0 < R →\n                0 ≤ M →\n                  ∃ C > 0,\n                    ∀ (ε g : ℝ) (u : E → ℝ),\n                      0 < ε →\n                        NonLocalLib.Application.G8.Barrier.Punctured\n                            (NonLocalLib.Application.G8.Barrier.weight ρ y b a) u y g ε\n                            R →\n                          (∀ z ∈ NonLocalLib.Application.G8.Barrier.annulus y ε R,\n                              |u z - g| ≤ M) →\n                            ∀ z ∈ NonLocalLib.Application.G8.Barrier.annulus y ε R,\n                              |u z - g| ≤ C * ‖z - y‖ ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Barrier.Punctured",
+        "NonLocalLib.Application.G8.Barrier.annulus",
+        "NonLocalLib.Application.G8.Barrier.compare_power",
+        "NonLocalLib.Application.G8.Barrier.div",
+        "NonLocalLib.Application.G8.Barrier.flux",
+        "NonLocalLib.Application.G8.Barrier.positive_radius",
+        "NonLocalLib.Application.G8.Barrier.smaller",
+        "NonLocalLib.Application.G8.Barrier.weight"
+      ],
+      "claim": "G8-t2-10@2"
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Barrier.weight",
+      "module": "NonLocalLib.Application.G8Labels",
+      "kind": "definition",
+      "start": 26,
+      "end": 27,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → E → ℝ → ℝ → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Application.G8.convergence_of_minimizers",
@@ -329790,14 +331542,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 9328,
-    "mappedTheorems": 1108,
+    "applicationTheorems": 9394,
+    "mappedTheorems": 1114,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "1162b1b62634e0538c3b365f1ca8d7c6f08f704ae3c8c89b655f3f81c974a04b",
+    "NonLocalLib/Application.lean": "250f1b4b17527d98b986eadd5ccc1852b8667de01ba0a2a80922143004f9fd40",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -330511,6 +332263,8 @@
     "NonLocalLib/Application/G7Taylor.lean": "d4d42b4d63e3a2a10bddacbe11bb41f417bb690376af0c24bb0e3710ef78f5e9",
     "NonLocalLib/Application/G7Tests.lean": "38dbd945337f07c0bbed379428f7e82b1ab98360d470a65f4054cf9f44e100a3",
     "NonLocalLib/Application/G8.lean": "bc9aa6ae72c513baee3de95fee19596f6a5f7c626c1435bed69e1025a4533b95",
+    "NonLocalLib/Application/G8Annular.lean": "5d165776e7f186ab95cd776f83ba932c0224b439d0212417b07fa659181a1d3a",
+    "NonLocalLib/Application/G8Chain.lean": "9593abcb0168b34785eee51a370f2a0061cee11d3646b51a9a6b4db48cfe9474",
     "NonLocalLib/Application/G8ContinueCompare.lean": "e153470a994647a8b373ebeed6c31698093163d6f5c9019a70e073402a200cc8",
     "NonLocalLib/Application/G8ContinueDyadic.lean": "6e9991a6bd4bb9391fa958488497a17d2fedf51d6a343bc4aa01f016efe4d823",
     "NonLocalLib/Application/G8ContinueEstimate.lean": "970c7731d347f2ed49bcf18dfd6f2674c4350c1e4847329d132e9d18d87a88b7",
@@ -330527,6 +332281,9 @@
     "NonLocalLib/Application/G8ContinueWeighted.lean": "9a4a45b3ac9f5be9e36d31a0ae3d86192547582e39f9523a0672c4b2ced9bd86",
     "NonLocalLib/Application/G8ContinueZero.lean": "14ff56719173d1bb2f6d61a1e07561bb58b86fbbd160f15a05d6803fcfd1ad1c",
     "NonLocalLib/Application/G8Energy.lean": "17c77fe0b67833efe0b71db125b0216020730cc2dca8846b050509be2de30cf6",
+    "NonLocalLib/Application/G8Holes.lean": "7c73c38c1fa96476a70c201a3e61c1cff9dc5801e1f7fac567dea5eac4c2809b",
+    "NonLocalLib/Application/G8Labels.lean": "e45bc7c02c94f2d6d78f79eb44a22a471de3fa88f93ddd88f4060db5073f80ea",
+    "NonLocalLib/Application/G8MaxPrinciple.lean": "07f1416f36db45cc89255c11b23ca27bd72f6a915a7a4b182ed4d7e1a8257e1c",
     "NonLocalLib/Application/G8Minimizers.lean": "ccb33a25804a085651396f7f15e385e775e359837f60e2f5851901c9fabc2f2a",
     "NonLocalLib/Application/G8MinimumAdmissible.lean": "ddec9c4f0ee3eebc73ea970de2753c2c5a01f2f3de4f6f75320a1b4380579665",
     "NonLocalLib/Application/G8MinimumAlgebra.lean": "f0d99a8ee7dc5ef3f3dc5b647282c24d4799fb1a57d74032ef07983ea80ef3f0",
@@ -330573,7 +332330,12 @@
     "NonLocalLib/Application/G8MinimumWeak.lean": "08ee19325f19ecd5001c250df5794105b886b97db70d10718f45c786564d3fe3",
     "NonLocalLib/Application/G8MinimumWeighted.lean": "11919e27c7550a48b6fc04a3ceaa5045294f47aea1a9c4623e984e24542c9cd3",
     "NonLocalLib/Application/G8MinimumWindows.lean": "45b2c472e40159882a5ebe98de7146fb77d7c2866e46824d00e6d83922f21c57",
+    "NonLocalLib/Application/G8Radial.lean": "2dccf9dd257bc51923392d2d5182ae2633c68f80c314910fda9b214cdf76dccd",
+    "NonLocalLib/Application/G8Recovery.lean": "a70d4aae3e2b92e622c67a7b9a82d2e004275445441d715f513b9ec066df2e8f",
+    "NonLocalLib/Application/G8Saturation.lean": "247d63c880d9c54fbf37f08eb8b1b69d7ae1ff6c06c94b3a59cae00d6e832b26",
+    "NonLocalLib/Application/G8Shrinking.lean": "d56fe2b55f50a454fd56308b4737b1955a67b9035017ba99ed283036ad6460cc",
     "NonLocalLib/Application/G8Trace.lean": "bd92ff69ca529e7fc22fa80f51fadc129b1b325669793cd7a70181cbe8c9a64c",
+    "NonLocalLib/Application/G8WeakLabels.lean": "3a6b5f89017abfd5f4370cd1d1d8f53bfcea7129f33c7ddf48aa749aa915e265",
     "NonLocalLib/Application/H1.lean": "8ac02304c6a9beaa2cce9762fc99d0030e912ca9a3ea1b262054c14033b6de3e",
     "NonLocalLib/Application/H10.lean": "d5abec4b303f0b4d975793a32b1ae267331492bdc5a3848eb15188e7a6bf836f",
     "NonLocalLib/Application/H10ContinueCells.lean": "b97137af07ace56cff8a9b534556456d8eca11cfd6070c1405e21c91082d10a1",
@@ -331872,7 +333634,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "d6443ba4694b3cc007ed6f05e3b64d4f96ffc6c141c2e4a0d3913a695e17591c",
+    "editions.json": "474210f8bc9ef892b50a83c434c9b971c88710fd97803f9a091f606522a93102",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -331883,5 +333645,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "14fd470a253456c364f9afaf040b8b235a771e73d823819d8fa496079cd7af94"
   },
-  "digest": "b66ba4bd97d924674354c439bf04a44276b6b8187ff6650d6c48f03ce4e6e59b"
+  "digest": "6d8e7559f85bfaa42b9149b9ff82afe694e333599f8b9c1b1786141dd6c3d748"
 }
