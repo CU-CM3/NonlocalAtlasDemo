@@ -70,6 +70,19 @@ or integrability. Read the doc comment, the definitions, and the type before usi
    visible local declarations used in the type or proof, following internal constants.
    These links are dependencies of Lean code. A citation or proof dependency between papers
    requires a separate reading of the source.
+
+   To limit memory use, pass `--batch-size=250` to inspect at most 250 project modules
+   per Lean process. This is the default on Windows. The build is joint, and each process
+   imports the same complete environment. A partition changes which modules emit records.
+   When a generated name recurs, its proof and type are compared with the first occurrence
+   even across partitions. The verifier checks the complete ordered list of modules and
+   unchanged input hashes before combining the results. Larger batches use fewer restarts.
+   Batch files in `.scratch/batches/` are diagnostic output only. Each new audit starts fresh.
+
+   Public signatures use the exported namespace when Lean renders the type. All modules
+   are also imported with their private proof terms. The inspector reads these terms
+   to check axioms, dependencies and generated equations, including private declarations.
+   An unprintable signature stops the audit.
 4. To check the bindings as well, append `--atlas path/to/data/public.json` to the command.
    Use the public data for the same release. The full paper texts are not bundled.
    `--verify-only` checks the stored receipt, source hashes and mappings without running Lean.
@@ -165,3 +178,13 @@ scope in that comment and include a following `#print axioms theoremName`. Run
 Changing an existing mathematical statement requires a new Atlas version and a new review.
 After review, regenerate with `node scripts/audit.mjs --write --atlas path/to/data/public.json`
 and then run the checks above without `--write`.
+
+### More than one manuscript of a paper
+
+Each result keeps its exact source. In `editions.json` the primary entry
+contains the complete proof reviews. Optional `supportingEditions` hold
+disjoint sets of step IDs, each with its own year, source URL, version
+label and digest fields. They cannot grant full coverage. For N12, the
+theory checks refer to the [25 July 2016 manuscript](https://www.osti.gov/servlets/purl/1297917).
+The Figure 4 numerical item stays with the 12 July manuscript. A proof
+of an algebraic condition does not rerun that numerical experiment.

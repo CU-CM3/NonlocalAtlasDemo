@@ -23,6 +23,22 @@ function portableSource() {
     );
 }
 
+// A paper can have a different manuscript for its numerical example.
+// With multiple editions, use only the one registered for this version.
+export function numericalEdition( editions, claim ) {
+    const paper = editions[ claim.paperId ];
+    assert( paper, 'Missing numerical source for ' + claim.id );
+    const candidates = [ paper, ...( paper.supportingEditions ?? [] ) ];
+    const matches = candidates.filter(
+        ( edition ) =>
+            edition.sourceVersion === claim.sourceVersion &&
+            edition.sourceUrl === claim.sourceUrl &&
+            ( candidates.length === 1 || edition.steps.includes( claim.id ) ),
+    );
+    assert.equal( matches.length, 1, 'Ambiguous or missing numerical edition for ' + claim.id );
+    return matches[ 0 ];
+}
+
 export function replayBundle( atlas ) {
     // Only a successful run over this exact edition may create a receipt.
     assert( !atlas.evidence.some( isStudyRecord ), 'Unexpected pre-existing numerical replay' );
@@ -35,7 +51,6 @@ export function replayBundle( atlas ) {
         const claim = atlas.claims.find( ( c ) => c.id === id );
         if ( !claim ) continue; // e.g., a withdrawn version
         const target = bindTarget( atlas, id );
-        const edition = editions[ claim.paperId ];
         assert.equal(
             target.fingerprint,
             spec.fingerprint,
@@ -43,8 +58,7 @@ export function replayBundle( atlas ) {
         );
         assert.equal( claim.section, 'numerical' );
         assert.equal( claim.extractionStatus, 'full_text_statement' );
-        assert.equal( edition.sourceUrl, claim.sourceUrl );
-        assert.equal( edition.sourceVersion, claim.sourceVersion );
+        const edition = numericalEdition( editions, claim );
         assert.equal( edition.sha256, spec.paperSha256 );
         assert.equal(
             atlas.papers.find( ( p ) => p.id === claim.paperId ).sourceSha256 ?? null,

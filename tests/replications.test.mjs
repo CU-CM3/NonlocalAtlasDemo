@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { hash } from '../kernel/scripts/records.mjs';
-import { replayBundle } from '../scripts/replications.mjs';
+import { numericalEdition, replayBundle } from '../scripts/replications.mjs';
 import { publicData, readData, validate } from '../scripts/model.mjs';
 import {
     studies,
@@ -299,4 +299,51 @@ test( 'Numerical sources travel with the selected version in an exported packet'
     packet.results[ 0 ].evidence.find( ( e ) => e.widget === 'numerical-replay' ).artifactSha256 =
         '0'.repeat( 64 );
     assert.equal( previewPacket( packet, rows, [], origin ).changes.length, 1 );
+} );
+
+test( 'N12 Figure 4 stays with its own manuscript and cannot borrow the other digest', () => {
+    const id = 'N12-result-5@1';
+    const claim = source.claims.find( ( c ) => c.id === id );
+    const editions = JSON.parse(
+        readFileSync( new URL( '../kernel/editions.json', import.meta.url ), 'utf8' ),
+    );
+    const entry = editions.N12;
+    const edition = numericalEdition( editions, claim );
+    assert.notEqual( edition, entry );
+    assert.equal( edition.sourceVersion, 'Accepted manuscript, 12 July 2016' );
+    assert.equal( edition.sha256, null );
+    assert.equal( data.results[ id ].grade, 'some' );
+    assert.equal( data.results[ id ].paperSha256, null );
+    assert.equal( data.results[ id ].url, edition.sourceUrl );
+    assert.equal( data.results[ id ].edition, edition.sourceVersion );
+    const switched = {
+        ...claim,
+        sourceVersion: entry.sourceVersion,
+        sourceUrl: entry.sourceUrl,
+    };
+    assert.throws( () => numericalEdition( editions, switched ), /missing numerical edition/ );
+    entry.supportingEditions.push( { ...edition } );
+    assert.throws( () => numericalEdition( editions, claim ), /Ambiguous/ );
+} );
+
+test( 'The N12 plot has stable precision while the minimizing rows keep their full precision', () => {
+    const id = 'N12-result-5@1';
+    for ( const alternate of [ false, true ] ) {
+        const { rows, plot } = runStudy( id, alternate );
+        assert.equal( plot.points.length, alternate ? 3200 : 800 );
+        for ( const [ ratio, ...samples ] of plot.points ) {
+            assert.equal( samples.length, 4 );
+            assert( ratio > 1 / Math.sqrt( 2 ) && ratio <= 1.5 );
+            for ( const y of samples ) assert.equal( y, Number( y.toPrecision( 12 ) ) );
+        }
+        for ( const [ exponent, ratio, maximum, ...residuals ] of rows ) {
+            const column = exponent + 1;
+            assert.equal( maximum, Math.max( ...residuals.map( Math.abs ) ) );
+            const point = plot.points.find( ( p ) => p[ 0 ] === ratio );
+            const shown = Number( maximum.toPrecision( 12 ) );
+            assert.equal( point[ column ], shown );
+            assert.equal( Math.min( ...plot.points.map( ( p ) => p[ column ] ) ), shown );
+        }
+        assert( rows.some( ( r ) => r[ 2 ] !== Number( r[ 2 ].toPrecision( 12 ) ) ) );
+    }
 } );

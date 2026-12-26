@@ -24,9 +24,20 @@ private def kindOf (c : ConstantInfo) : String :=
   | .recInfo _ => "recursor"
   | .quotInfo _ => "quotient"
 
-set_option maxHeartbeats 16000000 in
+-- The inspection command traverses all modules, including generated declarations.
+-- This budget does not change the limits used to check the individual proofs.
+set_option maxHeartbeats 48000000 in
 run_cmd do
   let env ← getEnv
+  -- A partition, when requested, keeps the entire import environment intact.
+  -- Every run visits the complete module list in the same order.
+  let readArg : String → Nat → IO Nat := fun (key : String) (fallback : Nat) => do
+    let some value ← IO.getEnv key | return fallback
+    let some n := value.toNat? | throw <| IO.userError s!"Bad module limit for {key}"
+    return n
+  let lo ← readArg "NL_AUDIT_FIRST" 0
+  let hi ← readArg "NL_AUDIT_PAST" env.header.moduleNames.size
+  unless lo < hi do throwError "Empty inspection range"
   let mut rows : Array Json := #[]
   let mut modules : Array Json := #[]
   let mut external : NameSet := {}
@@ -34,17 +45,38 @@ run_cmd do
   let mut repeats : Nat := 0
   let progress := fun (n k : Nat) => IO.FS.writeFile ".scratch/inspection-progress.txt"
     s!"{n} modules, {k} declarations\n"
-  progress 0 0
+  progress lo 0
+  -- Only names present in the current partition can require cross-partition
+  -- duplicate checks. Do not load positions for every earlier declaration.
+  let mut currentNames : NameSet := {}
+  if lo > 0 then
+    let mut i := 0
+    for idx in [:env.header.moduleNames.size] do
+      unless isProject env.header.moduleNames[idx]! do continue
+      if i >= hi then break
+      if i >= lo then
+        for c in env.header.moduleData[idx]!.constants do
+          currentNames := currentNames.insert c.name
+      i := i + 1
   for idx in [:env.header.moduleNames.size] do
     let modName := env.header.moduleNames[idx]!
     unless isProject modName do continue
-    if modules.size % 50 == 0 then progress modules.size rows.size
+    if modules.size >= lo && modules.size < hi && modules.size % 10 == 0 then progress modules.size rows.size
+    let position := modules.size
     let md := env.header.moduleData[idx]!
     modules := modules.push <| Json.mkObj [
       ("name", toJson modName.toString),
       ("imports", toJson (md.imports.map (·.module.toString)))]
+    if position >= hi then continue
     for c in md.constants do
       let n := c.name
+      -- Duplicate equations can straddle two partitions. Rebuild exactly
+      -- the same first-seen map from all preceding modules before the cut.
+      if position < lo then
+        unless currentNames.contains n do continue
+        if (← findDeclarationRanges? n).isNone && (generated.find? n).isNone then
+          generated := generated.insert n c
+        continue
       let kind := kindOf c
       let axs ← collectAxioms n
       for a in axs do
@@ -77,18 +109,25 @@ run_cmd do
       -- original source range. Print the type Lean actually checked.
       let mut signature := ""
       if pub && pos.isSome then
-        let fmt ← Lean.Elab.Command.liftTermElabM <| Meta.ppExpr c.type
+        -- Only render public types in the public namespace. The complete
+        -- environment above is still used for every proof term, dependency,
+        -- source range, axiom and comparison of generated declarations.
+        let fmt ← Lean.Elab.Command.liftTermElabM <| withExporting (Meta.ppExpr c.type)
         signature := fmt.pretty 90
+        if signature.trimAscii.isEmpty || signature.contains "failed to pretty print expression" then
+          throwError "Unable to print the public signature of {n}"
       rows := rows.push <| Json.mkObj [
         ("name", toJson n.toString), ("module", toJson modName.toString),
         ("kind", toJson kind), ("public", toJson pub), ("lines", toJson loc),
         ("signature", toJson signature),
         ("axioms", toJson (axs.map (·.toString))),
         ("requires", toJson ((deps.toArray.qsort Name.lt).map (·.toString)))]
-  progress modules.size rows.size
+  progress (min hi modules.size) rows.size
   let report := Json.mkObj [
+    ("first", toJson lo), ("past", toJson (min hi modules.size)),
+    ("repeats", toJson repeats),
     ("lean", toJson Lean.versionString), ("leanCommit", toJson Lean.githash),
     ("modules", toJson modules), ("declarations", toJson rows),
     ("mathlib", toJson ((external.toArray.qsort Name.lt).map (·.toString)))]
   IO.FS.writeFile ".scratch/constants.json" report.compress
-  logInfo m!"Lean inspected {rows.size} declaration records, {repeats} identical generated repeats in {modules.size} project modules."
+  logInfo m!"Lean inspected {rows.size} declaration records, {repeats} identical generated repeats from project module {lo} to {min hi modules.size}."

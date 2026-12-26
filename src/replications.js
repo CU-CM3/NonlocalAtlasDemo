@@ -540,7 +540,9 @@ function intersectionStudy( alternate ) {
             const distance = max( ...residuals.map( abs ) );
             if ( !rows[ alpha ] || distance < rows[ alpha ][ 2 ] )
                 rows[ alpha ] = [ alpha, r, distance, ...residuals ];
-            point.push( distance );
+            // Keep the unrounded residual for the minimizer and all checks.
+            // Chart samples omit platform-dependent last bits of the area calculation.
+            point.push( Number( distance.toPrecision( 12 ) ) );
         }
         points.push( point );
     }
@@ -549,7 +551,7 @@ function intersectionStudy( alternate ) {
     return {
         inputs: 'h = 1 · ' + n + ' ratios per exponent · 1/√2 < δ/h ≤ 1.5',
         headline: 'Smallest sampled maximum residual · ' + minimum.toPrecision( 4 ),
-        method: 'Use the disk intersection areas and analytical weighted volume. For each exponent, keep the ratio minimizing the largest absolute residual of (46)–(49). The last four columns are signed residuals there. The grid alone cannot exclude intermediate ratios.',
+        method: 'Use the disk intersection areas and analytical weighted volume. For each exponent, keep the ratio minimizing the largest absolute residual of (46)–(49). The last four columns are signed residuals there. Only the plotted residuals are rounded to 12 significant digits. The grid alone cannot exclude intermediate ratios.',
         columns: [ 'α', 'δ/h', 'Max |error|', '(46)', '(47)', '(48)', '(49)' ],
         rows,
         plot: {

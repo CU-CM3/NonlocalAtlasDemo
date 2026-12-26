@@ -142,6 +142,80 @@ test( 'The release omits withheld versions, stale references, old links and down
     assert( !Object.hasOwn( site.kernel.byClaim, 'N5-T2.1@1' ) );
 } );
 
+test( 'When the paper statement is proved separately, the earlier revision keeps its own record', () => {
+    const index = createPageIndex( site );
+    const previous = readFileSync( new URL( '../EARLIER_PROOFS.md', import.meta.url ), 'utf8' );
+    const keys = [
+        'E5-t2-4',
+        'E5-t2-5',
+        'E5-t5-1',
+        'E5-t5-4',
+        'E6-t6-1',
+        'E6-t6-2',
+        'E6-t8-2',
+        'E6-t9-3',
+        'E6-t9-4',
+    ];
+    for ( const k of keys ) {
+        const current = k + '@1';
+        const earlier = k + '@2';
+        const paper = k.split( '-' )[ 0 ];
+        const route = ( id ) => '#paper/' + paper + '/' + encodeURIComponent( id ) + '?section=theory';
+        const row = previous.split( '\n' ).find( ( line ) => line.includes( '[' + earlier + ']' ) );
+        assert( row?.includes( route( current ) ), k );
+        assert.match(
+            row,
+            /\/blob\/[a-f0-9]{40}\/kernel\/NonLocalLib\/Application\/\w+\.lean#L\d+-L\d+/,
+        );
+        assert.equal(
+            archived.claims.find( ( c ) => c.id === earlier ).extractionStatus,
+            'repaired_statement',
+        );
+        assert(
+            archived.edges.some(
+                ( e ) => e.kind === 'repairs' && e.from === earlier && e.to === current,
+            ),
+        );
+        assert.equal(
+            site.claims.find( ( c ) => c.id === current ).extractionStatus,
+            'full_text_statement',
+        );
+        assert.equal( index.resolve( route( current ) ).claimId, current );
+        assert.equal( index.resolve( route( earlier ) ).invalidTarget, true );
+        assert.equal( site.kernel.byClaim[ earlier ], undefined );
+        assert( !site.evidence.some( ( e ) => e.claimId === earlier ) );
+        const active = site.kernel.byClaim[ current ];
+        assert.equal( active.kind, 'full' );
+        const proof = site.evidence.find(
+            ( e ) => e.claimId === current && e.kind === 'formal' && e.status === 'passed',
+        );
+        assert( proof.summary.includes( active.primary ) );
+        assert( !row.includes( proof.url ) );
+    }
+} );
+
+test( 'The assumptions for weighted traces, zero data and vanishing loads stay with the revised claims', () => {
+    const revision = ( key ) => {
+        const item = site.claims.find( ( c ) => c.id === key + '@2' );
+        assert.equal( item.extractionStatus, 'repaired_statement' );
+        assert( !site.claims.some( ( c ) => c.id === key + '@1' ) );
+        assert(
+            archived.edges.some(
+                ( e ) => e.kind === 'repairs' && e.from === item.id && e.to === key + '@1',
+            ),
+        );
+        return item;
+    };
+    for ( const key of [ 'G8-t2-7', 'G8-t2-10' ] ) {
+        const conditions = revision( key ).assumptions.join( ' ' );
+        assert.match( conditions, /bounded and connected/ );
+        assert.match( conditions, /nonempty finite set of interior labels/ );
+    }
+    assert.match( revision( 'E5-t2-6' ).statement, /not identically zero/ );
+    const load = revision( 'F4-t8-7' ).statement;
+    assert( load.includes( 'u\\ge\\Gamma' ) && load.includes( 'F_j>0' ) );
+} );
+
 test( 'Printed premises and Atlas additions have separate records and no inherited reviews', () => {
     const printed = site.claims.find( ( c ) => c.id === 'C2-P7.1@2' );
     const revised = site.claims.find( ( c ) => c.id === 'C2-P7.2@2' );

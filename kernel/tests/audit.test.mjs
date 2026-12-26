@@ -339,3 +339,25 @@ test('A separate related model keeps its scope even beside a complete revised pr
   assert.throws(() => proofIndex(id, [primary]), /Missing related model/)
   assert.throws(() => proofIndex(id, [other]), /Missing complete proof/)
 })
+
+test('A retained numerical step and new theory cannot exchange editions', () => {
+  const primary = JSON.parse(read('editions.json')).N12
+  const retained = primary.supportingEditions.find(x => x.steps.includes('N12-result-5@1'))
+  assert(retained)
+  assert.notEqual(primary.sourceUrl, retained.sourceUrl)
+  const sample = source()
+  Object.assign(sample.papers[0], { id: 'N12', versionYear: 2016, sourceSha256: null })
+  const claim = sample.claims[0]
+  Object.assign(claim, { id: 'N12-result-5@1', paperId: 'N12', section: 'numerical',
+    sourceUrl: retained.sourceUrl, sourceVersion: retained.sourceVersion })
+  assert.equal(bindTarget(sample, claim.id).kind, 'step')
+  assert.equal(completeReview(claim.id), null)
+  claim.sourceUrl = primary.sourceUrl
+  assert.throws(() => bindTarget(sample, claim.id), /Cited URL changed/)
+  Object.assign(claim, { id: 'N12-result-3@2', version: 2, section: 'theory',
+    extractionStatus: 'repaired_statement', reviewNotes: ['A separately dated edition.'] })
+  assert.throws(() => bindTarget(sample, claim.id), /Cited edition changed/)
+  claim.sourceVersion = primary.sourceVersion
+  assert.equal(bindTarget(sample, claim.id).kind, 'full')
+  assert.equal(completeReview(claim.id).source, primary.sha256)
+})

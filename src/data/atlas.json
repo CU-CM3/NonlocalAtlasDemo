@@ -10198,6 +10198,33 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "N12-result-1@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Failure of the full cell and recovery of classical interior coefficients",
+      "number": "Equations (11) and (44)–(57)",
+      "statement": "For a unit modulus, a constant influence, \\(h=\\delta\\) and \\(u(x)=x^2\\), the full cell gives \\(6\\) and rule (11) gives \\(2\\). More generally, rule (11) gives the centered row for every displacement and (56)–(57) give the classical coefficients in both planar rows.",
+      "assumptions": [
+        "Use nearest-neighbor interior rows with positive \\(h,\\delta\\). For the one-dimensional power law take \\(\\alpha<3\\) and for the two-dimensional power law take \\(\\alpha<4\\).",
+        "Use the analytical normalizers and the symmetric cells from Sections 3.1 and 4.1. The planar comparison is at the level of the second derivative coefficients in (44)–(45)."
+      ],
+      "locator": "Sections 3.1 and 4.1, equations (10)–(12), (44)–(57), pp. 5–6 and 15–16",
+      "scope": "An exact comparison of the specified smooth interior stencils. No assertion about errors near cracks.",
+      "importance": "Compare the coefficients of the neighboring displacements in the two discrete models.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The earlier entry gave an abstract summary. The comparison now specifies the mismatched data and the exact one- and two-dimensional recovery statements.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
+    },
+    {
       "id": "N12-result-2@1",
       "visibility": "public",
       "paperId": "N12",
@@ -10220,6 +10247,35 @@
       "section": "theory",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "N12-result-2@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Which grid spacings work for partial volumes?",
+      "number": "Equation (14)",
+      "statement": "For \\(\\alpha=0\\) there are exactly two matching ratios, one in \\([0.557,0.559]\\) and the other in \\([1.383,1.385]\\). For \\(\\alpha=1\\) only the ratio \\(1\\) works. For \\(\\alpha=2\\) no ratio works.",
+      "assumptions": [
+        "Use the one-dimensional linear bond-based model on a uniform grid with two nearest neighbors.",
+        "Weight each neighbor by the length inside the horizon. Use the power law in (6) and \\(1/2<\\delta/h\\le3/2\\).",
+        "Use interior nodes whose full horizon lies inside the body.",
+        "Use a nonzero modulus and a positive mesh size. A match means equality for all displacement data."
+      ],
+      "locator": "§3.1, equation (14) and Figure 2, manuscript pp. 6–7",
+      "scope": "Exact matching of the one-dimensional discrete coefficient.",
+      "importance": "Matching the classical operator by choosing the grid spacing depends on the kernel exponent.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The new version gives rational enclosures and makes the nonzero elastic modulus explicit, since a zero modulus cannot detect a coefficient mismatch.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
     },
     {
       "id": "N12-result-3@1",
@@ -10247,6 +10303,35 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "N12-result-3@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Cancellation of the one-dimensional weight",
+      "number": "Equation (20)",
+      "statement": "Using the same nodal quadrature for the material constant and the balance equation cancels the common neighbor weight. This leaves the centered second difference multiplied by the elastic modulus.",
+      "assumptions": [
+        "Use the one-dimensional linear bond-based model on a uniform grid with two nearest neighbors.",
+        "Set \\(h=\\delta\\), use equal nonzero weights on either side and evaluate the normalization integral by the same rule.",
+        "Use interior nodes whose full horizon lies inside the body.",
+        "Use the power law in (6) with \\(\\alpha<3\\)."
+      ],
+      "locator": "§3.3, equation (20) and the calculation following it, manuscript pp. 9–10",
+      "scope": "Discrete normalization in one dimension.",
+      "importance": "The calculation explains why more than one quadrature rule can yield the same elastic stencil.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "The formula is checked against the separately dated manuscript. This changes the source record and keeps the two nonzero weights equal.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
+    },
+    {
       "id": "N12-result-4@1",
       "visibility": "public",
       "paperId": "N12",
@@ -10270,6 +10355,36 @@
       "section": "theory",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "N12-result-4@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Relative weights of axial and diagonal neighbors",
+      "number": "Table 1",
+      "statement": "For influence \\(\\omega(r)=r^{-\\alpha}\\), the axial weight is \\(2^{1-\\alpha/2}\\) times the diagonal weight. With \\(\\alpha=2\\) and \\(h=\\delta\\), each of the eight weights equals \\(\\pi h^2/8\\).",
+      "assumptions": [
+        "Use the two-dimensional linear state-based model with an eight-neighbor stencil on a square grid.",
+        "Take the analytical weighted volume and the moment conditions in (56)–(60).",
+        "Use interior nodes whose full horizon lies inside the body.",
+        "Take \\(\\alpha<4\\) so that the weighted volume in (58) is finite.",
+        "Use positive mesh size \\(h\\) and horizon \\(\\delta\\). The axial and diagonal areas solve (46)–(49)."
+      ],
+      "locator": "§4.1, Table 1 and Remark 3, manuscript pp. 16–17",
+      "scope": "Analytical quadrature weights for radial power laws.",
+      "importance": "Equal axial and diagonal weights can still have the wrong magnitude if each is set to the full cell area.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "This version identifies the normalization integral (23) and the four simultaneous moment conditions in the dated manuscript.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
     },
     {
       "id": "N12-result-5@1",
@@ -10320,6 +10435,34 @@
       "verdict": "unreviewed"
     },
     {
+      "id": "N12-result-6@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Fourier stability of the two-dimensional stencil",
+      "number": "Section 4.2",
+      "statement": "The matrix for each Fourier mode splits into bulk and shear terms. The authors show that both matrices are positive semidefinite, giving a nonnegative elastic energy for each mode.",
+      "assumptions": [
+        "Use the two-dimensional linear state-based model with an eight-neighbor stencil on a square grid.",
+        "Use the periodic square \\([-\\pi,\\pi)^2\\), the matching weights in (56)–(57) and positive bulk and shear moduli.",
+        "Use positive analytical weighted volume and positive influence at the axial and diagonal distances, as in (56)–(57)."
+      ],
+      "locator": "§4.2, equations (64)–(72) and the determinant test, manuscript pp. 18–21",
+      "scope": "Material stability of the static discretization.",
+      "importance": "The mode calculation checks the sign of the discrete energy without assuming strict positivity at zero frequency.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "This edition is checked mode by mode. The single-mode energy does not require exchanging a general Fourier series with the discrete operator.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
+    },
+    {
       "id": "N12-result-7@1",
       "visibility": "public",
       "paperId": "N12",
@@ -10343,6 +10486,36 @@
       "section": "theory",
       "workflow": "in_progress",
       "verdict": "unreviewed"
+    },
+    {
+      "id": "N12-result-7@2",
+      "visibility": "public",
+      "paperId": "N12",
+      "version": 2,
+      "title": "Why normalization alone fails in two dimensions",
+      "number": "Equations (103)–(104)",
+      "statement": "After discrete normalization the coefficients of the classical elastic equations still require \\(\\omega(h)A_L=2\\omega(\\sqrt{2}h)A_D\\). A common normalization does not generally enforce this relation between axial and diagonal weights.",
+      "assumptions": [
+        "Use the two-dimensional linear state-based model with an eight-neighbor stencil on a square grid.",
+        "Apply the same nodal rule to the constitutive constants and the equilibrium equations as in §4.4.",
+        "Use interior nodes whose full horizon lies inside the body.",
+        "Use positive influence values for both axial and diagonal neighbors, as in (54).",
+        "The grid spacing, the two cell areas and the shear modulus are positive. Compare the two coefficient rows for arbitrary quadratic displacement data."
+      ],
+      "locator": "§4.4, equations (103)–(104) and comparison with (54), manuscript p. 26",
+      "scope": "Comparison of two-dimensional elastic coefficients.",
+      "importance": "The obstruction identifies the extra directional information missing from the one-dimensional correction.",
+      "sourceUrl": "https://www.osti.gov/servlets/purl/1297917",
+      "sourceVersion": "SAND2016-7606J, manuscript dated 25 July 2016",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "reviewNotes": [
+        "Matching means equality of both rows for every second derivative datum. The positive areas and shear modulus needed for the normalization are explicit.",
+        "The source for this version is SAND2016-7606J, dated 25 July 2016. The separately dated 12 July manuscript remains in the original record. The formulas and locators were checked against the 25 July copy."
+      ]
     },
     {
       "id": "T2-result-1@1",
@@ -14218,6 +14391,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F4-t8-7@2",
+      "visibility": "public",
+      "paperId": "F4",
+      "version": 2,
+      "title": "Covering the contact set by small cubes",
+      "statement": "Finitely many disjoint open cubes have closures meeting and covering the contact set. Each has \\(d_j\\le2^{-1/(2-\\sigma)}/(8\\sqrt n)\\) and \\(\\lvert\\nabla\\Gamma(\\overline Q_j)\\rvert\\le C F_j^n\\lvert Q_j\\rvert\\), where \\(F_j=\\max_{\\overline Q_j}f\\). On a set of measure at least \\(\\mu\\lvert Q_j\\rvert\\) inside \\(8\\sqrt n Q_j\\), \\(u\\ge\\Gamma-CF_jd_j^2\\). If \\(F_j>0\\), the strict inequality holds on a set of at least the same measure.",
+      "assumptions": [
+        "Assume \\(u\\le0\\) outside \\(B_1\\), \\(\\mathcal M^+u\\ge-f\\) in \\(B_1\\) and let \\(\\Gamma\\) be the concave envelope in \\(B_3\\) as in Lemma 8.1.",
+        "Take \\(0<\\sigma<2\\), \\(0<\\lambda\\le\\Lambda\\). Use the strict upper tests of Definition 2.2 with finite patched integrals, a measurable function \\(u\\) upper semicontinuous on \\(\\overline B_1\\), and \\(f\\) continuous on \\(B_2\\)."
+      ],
+      "locator": "Atlas revision of Theorem 8.7, pp. 25–26, with the envelope from p. 21 and Definition 2.2 on pp. 5–6.",
+      "scope": "The constants \\(C,\\mu\\) are independent of \\(\\sigma\\). Use the supergradient image of each closed cube and the contact set in the unit ball.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 8.7",
+      "sourceUrl": "https://www.math.uchicago.edu/~luis/preprints/Regularity%20theory%20for%20nonlocal.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Use the non-strict estimate from the proof on p. 26 when the local maximum of the load is zero. The positive-maximum case retains the strict inequality in (vi), with a common choice of constants. The continuity condition ensures that every indicated maximum exists."
+      ]
+    },
+    {
       "id": "F4-t10-3@1",
       "visibility": "public",
       "paperId": "F4",
@@ -14565,6 +14764,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F5-t6-3@2",
+      "visibility": "public",
+      "paperId": "F5",
+      "version": 2,
+      "title": "Improvement of slab flatness",
+      "statement": "In each fixed dimension there are \\(\\eta_0\\in(0,1)\\), \\(\\epsilon_0>0\\) and \\(q_0=1/2\\) such that, under these assumptions, an orthogonal change of direction gives a unit vector \\(v\\) with \\(|x\\cdot v|\\le q_0\\eta_0\\epsilon\\) on \\(\\partial E\\cap B_{\\eta_0}\\).",
+      "assumptions": [
+        "Use the classical perimeter in the open unit ball. Use the two-phase representative on p. 6 and any unit direction \\(e\\).",
+        "Take \\(0\\in\\partial E\\) and assume \\(E\\) minimizes the classical perimeter in \\(B_1\\). Let \\(0\\le\\epsilon\\le\\epsilon_0\\) with \\(|x\\cdot e|\\le\\epsilon\\) on \\(\\partial E\\cap B_1\\)."
+      ],
+      "locator": "Atlas revision of Theorem 6.3, Section 6.1, PDF p. 14.",
+      "scope": "The center stays at the origin. The new direction can depend on the set. The constants are uniform over minimizers.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.3",
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "sourceVersion": "arXiv:0905.1183v1 (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Add the assumption that the interface contains the origin. The formulation on p. 14 uses it in the argument following Theorem 6.4. A change of direction alone need not recenter an offset interface."
+      ]
+    },
+    {
       "id": "F5-t6-4@1",
       "visibility": "public",
       "paperId": "F5",
@@ -14587,6 +14812,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F5-t6-4@2",
+      "visibility": "public",
+      "paperId": "F5",
+      "version": 2,
+      "title": "Narrowing a slab in a smaller cylinder",
+      "statement": "There are dimension-dependent \\(\\epsilon_0>0\\) and \\(\\nu\\in(0,1)\\) such that every \\(x\\in\\partial E\\cap B_1\\) with \\(\\|x-(x\\cdot e)e\\|\\le1/2\\) satisfies \\(|x\\cdot e|\\le(1-\\nu)\\epsilon\\).",
+      "assumptions": [
+        "Use the classical perimeter in the open unit ball. Use the two-phase representative on p. 6 and any unit direction \\(e\\).",
+        "Assume \\(E\\) minimizes the classical perimeter in \\(B_1\\), \\(0\\in\\partial E\\), and \\(|x\\cdot e|\\le\\epsilon\\le\\epsilon_0\\) on \\(\\partial E\\cap B_1\\) with \\(0\\le\\epsilon\\)."
+      ],
+      "locator": "Atlas revision of Theorem 6.4, Section 6.1, PDF p. 14.",
+      "scope": "The cylinder is restricted to the minimizing ball. The slab keeps its center and normal.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.4",
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "sourceVersion": "arXiv:0905.1183v1 (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The displayed cylinder on p. 14 has no explicit axial restriction. Limit the conclusion to its intersection with the unit ball, where minimality and the original slab bound are given. The proof uses the original direction."
+      ]
+    },
+    {
       "id": "F5-t6-5@1",
       "visibility": "public",
       "paperId": "F5",
@@ -14607,6 +14858,31 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "F5-t6-5@2",
+      "visibility": "public",
+      "paperId": "F5",
+      "version": 2,
+      "title": "Viscosity property of the signed distance",
+      "statement": "At every \\(x\\in\\partial E_m\\cap\\Omega\\), \\(d_m(x)=0\\). If a \\(C^2\\) test \\(\\phi\\) touches \\(d_m\\) from above there, \\(\\Delta\\phi(x)\\ge 0\\). If it touches from below, \\(\\Delta\\phi(x)\\le 0\\).",
+      "assumptions": [
+        "Let \\(E_m\\) be a classical local perimeter minimizer in an open region \\(\\Omega\\), with the two-phase boundary representative of p. 6. Take signed distance \\(d_m\\) negative in \\(E_m\\)."
+      ],
+      "locator": "Atlas clarification of Theorem 6.5, Section 6.1, PDF p. 15.",
+      "scope": "The viscosity property holds at boundary points inside the region of minimality. It gives no harmonicity off the interface or at boundary points outside that region.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.5",
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "sourceVersion": "arXiv:0905.1183v1 (2009)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The displayed statement refers to the boundary. Make the interior restriction in the local minimization argument explicit. This does not impose regularity on the interface."
+      ]
     },
     {
       "id": "F5-t6-8@1",
@@ -15783,6 +16059,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E5-t2-6@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Semigroup for general integrable data",
+      "statement": "A unique \\(L^1\\) energy solution conserves mass and satisfies (2.7). The operators \\(S_tf=u(t)\\) form an order-preserving contraction semigroup. For nonnegative data the solution is strong and Hölder continuous at positive times. For nonnegative data not identically zero in \\(L^1\\), the solution is strictly positive at positive times.",
+      "assumptions": [
+        "Use the harmonic extension problem (2.1) for \\(\\partial_t u+(-\\Delta)^{1/2}(u^m)=0\\) on \\(\\mathbb R^N\\) with \\(m>0\\).",
+        "Assume \\(m>(N-1)/N\\) and \\(f\\in L^1(\\mathbb R^N)\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.6, PDF p. 7.",
+      "scope": "The nonzero condition applies only to strict positivity. The semigroup, conservation and estimate (2.7) concern general integrable initial data. Strict positivity and Hölder regularity remain outside the formalized part.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.6",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Exclude the identically zero initial state from the strict positivity clause. Zero data give the zero solution. Keep the other conclusions and their hypotheses."
+      ]
     },
     {
       "id": "E5-t3-1@1",
@@ -17921,6 +18223,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "N14-t4-1@2",
+      "visibility": "public",
+      "paperId": "N14",
+      "version": 2,
+      "title": "Maximum error for the exterior Dirichlet problem",
+      "statement": "If $u$ and $u^h$ solve (FLD) and (FLDh), then $\\Vert e^h\\Vert_{D_h}\\le4\\Vert r^h\\Vert_{D_h}$. Here $e^h$ compares the grid values and $r^h$ compares the continuous and discrete operators on $u$.",
+      "assumptions": [
+        "Use $D_h=\\{i\\in\\mathbb Z:\\lvert ih\\rvert<1\\}$ and the scheme (4.1) for $0<\\alpha<2$. Impose the same exterior data as in (FLD). Assume enough smoothness for the truncation estimate.",
+        "Fix \\(0<\\alpha<2\\) and take sufficiently small positive mesh spacing as in Lemma 5. Use the linear or quadratic interpolatory quadrature of Section 3."
+      ],
+      "locator": "Atlas revision of Theorem 4.1, p. 15, using the mesh regime of Lemma 5 on p. 13.",
+      "scope": "Use the sign of the residual in Definition 4.1. The proof covers convergent paired sums with the prescribed exterior values. No convergence rate is asserted.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "sourceUrl": "https://arxiv.org/pdf/1311.7691v3",
+      "sourceVersion": "arXiv:1311.7691v3 (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Make the small-mesh requirement explicit. The proof uses a stronger two-sided exterior estimate and the sign of the residual in Definition 4.1. The printed argument on pp. 14–15 is not used as a certificate."
+      ]
     },
     {
       "id": "N16-t2-2@1",
@@ -23580,6 +23908,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G8-t2-7@2",
+      "visibility": "public",
+      "paperId": "G8",
+      "version": 2,
+      "title": "Unique minimizer of the constrained continuum energy",
+      "statement": "There is a unique minimizer of (20), the weighted energy with prescribed traces on \\(\\Gamma\\).",
+      "assumptions": [
+        "Let \\(\\alpha>d-2\\) and use (11), where \\(\\gamma=1+(r_0/\\operatorname{dist}(x,\\Gamma))^\\alpha\\) near the labels. Assume a Lipschitz boundary.",
+        "Assume \\(\\rho\\) is continuous with positive lower and upper bounds.",
+        "Take \\(\\Omega\\) open, bounded and connected. Assume \\(\\Gamma\\) is a nonempty finite set of interior labels, and \\(\\alpha\\ge 0\\) in addition to \\(\\alpha>d-2\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.7, PDF p. 11. See also the hypotheses in Section 1.1 on p. 4.",
+      "scope": "The admissible functions satisfy the point constraints in the trace sense. The data can take arbitrary real values at the labels.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.7",
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "sourceVersion": "arXiv:1810.04351v2 (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Require a connected domain and at least one label. Otherwise a component without a prescribed trace admits independent additive constants, which preserve the energy. State the nonnegative exponent used for the singular weight explicitly."
+      ]
+    },
+    {
       "id": "G8-t2-10@1",
       "visibility": "public",
       "paperId": "G8",
@@ -23600,6 +23955,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G8-t2-10@2",
+      "visibility": "public",
+      "paperId": "G8",
+      "version": 2,
+      "title": "Regularity and uniqueness of the weighted equation",
+      "statement": "Problem (22) has a unique weak solution in \\(H^1_\\gamma\\). It is continuous, locally \\(C^{2,\\sigma}\\) off \\(\\Gamma\\), and satisfies \\(\\lvert u(x)-u(y)\\rvert\\le C_\\beta\\lvert x-y\\rvert^\\beta\\) for \\(y\\in\\Gamma\\) and \\(0<\\beta<\\alpha+2-d\\).",
+      "assumptions": [
+        "Take \\(\\alpha>d-2\\), the weight (11), the \\(C^{2,\\alpha}\\) boundary of Theorem 2.10 and \\(\\rho\\in C^{1,\\sigma}\\) bounded above and away from zero.",
+        "Take \\(\\Omega\\) open, bounded and connected. Assume \\(\\Gamma\\) is a nonempty finite set of interior labels, and \\(\\alpha\\ge 0\\) in addition to \\(\\alpha>d-2\\)."
+      ],
+      "locator": "Atlas revision of Theorem 2.10, PDF p. 12. See also the hypotheses in Section 1.1 on p. 4.",
+      "scope": "The weighted equation has prescribed values at the labels and a Neumann condition on the outer boundary. Use every weighted Sobolev test with zero label values, as in the characterization in Theorem 2.4. The variational part alone does not give the regularity conclusions.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.10",
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "sourceVersion": "arXiv:1810.04351v2 (2019)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Require a connected domain and at least one label. Otherwise a component without a prescribed trace admits independent additive constants, which preserve the energy. State the nonnegative exponent used for the singular weight explicitly."
+      ]
     },
     {
       "id": "G8-t3-1@1",
@@ -38815,6 +39196,160 @@
     }
   ],
   "edges": [
+    {
+      "id": "repair-F4-t8-7-v2",
+      "kind": "repairs",
+      "from": "F4-t8-7@2",
+      "to": "F4-t8-7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 8.7, pp. 25–26, with the envelope from p. 21 and Definition 2.2 on pp. 5–6.",
+      "source": "https://www.math.uchicago.edu/~luis/preprints/Regularity%20theory%20for%20nonlocal.pdf",
+      "rationale": "Use the non-strict estimate from the proof on p. 26 when the local maximum of the load is zero. The positive-maximum case retains the strict inequality in (vi), with a common choice of constants. The continuity condition ensures that every indicated maximum exists.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-F5-t6-3-v2",
+      "kind": "repairs",
+      "from": "F5-t6-3@2",
+      "to": "F5-t6-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.3, Section 6.1, PDF p. 14.",
+      "source": "https://arxiv.org/pdf/0905.1183v1",
+      "rationale": "Add the assumption that the interface contains the origin. The formulation on p. 14 uses it in the argument following Theorem 6.4. A change of direction alone need not recenter an offset interface.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-F5-t6-4-v2",
+      "kind": "repairs",
+      "from": "F5-t6-4@2",
+      "to": "F5-t6-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.4, Section 6.1, PDF p. 14.",
+      "source": "https://arxiv.org/pdf/0905.1183v1",
+      "rationale": "The displayed cylinder on p. 14 has no explicit axial restriction. Limit the conclusion to its intersection with the unit ball, where minimality and the original slab bound are given. The proof uses the original direction.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-F5-t6-5-v2",
+      "kind": "repairs",
+      "from": "F5-t6-5@2",
+      "to": "F5-t6-5@1",
+      "visibility": "public",
+      "locator": "Atlas clarification of Theorem 6.5, Section 6.1, PDF p. 15.",
+      "source": "https://arxiv.org/pdf/0905.1183v1",
+      "rationale": "The displayed statement refers to the boundary. Make the interior restriction in the local minimization argument explicit. This does not impose regularity on the interface.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G8-t2-7-v2",
+      "kind": "repairs",
+      "from": "G8-t2-7@2",
+      "to": "G8-t2-7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.7, PDF p. 11. See also the hypotheses in Section 1.1 on p. 4.",
+      "source": "https://arxiv.org/pdf/1810.04351v2",
+      "rationale": "Require a connected domain and at least one label. Otherwise a component without a prescribed trace admits independent additive constants, which preserve the energy. State the nonnegative exponent used for the singular weight explicitly.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G8-t2-10-v2",
+      "kind": "repairs",
+      "from": "G8-t2-10@2",
+      "to": "G8-t2-10@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.10, PDF p. 12. See also the hypotheses in Section 1.1 on p. 4.",
+      "source": "https://arxiv.org/pdf/1810.04351v2",
+      "rationale": "Require a connected domain and at least one label. Otherwise a component without a prescribed trace admits independent additive constants, which preserve the energy. State the nonnegative exponent used for the singular weight explicitly.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-E5-t2-6-v2",
+      "kind": "repairs",
+      "from": "E5-t2-6@2",
+      "to": "E5-t2-6@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 2.6, PDF p. 7.",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "rationale": "Exclude the identically zero initial state from the strict positivity clause. Zero data give the zero solution. Keep the other conclusions and their hypotheses.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-1-v2",
+      "kind": "repairs",
+      "from": "N12-result-1@2",
+      "to": "N12-result-1@1",
+      "visibility": "public",
+      "locator": "Sections 3.1 and 4.1, equations (10)–(12), (44)–(57), pp. 5–6 and 15–16",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "The earlier entry gave an abstract summary. The comparison now specifies the mismatched data and the exact one- and two-dimensional recovery statements.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-2-v2",
+      "kind": "repairs",
+      "from": "N12-result-2@2",
+      "to": "N12-result-2@1",
+      "visibility": "public",
+      "locator": "§3.1, equation (14) and Figure 2, manuscript pp. 6–7",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "The new version gives rational enclosures and makes the nonzero elastic modulus explicit, since a zero modulus cannot detect a coefficient mismatch.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-3-v2",
+      "kind": "repairs",
+      "from": "N12-result-3@2",
+      "to": "N12-result-3@1",
+      "visibility": "public",
+      "locator": "§3.3, equation (20) and the calculation following it, manuscript pp. 9–10",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "The formula is checked against the separately dated manuscript. This changes the source record and keeps the two nonzero weights equal.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-4-v2",
+      "kind": "repairs",
+      "from": "N12-result-4@2",
+      "to": "N12-result-4@1",
+      "visibility": "public",
+      "locator": "§4.1, Table 1 and Remark 3, manuscript pp. 16–17",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "This version identifies the normalization integral (23) and the four simultaneous moment conditions in the dated manuscript.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-6-v2",
+      "kind": "repairs",
+      "from": "N12-result-6@2",
+      "to": "N12-result-6@1",
+      "visibility": "public",
+      "locator": "§4.2, equations (64)–(72) and the determinant test, manuscript pp. 18–21",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "This edition is checked mode by mode. The single-mode energy does not require exchanging a general Fourier series with the discrete operator.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N12-result-7-v2",
+      "kind": "repairs",
+      "from": "N12-result-7@2",
+      "to": "N12-result-7@1",
+      "visibility": "public",
+      "locator": "§4.4, equations (103)–(104) and comparison with (54), manuscript p. 26",
+      "source": "https://www.osti.gov/servlets/purl/1297917",
+      "rationale": "Matching means equality of both rows for every second derivative datum. The positive areas and shear modulus needed for the normalization are explicit.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-N14-t4-1-v2",
+      "kind": "repairs",
+      "from": "N14-t4-1@2",
+      "to": "N14-t4-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 4.1, p. 15, using the mesh regime of Lemma 5 on p. 13.",
+      "source": "https://arxiv.org/pdf/1311.7691v3",
+      "rationale": "Make the small-mesh requirement explicit. The proof uses a stronger two-sided exterior estimate and the sign of the residual in Definition 4.1. The printed argument on pp. 14–15 is not used as a certificate.",
+      "evidenceIds": []
+    },
     {
       "id": "repair-B7-t3-5-v2",
       "kind": "repairs",

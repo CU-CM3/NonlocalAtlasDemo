@@ -37,7 +37,23 @@ export function boundIds(names = entryNames()) {
 // "full_text_statement" describes extraction. It cannot grant step status.
 const editions = JSON.parse(read('editions.json'))
 const reviewed = new Map()
-for (const [paperId, entry] of Object.entries(editions)) {
+// An older source can support steps that remain unchanged when the
+// primary review switches to a separately dated manuscript. Every such
+// step is checked under its own edition. Only the primary record can
+// carry a complete proof; there is no lookup by paper alone.
+function editionRows(paperId, entry) {
+  const auxiliary = entry.supportingEditions ?? []
+  assert(Array.isArray(auxiliary), 'Invalid supporting editions for ' + paperId)
+  for (const edition of auxiliary) {
+    assert.deepEqual(Object.keys(edition).sort(),
+      ['atlasSha256', 'sha256', 'sourceUrl', 'sourceVersion', 'steps', 'year'],
+      'A supporting edition may register steps only for ' + paperId)
+    assert(edition.steps.length && (entry.sourceUrl !== edition.sourceUrl ||
+      entry.sourceVersion !== edition.sourceVersion), 'Missing separate edition for ' + paperId)
+  }
+  return [entry, ...auxiliary].map(source => [paperId, source])
+}
+for (const [paperId, entry] of Object.entries(editions).flatMap(([p, e]) => editionRows(p, e))) {
   assert.match(paperId, /^[A-Z]+[0-9]+$/)
   assert(Number.isSafeInteger(entry.year) && entry.year > 0 && entry.year <= 2021, 'Edition cutoff ' + paperId)
   assert.equal(new URL(entry.sourceUrl).protocol, 'https:')

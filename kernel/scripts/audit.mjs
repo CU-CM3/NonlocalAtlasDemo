@@ -47,23 +47,72 @@ function audit() {
   console.log('Running the joint Lean build.')
   run('lake', ['build', 'NonLocalLib', '+NonLocalLib.Application'])
   checkPackages()
-  const inspector = ['module', 'import Lean', ...entryNames().map(n => 'import all ' + n),
+  // Load every proof term explicitly. Public imports provide the names and
+  // notation used to print public types without scanning thousands of private
+  // namespaces for each identifier. Inspect.lean uses this view for printing only.
+  const inspector = ['module', 'public import Lean',
+    ...entryNames().map(n => 'public import ' + n), ...entryNames().map(n => 'import all ' + n),
     read('scripts/Inspect.lean')].join('\n')
   const script = resolve(scratch, 'Inspect.lean')
   writeFileSync(script, inspector)
   const rawFile = resolve(scratch, 'constants.json')
   // A previous successful run cannot stand in for a failed or empty inspection.
   writeFileSync(rawFile, '')
-  // On Windows, release Lake's address space before loading every private
-  // proof body. Run Lean in the same pinned checkout, using Lake's own path.
-  if (process.platform === 'win32') {
-    const LEAN_PATH = run('lake', ['env', 'node', '-p', 'process.env.LEAN_PATH'])
-    assert(LEAN_PATH && LEAN_PATH !== 'undefined', 'Lake did not return a search path')
-    console.log(run('lean', ['.scratch/Inspect.lean'], { LEAN_PATH }))
-  } else {
-    console.log(run('lake', ['env', 'lean', '.scratch/Inspect.lean']))
+  // All slices load the identical private environment. Only the set of modules
+  // inspected for emission differs. No records are read from a previous audit.
+  const sizeFlag = flags.find(f => f.startsWith('--batch-size='))
+  const groupSize = sizeFlag ? Number(sizeFlag.slice('--batch-size='.length)) : (process.platform === 'win32' ? 250 : entryNames().length)
+  assert(Number.isSafeInteger(groupSize) && groupSize >= 1, 'Invalid batch size')
+  const total = entryNames().length
+  assert(total > 0 && Number.isSafeInteger(total))
+  const archive = resolve(scratch, 'batches')
+  mkdirSync(archive, {recursive: true})
+  const LEAN_PATH = run('lake', ['env', 'node', '-p', 'process.env.LEAN_PATH'])
+  assert(LEAN_PATH && LEAN_PATH !== 'undefined', 'Lake did not return a search path')
+  const batches = []
+  const names = new Set()
+  let rows = 0
+  let repeats = 0
+  for(let lo=0; lo<total; lo+=groupSize) {
+    const hi = Math.min(total,lo+groupSize)
+    console.log('Inspecting modules ' + (lo+1) + ' through ' + hi + ' of ' + total)
+    writeFileSync(rawFile,'')
+    console.log(run('lean', ['.scratch/Inspect.lean'], {
+      LEAN_PATH, NL_AUDIT_FIRST: String(lo), NL_AUDIT_PAST: String(hi),
+    }))
+    const batch = JSON.parse(readFileSync(rawFile,'utf8'))
+    assert.equal(batch.first, lo)
+    assert.equal(batch.past, hi)
+    assert.equal(batch.modules.length, total)
+    if (lo === 0) {
+      assert.deepEqual(batch.modules.map(m=>m.name).sort(), entryNames().sort())
+    } else {
+      assert.equal(batch.lean, batches[0].lean)
+      assert.equal(batch.leanCommit, batches[0].leanCommit)
+      assert.deepEqual(batch.modules, batches[0].modules)
+    }
+    const active = new Set(batch.modules.slice(lo,hi).map(m=>m.name))
+    assert.equal(active.size,hi-lo)
+    for(const d of batch.declarations) {
+      assert(active.has(d.module), 'Declaration outside its partition')
+      assert(!names.has(d.name), 'Duplicate declaration between partitions: '+d.name)
+      names.add(d.name)
+    }
+    assert.deepEqual(sourceHashes(), files, 'Source changed during inspection')
+    batches.push(batch)
+    rows += batch.declarations.length
+    repeats += batch.repeats
+    writeFileSync(resolve(archive,'batch-'+lo+'-'+hi+'.json'),JSON.stringify(batch))
+    console.log(hi,'modules complete,',rows,'declarations,',repeats,'generated duplicates checked')
   }
-  const raw = JSON.parse(readFileSync(rawFile, 'utf8'))
+  const raw={
+    lean:batches[0].lean,leanCommit:batches[0].leanCommit,modules:batches[0].modules,
+    declarations:batches.flatMap(b=>b.declarations),
+    mathlib:[...new Set(batches.flatMap(b=>b.mathlib))].sort(),
+  }
+  writeFileSync(rawFile,JSON.stringify(raw))
+  console.log('Lean inspected',rows,'declaration records,',repeats,'identical generated repeats in',total,'project modules.')
+  checkPackages()
   const checked = collect(raw, src, targets)
   assert.deepEqual(sourceHashes(), files, 'Source changed during inspection. Run the audit again.')
   const data = { schema: 1, ...checked, counts: counts(checked, targets), files }
