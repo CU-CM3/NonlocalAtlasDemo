@@ -1138,6 +1138,7 @@
       "F5-t5-1@1",
       "F5-t6-1@1",
       "F5-t6-3@1",
+      "F5-t6-4@1",
       "F5-t6-5@1",
       "F5-t6-8@1",
       "F5-t8-1@1",
@@ -1178,6 +1179,11 @@
         "proof": "ebbd62cc456bca4691a8bb1adf83d3fa52bf4ab8637abad69b429431c5defd6f",
         "target": "6d1d9d2bd258903ac11311615a262a584c4b9f1df97bd700a81fcbcd71f6b623"
       }
+    },
+    "checkedSteps": {
+      "F5-t6-4@1": [
+        "NonLocalLib.Application.F5.Graph.graph_slab"
+      ]
     }
   },
   "F7": {
@@ -1733,7 +1739,65 @@
       "I6-t5-16@1",
       "I6-t5-3@1",
       "I6-t5-8@1"
-    ]
+    ],
+    "full": {
+      "I6-t2-2@1": {
+        "name": "NonLocalLib.Application.I6.normal_identity",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "fe185d386d6be9e7c77f3c144e6e73e8c459a78125173de452146b3ca6fe2570",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "7c3ddb5e02d3c58b42a11211ae274b573e00f03cf2bfbe26d6ea7c149e917e64",
+        "correspondence": "Theorem 2.2, pp. 4–6. Start with the spectral data (2.1)–(2.3) and the separated equations (2.12) for the extension in Section 2.3. Construct the lift, prove uniqueness of the decaying profiles, sum the weighted energies and test the actual Hilbert-space normal derivative against every spectral H^s vector. The constant is 2^(1−2s) Γ(1−s)/Γ(s). The horizontal eigenbasis and the spectral representation of the cylinder are the background from Section 2."
+      },
+      "I6-t3-4@1": {
+        "name": "NonLocalLib.Application.I6.spectral_optimum",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "46bd7dea0e55328e8cfad3b77c3d4e521d6e103b61fa91f17b7427b01251445a",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "0cd7589425b6e7730f7edb94ba95b588c923ac0fc90289eeebb22b2bdb2b7a51",
+        "correspondence": "Theorem 3.4, p. 7. The L² eigenbasis and positive spectrum ordered with the smallest eigenvalue first are the spectral data of Section 2.2. Construct the bounded symmetric fractional inverse on L². The state and adjoint both satisfy the spectral equation and H^s summability. For a.e. variable bounds prove unique optimality of the pair and necessity and sufficiency of (3.2) with the half-quadratic objective (1.1)."
+      },
+      "I6-t3-11@1": {
+        "name": "NonLocalLib.Application.I6.Cylinder.extended_system",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "29573b9ab2afd1da6658e922395ce8b494878dadaee4497d55c2826c9b870a71",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "48a0f27f035a8748c81806c036899757c5441ffa966cda41464335f7da745ca8",
+        "correspondence": "Theorem 3.11, p. 9. Use the weighted Hilbert space with its graph norm, Poincaré estimate and trace from (2.4)–(2.7). The cylinder measure includes y^(1−2s). For the block elliptic matrix and nonnegative potential derive coercivity of the normalized form (2.10) from pointwise bounds, solve (3.6)–(3.7), and prove unique pair optimality and both directions of (3.8). The background weighted space and trace estimates are inputs."
+      },
+      "I6-t3-12@1": {
+        "name": "NonLocalLib.Application.I6.identical_optimizers",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "7a24e29c06d078b19c2be657d1ebe5cd72fad72fec904bf717433ec0d5e1bb77",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "1aeaa8fb8d2d0c07ae32102b2e5b63a6374ba5c332ca26312e69fed2481a470a",
+        "correspondence": "Theorem 3.12, p. 9. Use the paper’s mixed-boundary description (1.6)–(1.8) of the extended problem in the eigenbasis of (2.1) and vertical equations (2.12). The distributional normal identity identifies the trace of a feasible lift. Construct a lift in the reverse direction for every feasible competitor. Uniqueness for the original problem yields equality of controls and optimal traces."
+      },
+      "I6-t4-5@1": {
+        "name": "NonLocalLib.Application.I6.Cylinder.truncated_system",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "863add5b3d0a763313187e7655ca744c08602cfba273d5f52a55ea1048cb7c32",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "6cbcd502d5ffb1a674ef9e7ae4ff26f9bd7abdc6fe005b8d8ba4905f48516a00",
+        "correspondence": "Theorem 4.5, pp. 10–11. Use the weighted graph and trace data of Section 2 and represent the homogeneous top boundary by zero extension of the state and its gradient above the cut. Prove that this subspace is closed, localize both weighted integrals to the truncated domain, and derive uniqueness and the two directions of (4.7) for (4.3) and (4.6)."
+      },
+      "I6-t5-8@1": {
+        "name": "NonLocalLib.Application.I6.Cylinder.semidiscrete_system",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "0be028a35d9001e0a0928276b448a5e28e44f87b9ba7ec68bbdad5c05ee646bf",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "d96891b3e59745975a4845ceb6663165331f85ab620f1586d82584371ca96e47",
+        "correspondence": "Theorem 5.8, p. 15. Use the weighted space data of Section 2 and any finite-dimensional conforming state subspace such as (5.5). Restrict the genuine weighted integral form and test the state and adjoint on this subspace. For the full a.e. L² box derive the unique optimal pair and the necessary and sufficient system (5.10), (5.12), (5.13). No mesh error estimate is used."
+      },
+      "I6-t5-15@1": {
+        "name": "NonLocalLib.Application.I6.Cylinder.fully_discrete_system",
+        "source": "f98c97345c0ff380df46b67d59572229866ab72a3d69aea905009094d3c5d002",
+        "target": "f67b3de177cb95ccfe2733877d2e6861317b5efe029c5afcd035254cc46bd4c6",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "dcf432ed25f70d73576867426846c3b1f7f316f4d8dfc6af1e48ec760df0139c",
+        "correspondence": "Theorem 5.15, p. 18. Use finite-dimensional conforming trial functions in the weighted graph and trace setting of Section 2. Constant bounds and a.e. constancy on each base cell define the discrete controls. Closedness follows by a.e. subsequences. Prove feasibility, convexity, uniqueness of the optimal pair and necessity and sufficiency of (5.20), (5.22) and (5.23), with discrete test controls."
+      }
+    }
   },
   "I7": {
     "year": 2018,
@@ -4014,6 +4078,76 @@
         "source": "0ff83706664785996349dbf849680fbc1506a8e0be95bfe08fe28de45e63cc32",
         "proof": "78a507b44449ce21b4c1e66e199914e19dfd920abb719b5270c3cf255d53b5c7",
         "target": "2ad25deba8752654b11b45bfc273e610ff2bb554559fd46ab30b08699c4b6894"
+      }
+    }
+  },
+  "G8": {
+    "year": 2019,
+    "sourceVersion": "arXiv:1810.04351v2 (2019)",
+    "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+    "sha256": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+    "atlasSha256": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+    "steps": [
+      "G8-ta-2@1"
+    ],
+    "full": {
+      "G8-ta-2@1": {
+        "name": "NonLocalLib.Application.G8.convergence_of_minimizers",
+        "source": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+        "target": "cebae2642630f2e814424c2ae080012f0ff3c8f614e30dce53e601ea74ed0397",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "fd3e247dcbd4b1d3177ed45e4882ccca446863f9937e3bf0779cca08997e4097",
+        "correspondence": "Appendix A, pp. 33–34. Apply the two Γ-convergence inequalities of Definition A.1 in the given metric space to extended nonnegative energies. Compact closure gives the required subsequences. The proof treats vanishing additive minimization error, proves convergence of infima and energies to the attained finite minimum and covers every cluster point. Precompactness means relative compactness in the given space.",
+        "models": [
+          "NonLocalLib.Application.G8.minimum"
+        ]
+      }
+    }
+  },
+  "H10": {
+    "year": 2018,
+    "sourceVersion": "arXiv:1803.09879v3 (2018)",
+    "sourceUrl": "https://arxiv.org/pdf/1803.09879v3",
+    "sha256": "4b410c968831038bd61e9cc3ca7c802b00df3ba8022c2d52b753fd89606a8afe",
+    "atlasSha256": "4b410c968831038bd61e9cc3ca7c802b00df3ba8022c2d52b753fd89606a8afe",
+    "steps": [
+      "H10-t3-1@1",
+      "H10-t3-2@1",
+      "H10-t4-2@1"
+    ],
+    "full": {
+      "H10-t3-1@1": {
+        "name": "NonLocalLib.Application.H10Continue.Grid.quadratic",
+        "source": "4b410c968831038bd61e9cc3ca7c802b00df3ba8022c2d52b753fd89606a8afe",
+        "target": "42a463825f6f4b7941a57c3de53c3e8ac2917112d0a12d85374ea52b13491702",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "3c28e487a30a2bd6b052263161a1995c572588b087801c9d8dc1fb5568f4b68e",
+        "correspondence": "Theorem 3.1, pp. 9–10, equations (3.1)–(3.2). In row j+1, index i counts from the oldest interval. Grid encodes A1–A3 and lower_iff identifies A2 with its integral. The proof constructs the unique complementary weights of (2.5), derives the step bound and the Mittag–Leffler estimate, and uses comparison induction. Nonnegativity is required only on the indicated finite ranges.",
+        "models": [
+          "NonLocalLib.Application.H10Growth.quadratic"
+        ]
+      },
+      "H10-t3-2@1": {
+        "name": "NonLocalLib.Application.H10Continue.Grid.linear",
+        "source": "4b410c968831038bd61e9cc3ca7c802b00df3ba8022c2d52b753fd89606a8afe",
+        "target": "6cc6b944b3b9d9d5f0be543f1bd49d86d8d095eca3db940b07a968118003040c",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "e20bd6f512ca543e56a5ea019e85738ea4fd62729e4071ea88509c0bafc6d659",
+        "correspondence": "Theorem 3.2, pp. 12–13. For (3.12) with nonnegative coefficients, the proof obtains (3.2) under the original step restriction. Under nonpositive coefficients it obtains both inequalities in (3.13) with the same uniquely determined complementary weights. The second branch uses no small-step condition.",
+        "models": [
+          "NonLocalLib.Application.H10.nonpositive"
+        ]
+      },
+      "H10-t4-2@1": {
+        "name": "NonLocalLib.Application.H10Continue.galerkin",
+        "source": "4b410c968831038bd61e9cc3ca7c802b00df3ba8022c2d52b753fd89606a8afe",
+        "target": "5dbd30a66a49735b1ab3df2a6cc592d72cec1cf6629e82ca61150ea3e8a0ab9e",
+        "revision": "52fbdbf73c0d2607869008af4ed4b66efa14a62e",
+        "proof": "360c40e9332fd35ecf15debe52f7e0a1c68f8c557de8970568aecfa6f5159839",
+        "correspondence": "Theorem 4.2, pp. 15–16. Specialize the ambient real inner product space to L², X to the Galerkin subspace, q to its H¹ norm, and f(n+1) to the load at the offset time. The full variational equation (4.4), diagonal coercivity (4.2), A1 and the offset restriction imply the energy inequality. The first previous weight is zero by Appendix A, p. 17.",
+        "models": [
+          "NonLocalLib.Application.H10Offset.energy"
+        ]
       }
     }
   }
