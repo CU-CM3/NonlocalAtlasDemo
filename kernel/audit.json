@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 41306,
+  "constants": 41597,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -279,6 +279,7 @@
     "Mathlib.Analysis.Complex.Trigonometric",
     "Mathlib.Analysis.Convex.Basic",
     "Mathlib.Analysis.Convex.Cone.Extension",
+    "Mathlib.Analysis.Convex.Contractible",
     "Mathlib.Analysis.Convex.Deriv",
     "Mathlib.Analysis.Convex.Function",
     "Mathlib.Analysis.Convex.Hull",
@@ -1023,6 +1024,7 @@
     "Mathlib.Topology.Hom.ContinuousEval",
     "Mathlib.Topology.Hom.ContinuousEvalConst",
     "Mathlib.Topology.Homeomorph.Defs",
+    "Mathlib.Topology.Homotopy.Contractible",
     "Mathlib.Topology.Instances.AddCircle.Defs",
     "Mathlib.Topology.Instances.AddCircle.Real",
     "Mathlib.Topology.Instances.Discrete",
@@ -1262,8 +1264,29 @@
       "NonLocalLib.Application.C9DirichletTransform",
       "NonLocalLib.Application.C9DirichletVector",
       "NonLocalLib.Application.C9DirichletWeak",
+      "NonLocalLib.Application.C9EmbeddingControl",
+      "NonLocalLib.Application.C9EmbeddingEstimate",
+      "NonLocalLib.Application.C9EmbeddingHigh",
+      "NonLocalLib.Application.C9EmbeddingLevels",
+      "NonLocalLib.Application.C9EmbeddingLimit",
+      "NonLocalLib.Application.C9EmbeddingLocal",
+      "NonLocalLib.Application.C9EmbeddingParameters",
+      "NonLocalLib.Application.C9EmbeddingPieces",
+      "NonLocalLib.Application.C9EmbeddingRadial",
+      "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "NonLocalLib.Application.C9EmbeddingScaling",
+      "NonLocalLib.Application.C9EmbeddingSobolev",
+      "NonLocalLib.Application.C9EmbeddingSource",
+      "NonLocalLib.Application.C9EmbeddingSplit",
+      "NonLocalLib.Application.C9EmbeddingThreshold",
       "NonLocalLib.Application.C9FourierDerivative",
       "NonLocalLib.Application.C9Laplacian",
+      "NonLocalLib.Application.C9MorreyDifference",
+      "NonLocalLib.Application.C9MorreyExtend",
+      "NonLocalLib.Application.C9MorreyOscillation",
+      "NonLocalLib.Application.C9MorreyPowers",
+      "NonLocalLib.Application.C9MorreyRepresentative",
+      "NonLocalLib.Application.C9MorreyTranslation",
       "NonLocalLib.Application.C9Potential",
       "NonLocalLib.Application.C9PotentialDerivative",
       "NonLocalLib.Application.C9Reconstruction",
@@ -1315,6 +1338,14 @@
       "NonLocalLib.Application.C9ScaleVector",
       "NonLocalLib.Application.C9SchwartzJumps",
       "NonLocalLib.Application.C9SchwartzSymbol",
+      "NonLocalLib.Application.C9WeightedBalance",
+      "NonLocalLib.Application.C9WeightedColumns",
+      "NonLocalLib.Application.C9WeightedFactor",
+      "NonLocalLib.Application.C9WeightedHardy",
+      "NonLocalLib.Application.C9WeightedHolder",
+      "NonLocalLib.Application.C9WeightedMajor",
+      "NonLocalLib.Application.C9WeightedSplit",
+      "NonLocalLib.Application.C9WeightedStrong",
       "NonLocalLib.Application.E1",
       "NonLocalLib.Application.E12Energy",
       "NonLocalLib.Application.E1Admissible",
@@ -4673,6 +4704,115 @@
       "NonLocalLib.Application.C9DirichletPhysical",
       "NonLocalLib.Application.C9DirichletPoincare"
     ],
+    "NonLocalLib.Application.C9EmbeddingControl": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingSource"
+    ],
+    "NonLocalLib.Application.C9EmbeddingEstimate": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingHigh"
+    ],
+    "NonLocalLib.Application.C9EmbeddingHigh": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingLevels",
+      "NonLocalLib.Application.C9EmbeddingThreshold"
+    ],
+    "NonLocalLib.Application.C9EmbeddingLevels": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingParameters"
+    ],
+    "NonLocalLib.Application.C9EmbeddingLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingRepresentation"
+    ],
+    "NonLocalLib.Application.C9EmbeddingLocal": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingSobolev"
+    ],
+    "NonLocalLib.Application.C9EmbeddingParameters": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingPieces"
+    ],
+    "NonLocalLib.Application.C9EmbeddingPieces": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingRadial"
+    ],
+    "NonLocalLib.Application.C9EmbeddingRadial": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C10Translation",
+      "NonLocalLib.Application.C9EmbeddingSource"
+    ],
+    "NonLocalLib.Application.C9EmbeddingRepresentation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingControl",
+      "NonLocalLib.Application.C9EmbeddingScaling"
+    ],
+    "NonLocalLib.Application.C9EmbeddingScaling": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingEstimate"
+    ],
+    "NonLocalLib.Application.C9EmbeddingSobolev": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingLimit"
+    ],
+    "NonLocalLib.Application.C9EmbeddingSource": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9RieszKernel",
+      "NonLocalLib.Application.C9ScaleIdentification"
+    ],
+    "NonLocalLib.Application.C9EmbeddingSplit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingParameters"
+    ],
+    "NonLocalLib.Application.C9EmbeddingThreshold": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingSplit"
+    ],
     "NonLocalLib.Application.C9FourierDerivative": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.Linarith",
@@ -4688,6 +4828,49 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.C10PotentialDistribution",
       "NonLocalLib.Application.C9Composition"
+    ],
+    "NonLocalLib.Application.C9MorreyDifference": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C10Shift",
+      "NonLocalLib.Application.C9EmbeddingSobolev"
+    ],
+    "NonLocalLib.Application.C9MorreyExtend": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9MorreyOscillation"
+    ],
+    "NonLocalLib.Application.C9MorreyOscillation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9MorreyTranslation"
+    ],
+    "NonLocalLib.Application.C9MorreyPowers": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9MorreyDifference"
+    ],
+    "NonLocalLib.Application.C9MorreyRepresentative": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9MorreyExtend"
+    ],
+    "NonLocalLib.Application.C9MorreyTranslation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9MorreyPowers"
     ],
     "NonLocalLib.Application.C9Potential": [
       "NonLocalLib.Kernel.BesselScale"
@@ -5063,6 +5246,63 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.C10PotentialDistribution",
       "NonLocalLib.Application.C9SchwartzJumps"
+    ],
+    "NonLocalLib.Application.C9WeightedBalance": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedMajor"
+    ],
+    "NonLocalLib.Application.C9WeightedColumns": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedFactor",
+      "NonLocalLib.Application.C9WeightedHolder"
+    ],
+    "NonLocalLib.Application.C9WeightedFactor": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedBalance"
+    ],
+    "NonLocalLib.Application.C9WeightedHardy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedStrong"
+    ],
+    "NonLocalLib.Application.C9WeightedHolder": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedBalance"
+    ],
+    "NonLocalLib.Application.C9WeightedMajor": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedSplit"
+    ],
+    "NonLocalLib.Application.C9WeightedSplit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9EmbeddingSobolev"
+    ],
+    "NonLocalLib.Application.C9WeightedStrong": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C9WeightedColumns"
     ],
     "NonLocalLib.Application.E1": [
       "NonLocalLib.Kernel.Caccioppoli"
@@ -51059,6 +51299,2200 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.C9.Embedding.Controls",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "definition",
+      "start": 37,
+      "end": 39,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.C9.Space n → ℝ) →\n      (NonLocalLib.Application.C9.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.Controls.smul",
+      "module": "NonLocalLib.Application.C9EmbeddingScaling",
+      "kind": "theorem",
+      "start": 42,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C9.Embedding.Controls s f u →\n    ∀ (b : ℝ), NonLocalLib.Application.C9.Embedding.Controls s (b • f) (b • u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.Realizes",
+      "module": "NonLocalLib.Application.C9EmbeddingSobolev",
+      "kind": "definition",
+      "start": 41,
+      "end": 44,
+      "signature": "{n : ℕ} →\n  {r : ℝ} →\n    [Fact (1 ≤ ENNReal.ofReal r)] →\n      ℝ →\n        (NonLocalLib.Application.C9.Space n → ℝ) →\n          NonLocalLib.Application.C9.Scale.Graph n r → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.Represents",
+      "module": "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "kind": "definition",
+      "start": 40,
+      "end": 42,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.C9.Space n → ℝ) →\n      (NonLocalLib.Application.C9.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.Represents.controls",
+      "module": "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "kind": "theorem",
+      "start": 44,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C9.Embedding.Represents s f u →\n    NonLocalLib.Application.C9.Embedding.Controls s f u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.bound_component",
+      "module": "NonLocalLib.Application.C9EmbeddingControl",
+      "kind": "theorem",
+      "start": 56,
+      "end": 65,
+      "signature": "∀ {n : ℕ} {r : ℝ} {U : ↥(NonLocalLib.Application.C9.Dirichlet.Field n)}\n  [inst : Fact (1 ≤ ENNReal.ofReal r)] (i : Fin n)\n  (V : ↥(NonLocalLib.Application.C9.Scale.LpV n r)),\n  ↑↑U =ᵐ[MeasureTheory.volume] ↑↑((NonLocalLib.Application.C9.Scale.readV i) V) →\n    NonLocalLib.Application.C9.Rotation.InP r ↑↑U ∧\n      NonLocalLib.Application.C9.Rotation.size r ↑↑U ≤ ‖V‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.readV",
+        "NonLocalLib.Application.C9.Scale.read_ae",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.bound_sum",
+      "module": "NonLocalLib.Application.C9EmbeddingControl",
+      "kind": "theorem",
+      "start": 39,
+      "end": 54,
+      "signature": "∀ {n : ℕ} {C r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ}\n  [Fact (1 ≤ ENNReal.ofReal r)]\n  {F : Fin n → ↥(NonLocalLib.Application.C9.Dirichlet.Field n)},\n  (∀ (i : Fin n), NonLocalLib.Application.C9.Rotation.InP r ↑↑(F i)) →\n    (∀ (i : Fin n), NonLocalLib.Application.C9.Rotation.size r ↑↑(F i) ≤ C) →\n      (f =ᵐ[MeasureTheory.volume] fun x => ∑ i, ↑↑(F i) x) →\n        NonLocalLib.Application.C9.Rotation.InP r f ∧\n          NonLocalLib.Application.C9.Rotation.size r f ≤ ↑n * C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.packP",
+        "NonLocalLib.Application.C9.Scale.pack_ae",
+        "NonLocalLib.Application.C9.Scale.pack_norm",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.by_height",
+      "module": "NonLocalLib.Application.C9EmbeddingLevels",
+      "kind": "theorem",
+      "start": 43,
+      "end": 67,
+      "signature": "∀ {n : ℕ} {a r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ},\n  0 < r →\n    0 ≤ a →\n      a < r →\n        Measurable f →\n          NonLocalLib.Application.C9.Rotation.InP r f →\n            MeasureTheory.Integrable (NonLocalLib.Application.C9.Embedding.total r a f)\n                (MeasureTheory.volume.restrict (Set.Ioi 0)) ∧\n              ∫ (t : ℝ) in Set.Ioi 0, NonLocalLib.Application.C9.Embedding.total r a f t =\n                  NonLocalLib.Application.C9.Rotation.moment r f / (r - a) ∧\n                ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),\n                  MeasureTheory.Integrable\n                    (NonLocalLib.Application.C9.Embedding.sectionAt r a f t)\n                    MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Embedding.total",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.layer",
+        "NonLocalLib.Application.C9.Rotation.layer_int",
+        "NonLocalLib.Application.C9.Rotation.layer_pos",
+        "NonLocalLib.Application.C9.Rotation.layer_value",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.compare_heights",
+      "module": "NonLocalLib.Application.C9EmbeddingLevels",
+      "kind": "theorem",
+      "start": 69,
+      "end": 82,
+      "signature": "∀ {n : ℕ} {C r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ},\n  1 < r →\n    Measurable f →\n      NonLocalLib.Application.C9.Rotation.InP r f →\n        Measurable u →\n          NonLocalLib.Application.C9.Rotation.InP r u →\n            (∀ (t : ℝ),\n                0 < t →\n                  MeasureTheory.Integrable\n                      (NonLocalLib.Application.C9.Embedding.sectionAt r 1 f t)\n                      MeasureTheory.volume →\n                    MeasureTheory.Integrable\n                        (NonLocalLib.Application.C9.Embedding.sectionAt r 0 u t)\n                        MeasureTheory.volume →\n                      NonLocalLib.Application.C9.Embedding.total r 0 u t ≤\n                        C * NonLocalLib.Application.C9.Embedding.total r 1 f t) →\n              NonLocalLib.Application.C9.Rotation.moment r u ≤\n                r * (C * (NonLocalLib.Application.C9.Rotation.moment r f / (r - 1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.by_height",
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Embedding.total",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.component_inv",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "theorem",
+      "start": 50,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ}\n  {U : ↥(NonLocalLib.Application.C9.Dirichlet.Field n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) f →\n        HasCompactSupport f →\n          ∀ (i : Fin n),\n            ↑↑U =ᵐ[MeasureTheory.volume] NonLocalLib.Application.C9.partialRiesz s f i →\n              ∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n                FourierTransformInv.fourierInv\n                    (NonLocalLib.Application.C9.transformed s f i) x =\n                  ↑(↑↑((NonLocalLib.Application.C9.Rotation.R i) U) x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.toC",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.Symbol.apply",
+        "NonLocalLib.Application.C9.Dirichlet.act",
+        "NonLocalLib.Application.C9.Dirichlet.integral_trans",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Embedding.inv_of_wave",
+        "NonLocalLib.Application.C9.Rotation.R",
+        "NonLocalLib.Application.C9.Rotation.r_symbol",
+        "NonLocalLib.Application.C9.Rotation.rieszM",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.partialRiesz",
+        "NonLocalLib.Application.C9.partial_integrable",
+        "NonLocalLib.Application.C9.transformed",
+        "NonLocalLib.Application.C9.transformed_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.control_far",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "theorem",
+      "start": 58,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s a t r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  r.HolderConjugate a →\n    s * r < ↑n →\n      NonLocalLib.Application.C9.Rotation.InP r f →\n        NonLocalLib.Application.C9.Rotation.size r f ≤ 1 →\n          0 < t →\n            ∀ (x : NonLocalLib.Application.C9.Space n),\n              ∫ (y : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C9.Embedding.far s\n                      (NonLocalLib.Application.C9.Embedding.cutoff n r t) y *\n                    ‖f (x - y)‖ ≤\n                NonLocalLib.Application.C9.Embedding.tailMass n s a *\n                  t ^ NonLocalLib.Application.C9.Embedding.theta n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_neg",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_mass",
+        "NonLocalLib.Application.C9.Embedding.far_scale",
+        "NonLocalLib.Application.C9.Embedding.size_shift",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.pair_bound",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.cutoff",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "definition",
+      "start": 43,
+      "end": 43,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.cuts",
+      "module": "NonLocalLib.Application.C9EmbeddingRadial",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.cuts_integral",
+      "module": "NonLocalLib.Application.C9EmbeddingRadial",
+      "kind": "theorem",
+      "start": 42,
+      "end": 60,
+      "signature": "∀ {a R : ℝ},\n  0 < R →\n    a ≠ 0 →\n      MeasureTheory.IntegrableOn (NonLocalLib.Application.C9.Embedding.cuts a R)\n          (Set.Ioi 0) MeasureTheory.volume ∧\n        ∫ (d : ℝ) in Set.Ioi 0, NonLocalLib.Application.C9.Embedding.cuts a R d =\n          R ^ a / |a|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.cuts"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.expo",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 45,
+      "end": 45,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.expo_neg",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 69,
+      "end": 74,
+      "signature": "∀ {n : ℕ} {s a r : ℝ},\n  r.HolderConjugate a → s * r < ↑n → NonLocalLib.Application.C9.Embedding.expo n s a < 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_scale",
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.expo_scale",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 60,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s a r : ℝ},\n  r.HolderConjugate a → NonLocalLib.Application.C9.Embedding.expo n s a * a⁻¹ = s - ↑n / r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.extend_normalized",
+      "module": "NonLocalLib.Application.C9EmbeddingScaling",
+      "kind": "theorem",
+      "start": 52,
+      "end": 67,
+      "signature": "∀ {n : ℕ} {s r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} {q : ℝ},\n  NonLocalLib.Application.C9.Rotation.InP r f →\n    NonLocalLib.Application.C9.Rotation.InP q u →\n      Measurable f →\n        Measurable u →\n          NonLocalLib.Application.C9.Embedding.Controls s f u →\n            ∀ (C : ℝ),\n              (∀ (g v : NonLocalLib.Application.C9.Space n → ℝ),\n                  NonLocalLib.Application.C9.Rotation.InP r g →\n                    NonLocalLib.Application.C9.Rotation.InP q v →\n                      Measurable g →\n                        Measurable v →\n                          NonLocalLib.Application.C9.Embedding.Controls s g v →\n                            NonLocalLib.Application.C9.Rotation.size r g ≤ 1 →\n                              NonLocalLib.Application.C9.Rotation.size q v ≤ C) →\n                NonLocalLib.Application.C9.Rotation.size q u ≤\n                  C * NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.Controls.smul",
+        "NonLocalLib.Application.C9.Embedding.scale_norm",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "{n : ℕ} → ℝ → ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far_mass",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 83,
+      "end": 93,
+      "signature": "∀ {n : ℕ} {s a b : ℝ} [NeZero n],\n  0 < a →\n    NonLocalLib.Application.C9.Embedding.expo n s a < 0 →\n      0 < b →\n        NonLocalLib.Application.C9.Rotation.InP a\n            (NonLocalLib.Application.C9.Embedding.far s b) ∧\n          NonLocalLib.Application.C9.Rotation.size a\n              (NonLocalLib.Application.C9.Embedding.far s b) =\n            NonLocalLib.Application.C9.Embedding.tailMass n s a *\n              b ^ (NonLocalLib.Application.C9.Embedding.expo n s a * a⁻¹)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_meas",
+        "NonLocalLib.Application.C9.Embedding.far_pow",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Embedding.shells",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far_meas",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 61,
+      "end": 63,
+      "signature": "∀ {n : ℕ} (s b : ℝ), Measurable (NonLocalLib.Application.C9.Embedding.far s b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 50,
+      "end": 50,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Embedding.far s b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far_pow",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 75,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {s a b : ℝ},\n  0 < a →\n    NonLocalLib.Application.C9.Embedding.expo n s a < 0 →\n      (fun x => ‖NonLocalLib.Application.C9.Embedding.far s b x‖ ^ a) = fun x =>\n        NonLocalLib.Application.C9.Embedding.shell n\n          (NonLocalLib.Application.C9.Embedding.expo n s a) b ‖x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_nn",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.far_scale",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 83,
+      "end": 90,
+      "signature": "∀ {n : ℕ} {s a t r : ℝ} [NeZero n],\n  0 < t →\n    r.HolderConjugate a →\n      NonLocalLib.Application.C9.Embedding.cutoff n r t ^\n          (NonLocalLib.Application.C9.Embedding.expo n s a * a⁻¹) =\n        t ^ NonLocalLib.Application.C9.Embedding.theta n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_scale",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.fractional_sobolev",
+      "module": "NonLocalLib.Application.C9EmbeddingSobolev",
+      "kind": "theorem",
+      "start": 58,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∃ B,\n            0 < B ∧\n              ∀ (u : NonLocalLib.Application.C9.Space n → ℝ),\n                NonLocalLib.Application.C9.Dirichlet.BesselRange s u (ENNReal.ofReal r) →\n                  ∃ z,\n                    NonLocalLib.Application.C9.Embedding.Realizes s u z ∧\n                      NonLocalLib.Application.C9.Rotation.InP\n                          (NonLocalLib.Application.C9.Embedding.starP n s r) u ∧\n                        NonLocalLib.Application.C9.Rotation.size\n                            (NonLocalLib.Application.C9.Embedding.starP n s r) u ≤\n                          B * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.BesselRange",
+        "NonLocalLib.Application.C9.Embedding.Realizes",
+        "NonLocalLib.Application.C9.Embedding.sobolev_graph",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.bessel_graph",
+        "NonLocalLib.Application.C9.Space"
+      ],
+      "claim": "C9-t1-8@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.graph_sequence",
+      "module": "NonLocalLib.Application.C9EmbeddingLimit",
+      "kind": "theorem",
+      "start": 59,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)]\n  {z : NonLocalLib.Application.C9.Scale.Graph n r},\n  NonLocalLib.Application.C9.Scale.XS s z →\n    ∃ Z,\n      (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.Test s (Z i)) ∧\n        Filter.Tendsto Z Filter.atTop (nhds z) ∧\n          ∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n            Filter.Tendsto (fun i => ↑↑(WithLp.fst (Z i)) x) Filter.atTop\n              (nhds (↑↑(WithLp.fst z) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.headMass",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 43,
+      "end": 43,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.head_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "theorem",
+      "start": 39,
+      "end": 41,
+      "signature": "∀ {s : ℝ} (n : ℕ), 0 < s → 0 ≤ NonLocalLib.Application.C9.Embedding.headMass n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.headMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.high",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "definition",
+      "start": 43,
+      "end": 44,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      (NonLocalLib.Application.C9.Space n → ℝ) →\n        ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.high_integral",
+      "module": "NonLocalLib.Application.C9EmbeddingHigh",
+      "kind": "theorem",
+      "start": 43,
+      "end": 65,
+      "signature": "∀ {n : ℕ} {s t r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    1 < r →\n      0 < t →\n        MeasureTheory.Integrable (NonLocalLib.Application.C9.Embedding.sectionAt r 1 f t)\n            MeasureTheory.volume →\n          MeasureTheory.Integrable\n              (NonLocalLib.Application.C9.Embedding.high s\n                (NonLocalLib.Application.C9.Embedding.cutoff n r t) f t)\n              MeasureTheory.volume ∧\n            t ^ (r - 1 - NonLocalLib.Application.C9.Embedding.theta n s r) *\n                ∫ (x : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C9.Embedding.high s\n                    (NonLocalLib.Application.C9.Embedding.cutoff n r t) f t x =\n              NonLocalLib.Application.C9.Embedding.headMass n s *\n                NonLocalLib.Application.C9.Embedding.total r 1 f t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.high",
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_mass",
+        "NonLocalLib.Application.C9.Embedding.near_scale",
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Embedding.section_large",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.total",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.high_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "theorem",
+      "start": 57,
+      "end": 58,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (f : NonLocalLib.Application.C9.Space n → ℝ) (t : ℝ)\n  (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Embedding.high s b f t x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.high",
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Embedding.large_nn",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.hls_bound",
+      "module": "NonLocalLib.Application.C9EmbeddingScaling",
+      "kind": "theorem",
+      "start": 69,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  0 < s →\n    1 < r →\n      s * r < ↑n →\n        ∃ C,\n          0 < C ∧\n            ∀ (f u : NonLocalLib.Application.C9.Space n → ℝ),\n              NonLocalLib.Application.C9.Rotation.InP r f →\n                NonLocalLib.Application.C9.Rotation.InP\n                    (NonLocalLib.Application.C9.Embedding.starP n s r) u →\n                  Measurable f →\n                    Measurable u →\n                      NonLocalLib.Application.C9.Embedding.Controls s f u →\n                        NonLocalLib.Application.C9.Rotation.size\n                            (NonLocalLib.Application.C9.Embedding.starP n s r) u ≤\n                          C * NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.extend_normalized",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.head_nn",
+        "NonLocalLib.Application.C9.Embedding.hls_moment",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_gt",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.hls_moment",
+      "module": "NonLocalLib.Application.C9EmbeddingEstimate",
+      "kind": "theorem",
+      "start": 66,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {s a r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    r.HolderConjugate a →\n      s * r < ↑n →\n        Measurable f →\n          NonLocalLib.Application.C9.Rotation.InP r f →\n            NonLocalLib.Application.C9.Rotation.size r f ≤ 1 →\n              Measurable u →\n                NonLocalLib.Application.C9.Rotation.InP\n                    (NonLocalLib.Application.C9.Embedding.starP n s r) u →\n                  NonLocalLib.Application.C9.Embedding.Controls s f u →\n                    NonLocalLib.Application.C9.Rotation.moment\n                        (NonLocalLib.Application.C9.Embedding.starP n s r) u ≤\n                      r *\n                          (NonLocalLib.Application.C9.Embedding.headMass n s *\n                            (1 / (r - 1))) *\n                        NonLocalLib.Application.C9.Embedding.threshold n s a ^\n                          NonLocalLib.Application.C9.Embedding.starP n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.compare_heights",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.head_nn",
+        "NonLocalLib.Application.C9.Embedding.output",
+        "NonLocalLib.Application.C9.Embedding.output_pow",
+        "NonLocalLib.Application.C9.Embedding.single_height",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_gt",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_gt",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_size",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.inv_of_wave",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "theorem",
+      "start": 38,
+      "end": 46,
+      "signature": "∀ {n : ℕ} {U : ↥(NonLocalLib.Application.C9.Dirichlet.Field n)}\n  {g : NonLocalLib.Application.C9.Space n → ℂ},\n  MeasureTheory.Integrable g MeasureTheory.volume →\n    ↑↑((NonLocalLib.Application.C9.Dirichlet.trans n) U) =ᵐ[MeasureTheory.volume] g →\n      ∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n        FourierTransformInv.fourierInv g x = ↑(↑↑U x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.embed",
+        "NonLocalLib.Application.C9.Dirichlet.embed_ae",
+        "NonLocalLib.Application.C9.Dirichlet.flip",
+        "NonLocalLib.Application.C9.Dirichlet.flip_ae",
+        "NonLocalLib.Application.C9.Dirichlet.integral_wave",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Dirichlet.wave",
+        "NonLocalLib.Application.C9.Rotation.twice",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.large",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "{n : ℕ} →\n  (NonLocalLib.Application.C9.Space n → ℝ) → ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.large_le",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "theorem",
+      "start": 53,
+      "end": 55,
+      "signature": "∀ {n : ℕ} (f : NonLocalLib.Application.C9.Space n → ℝ) (t : ℝ)\n  (x : NonLocalLib.Application.C9.Space n),\n  NonLocalLib.Application.C9.Embedding.large f t x ≤ ‖f x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.large_meas",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "theorem",
+      "start": 46,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {f : NonLocalLib.Application.C9.Space n → ℝ},\n  Measurable f → ∀ (t : ℝ), Measurable (NonLocalLib.Application.C9.Embedding.large f t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.large_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "theorem",
+      "start": 49,
+      "end": 51,
+      "signature": "∀ {n : ℕ} (f : NonLocalLib.Application.C9.Space n → ℝ) (t : ℝ)\n  (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Embedding.large f t x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.local_sobolev_revision",
+      "module": "NonLocalLib.Application.C9EmbeddingLocal",
+      "kind": "theorem",
+      "start": 79,
+      "end": 97,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n] [inst : Fact (1 ≤ ENNReal.ofReal r)],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∀ {Ω : Set (NonLocalLib.Application.C9.Space n)},\n            MeasureTheory.volume Ω ≠ ⊤ →\n              ∃ B,\n                0 < B ∧\n                  ∀ (q : ℝ),\n                    1 ≤ q →\n                      1 / r - s / ↑n < 1 / q →\n                        ∀ (u : NonLocalLib.Application.C9.Space n → ℝ),\n                          NonLocalLib.Application.C9.Dirichlet.BesselRange s u\n                              (ENNReal.ofReal r) →\n                            ∃ z,\n                              NonLocalLib.Application.C9.Embedding.Realizes s u z ∧\n                                MeasureTheory.MemLp u (ENNReal.ofReal q)\n                                    (MeasureTheory.volume.restrict Ω) ∧\n                                  (MeasureTheory.eLpNorm u (ENNReal.ofReal q)\n                                        (MeasureTheory.volume.restrict Ω)).toReal ≤\n                                    B * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.BesselRange",
+        "NonLocalLib.Application.C9.Embedding.Realizes",
+        "NonLocalLib.Application.C9.Embedding.fractional_sobolev",
+        "NonLocalLib.Application.C9.Embedding.reciprocal",
+        "NonLocalLib.Application.C9.Embedding.restrict_size",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_gt",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ],
+      "claim": "C9-t3-3@2"
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.lower",
+      "module": "NonLocalLib.Application.C9EmbeddingLimit",
+      "kind": "theorem",
+      "start": 37,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {a b : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ}\n  {F : ℕ → NonLocalLib.Application.C9.Space n → ℝ} {B : ℕ → ℝ},\n  0 < a →\n    (∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n        Filter.Tendsto (fun i => F i x) Filter.atTop (nhds (f x))) →\n      MeasureTheory.AEStronglyMeasurable f MeasureTheory.volume →\n        (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP a (F i)) →\n          (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.size a (F i) ≤ B i) →\n            Filter.Tendsto B Filter.atTop (nhds b) →\n              NonLocalLib.Application.C9.Rotation.InP a f ∧\n                NonLocalLib.Application.C9.Rotation.size a f ≤ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.near",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "{n : ℕ} → ℝ → ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.near_mass",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 65,
+      "end": 73,
+      "signature": "∀ {n : ℕ} {s b : ℝ} [NeZero n],\n  0 < s →\n    0 < b →\n      MeasureTheory.Integrable (NonLocalLib.Application.C9.Embedding.near s b)\n          MeasureTheory.volume ∧\n        ∫ (x : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C9.Embedding.near s b x =\n          NonLocalLib.Application.C9.Embedding.headMass n s * b ^ s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Embedding.shells",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.near_meas",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 57,
+      "end": 59,
+      "signature": "∀ {n : ℕ} (s b : ℝ), Measurable (NonLocalLib.Application.C9.Embedding.near s b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.near_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 49,
+      "end": 49,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Embedding.near s b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.near_scale",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 77,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {s t r : ℝ},\n  0 < t →\n    NonLocalLib.Application.C9.Embedding.cutoff n r t ^ s =\n      t ^ (NonLocalLib.Application.C9.Embedding.theta n s r - 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.theta"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.normalized",
+      "module": "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "kind": "theorem",
+      "start": 53,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) u →\n        HasCompactSupport u →\n          NonLocalLib.Application.C9.Embedding.Represents s\n            (NonLocalLib.Application.C9.gammaRiesz n s •\n              NonLocalLib.Application.C9.Embedding.source s u)\n            u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Embedding.real_reconstruction",
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.gammaRiesz",
+        "NonLocalLib.Application.C9.kernelI"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.output",
+      "module": "NonLocalLib.Application.C9EmbeddingHigh",
+      "kind": "definition",
+      "start": 67,
+      "end": 68,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      ℝ →\n        (NonLocalLib.Application.C9.Space n → ℝ) → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.output_nn",
+      "module": "NonLocalLib.Application.C9EmbeddingHigh",
+      "kind": "theorem",
+      "start": 70,
+      "end": 72,
+      "signature": "∀ {n : ℕ} {s : ℝ},\n  0 < s →\n    ∀ (r a : ℝ) (u : NonLocalLib.Application.C9.Space n → ℝ)\n      (x : NonLocalLib.Application.C9.Space n),\n      0 ≤ NonLocalLib.Application.C9.Embedding.output s r a u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.output",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.output_pow",
+      "module": "NonLocalLib.Application.C9EmbeddingEstimate",
+      "kind": "theorem",
+      "start": 59,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  0 < s →\n    s * r < ↑n →\n      ∀ (a : ℝ) (u : NonLocalLib.Application.C9.Space n → ℝ)\n        (x : NonLocalLib.Application.C9.Space n),\n        ‖NonLocalLib.Application.C9.Embedding.output s r a u x‖ ^ r =\n          ‖u x‖ ^ NonLocalLib.Application.C9.Embedding.starP n s r /\n            NonLocalLib.Application.C9.Embedding.threshold n s a ^\n              NonLocalLib.Application.C9.Embedding.starP n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.output",
+        "NonLocalLib.Application.C9.Embedding.output_power",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_eq",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.theta_pos",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.output_power",
+      "module": "NonLocalLib.Application.C9EmbeddingHigh",
+      "kind": "theorem",
+      "start": 74,
+      "end": 79,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  0 < s →\n    s * r < ↑n →\n      ∀ (a : ℝ) (u : NonLocalLib.Application.C9.Space n → ℝ)\n        (x : NonLocalLib.Application.C9.Space n),\n        ‖NonLocalLib.Application.C9.Embedding.output s r a u x‖ ^\n            NonLocalLib.Application.C9.Embedding.theta n s r =\n          ‖u x‖ / NonLocalLib.Application.C9.Embedding.threshold n s a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.output",
+        "NonLocalLib.Application.C9.Embedding.output_nn",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.theta_pos",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.pass_weight",
+      "module": "NonLocalLib.Application.C9EmbeddingLimit",
+      "kind": "theorem",
+      "start": 68,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {s a C r : ℝ} {v : NonLocalLib.Application.C9.Space n → ℝ}\n  [inst : Fact (1 ≤ ENNReal.ofReal r)],\n  0 < a →\n    Measurable v →\n      (∀ (z : NonLocalLib.Application.C9.Scale.Graph n r),\n          NonLocalLib.Application.C9.Scale.Test s z →\n            (NonLocalLib.Application.C9.Rotation.InP a fun x =>\n                v x * ↑↑(WithLp.fst z) x) ∧\n              (NonLocalLib.Application.C9.Rotation.size a fun x =>\n                  v x * ↑↑(WithLp.fst z) x) ≤\n                C * ‖WithLp.snd z‖) →\n        ∀ {z : NonLocalLib.Application.C9.Scale.Graph n r},\n          NonLocalLib.Application.C9.Scale.XS s z →\n            (NonLocalLib.Application.C9.Rotation.InP a fun x =>\n                v x * ↑↑(WithLp.fst z) x) ∧\n              (NonLocalLib.Application.C9.Rotation.size a fun x =>\n                  v x * ↑↑(WithLp.fst z) x) ≤\n                C * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.graph_sequence",
+        "NonLocalLib.Application.C9.Embedding.lower",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.raw",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.reaches",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "theorem",
+      "start": 68,
+      "end": 77,
+      "signature": "∀ {n : ℕ} {s a t r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    r.HolderConjugate a →\n      s * r < ↑n →\n        Measurable f →\n          NonLocalLib.Application.C9.Rotation.InP r f →\n            NonLocalLib.Application.C9.Rotation.size r f ≤ 1 →\n              NonLocalLib.Application.C9.Embedding.Controls s f u →\n                0 < t →\n                  ∀ (x : NonLocalLib.Application.C9.Space n),\n                    NonLocalLib.Application.C9.Embedding.threshold n s a *\n                          t ^ NonLocalLib.Application.C9.Embedding.theta n s r ≤\n                        ‖u x‖ →\n                      t ^ NonLocalLib.Application.C9.Embedding.theta n s r ≤\n                        NonLocalLib.Application.C9.Embedding.high s\n                          (NonLocalLib.Application.C9.Embedding.cutoff n r t) f t x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.control_far",
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.high",
+        "NonLocalLib.Application.C9.Embedding.near_scale",
+        "NonLocalLib.Application.C9.Embedding.split_value",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.real_reconstruction",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "theorem",
+      "start": 72,
+      "end": 80,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) f →\n        HasCompactSupport f →\n          ∀ (x : NonLocalLib.Application.C9.Space n),\n            MeasureTheory.Integrable\n                (fun z =>\n                  NonLocalLib.Application.C9.kernelI s z *\n                    NonLocalLib.Application.C9.Embedding.source s f (x - z))\n                MeasureTheory.volume ∧\n              ∫ (z : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C9.kernelI s z *\n                    NonLocalLib.Application.C9.Embedding.source s f (x - z) =\n                f x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.contractedRiesz",
+        "NonLocalLib.Application.C9.kernelI",
+        "NonLocalLib.Application.C9.reconstruction",
+        "NonLocalLib.Application.C9.transformed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.reciprocal",
+      "module": "NonLocalLib.Application.C9EmbeddingLocal",
+      "kind": "theorem",
+      "start": 71,
+      "end": 76,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  1 < r → 1 / NonLocalLib.Application.C9.Embedding.starP n s r = 1 / r - s / ↑n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.starP"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.represent_tests",
+      "module": "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "kind": "theorem",
+      "start": 66,
+      "end": 79,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        ∃ B,\n          0 < B ∧\n            ∀ (u : NonLocalLib.Application.C9.Space n → ℝ)\n              (V : ↥(NonLocalLib.Application.C9.Scale.LpV n r)),\n              ContDiff ℝ (↑⊤) u →\n                HasCompactSupport u →\n                  ↑↑V =ᵐ[MeasureTheory.volume] NonLocalLib.Application.C10.grad s u →\n                    ∃ g,\n                      Continuous g ∧\n                        NonLocalLib.Application.C9.Rotation.InP r g ∧\n                          NonLocalLib.Application.C9.Rotation.size r g ≤ B * ‖V‖ ∧\n                            NonLocalLib.Application.C9.Embedding.Represents s g u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.normalized",
+        "NonLocalLib.Application.C9.Embedding.scale_norm",
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Embedding.source_bound",
+        "NonLocalLib.Application.C9.Embedding.source_cont",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.gammaRiesz"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.restrict_size",
+      "module": "NonLocalLib.Application.C9EmbeddingLocal",
+      "kind": "theorem",
+      "start": 43,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {a b : ℝ} {u : NonLocalLib.Application.C9.Space n → ℝ},\n  1 ≤ a →\n    a ≤ b →\n      ∀ {Ω : Set (NonLocalLib.Application.C9.Space n)},\n        MeasureTheory.volume Ω ≠ ⊤ →\n          NonLocalLib.Application.C9.Rotation.InP b u →\n            MeasureTheory.MemLp u (ENNReal.ofReal a) (MeasureTheory.volume.restrict Ω) ∧\n              (MeasureTheory.eLpNorm u (ENNReal.ofReal a)\n                    (MeasureTheory.volume.restrict Ω)).toReal ≤\n                NonLocalLib.Application.C9.Rotation.size b u *\n                  (1 + (MeasureTheory.volume Ω).toReal)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.unit_power",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.scale_norm",
+      "module": "NonLocalLib.Application.C9EmbeddingScaling",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ {n : ℕ} (r b : ℝ) (f : NonLocalLib.Application.C9.Space n → ℝ),\n  NonLocalLib.Application.C9.Rotation.size r (b • f) =\n    |b| * NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.sectionAt",
+      "module": "NonLocalLib.Application.C9EmbeddingLevels",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      (NonLocalLib.Application.C9.Space n → ℝ) →\n        ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.layer",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.section_large",
+      "module": "NonLocalLib.Application.C9EmbeddingHigh",
+      "kind": "theorem",
+      "start": 38,
+      "end": 41,
+      "signature": "∀ {n : ℕ} {r : ℝ},\n  1 < r →\n    ∀ (t : ℝ) (f : NonLocalLib.Application.C9.Space n → ℝ),\n      NonLocalLib.Application.C9.Embedding.sectionAt r 1 f t = fun x =>\n        t ^ (r - 1 - 1) * NonLocalLib.Application.C9.Embedding.large f t x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.shell",
+      "module": "NonLocalLib.Application.C9EmbeddingRadial",
+      "kind": "definition",
+      "start": 62,
+      "end": 63,
+      "signature": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.shells",
+      "module": "NonLocalLib.Application.C9EmbeddingRadial",
+      "kind": "theorem",
+      "start": 65,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {a : ℝ} [NeZero n] {R : ℝ},\n  0 < R →\n    a ≠ 0 →\n      MeasureTheory.Integrable\n          (fun x => NonLocalLib.Application.C9.Embedding.shell n a R ‖x‖)\n          MeasureTheory.volume ∧\n        ∫ (x : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C9.Embedding.shell n a R ‖x‖ =\n          NonLocalLib.Application.C10.Inversion.area n * (R ^ a / |a|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.cuts",
+        "NonLocalLib.Application.C9.Embedding.cuts_integral",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.single_height",
+      "module": "NonLocalLib.Application.C9EmbeddingEstimate",
+      "kind": "theorem",
+      "start": 39,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s a t r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    r.HolderConjugate a →\n      s * r < ↑n →\n        Measurable f →\n          NonLocalLib.Application.C9.Rotation.InP r f →\n            NonLocalLib.Application.C9.Rotation.size r f ≤ 1 →\n              NonLocalLib.Application.C9.Embedding.Controls s f u →\n                0 < t →\n                  MeasureTheory.Integrable\n                      (NonLocalLib.Application.C9.Embedding.sectionAt r 1 f t)\n                      MeasureTheory.volume →\n                    MeasureTheory.Integrable\n                        (NonLocalLib.Application.C9.Embedding.sectionAt r 0\n                          (NonLocalLib.Application.C9.Embedding.output s r a u) t)\n                        MeasureTheory.volume →\n                      NonLocalLib.Application.C9.Embedding.total r 0\n                          (NonLocalLib.Application.C9.Embedding.output s r a u) t ≤\n                        NonLocalLib.Application.C9.Embedding.headMass n s *\n                          NonLocalLib.Application.C9.Embedding.total r 1 f t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.cutoff",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.high",
+        "NonLocalLib.Application.C9.Embedding.high_integral",
+        "NonLocalLib.Application.C9.Embedding.high_nn",
+        "NonLocalLib.Application.C9.Embedding.output",
+        "NonLocalLib.Application.C9.Embedding.output_power",
+        "NonLocalLib.Application.C9.Embedding.reaches",
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.theta_pos",
+        "NonLocalLib.Application.C9.Embedding.threshold",
+        "NonLocalLib.Application.C9.Embedding.threshold_pos",
+        "NonLocalLib.Application.C9.Embedding.total",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_gt",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.size_shift",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "theorem",
+      "start": 47,
+      "end": 54,
+      "signature": "∀ {n : ℕ} {r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C9.Rotation.InP r f →\n    ∀ (x : NonLocalLib.Application.C9.Space n),\n      (NonLocalLib.Application.C9.Rotation.InP r fun y => ‖f (x - y)‖) ∧\n        (NonLocalLib.Application.C9.Rotation.size r fun y => ‖f (x - y)‖) =\n          NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.sobolev_graph",
+      "module": "NonLocalLib.Application.C9EmbeddingSobolev",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∃ B,\n            0 < B ∧\n              ∀ (z : NonLocalLib.Application.C9.Scale.Graph n r),\n                NonLocalLib.Application.C9.Scale.XS s z →\n                  NonLocalLib.Application.C9.Rotation.InP\n                      (NonLocalLib.Application.C9.Embedding.starP n s r)\n                      ↑↑(WithLp.fst z) ∧\n                    NonLocalLib.Application.C9.Rotation.size\n                        (NonLocalLib.Application.C9.Embedding.starP n s r)\n                        ↑↑(WithLp.fst z) ≤\n                      B * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.pass_weight",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_gt",
+        "NonLocalLib.Application.C9.Embedding.test_sobolev",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.source",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "definition",
+      "start": 59,
+      "end": 59,
+      "signature": "{n : ℕ} →\n  ℝ → (NonLocalLib.Application.C9.Space n → ℝ) → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.contractedRiesz"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.source_bound",
+      "module": "NonLocalLib.Application.C9EmbeddingControl",
+      "kind": "theorem",
+      "start": 67,
+      "end": 82,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        ∃ B,\n          0 < B ∧\n            ∀ (f : NonLocalLib.Application.C9.Space n → ℝ)\n              (V : ↥(NonLocalLib.Application.C9.Scale.LpV n r)),\n              ContDiff ℝ (↑⊤) f →\n                HasCompactSupport f →\n                  ↑↑V =ᵐ[MeasureTheory.volume] NonLocalLib.Application.C10.grad s f →\n                    NonLocalLib.Application.C9.Rotation.InP r\n                        (NonLocalLib.Application.C9.Embedding.source s f) ∧\n                      NonLocalLib.Application.C9.Rotation.size r\n                          (NonLocalLib.Application.C9.Embedding.source s f) ≤\n                        B * ‖V‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Embedding.bound_component",
+        "NonLocalLib.Application.C9.Embedding.bound_sum",
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Embedding.source_eq",
+        "NonLocalLib.Application.C9.Rotation.Bounded",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.R",
+        "NonLocalLib.Application.C9.Rotation.riesz_bound",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.readV",
+        "NonLocalLib.Application.C9.Scale.read_grad",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.partialRiesz",
+        "NonLocalLib.Application.C9.partial_integrable"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.source_cont",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "theorem",
+      "start": 61,
+      "end": 63,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) f →\n        HasCompactSupport f → Continuous (NonLocalLib.Application.C9.Embedding.source s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.contractedRiesz",
+        "NonLocalLib.Application.C9.contraction_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.source_eq",
+      "module": "NonLocalLib.Application.C9EmbeddingSource",
+      "kind": "theorem",
+      "start": 65,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ContDiff ℝ (↑⊤) f →\n        HasCompactSupport f →\n          ∀ (U : Fin n → ↥(NonLocalLib.Application.C9.Dirichlet.Field n)),\n            (∀ (i : Fin n),\n                ↑↑(U i) =ᵐ[MeasureTheory.volume]\n                  NonLocalLib.Application.C9.partialRiesz s f i) →\n              NonLocalLib.Application.C9.Embedding.source s f =ᵐ[MeasureTheory.volume]\n                fun x => ∑ i, ↑↑((NonLocalLib.Application.C9.Rotation.R i) (U i)) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Embedding.component_inv",
+        "NonLocalLib.Application.C9.Embedding.source",
+        "NonLocalLib.Application.C9.Rotation.R",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.contractedRiesz",
+        "NonLocalLib.Application.C9.partialRiesz",
+        "NonLocalLib.Application.C9.transformed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.split_kernel",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "theorem",
+      "start": 52,
+      "end": 55,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (x : NonLocalLib.Application.C9.Space n),\n  NonLocalLib.Application.C9.Embedding.raw s x =\n    NonLocalLib.Application.C9.Embedding.near s b x +\n      NonLocalLib.Application.C9.Embedding.far s b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.split_value",
+      "module": "NonLocalLib.Application.C9EmbeddingSplit",
+      "kind": "theorem",
+      "start": 60,
+      "end": 90,
+      "signature": "∀ {n : ℕ} {s b t : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    0 < b →\n      0 < t →\n        Measurable f →\n          NonLocalLib.Application.C9.Embedding.Controls s f u →\n            ∀ (x : NonLocalLib.Application.C9.Space n),\n              ‖u x‖ ≤\n                (NonLocalLib.Application.C9.Embedding.headMass n s * b ^ s * t +\n                    ∫ (y : NonLocalLib.Application.C9.Space n),\n                      NonLocalLib.Application.C9.Embedding.far s b y * ‖f (x - y)‖) +\n                  NonLocalLib.Application.C9.Embedding.high s b f t x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_meas",
+        "NonLocalLib.Application.C9.Embedding.far_nn",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.high",
+        "NonLocalLib.Application.C9.Embedding.large",
+        "NonLocalLib.Application.C9.Embedding.large_le",
+        "NonLocalLib.Application.C9.Embedding.large_meas",
+        "NonLocalLib.Application.C9.Embedding.large_nn",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_mass",
+        "NonLocalLib.Application.C9.Embedding.near_meas",
+        "NonLocalLib.Application.C9.Embedding.near_nn",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Embedding.split_kernel",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.starP",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.star_eq",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 49,
+      "end": 51,
+      "signature": "∀ (n : ℕ) [NeZero n] (s r : ℝ),\n  NonLocalLib.Application.C9.Embedding.starP n s r =\n    r / NonLocalLib.Application.C9.Embedding.theta n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.theta"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.star_gt",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 53,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  1 < r → 0 < s → s * r < ↑n → r < NonLocalLib.Application.C9.Embedding.starP n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Embedding.star_eq",
+        "NonLocalLib.Application.C9.Embedding.theta",
+        "NonLocalLib.Application.C9.Embedding.theta_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.tailMass",
+      "module": "NonLocalLib.Application.C9EmbeddingPieces",
+      "kind": "definition",
+      "start": 47,
+      "end": 47,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C9.Embedding.expo"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.test_sobolev",
+      "module": "NonLocalLib.Application.C9EmbeddingRepresentation",
+      "kind": "theorem",
+      "start": 81,
+      "end": 93,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∃ B,\n            0 < B ∧\n              ∀ (z : NonLocalLib.Application.C9.Scale.Graph n r),\n                NonLocalLib.Application.C9.Scale.Test s z →\n                  NonLocalLib.Application.C9.Rotation.InP\n                      (NonLocalLib.Application.C9.Embedding.starP n s r)\n                      ↑↑(WithLp.fst z) ∧\n                    NonLocalLib.Application.C9.Rotation.size\n                        (NonLocalLib.Application.C9.Embedding.starP n s r)\n                        ↑↑(WithLp.fst z) ≤\n                      B * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.Represents.controls",
+        "NonLocalLib.Application.C9.Embedding.hls_bound",
+        "NonLocalLib.Application.C9.Embedding.represent_tests",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.theta",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.theta_pos",
+      "module": "NonLocalLib.Application.C9EmbeddingParameters",
+      "kind": "theorem",
+      "start": 45,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  s * r < ↑n → 0 < NonLocalLib.Application.C9.Embedding.theta n s r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.theta"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.threshold",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.tailMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.threshold_pos",
+      "module": "NonLocalLib.Application.C9EmbeddingThreshold",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ {s : ℝ} (n : ℕ),\n  0 < s → ∀ (a : ℝ), 0 < NonLocalLib.Application.C9.Embedding.threshold n s a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Embedding.threshold"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.total",
+      "module": "NonLocalLib.Application.C9EmbeddingLevels",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "{n : ℕ} → ℝ → ℝ → (NonLocalLib.Application.C9.Space n → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.sectionAt",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Embedding.unit_power",
+      "module": "NonLocalLib.Application.C9EmbeddingLocal",
+      "kind": "theorem",
+      "start": 37,
+      "end": 41,
+      "signature": "∀ {x z : ℝ}, 0 ≤ x → 0 ≤ z → z ≤ 1 → x ^ z ≤ 1 + x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.bound",
+      "module": "NonLocalLib.Application.C9MorreyTranslation",
+      "kind": "definition",
+      "start": 53,
+      "end": 55,
+      "signature": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Morrey.coeff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.bound_nn",
+      "module": "NonLocalLib.Application.C9MorreyTranslation",
+      "kind": "theorem",
+      "start": 57,
+      "end": 59,
+      "signature": "∀ (n : ℕ) (s r a : ℝ), 0 ≤ NonLocalLib.Application.C9.Morrey.bound n s r a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Morrey.bound",
+        "NonLocalLib.Application.C9.Morrey.coeff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.changeK",
+      "module": "NonLocalLib.Application.C9MorreyDifference",
+      "kind": "definition",
+      "start": 39,
+      "end": 39,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.coeff",
+      "module": "NonLocalLib.Application.C9MorreyDifference",
+      "kind": "definition",
+      "start": 41,
+      "end": 41,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.convergence",
+      "module": "NonLocalLib.Application.C9MorreyRepresentative",
+      "kind": "theorem",
+      "start": 40,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)]\n  {z : NonLocalLib.Application.C9.Scale.Graph n r},\n  NonLocalLib.Application.C9.Scale.XS s z →\n    ∃ F V,\n      (∀ (i : ℕ), ContDiff ℝ (↑⊤) (F i)) ∧\n        (∀ (i : ℕ), HasCompactSupport (F i)) ∧\n          (∀ (i : ℕ),\n              ↑↑(V i) =ᵐ[MeasureTheory.volume] NonLocalLib.Application.C10.grad s (F i)) ∧\n            Filter.Tendsto V Filter.atTop (nhds (WithLp.snd z)) ∧\n              ∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n                Filter.Tendsto (fun i => F i x) Filter.atTop (nhds (↑↑(WithLp.fst z) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Embedding.graph_sequence",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.difference",
+      "module": "NonLocalLib.Application.C9MorreyOscillation",
+      "kind": "theorem",
+      "start": 38,
+      "end": 52,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C9.Embedding.Represents s f u →\n    ∀ (x y : NonLocalLib.Application.C9.Space n),\n      u x - u y =\n        ∫ (z : NonLocalLib.Application.C9.Space n),\n          NonLocalLib.Application.C9.Morrey.changeK s (x - y) z * f (x - z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Morrey.changeK",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.envelope",
+      "module": "NonLocalLib.Application.C9MorreyDifference",
+      "kind": "definition",
+      "start": 43,
+      "end": 45,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Morrey.coeff",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.envelope_bound",
+      "module": "NonLocalLib.Application.C9MorreyDifference",
+      "kind": "theorem",
+      "start": 73,
+      "end": 86,
+      "signature": "∀ {n : ℕ} {s : ℝ},\n  s < ↑n →\n    ∀ (h x : NonLocalLib.Application.C9.Space n),\n      ‖NonLocalLib.Application.C9.Morrey.changeK s h x‖ ≤\n        NonLocalLib.Application.C9.Morrey.envelope s h x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_nn",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_nn",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Morrey.changeK",
+        "NonLocalLib.Application.C9.Morrey.coeff",
+        "NonLocalLib.Application.C9.Morrey.envelope",
+        "NonLocalLib.Application.C9.Morrey.far_control",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.envelope_norm",
+      "module": "NonLocalLib.Application.C9MorreyTranslation",
+      "kind": "theorem",
+      "start": 63,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {s a r : ℝ} [NeZero n],\n  r.HolderConjugate a →\n    s < 1 →\n      ↑n < s * r →\n        ∀ {h : NonLocalLib.Application.C9.Space n},\n          h ≠ 0 →\n            NonLocalLib.Application.C9.Rotation.InP a\n                (NonLocalLib.Application.C9.Morrey.envelope s h) ∧\n              NonLocalLib.Application.C9.Rotation.size a\n                  (NonLocalLib.Application.C9.Morrey.envelope s h) ≤\n                NonLocalLib.Application.C9.Morrey.bound n s r a * ‖h‖ ^ (s - ↑n / r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.scale_norm",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Morrey.bound",
+        "NonLocalLib.Application.C9.Morrey.coeff",
+        "NonLocalLib.Application.C9.Morrey.envelope",
+        "NonLocalLib.Application.C9.Morrey.far_size",
+        "NonLocalLib.Application.C9.Morrey.near_size",
+        "NonLocalLib.Application.C9.Morrey.norm_add",
+        "NonLocalLib.Application.C9.Morrey.shift_norm",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_gt",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.extend_estimate",
+      "module": "NonLocalLib.Application.C9MorreyExtend",
+      "kind": "theorem",
+      "start": 38,
+      "end": 72,
+      "signature": "∀ {n : ℕ} {a b C : ℝ} {u : NonLocalLib.Application.C9.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C9.Space n)},\n  (∀ᵐ (x : NonLocalLib.Application.C9.Space n), x ∈ S) →\n    0 < a →\n      (∀ x ∈ S, ∀ y ∈ S, ‖u x - u y‖ ≤ C * ‖x - y‖ ^ a * b) →\n        ∃ v,\n          Continuous v ∧\n            v =ᵐ[MeasureTheory.volume] u ∧\n              ∀ (x y : NonLocalLib.Application.C9.Space n),\n                ‖v x - v y‖ ≤ C * ‖x - y‖ ^ a * b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.far_control",
+      "module": "NonLocalLib.Application.C9MorreyDifference",
+      "kind": "theorem",
+      "start": 47,
+      "end": 71,
+      "signature": "∀ {n : ℕ} {s : ℝ},\n  s < ↑n →\n    ∀ {x h : NonLocalLib.Application.C9.Space n},\n      2 * ‖h‖ < ‖x‖ →\n        ‖NonLocalLib.Application.C9.Morrey.changeK s h x‖ ≤\n          NonLocalLib.Application.C9.Morrey.coeff n s * ‖h‖ *\n            NonLocalLib.Application.C9.Embedding.raw (s - 1) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Morrey.changeK",
+        "NonLocalLib.Application.C9.Morrey.coeff",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.far_size",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 73,
+      "end": 78,
+      "signature": "∀ {n : ℕ} {s a b r : ℝ} [NeZero n],\n  r.HolderConjugate a →\n    s < 1 →\n      0 < b →\n        NonLocalLib.Application.C9.Rotation.InP a\n            (NonLocalLib.Application.C9.Embedding.far (s - 1) b) ∧\n          NonLocalLib.Application.C9.Rotation.size a\n              (NonLocalLib.Application.C9.Embedding.far (s - 1) b) =\n            NonLocalLib.Application.C9.Embedding.tailMass n (s - 1) a *\n              b ^ (s - 1 - ↑n / r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_scale",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_mass",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Morrey.power_two",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.size"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.fractional_morrey",
+      "module": "NonLocalLib.Application.C9MorreyRepresentative",
+      "kind": "theorem",
+      "start": 71,
+      "end": 84,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        ↑n < s * r →\n          ∃ M,\n            0 < M ∧\n              ∀ (u : NonLocalLib.Application.C9.Space n → ℝ),\n                NonLocalLib.Application.C9.Dirichlet.BesselRange s u (ENNReal.ofReal r) →\n                  ∃ z v,\n                    NonLocalLib.Application.C9.Embedding.Realizes s u z ∧\n                      Continuous v ∧\n                        v =ᵐ[MeasureTheory.volume] u ∧\n                          ∀ (x y : NonLocalLib.Application.C9.Space n),\n                            |v x - v y| ≤ M * ‖x - y‖ ^ (s - ↑n / r) * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.BesselRange",
+        "NonLocalLib.Application.C9.Embedding.Realizes",
+        "NonLocalLib.Application.C9.Morrey.morrey_graph",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.bessel_graph",
+        "NonLocalLib.Application.C9.Space"
+      ],
+      "claim": "C9-t1-11@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.morrey_graph",
+      "module": "NonLocalLib.Application.C9MorreyRepresentative",
+      "kind": "theorem",
+      "start": 54,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        ↑n < s * r →\n          ∃ M,\n            0 < M ∧\n              ∀ (z : NonLocalLib.Application.C9.Scale.Graph n r),\n                NonLocalLib.Application.C9.Scale.XS s z →\n                  ∃ v,\n                    Continuous v ∧\n                      v =ᵐ[MeasureTheory.volume] ↑↑(WithLp.fst z) ∧\n                        ∀ (x y : NonLocalLib.Application.C9.Space n),\n                          ‖v x - v y‖ ≤ M * ‖x - y‖ ^ (s - ↑n / r) * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Morrey.convergence",
+        "NonLocalLib.Application.C9.Morrey.extend_estimate",
+        "NonLocalLib.Application.C9.Morrey.morrey_test",
+        "NonLocalLib.Application.C9.Morrey.power_pos",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.morrey_test",
+      "module": "NonLocalLib.Application.C9MorreyOscillation",
+      "kind": "theorem",
+      "start": 79,
+      "end": 94,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n] [Fact (1 ≤ ENNReal.ofReal r)],\n  0 < s →\n    s < 1 →\n      1 < r →\n        ↑n < s * r →\n          ∃ M,\n            0 < M ∧\n              ∀ (u : NonLocalLib.Application.C9.Space n → ℝ)\n                (V : ↥(NonLocalLib.Application.C9.Scale.LpV n r)),\n                ContDiff ℝ (↑⊤) u →\n                  HasCompactSupport u →\n                    ↑↑V =ᵐ[MeasureTheory.volume] NonLocalLib.Application.C10.grad s u →\n                      ∀ (x y : NonLocalLib.Application.C9.Space n),\n                        ‖u x - u y‖ ≤ M * ‖x - y‖ ^ (s - ↑n / r) * ‖V‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.represent_tests",
+        "NonLocalLib.Application.C9.Morrey.bound",
+        "NonLocalLib.Application.C9.Morrey.bound_nn",
+        "NonLocalLib.Application.C9.Morrey.oscillation",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.near_pow",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 38,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {s a b : ℝ},\n  0 < a →\n    0 < NonLocalLib.Application.C9.Embedding.expo n s a →\n      (fun x => ‖NonLocalLib.Application.C9.Embedding.near s b x‖ ^ a) = fun x =>\n        NonLocalLib.Application.C9.Embedding.shell n\n          (NonLocalLib.Application.C9.Embedding.expo n s a) b ‖x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_nn",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.near_size",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 60,
+      "end": 71,
+      "signature": "∀ {n : ℕ} {s a b r : ℝ} [NeZero n],\n  r.HolderConjugate a →\n    ↑n < s * r →\n      0 < b →\n        NonLocalLib.Application.C9.Rotation.InP a\n            (NonLocalLib.Application.C9.Embedding.near s b) ∧\n          NonLocalLib.Application.C9.Rotation.size a\n              (NonLocalLib.Application.C9.Embedding.near s b) =\n            NonLocalLib.Application.C9.Embedding.tailMass n s a * b ^ (s - ↑n / r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_scale",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_meas",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Embedding.shells",
+        "NonLocalLib.Application.C9.Embedding.tailMass",
+        "NonLocalLib.Application.C9.Morrey.near_pow",
+        "NonLocalLib.Application.C9.Morrey.power_one",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.norm_add",
+      "module": "NonLocalLib.Application.C9MorreyTranslation",
+      "kind": "theorem",
+      "start": 38,
+      "end": 43,
+      "signature": "∀ {n : ℕ} {a : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ},\n  1 ≤ a →\n    NonLocalLib.Application.C9.Rotation.InP a f →\n      NonLocalLib.Application.C9.Rotation.InP a u →\n        NonLocalLib.Application.C9.Rotation.size a (f + u) ≤\n          NonLocalLib.Application.C9.Rotation.size a f +\n            NonLocalLib.Application.C9.Rotation.size a u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.ep_one",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.oscillation",
+      "module": "NonLocalLib.Application.C9MorreyOscillation",
+      "kind": "theorem",
+      "start": 54,
+      "end": 77,
+      "signature": "∀ {n : ℕ} {s a r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  r.HolderConjugate a →\n    s < 1 →\n      ↑n < s * r →\n        NonLocalLib.Application.C9.Rotation.InP r f →\n          NonLocalLib.Application.C9.Embedding.Represents s f u →\n            ∀ (x y : NonLocalLib.Application.C9.Space n),\n              ‖u x - u y‖ ≤\n                NonLocalLib.Application.C9.Morrey.bound n s r a * ‖x - y‖ ^ (s - ↑n / r) *\n                  NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Morrey.bound",
+        "NonLocalLib.Application.C9.Morrey.bound_nn",
+        "NonLocalLib.Application.C9.Morrey.changeK",
+        "NonLocalLib.Application.C9.Morrey.difference",
+        "NonLocalLib.Application.C9.Morrey.envelope",
+        "NonLocalLib.Application.C9.Morrey.envelope_bound",
+        "NonLocalLib.Application.C9.Morrey.envelope_norm",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.pair_bound",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.power_one",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 49,
+      "end": 53,
+      "signature": "∀ {n : ℕ} {s a r : ℝ},\n  r.HolderConjugate a → ↑n < s * r → 0 < NonLocalLib.Application.C9.Embedding.expo n s a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_scale",
+        "NonLocalLib.Application.C9.Morrey.power_pos",
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.power_pos",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 46,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {s a r : ℝ}, r.HolderConjugate a → ↑n < s * r → 0 < s - ↑n / r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.power_two",
+      "module": "NonLocalLib.Application.C9MorreyPowers",
+      "kind": "theorem",
+      "start": 55,
+      "end": 56,
+      "signature": "∀ {n : ℕ} {s a r : ℝ},\n  r.HolderConjugate a → s < 1 → NonLocalLib.Application.C9.Embedding.expo n (s - 1) a < 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.expo",
+        "NonLocalLib.Application.C9.Embedding.expo_neg",
+        "NonLocalLib.Application.C9.Rotation.exp_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Morrey.shift_norm",
+      "module": "NonLocalLib.Application.C9MorreyTranslation",
+      "kind": "theorem",
+      "start": 45,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {a : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C9.Rotation.InP a f →\n    ∀ (h : NonLocalLib.Application.C9.Space n),\n      (NonLocalLib.Application.C9.Rotation.InP a fun x => f (x - h)) ∧\n        (NonLocalLib.Application.C9.Rotation.size a fun x => f (x - h)) =\n          NonLocalLib.Application.C9.Rotation.size a f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.C9.Rotation.Bounded",
       "module": "NonLocalLib.Application.C9RotationHolder",
       "kind": "definition",
@@ -56269,6 +58703,795 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.bal_int",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "theorem",
+      "start": 54,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s b : ℝ} [NeZero n],\n  0 < s →\n    s < b →\n      b < ↑n →\n        ∀ {x : NonLocalLib.Application.C9.Space n},\n          x ≠ 0 →\n            MeasureTheory.Integrable (NonLocalLib.Application.C9.Weighted.balanced s b x)\n                MeasureTheory.volume ∧\n              ∫ (y : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C9.Weighted.balanced s b x y ≤\n                NonLocalLib.Application.C9.Weighted.schur n s b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.row_mass",
+        "NonLocalLib.Application.C9.Weighted.schur"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.bal_meas",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "theorem",
+      "start": 43,
+      "end": 46,
+      "signature": "∀ {n : ℕ} (s b : ℝ),\n  Measurable (Function.uncurry (NonLocalLib.Application.C9.Weighted.balanced s b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.bal_nn",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "theorem",
+      "start": 40,
+      "end": 41,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (x y : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Weighted.balanced s b x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.row_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.bal_pow",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 46,
+      "end": 52,
+      "signature": "∀ {n : ℕ} (s b a : ℝ) (x y : NonLocalLib.Application.C9.Space n),\n  NonLocalLib.Application.C9.Weighted.balanced s b x y ^ a =\n    ‖x‖ ^ ((b - s) * a) * NonLocalLib.Application.C9.Embedding.raw s (x - y) ^ a *\n      ‖y‖ ^ (-b * a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.raw_nn",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.balanced",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "definition",
+      "start": 38,
+      "end": 38,
+      "signature": "{n : ℕ} →\n  ℝ → ℝ → NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.row"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.choice",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "theorem",
+      "start": 66,
+      "end": 76,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  1 < r →\n    s * r < ↑n →\n      s < ↑n / r ∧\n        ↑n / r < ↑n ∧\n          s < NonLocalLib.Application.C9.Weighted.offset s (↑n / r) r ∧\n            NonLocalLib.Application.C9.Weighted.offset s (↑n / r) r < ↑n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Weighted.offset"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.columns",
+      "module": "NonLocalLib.Application.C9WeightedColumns",
+      "kind": "theorem",
+      "start": 41,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s d r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < d →\n      d < ↑n →\n        0 < r →\n          Measurable f →\n            NonLocalLib.Application.C9.Rotation.InP r f →\n              (∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n                  MeasureTheory.Integrable\n                    (NonLocalLib.Application.C9.Weighted.cost s d r f x)\n                    MeasureTheory.volume) ∧\n                MeasureTheory.Integrable\n                    (fun x =>\n                      ∫ (y : NonLocalLib.Application.C9.Space n),\n                        NonLocalLib.Application.C9.Weighted.cost s d r f x y)\n                    MeasureTheory.volume ∧\n                  ∫ (x : NonLocalLib.Application.C9.Space n) (y :\n                      NonLocalLib.Application.C9.Space n),\n                      NonLocalLib.Application.C9.Weighted.cost s d r f x y ≤\n                    NonLocalLib.Application.C9.Weighted.schur n s d *\n                      NonLocalLib.Application.C9.Rotation.moment r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.bal_int",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.cost",
+        "NonLocalLib.Application.C9.Weighted.cost_meas",
+        "NonLocalLib.Application.C9.Weighted.cost_nn",
+        "NonLocalLib.Application.C9.Weighted.outside",
+        "NonLocalLib.Application.C9.Weighted.schur"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.cost",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "definition",
+      "start": 72,
+      "end": 73,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      ℝ →\n        (NonLocalLib.Application.C9.Space n → ℝ) →\n          NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.cost_factor",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 83,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {a r : ℝ} [NeZero n],\n  r.HolderConjugate a →\n    ∀ (s b : ℝ) {x : NonLocalLib.Application.C9.Space n},\n      x ≠ 0 →\n        ∀ (f : NonLocalLib.Application.C9.Space n → ℝ),\n          ∀ᵐ (y : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C9.Weighted.balanced s b x y ^ a⁻¹ *\n                NonLocalLib.Application.C9.Weighted.cost s\n                    (NonLocalLib.Application.C9.Weighted.offset s b r) r f x y ^\n                  r⁻¹ =\n              NonLocalLib.Application.C9.Weighted.weight s x *\n                (NonLocalLib.Application.C9.Embedding.raw s (x - y) * ‖f y‖)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.bal_nn",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.cost",
+        "NonLocalLib.Application.C9.Weighted.factors",
+        "NonLocalLib.Application.C9.Weighted.offset",
+        "NonLocalLib.Application.C9.Weighted.outside",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.cost_meas",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 78,
+      "end": 81,
+      "signature": "∀ {n : ℕ} {f : NonLocalLib.Application.C9.Space n → ℝ} (s d r : ℝ),\n  Measurable f →\n    Measurable (Function.uncurry (NonLocalLib.Application.C9.Weighted.cost s d r f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.cost",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.cost_nn",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 75,
+      "end": 76,
+      "signature": "∀ {n : ℕ} (s d r : ℝ) (f : NonLocalLib.Application.C9.Space n → ℝ)\n  (x y : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Weighted.cost s d r f x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.bal_nn",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.estimate",
+      "module": "NonLocalLib.Application.C9WeightedStrong",
+      "kind": "theorem",
+      "start": 42,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s a b r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < b →\n      b < ↑n →\n        r.HolderConjugate a →\n          s < NonLocalLib.Application.C9.Weighted.offset s b r →\n            NonLocalLib.Application.C9.Weighted.offset s b r < ↑n →\n              Measurable f →\n                NonLocalLib.Application.C9.Rotation.InP r f →\n                  Measurable u →\n                    NonLocalLib.Application.C9.Embedding.Controls s f u →\n                      (NonLocalLib.Application.C9.Rotation.InP r fun x =>\n                          NonLocalLib.Application.C9.Weighted.weight s x * u x) ∧\n                        (NonLocalLib.Application.C9.Rotation.moment r fun x =>\n                            NonLocalLib.Application.C9.Weighted.weight s x * u x) ≤\n                          NonLocalLib.Application.C9.Weighted.schur n s b ^ (a⁻¹ * r) *\n                              NonLocalLib.Application.C9.Weighted.schur n s\n                                (NonLocalLib.Application.C9.Weighted.offset s b r) *\n                            NonLocalLib.Application.C9.Rotation.moment r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.columns",
+        "NonLocalLib.Application.C9.Weighted.cost",
+        "NonLocalLib.Application.C9.Weighted.offset",
+        "NonLocalLib.Application.C9.Weighted.outside",
+        "NonLocalLib.Application.C9.Weighted.schur",
+        "NonLocalLib.Application.C9.Weighted.schur_nn",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_meas",
+        "NonLocalLib.Application.C9.Weighted.weighted_point"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.exponents",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 38,
+      "end": 44,
+      "signature": "∀ {a r : ℝ},\n  r.HolderConjugate a →\n    ∀ (s b : ℝ),\n      (b - s) * a⁻¹ + -NonLocalLib.Application.C9.Weighted.offset s b r * r⁻¹ = -s ∧\n        -b * a⁻¹ + (NonLocalLib.Application.C9.Weighted.offset s b r - s) * r⁻¹ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Weighted.offset"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.factors",
+      "module": "NonLocalLib.Application.C9WeightedFactor",
+      "kind": "theorem",
+      "start": 54,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {a r : ℝ},\n  r.HolderConjugate a →\n    ∀ (s b : ℝ) {x y : NonLocalLib.Application.C9.Space n},\n      x ≠ 0 →\n        y ≠ 0 →\n          y ≠ x →\n            NonLocalLib.Application.C9.Weighted.balanced s b x y ^ a⁻¹ *\n                NonLocalLib.Application.C9.Weighted.balanced s\n                    (NonLocalLib.Application.C9.Weighted.offset s b r) y x ^\n                  r⁻¹ =\n              NonLocalLib.Application.C9.Weighted.weight s x *\n                NonLocalLib.Application.C9.Embedding.raw s (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.bal_pow",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.exponents",
+        "NonLocalLib.Application.C9.Weighted.offset",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.fractional_hardy",
+      "module": "NonLocalLib.Application.C9WeightedHardy",
+      "kind": "theorem",
+      "start": 79,
+      "end": 101,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∃ C,\n            0 < C ∧\n              ∀ (u : NonLocalLib.Application.C9.Space n → ℝ),\n                NonLocalLib.Application.C9.Dirichlet.BesselRange s u (ENNReal.ofReal r) →\n                  ∃ z,\n                    NonLocalLib.Application.C9.Embedding.Realizes s u z ∧\n                      MeasureTheory.Integrable (fun x => |u x| ^ r * ‖x‖ ^ (-(s * r)))\n                          MeasureTheory.volume ∧\n                        ∫ (x : NonLocalLib.Application.C9.Space n),\n                            |u x| ^ r * ‖x‖ ^ (-(s * r)) ≤\n                          C *\n                            ∫ (x : NonLocalLib.Application.C9.Space n),\n                              ‖↑↑(WithLp.snd z) x‖ ^ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.BesselRange",
+        "NonLocalLib.Application.C9.Embedding.Realizes",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_size",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.bessel_graph",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.hardy_graph",
+        "NonLocalLib.Application.C9.Weighted.vector_energy",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weighted_eq"
+      ],
+      "claim": "C9-t1-9@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.hardy_graph",
+      "module": "NonLocalLib.Application.C9WeightedHardy",
+      "kind": "theorem",
+      "start": 58,
+      "end": 76,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal r)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < r →\n        s * r < ↑n →\n          ∃ B,\n            0 < B ∧\n              ∀ (z : NonLocalLib.Application.C9.Scale.Graph n r),\n                NonLocalLib.Application.C9.Scale.XS s z →\n                  (NonLocalLib.Application.C9.Rotation.InP r fun x =>\n                      NonLocalLib.Application.C9.Weighted.weight s x *\n                        ↑↑(WithLp.fst z) x) ∧\n                    (NonLocalLib.Application.C9.Rotation.size r fun x =>\n                        NonLocalLib.Application.C9.Weighted.weight s x *\n                          ↑↑(WithLp.fst z) x) ≤\n                      B * ‖WithLp.snd z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.Represents",
+        "NonLocalLib.Application.C9.Embedding.Represents.controls",
+        "NonLocalLib.Application.C9.Embedding.pass_weight",
+        "NonLocalLib.Application.C9.Embedding.represent_tests",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_meas",
+        "NonLocalLib.Application.C9.Weighted.weighted_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.major",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "definition",
+      "start": 49,
+      "end": 51,
+      "signature": "{n : ℕ} →\n  ℝ → ℝ → ℝ → NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.major_mass",
+      "module": "NonLocalLib.Application.C9WeightedMajor",
+      "kind": "theorem",
+      "start": 61,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {s b t : ℝ} [NeZero n],\n  0 < s →\n    s < b →\n      b < ↑n →\n        0 < t →\n          ∀ (x : NonLocalLib.Application.C9.Space n),\n            ‖x‖ = 2 * t →\n              MeasureTheory.Integrable (NonLocalLib.Application.C9.Weighted.major s b t x)\n                  MeasureTheory.volume ∧\n                ∫ (y : NonLocalLib.Application.C9.Space n),\n                    NonLocalLib.Application.C9.Weighted.major s b t x y =\n                  NonLocalLib.Application.C9.Weighted.schur n s b * ‖x‖ ^ (s - b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_mass",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.major",
+        "NonLocalLib.Application.C9.Weighted.schur",
+        "NonLocalLib.Application.C9.Weighted.tail_integral"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.majorizes",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "theorem",
+      "start": 53,
+      "end": 85,
+      "signature": "∀ {n : ℕ} {s b t : ℝ},\n  0 < s →\n    s < b →\n      b < ↑n →\n        0 < t →\n          ∀ (x y : NonLocalLib.Application.C9.Space n),\n            ‖x‖ = 2 * t →\n              NonLocalLib.Application.C9.Weighted.row s b x y ≤\n                NonLocalLib.Application.C9.Weighted.major s b t x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.far_nn",
+        "NonLocalLib.Application.C9.Embedding.near",
+        "NonLocalLib.Application.C9.Embedding.near_nn",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.major",
+        "NonLocalLib.Application.C9.Weighted.raw_nn",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.offset",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "definition",
+      "start": 64,
+      "end": 64,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.outside",
+      "module": "NonLocalLib.Application.C9WeightedBalance",
+      "kind": "theorem",
+      "start": 50,
+      "end": 52,
+      "signature": "∀ {n : ℕ} [NeZero n] (z : NonLocalLib.Application.C9.Space n),\n  ∀ᵐ (x : NonLocalLib.Application.C9.Space n), x ≠ z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.raw_nn",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "theorem",
+      "start": 42,
+      "end": 42,
+      "signature": "∀ {n : ℕ} (s : ℝ) (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Embedding.raw s x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.root_mem",
+      "module": "NonLocalLib.Application.C9WeightedHolder",
+      "kind": "theorem",
+      "start": 38,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {r : ℝ} {f : NonLocalLib.Application.C9.Space n → ℝ},\n  0 < r →\n    MeasureTheory.Integrable f MeasureTheory.volume →\n      (∀ (x : NonLocalLib.Application.C9.Space n), 0 ≤ f x) →\n        NonLocalLib.Application.C9.Rotation.InP r fun x => f x ^ r⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.roots",
+      "module": "NonLocalLib.Application.C9WeightedHolder",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {a r : ℝ} {f v : NonLocalLib.Application.C9.Space n → ℝ},\n  r.HolderConjugate a →\n    MeasureTheory.Integrable f MeasureTheory.volume →\n      MeasureTheory.Integrable v MeasureTheory.volume →\n        (∀ (x : NonLocalLib.Application.C9.Space n), 0 ≤ f x) →\n          (∀ (x : NonLocalLib.Application.C9.Space n), 0 ≤ v x) →\n            ∫ (x : NonLocalLib.Application.C9.Space n), f x ^ a⁻¹ * v x ^ r⁻¹ ≤\n              (∫ (x : NonLocalLib.Application.C9.Space n), f x) ^ a⁻¹ *\n                (∫ (x : NonLocalLib.Application.C9.Space n), v x) ^ r⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.root_mem"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.roots_power",
+      "module": "NonLocalLib.Application.C9WeightedHolder",
+      "kind": "theorem",
+      "start": 57,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {a C r : ℝ} {f v : NonLocalLib.Application.C9.Space n → ℝ},\n  r.HolderConjugate a →\n    MeasureTheory.Integrable f MeasureTheory.volume →\n      MeasureTheory.Integrable v MeasureTheory.volume →\n        (∀ (x : NonLocalLib.Application.C9.Space n), 0 ≤ f x) →\n          (∀ (x : NonLocalLib.Application.C9.Space n), 0 ≤ v x) →\n            ∫ (x : NonLocalLib.Application.C9.Space n), f x ≤ C →\n              (∫ (x : NonLocalLib.Application.C9.Space n), f x ^ a⁻¹ * v x ^ r⁻¹) ^ r ≤\n                C ^ (a⁻¹ * r) * ∫ (x : NonLocalLib.Application.C9.Space n), v x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.roots"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.row",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "definition",
+      "start": 44,
+      "end": 44,
+      "signature": "{n : ℕ} →\n  ℝ → ℝ → NonLocalLib.Application.C9.Space n → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.row_mass",
+      "module": "NonLocalLib.Application.C9WeightedMajor",
+      "kind": "theorem",
+      "start": 91,
+      "end": 102,
+      "signature": "∀ {n : ℕ} {s b : ℝ} [NeZero n],\n  0 < s →\n    s < b →\n      b < ↑n →\n        ∀ {x : NonLocalLib.Application.C9.Space n},\n          x ≠ 0 →\n            MeasureTheory.Integrable (NonLocalLib.Application.C9.Weighted.row s b x)\n                MeasureTheory.volume ∧\n              ∫ (y : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C9.Weighted.row s b x y ≤\n                NonLocalLib.Application.C9.Weighted.schur n s b * ‖x‖ ^ (s - b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.major",
+        "NonLocalLib.Application.C9.Weighted.major_mass",
+        "NonLocalLib.Application.C9.Weighted.majorizes",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.row_nn",
+        "NonLocalLib.Application.C9.Weighted.schur",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.row_nn",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "theorem",
+      "start": 46,
+      "end": 47,
+      "signature": "∀ {n : ℕ} (s b : ℝ) (x y : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Weighted.row s b x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.raw_nn",
+        "NonLocalLib.Application.C9.Weighted.row",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.schur",
+      "module": "NonLocalLib.Application.C9WeightedMajor",
+      "kind": "definition",
+      "start": 38,
+      "end": 40,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.headMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.schur_nn",
+      "module": "NonLocalLib.Application.C9WeightedMajor",
+      "kind": "theorem",
+      "start": 42,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {s b : ℝ},\n  0 < s → s < b → b < ↑n → 0 ≤ NonLocalLib.Application.C9.Weighted.schur n s b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.head_nn",
+        "NonLocalLib.Application.C9.Weighted.schur"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.tail_integral",
+      "module": "NonLocalLib.Application.C9WeightedMajor",
+      "kind": "theorem",
+      "start": 51,
+      "end": 59,
+      "signature": "∀ {n : ℕ} {s t : ℝ} [NeZero n],\n  s < 0 →\n    0 < t →\n      MeasureTheory.Integrable (NonLocalLib.Application.C9.Embedding.far s t)\n          MeasureTheory.volume ∧\n        ∫ (x : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C9.Embedding.far s t x =\n          NonLocalLib.Application.C9.Embedding.headMass n (-s) * t ^ s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Inversion.area",
+        "NonLocalLib.Application.C9.Embedding.far",
+        "NonLocalLib.Application.C9.Embedding.headMass",
+        "NonLocalLib.Application.C9.Embedding.shell",
+        "NonLocalLib.Application.C9.Embedding.shells",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.vector_energy",
+      "module": "NonLocalLib.Application.C9WeightedHardy",
+      "kind": "theorem",
+      "start": 47,
+      "end": 54,
+      "signature": "∀ {n : ℕ} {r : ℝ},\n  0 < r →\n    ∀ (V : ↥(NonLocalLib.Application.C9.Scale.LpV n r)),\n      ∫ (x : NonLocalLib.Application.C9.Space n), ‖↑↑V x‖ ^ r = ‖V‖ ^ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weight",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "definition",
+      "start": 38,
+      "end": 38,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weight_meas",
+      "module": "NonLocalLib.Application.C9WeightedStrong",
+      "kind": "theorem",
+      "start": 38,
+      "end": 38,
+      "signature": "∀ {n : ℕ} (s : ℝ), Measurable (NonLocalLib.Application.C9.Weighted.weight s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weight_nn",
+      "module": "NonLocalLib.Application.C9WeightedSplit",
+      "kind": "theorem",
+      "start": 40,
+      "end": 40,
+      "signature": "∀ {n : ℕ} (b : ℝ) (x : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C9.Weighted.weight b x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weighted_bound",
+      "module": "NonLocalLib.Application.C9WeightedStrong",
+      "kind": "theorem",
+      "start": 66,
+      "end": 82,
+      "signature": "∀ {n : ℕ} {s r : ℝ} [NeZero n],\n  0 < s →\n    1 < r →\n      s * r < ↑n →\n        ∃ C,\n          0 < C ∧\n            ∀ (f u : NonLocalLib.Application.C9.Space n → ℝ),\n              Measurable f →\n                NonLocalLib.Application.C9.Rotation.InP r f →\n                  Measurable u →\n                    NonLocalLib.Application.C9.Embedding.Controls s f u →\n                      (NonLocalLib.Application.C9.Rotation.InP r fun x =>\n                          NonLocalLib.Application.C9.Weighted.weight s x * u x) ∧\n                        (NonLocalLib.Application.C9.Rotation.size r fun x =>\n                            NonLocalLib.Application.C9.Weighted.weight s x * u x) ≤\n                          C * NonLocalLib.Application.C9.Rotation.size r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.choice",
+        "NonLocalLib.Application.C9.Weighted.estimate",
+        "NonLocalLib.Application.C9.Weighted.offset",
+        "NonLocalLib.Application.C9.Weighted.schur",
+        "NonLocalLib.Application.C9.Weighted.schur_nn",
+        "NonLocalLib.Application.C9.Weighted.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weighted_eq",
+      "module": "NonLocalLib.Application.C9WeightedHardy",
+      "kind": "theorem",
+      "start": 40,
+      "end": 44,
+      "signature": "∀ {n : ℕ} (s r : ℝ) (u : NonLocalLib.Application.C9.Space n → ℝ)\n  (x : NonLocalLib.Application.C9.Space n),\n  ‖NonLocalLib.Application.C9.Weighted.weight s x * u x‖ ^ r =\n    |u x| ^ r * ‖x‖ ^ (-(s * r))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C9.Weighted.weighted_point",
+      "module": "NonLocalLib.Application.C9WeightedColumns",
+      "kind": "theorem",
+      "start": 66,
+      "end": 79,
+      "signature": "∀ {n : ℕ} {s a b r : ℝ} {u f : NonLocalLib.Application.C9.Space n → ℝ} [NeZero n],\n  0 < s →\n    s < b →\n      b < ↑n →\n        r.HolderConjugate a →\n          NonLocalLib.Application.C9.Embedding.Controls s f u →\n            ∀ {x : NonLocalLib.Application.C9.Space n},\n              x ≠ 0 →\n                MeasureTheory.Integrable\n                    (NonLocalLib.Application.C9.Weighted.cost s\n                      (NonLocalLib.Application.C9.Weighted.offset s b r) r f x)\n                    MeasureTheory.volume →\n                  ‖NonLocalLib.Application.C9.Weighted.weight s x * u x‖ ^ r ≤\n                    NonLocalLib.Application.C9.Weighted.schur n s b ^ (a⁻¹ * r) *\n                      ∫ (y : NonLocalLib.Application.C9.Space n),\n                        NonLocalLib.Application.C9.Weighted.cost s\n                          (NonLocalLib.Application.C9.Weighted.offset s b r) r f x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.Controls",
+        "NonLocalLib.Application.C9.Embedding.raw",
+        "NonLocalLib.Application.C9.Rotation.exp_pos",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.Weighted.bal_int",
+        "NonLocalLib.Application.C9.Weighted.bal_nn",
+        "NonLocalLib.Application.C9.Weighted.balanced",
+        "NonLocalLib.Application.C9.Weighted.cost",
+        "NonLocalLib.Application.C9.Weighted.cost_factor",
+        "NonLocalLib.Application.C9.Weighted.cost_nn",
+        "NonLocalLib.Application.C9.Weighted.offset",
+        "NonLocalLib.Application.C9.Weighted.roots_power",
+        "NonLocalLib.Application.C9.Weighted.schur",
+        "NonLocalLib.Application.C9.Weighted.weight",
+        "NonLocalLib.Application.C9.Weighted.weight_nn"
+      ]
     },
     {
       "name": "NonLocalLib.Application.C9.action_gradient",
@@ -395394,14 +398617,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 11488,
-    "mappedTheorems": 1141,
+    "applicationTheorems": 11599,
+    "mappedTheorems": 1145,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "49314e4a1e8fb4367f098264b8facead81c9e25d24ff75fe4a5456f81bd796ab",
+    "NonLocalLib/Application.lean": "a334efb79074e7bad42bd96bcf013a44f63009b361b37da68702726b3bb4ea7c",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -395550,8 +398773,29 @@
     "NonLocalLib/Application/C9DirichletTransform.lean": "3fcc1416d0a8084f54e0630ef8f0bcc8374a8c50f062a8443bccade32885b4e1",
     "NonLocalLib/Application/C9DirichletVector.lean": "2dd4834624ba4eb82d8d9c580f686801a84007c41eefe49bae4840a3b80f2229",
     "NonLocalLib/Application/C9DirichletWeak.lean": "6f6a7902951e621259254317eac1e27840bdba5ccf052cd4af72d73a86b602e9",
+    "NonLocalLib/Application/C9EmbeddingControl.lean": "479fe220211dda68904354591ca47fddd583a88ea83cb2d13154082fa3eb8899",
+    "NonLocalLib/Application/C9EmbeddingEstimate.lean": "2dc5c520013f7c43f91b108113d1417fec144944a148a65a9ece0ac2a3bda290",
+    "NonLocalLib/Application/C9EmbeddingHigh.lean": "3a0a15a2e95f0215fa4496baa3c4cbba28c0ec39105cf8429f8b501f24a5d80a",
+    "NonLocalLib/Application/C9EmbeddingLevels.lean": "96d506f9c190cca7c0de8adee98b5dbe67beb34a22fed2ddffd7fcaa65f203af",
+    "NonLocalLib/Application/C9EmbeddingLimit.lean": "5610f9a6e699641a8e27d7f331d34aa3f084a1533f107fee061962bde8a7a93d",
+    "NonLocalLib/Application/C9EmbeddingLocal.lean": "1ba31c4d25287141806bbb296898c124852227e98a567ebc117e648b7b5ae5f4",
+    "NonLocalLib/Application/C9EmbeddingParameters.lean": "19d44839728fdf9a6748f8ab9bf1661bc04d48e014b674cfdd171596faa31cea",
+    "NonLocalLib/Application/C9EmbeddingPieces.lean": "2f383146d12d915f51f08661bb3af67b5371f0ca74f08182150beba2468ff8ef",
+    "NonLocalLib/Application/C9EmbeddingRadial.lean": "7811167df3be306d3f2b08f19dd34b26ee1a4d12e18694c7a8510fe477af2cd9",
+    "NonLocalLib/Application/C9EmbeddingRepresentation.lean": "8abfea43b7662ed42f315bf27b008dea0e1a0fc6ed890516ad460cbb4392ba1d",
+    "NonLocalLib/Application/C9EmbeddingScaling.lean": "2f6d94c4ba53d409b94250257538a3c096361769b6ec01dbfc4fe94fb503310f",
+    "NonLocalLib/Application/C9EmbeddingSobolev.lean": "44a0ab711efe838b8754a9a33b680a35da7d62829e7bf0f10c57428ebd4403b4",
+    "NonLocalLib/Application/C9EmbeddingSource.lean": "293d15bb7038725e899aa33f1a73028e6ce1721248d0c4db44eb2bd40a85a350",
+    "NonLocalLib/Application/C9EmbeddingSplit.lean": "560d364e6dd1bd73bfcb9a067283e12740f4e147a803ddee2ef7fb0bad8a17a9",
+    "NonLocalLib/Application/C9EmbeddingThreshold.lean": "cae156440e97421db3e3783ec40364233f3a523bd0781e05ae9c69ad4d7e06a5",
     "NonLocalLib/Application/C9FourierDerivative.lean": "d64058eda85ec141026c10a414832c496885bbdb11e0828618a640b24f31a05c",
     "NonLocalLib/Application/C9Laplacian.lean": "39aa60fdd6fefcfdcb59ca2c2deac4ae9d6e27f601f69da28e0bcba373088e1f",
+    "NonLocalLib/Application/C9MorreyDifference.lean": "7f276c6ee9cbeca4c656ba734492f2aba9c736808ab5a75d9e12ab82583a9b24",
+    "NonLocalLib/Application/C9MorreyExtend.lean": "30559fd83725ffcf5eaf4a5bc75355b118e73102f111f1c2bdd1c222f821d078",
+    "NonLocalLib/Application/C9MorreyOscillation.lean": "5474d80ba9a2e2b2ebb684656f5d689a78fb5a603e5b224f5a194217276fbf3c",
+    "NonLocalLib/Application/C9MorreyPowers.lean": "6d769f1992702d169b1c3e1028bc5260707712c77735eab9772f08859c5ca303",
+    "NonLocalLib/Application/C9MorreyRepresentative.lean": "3accb196297aead901ca0f10776a0e7ce5444c9680b48868208ef0aae951bdf9",
+    "NonLocalLib/Application/C9MorreyTranslation.lean": "c1fa048e86d1bf63198dc7bacd216de9a608ab0fb00bd6fcd1d0cb4cce83ca64",
     "NonLocalLib/Application/C9Potential.lean": "548b7c3d5a705c4abfdd1448b90b2ae3d6f54f62ed6348f5c05059d641c8b990",
     "NonLocalLib/Application/C9PotentialDerivative.lean": "7aa7830eb00a3abd5e9687381f6bc863b58571ac304513ac6b66f8b3c56f7fee",
     "NonLocalLib/Application/C9Reconstruction.lean": "fb6ea994411f683bccb696dc43b18899a5064cdfbab5d89e2f59000b3943fb6d",
@@ -395603,6 +398847,14 @@
     "NonLocalLib/Application/C9ScaleVector.lean": "d872fc98f615dbf37b610ae40376b8c5a5c9dc0a019e53322ddc0c363a21e147",
     "NonLocalLib/Application/C9SchwartzJumps.lean": "8fd743c179b39777a9caac66e80e58f69317e937632d587332e45b30b37429bc",
     "NonLocalLib/Application/C9SchwartzSymbol.lean": "8b0a7301f5c446364bfba971f8a2f4b7232dc3a7409cd3516f5ca0fbc5777724",
+    "NonLocalLib/Application/C9WeightedBalance.lean": "22049858b8ce7052ad09ce5a9d8411195c509737645d9d5a5179376662e36c3a",
+    "NonLocalLib/Application/C9WeightedColumns.lean": "1d6e4147c53bcc7a715023c597aeb920fb72fa44df1460aec6313e6cf25bd653",
+    "NonLocalLib/Application/C9WeightedFactor.lean": "e4211b424caa01fcabf9f1df010200245b9dff8beb543152d40e2b8f5994388a",
+    "NonLocalLib/Application/C9WeightedHardy.lean": "2c802c0087d3e8a7a1c86c4d6f61d91467db9f86052b38c864b92e732895d332",
+    "NonLocalLib/Application/C9WeightedHolder.lean": "104e57be8b3c835604670b704a4a66dd0fda9e874d4d35cc6d2707114ca02c63",
+    "NonLocalLib/Application/C9WeightedMajor.lean": "94f1dbc9cd99f7b6a9774080aeb70edd5ddd4577a89b358e8eb631223b0b4e36",
+    "NonLocalLib/Application/C9WeightedSplit.lean": "313312a268014a9d8594297a7d081d76d6ca0925cc5f9cd88c8e10107c467400",
+    "NonLocalLib/Application/C9WeightedStrong.lean": "b303a297a5f47e6c759660dcd79c18db949d7e74f3220a9ada0847f1b8df53de",
     "NonLocalLib/Application/E1.lean": "fd04e1158d2f6017a96ed56922c23513ef1e9415f36f40a7e22f98e6e33e44d6",
     "NonLocalLib/Application/E12Energy.lean": "2a7ab77499418a3a4672b4eb53c4231ce06fc05f083cc8ba5f3d63a4f446cb20",
     "NonLocalLib/Application/E1Admissible.lean": "e2ab30a4331c51db49af2d11a51d66e79e525afb3442657680067330aa6bdc68",
@@ -398092,7 +401344,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "6e14c9c76ea6ee0ede31c926a95bb383cd876c9aec07832efec7e8ed39dd97fd",
+    "editions.json": "16990d83e47a65bc9d70654200a55ada3123dba6c0f6045e9a55d04d2915c6f3",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -398101,7 +401353,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "7d1a5e1de4c6a051d518fb616b8580553df3c2f25ef65f99fdadb0172e7a1a55"
+    "targets.json": "e0b13fca8b35d1a72d7495a83d8591b5e1fb65fe1abf7e69ce2b5fd1af69042d"
   },
-  "digest": "b21611480082028ef2384abb95baad8e9e22f055ad9f23b380881d00f533439d"
+  "digest": "2b1e8dac9c8fffef10a32059136fa15f521fd7ede763c88f9d333d17d5ba8faf"
 }
