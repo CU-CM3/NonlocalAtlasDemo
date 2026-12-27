@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 46764,
+  "constants": 46954,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -384,6 +384,7 @@
     "Mathlib.Analysis.Normed.Module.Ball.RadialEquiv",
     "Mathlib.Analysis.Normed.Module.Basic",
     "Mathlib.Analysis.Normed.Module.Convex",
+    "Mathlib.Analysis.Normed.Module.DoubleDual",
     "Mathlib.Analysis.Normed.Module.FiniteDimension",
     "Mathlib.Analysis.Normed.Module.HahnBanach",
     "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
@@ -1234,6 +1235,33 @@
       "NonLocalLib.Application.C10Translation",
       "NonLocalLib.Application.C10WeakGraph",
       "NonLocalLib.Application.C13",
+      "NonLocalLib.Application.C13CompactAbove",
+      "NonLocalLib.Application.C13CompactCharts",
+      "NonLocalLib.Application.C13CompactCost",
+      "NonLocalLib.Application.C13CompactDominated",
+      "NonLocalLib.Application.C13CompactEuler",
+      "NonLocalLib.Application.C13CompactExterior",
+      "NonLocalLib.Application.C13CompactFinite",
+      "NonLocalLib.Application.C13CompactGlobal",
+      "NonLocalLib.Application.C13CompactHead",
+      "NonLocalLib.Application.C13CompactHeight",
+      "NonLocalLib.Application.C13CompactLevel",
+      "NonLocalLib.Application.C13CompactLinear",
+      "NonLocalLib.Application.C13CompactLocal",
+      "NonLocalLib.Application.C13CompactOrder",
+      "NonLocalLib.Application.C13CompactPair",
+      "NonLocalLib.Application.C13CompactPath",
+      "NonLocalLib.Application.C13CompactRange",
+      "NonLocalLib.Application.C13CompactRestriction",
+      "NonLocalLib.Application.C13CompactRows",
+      "NonLocalLib.Application.C13CompactSemigroup",
+      "NonLocalLib.Application.C13CompactSplit",
+      "NonLocalLib.Application.C13CompactStrong",
+      "NonLocalLib.Application.C13CompactSupremum",
+      "NonLocalLib.Application.C13CompactTail",
+      "NonLocalLib.Application.C13CompactTheorem",
+      "NonLocalLib.Application.C13CompactUniform",
+      "NonLocalLib.Application.C13CompactWeak",
       "NonLocalLib.Application.C13CriticalSource",
       "NonLocalLib.Application.C13PiolaGradient",
       "NonLocalLib.Application.C13PiolaHeat",
@@ -5102,6 +5130,211 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Fractional",
       "NonLocalLib.Kernel.LocalPairing"
+    ],
+    "NonLocalLib.Application.C13CompactAbove": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactSplit",
+      "NonLocalLib.Application.C13CompactStrong"
+    ],
+    "NonLocalLib.Application.C13CompactCharts": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactSemigroup"
+    ],
+    "NonLocalLib.Application.C13CompactCost": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactLevel"
+    ],
+    "NonLocalLib.Application.C13CompactDominated": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactPair"
+    ],
+    "NonLocalLib.Application.C13CompactEuler": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactPath"
+    ],
+    "NonLocalLib.Application.C13CompactExterior": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactRestriction"
+    ],
+    "NonLocalLib.Application.C13CompactFinite": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactCharts",
+      "NonLocalLib.Application.C13CompactOrder"
+    ],
+    "NonLocalLib.Application.C13CompactGlobal": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactExterior",
+      "NonLocalLib.Application.C13CompactFinite"
+    ],
+    "NonLocalLib.Application.C13CompactHead": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactDominated",
+      "NonLocalLib.Application.C13CompactLevel"
+    ],
+    "NonLocalLib.Application.C13CompactHeight": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactAbove"
+    ],
+    "NonLocalLib.Application.C13CompactLevel": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactTail"
+    ],
+    "NonLocalLib.Application.C13CompactLinear": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactCharts"
+    ],
+    "NonLocalLib.Application.C13CompactLocal": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactCost",
+      "NonLocalLib.Application.C13CompactHead"
+    ],
+    "NonLocalLib.Application.C13CompactOrder": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactSemigroup"
+    ],
+    "NonLocalLib.Application.C13CompactPair": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactTail"
+    ],
+    "NonLocalLib.Application.C13CompactPath": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactRows"
+    ],
+    "NonLocalLib.Application.C13CompactRange": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactAbove",
+      "NonLocalLib.Application.C13CompactGlobal"
+    ],
+    "NonLocalLib.Application.C13CompactRestriction": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactLinear",
+      "NonLocalLib.Application.C13CompactLocal"
+    ],
+    "NonLocalLib.Application.C13CompactRows": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactFinite",
+      "NonLocalLib.Application.C13CompactLinear"
+    ],
+    "NonLocalLib.Application.C13CompactSemigroup": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13VariationTests",
+      "NonLocalLib.Application.C9EmbeddingSobolev",
+      "NonLocalLib.Application.C9MorreyRepresentative",
+      "NonLocalLib.Application.C9ScaleIdentification"
+    ],
+    "NonLocalLib.Application.C13CompactSplit": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactLocal"
+    ],
+    "NonLocalLib.Application.C13CompactStrong": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactLocal"
+    ],
+    "NonLocalLib.Application.C13CompactSupremum": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactRange",
+      "NonLocalLib.Application.C13CompactUniform"
+    ],
+    "NonLocalLib.Application.C13CompactTail": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactSemigroup",
+      "NonLocalLib.Application.C13CompactWeak"
+    ],
+    "NonLocalLib.Application.C13CompactTheorem": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactSupremum"
+    ],
+    "NonLocalLib.Application.C13CompactUniform": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C13CompactHeight"
+    ],
+    "NonLocalLib.Application.C13CompactWeak": [
+      "Mathlib.Analysis.Normed.Module.DoubleDual",
+      "Mathlib.Analysis.Normed.Operator.BanachSteinhaus",
+      "Mathlib.MeasureTheory.Function.LpSpace.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "NonLocalLib.Application.C13CriticalSource": [
       "Mathlib.Tactic.FieldSimp",
@@ -47362,6 +47595,1553 @@
         "NonLocalLib.Kernel.Fractional.jump"
       ],
       "claim": "C10-t3-31@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Attains",
+      "module": "NonLocalLib.Application.C13CompactEuler",
+      "kind": "definition",
+      "start": 35,
+      "end": 38,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C13.Variation.Density n →\n    ℝ →\n      (p : ℝ) →\n        [Fact (1 ≤ ENNReal.ofReal p)] →\n          Set (NonLocalLib.Application.C13.Space n) →\n            (NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n) →\n              (NonLocalLib.Application.C13.Space n →\n                  NonLocalLib.Application.C13.Space n) →\n                (NonLocalLib.Application.C13.Space n →\n                    NonLocalLib.Application.C13.Variation.MatrixSpace n) →\n                  Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.InClass",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.Density",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.InClass",
+      "module": "NonLocalLib.Application.C13CompactPath",
+      "kind": "definition",
+      "start": 55,
+      "end": 57,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (p : ℝ) →\n      [Fact (1 ≤ ENNReal.ofReal p)] →\n        Set (NonLocalLib.Application.C13.Space n) →\n          (NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n) →\n            (NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n) →\n              (NonLocalLib.Application.C13.Space n →\n                  NonLocalLib.Application.C13.Variation.MatrixSpace n) →\n                Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.InClass.shift",
+      "module": "NonLocalLib.Application.C13CompactPath",
+      "kind": "theorem",
+      "start": 59,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {Ω : Set (NonLocalLib.Application.C13.Space n)}\n  [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {U V g : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n},\n  NonLocalLib.Application.C13.Compact.InClass s p Ω g U A →\n    IsOpen Ω →\n      0 < s →\n        s < 1 →\n          1 < p →\n            ContDiff ℝ (↑⊤) V →\n              HasCompactSupport V →\n                (∀ x ∈ Ωᶜ, V x = 0) →\n                  ∀ (t : ℝ),\n                    NonLocalLib.Application.C13.Compact.InClass s p Ω g (U + t • V)\n                      (A + t • NonLocalLib.Application.C13.Variation.testGradient s V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.InClass",
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Compact.Rows.line",
+        "NonLocalLib.Application.C13.Compact.rows_test",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C13.Variation.testGradient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Rows",
+      "module": "NonLocalLib.Application.C13CompactRows",
+      "kind": "definition",
+      "start": 38,
+      "end": 43,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (p : ℝ) →\n      [Fact (1 ≤ ENNReal.ofReal p)] →\n        (NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n) →\n          (NonLocalLib.Application.C13.Space n →\n              NonLocalLib.Application.C13.Variation.MatrixSpace n) →\n            Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Rows.gradient",
+      "module": "NonLocalLib.Application.C13CompactRows",
+      "kind": "theorem",
+      "start": 54,
+      "end": 60,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {U : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n},\n  NonLocalLib.Application.C13.Compact.Rows s p U A →\n    MeasureTheory.MemLp A (ENNReal.ofReal p) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Rows.integrability",
+      "module": "NonLocalLib.Application.C13CompactRows",
+      "kind": "theorem",
+      "start": 45,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {U : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n}\n  {α : ℝ},\n  NonLocalLib.Application.C13.Compact.Rows s p U A →\n    0 < s →\n      s < 1 →\n        1 < p →\n          p ≤ α →\n            (s * p < ↑n → α ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n              MeasureTheory.MemLp U (ENNReal.ofReal α) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Compact.graph_mem",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Rows.line",
+      "module": "NonLocalLib.Application.C13CompactPath",
+      "kind": "theorem",
+      "start": 35,
+      "end": 53,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {U V : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A B :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n},\n  NonLocalLib.Application.C13.Compact.Rows s p U A →\n    NonLocalLib.Application.C13.Compact.Rows s p V B →\n      0 < s →\n        s < 1 →\n          1 < p →\n            ∀ (t : ℝ),\n              NonLocalLib.Application.C13.Compact.Rows s p (U + t • V) (A + t • B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Compact.graph_line",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.Vanishes",
+      "module": "NonLocalLib.Application.C13CompactStrong",
+      "kind": "definition",
+      "start": 28,
+      "end": 31,
+      "signature": "{n : ℕ} → ENNReal → (ℕ → NonLocalLib.Application.C13.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.WeakLimit",
+      "module": "NonLocalLib.Application.C13CompactWeak",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "{E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (ℕ → E) → E → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.WeakLimit.bound",
+      "module": "NonLocalLib.Application.C13CompactWeak",
+      "kind": "theorem",
+      "start": 36,
+      "end": 46,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {z : ℕ → E}\n  {x : E},\n  NonLocalLib.Application.C13.Compact.WeakLimit z x → ∃ B, 0 < B ∧ ∀ (i : ℕ), ‖z i‖ ≤ B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.WeakLimit.diff",
+      "module": "NonLocalLib.Application.C13CompactWeak",
+      "kind": "theorem",
+      "start": 31,
+      "end": 34,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {z : ℕ → E}\n  {x : E},\n  NonLocalLib.Application.C13.Compact.WeakLimit z x →\n    NonLocalLib.Application.C13.Compact.WeakLimit (fun i => z i - x) 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.WeakLimit.map",
+      "module": "NonLocalLib.Application.C13CompactWeak",
+      "kind": "theorem",
+      "start": 28,
+      "end": 29,
+      "signature": "∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {z : ℕ → E} {x : E},\n  NonLocalLib.Application.C13.Compact.WeakLimit z x →\n    ∀ (T : E →L[ℝ] F),\n      NonLocalLib.Application.C13.Compact.WeakLimit (fun i => T (z i)) (T x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.above",
+      "module": "NonLocalLib.Application.C13CompactAbove",
+      "kind": "theorem",
+      "start": 29,
+      "end": 58,
+      "signature": "∀ {n : ℕ} {r p q B : ℝ} {F : ℕ → NonLocalLib.Application.C13.Space n → ℝ},\n  0 < p →\n    p < q →\n      q < r →\n        (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP p (F i)) →\n          Filter.Tendsto (fun i => NonLocalLib.Application.C9.Rotation.size p (F i))\n              Filter.atTop (nhds 0) →\n            (∀ (i : ℕ),\n                NonLocalLib.Application.C9.Rotation.InP r (F i) ∧\n                  NonLocalLib.Application.C9.Rotation.size r (F i) ≤ B) →\n              NonLocalLib.Application.C13.Compact.Vanishes (ENNReal.ofReal q) F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.of_size",
+        "NonLocalLib.Application.C13.Compact.split",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Rotation.moment_size",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Rotation.size_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.backward",
+      "module": "NonLocalLib.Application.C13CompactCharts",
+      "kind": "definition",
+      "start": 42,
+      "end": 50,
+      "signature": "{s p : ℝ} →\n  [inst : Fact (1 ≤ ENNReal.ofReal p)] →\n    (n : ℕ) →\n      [NeZero n] →\n        0 < s →\n          s < 1 →\n            1 < p →\n              NonLocalLib.Application.C9.Scale.Graph n p →L[ℝ]\n                ↥(NonLocalLib.Application.C9.Scale.LpR n p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Scale.Controlled.extendP",
+        "NonLocalLib.Application.C9.Scale.Coordinates",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.control_inverse",
+        "NonLocalLib.Application.C9.Scale.inverseD",
+        "NonLocalLib.Application.C9.Scale.readV",
+        "NonLocalLib.Application.C9.Scale.recover",
+        "NonLocalLib.Application.C9.Scale.recover_cont",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Scale.unpack",
+        "NonLocalLib.Application.C9.Scale.unpack_cont",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.below",
+      "module": "NonLocalLib.Application.C13CompactStrong",
+      "kind": "theorem",
+      "start": 41,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {p q : ℝ} {S : Set (NonLocalLib.Application.C13.Space n)}\n  {F : ℕ → NonLocalLib.Application.C13.Space n → ℝ},\n  MeasurableSet S →\n    MeasureTheory.volume S ≠ ⊤ →\n      0 < q →\n        q ≤ p →\n          (∀ (i : ℕ), S.indicator (F i) =ᵐ[MeasureTheory.volume] F i) →\n            (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP p (F i)) →\n              Filter.Tendsto (fun i => NonLocalLib.Application.C9.Rotation.size p (F i))\n                  Filter.atTop (nhds 0) →\n                NonLocalLib.Application.C13.Compact.Vanishes (ENNReal.ofReal q) F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.of_size",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.bounded_limit",
+      "module": "NonLocalLib.Application.C13CompactDominated",
+      "kind": "theorem",
+      "start": 35,
+      "end": 63,
+      "signature": "∀ {n : ℕ} {p : ℝ} {S : Set (NonLocalLib.Application.C13.Space n)} {B : ℝ}\n  {F : ℕ → NonLocalLib.Application.C13.Space n → ℝ},\n  MeasurableSet S →\n    MeasureTheory.volume S ≠ ⊤ →\n      0 < p →\n        (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP p (F i)) →\n          (∀ (x : NonLocalLib.Application.C13.Space n),\n              Filter.Tendsto (fun i => F i x) Filter.atTop (nhds 0)) →\n            (∀ (i : ℕ) (x : NonLocalLib.Application.C13.Space n), ‖F i x‖ ≤ B) →\n              Filter.Tendsto\n                (fun i => NonLocalLib.Application.C9.Rotation.size p (S.indicator (F i)))\n                Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.capped",
+      "module": "NonLocalLib.Application.C13CompactLevel",
+      "kind": "theorem",
+      "start": 59,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s a : ℝ},\n  0 < s →\n    1 < a →\n      ∀ (m : ℕ),\n        NonLocalLib.Application.C9.Rotation.InP a\n          ((NonLocalLib.Application.C13.Compact.zone s m).indicator\n            (NonLocalLib.Application.C9.Dirichlet.g s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Compact.zone_meas",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.from_bound",
+        "NonLocalLib.Application.C9.Dirichlet.g",
+        "NonLocalLib.Application.C9.Dirichlet.g_int",
+        "NonLocalLib.Application.C9.Dirichlet.g_pos",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.choose_order",
+      "module": "NonLocalLib.Application.C13CompactOrder",
+      "kind": "theorem",
+      "start": 31,
+      "end": 49,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [NeZero n],\n  1 < p →\n    p < q →\n      (s * p < ↑n → q ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n        ∃ t,\n          0 < t ∧\n            t ≤ s ∧ t * p < ↑n ∧ NonLocalLib.Application.C9.Embedding.starP n t p = q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Embedding.starP"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.compactness",
+      "module": "NonLocalLib.Application.C13CompactTheorem",
+      "kind": "theorem",
+      "start": 38,
+      "end": 52,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {u : NonLocalLib.Application.C13.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C13.Space n)} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  [NeZero n] {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          Bornology.IsBounded Ω →\n            NonLocalLib.Application.C9.Scale.XS s z →\n              (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n                NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n                  (∀ (i : ℕ), NonLocalLib.Application.C13.Compact.fixed Ω u (Z i)) →\n                    NonLocalLib.Application.C13.Compact.fixed Ω u z ∧\n                      (∀ (q : ℝ),\n                          1 ≤ q →\n                            (s * p < ↑n →\n                                q < NonLocalLib.Application.C9.Embedding.starP n s p) →\n                              NonLocalLib.Application.C13.Compact.Vanishes\n                                (ENNReal.ofReal q) fun i x =>\n                                ↑↑(WithLp.fst (Z i)) x - ↑↑(WithLp.fst z) x) ∧\n                        (↑n < s * p →\n                          NonLocalLib.Application.C13.Compact.Vanishes ⊤ fun i x =>\n                            ↑↑(WithLp.fst (Z i)) x - ↑↑(WithLp.fst z) x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.differences",
+        "NonLocalLib.Application.C13.Compact.endpoint",
+        "NonLocalLib.Application.C13.Compact.finite",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Compact.outside",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ],
+      "claim": "C13-t2-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.diff_ext",
+      "module": "NonLocalLib.Application.C13CompactExterior",
+      "kind": "theorem",
+      "start": 36,
+      "end": 42,
+      "signature": "∀ {n : ℕ} {p : ℝ} {Ω : Set (NonLocalLib.Application.C13.Space n)}\n  {z : NonLocalLib.Application.C9.Scale.Graph n p},\n  IsOpen Ω →\n    ∀ {g : NonLocalLib.Application.C13.Space n → ℝ}\n      {w : NonLocalLib.Application.C9.Scale.Graph n p},\n      NonLocalLib.Application.C13.Compact.fixed Ω g z →\n        ∀ᵐ (x : NonLocalLib.Application.C13.Space n),\n          x ∈ Ωᶜ → ↑↑(WithLp.fst (z - w)) x = g x - ↑↑(WithLp.fst w) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.differences",
+      "module": "NonLocalLib.Application.C13CompactRange",
+      "kind": "theorem",
+      "start": 53,
+      "end": 58,
+      "signature": "∀ {n : ℕ} {p : ℝ} {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p} {Q : ENNReal},\n  NonLocalLib.Application.C13.Compact.Vanishes Q\n      (NonLocalLib.Application.C13.Compact.errors Z z) →\n    NonLocalLib.Application.C13.Compact.Vanishes Q fun i x =>\n      ↑↑(WithLp.fst (Z i)) x - ↑↑(WithLp.fst z) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.errors",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.endpoint",
+      "module": "NonLocalLib.Application.C13CompactSupremum",
+      "kind": "theorem",
+      "start": 33,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {u : NonLocalLib.Application.C13.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C13.Space n)} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  [NeZero n] {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          Bornology.IsBounded Ω →\n            NonLocalLib.Application.C9.Scale.XS s z →\n              (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n                NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n                  (∀ (i : ℕ), NonLocalLib.Application.C13.Compact.fixed Ω u (Z i)) →\n                    NonLocalLib.Application.C13.Compact.fixed Ω u z →\n                      ↑n < s * p →\n                        NonLocalLib.Application.C13.Compact.Vanishes ⊤\n                          (NonLocalLib.Application.C13.Compact.errors Z z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.bound",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.diff",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.map",
+        "NonLocalLib.Application.C13.Compact.backward",
+        "NonLocalLib.Application.C13.Compact.errors",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Compact.forward",
+        "NonLocalLib.Application.C13.Compact.forward_eq",
+        "NonLocalLib.Application.C13.Compact.global_limit",
+        "NonLocalLib.Application.C13.Compact.graph_sub",
+        "NonLocalLib.Application.C13.Compact.left",
+        "NonLocalLib.Application.C13.Compact.uniform",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Morrey.morrey_graph",
+        "NonLocalLib.Application.C9.Morrey.power_pos",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.energy",
+      "module": "NonLocalLib.Application.C13CompactEuler",
+      "kind": "theorem",
+      "start": 40,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {s p c : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {U : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n}\n  {W : NonLocalLib.Application.C13.Variation.Density n} {α : ℝ}\n  {h₀ : NonLocalLib.Application.C13.Space n → ℝ},\n  0 < s →\n    s < 1 →\n      1 < p →\n        p ≤ α →\n          (s * p < ↑n → α ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n            NonLocalLib.Application.C13.Variation.Regular W p α c h₀ →\n              NonLocalLib.Application.C13.Compact.Rows s p U A →\n                MeasureTheory.Integrable (fun x => W.W x (U x, A x)) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Compact.Rows.gradient",
+        "NonLocalLib.Application.C13.Compact.Rows.integrability",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.Density",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C13.Variation.Regular",
+        "NonLocalLib.Application.C13.Variation.finite_energy",
+        "NonLocalLib.Application.C9.Embedding.starP"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.errors",
+      "module": "NonLocalLib.Application.C13CompactRange",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{n : ℕ} →\n  {p : ℝ} →\n    (ℕ → NonLocalLib.Application.C9.Scale.Graph n p) →\n      NonLocalLib.Application.C9.Scale.Graph n p →\n        ℕ → NonLocalLib.Application.C13.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.euler",
+      "module": "NonLocalLib.Application.C13CompactEuler",
+      "kind": "theorem",
+      "start": 48,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s p c : ℝ} {Ω : Set (NonLocalLib.Application.C13.Space n)}\n  [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {U g : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n}\n  {A :\n    NonLocalLib.Application.C13.Space n →\n      NonLocalLib.Application.C13.Variation.MatrixSpace n}\n  {W : NonLocalLib.Application.C13.Variation.Density n} {α : ℝ}\n  {h₀ : NonLocalLib.Application.C13.Space n → ℝ},\n  0 < s →\n    s < 1 →\n      1 < p →\n        p ≤ α →\n          (s * p < ↑n → α ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n            IsOpen Ω →\n              NonLocalLib.Application.C13.Variation.Regular W p α c h₀ →\n                NonLocalLib.Application.C13.Compact.Attains W s p Ω g U A →\n                  NonLocalLib.Application.C13.Compact.InClass s p Ω g U A ∧\n                    NonLocalLib.Application.C13.Variation.Equilibrium W s Ω U A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Attains",
+        "NonLocalLib.Application.C13.Compact.InClass",
+        "NonLocalLib.Application.C13.Compact.InClass.shift",
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Compact.Rows.gradient",
+        "NonLocalLib.Application.C13.Compact.Rows.integrability",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.Density",
+        "NonLocalLib.Application.C13.Variation.Equilibrium",
+        "NonLocalLib.Application.C13.Variation.MatrixSpace",
+        "NonLocalLib.Application.C13.Variation.Regular",
+        "NonLocalLib.Application.C13.Variation.first_variation",
+        "NonLocalLib.Application.C13.Variation.gradient_info",
+        "NonLocalLib.Application.C13.Variation.slopeValue",
+        "NonLocalLib.Application.C13.Variation.testGradient",
+        "NonLocalLib.Application.C9.Embedding.starP"
+      ],
+      "claim": "C13-t6-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.finite",
+      "module": "NonLocalLib.Application.C13CompactRange",
+      "kind": "theorem",
+      "start": 35,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} {u : NonLocalLib.Application.C13.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C13.Space n)} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  [NeZero n] {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          Bornology.IsBounded Ω →\n            NonLocalLib.Application.C9.Scale.XS s z →\n              (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n                NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n                  (∀ (i : ℕ), NonLocalLib.Application.C13.Compact.fixed Ω u (Z i)) →\n                    NonLocalLib.Application.C13.Compact.fixed Ω u z →\n                      1 ≤ q →\n                        (s * p < ↑n →\n                            q < NonLocalLib.Application.C9.Embedding.starP n s p) →\n                          NonLocalLib.Application.C13.Compact.Vanishes (ENNReal.ofReal q)\n                            (NonLocalLib.Application.C13.Compact.errors Z z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.above",
+        "NonLocalLib.Application.C13.Compact.below",
+        "NonLocalLib.Application.C13.Compact.errors",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Compact.global_limit",
+        "NonLocalLib.Application.C13.Compact.stronger",
+        "NonLocalLib.Application.C13.Compact.supported",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.fixed",
+      "module": "NonLocalLib.Application.C13CompactExterior",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{n : ℕ} →\n  {p : ℝ} →\n    Set (NonLocalLib.Application.C13.Space n) →\n      (NonLocalLib.Application.C13.Space n → ℝ) →\n        NonLocalLib.Application.C9.Scale.Graph n p → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.forward",
+      "module": "NonLocalLib.Application.C13CompactCharts",
+      "kind": "definition",
+      "start": 30,
+      "end": 32,
+      "signature": "{s p : ℝ} →\n  [inst : Fact (1 ≤ ENNReal.ofReal p)] →\n    (n : ℕ) →\n      [NeZero n] →\n        0 < s →\n          s < 1 →\n            1 < p →\n              ↥(NonLocalLib.Application.C9.Scale.LpR n p) →L[ℝ]\n                ↥(NonLocalLib.Application.C9.Scale.LpV n p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Scale.Controlled.extendP",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.componentD",
+        "NonLocalLib.Application.C9.Scale.control_D",
+        "NonLocalLib.Application.C9.Scale.insertV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.forward_eq",
+      "module": "NonLocalLib.Application.C13CompactCharts",
+      "kind": "theorem",
+      "start": 34,
+      "end": 40,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [inst_1 : NeZero n] (hs : 0 < s)\n  (hl : s < 1) (hp : 1 < p) (w : ↥(NonLocalLib.Application.C9.Scale.LpR n p)),\n  WithLp.snd (NonLocalLib.Application.C9.Scale.chart n hs hl hp w) =\n    (NonLocalLib.Application.C13.Compact.forward n hs hl hp) w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.forward",
+        "NonLocalLib.Application.C9.Scale.Controlled.extendP",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.componentD",
+        "NonLocalLib.Application.C9.Scale.control_D",
+        "NonLocalLib.Application.C9.Scale.insertV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.gain",
+      "module": "NonLocalLib.Application.C13CompactFinite",
+      "kind": "theorem",
+      "start": 31,
+      "end": 48,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n] (hs : 0 < s),\n  s < 1 →\n    1 < p →\n      p < q →\n        (s * p < ↑n → q ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n          ∃ M,\n            0 < M ∧\n              ∀ (w : ↥(NonLocalLib.Application.C9.Scale.LpR n p)),\n                NonLocalLib.Application.C9.Rotation.InP q\n                    ↑↑((NonLocalLib.Application.C9.Scale.smoothOp n p hs) w) ∧\n                  NonLocalLib.Application.C9.Rotation.size q\n                      ↑↑((NonLocalLib.Application.C9.Scale.smoothOp n p hs) w) ≤\n                    M * ‖w‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.choose_order",
+        "NonLocalLib.Application.C13.Compact.forward",
+        "NonLocalLib.Application.C13.Compact.forward_eq",
+        "NonLocalLib.Application.C13.Compact.smooth_lower",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Embedding.sobolev_graph",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.chart_XS",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.global_limit",
+      "module": "NonLocalLib.Application.C13CompactGlobal",
+      "kind": "theorem",
+      "start": 43,
+      "end": 48,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {u : NonLocalLib.Application.C13.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C13.Space n)} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  [NeZero n] {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          Bornology.IsBounded Ω →\n            NonLocalLib.Application.C9.Scale.XS s z →\n              (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n                NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n                  (∀ (i : ℕ), NonLocalLib.Application.C13.Compact.fixed Ω u (Z i)) →\n                    NonLocalLib.Application.C13.Compact.fixed Ω u z →\n                      Filter.Tendsto\n                        (fun i =>\n                          NonLocalLib.Application.C9.Rotation.size p\n                            ↑↑(WithLp.fst (Z i - z)))\n                        Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Compact.local_graph",
+        "NonLocalLib.Application.C13.Compact.supported",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.graph_line",
+      "module": "NonLocalLib.Application.C13CompactLinear",
+      "kind": "theorem",
+      "start": 30,
+      "end": 41,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        ∀ {z w : NonLocalLib.Application.C9.Scale.Graph n p},\n          NonLocalLib.Application.C9.Scale.XS s z →\n            NonLocalLib.Application.C9.Scale.XS s w →\n              ∀ (t : ℝ), NonLocalLib.Application.C9.Scale.XS s (z + t • w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.forward",
+        "NonLocalLib.Application.C13.Compact.forward_eq",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.closure_eq",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.graph_mem",
+      "module": "NonLocalLib.Application.C13CompactFinite",
+      "kind": "theorem",
+      "start": 50,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s p q : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        p ≤ q →\n          (s * p < ↑n → q ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n            ∀ {z : NonLocalLib.Application.C9.Scale.Graph n p},\n              NonLocalLib.Application.C9.Scale.XS s z →\n                NonLocalLib.Application.C9.Rotation.InP q ↑↑(WithLp.fst z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.gain",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.closure_eq",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.graph_sub",
+      "module": "NonLocalLib.Application.C13CompactLinear",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n],\n  0 < s →\n    s < 1 →\n      1 < p →\n        ∀ {z w : NonLocalLib.Application.C9.Scale.Graph n p},\n          NonLocalLib.Application.C9.Scale.XS s z →\n            NonLocalLib.Application.C9.Scale.XS s w →\n              NonLocalLib.Application.C9.Scale.XS s (z - w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.graph_line",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.head_limit",
+      "module": "NonLocalLib.Application.C13CompactHead",
+      "kind": "theorem",
+      "start": 35,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {S : Set (NonLocalLib.Application.C13.Space n)}\n  {w : ℕ → ↥(NonLocalLib.Application.C9.Scale.LpR n p)},\n  0 < s →\n    1 < p →\n      NonLocalLib.Application.C13.Compact.WeakLimit w 0 →\n        MeasurableSet S →\n          MeasureTheory.volume S ≠ ⊤ →\n            ∀ (m : ℕ),\n              Filter.Tendsto\n                (fun i =>\n                  NonLocalLib.Application.C9.Rotation.size p\n                    (S.indicator\n                      (NonLocalLib.Application.C13.Compact.part\n                        (NonLocalLib.Application.C9.Dirichlet.lawG n s)\n                        (NonLocalLib.Application.C13.Compact.zone s m) ↑↑(w i))))\n                Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.bound",
+        "NonLocalLib.Application.C13.Compact.bounded_limit",
+        "NonLocalLib.Application.C13.Compact.capped",
+        "NonLocalLib.Application.C13.Compact.pair_null",
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Compact.part_mem",
+        "NonLocalLib.Application.C13.Compact.part_pair",
+        "NonLocalLib.Application.C13.Compact.shifted_mem",
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Compact.zone_meas",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.g",
+        "NonLocalLib.Application.C9.Dirichlet.lawG",
+        "NonLocalLib.Application.C9.Dirichlet.probG",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.conj_ex",
+        "NonLocalLib.Application.C9.Rotation.exp_gt",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.pair_bound",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.height",
+      "module": "NonLocalLib.Application.C13CompactHeight",
+      "kind": "theorem",
+      "start": 33,
+      "end": 56,
+      "signature": "∀ {n : ℕ} {p a C R : ℝ} {v f : NonLocalLib.Application.C13.Space n → ℝ},\n  0 < p →\n    0 < R →\n      0 < a →\n        0 ≤ C →\n          NonLocalLib.Application.C9.Rotation.InP p f →\n            v =ᵐ[MeasureTheory.volume] f →\n              (∀ (x y : NonLocalLib.Application.C13.Space n),\n                  ‖v x - v y‖ ≤ C * ‖x - y‖ ^ a) →\n                ∀ (x : NonLocalLib.Application.C13.Space n),\n                  ‖v x‖ ≤\n                    C * R ^ a +\n                      (NonLocalLib.Application.C9.Rotation.moment p f /\n                          NonLocalLib.Application.C13.Compact.massBall n R) ^\n                        p⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.massBall",
+        "NonLocalLib.Application.C13.Compact.mass_pos",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.join",
+      "module": "NonLocalLib.Application.C13CompactSemigroup",
+      "kind": "theorem",
+      "start": 50,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s t p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] (hs : 0 < s) (ht : 0 < t),\n  1 < p →\n    ∀ (w : ↥(NonLocalLib.Application.C9.Scale.LpR n p)),\n      (NonLocalLib.Application.C9.Scale.smoothOp n p ⋯) w =\n        (NonLocalLib.Application.C9.Scale.smoothOp n p hs)\n          ((NonLocalLib.Application.C9.Scale.smoothOp n p ht) w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.join_L2",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.J",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.bessel_le",
+        "NonLocalLib.Application.C9.Scale.common",
+        "NonLocalLib.Application.C9.Scale.inclusion",
+        "NonLocalLib.Application.C9.Scale.inclusion_dense",
+        "NonLocalLib.Application.C9.Scale.packP",
+        "NonLocalLib.Application.C9.Scale.pack_ae",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Scale.smooth_pack",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.join_L2",
+      "module": "NonLocalLib.Application.C13CompactSemigroup",
+      "kind": "theorem",
+      "start": 34,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {s t : ℝ},\n  0 < s →\n    0 < t →\n      ∀ (w : ↥(NonLocalLib.Application.C9.Dirichlet.Field n)),\n        (NonLocalLib.Application.C9.Dirichlet.J n (s + t)) w =\n          (NonLocalLib.Application.C9.Dirichlet.J n s)\n            ((NonLocalLib.Application.C9.Dirichlet.J n t) w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.J",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.Symbol.apply",
+        "NonLocalLib.Application.C9.Dirichlet.act",
+        "NonLocalLib.Application.C9.Dirichlet.bessel",
+        "NonLocalLib.Application.C9.Dirichlet.bessel_symbol",
+        "NonLocalLib.Application.C9.Dirichlet.mask",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Dirichlet.trans_inj",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.freqSq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.left",
+      "module": "NonLocalLib.Application.C13CompactCharts",
+      "kind": "theorem",
+      "start": 52,
+      "end": 56,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [inst_1 : NeZero n] (hs : 0 < s)\n  (hl : s < 1) (hp : 1 < p) {z : NonLocalLib.Application.C9.Scale.Graph n p},\n  NonLocalLib.Application.C9.Scale.XS s z →\n    NonLocalLib.Application.C9.Scale.chart n hs hl hp\n        ((NonLocalLib.Application.C13.Compact.backward n hs hl hp) z) =\n      z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.backward",
+        "NonLocalLib.Application.C9.Scale.Coordinates",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.assemble",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.closure_eq",
+        "NonLocalLib.Application.C9.Scale.graphMap",
+        "NonLocalLib.Application.C9.Scale.recover",
+        "NonLocalLib.Application.C9.Scale.retract",
+        "NonLocalLib.Application.C9.Scale.unpack",
+        "NonLocalLib.Application.C9.Scale.unpack_assemble",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.local_graph",
+      "module": "NonLocalLib.Application.C13CompactRestriction",
+      "kind": "theorem",
+      "start": 33,
+      "end": 42,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {S : Set (NonLocalLib.Application.C13.Space n)}\n  {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        NonLocalLib.Application.C9.Scale.XS s z →\n          (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n            NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n              MeasurableSet S →\n                MeasureTheory.volume S ≠ ⊤ →\n                  Filter.Tendsto\n                    (fun i =>\n                      NonLocalLib.Application.C9.Rotation.size p\n                        (S.indicator ↑↑(WithLp.fst (Z i - z))))\n                    Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.diff",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.map",
+        "NonLocalLib.Application.C13.Compact.backward",
+        "NonLocalLib.Application.C13.Compact.graph_sub",
+        "NonLocalLib.Application.C13.Compact.left",
+        "NonLocalLib.Application.C13.Compact.local_limit",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.local_limit",
+      "module": "NonLocalLib.Application.C13CompactLocal",
+      "kind": "theorem",
+      "start": 47,
+      "end": 61,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {S : Set (NonLocalLib.Application.C13.Space n)}\n  {w : ℕ → ↥(NonLocalLib.Application.C9.Scale.LpR n p)} (hs : 0 < s),\n  1 < p →\n    NonLocalLib.Application.C13.Compact.WeakLimit w 0 →\n      MeasurableSet S →\n        MeasureTheory.volume S ≠ ⊤ →\n          Filter.Tendsto\n            (fun i =>\n              NonLocalLib.Application.C9.Rotation.size p\n                (S.indicator\n                  ↑↑((NonLocalLib.Application.C9.Scale.smoothOp n p hs) (w i))))\n            Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.head_limit",
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Compact.part_mem",
+        "NonLocalLib.Application.C13.Compact.restrict_sum",
+        "NonLocalLib.Application.C13.Compact.sum_part",
+        "NonLocalLib.Application.C13.Compact.tail_cost",
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Compact.zone_meas",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Dirichlet.lawG",
+        "NonLocalLib.Application.C9.Dirichlet.probG",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.massBall",
+      "module": "NonLocalLib.Application.C13CompactHeight",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.mass_pos",
+      "module": "NonLocalLib.Application.C13CompactHeight",
+      "kind": "theorem",
+      "start": 30,
+      "end": 31,
+      "signature": "∀ {R : ℝ} (n : ℕ), 0 < R → 0 < NonLocalLib.Application.C13.Compact.massBall n R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.massBall",
+        "NonLocalLib.Application.C13.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.of_size",
+      "module": "NonLocalLib.Application.C13CompactStrong",
+      "kind": "theorem",
+      "start": 33,
+      "end": 39,
+      "signature": "∀ {n : ℕ} {p : ℝ} {F : ℕ → NonLocalLib.Application.C13.Space n → ℝ},\n  (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP p (F i)) →\n    Filter.Tendsto (fun i => NonLocalLib.Application.C9.Rotation.size p (F i))\n        Filter.atTop (nhds 0) →\n      NonLocalLib.Application.C13.Compact.Vanishes (ENNReal.ofReal p) F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.outside",
+      "module": "NonLocalLib.Application.C13CompactExterior",
+      "kind": "theorem",
+      "start": 44,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {s p : ℝ} {u : NonLocalLib.Application.C13.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C13.Space n)} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  [NeZero n] {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        IsOpen Ω →\n          NonLocalLib.Application.C9.Scale.XS s z →\n            (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n              NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n                (∀ (i : ℕ), NonLocalLib.Application.C13.Compact.fixed Ω u (Z i)) →\n                  NonLocalLib.Application.C13.Compact.fixed Ω u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.diff_ext",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Compact.local_graph",
+        "NonLocalLib.Application.C13.Compact.zero_of_size",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.pair_null",
+      "module": "NonLocalLib.Application.C13CompactPair",
+      "kind": "theorem",
+      "start": 34,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {p a : ℝ} {f : NonLocalLib.Application.C13.Space n → ℝ}\n  [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {w : ℕ → ↥(NonLocalLib.Application.C9.Scale.LpR n p)},\n  NonLocalLib.Application.C13.Compact.WeakLimit w 0 →\n    p.HolderConjugate a →\n      NonLocalLib.Application.C9.Rotation.InP a f →\n        Filter.Tendsto\n          (fun i => ∫ (y : NonLocalLib.Application.C9.Space n), ↑↑(w i) y * f y)\n          Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.exp_gt",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.part",
+      "module": "NonLocalLib.Application.C13CompactTail",
+      "kind": "definition",
+      "start": 35,
+      "end": 36,
+      "signature": "{n : ℕ} →\n  MeasureTheory.Measure (NonLocalLib.Application.C13.Space n) →\n    Set (NonLocalLib.Application.C13.Space n) →\n      (NonLocalLib.Application.C13.Space n → ℝ) → NonLocalLib.Application.C13.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.part_mem",
+      "module": "NonLocalLib.Application.C13CompactTail",
+      "kind": "theorem",
+      "start": 39,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {p : ℝ} {f : NonLocalLib.Application.C13.Space n → ℝ}\n  {D : Set (NonLocalLib.Application.C13.Space n)}\n  {ν : MeasureTheory.Measure (NonLocalLib.Application.C13.Space n)}\n  [MeasureTheory.IsProbabilityMeasure ν],\n  MeasurableSet D →\n    1 < p →\n      NonLocalLib.Application.C9.Rotation.InP p f →\n        NonLocalLib.Application.C9.Rotation.InP p\n            (NonLocalLib.Application.C13.Compact.part ν D f) ∧\n          NonLocalLib.Application.C9.Rotation.moment p\n              (NonLocalLib.Application.C13.Compact.part ν D f) ≤\n            ν.real D * NonLocalLib.Application.C9.Rotation.moment p f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.momentBound",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Average.moved",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Scale.ep_one"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.part_pair",
+      "module": "NonLocalLib.Application.C13CompactPair",
+      "kind": "theorem",
+      "start": 52,
+      "end": 60,
+      "signature": "∀ {n : ℕ} {s : ℝ} {D : Set (NonLocalLib.Application.C13.Space n)},\n  0 < s →\n    MeasurableSet D →\n      ∀ (f : NonLocalLib.Application.C13.Space n → ℝ)\n        (x : NonLocalLib.Application.C13.Space n),\n        NonLocalLib.Application.C13.Compact.part\n            (NonLocalLib.Application.C9.Dirichlet.lawG n s) D f x =\n          ∫ (y : NonLocalLib.Application.C13.Space n),\n            f y * D.indicator (NonLocalLib.Application.C9.Dirichlet.g s) (x - y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.g",
+        "NonLocalLib.Application.C9.Dirichlet.g_meas",
+        "NonLocalLib.Application.C9.Dirichlet.g_pos",
+        "NonLocalLib.Application.C9.Dirichlet.lawG",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.restrict_bound",
+      "module": "NonLocalLib.Application.C13CompactCost",
+      "kind": "theorem",
+      "start": 35,
+      "end": 37,
+      "signature": "∀ {n : ℕ} {p : ℝ} {f : NonLocalLib.Application.C13.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C13.Space n)},\n  NonLocalLib.Application.C9.Rotation.InP p f →\n    MeasurableSet S →\n      NonLocalLib.Application.C9.Rotation.size p (S.indicator f) ≤\n        NonLocalLib.Application.C9.Rotation.size p f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.restrict_sum",
+      "module": "NonLocalLib.Application.C13CompactLocal",
+      "kind": "theorem",
+      "start": 36,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {p : ℝ} {u v f : NonLocalLib.Application.C13.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C13.Space n)},\n  MeasurableSet S →\n    1 ≤ p →\n      NonLocalLib.Application.C9.Rotation.InP p u →\n        NonLocalLib.Application.C9.Rotation.InP p v →\n          f =ᵐ[MeasureTheory.volume] u + v →\n            NonLocalLib.Application.C9.Rotation.size p (S.indicator f) ≤\n              NonLocalLib.Application.C9.Rotation.size p (S.indicator u) +\n                NonLocalLib.Application.C9.Rotation.size p v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.restrict_bound",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Morrey.norm_add",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_congr",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.rows_test",
+      "module": "NonLocalLib.Application.C13CompactRows",
+      "kind": "theorem",
+      "start": 62,
+      "end": 75,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {V : NonLocalLib.Application.C13.Space n → NonLocalLib.Application.C13.Space n},\n  0 < s →\n    s < 1 →\n      1 < p →\n        ContDiff ℝ (↑⊤) V →\n          HasCompactSupport V →\n            NonLocalLib.Application.C13.Compact.Rows s p V\n              (NonLocalLib.Application.C13.Variation.testGradient s V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C10.grad",
+        "NonLocalLib.Application.C13.Compact.Rows",
+        "NonLocalLib.Application.C13.Ds",
+        "NonLocalLib.Application.C13.Piola.basis",
+        "NonLocalLib.Application.C13.Piola.coord",
+        "NonLocalLib.Application.C13.Piola.coord_smooth",
+        "NonLocalLib.Application.C13.Piola.coordinate",
+        "NonLocalLib.Application.C13.Piola.signed_grad",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C13.Variation.testGradient",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.Test",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.test_exists",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.shifted_mem",
+      "module": "NonLocalLib.Application.C13CompactPair",
+      "kind": "theorem",
+      "start": 62,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {a : ℝ} {f : NonLocalLib.Application.C13.Space n → ℝ},\n  NonLocalLib.Application.C9.Rotation.InP a f →\n    ∀ (x : NonLocalLib.Application.C13.Space n),\n      (NonLocalLib.Application.C9.Rotation.InP a fun y => f (x - y)) ∧\n        (NonLocalLib.Application.C9.Rotation.size a fun y => f (x - y)) =\n          NonLocalLib.Application.C9.Rotation.size a f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.small",
+      "module": "NonLocalLib.Application.C13CompactLevel",
+      "kind": "theorem",
+      "start": 39,
+      "end": 57,
+      "signature": "∀ {n : ℕ} (ν : MeasureTheory.Measure (NonLocalLib.Application.C13.Space n))\n  [MeasureTheory.IsFiniteMeasure ν] (s : ℝ),\n  Filter.Tendsto (fun m => ν.real (NonLocalLib.Application.C13.Compact.zone s m)ᶜ)\n    Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Compact.zone_meas",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.g"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.smooth_lower",
+      "module": "NonLocalLib.Application.C13CompactOrder",
+      "kind": "theorem",
+      "start": 52,
+      "end": 59,
+      "signature": "∀ {n : ℕ} {s t p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] (hs : 0 < s) (ht : 0 < t),\n  t ≤ s →\n    1 < p →\n      ∃ L,\n        ∀ (w : ↥(NonLocalLib.Application.C9.Dirichlet.Scalar n (ENNReal.ofReal p))),\n          (NonLocalLib.Application.C9.Scale.smoothOp n p hs) w =\n            (NonLocalLib.Application.C9.Scale.smoothOp n p ht) (L w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.join",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.split",
+      "module": "NonLocalLib.Application.C13CompactSplit",
+      "kind": "theorem",
+      "start": 47,
+      "end": 63,
+      "signature": "∀ {n : ℕ} {r p q R : ℝ} {f : NonLocalLib.Application.C13.Space n → ℝ},\n  0 < p →\n    p < q →\n      q < r →\n        0 < R →\n          NonLocalLib.Application.C9.Rotation.InP p f →\n            NonLocalLib.Application.C9.Rotation.InP r f →\n              NonLocalLib.Application.C9.Rotation.InP q f ∧\n                NonLocalLib.Application.C9.Rotation.moment q f ≤\n                  R ^ (q - p) * NonLocalLib.Application.C9.Rotation.moment p f +\n                    R ^ (-(r - q)) * NonLocalLib.Application.C9.Rotation.moment r f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.two_powers",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.mem_iff",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.stronger",
+      "module": "NonLocalLib.Application.C13CompactGlobal",
+      "kind": "theorem",
+      "start": 50,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s r p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)] [NeZero n]\n  {z : NonLocalLib.Application.C9.Scale.Graph n p}\n  {Z : ℕ → NonLocalLib.Application.C9.Scale.Graph n p},\n  0 < s →\n    s < 1 →\n      1 < p →\n        NonLocalLib.Application.C9.Scale.XS s z →\n          (∀ (i : ℕ), NonLocalLib.Application.C9.Scale.XS s (Z i)) →\n            NonLocalLib.Application.C13.Compact.WeakLimit Z z →\n              p < r →\n                (s * p < ↑n → r ≤ NonLocalLib.Application.C9.Embedding.starP n s p) →\n                  ∃ M,\n                    0 < M ∧\n                      ∀ (i : ℕ),\n                        NonLocalLib.Application.C9.Rotation.InP r\n                            ↑↑(WithLp.fst (Z i - z)) ∧\n                          NonLocalLib.Application.C9.Rotation.size r\n                              ↑↑(WithLp.fst (Z i - z)) ≤\n                            M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.bound",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.diff",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.map",
+        "NonLocalLib.Application.C13.Compact.backward",
+        "NonLocalLib.Application.C13.Compact.gain",
+        "NonLocalLib.Application.C13.Compact.graph_sub",
+        "NonLocalLib.Application.C13.Compact.left",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Embedding.starP",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Scale.XS",
+        "NonLocalLib.Application.C9.Scale.chart",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.sum_part",
+      "module": "NonLocalLib.Application.C13CompactHead",
+      "kind": "theorem",
+      "start": 57,
+      "end": 67,
+      "signature": "∀ {n : ℕ} {s p : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {D : Set (NonLocalLib.Application.C13.Space n)} (hs : 0 < s),\n  MeasurableSet D →\n    ∀ (u : ↥(NonLocalLib.Application.C9.Scale.LpR n p)),\n      ↑↑((NonLocalLib.Application.C9.Scale.smoothOp n p hs) u) =ᵐ[MeasureTheory.volume]\n        NonLocalLib.Application.C13.Compact.part\n            (NonLocalLib.Application.C9.Dirichlet.lawG n s) D ↑↑u +\n          NonLocalLib.Application.C13.Compact.part\n            (NonLocalLib.Application.C9.Dirichlet.lawG n s) Dᶜ ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.Motion",
+        "NonLocalLib.Application.C10.Average.mean",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Average.moved",
+        "NonLocalLib.Application.C10.Average.sectionIntegrable",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.Gop",
+        "NonLocalLib.Application.C9.Dirichlet.Gop_ae",
+        "NonLocalLib.Application.C9.Dirichlet.Scalar",
+        "NonLocalLib.Application.C9.Dirichlet.convolve",
+        "NonLocalLib.Application.C9.Dirichlet.lawG",
+        "NonLocalLib.Application.C9.Dirichlet.meanG",
+        "NonLocalLib.Application.C9.Dirichlet.probG",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.smoothOp",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.supported",
+      "module": "NonLocalLib.Application.C13CompactGlobal",
+      "kind": "theorem",
+      "start": 34,
+      "end": 41,
+      "signature": "∀ {n : ℕ} {p : ℝ} {Ω : Set (NonLocalLib.Application.C13.Space n)}\n  {z : NonLocalLib.Application.C9.Scale.Graph n p},\n  IsOpen Ω →\n    ∀ {u : NonLocalLib.Application.C13.Space n → ℝ}\n      {w : NonLocalLib.Application.C9.Scale.Graph n p},\n      NonLocalLib.Application.C13.Compact.fixed Ω u z →\n        NonLocalLib.Application.C13.Compact.fixed Ω u w →\n          Ω.indicator ↑↑(WithLp.fst (z - w)) =ᵐ[MeasureTheory.volume]\n            ↑↑(WithLp.fst (z - w))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.diff_ext",
+        "NonLocalLib.Application.C13.Compact.fixed",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Scale.Graph",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Scale.LpV",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.tail_cost",
+      "module": "NonLocalLib.Application.C13CompactCost",
+      "kind": "theorem",
+      "start": 39,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {s p ε : ℝ} [inst : Fact (1 ≤ ENNReal.ofReal p)]\n  {w : ℕ → ↥(NonLocalLib.Application.C9.Scale.LpR n p)},\n  0 < s →\n    1 < p →\n      NonLocalLib.Application.C13.Compact.WeakLimit w 0 →\n        0 < ε →\n          ∃ m,\n            ∀ (i : ℕ),\n              NonLocalLib.Application.C9.Rotation.size p\n                  (NonLocalLib.Application.C13.Compact.part\n                    (NonLocalLib.Application.C9.Dirichlet.lawG n s)\n                    (NonLocalLib.Application.C13.Compact.zone s m)ᶜ ↑↑(w i)) <\n                ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.WeakLimit",
+        "NonLocalLib.Application.C13.Compact.WeakLimit.bound",
+        "NonLocalLib.Application.C13.Compact.part",
+        "NonLocalLib.Application.C13.Compact.part_mem",
+        "NonLocalLib.Application.C13.Compact.small",
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Compact.zone_meas",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.lawG",
+        "NonLocalLib.Application.C9.Dirichlet.probG",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Rotation.moment_size",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Rotation.size_moment",
+        "NonLocalLib.Application.C9.Rotation.size_nn",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.two_powers",
+      "module": "NonLocalLib.Application.C13CompactSplit",
+      "kind": "theorem",
+      "start": 29,
+      "end": 45,
+      "signature": "∀ {r p q a R : ℝ},\n  0 < p →\n    p < q → q < r → 0 < R → 0 ≤ a → a ^ q ≤ R ^ (q - p) * a ^ p + R ^ (-(r - q)) * a ^ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.uniform",
+      "module": "NonLocalLib.Application.C13CompactUniform",
+      "kind": "theorem",
+      "start": 28,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {p a C : ℝ} {F : ℕ → NonLocalLib.Application.C13.Space n → ℝ},\n  0 < p →\n    0 < a →\n      0 ≤ C →\n        (∀ (i : ℕ), NonLocalLib.Application.C9.Rotation.InP p (F i)) →\n          Filter.Tendsto (fun i => NonLocalLib.Application.C9.Rotation.size p (F i))\n              Filter.atTop (nhds 0) →\n            (∀ (i : ℕ),\n                ∃ v,\n                  v =ᵐ[MeasureTheory.volume] F i ∧\n                    ∀ (x y : NonLocalLib.Application.C13.Space n),\n                      ‖v x - v y‖ ≤ C * ‖x - y‖ ^ a) →\n              NonLocalLib.Application.C13.Compact.Vanishes ⊤ F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.Vanishes",
+        "NonLocalLib.Application.C13.Compact.height",
+        "NonLocalLib.Application.C13.Compact.massBall",
+        "NonLocalLib.Application.C13.Compact.mass_pos",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.InP",
+        "NonLocalLib.Application.C9.Rotation.moment",
+        "NonLocalLib.Application.C9.Rotation.moment_nn",
+        "NonLocalLib.Application.C9.Rotation.moment_size",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.zero_of_size",
+      "module": "NonLocalLib.Application.C13CompactRestriction",
+      "kind": "theorem",
+      "start": 45,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {p : ℝ} [Fact (1 ≤ ENNReal.ofReal p)]\n  {S : Set (NonLocalLib.Application.C13.Space n)}\n  (f : ↥(NonLocalLib.Application.C9.Scale.LpR n p)),\n  MeasurableSet S →\n    NonLocalLib.Application.C9.Rotation.size p (S.indicator ↑↑f) = 0 →\n      ∀ᵐ (x : NonLocalLib.Application.C13.Space n), x ∈ S → ↑↑f x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Rotation.size",
+        "NonLocalLib.Application.C9.Scale.LpR",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.zone",
+      "module": "NonLocalLib.Application.C13CompactLevel",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "{n : ℕ} → ℝ → ℕ → Set (NonLocalLib.Application.C13.Space n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.g"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C13.Compact.zone_meas",
+      "module": "NonLocalLib.Application.C13CompactLevel",
+      "kind": "theorem",
+      "start": 36,
+      "end": 37,
+      "signature": "∀ (n : ℕ) (s : ℝ) (m : ℕ), MeasurableSet (NonLocalLib.Application.C13.Compact.zone s m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C13.Compact.zone",
+        "NonLocalLib.Application.C13.Space",
+        "NonLocalLib.Application.C9.Dirichlet.g",
+        "NonLocalLib.Application.C9.Dirichlet.g_meas"
+      ]
     },
     {
       "name": "NonLocalLib.Application.C13.Critical.finiteMoments",
@@ -456060,14 +457840,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 13496,
-    "mappedTheorems": 1167,
+    "applicationTheorems": 13549,
+    "mappedTheorems": 1169,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "668cb8bb8d32b997974f8df7300c1535a654e69b9190441701e2a4abe33ca825",
+    "NonLocalLib/Application.lean": "44c515184cf07b6b90cf8055d41ff6cb67e7d4ea2e714b8bf30b58fb5cead2e5",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -456176,6 +457956,33 @@
     "NonLocalLib/Application/C10Translation.lean": "3afdc6f88892aa2b3f931afacb368dead8af84dfb1a84082df01ef7c59fce0ff",
     "NonLocalLib/Application/C10WeakGraph.lean": "5c3f17c630fda41b721b843cbd137cca308b2b41f255a47020ee08fb60029bd7",
     "NonLocalLib/Application/C13.lean": "ce54c07cce9ed91d247c70c538911e04010b50fb2a4c97e8671ded7c42c0a652",
+    "NonLocalLib/Application/C13CompactAbove.lean": "c289202929c8ad151b9b66edac0f8d20c4c5133a56f40ffff78aada18bd84aaf",
+    "NonLocalLib/Application/C13CompactCharts.lean": "4eb5bcf9ddbad58143978104f7b4204deab41ddccb40bd428dac4148fb56a319",
+    "NonLocalLib/Application/C13CompactCost.lean": "55438029ae86845925b5acc032ab6ad3598abf4d6e87bafe2814d336338153d6",
+    "NonLocalLib/Application/C13CompactDominated.lean": "e3c1c6a1bc172d2b704d59d6698a5794b3dfcc32fc6f8a9140eab4092f9ec826",
+    "NonLocalLib/Application/C13CompactEuler.lean": "be1963d2cdbd4546de1a8e97d7e4074c7a9c01923e34456aaf6cb51ec71412d1",
+    "NonLocalLib/Application/C13CompactExterior.lean": "a0a91b8d4b866d21913b29baad54588c6cead7cd31c227ae6cdabb7e88d64062",
+    "NonLocalLib/Application/C13CompactFinite.lean": "ea3b3f068591a77e3d19663fa58e481deed098839bcc802fa9f87d097ed27852",
+    "NonLocalLib/Application/C13CompactGlobal.lean": "1af0167de084334045565ba1a356a99ce8fc97726bb6ad5a3165c977f818c236",
+    "NonLocalLib/Application/C13CompactHead.lean": "223b2587c7049fbf39aa466ce26002289689d4015f817e1730c8e65f1975d570",
+    "NonLocalLib/Application/C13CompactHeight.lean": "919bc172e17fe75db64f44efbd0a71bdfc25697670cff5ff9c79e123e78f6264",
+    "NonLocalLib/Application/C13CompactLevel.lean": "6fbc7bba6dfe3d8d54ebf53f03d0885d220eff322d8760a474bdd3f842b65d13",
+    "NonLocalLib/Application/C13CompactLinear.lean": "5b77efe99431809f5b61c8104d95d97e55cf623527b51e21007be5ef9677ef08",
+    "NonLocalLib/Application/C13CompactLocal.lean": "b03ce92331190c49040c66add2a7b5059da9a821465f5ee279b5bea25e297c04",
+    "NonLocalLib/Application/C13CompactOrder.lean": "bd229b0ca0563c34d83b7ccb12d7e5df1321c905ced54ef4aa93ae4f90d43c0b",
+    "NonLocalLib/Application/C13CompactPair.lean": "81fbf9ded40bd6f864916c7565b4b5145368ea347471554645f9f193c293ebc8",
+    "NonLocalLib/Application/C13CompactPath.lean": "c392d234f2112f2e7823f368af5a285717ef3bc2a220c5554450842f5cae0c94",
+    "NonLocalLib/Application/C13CompactRange.lean": "9bc123c6486d44db741d3a0b69b60eee8985b98cdb8b644342f75d78f4ae1100",
+    "NonLocalLib/Application/C13CompactRestriction.lean": "80da581ef08eaed4eaeb7681eda1d74b61cf108af15aa9835bc7b2d9b8d4c72d",
+    "NonLocalLib/Application/C13CompactRows.lean": "dc8950decb94b6fc53f9cbfb8bdaf91890defc7878ef8c7d496d39075eaaeb85",
+    "NonLocalLib/Application/C13CompactSemigroup.lean": "ae7d81b7eb3879bcef17ba4aa6479b87a47c2c89c638f80e4a5bbc5b6ed72921",
+    "NonLocalLib/Application/C13CompactSplit.lean": "c413e3681b7ea5260aa33edafb1988a62cdeefe0bb029b684ce69c2e3d14ab65",
+    "NonLocalLib/Application/C13CompactStrong.lean": "2b1969e5346ba0e0ded09ddc69d4abf8356e7518a547f1589115c7db391d8d11",
+    "NonLocalLib/Application/C13CompactSupremum.lean": "bf488c683088c457ff3d5ad4fbe26de5dadf14a06b16a88d0e41f24e6c73b3df",
+    "NonLocalLib/Application/C13CompactTail.lean": "bf6da99e09c700be776f06b07062ebfc4ab292afcd05ce97c09fe237f2b910f5",
+    "NonLocalLib/Application/C13CompactTheorem.lean": "304f94e74f236cd02fec15aa65ae91b531037da5f116392c3233a3ec19aa8e0c",
+    "NonLocalLib/Application/C13CompactUniform.lean": "639d47c7fe6a65ae1ca95076e6c95cf0762a225fdd8fba3da7ac5382d3b4160a",
+    "NonLocalLib/Application/C13CompactWeak.lean": "b3cea30bc94d264e23b7caa3686e71f3e1a1130797254614f1837acf5fbe1fcb",
     "NonLocalLib/Application/C13CriticalSource.lean": "73c724d88ebb9cf85d9bd6e46adb7ac8694fd47f60b7ca625d4ae811c6fb5cb9",
     "NonLocalLib/Application/C13PiolaGradient.lean": "506f4753e06c388bc18d57d1913576e55adfafb6d14e10db1eb63adbecf56922",
     "NonLocalLib/Application/C13PiolaHeat.lean": "7e32e75d22839c16dcba0735f9e4a1b2c30fe5fe5b2c627052e33a8abfeafca1",
@@ -459421,7 +461228,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "01e8a06dec4fbca64b1a933bb0d4a30796fedb22e778d98ee0c37649c49fe4fc",
+    "editions.json": "e2bab90b7acccbfec70be9e5233f551dbade84a83046350049acaef295bb0fcf",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -459430,7 +461237,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "06bf0ed13ceeaf53ad362158027153d83c80806c94e169f878b830ac8c878fe2"
+    "targets.json": "9faa3db1ef9c8e553285946ed8c82246b410b84beb3186a149cef0a8c821cbe9"
   },
-  "digest": "dce62e01573ca99c6d2042db81b75d1b998d7121bbba6b2497d2f0e97bb6d7f0"
+  "digest": "ae3c633f091a6f32a79c17283f394d314755954723bddf8fe5b05d8b010ec1ba"
 }
