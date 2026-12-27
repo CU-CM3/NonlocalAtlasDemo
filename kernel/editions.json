@@ -2778,6 +2778,7 @@
     "sha256": "4871aa48772b7d606ac0dce6557d86c51c73e3dfc2b924f483e02d97d939d233",
     "atlasSha256": "4871aa48772b7d606ac0dce6557d86c51c73e3dfc2b924f483e02d97d939d233",
     "steps": [
+      "N16-t2-2@1",
       "N16-t6-1@1"
     ],
     "full": {
@@ -2788,6 +2789,17 @@
         "revision": "34e994f4b5f95158be9cbe06b87a6970cfec3d9b",
         "proof": "0e1d2d1a812ff34f9cca4702f0eaa59af5e3c587a51f2d3fe618d4c7338dc56a",
         "correspondence": "Theorem 6.1, arXiv:1610.05558v2, p. 16. The datum is the printed finite Jacobi sum with parameters s and n/2−1 at 2‖x‖²−1, cut off outside the unit ball. The proof computes (1.1) using Euclidean ball exclusions, including the exterior integral. Paired chord integrals are evaluated by reciprocal radii, a beta integral and differentiation for each integer power. Rotational invariance and a basis trace give the angular moments. A finite Vandermonde expansion and the normalization on p. 2 yield the stated gamma multiplier for every k ≥ 0, 0 < s < 1 and positive finite dimension."
+      },
+      "N16-t2-2@1": {
+        "name": "NonLocalLib.Application.N16.Gain.regularity",
+        "source": "4871aa48772b7d606ac0dce6557d86c51c73e3dfc2b924f483e02d97d939d233",
+        "target": "abea7138b50b307edb4d98e005552c394cafa2e455d92538ed8f6bdd45805e00",
+        "revision": "2fba4f86982bff0c78181b78e33cd2b84020da4c",
+        "proof": "9f680794559a1126d6fb341a9876251dbfb311d507c913d4b101426efa70af66",
+        "correspondence": "Theorem 2.2 (arXiv:1610.05558v2, pp. 2, 4–5). For every positive dimension, a bounded smooth domain and 0 < s < 1, Weak uses the C(n,s)/2 normalization and the whole-space double integral (2.3) on supported L² representatives of finite Gagliardo energy. Datum uses the action of an H^r extension on the supported test space, including negative r ≥ −s. Restriction.datum and regularity_integral give the usual domain integral for L² extensions. One-sided dyadic tests localized in defining-function charts prove H^(2s+r) when s+r < 1/2 and H^(s+1/2−ε) for every ε > 0 otherwise. SobolevOn includes the restriction and, at positive orders, the intrinsic fractional integrals and weak derivatives as applicable.",
+        "models": [
+          "NonLocalLib.Application.N16Regularity.threshold"
+        ]
       }
     }
   },
