@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 42076,
+  "constants": 42443,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -990,6 +990,7 @@
     "Mathlib.Topology.Bornology.Basic",
     "Mathlib.Topology.Bornology.BoundedOperation",
     "Mathlib.Topology.Bornology.Constructions",
+    "Mathlib.Topology.Clopen",
     "Mathlib.Topology.Closure",
     "Mathlib.Topology.ClusterPt",
     "Mathlib.Topology.CompactOpen",
@@ -1723,6 +1724,39 @@
       "NonLocalLib.Application.E7Drift",
       "NonLocalLib.Application.E7Entropy",
       "NonLocalLib.Application.E8",
+      "NonLocalLib.Application.E8BoundaryArithmetic",
+      "NonLocalLib.Application.E8BoundaryAverage",
+      "NonLocalLib.Application.E8BoundaryBall",
+      "NonLocalLib.Application.E8BoundaryBounded",
+      "NonLocalLib.Application.E8BoundaryClip",
+      "NonLocalLib.Application.E8BoundaryCopies",
+      "NonLocalLib.Application.E8BoundaryCorrection",
+      "NonLocalLib.Application.E8BoundaryCritical",
+      "NonLocalLib.Application.E8BoundaryDense",
+      "NonLocalLib.Application.E8BoundaryDistance",
+      "NonLocalLib.Application.E8BoundaryDyadic",
+      "NonLocalLib.Application.E8BoundaryEstimate",
+      "NonLocalLib.Application.E8BoundaryExit",
+      "NonLocalLib.Application.E8BoundaryGap",
+      "NonLocalLib.Application.E8BoundaryGraph",
+      "NonLocalLib.Application.E8BoundaryIncrement",
+      "NonLocalLib.Application.E8BoundaryInterior",
+      "NonLocalLib.Application.E8BoundaryLevel",
+      "NonLocalLib.Application.E8BoundaryLimit",
+      "NonLocalLib.Application.E8BoundaryMollify",
+      "NonLocalLib.Application.E8BoundaryOverlap",
+      "NonLocalLib.Application.E8BoundaryPacking",
+      "NonLocalLib.Application.E8BoundaryPoint",
+      "NonLocalLib.Application.E8BoundaryProduct",
+      "NonLocalLib.Application.E8BoundaryQuadratic",
+      "NonLocalLib.Application.E8BoundaryRatio",
+      "NonLocalLib.Application.E8BoundaryScale",
+      "NonLocalLib.Application.E8BoundarySpace",
+      "NonLocalLib.Application.E8BoundaryTaper",
+      "NonLocalLib.Application.E8BoundaryThreshold",
+      "NonLocalLib.Application.E8BoundaryTranslation",
+      "NonLocalLib.Application.E8BoundaryTube",
+      "NonLocalLib.Application.E8BoundaryUniform",
       "NonLocalLib.Application.E8Collar",
       "NonLocalLib.Application.E8Dual",
       "NonLocalLib.Application.E8Green",
@@ -8057,6 +8091,247 @@
     "NonLocalLib.Application.E8": [
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Kernel.DelayedFlow"
+    ],
+    "NonLocalLib.Application.E8BoundaryArithmetic": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundarySpace"
+    ],
+    "NonLocalLib.Application.E8BoundaryAverage": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryOverlap"
+    ],
+    "NonLocalLib.Application.E8BoundaryBall": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryIncrement"
+    ],
+    "NonLocalLib.Application.E8BoundaryBounded": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryInterior"
+    ],
+    "NonLocalLib.Application.E8BoundaryClip": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryArithmetic"
+    ],
+    "NonLocalLib.Application.E8BoundaryCopies": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryGraph"
+    ],
+    "NonLocalLib.Application.E8BoundaryCorrection": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryCritical"
+    ],
+    "NonLocalLib.Application.E8BoundaryCritical": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryDistance"
+    ],
+    "NonLocalLib.Application.E8BoundaryDense": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryLimit"
+    ],
+    "NonLocalLib.Application.E8BoundaryDistance": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryProduct",
+      "NonLocalLib.Application.E8BoundaryTube"
+    ],
+    "NonLocalLib.Application.E8BoundaryDyadic": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryDense"
+    ],
+    "NonLocalLib.Application.E8BoundaryEstimate": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryTaper"
+    ],
+    "NonLocalLib.Application.E8BoundaryExit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryPoint"
+    ],
+    "NonLocalLib.Application.E8BoundaryGap": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryExit",
+      "NonLocalLib.Application.E8BoundaryUniform"
+    ],
+    "NonLocalLib.Application.E8BoundaryGraph": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryAverage"
+    ],
+    "NonLocalLib.Application.E8BoundaryIncrement": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryDense"
+    ],
+    "NonLocalLib.Application.E8BoundaryInterior": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryMollify"
+    ],
+    "NonLocalLib.Application.E8BoundaryLevel": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryPoint"
+    ],
+    "NonLocalLib.Application.E8BoundaryLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryBounded",
+      "NonLocalLib.Application.E8BoundaryClip"
+    ],
+    "NonLocalLib.Application.E8BoundaryMollify": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryCorrection"
+    ],
+    "NonLocalLib.Application.E8BoundaryOverlap": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryArithmetic"
+    ],
+    "NonLocalLib.Application.E8BoundaryPacking": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryCopies"
+    ],
+    "NonLocalLib.Application.E8BoundaryPoint": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryQuadratic"
+    ],
+    "NonLocalLib.Application.E8BoundaryProduct": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryEstimate"
+    ],
+    "NonLocalLib.Application.E8BoundaryQuadratic": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryRatio"
+    ],
+    "NonLocalLib.Application.E8BoundaryRatio": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryDyadic",
+      "NonLocalLib.Application.E8BoundaryTranslation"
+    ],
+    "NonLocalLib.Application.E8BoundaryScale": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryAverage"
+    ],
+    "NonLocalLib.Application.E8BoundarySpace": [
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.MetricSpace.Thickening",
+      "NonLocalLib.Application.C10Average",
+      "NonLocalLib.Application.E12Energy"
+    ],
+    "NonLocalLib.Application.E8BoundaryTaper": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryScale"
+    ],
+    "NonLocalLib.Application.E8BoundaryThreshold": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryGap"
+    ],
+    "NonLocalLib.Application.E8BoundaryTranslation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryBall"
+    ],
+    "NonLocalLib.Application.E8BoundaryTube": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryPacking"
+    ],
+    "NonLocalLib.Application.E8BoundaryUniform": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.E8BoundaryLevel"
     ],
     "NonLocalLib.Application.E8Collar": [
       "Mathlib.MeasureTheory.Measure.Prod",
@@ -108252,6 +108527,3193 @@
         "NonLocalLib.Application.E7Entropy.entropy"
       ],
       "claim": "E7-t3-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Approximable",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 71,
+      "end": 75,
+      "signature": "{n : ℕ} →\n  ℝ →\n    Set (NonLocalLib.Application.C10.Space n) →\n      (NonLocalLib.Application.C10.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.DenseTests",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 79,
+      "end": 79,
+      "signature": "{n : ℕ} → ℝ → Set (NonLocalLib.Application.C10.Space n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.H"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Fades",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "definition",
+      "start": 54,
+      "end": 54,
+      "signature": "{Y : Type u_1} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (ℕ → Y → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.H",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 63,
+      "end": 64,
+      "signature": "{n : ℕ} →\n  ℝ →\n    Set (NonLocalLib.Application.C10.Space n) →\n      Set (NonLocalLib.Application.C10.Space n → ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Hzero",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 77,
+      "end": 77,
+      "signature": "{n : ℕ} →\n  ℝ →\n    Set (NonLocalLib.Application.C10.Space n) →\n      Set (NonLocalLib.Application.C10.Space n → ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.H"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Layers",
+      "module": "NonLocalLib.Application.E8BoundaryAverage",
+      "kind": "inductive",
+      "start": 44,
+      "end": 48,
+      "signature": "{n : ℕ} →\n  ℝ →\n    Set (NonLocalLib.Application.C10.Space n) →\n      (NonLocalLib.Application.C10.Space n → ℝ) →\n        (ℕ → NonLocalLib.Application.C10.Space n → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Layers.small",
+      "module": "NonLocalLib.Application.E8BoundaryAverage",
+      "kind": "theorem",
+      "start": 73,
+      "end": 85,
+      "signature": "∀ {n : ℕ} {s B ε : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)}\n  {g : ℕ → NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Layers s S u g B →\n    0 < ε →\n      ∃ f,\n        NonLocalLib.Application.E8.Boundary.Whole s f ∧\n          NonLocalLib.Application.E8.Boundary.Matches S u f ∧\n            NonLocalLib.Application.E8.Boundary.energy s f < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Layers",
+        "NonLocalLib.Application.E8.Boundary.Layers.sum",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.scale",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.energy_nn",
+        "NonLocalLib.Application.E8.Boundary.energy_scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Layers.sum",
+      "module": "NonLocalLib.Application.E8BoundaryAverage",
+      "kind": "theorem",
+      "start": 50,
+      "end": 71,
+      "signature": "∀ {n : ℕ} {s B : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)}\n  {g : ℕ → NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Layers s S u g B →\n    ∀ (m : ℕ),\n      ∃ f,\n        NonLocalLib.Application.E8.Boundary.Whole s f ∧\n          NonLocalLib.Application.E8.Boundary.Matches S (fun y => ↑m * u y) f ∧\n            NonLocalLib.Application.E8.Boundary.energy s f ≤ ↑m * (2 * B + 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.Layers",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.add",
+        "NonLocalLib.Application.E8.Boundary.Whole.scale",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_add",
+        "NonLocalLib.Application.E8.Boundary.pair_fades",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_eventually",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+      "module": "NonLocalLib.Application.E8BoundaryGraph",
+      "kind": "definition",
+      "start": 36,
+      "end": 39,
+      "signature": "{n : ℕ} → Set (NonLocalLib.Application.C10.Space n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.LocalGraphs.thin",
+      "module": "NonLocalLib.Application.E8BoundaryTube",
+      "kind": "theorem",
+      "start": 29,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.LocalGraphs S →\n    IsCompact S → ∃ K, NonLocalLib.Application.E8.Boundary.Thin S K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.Patch",
+        "NonLocalLib.Application.E8.Boundary.Patch.thin",
+        "NonLocalLib.Application.E8.Boundary.Thin"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Matches",
+      "module": "NonLocalLib.Application.E8BoundaryAverage",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) →\n    (NonLocalLib.Application.C10.Space n → ℝ) →\n      (NonLocalLib.Application.C10.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Outside",
+      "module": "NonLocalLib.Application.E8BoundaryExit",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) → NonLocalLib.Application.C10.Space n → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch",
+      "module": "NonLocalLib.Application.E8BoundaryGraph",
+      "kind": "inductive",
+      "start": 29,
+      "end": 34,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) →\n    NonLocalLib.Application.C10.Space n → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch.close",
+      "module": "NonLocalLib.Application.E8BoundaryGraph",
+      "kind": "theorem",
+      "start": 61,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {t δ L : ℝ} {x v : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Patch S v L →\n    x ∈ Metric.thickening δ S →\n      x + t • v ∈ Metric.thickening δ S →\n        |t| < NonLocalLib.Application.E8.Boundary.spacing L δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch",
+        "NonLocalLib.Application.E8.Boundary.Patch.height",
+        "NonLocalLib.Application.E8.Boundary.spacing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch.confined",
+      "module": "NonLocalLib.Application.E8BoundaryCopies",
+      "kind": "theorem",
+      "start": 47,
+      "end": 67,
+      "signature": "∀ {n : ℕ} {B δ L : ℝ} {v : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Patch S v L →\n    0 < δ →\n      δ ≤ 1 →\n        S ⊆ Metric.closedBall 0 B →\n          ∀ {i : ℕ},\n            i < ⌊1 / δ⌋₊ + 1 →\n              NonLocalLib.Application.E8.Boundary.copy S v L δ i ⊆\n                Metric.closedBall 0 (B + 1 + (1 + 2 * L) * 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch",
+        "NonLocalLib.Application.E8.Boundary.copy",
+        "NonLocalLib.Application.E8.Boundary.spacing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch.height",
+      "module": "NonLocalLib.Application.E8BoundaryGraph",
+      "kind": "theorem",
+      "start": 41,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {L : ℝ} {x y v : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Patch S v L →\n    x ∈ S → y ∈ S → ∀ (t : ℝ), |t| ≤ (1 + 2 * L) * ‖x - y - t • v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch.separate",
+      "module": "NonLocalLib.Application.E8BoundaryCopies",
+      "kind": "theorem",
+      "start": 32,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {δ L : ℝ} {v : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Patch S v L →\n    0 < δ →\n      ∀ {i j : ℕ},\n        i < j →\n          Disjoint (NonLocalLib.Application.E8.Boundary.copy S v L δ i)\n            (NonLocalLib.Application.E8.Boundary.copy S v L δ j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch",
+        "NonLocalLib.Application.E8.Boundary.Patch.close",
+        "NonLocalLib.Application.E8.Boundary.copy",
+        "NonLocalLib.Application.E8.Boundary.spacing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Patch.thin",
+      "module": "NonLocalLib.Application.E8BoundaryPacking",
+      "kind": "theorem",
+      "start": 34,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {L : ℝ} {v : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Patch S v L →\n    Bornology.IsBounded S → ∃ K, NonLocalLib.Application.E8.Boundary.Thin S K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Patch",
+        "NonLocalLib.Application.E8.Boundary.Patch.confined",
+        "NonLocalLib.Application.E8.Boundary.Patch.separate",
+        "NonLocalLib.Application.E8.Boundary.Thin",
+        "NonLocalLib.Application.E8.Boundary.copy",
+        "NonLocalLib.Application.E8.Boundary.spacing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Taper",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "inductive",
+      "start": 29,
+      "end": 33,
+      "signature": "{n : ℕ} →\n  ℝ →\n    Set (NonLocalLib.Application.C10.Space n) →\n      (NonLocalLib.Application.C10.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Taper.bound",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "theorem",
+      "start": 49,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {δ : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Taper δ S f →\n    ∀ (s : ℝ)\n      (z : NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n),\n      NonLocalLib.Application.E8.Boundary.jump s f z ^ 2 ≤\n        NonLocalLib.Application.E8.Boundary.cost s δ S z +\n          NonLocalLib.Application.E8.Boundary.cost s δ S\n            (NonLocalLib.Application.E8.Boundary.shifted z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.cost",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_sq",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.mark_nn",
+        "NonLocalLib.Application.E8.Boundary.shifted",
+        "NonLocalLib.Application.E8.Boundary.taperCost",
+        "NonLocalLib.Application.E8.Boundary.taper_nn",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Taper.global",
+      "module": "NonLocalLib.Application.E8BoundaryEstimate",
+      "kind": "theorem",
+      "start": 57,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {s δ : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  NonLocalLib.Application.E8.Boundary.Taper δ S f →\n    0 < s →\n      s < 1 →\n        0 < δ →\n          MeasurableSet S →\n            MeasureTheory.volume S ≠ ⊤ →\n              NonLocalLib.Application.E8.Boundary.Whole s f ∧\n                NonLocalLib.Application.E8.Boundary.sq\n                    (NonLocalLib.Application.E8.Boundary.pairs n)\n                    (NonLocalLib.Application.E8.Boundary.jump s f) ≤\n                  2 *\n                    (MeasureTheory.volume.real S *\n                      (δ ^ (-(2 * s)) * NonLocalLib.Application.E8.Boundary.budget n s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.Taper.bound",
+        "NonLocalLib.Application.E8.Boundary.Taper.mem",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.cost",
+        "NonLocalLib.Application.E8.Boundary.cost_integral",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_meas",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.shifted",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Taper.mem",
+      "module": "NonLocalLib.Application.E8BoundaryEstimate",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {δ : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Taper δ S f →\n    MeasurableSet S →\n      MeasureTheory.volume S ≠ ⊤ → MeasureTheory.MemLp f 2 MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.mark_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Test",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "inductive",
+      "start": 66,
+      "end": 69,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) →\n    (NonLocalLib.Application.C10.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Thin",
+      "module": "NonLocalLib.Application.E8BoundaryPacking",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{n : ℕ} → Set (NonLocalLib.Application.C10.Space n) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Thin.null",
+      "module": "NonLocalLib.Application.E8BoundaryTube",
+      "kind": "theorem",
+      "start": 52,
+      "end": 61,
+      "signature": "∀ {n : ℕ} {K : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Thin S K → IsCompact S → MeasureTheory.volume S = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Thin"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "inductive",
+      "start": 56,
+      "end": 59,
+      "signature": "{n : ℕ} → ℝ → (NonLocalLib.Application.C10.Space n → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole.add",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 61,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      NonLocalLib.Application.E8.Boundary.Whole s (u + f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_add",
+        "NonLocalLib.Application.E8.Boundary.pairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole.mollify",
+      "module": "NonLocalLib.Application.E8BoundaryMollify",
+      "kind": "theorem",
+      "start": 46,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    ∀ (k : ℕ),\n      NonLocalLib.Application.E8.Boundary.Whole s\n        (NonLocalLib.Application.E8.Boundary.moll k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.bump",
+        "NonLocalLib.Application.C10.Average.densityIntegrable",
+        "NonLocalLib.Application.C10.Average.law",
+        "NonLocalLib.Application.C10.Average.mean",
+        "NonLocalLib.Application.C10.Average.meanMemLp",
+        "NonLocalLib.Application.C10.Average.moveBase",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_moll",
+        "NonLocalLib.Application.E8.Boundary.moll",
+        "NonLocalLib.Application.E8.Boundary.moll_smooth",
+        "NonLocalLib.Application.E8.Boundary.pairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole.scale",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 76,
+      "end": 78,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    ∀ (a : ℝ), NonLocalLib.Application.E8.Boundary.Whole s fun x => a * u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_scale",
+        "NonLocalLib.Application.E8.Boundary.pairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole.sub",
+      "module": "NonLocalLib.Application.E8BoundaryCorrection",
+      "kind": "theorem",
+      "start": 53,
+      "end": 54,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      NonLocalLib.Application.E8.Boundary.Whole s (u - f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_sub",
+        "NonLocalLib.Application.E8.Boundary.pairs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.Whole.trimmed",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 54,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    ∀ (k : ℕ),\n      NonLocalLib.Application.E8.Boundary.Whole s\n        (NonLocalLib.Application.E8.Boundary.trim k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_meas",
+        "NonLocalLib.Application.E8.Boundary.jump_trim_le",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.trim",
+        "NonLocalLib.Application.E8.Boundary.trim_le"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.approx_of_barrier",
+      "module": "NonLocalLib.Application.E8BoundaryBounded",
+      "kind": "theorem",
+      "start": 29,
+      "end": 37,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      NonLocalLib.Application.E8.Boundary.Whole s u →\n        NonLocalLib.Application.E8.Boundary.Matches (frontier Ω) 0 u →\n          NonLocalLib.Application.E8.Boundary.Approximable s Ω u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.mollify",
+        "NonLocalLib.Application.E8.Boundary.Whole.sub",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.interior_test",
+        "NonLocalLib.Application.E8.Boundary.moll",
+        "NonLocalLib.Application.E8.Boundary.moll_barrier",
+        "NonLocalLib.Application.E8.Boundary.moll_limit",
+        "NonLocalLib.Application.E8.Boundary.moll_smooth"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.approx_transfer",
+      "module": "NonLocalLib.Application.E8BoundaryBounded",
+      "kind": "theorem",
+      "start": 39,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    (∀ (ε : ℝ),\n        0 < ε →\n          ∃ f,\n            NonLocalLib.Application.E8.Boundary.Whole s f ∧\n              NonLocalLib.Application.E8.Boundary.Approximable s Ω f ∧\n                NonLocalLib.Application.E8.Boundary.energy s (u - f) < ε) →\n      NonLocalLib.Application.E8.Boundary.Approximable s Ω u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.add",
+        "NonLocalLib.Application.E8.Boundary.Whole.sub",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.energy_add"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.ballVolume",
+      "module": "NonLocalLib.Application.E8BoundaryBall",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.ballVolume_pos",
+      "module": "NonLocalLib.Application.E8BoundaryBall",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ (n : ℕ), 0 < NonLocalLib.Application.E8.Boundary.ballVolume n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.ballVolume",
+        "NonLocalLib.Application.E8.Boundary.vol_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.boundary_data",
+      "module": "NonLocalLib.Application.E8BoundaryTube",
+      "kind": "theorem",
+      "start": 63,
+      "end": 73,
+      "signature": "∀ {n : ℕ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  Bornology.IsBounded Ω → Ω.Nonempty → IsCompact (frontier Ω) ∧ (frontier Ω).Nonempty",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.boundary_layers",
+      "module": "NonLocalLib.Application.E8BoundaryCorrection",
+      "kind": "theorem",
+      "start": 29,
+      "end": 39,
+      "signature": "∀ {n : ℕ} {s B K : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      IsCompact S →\n        S.Nonempty →\n          NonLocalLib.Application.E8.Boundary.Thin S K →\n            NonLocalLib.Application.E8.Boundary.Whole s u →\n              (∀ (x : NonLocalLib.Application.C10.Space n), |u x| ≤ B) →\n                NonLocalLib.Application.E8.Boundary.Layers s S u\n                  (fun k =>\n                    u *\n                      NonLocalLib.Application.E8.Boundary.cut S\n                        (NonLocalLib.Application.E8.Boundary.width k))\n                  (2 * NonLocalLib.Application.E8.Boundary.energy s u +\n                    2 * B ^ 2 * (4 * K * NonLocalLib.Application.E8.Boundary.budget n s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.Layers",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Thin",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.bounded_product",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.cut_abs",
+        "NonLocalLib.Application.E8.Boundary.cut_one",
+        "NonLocalLib.Application.E8.Boundary.cut_uniform",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.layers_fade",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.width",
+        "NonLocalLib.Application.E8.Boundary.widths"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.bounded_approx",
+      "module": "NonLocalLib.Application.E8BoundaryBounded",
+      "kind": "theorem",
+      "start": 52,
+      "end": 58,
+      "signature": "∀ {n : ℕ} {s B : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      IsOpen Ω →\n        Bornology.IsBounded Ω →\n          Ω.Nonempty →\n            NonLocalLib.Application.E8.Boundary.LocalGraphs (frontier Ω) →\n              NonLocalLib.Application.E8.Boundary.Whole s u →\n                (∀ (x : NonLocalLib.Application.C10.Space n), |u x| ≤ B) →\n                  NonLocalLib.Application.E8.Boundary.Approximable s Ω u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.approx_of_barrier",
+        "NonLocalLib.Application.E8.Boundary.approx_transfer",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.remove_boundary"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.bounded_product",
+      "module": "NonLocalLib.Application.E8BoundaryProduct",
+      "kind": "theorem",
+      "start": 29,
+      "end": 85,
+      "signature": "∀ {n : ℕ} {s B : ℝ} {u f : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    (∀ (x : NonLocalLib.Application.C10.Space n), |u x| ≤ B) →\n      NonLocalLib.Application.E8.Boundary.Whole s f →\n        (∀ (x : NonLocalLib.Application.C10.Space n), |f x| ≤ 1) →\n          NonLocalLib.Application.E8.Boundary.Whole s (u * f) ∧\n            NonLocalLib.Application.E8.Boundary.energy s (u * f) ≤\n              2 * NonLocalLib.Application.E8.Boundary.energy s u +\n                2 * B ^ 2 *\n                  NonLocalLib.Application.E8.Boundary.sq\n                    (NonLocalLib.Application.E8.Boundary.pairs n)\n                    (NonLocalLib.Application.E8.Boundary.jump s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_meas",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_add",
+        "NonLocalLib.Application.E8.Boundary.sq_int",
+        "NonLocalLib.Application.E8.Boundary.sq_nn",
+        "NonLocalLib.Application.E8.Boundary.sq_scale",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.budget",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E12Energy.gain"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.budget_nn",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "theorem",
+      "start": 33,
+      "end": 36,
+      "signature": "∀ (n : ℕ) (s : ℝ), 0 ≤ NonLocalLib.Application.E8.Boundary.budget n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E12Energy.gain",
+        "NonLocalLib.Application.E12Energy.radial",
+        "NonLocalLib.Application.E8.Boundary.budget"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.clip",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.clip_bound",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 31,
+      "end": 32,
+      "signature": "∀ (k : ℕ) (a : ℝ), |NonLocalLib.Application.E8.Boundary.clip k a| ≤ ↑k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.clip_eq",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {a : ℝ} {k : ℕ}, |a| ≤ ↑k → NonLocalLib.Application.E8.Boundary.clip k a = a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.clip_lip",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ (k : ℕ) (a b : ℝ),\n  |NonLocalLib.Application.E8.Boundary.clip k a -\n        NonLocalLib.Application.E8.Boundary.clip k b| ≤\n    |a - b|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.constant_domain",
+      "module": "NonLocalLib.Application.E8BoundaryDistance",
+      "kind": "theorem",
+      "start": 64,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      IsOpen Ω →\n        Bornology.IsBounded Ω →\n          Ω.Nonempty → (fun x => 1) ∈ NonLocalLib.Application.E8.Boundary.H s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.H",
+        "NonLocalLib.Application.E8.Boundary.Taper.global",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.cut_one",
+        "NonLocalLib.Application.E8.Boundary.cut_taper",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.copy",
+      "module": "NonLocalLib.Application.E8BoundaryCopies",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) →\n    NonLocalLib.Application.C10.Space n →\n      ℝ → ℝ → ℕ → Set (NonLocalLib.Application.C10.Space n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.spacing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.correction",
+      "module": "NonLocalLib.Application.E8BoundaryCorrection",
+      "kind": "theorem",
+      "start": 41,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {s B ε : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      IsCompact S →\n        S.Nonempty →\n          NonLocalLib.Application.E8.Boundary.LocalGraphs S →\n            NonLocalLib.Application.E8.Boundary.Whole s u →\n              (∀ (x : NonLocalLib.Application.C10.Space n), |u x| ≤ B) →\n                0 < ε →\n                  ∃ f,\n                    NonLocalLib.Application.E8.Boundary.Whole s f ∧\n                      NonLocalLib.Application.E8.Boundary.Matches S u f ∧\n                        NonLocalLib.Application.E8.Boundary.energy s f < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Layers.small",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs.thin",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Thin",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.boundary_layers",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.width"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cost",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "definition",
+      "start": 45,
+      "end": 45,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ℝ →\n      Set (NonLocalLib.Application.C10.Space n) →\n        NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.taperCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cost_integral",
+      "module": "NonLocalLib.Application.E8BoundaryEstimate",
+      "kind": "theorem",
+      "start": 29,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {s δ : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      0 < δ →\n        MeasurableSet S →\n          MeasureTheory.volume S ≠ ⊤ →\n            MeasureTheory.Integrable\n                (NonLocalLib.Application.E8.Boundary.cost s δ S +\n                  NonLocalLib.Application.E8.Boundary.cost s δ S ∘\n                    NonLocalLib.Application.E8.Boundary.shifted)\n                (NonLocalLib.Application.E8.Boundary.pairs n) ∧\n              ∫ (z :\n                  NonLocalLib.Application.C10.Space n ×\n                    NonLocalLib.Application.C10.Space n),\n                  (NonLocalLib.Application.E8.Boundary.cost s δ S +\n                      NonLocalLib.Application.E8.Boundary.cost s δ S ∘\n                        NonLocalLib.Application.E8.Boundary.shifted)\n                    z ∂NonLocalLib.Application.E8.Boundary.pairs n =\n                2 *\n                  (MeasureTheory.volume.real S *\n                    (δ ^ (-(2 * s)) * NonLocalLib.Application.E8.Boundary.budget n s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.cost",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.mark_int",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.shifted",
+        "NonLocalLib.Application.E8.Boundary.taperCost",
+        "NonLocalLib.Application.E8.Boundary.taper_int",
+        "NonLocalLib.Application.E8.Boundary.taper_value"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cut",
+      "module": "NonLocalLib.Application.E8BoundaryDistance",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) → ℝ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cut_abs",
+      "module": "NonLocalLib.Application.E8BoundaryDistance",
+      "kind": "theorem",
+      "start": 60,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {δ : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  0 < δ →\n    S.Nonempty →\n      ∀ (x : NonLocalLib.Application.C10.Space n),\n        |NonLocalLib.Application.E8.Boundary.cut S δ x| ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.cut_taper"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cut_one",
+      "module": "NonLocalLib.Application.E8BoundaryDistance",
+      "kind": "theorem",
+      "start": 32,
+      "end": 36,
+      "signature": "∀ {n : ℕ} {δ : ℝ} {x : NonLocalLib.Application.C10.Space n}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  0 < δ →\n    S.Nonempty →\n      x ∈ Metric.thickening δ S → NonLocalLib.Application.E8.Boundary.cut S δ x = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.cut"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cut_taper",
+      "module": "NonLocalLib.Application.E8BoundaryDistance",
+      "kind": "theorem",
+      "start": 38,
+      "end": 58,
+      "signature": "∀ {n : ℕ} {δ : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  0 < δ →\n    S.Nonempty →\n      NonLocalLib.Application.E8.Boundary.Taper δ (Metric.thickening (2 * δ) S)\n        (NonLocalLib.Application.E8.Boundary.cut S δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.cut"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.cut_uniform",
+      "module": "NonLocalLib.Application.E8BoundaryCritical",
+      "kind": "theorem",
+      "start": 31,
+      "end": 48,
+      "signature": "∀ {n : ℕ} {s δ K : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      NonLocalLib.Application.E8.Boundary.Thin S K →\n        Bornology.IsBounded S →\n          S.Nonempty →\n            0 < δ →\n              2 * δ ≤ 1 →\n                NonLocalLib.Application.E8.Boundary.Whole s\n                    (NonLocalLib.Application.E8.Boundary.cut S δ) ∧\n                  NonLocalLib.Application.E8.Boundary.sq\n                      (NonLocalLib.Application.E8.Boundary.pairs n)\n                      (NonLocalLib.Application.E8.Boundary.jump s\n                        (NonLocalLib.Application.E8.Boundary.cut S δ)) ≤\n                    4 * K * NonLocalLib.Application.E8.Boundary.budget n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Taper.global",
+        "NonLocalLib.Application.E8.Boundary.Thin",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.budget_nn",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.cut_taper",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.decay",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.decay_lt",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 39,
+      "end": 43,
+      "signature": "∀ {s : ℝ}, 1 / 2 < s → NonLocalLib.Application.E8.Boundary.decay s < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.decay"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.decay_pos",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 34,
+      "end": 34,
+      "signature": "∀ (s : ℝ), 0 < NonLocalLib.Application.E8.Boundary.decay s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.decay"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.decay_sq",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 36,
+      "end": 37,
+      "signature": "∀ (s : ℝ), NonLocalLib.Application.E8.Boundary.decay s ^ 2 = 2 * (1 / 2) ^ (2 * s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.decay"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.dense_iff",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "theorem",
+      "start": 81,
+      "end": 86,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.DenseTests s Ω ↔\n    NonLocalLib.Application.E8.Boundary.Hzero s Ω =\n      NonLocalLib.Application.E8.Boundary.H s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.DenseTests",
+        "NonLocalLib.Application.E8.Boundary.H",
+        "NonLocalLib.Application.E8.Boundary.Hzero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.density_le_half",
+      "module": "NonLocalLib.Application.E8BoundaryDense",
+      "kind": "theorem",
+      "start": 29,
+      "end": 43,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      IsOpen Ω →\n        Bornology.IsBounded Ω →\n          Ω.Nonempty →\n            NonLocalLib.Application.E8.Boundary.LocalGraphs (frontier Ω) →\n              NonLocalLib.Application.E8.Boundary.DenseTests s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.DenseTests",
+        "NonLocalLib.Application.E8.Boundary.H",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.trimmed",
+        "NonLocalLib.Application.E8.Boundary.approx_transfer",
+        "NonLocalLib.Application.E8.Boundary.bounded_approx",
+        "NonLocalLib.Application.E8.Boundary.clip_bound",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.trim",
+        "NonLocalLib.Application.E8.Boundary.trim_limit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.density_threshold",
+      "module": "NonLocalLib.Application.E8BoundaryThreshold",
+      "kind": "theorem",
+      "start": 32,
+      "end": 46,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      Ω.Nonempty →\n        NonLocalLib.Application.E8.Boundary.LocalGraphs (frontier Ω) →\n          0 < s →\n            s < 1 →\n              (NonLocalLib.Application.E8.Boundary.DenseTests s Ω ↔ s ≤ 1 / 2) ∧\n                (s ≤ 1 / 2 →\n                    NonLocalLib.Application.E8.Boundary.Hzero s Ω =\n                      NonLocalLib.Application.E8.Boundary.H s Ω) ∧\n                  (1 / 2 < s →\n                    NonLocalLib.Application.E8.Boundary.Hzero s Ω ⊂\n                      NonLocalLib.Application.E8.Boundary.H s Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.DenseTests",
+        "NonLocalLib.Application.E8.Boundary.H",
+        "NonLocalLib.Application.E8.Boundary.Hzero",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.constant_domain",
+        "NonLocalLib.Application.E8.Boundary.dense_iff",
+        "NonLocalLib.Application.E8.Boundary.density_le_half",
+        "NonLocalLib.Application.E8.Boundary.not_approx",
+        "NonLocalLib.Application.E8.Boundary.strict_inclusion"
+      ],
+      "claim": "E8-t7-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.dilate",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "theorem",
+      "start": 44,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {δ : ℝ} (s : ℝ),\n  0 < δ →\n    NonLocalLib.Application.E8.Boundary.taperCost s δ = fun h =>\n      δ ^ (-(↑n + 2 * s)) *\n        NonLocalLib.Application.E12Energy.gain 2 (↑n + 2 * s) (δ⁻¹ • h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E12Energy.gain",
+        "NonLocalLib.Application.E12Energy.radial",
+        "NonLocalLib.Application.E8.Boundary.taperCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.directionConst",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "definition",
+      "start": 50,
+      "end": 50,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.transConst"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.direction_nn",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 52,
+      "end": 55,
+      "signature": "∀ {n : ℕ} (s : ℝ) (v : NonLocalLib.Application.C10.Space n),\n  0 ≤ NonLocalLib.Application.E8.Boundary.directionConst s v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.transConst",
+        "NonLocalLib.Application.E8.Boundary.transConst_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.energy",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 61,
+      "end": 61,
+      "signature": "{n : ℕ} → ℝ → (NonLocalLib.Application.C10.Space n → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.energy_add",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 64,
+      "end": 68,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      NonLocalLib.Application.E8.Boundary.energy s (u + f) ≤\n        2 *\n          (NonLocalLib.Application.E8.Boundary.energy s u +\n            NonLocalLib.Application.E8.Boundary.energy s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_add",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_add"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.energy_nn",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 52,
+      "end": 53,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u : NonLocalLib.Application.C10.Space n → ℝ),\n  0 ≤ NonLocalLib.Application.E8.Boundary.energy s u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.energy_scale",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 80,
+      "end": 82,
+      "signature": "∀ {n : ℕ} (s a : ℝ) (u : NonLocalLib.Application.C10.Space n → ℝ),\n  (NonLocalLib.Application.E8.Boundary.energy s fun x => a * u x) =\n    a ^ 2 * NonLocalLib.Application.E8.Boundary.energy s u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_scale",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.error_bound",
+      "module": "NonLocalLib.Application.E8BoundaryGap",
+      "kind": "theorem",
+      "start": 30,
+      "end": 48,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u f : NonLocalLib.Application.C10.Space n → ℝ}\n  {v : NonLocalLib.Application.C10.Space n}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      NonLocalLib.Application.E8.Boundary.Outside Ω v →\n        1 / 2 < s →\n          NonLocalLib.Application.E8.Boundary.Test Ω u →\n            NonLocalLib.Application.E8.Boundary.Whole s f →\n              (f =ᵐ[MeasureTheory.volume.restrict Ω] fun x => 1 - u x) →\n                MeasureTheory.volume.real Ω ≤\n                  NonLocalLib.Application.E8.Boundary.gridConst s v *\n                    NonLocalLib.Application.E8.Boundary.energy s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Outside",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_pos",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.gridConst",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy_nn",
+        "NonLocalLib.Application.E8.Boundary.grid_integral",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.mark_int",
+        "NonLocalLib.Application.E8.Boundary.mass",
+        "NonLocalLib.Application.E8.Boundary.mass_pos",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.point_bound",
+        "NonLocalLib.Application.E8.Boundary.sample_ae",
+        "NonLocalLib.Application.E8.Boundary.series",
+        "NonLocalLib.Application.E8.Boundary.uniform_estimate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.excess",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{Y : Type u_1} → (Y → ℝ) → (Y → ℝ) → Y → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.excess_bound",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "theorem",
+      "start": 34,
+      "end": 36,
+      "signature": "∀ {Y : Type u_1} (F G : Y → ℝ) (y : Y),\n  ‖NonLocalLib.Application.E8.Boundary.excess F G y‖ ≤ F y ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.excess"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.excess_int",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "theorem",
+      "start": 38,
+      "end": 41,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F G : Y → ℝ},\n  MeasureTheory.MemLp F 2 μ →\n    MeasureTheory.MemLp G 2 μ →\n      MeasureTheory.Integrable (NonLocalLib.Application.E8.Boundary.excess F G) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.excess",
+        "NonLocalLib.Application.E8.Boundary.excess_bound",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.exit_sample",
+      "module": "NonLocalLib.Application.E8BoundaryExit",
+      "kind": "theorem",
+      "start": 47,
+      "end": 67,
+      "signature": "∀ {n : ℕ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {v : NonLocalLib.Application.C10.Space n}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  IsOpen Ω →\n    NonLocalLib.Application.E8.Boundary.Outside Ω v →\n      NonLocalLib.Application.E8.Boundary.Test Ω u →\n        ∃ k,\n          ∀ x ∈ Ω,\n            ∃ i < 2 ^ k,\n              NonLocalLib.Application.E8.Boundary.point v k i x ∈ Ω ∧\n                u (NonLocalLib.Application.E8.Boundary.point v k i x) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Outside",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.point_end",
+        "NonLocalLib.Application.E8.Boundary.point_succ",
+        "NonLocalLib.Application.E8.Boundary.point_zero",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.step_small"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.geom_bound",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 45,
+      "end": 48,
+      "signature": "∀ {q : ℝ}, 0 < q → q < 1 → ∀ (k : ℕ), ∑ j ∈ Finset.range k, q ^ j ≤ 1 / (1 - q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.gridConst",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "definition",
+      "start": 36,
+      "end": 36,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.series"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.gridConst_pos",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "theorem",
+      "start": 38,
+      "end": 42,
+      "signature": "∀ {n : ℕ} {s : ℝ},\n  1 / 2 < s →\n    ∀ (v : NonLocalLib.Application.C10.Space n),\n      0 < NonLocalLib.Application.E8.Boundary.gridConst s v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.direction_nn",
+        "NonLocalLib.Application.E8.Boundary.gridConst",
+        "NonLocalLib.Application.E8.Boundary.series",
+        "NonLocalLib.Application.E8.Boundary.series_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.gridEnergy",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C10.Space n →\n    (NonLocalLib.Application.C10.Space n → ℝ) →\n      ℝ → ℕ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.level"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.gridEnergy_nn",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "theorem",
+      "start": 45,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {q : ℝ},\n  0 < q →\n    ∀ (v : NonLocalLib.Application.C10.Space n)\n      (f : NonLocalLib.Application.C10.Space n → ℝ) (k : ℕ)\n      (x : NonLocalLib.Application.C10.Space n),\n      0 ≤ NonLocalLib.Application.E8.Boundary.gridEnergy v f q k x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.level_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.grid_integral",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "theorem",
+      "start": 44,
+      "end": 61,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ} [NeZero n],\n  1 / 2 < s →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      ∀ (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n        MeasureTheory.Integrable\n            (NonLocalLib.Application.E8.Boundary.gridEnergy v f\n              (NonLocalLib.Application.E8.Boundary.decay s) k)\n            MeasureTheory.volume ∧\n          ∫ (x : NonLocalLib.Application.C10.Space n),\n              NonLocalLib.Application.E8.Boundary.gridEnergy v f\n                (NonLocalLib.Application.E8.Boundary.decay s) k x ≤\n            (1 +\n                NonLocalLib.Application.E8.Boundary.series s *\n                  NonLocalLib.Application.E8.Boundary.directionConst s v) *\n              NonLocalLib.Application.E8.Boundary.energy s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_lt",
+        "NonLocalLib.Application.E8.Boundary.decay_pos",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.direction_nn",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.energy_nn",
+        "NonLocalLib.Application.E8.Boundary.geom_bound",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.level_estimate",
+        "NonLocalLib.Application.E8.Boundary.level_int",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.series",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int",
+        "NonLocalLib.Application.E8.Boundary.sq_nn",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.inc",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{n : ℕ} →\n  (NonLocalLib.Application.C10.Space n → ℝ) →\n    NonLocalLib.Application.C10.Space n → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.inc_lp",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "theorem",
+      "start": 33,
+      "end": 34,
+      "signature": "∀ {n : ℕ} {f : NonLocalLib.Application.C10.Space n → ℝ},\n  MeasureTheory.MemLp f 2 MeasureTheory.volume →\n    ∀ (h : NonLocalLib.Application.C10.Space n),\n      MeasureTheory.MemLp (NonLocalLib.Application.E8.Boundary.inc f h) 2\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.interior_test",
+      "module": "NonLocalLib.Application.E8BoundaryInterior",
+      "kind": "theorem",
+      "start": 49,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      ContDiff ℝ (↑⊤) u →\n        NonLocalLib.Application.E8.Boundary.Matches (frontier Ω) 0 u →\n          NonLocalLib.Application.E8.Boundary.Test Ω (Ω.indicator u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 42,
+      "end": 43,
+      "signature": "{n : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.C10.Space n → ℝ) →\n      NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_add",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 55,
+      "end": 59,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u f : NonLocalLib.Application.C10.Space n → ℝ),\n  NonLocalLib.Application.E8.Boundary.jump s (u + f) =\n    NonLocalLib.Application.E8.Boundary.jump s u +\n      NonLocalLib.Application.E8.Boundary.jump s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_meas",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "theorem",
+      "start": 50,
+      "end": 52,
+      "signature": "∀ {n : ℕ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  Measurable u → ∀ (s : ℝ), Measurable (NonLocalLib.Application.E8.Boundary.jump s u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_moll",
+      "module": "NonLocalLib.Application.E8BoundaryMollify",
+      "kind": "theorem",
+      "start": 33,
+      "end": 41,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    ∀ (k : ℕ),\n      NonLocalLib.Application.E8.Boundary.jump s\n          (NonLocalLib.Application.E8.Boundary.moll k u) =\n        NonLocalLib.Application.C10.Average.mean\n          (NonLocalLib.Application.C10.Average.moveBase n)\n          (NonLocalLib.Application.C10.Average.law n k)\n          (NonLocalLib.Application.E8.Boundary.jump s u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.law",
+        "NonLocalLib.Application.C10.Average.mean",
+        "NonLocalLib.Application.C10.Average.moveBase",
+        "NonLocalLib.Application.C10.Average.pointwise",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.moll",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_scale",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 70,
+      "end": 74,
+      "signature": "∀ {n : ℕ} (s a : ℝ) (u : NonLocalLib.Application.C10.Space n → ℝ),\n  (NonLocalLib.Application.E8.Boundary.jump s fun x => a * u x) = fun z =>\n    a * NonLocalLib.Application.E8.Boundary.jump s u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_sq",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "theorem",
+      "start": 45,
+      "end": 48,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u : NonLocalLib.Application.C10.Space n → ℝ)\n  (x h : NonLocalLib.Application.C10.Space n),\n  NonLocalLib.Application.E8.Boundary.jump s u (x, h) ^ 2 =\n    (u (x + h) - u x) ^ 2 * ‖h‖ ^ (-(↑n + 2 * s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_sub",
+      "module": "NonLocalLib.Application.E8BoundaryCorrection",
+      "kind": "theorem",
+      "start": 47,
+      "end": 51,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u f : NonLocalLib.Application.C10.Space n → ℝ),\n  NonLocalLib.Application.E8.Boundary.jump s (u - f) =\n    NonLocalLib.Application.E8.Boundary.jump s u -\n      NonLocalLib.Application.E8.Boundary.jump s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.jump_trim_le",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 49,
+      "end": 52,
+      "signature": "∀ {n : ℕ} (s : ℝ) (u : NonLocalLib.Application.C10.Space n → ℝ) (k : ℕ)\n  (z : NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n),\n  ‖NonLocalLib.Application.E8.Boundary.jump s\n        (NonLocalLib.Application.E8.Boundary.trim k u) z‖ ≤\n    ‖NonLocalLib.Application.E8.Boundary.jump s u z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.clip_lip",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.trim",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.layers_fade",
+      "module": "NonLocalLib.Application.E8BoundaryCritical",
+      "kind": "theorem",
+      "start": 58,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {K : ℝ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  IsCompact S →\n    S.Nonempty →\n      NonLocalLib.Application.E8.Boundary.Thin S K →\n        ∀ (u : NonLocalLib.Application.C10.Space n → ℝ),\n          NonLocalLib.Application.E8.Boundary.Fades MeasureTheory.volume fun k =>\n            u *\n              NonLocalLib.Application.E8.Boundary.cut S\n                (NonLocalLib.Application.E8.Boundary.width k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.radius",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.Taper",
+        "NonLocalLib.Application.E8.Boundary.Thin",
+        "NonLocalLib.Application.E8.Boundary.Thin.null",
+        "NonLocalLib.Application.E8.Boundary.cut",
+        "NonLocalLib.Application.E8.Boundary.cut_taper",
+        "NonLocalLib.Application.E8.Boundary.width",
+        "NonLocalLib.Application.E8.Boundary.widths"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.level",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C10.Space n →\n    (NonLocalLib.Application.C10.Space n → ℝ) →\n      ℝ → ℕ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.nodes"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.level_estimate",
+      "module": "NonLocalLib.Application.E8BoundaryLevel",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      ∀ (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n        ∫ (x : NonLocalLib.Application.C10.Space n),\n            NonLocalLib.Application.E8.Boundary.level v f\n              (NonLocalLib.Application.E8.Boundary.decay s) k x ≤\n          NonLocalLib.Application.E8.Boundary.decay s ^ k *\n            (NonLocalLib.Application.E8.Boundary.directionConst s v *\n              NonLocalLib.Application.E8.Boundary.energy s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_pos",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.level_int",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.step_rate",
+        "NonLocalLib.Application.E8.Boundary.transConst",
+        "NonLocalLib.Application.E8.Boundary.translation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.level_int",
+      "module": "NonLocalLib.Application.E8BoundaryLevel",
+      "kind": "theorem",
+      "start": 31,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {f : NonLocalLib.Application.C10.Space n → ℝ},\n  MeasureTheory.MemLp f 2 MeasureTheory.volume →\n    ∀ (v : NonLocalLib.Application.C10.Space n) (q : ℝ) (k : ℕ),\n      MeasureTheory.Integrable (NonLocalLib.Application.E8.Boundary.level v f q k)\n          MeasureTheory.volume ∧\n        ∫ (x : NonLocalLib.Application.C10.Space n),\n            NonLocalLib.Application.E8.Boundary.level v f q k x =\n          2 ^ k *\n              NonLocalLib.Application.E8.Boundary.movesq f\n                (NonLocalLib.Application.E8.Boundary.step v (k + 1)) /\n            q ^ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.inc_lp",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.nodes",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.sq_int",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.level_nn",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "theorem",
+      "start": 42,
+      "end": 43,
+      "signature": "∀ {n : ℕ} {q : ℝ},\n  0 < q →\n    ∀ (v : NonLocalLib.Application.C10.Space n)\n      (f : NonLocalLib.Application.C10.Space n → ℝ) (k : ℕ)\n      (x : NonLocalLib.Application.C10.Space n),\n      0 ≤ NonLocalLib.Application.E8.Boundary.level v f q k x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.nodes"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.mark",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "{n : ℕ} →\n  Set (NonLocalLib.Application.C10.Space n) → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.mark_int",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "theorem",
+      "start": 40,
+      "end": 43,
+      "signature": "∀ {n : ℕ} {S : Set (NonLocalLib.Application.C10.Space n)},\n  MeasurableSet S →\n    MeasureTheory.volume S ≠ ⊤ →\n      MeasureTheory.Integrable (NonLocalLib.Application.E8.Boundary.mark S)\n          MeasureTheory.volume ∧\n        ∫ (x : NonLocalLib.Application.C10.Space n),\n            NonLocalLib.Application.E8.Boundary.mark S x =\n          MeasureTheory.volume.real S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.mark"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.mark_nn",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {n : ℕ} (S : Set (NonLocalLib.Application.C10.Space n))\n  (x : NonLocalLib.Application.C10.Space n),\n  0 ≤ NonLocalLib.Application.E8.Boundary.mark S x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.mark"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.mass",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "ℝ → ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.mass_pos",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "theorem",
+      "start": 49,
+      "end": 49,
+      "signature": "∀ {q : ℝ}, 0 < q → ∀ (k : ℕ), 0 < NonLocalLib.Application.E8.Boundary.mass q k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.moll",
+      "module": "NonLocalLib.Application.E8BoundaryMollify",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{n : ℕ} → ℕ → (NonLocalLib.Application.C10.Space n → ℝ) → (PiLp 2 fun x => ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.law",
+        "NonLocalLib.Application.C10.Average.mean",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.moll_barrier",
+      "module": "NonLocalLib.Application.E8BoundaryInterior",
+      "kind": "theorem",
+      "start": 31,
+      "end": 47,
+      "signature": "∀ {n : ℕ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {S : Set (NonLocalLib.Application.C10.Space n)},\n  NonLocalLib.Application.E8.Boundary.Matches S 0 u →\n    ∀ᶠ (k : ℕ) in Filter.atTop,\n      NonLocalLib.Application.E8.Boundary.Matches S 0\n        (NonLocalLib.Application.E8.Boundary.moll k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.Motion",
+        "NonLocalLib.Application.C10.Average.inRadius",
+        "NonLocalLib.Application.C10.Average.law",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Average.radius",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.moll"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.moll_limit",
+      "module": "NonLocalLib.Application.E8BoundaryMollify",
+      "kind": "theorem",
+      "start": 52,
+      "end": 59,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    Filter.Tendsto\n      (fun k =>\n        NonLocalLib.Application.E8.Boundary.energy s\n          (u - NonLocalLib.Application.E8.Boundary.moll k u))\n      Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.law",
+        "NonLocalLib.Application.C10.Average.mean",
+        "NonLocalLib.Application.C10.Average.meanConverges",
+        "NonLocalLib.Application.C10.Average.moveBase",
+        "NonLocalLib.Application.C10.Average.movePoint",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_moll",
+        "NonLocalLib.Application.E8.Boundary.jump_sub",
+        "NonLocalLib.Application.E8.Boundary.moll",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.moll_smooth",
+      "module": "NonLocalLib.Application.E8BoundaryMollify",
+      "kind": "theorem",
+      "start": 43,
+      "end": 44,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    ∀ (k : ℕ), ContDiff ℝ (↑⊤) (NonLocalLib.Application.E8.Boundary.moll k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.smooth",
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.moll"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.movesq",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{n : ℕ} →\n  (NonLocalLib.Application.C10.Space n → ℝ) → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.movesq_ball",
+      "module": "NonLocalLib.Application.E8BoundaryBall",
+      "kind": "theorem",
+      "start": 44,
+      "end": 76,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ},\n  0 < s →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      ∀ (h : NonLocalLib.Application.C10.Space n),\n        MeasureTheory.volume.real (Metric.ball 0 ‖h‖) *\n            NonLocalLib.Application.E8.Boundary.movesq f h ≤\n          4 * (2 * ‖h‖) ^ (↑n + 2 * s) *\n            NonLocalLib.Application.E8.Boundary.sq\n              (NonLocalLib.Application.E8.Boundary.pairs n)\n              (NonLocalLib.Application.E8.Boundary.jump s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.mark",
+        "NonLocalLib.Application.E8.Boundary.mark_int",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.movesq_le",
+        "NonLocalLib.Application.E8.Boundary.movesq_split",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sectionSq",
+        "NonLocalLib.Application.E8.Boundary.section_int",
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.movesq_le",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "theorem",
+      "start": 61,
+      "end": 72,
+      "signature": "∀ {n : ℕ} {s R : ℝ} {h : NonLocalLib.Application.C10.Space n},\n  0 < s →\n    ∀ (f : NonLocalLib.Application.C10.Space n → ℝ),\n      ‖h‖ ≤ R →\n        NonLocalLib.Application.E8.Boundary.movesq f h ≤\n          R ^ (↑n + 2 * s) * NonLocalLib.Application.E8.Boundary.sectionSq s f h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.sectionSq",
+        "NonLocalLib.Application.E8.Boundary.section_identity",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.movesq_split",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "theorem",
+      "start": 36,
+      "end": 49,
+      "signature": "∀ {n : ℕ} {f : NonLocalLib.Application.C10.Space n → ℝ},\n  MeasureTheory.MemLp f 2 MeasureTheory.volume →\n    ∀ (h z : NonLocalLib.Application.C10.Space n),\n      NonLocalLib.Application.E8.Boundary.movesq f h ≤\n        2 *\n          (NonLocalLib.Application.E8.Boundary.movesq f z +\n            NonLocalLib.Application.E8.Boundary.movesq f (z - h))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.inc_lp",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.node_sq",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "theorem",
+      "start": 58,
+      "end": 63,
+      "signature": "∀ {n k : ℕ} {q : ℝ} {i : ℕ},\n  0 < q →\n    ∀ (v : NonLocalLib.Application.C10.Space n)\n      (f : NonLocalLib.Application.C10.Space n → ℝ)\n      (x : NonLocalLib.Application.C10.Space n),\n      i < 2 ^ k →\n        NonLocalLib.Application.E8.Boundary.nodes v f k i x ^ 2 ≤\n          q ^ k * NonLocalLib.Application.E8.Boundary.level v f q k x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.nodes"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.nodes",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C10.Space n →\n    (NonLocalLib.Application.C10.Space n → ℝ) →\n      ℕ → ℕ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.not_approx",
+      "module": "NonLocalLib.Application.E8BoundaryGap",
+      "kind": "theorem",
+      "start": 50,
+      "end": 58,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      Ω.Nonempty →\n        1 / 2 < s → ¬NonLocalLib.Application.E8.Boundary.Approximable s Ω fun x => 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.Outside",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.error_bound",
+        "NonLocalLib.Application.E8.Boundary.gridConst",
+        "NonLocalLib.Application.E8.Boundary.gridConst_pos",
+        "NonLocalLib.Application.E8.Boundary.outside_exists",
+        "NonLocalLib.Application.E8.Boundary.vol_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.outside_exists",
+      "module": "NonLocalLib.Application.E8BoundaryExit",
+      "kind": "theorem",
+      "start": 35,
+      "end": 45,
+      "signature": "∀ {n : ℕ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  Bornology.IsBounded Ω → ∃ v, NonLocalLib.Application.E8.Boundary.Outside Ω v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Outside"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.pair_fades",
+      "module": "NonLocalLib.Application.E8BoundaryAverage",
+      "kind": "theorem",
+      "start": 29,
+      "end": 39,
+      "signature": "∀ {n : ℕ} {g : ℕ → NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Fades MeasureTheory.volume g →\n    ∀ (s : ℝ),\n      NonLocalLib.Application.E8.Boundary.Fades\n        (NonLocalLib.Application.E8.Boundary.pairs n) fun k =>\n        NonLocalLib.Application.E8.Boundary.jump s (g k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.pairs",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 38,
+      "end": 38,
+      "signature": "(n : ℕ) →\n  MeasureTheory.Measure\n    (NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C10.Space n →\n    ℕ → ℕ → NonLocalLib.Application.C10.Space n → NonLocalLib.Application.C10.Space n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point_bound",
+      "module": "NonLocalLib.Application.E8BoundaryPoint",
+      "kind": "theorem",
+      "start": 31,
+      "end": 53,
+      "signature": "∀ {n k : ℕ} {q : ℝ} {i : ℕ},\n  0 < q →\n    ∀ (v : NonLocalLib.Application.C10.Space n)\n      (f : NonLocalLib.Application.C10.Space n → ℝ)\n      (x : NonLocalLib.Application.C10.Space n),\n      i < 2 ^ k →\n        f (NonLocalLib.Application.E8.Boundary.point v k i x) ^ 2 ≤\n          NonLocalLib.Application.E8.Boundary.mass q k *\n            NonLocalLib.Application.E8.Boundary.gridEnergy v f q k x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy_nn",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.level",
+        "NonLocalLib.Application.E8.Boundary.level_nn",
+        "NonLocalLib.Application.E8.Boundary.mass",
+        "NonLocalLib.Application.E8.Boundary.mass_pos",
+        "NonLocalLib.Application.E8.Boundary.node_sq",
+        "NonLocalLib.Application.E8.Boundary.nodes",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.point_even",
+        "NonLocalLib.Application.E8.Boundary.point_succ",
+        "NonLocalLib.Application.E8.Boundary.point_zero",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.weighted"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point_end",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 58,
+      "end": 60,
+      "signature": "∀ {n : ℕ} (v x : NonLocalLib.Application.C10.Space n) (k : ℕ),\n  NonLocalLib.Application.E8.Boundary.point v k (2 ^ k) x = x + v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point_even",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 54,
+      "end": 56,
+      "signature": "∀ {n : ℕ} (v x : NonLocalLib.Application.C10.Space n) (k i : ℕ),\n  NonLocalLib.Application.E8.Boundary.point v (k + 1) (2 * i) x =\n    NonLocalLib.Application.E8.Boundary.point v k i x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.step_eq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point_succ",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 50,
+      "end": 52,
+      "signature": "∀ {n : ℕ} (v x : NonLocalLib.Application.C10.Space n) (k i : ℕ),\n  NonLocalLib.Application.E8.Boundary.point v k (i + 1) x =\n    NonLocalLib.Application.E8.Boundary.point v k i x +\n      NonLocalLib.Application.E8.Boundary.step v k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.point_zero",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 48,
+      "end": 48,
+      "signature": "∀ {n : ℕ} (v x : NonLocalLib.Application.C10.Space n) (k : ℕ),\n  NonLocalLib.Application.E8.Boundary.point v k 0 x = x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.remove_boundary",
+      "module": "NonLocalLib.Application.E8BoundaryCorrection",
+      "kind": "theorem",
+      "start": 56,
+      "end": 63,
+      "signature": "∀ {n : ℕ} {s B ε : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  0 < s →\n    s ≤ 1 / 2 →\n      Bornology.IsBounded Ω →\n        Ω.Nonempty →\n          NonLocalLib.Application.E8.Boundary.LocalGraphs (frontier Ω) →\n            NonLocalLib.Application.E8.Boundary.Whole s u →\n              (∀ (x : NonLocalLib.Application.C10.Space n), |u x| ≤ B) →\n                0 < ε →\n                  ∃ v,\n                    NonLocalLib.Application.E8.Boundary.Whole s v ∧\n                      NonLocalLib.Application.E8.Boundary.Matches (frontier Ω) 0 v ∧\n                        NonLocalLib.Application.E8.Boundary.energy s (u - v) < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.LocalGraphs",
+        "NonLocalLib.Application.E8.Boundary.Matches",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.sub",
+        "NonLocalLib.Application.E8.Boundary.boundary_data",
+        "NonLocalLib.Application.E8.Boundary.correction",
+        "NonLocalLib.Application.E8.Boundary.energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sample_ae",
+      "module": "NonLocalLib.Application.E8BoundaryExit",
+      "kind": "theorem",
+      "start": 69,
+      "end": 82,
+      "signature": "∀ {n : ℕ} {u f : NonLocalLib.Application.C10.Space n → ℝ}\n  {v : NonLocalLib.Application.C10.Space n}\n  {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  IsOpen Ω →\n    NonLocalLib.Application.E8.Boundary.Outside Ω v →\n      NonLocalLib.Application.E8.Boundary.Test Ω u →\n        (f =ᵐ[MeasureTheory.volume.restrict Ω] fun x => 1 - u x) →\n          ∃ k,\n            ∀ᵐ (x : NonLocalLib.Application.C10.Space n),\n              x ∈ Ω →\n                ∃ i < 2 ^ k, f (NonLocalLib.Application.E8.Boundary.point v k i x) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Outside",
+        "NonLocalLib.Application.E8.Boundary.Test",
+        "NonLocalLib.Application.E8.Boundary.exit_sample",
+        "NonLocalLib.Application.E8.Boundary.point",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sectionSq",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "definition",
+      "start": 51,
+      "end": 51,
+      "signature": "{n : ℕ} →\n  ℝ → (NonLocalLib.Application.C10.Space n → ℝ) → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.section_identity",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "theorem",
+      "start": 53,
+      "end": 55,
+      "signature": "∀ {n : ℕ} (s : ℝ) (f : NonLocalLib.Application.C10.Space n → ℝ)\n  (h : NonLocalLib.Application.C10.Space n),\n  NonLocalLib.Application.E8.Boundary.sectionSq s f h =\n    NonLocalLib.Application.E8.Boundary.movesq f h * ‖h‖ ^ (-(↑n + 2 * s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_sq",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.sectionSq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.section_int",
+      "module": "NonLocalLib.Application.E8BoundaryIncrement",
+      "kind": "theorem",
+      "start": 57,
+      "end": 59,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s f →\n    MeasureTheory.Integrable (NonLocalLib.Application.E8.Boundary.sectionSq s f)\n        MeasureTheory.volume ∧\n      ∫ (h : NonLocalLib.Application.C10.Space n),\n          NonLocalLib.Application.E8.Boundary.sectionSq s f h =\n        NonLocalLib.Application.E8.Boundary.sq\n          (NonLocalLib.Application.E8.Boundary.pairs n)\n          (NonLocalLib.Application.E8.Boundary.jump s f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sectionSq",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.series",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.decay"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.series_pos",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "theorem",
+      "start": 33,
+      "end": 34,
+      "signature": "∀ {s : ℝ}, 1 / 2 < s → 0 < NonLocalLib.Application.E8.Boundary.series s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_lt",
+        "NonLocalLib.Application.E8.Boundary.series"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.shifted",
+      "module": "NonLocalLib.Application.E8BoundaryTaper",
+      "kind": "definition",
+      "start": 47,
+      "end": 47,
+      "signature": "{n : ℕ} →\n  NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n →\n    NonLocalLib.Application.C10.Space n × NonLocalLib.Application.C10.Space n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.spacing",
+      "module": "NonLocalLib.Application.E8BoundaryGraph",
+      "kind": "definition",
+      "start": 59,
+      "end": 59,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 54,
+      "end": 54,
+      "signature": "{Y : Type u_1} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_add",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 37,
+      "end": 46,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F G : Y → ℝ},\n  MeasureTheory.MemLp F 2 μ →\n    MeasureTheory.MemLp G 2 μ →\n      NonLocalLib.Application.E8.Boundary.sq μ (F + G) ≤\n        2 *\n          (NonLocalLib.Application.E8.Boundary.sq μ F +\n            NonLocalLib.Application.E8.Boundary.sq μ G)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_eventually",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "theorem",
+      "start": 56,
+      "end": 68,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F : Y → ℝ},\n  MeasureTheory.MemLp F 2 μ →\n    ∀ {g : ℕ → Y → ℝ},\n      (∀ (k : ℕ), MeasureTheory.MemLp (g k) 2 μ) →\n        NonLocalLib.Application.E8.Boundary.Fades μ g →\n          ∀ᶠ (k : ℕ) in Filter.atTop,\n            NonLocalLib.Application.E8.Boundary.sq μ (F + g k) ≤\n              NonLocalLib.Application.E8.Boundary.sq μ F +\n                  2 * NonLocalLib.Application.E8.Boundary.sq μ (g k) +\n                1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.excess",
+        "NonLocalLib.Application.E8.Boundary.excess_bound",
+        "NonLocalLib.Application.E8.Boundary.excess_int",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_excess",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_excess",
+      "module": "NonLocalLib.Application.E8BoundaryOverlap",
+      "kind": "theorem",
+      "start": 43,
+      "end": 52,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F G : Y → ℝ},\n  MeasureTheory.MemLp F 2 μ →\n    MeasureTheory.MemLp G 2 μ →\n      NonLocalLib.Application.E8.Boundary.sq μ (F + G) ≤\n        NonLocalLib.Application.E8.Boundary.sq μ F +\n            2 * NonLocalLib.Application.E8.Boundary.sq μ G +\n          ∫ (y : Y), NonLocalLib.Application.E8.Boundary.excess F G y ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.excess",
+        "NonLocalLib.Application.E8.Boundary.excess_int",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_int",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F : Y → ℝ},\n  MeasureTheory.MemLp F 2 μ → MeasureTheory.Integrable (fun y => F y ^ 2) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_limit",
+      "module": "NonLocalLib.Application.E8BoundaryLimit",
+      "kind": "theorem",
+      "start": 38,
+      "end": 58,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {F : Y → ℝ}\n  {g : ℕ → Y → ℝ},\n  MeasureTheory.MemLp F 2 μ →\n    (∀ (k : ℕ), MeasureTheory.MemLp (g k) 2 μ) →\n      (NonLocalLib.Application.E8.Boundary.Fades μ fun k => F - g k) →\n        (∀ (k : ℕ) (y : Y), ‖g k y‖ ≤ ‖F y‖) →\n          Filter.Tendsto (fun k => NonLocalLib.Application.E8.Boundary.sq μ (F - g k))\n            Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_int"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_nn",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 31,
+      "end": 32,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] (μ : MeasureTheory.Measure Y) (F : Y → ℝ),\n  0 ≤ NonLocalLib.Application.E8.Boundary.sq μ F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.sq_scale",
+      "module": "NonLocalLib.Application.E8BoundaryArithmetic",
+      "kind": "theorem",
+      "start": 48,
+      "end": 50,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] (a : ℝ) (μ : MeasureTheory.Measure Y)\n  (F : Y → ℝ),\n  (NonLocalLib.Application.E8.Boundary.sq μ fun y => a * F y) =\n    a ^ 2 * NonLocalLib.Application.E8.Boundary.sq μ F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.step",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{n : ℕ} → NonLocalLib.Application.C10.Space n → ℕ → NonLocalLib.Application.C10.Space n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.step_eq",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ {n : ℕ} (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n  2 • NonLocalLib.Application.E8.Boundary.step v (k + 1) =\n    NonLocalLib.Application.E8.Boundary.step v k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.step_norm",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 38,
+      "end": 39,
+      "signature": "∀ {n : ℕ} (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n  ‖NonLocalLib.Application.E8.Boundary.step v k‖ = (1 / 2) ^ k * ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.step"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.step_rate",
+      "module": "NonLocalLib.Application.E8BoundaryRatio",
+      "kind": "theorem",
+      "start": 57,
+      "end": 65,
+      "signature": "∀ {n : ℕ} (s : ℝ) (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n  2 ^ k *\n      (NonLocalLib.Application.E8.Boundary.transConst n s *\n        ‖NonLocalLib.Application.E8.Boundary.step v (k + 1)‖ ^ (2 * s)) =\n    (NonLocalLib.Application.E8.Boundary.decay s ^ k) ^ 2 *\n      NonLocalLib.Application.E8.Boundary.directionConst s v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_sq",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.step_norm",
+        "NonLocalLib.Application.E8.Boundary.transConst"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.step_small",
+      "module": "NonLocalLib.Application.E8BoundaryDyadic",
+      "kind": "theorem",
+      "start": 41,
+      "end": 46,
+      "signature": "∀ {n : ℕ} {ε : ℝ} (v : NonLocalLib.Application.C10.Space n),\n  0 < ε → ∃ m, ‖NonLocalLib.Application.E8.Boundary.step v m‖ < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.step",
+        "NonLocalLib.Application.E8.Boundary.step_norm"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.strict_inclusion",
+      "module": "NonLocalLib.Application.E8BoundaryGap",
+      "kind": "theorem",
+      "start": 60,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s : ℝ} {Ω : Set (NonLocalLib.Application.C10.Space n)} [NeZero n],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      Ω.Nonempty →\n        1 / 2 < s →\n          s < 1 →\n            NonLocalLib.Application.E8.Boundary.Hzero s Ω ⊂\n              NonLocalLib.Application.E8.Boundary.H s Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Approximable",
+        "NonLocalLib.Application.E8.Boundary.H",
+        "NonLocalLib.Application.E8.Boundary.Hzero",
+        "NonLocalLib.Application.E8.Boundary.constant_domain",
+        "NonLocalLib.Application.E8.Boundary.not_approx"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.taperCost",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "definition",
+      "start": 38,
+      "end": 39,
+      "signature": "{n : ℕ} → ℝ → ℝ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.taper_int",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "theorem",
+      "start": 52,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s δ : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      0 < δ →\n        MeasureTheory.Integrable (NonLocalLib.Application.E8.Boundary.taperCost s δ)\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E12Energy.gain",
+        "NonLocalLib.Application.E12Energy.gain_int",
+        "NonLocalLib.Application.E8.Boundary.dilate",
+        "NonLocalLib.Application.E8.Boundary.taperCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.taper_nn",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "theorem",
+      "start": 41,
+      "end": 42,
+      "signature": "∀ {n : ℕ} (s δ : ℝ) (h : NonLocalLib.Application.C10.Space n),\n  0 ≤ NonLocalLib.Application.E8.Boundary.taperCost s δ h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.taperCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.taper_value",
+      "module": "NonLocalLib.Application.E8BoundaryScale",
+      "kind": "theorem",
+      "start": 59,
+      "end": 64,
+      "signature": "∀ {δ : ℝ} (n : ℕ) (s : ℝ),\n  0 < δ →\n    ∫ (h : NonLocalLib.Application.C10.Space n),\n        NonLocalLib.Application.E8.Boundary.taperCost s δ h =\n      δ ^ (-(2 * s)) * NonLocalLib.Application.E8.Boundary.budget n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E12Energy.gain",
+        "NonLocalLib.Application.E8.Boundary.budget",
+        "NonLocalLib.Application.E8.Boundary.dilate",
+        "NonLocalLib.Application.E8.Boundary.taperCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.transConst",
+      "module": "NonLocalLib.Application.E8BoundaryTranslation",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.ballVolume"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.transConst_pos",
+      "module": "NonLocalLib.Application.E8BoundaryTranslation",
+      "kind": "theorem",
+      "start": 33,
+      "end": 36,
+      "signature": "∀ (n : ℕ) (s : ℝ), 0 < NonLocalLib.Application.E8.Boundary.transConst n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.E8.Boundary.ballVolume",
+        "NonLocalLib.Application.E8.Boundary.ballVolume_pos",
+        "NonLocalLib.Application.E8.Boundary.transConst"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.translation",
+      "module": "NonLocalLib.Application.E8BoundaryTranslation",
+      "kind": "theorem",
+      "start": 38,
+      "end": 56,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ} [NeZero n],\n  0 < s →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      ∀ (h : NonLocalLib.Application.C10.Space n),\n        NonLocalLib.Application.E8.Boundary.movesq f h ≤\n          NonLocalLib.Application.E8.Boundary.transConst n s * ‖h‖ ^ (2 * s) *\n            NonLocalLib.Application.E8.Boundary.energy s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.ballVolume",
+        "NonLocalLib.Application.E8.Boundary.ballVolume_pos",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.energy_nn",
+        "NonLocalLib.Application.E8.Boundary.inc",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.movesq",
+        "NonLocalLib.Application.E8.Boundary.movesq_ball",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_nn",
+        "NonLocalLib.Application.E8.Boundary.transConst",
+        "NonLocalLib.Application.E8.Boundary.transConst_pos",
+        "NonLocalLib.Application.E8.Boundary.vol_scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.trim",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "definition",
+      "start": 42,
+      "end": 42,
+      "signature": "{n : ℕ} →\n  ℕ → (NonLocalLib.Application.C10.Space n → ℝ) → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.trim_fades",
+      "module": "NonLocalLib.Application.E8BoundaryLimit",
+      "kind": "theorem",
+      "start": 32,
+      "end": 36,
+      "signature": "∀ {n : ℕ} (u : NonLocalLib.Application.C10.Space n → ℝ),\n  NonLocalLib.Application.E8.Boundary.Fades MeasureTheory.volume fun k =>\n    u - NonLocalLib.Application.E8.Boundary.trim k u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.clip",
+        "NonLocalLib.Application.E8.Boundary.clip_eq",
+        "NonLocalLib.Application.E8.Boundary.trim"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.trim_le",
+      "module": "NonLocalLib.Application.E8BoundaryClip",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {n : ℕ} (u : NonLocalLib.Application.C10.Space n → ℝ) (k : ℕ)\n  (x : NonLocalLib.Application.C10.Space n),\n  ‖NonLocalLib.Application.E8.Boundary.trim k u x‖ ≤ ‖u x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.clip",
+        "NonLocalLib.Application.E8.Boundary.clip_eq",
+        "NonLocalLib.Application.E8.Boundary.clip_lip",
+        "NonLocalLib.Application.E8.Boundary.trim"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.trim_limit",
+      "module": "NonLocalLib.Application.E8BoundaryLimit",
+      "kind": "theorem",
+      "start": 60,
+      "end": 66,
+      "signature": "∀ {n : ℕ} {s : ℝ} {u : NonLocalLib.Application.C10.Space n → ℝ},\n  NonLocalLib.Application.E8.Boundary.Whole s u →\n    Filter.Tendsto\n      (fun k =>\n        NonLocalLib.Application.E8.Boundary.energy s\n          (u - NonLocalLib.Application.E8.Boundary.trim k u))\n      Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Fades",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.Whole.trimmed",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.jump",
+        "NonLocalLib.Application.E8.Boundary.jump_sub",
+        "NonLocalLib.Application.E8.Boundary.jump_trim_le",
+        "NonLocalLib.Application.E8.Boundary.pair_fades",
+        "NonLocalLib.Application.E8.Boundary.pairs",
+        "NonLocalLib.Application.E8.Boundary.sq",
+        "NonLocalLib.Application.E8.Boundary.sq_limit",
+        "NonLocalLib.Application.E8.Boundary.trim",
+        "NonLocalLib.Application.E8.Boundary.trim_fades",
+        "NonLocalLib.Application.E8.Boundary.trim_le"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.uniform_estimate",
+      "module": "NonLocalLib.Application.E8BoundaryUniform",
+      "kind": "theorem",
+      "start": 63,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {s : ℝ} {f : NonLocalLib.Application.C10.Space n → ℝ} [NeZero n],\n  1 / 2 < s →\n    NonLocalLib.Application.E8.Boundary.Whole s f →\n      ∀ (v : NonLocalLib.Application.C10.Space n) (k : ℕ),\n        NonLocalLib.Application.E8.Boundary.mass\n              (NonLocalLib.Application.E8.Boundary.decay s) k *\n            ∫ (x : NonLocalLib.Application.C10.Space n),\n              NonLocalLib.Application.E8.Boundary.gridEnergy v f\n                (NonLocalLib.Application.E8.Boundary.decay s) k x ≤\n          NonLocalLib.Application.E8.Boundary.gridConst s v *\n            NonLocalLib.Application.E8.Boundary.energy s f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.Whole",
+        "NonLocalLib.Application.E8.Boundary.decay",
+        "NonLocalLib.Application.E8.Boundary.decay_lt",
+        "NonLocalLib.Application.E8.Boundary.decay_pos",
+        "NonLocalLib.Application.E8.Boundary.directionConst",
+        "NonLocalLib.Application.E8.Boundary.energy",
+        "NonLocalLib.Application.E8.Boundary.geom_bound",
+        "NonLocalLib.Application.E8.Boundary.gridConst",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy",
+        "NonLocalLib.Application.E8.Boundary.gridEnergy_nn",
+        "NonLocalLib.Application.E8.Boundary.grid_integral",
+        "NonLocalLib.Application.E8.Boundary.mass",
+        "NonLocalLib.Application.E8.Boundary.series",
+        "NonLocalLib.Application.E8.Boundary.series_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.vol_pos",
+      "module": "NonLocalLib.Application.E8BoundaryBall",
+      "kind": "theorem",
+      "start": 29,
+      "end": 31,
+      "signature": "∀ {n : ℕ} {Ω : Set (NonLocalLib.Application.C10.Space n)},\n  IsOpen Ω → Bornology.IsBounded Ω → Ω.Nonempty → 0 < MeasureTheory.volume.real Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.vol_scale",
+      "module": "NonLocalLib.Application.E8BoundaryBall",
+      "kind": "theorem",
+      "start": 38,
+      "end": 42,
+      "signature": "∀ {n : ℕ} {r : ℝ} [NeZero n],\n  0 ≤ r →\n    MeasureTheory.volume.real (Metric.ball 0 r) =\n      r ^ n * NonLocalLib.Application.E8.Boundary.ballVolume n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space",
+        "NonLocalLib.Application.E8.Boundary.ballVolume"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.weight",
+      "module": "NonLocalLib.Application.E8BoundarySpace",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "{n : ℕ} → ℝ → NonLocalLib.Application.C10.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.weighted",
+      "module": "NonLocalLib.Application.E8BoundaryQuadratic",
+      "kind": "theorem",
+      "start": 51,
+      "end": 56,
+      "signature": "∀ {a b w z r t : ℝ},\n  0 < w → 0 < r → a ^ 2 ≤ w * z → b ^ 2 ≤ r * t → (a + b) ^ 2 ≤ (w + r) * (z + t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.width",
+      "module": "NonLocalLib.Application.E8BoundaryCritical",
+      "kind": "definition",
+      "start": 52,
+      "end": 52,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.E8.Boundary.widths",
+      "module": "NonLocalLib.Application.E8BoundaryCritical",
+      "kind": "theorem",
+      "start": 54,
+      "end": 56,
+      "signature": "∀ (k : ℕ),\n  0 < NonLocalLib.Application.E8.Boundary.width k ∧\n    2 * NonLocalLib.Application.E8.Boundary.width k ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C10.Average.radius",
+        "NonLocalLib.Application.E8.Boundary.width"
+      ]
     },
     {
       "name": "NonLocalLib.Application.E8.profile",
@@ -402839,14 +406301,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 11741,
-    "mappedTheorems": 1147,
+    "applicationTheorems": 11856,
+    "mappedTheorems": 1148,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "47ebed0269fb86bfe3138a122594cbef39f6b256b1ca86d7b66c381d1e37f0e8",
+    "NonLocalLib/Application.lean": "6ad4b4f556f77b2b161502e5f0766f089b706cf0bff1082cc110ddabd7bda5f1",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -403451,6 +406913,39 @@
     "NonLocalLib/Application/E7Drift.lean": "f2b4e01c9ee8c1b3f5cf7176fee573179730958231841757d35f55236987b737",
     "NonLocalLib/Application/E7Entropy.lean": "89b8b4923f09f09340e7f2914a372fc608c5b1966be0a0f0e92eb2722a708f8e",
     "NonLocalLib/Application/E8.lean": "5d6be851b02bd0acc6b5b451b67e62a4d4ce460818f31dcb7d3745f2e6414475",
+    "NonLocalLib/Application/E8BoundaryArithmetic.lean": "c9d23d1698c529485885feea0f08a058e6971535f234d08667694896227b8206",
+    "NonLocalLib/Application/E8BoundaryAverage.lean": "dd46ebd9e6aaa50bd0b7e559eb76b7eb2f871bc1a4697b291e53a31546fff63e",
+    "NonLocalLib/Application/E8BoundaryBall.lean": "0bdf832ac390fb2694fd4a3723c233c555b6666890b770c2c14cabf913dd8e47",
+    "NonLocalLib/Application/E8BoundaryBounded.lean": "db1c83dfce9964579d991a8ce21709d323042c317b20439c0785920089412b23",
+    "NonLocalLib/Application/E8BoundaryClip.lean": "e45724ffba14b4226f72e33c87473bd2d08bb12d8925b25d46020859811b7f54",
+    "NonLocalLib/Application/E8BoundaryCopies.lean": "c7347fffb0c7e0a25f29859b8559f212c1471f42a3e687e4bfe106cecfdf0494",
+    "NonLocalLib/Application/E8BoundaryCorrection.lean": "da580c84ee9b3590fb2a6944f84c877bcfdbfd8b68a9870f9773e8c891bb36d1",
+    "NonLocalLib/Application/E8BoundaryCritical.lean": "b99cbedd95e6d0da334ebf7409def209034ea8795f8d336efe70ca7de6a11458",
+    "NonLocalLib/Application/E8BoundaryDense.lean": "4e6f0d70f42d9f9bb52bf34872a5e49d7365ecdf32fa6bb262120acfb5d33296",
+    "NonLocalLib/Application/E8BoundaryDistance.lean": "be6c5e020ed0c4dbdba1601788a6f47bd72651631e09890d98a699deba98eb94",
+    "NonLocalLib/Application/E8BoundaryDyadic.lean": "4d70e16f2ae415b400d142d5c28b0833bde736b7fb6adb2c76ad4ed759959f81",
+    "NonLocalLib/Application/E8BoundaryEstimate.lean": "ebe6854e5d36096744774b55550fb9c1db42cbe0752f22eff62c0629b56ca6db",
+    "NonLocalLib/Application/E8BoundaryExit.lean": "f29d7f10ad30784334b218cdf9a5aedf92200e6e1c71dfcedb42e9da5cddda03",
+    "NonLocalLib/Application/E8BoundaryGap.lean": "f35ef9b2a9b38c4275d09973b74aae343f577e296bf38ff273a7a0dcbd442fde",
+    "NonLocalLib/Application/E8BoundaryGraph.lean": "ac85c41d8db422ee0e051aa09e427c0e3c2da57cd1f90ac0e34a98c5c3e318d0",
+    "NonLocalLib/Application/E8BoundaryIncrement.lean": "aa6c17f342af4d45bfd1e431a77dba42c0daf626cc707aae30807266f7faa2aa",
+    "NonLocalLib/Application/E8BoundaryInterior.lean": "466126ae04b220caaf06ec262822ea765921ba17db943a3ebb35a3cb0439a665",
+    "NonLocalLib/Application/E8BoundaryLevel.lean": "d2ee6636e70acfac4d0839a1a4e4f34e62b6c930eaedd578ff786bfe76a23250",
+    "NonLocalLib/Application/E8BoundaryLimit.lean": "0e321aca10c2b3b68ceb4396e4f431ee78765a00b068accab25083461fb6c162",
+    "NonLocalLib/Application/E8BoundaryMollify.lean": "93ca7e1d606382d9d5ce904b996551d30a8d61e5b1bc632cf950aeab9c32e2f9",
+    "NonLocalLib/Application/E8BoundaryOverlap.lean": "caf2c1ebb16268ec32972fed4db2e8a456d1c071fae639d90059daee32b10645",
+    "NonLocalLib/Application/E8BoundaryPacking.lean": "751d6d17ed218b7dd1feb1253c7a0e3fcb7c1be8e77803e0e17f523796685b79",
+    "NonLocalLib/Application/E8BoundaryPoint.lean": "4c09cb18ee4ce5d722e9dd9a3ed0fe733fc702180b944701786d0be6bad5ff67",
+    "NonLocalLib/Application/E8BoundaryProduct.lean": "4ba057b656e14a446cf864f1acd89111221f4d57d186a4956d70a7cb43705ca7",
+    "NonLocalLib/Application/E8BoundaryQuadratic.lean": "7aaa67bd0241104c3a86236dffcc5f133e165bd7cd2bcf090919a6e62d67d6c9",
+    "NonLocalLib/Application/E8BoundaryRatio.lean": "89077a59623667fdaa17363bbdda4171b1ec75ed531810e4314fbeaa12d0f405",
+    "NonLocalLib/Application/E8BoundaryScale.lean": "0fbecdd9d6a603850b61f037aa722b2eca0bbddc6851ebbbd91435ddb8fa30ce",
+    "NonLocalLib/Application/E8BoundarySpace.lean": "3bed5dfad8b993ccbf6b5fd917bf32f71d36e9dc2f4a58017e3a2efb0cb78bb8",
+    "NonLocalLib/Application/E8BoundaryTaper.lean": "9ed4e1fc978c36cb42d5b688b0a353a0f8e9a868ecbd7365a4e6e3da0ba75081",
+    "NonLocalLib/Application/E8BoundaryThreshold.lean": "d5db37424e28ab16e9de9b37e9c2c5161616ed6a0159665b6446f48a7502537d",
+    "NonLocalLib/Application/E8BoundaryTranslation.lean": "4bf5f2d8bd34300aba7c7a6a5a1d0a7050b59ae93e59e9353f2d6180d1b2373b",
+    "NonLocalLib/Application/E8BoundaryTube.lean": "5cb4e3620dd1fc891d09fda6298685c13b5f83e9515591a2464109987ed50fca",
+    "NonLocalLib/Application/E8BoundaryUniform.lean": "8465c3d3b562b7219626f2a6619992bad1b69e783277020bec2874db275bb908",
     "NonLocalLib/Application/E8Collar.lean": "662ea5d3f19b6ea360c35082dd6a3491e5054366b56df4b00583dc1f478cf994",
     "NonLocalLib/Application/E8Dual.lean": "55d32a10d02ae7987d0d450dfb177cba81507cc80aaf99e2eeb18e310d37c7f6",
     "NonLocalLib/Application/E8Green.lean": "8413c25d10011054b5d8fb3b7170e6cdcecb4b47aa8ee6974bd39f57c0157a42",
@@ -405607,7 +409102,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "ef0c078e56912e804454e46bb282a93cc1c71dd30107a2a46b4e03e40e3e48e5",
+    "editions.json": "758b2ed32a1fad1bb29deec045152a1e431317afdfdb38af298a378bf5e59209",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -405616,7 +409111,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "49bad20dcfe917a87bc72e214114c553c214c5024d77a659a783494a3d67dab8"
+    "targets.json": "14fb88ea323a82a71034e912d49de43012be6ec0f8fa62eb05ba591d06307d6b"
   },
-  "digest": "68ebaf1a39622949d88b2f8fbd1c9fe052e7f86a96c6f6ef70d34b667e8578c5"
+  "digest": "d5e5eb23223dbbefc833325b917f0db19b700dfc304bcda0ce0d2fc79c019ed7"
 }
