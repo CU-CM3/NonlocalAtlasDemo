@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 42873,
+  "constants": 43168,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -1232,6 +1232,28 @@
       "NonLocalLib.Application.C7Forms",
       "NonLocalLib.Application.C7Fubini",
       "NonLocalLib.Application.C7Graph",
+      "NonLocalLib.Application.C7InteriorAnchor",
+      "NonLocalLib.Application.C7InteriorBounds",
+      "NonLocalLib.Application.C7InteriorCommutator",
+      "NonLocalLib.Application.C7InteriorCutoff",
+      "NonLocalLib.Application.C7InteriorDirections",
+      "NonLocalLib.Application.C7InteriorEnergy",
+      "NonLocalLib.Application.C7InteriorExchange",
+      "NonLocalLib.Application.C7InteriorFrequencies",
+      "NonLocalLib.Application.C7InteriorLimit",
+      "NonLocalLib.Application.C7InteriorMultiply",
+      "NonLocalLib.Application.C7InteriorPaired",
+      "NonLocalLib.Application.C7InteriorPoincare",
+      "NonLocalLib.Application.C7InteriorProjection",
+      "NonLocalLib.Application.C7InteriorShift",
+      "NonLocalLib.Application.C7InteriorSobolev",
+      "NonLocalLib.Application.C7InteriorSpectrum",
+      "NonLocalLib.Application.C7InteriorSystem",
+      "NonLocalLib.Application.C7InteriorTheorem",
+      "NonLocalLib.Application.C7InteriorTruncated",
+      "NonLocalLib.Application.C7InteriorUniform",
+      "NonLocalLib.Application.C7InteriorVariation",
+      "NonLocalLib.Application.C7InteriorZone",
       "NonLocalLib.Application.C7Korn",
       "NonLocalLib.Application.C7Lifting",
       "NonLocalLib.Application.C7RoundTwo",
@@ -4545,6 +4567,170 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Variational"
+    ],
+    "NonLocalLib.Application.C7InteriorAnchor": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorDirections",
+      "NonLocalLib.Application.C7InteriorEnergy"
+    ],
+    "NonLocalLib.Application.C7InteriorBounds": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorEnergy"
+    ],
+    "NonLocalLib.Application.C7InteriorCommutator": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorVariation"
+    ],
+    "NonLocalLib.Application.C7InteriorCutoff": [
+      "Mathlib.Analysis.Calculus.ContDiff.Comp",
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.C7InteriorDirections": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorProjection"
+    ],
+    "NonLocalLib.Application.C7InteriorEnergy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorProjection"
+    ],
+    "NonLocalLib.Application.C7InteriorExchange": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorTruncated"
+    ],
+    "NonLocalLib.Application.C7InteriorFrequencies": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorSpectrum"
+    ],
+    "NonLocalLib.Application.C7InteriorLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorFrequencies",
+      "NonLocalLib.Application.E6ContinueEnergy"
+    ],
+    "NonLocalLib.Application.C7InteriorMultiply": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorCutoff",
+      "NonLocalLib.Application.C7InteriorPoincare"
+    ],
+    "NonLocalLib.Application.C7InteriorPaired": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorMultiply"
+    ],
+    "NonLocalLib.Application.C7InteriorPoincare": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorAnchor",
+      "NonLocalLib.Application.C7InteriorZone"
+    ],
+    "NonLocalLib.Application.C7InteriorProjection": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorShift"
+    ],
+    "NonLocalLib.Application.C7InteriorShift": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7Korn"
+    ],
+    "NonLocalLib.Application.C7InteriorSobolev": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorLimit"
+    ],
+    "NonLocalLib.Application.C7InteriorSpectrum": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorUniform",
+      "NonLocalLib.Application.C9DirichletIncrement"
+    ],
+    "NonLocalLib.Application.C7InteriorSystem": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorPoincare"
+    ],
+    "NonLocalLib.Application.C7InteriorTheorem": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorSobolev",
+      "NonLocalLib.Application.C7InteriorSystem"
+    ],
+    "NonLocalLib.Application.C7InteriorTruncated": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorCommutator"
+    ],
+    "NonLocalLib.Application.C7InteriorUniform": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorExchange"
+    ],
+    "NonLocalLib.Application.C7InteriorVariation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorPaired"
+    ],
+    "NonLocalLib.Application.C7InteriorZone": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.C7InteriorBounds"
     ],
     "NonLocalLib.Application.C7Korn": [
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
@@ -46535,6 +46721,3017 @@
         "NonLocalLib.Kernel.RadialDerivative.testData"
       ],
       "claim": "C2-P5.6@2"
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Admits",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "definition",
+      "start": 36,
+      "end": 36,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            (E → ℝ) → ↥(NonLocalLib.Application.C7.Interior.Fields E E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Admits.diff",
+      "module": "NonLocalLib.Application.C7InteriorExchange",
+      "kind": "theorem",
+      "start": 34,
+      "end": 42,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)},\n  NonLocalLib.Application.C7.Interior.Admits k u →\n    NonLocalLib.Application.C7.Interior.Law s b k →\n      ∀ (h : E),\n        NonLocalLib.Application.C7.Interior.Admits k\n          ((NonLocalLib.Application.C7.Interior.diff h) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_diff",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_meas",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut",
+      "module": "NonLocalLib.Application.C7InteriorCutoff",
+      "kind": "inductive",
+      "start": 33,
+      "end": 38,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.admits",
+      "module": "NonLocalLib.Application.C7InteriorVariation",
+      "kind": "theorem",
+      "start": 61,
+      "end": 75,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {η : E → ℝ} {A : ℝ} [Nontrivial E] (h : NonLocalLib.Application.C7.Interior.Cut η A),\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    NonLocalLib.Application.C7.Interior.Admits k u →\n      NonLocalLib.Application.C7.Interior.Admits k (h.mul u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ax",
+        "NonLocalLib.Application.C7.Interior.Cut.product_bound",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.moment_int",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_le",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_apply",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_meas",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.moment",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7.Interior.scale_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.bond_error",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 88,
+      "end": 98,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (u v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  |inner ℝ ((NonLocalLib.Application.C7.Interior.bond z) (h.mul u))\n          ((NonLocalLib.Application.C7.Interior.bond z) v) -\n        inner ℝ ((NonLocalLib.Application.C7.Interior.bond z) u)\n          ((NonLocalLib.Application.C7.Interior.bond z) (h.mul v))| ≤\n    (2 *\n          (A * NonLocalLib.Application.C7.Interior.scale z *\n            ‖(NonLocalLib.Application.C7.Interior.bond z) u‖) +\n        A * NonLocalLib.Application.C7.Interior.scale z ^ 2 * ‖u‖) *\n      ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ax",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_symmetric",
+        "NonLocalLib.Application.C7.Interior.Cut.paired_bound",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_le",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_apply",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7.Interior.scale_nn",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.square_pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.error",
+      "module": "NonLocalLib.Application.C7InteriorCommutator",
+      "kind": "theorem",
+      "start": 36,
+      "end": 61,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {η : E → ℝ} {A : ℝ} [Nontrivial E] (h : NonLocalLib.Application.C7.Interior.Cut η A),\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    NonLocalLib.Application.C7.Interior.Admits k u →\n      NonLocalLib.Application.C7.Interior.Admits k v →\n        ∀ {L : ℝ},\n          0 < L →\n            |NonLocalLib.Application.C7.Interior.form k (h.mul u) v -\n                  NonLocalLib.Application.C7.Interior.form k u (h.mul v)| ≤\n              A *\n                  (NonLocalLib.Application.C7.Interior.form k u u / L +\n                    (∫ (z : E), NonLocalLib.Application.C7.Interior.moment k z) *\n                      (L + ‖u‖)) *\n                ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.admits",
+        "NonLocalLib.Application.C7.Interior.Cut.bond_error",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.moment_int",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.form_diag",
+        "NonLocalLib.Application.C7.Interior.form_integrable",
+        "NonLocalLib.Application.C7.Interior.moment",
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.localize",
+      "module": "NonLocalLib.Application.C7InteriorCommutator",
+      "kind": "theorem",
+      "start": 63,
+      "end": 89,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {Ω : Set E} {η : E → ℝ} {A : ℝ} [Nontrivial E]\n  (h : NonLocalLib.Application.C7.Interior.Cut η A),\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    Bornology.IsBounded Ω →\n      tsupport η ⊆ Ω →\n        ∃ C,\n          0 < C ∧\n            ∀ (f u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n              NonLocalLib.Application.C7.Interior.Solves Ω k f u →\n                ∀ (v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n                  NonLocalLib.Application.C7.Interior.Admits k v →\n                    |NonLocalLib.Application.C7.Interior.form k (h.mul u) v| ≤\n                      C * ‖f‖ * ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.admits",
+        "NonLocalLib.Application.C7.Interior.Cut.error",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_norm",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_supported",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.a_priori",
+        "NonLocalLib.Application.C7.Interior.Law.moment_nn",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.moment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mem",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 35,
+      "end": 41,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ},\n  NonLocalLib.Application.C7.Interior.Cut η A →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      MeasureTheory.MemLp (fun x => η x • ↑↑f x) 2 MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "definition",
+      "start": 43,
+      "end": 43,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [InnerProductSpace ℝ V] →\n                  {η : E → ℝ} →\n                    {A : ℝ} →\n                      NonLocalLib.Application.C7.Interior.Cut η A →\n                        ↥(NonLocalLib.Application.C7.Interior.Fields E V) →\n                          ↥(MeasureTheory.Lp V 2 MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mem",
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 45,
+      "end": 46,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ∀ᵐ (x : E), ↑↑(h.mul f) x = η x • ↑↑f x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mem",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul_ax",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 60,
+      "end": 64,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  (NonLocalLib.Application.C7.Interior.ax z) (h.mul u) =\n    h.mul ((NonLocalLib.Application.C7.Interior.ax z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul_norm",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 48,
+      "end": 52,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)), ‖h.mul f‖ ≤ A * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul_supported",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 54,
+      "end": 58,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {Ω : Set E} {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A),\n  tsupport η ⊆ Ω →\n    ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n      NonLocalLib.Application.C7.Interior.Supported Ω (h.mul u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Supported"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.mul_symmetric",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 66,
+      "end": 71,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A)\n  (f g : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  inner ℝ (h.mul f) g = inner ℝ f (h.mul g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.offset",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "definition",
+      "start": 73,
+      "end": 74,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [InnerProductSpace ℝ V] →\n                  {η : E → ℝ} →\n                    {A : ℝ} →\n                      NonLocalLib.Application.C7.Interior.Cut η A →\n                        E →\n                          ↥(NonLocalLib.Application.C7.Interior.Fields E V) →\n                            ↥(NonLocalLib.Application.C7.Interior.Fields E V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.offset_ae",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 76,
+      "end": 83,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ∀ᵐ (x : E), ↑↑(h.offset z f) x = (η (x + z) - η x) • ↑↑f x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.offset_bound",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 85,
+      "end": 90,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖h.offset z f‖ ≤ A * NonLocalLib.Application.C7.Interior.scale z * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_ae",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.paired",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 58,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.squareDiff z) (h.mul f) -\n      h.mul ((NonLocalLib.Application.C7.Interior.squareDiff z) f) =\n    -(h.offset z ((NonLocalLib.Application.C7.Interior.diff z) f) +\n          h.offset (-z) ((NonLocalLib.Application.C7.Interior.diff (-z)) f) +\n        (h.offset z f + h.offset (-z) f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_ae",
+        "NonLocalLib.Application.C7.Interior.Cut.product",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.square_sum",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.paired_bound",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 80,
+      "end": 86,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖(NonLocalLib.Application.C7.Interior.squareDiff z) (h.mul f) -\n        h.mul ((NonLocalLib.Application.C7.Interior.squareDiff z) f)‖ ≤\n    2 *\n        (A * NonLocalLib.Application.C7.Interior.scale z *\n          ‖(NonLocalLib.Application.C7.Interior.diff z) f‖) +\n      A * NonLocalLib.Application.C7.Interior.scale z ^ 2 * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_bound",
+        "NonLocalLib.Application.C7.Interior.Cut.paired",
+        "NonLocalLib.Application.C7.Interior.Cut.second_bound",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_neg_norm",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.product",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 92,
+      "end": 100,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.diff z) (h.mul f) =\n    h.mul ((NonLocalLib.Application.C7.Interior.diff z) f) +\n      h.offset z ((NonLocalLib.Application.C7.Interior.tr z) f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_ae",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.product_bound",
+      "module": "NonLocalLib.Application.C7InteriorMultiply",
+      "kind": "theorem",
+      "start": 102,
+      "end": 106,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖(NonLocalLib.Application.C7.Interior.diff z) (h.mul f)‖ ≤\n    A * ‖(NonLocalLib.Application.C7.Interior.diff z) f‖ +\n      A * NonLocalLib.Application.C7.Interior.scale z * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_norm",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_bound",
+        "NonLocalLib.Application.C7.Interior.Cut.product",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.second_bound",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 50,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  {η : E → ℝ} {A : ℝ} (h : NonLocalLib.Application.C7.Interior.Cut η A) (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖h.offset z f + h.offset (-z) f‖ ≤\n    A * NonLocalLib.Application.C7.Interior.scale z ^ 2 * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.offset",
+        "NonLocalLib.Application.C7.Interior.Cut.offset_ae",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Cut.uniform",
+      "module": "NonLocalLib.Application.C7InteriorUniform",
+      "kind": "theorem",
+      "start": 68,
+      "end": 89,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {Ω : Set E} {η : E → ℝ} {A : ℝ} [Nontrivial E]\n  (h : NonLocalLib.Application.C7.Interior.Cut η A),\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    Bornology.IsBounded Ω →\n      tsupport η ⊆ Ω →\n        ∃ C,\n          0 < C ∧\n            ∀ (f u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n              NonLocalLib.Application.C7.Interior.Solves Ω k f u →\n                ∀ (g : E → ℝ),\n                  NonLocalLib.Application.C7.Interior.Weight s g →\n                    ‖NonLocalLib.Application.C7.Interior.op g (h.mul u)‖ ≤ C * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.admits",
+        "NonLocalLib.Application.C7.Interior.Cut.localize",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_norm",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.a_priori",
+        "NonLocalLib.Application.C7.Interior.Law.double",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.admits",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Dirichlet",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "definition",
+      "start": 72,
+      "end": 74,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            Set E →\n              (E → ℝ) →\n                ↥(NonLocalLib.Application.C7.Interior.Fields E E) →\n                  ↥(NonLocalLib.Application.C7.Interior.Fields E E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.Test",
+        "NonLocalLib.Application.C7.Interior.weak"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Fields",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "definition",
+      "start": 30,
+      "end": 32,
+      "signature": "(E : Type u_3) →\n  (V : Type u_4) →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : InnerProductSpace ℝ E] →\n        [inst_2 : MeasurableSpace E] →\n          [inst_3 : BorelSpace E] →\n            [inst_4 : FiniteDimensional ℝ E] →\n              [inst_5 : NormedAddCommGroup V] → AddSubgroup (E →ₘ[MeasureTheory.volume] V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.InSobolev",
+      "module": "NonLocalLib.Application.C7InteriorSobolev",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "{n : ℕ} → ℝ → ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.freqSq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law",
+      "module": "NonLocalLib.Application.C7InteriorBounds",
+      "kind": "inductive",
+      "start": 32,
+      "end": 43,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [InnerProductSpace ℝ E] → [MeasurableSpace E] → ℝ → ℝ → (E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7Tripods.Cone",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.a_priori",
+      "module": "NonLocalLib.Application.C7InteriorPoincare",
+      "kind": "theorem",
+      "start": 65,
+      "end": 79,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {Ω : Set E} [Nontrivial E],\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    Bornology.IsBounded Ω →\n      ∃ P,\n        0 < P ∧\n          ∀ (f u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n            NonLocalLib.Application.C7.Interior.Solves Ω k f u →\n              ‖u‖ ≤ P * ‖f‖ ∧\n                NonLocalLib.Application.C7.Interior.form k u u ≤ 2 * P * ‖f‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.poincare",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.form"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.admits",
+      "module": "NonLocalLib.Application.C7InteriorBounds",
+      "kind": "theorem",
+      "start": 80,
+      "end": 87,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.bulk s u)\n        MeasureTheory.volume →\n      NonLocalLib.Application.C7.Interior.Admits k u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_le",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_meas",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C7Weighted.radial_nonneg"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.double",
+      "module": "NonLocalLib.Application.C7InteriorUniform",
+      "kind": "theorem",
+      "start": 53,
+      "end": 66,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} [Nontrivial E],\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    ∃ C,\n      0 < C ∧\n        ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n          NonLocalLib.Application.C7.Interior.Admits k u →\n            ∀ (g : E → ℝ),\n              NonLocalLib.Application.C7.Interior.Weight s g →\n                ‖NonLocalLib.Application.C7.Interior.op g u‖ ^ 2 ≤\n                  C *\n                    (NonLocalLib.Application.C7.Interior.form k u\n                        (NonLocalLib.Application.C7.Interior.op g u) +\n                      inner ℝ u (NonLocalLib.Application.C7.Interior.op g u))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Admits.diff",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.korn",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.control",
+        "NonLocalLib.Application.C7.Interior.Weight.diff_int",
+        "NonLocalLib.Application.C7.Interior.Weight.exchange",
+        "NonLocalLib.Application.C7.Interior.Weight.op_sq",
+        "NonLocalLib.Application.C7.Interior.Weight.pos_pair",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.korn",
+      "module": "NonLocalLib.Application.C7InteriorBounds",
+      "kind": "theorem",
+      "start": 55,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} [Nontrivial E],\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    ∃ C,\n      0 < C ∧\n        ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n          NonLocalLib.Application.C7.Interior.Admits k u →\n            MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.bulk s u)\n                MeasureTheory.volume ∧\n              ∫ (z : E), NonLocalLib.Application.C7.Interior.bulk s u z ≤\n                C * (NonLocalLib.Application.C7.Interior.form k u u + ‖u‖ ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.bulk_meas",
+        "NonLocalLib.Application.C7.Interior.bulk_nn",
+        "NonLocalLib.Application.C7.Interior.calc_korn",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.energy_bulk",
+        "NonLocalLib.Application.C7.Interior.energy_form",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.form_diag",
+        "NonLocalLib.Application.C7.Interior.sq_int",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Korn.decay",
+        "NonLocalLib.Application.C7Korn.fractional_korn",
+        "NonLocalLib.Application.C7Tails.beta",
+        "NonLocalLib.Application.C7Tails.mass",
+        "NonLocalLib.Application.C7Tails.tail",
+        "NonLocalLib.Application.C7Tails.tail_nonneg",
+        "NonLocalLib.Application.C7Tripods.Cone",
+        "NonLocalLib.Application.C7Weighted.coneCost",
+        "NonLocalLib.Application.C7Weighted.full",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.moment_int",
+      "module": "NonLocalLib.Application.C7InteriorVariation",
+      "kind": "theorem",
+      "start": 40,
+      "end": 59,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} [Nontrivial E],\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.moment k)\n      MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.moment_nn",
+        "NonLocalLib.Application.C7.Interior.moment",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7Weighted.power",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.F8Radial.integral_cost",
+        "NonLocalLib.Application.F8Radial.polar",
+        "NonLocalLib.Application.F8Radial.primitive",
+        "NonLocalLib.Application.F8Radial.variation",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.moment_nn",
+      "module": "NonLocalLib.Application.C7InteriorVariation",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] {s b : ℝ} {k : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    ∀ (z : E), 0 ≤ NonLocalLib.Application.C7.Interior.moment k z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.moment",
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.poincare",
+      "module": "NonLocalLib.Application.C7InteriorPoincare",
+      "kind": "theorem",
+      "start": 35,
+      "end": 59,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {Ω : Set E} [Nontrivial E],\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    Bornology.IsBounded Ω →\n      ∃ P,\n        0 < P ∧\n          ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n            NonLocalLib.Application.C7.Interior.Supported Ω u →\n              NonLocalLib.Application.C7.Interior.Admits k u →\n                ‖u‖ ^ 2 ≤ P * NonLocalLib.Application.C7.Interior.form k u u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.zone",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_apply",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.directions_field",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.form_diag",
+        "NonLocalLib.Application.C7.Interior.nstep",
+        "NonLocalLib.Application.C7.Interior.steps",
+        "NonLocalLib.Application.C7.Interior.supported_shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.solves",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "theorem",
+      "start": 86,
+      "end": 95,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {Ω : Set E},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    ∀ {f : ↥(NonLocalLib.Application.C7.Interior.Fields E E)},\n      NonLocalLib.Application.C7.Interior.Dirichlet Ω k f u →\n        NonLocalLib.Application.C7.Interior.Solves Ω k f u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Dirichlet",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.test",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.Test",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_inner",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.weak",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.test",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "theorem",
+      "start": 76,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {Ω : Set E},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    (NonLocalLib.Application.C7.Interior.Test Ω k u ↔\n      NonLocalLib.Application.C7.Interior.Supported Ω u ∧\n        NonLocalLib.Application.C7.Interior.Admits k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.Test",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_meas",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.energy_cost",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Weighted.coneCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Law.zone",
+      "module": "NonLocalLib.Application.C7InteriorZone",
+      "kind": "theorem",
+      "start": 33,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] {s b : ℝ} {k : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    ∃ w ρ t q, 0 < ρ ∧ 0 < t ∧ 0 < q ∧ ∀ z ∈ Metric.ball w ρ, t ≤ ‖z‖ ∧ q ≤ k z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7Tripods.Cone",
+        "NonLocalLib.Application.C7Tripods.Sector",
+        "NonLocalLib.Application.C7Tripods.sector",
+        "NonLocalLib.Application.C7Weighted.power",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Solves",
+      "module": "NonLocalLib.Application.C7InteriorPoincare",
+      "kind": "definition",
+      "start": 61,
+      "end": 63,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            Set E →\n              (E → ℝ) →\n                ↥(NonLocalLib.Application.C7.Interior.Fields E E) →\n                  ↥(NonLocalLib.Application.C7.Interior.Fields E E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.form"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Supported",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "definition",
+      "start": 37,
+      "end": 37,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            Set E → ↥(NonLocalLib.Application.C7.Interior.Fields E E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Test",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "definition",
+      "start": 65,
+      "end": 66,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            Set E → (E → ℝ) → ↥(NonLocalLib.Application.C7.Interior.Fields E E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Weighted.coneCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "inductive",
+      "start": 34,
+      "end": 38,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [BorelSpace E] → [FiniteDimensional ℝ E] → ℝ → (E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.admits",
+      "module": "NonLocalLib.Application.C7InteriorExchange",
+      "kind": "theorem",
+      "start": 44,
+      "end": 52,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    NonLocalLib.Application.C7.Interior.Law s b k →\n      NonLocalLib.Application.C7.Interior.Admits k u →\n        NonLocalLib.Application.C7.Interior.Admits k\n          (NonLocalLib.Application.C7.Interior.op g u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.bond_op",
+        "NonLocalLib.Application.C7.Interior.Weight.bound",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_meas",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.bond_op",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 94,
+      "end": 100,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s : ℝ} {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n      (NonLocalLib.Application.C7.Interior.bond z)\n          (NonLocalLib.Application.C7.Interior.op g u) =\n        NonLocalLib.Application.C7.Interior.op g\n          ((NonLocalLib.Application.C7.Interior.bond z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.int_op",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_diff",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.bound",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 58,
+      "end": 64,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      ‖NonLocalLib.Application.C7.Interior.op g f‖ ≤ (∫ (h : E), g h) * 4 * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.sq_bound",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.control",
+      "module": "NonLocalLib.Application.C7InteriorUniform",
+      "kind": "theorem",
+      "start": 47,
+      "end": 51,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s : ℝ} {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n      MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.bulk s f)\n          MeasureTheory.volume →\n        inner ℝ f (NonLocalLib.Application.C7.Interior.op g f) ≤\n          ∫ (h : E), NonLocalLib.Application.C7.Interior.bulk s f h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.diff_int",
+        "NonLocalLib.Application.C7.Interior.Weight.pos_pair",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.diff_int",
+      "module": "NonLocalLib.Application.C7InteriorUniform",
+      "kind": "theorem",
+      "start": 39,
+      "end": 45,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      MeasureTheory.Integrable\n        (fun h => g h * ‖(NonLocalLib.Application.C7.Interior.diff h) f‖ ^ 2)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_bound",
+        "NonLocalLib.Application.C7.Interior.diff_cont"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.diff_op",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 79,
+      "end": 85,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ} [CompleteSpace V],\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (z : E) (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      (NonLocalLib.Application.C7.Interior.diff z)\n          (NonLocalLib.Application.C7.Interior.op g f) =\n        NonLocalLib.Application.C7.Interior.op g\n          ((NonLocalLib.Application.C7.Interior.diff z) f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.int_op",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_comm",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.exchange",
+      "module": "NonLocalLib.Application.C7InteriorExchange",
+      "kind": "theorem",
+      "start": 86,
+      "end": 101,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    NonLocalLib.Application.C7.Interior.Law s b k →\n      NonLocalLib.Application.C7.Interior.Admits k u →\n        MeasureTheory.Integrable\n            (fun h =>\n              g h *\n                NonLocalLib.Application.C7.Interior.form k\n                  ((NonLocalLib.Application.C7.Interior.diff h) u)\n                  ((NonLocalLib.Application.C7.Interior.diff h) u))\n            MeasureTheory.volume ∧\n          ∫ (h : E),\n              g h *\n                NonLocalLib.Application.C7.Interior.form k\n                  ((NonLocalLib.Application.C7.Interior.diff h) u)\n                  ((NonLocalLib.Application.C7.Interior.diff h) u) =\n            NonLocalLib.Application.C7.Interior.form k u\n              (NonLocalLib.Application.C7.Interior.op g u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.bond_op",
+        "NonLocalLib.Application.C7.Interior.Weight.pos_pair",
+        "NonLocalLib.Application.C7.Interior.Weight.product",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_diff",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.form_diag",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.int_op",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 50,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      MeasureTheory.Integrable\n        (fun h => g h • (NonLocalLib.Application.C7.Interior.squareDiff h) f)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.sq_bound",
+        "NonLocalLib.Application.C7.Interior.sq_cont",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.op_sq",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 87,
+      "end": 92,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ} [CompleteSpace V],\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      ‖NonLocalLib.Application.C7.Interior.op g f‖ ^ 2 =\n        ∫ (h : E),\n          g h *\n            inner ℝ ((NonLocalLib.Application.C7.Interior.diff h) f)\n              (NonLocalLib.Application.C7.Interior.op g\n                ((NonLocalLib.Application.C7.Interior.diff h) f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.diff_op",
+        "NonLocalLib.Application.C7.Interior.Weight.pair",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.pair",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 68,
+      "end": 73,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ} [CompleteSpace V],\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f v : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      inner ℝ f (NonLocalLib.Application.C7.Interior.op g v) =\n        ∫ (h : E),\n          g h *\n            inner ℝ ((NonLocalLib.Application.C7.Interior.diff h) f)\n              ((NonLocalLib.Application.C7.Interior.diff h) v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.int_op",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.square_pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.pos_pair",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 75,
+      "end": 77,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] {s : ℝ}\n  {g : E → ℝ} [CompleteSpace V],\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      inner ℝ f (NonLocalLib.Application.C7.Interior.op g f) =\n        ∫ (h : E), g h * ‖(NonLocalLib.Application.C7.Interior.diff h) f‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.pair",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.op"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.product",
+      "module": "NonLocalLib.Application.C7InteriorExchange",
+      "kind": "theorem",
+      "start": 71,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)}\n  {g : E → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    NonLocalLib.Application.C7.Interior.Law s b k →\n      NonLocalLib.Application.C7.Interior.Admits k u →\n        MeasureTheory.Integrable\n          (Function.uncurry fun h z =>\n            g h *\n              NonLocalLib.Application.C7.Interior.cost k\n                ((NonLocalLib.Application.C7.Interior.diff h) u) z)\n          (MeasureTheory.volume.prod MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_diff",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_bound",
+        "NonLocalLib.Application.C7.Interior.mixed_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.spectral",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 66,
+      "end": 73,
+      "signature": "∀ {n : ℕ} {s : ℝ} {g : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n      MeasureTheory.Integrable\n          (fun ξ =>\n            NonLocalLib.Application.C7.Interior.mark g ξ *\n              NonLocalLib.Application.C7.Interior.density U ξ)\n          MeasureTheory.volume ∧\n        inner ℝ U (NonLocalLib.Application.C7.Interior.op g U) =\n          ∫ (ξ : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C7.Interior.mark g ξ *\n              NonLocalLib.Application.C7.Interior.density U ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.pos_pair",
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C7.Interior.density_diff",
+        "NonLocalLib.Application.C7.Interior.density_int",
+        "NonLocalLib.Application.C7.Interior.density_meas",
+        "NonLocalLib.Application.C7.Interior.density_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.phase_swap",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.Weight.spectral_sq",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 75,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {s : ℝ} {g : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n      MeasureTheory.Integrable\n          (fun ξ =>\n            NonLocalLib.Application.C7.Interior.mark g ξ ^ 2 *\n              NonLocalLib.Application.C7.Interior.density U ξ)\n          MeasureTheory.volume ∧\n        ‖NonLocalLib.Application.C7.Interior.op g U‖ ^ 2 =\n          ∫ (ξ : NonLocalLib.Application.C9.Space n),\n            NonLocalLib.Application.C7.Interior.mark g ξ ^ 2 *\n              NonLocalLib.Application.C7.Interior.density U ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.op_sq",
+        "NonLocalLib.Application.C7.Interior.Weight.spectral",
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C7.Interior.density_diff",
+        "NonLocalLib.Application.C7.Interior.density_meas",
+        "NonLocalLib.Application.C7.Interior.density_nn",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C7.Interior.mark_meas",
+        "NonLocalLib.Application.C7.Interior.mark_nn",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.phase_swap",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.annulus",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "{n : ℕ} → ℝ → ℕ → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7Tails.tail",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.annulus_weight",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "theorem",
+      "start": 34,
+      "end": 41,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ (m : ℕ),\n        NonLocalLib.Application.C7.Interior.Weight s\n          (NonLocalLib.Application.C7.Interior.annulus s m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.annulus",
+        "NonLocalLib.Application.C7Tails.tail",
+        "NonLocalLib.Application.C7Tails.tail_integrable",
+        "NonLocalLib.Application.C7Tails.tail_meas",
+        "NonLocalLib.Application.C7Tails.tail_nonneg",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C7Weighted.radial_nonneg",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.ax",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            E →\n              ↥(NonLocalLib.Application.C7.Interior.Fields E E) →L[ℝ]\n                ↥(NonLocalLib.Application.C7.Interior.Fields E ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.ax_ae",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 42,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  ∀ᵐ (x : E),\n    ↑↑((NonLocalLib.Application.C7.Interior.ax z) u) x =\n      inner ℝ (NonLocalLib.Application.C7.Interior.unit z) (↑↑u x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.ax_diff",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 59,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z h : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  (NonLocalLib.Application.C7.Interior.ax z)\n      ((NonLocalLib.Application.C7.Interior.diff h) u) =\n    (NonLocalLib.Application.C7.Interior.diff h)\n      ((NonLocalLib.Application.C7.Interior.ax z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_tr",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_apply",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.ax_le",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 46,
+      "end": 50,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  ‖(NonLocalLib.Application.C7.Interior.ax z) u‖ ≤ ‖u‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.unit",
+        "NonLocalLib.Application.C7.Interior.unit_le"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.ax_tr",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 52,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z h : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  (NonLocalLib.Application.C7.Interior.ax z)\n      ((NonLocalLib.Application.C7.Interior.tr h) u) =\n    (NonLocalLib.Application.C7.Interior.tr h)\n      ((NonLocalLib.Application.C7.Interior.ax z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.axial_bound",
+      "module": "NonLocalLib.Application.C7InteriorDirections",
+      "kind": "theorem",
+      "start": 31,
+      "end": 34,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z v : E),\n  inner ℝ (NonLocalLib.Application.C7.Interior.unit z) v ^ 2 ≤ ‖v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.unit",
+        "NonLocalLib.Application.C7.Interior.unit_le"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "definition",
+      "start": 39,
+      "end": 40,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            E →\n              ↥(NonLocalLib.Application.C7.Interior.Fields E E) →L[ℝ]\n                ↥(NonLocalLib.Application.C7.Interior.Fields E ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_ae",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 69,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  ∀ᵐ (x : E),\n    ↑↑((NonLocalLib.Application.C7.Interior.bond z) u) x =\n      NonLocalLib.Application.C7.projected (↑↑u) z x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.unit",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_apply",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 62,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  (NonLocalLib.Application.C7.Interior.bond z) u =\n    (NonLocalLib.Application.C7.Interior.diff z)\n      ((NonLocalLib.Application.C7.Interior.ax z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_diff",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_diff",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 64,
+      "end": 65,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z h : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  (NonLocalLib.Application.C7.Interior.bond z)\n      ((NonLocalLib.Application.C7.Interior.diff h) u) =\n    (NonLocalLib.Application.C7.Interior.diff h)\n      ((NonLocalLib.Application.C7.Interior.bond z) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_diff",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_apply",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_comm"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_inner",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 76,
+      "end": 81,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  inner ℝ ((NonLocalLib.Application.C7.Interior.bond z) u)\n      ((NonLocalLib.Application.C7.Interior.bond z) v) =\n    ∫ (x : E),\n      NonLocalLib.Application.C7.projected (↑↑u) z x *\n        NonLocalLib.Application.C7.projected (↑↑v) z x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_ae",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_le",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 67,
+      "end": 67,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  ‖(NonLocalLib.Application.C7.Interior.bond z) u‖ ≤\n    ‖(NonLocalLib.Application.C7.Interior.diff z) u‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax_le",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bond_meas",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 83,
+      "end": 89,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (u v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  Measurable fun z =>\n    inner ℝ ((NonLocalLib.Application.C7.Interior.bond z) u)\n      ((NonLocalLib.Application.C7.Interior.bond z) v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_inner",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bulk",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            ℝ → ↥(NonLocalLib.Application.C7.Interior.Fields E E) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bulk_meas",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 42,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (s : ℝ) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  Measurable (NonLocalLib.Application.C7.Interior.bulk s u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_cont",
+        "NonLocalLib.Application.C7Weighted.power",
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.bulk_nn",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 46,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (s : ℝ) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)) (z : E),\n  0 ≤ NonLocalLib.Application.C7.Interior.bulk s u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C7Weighted.radial_nonneg"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.calc_korn",
+      "module": "NonLocalLib.Application.C7InteriorBounds",
+      "kind": "theorem",
+      "start": 50,
+      "end": 53,
+      "signature": "∀ {A B D x y : ℝ},\n  0 < A → 0 ≤ B → 0 ≤ D → 0 ≤ y → x ≤ A * B + A * (D * y) → x ≤ (A + A * D) * (B + y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.calibrated_radial",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "theorem",
+      "start": 43,
+      "end": 51,
+      "signature": "∀ {n : ℕ} {s : ℝ} [inst : NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ (ξ : NonLocalLib.Application.C9.Space n),\n        NonLocalLib.Application.E6Continue.Spectral.coefficient\n              (NonLocalLib.Application.C9.Space n) (2 * s) *\n            ∫ (z : NonLocalLib.Application.C9.Space n),\n              NonLocalLib.Application.C7Weighted.radial s z *\n                NonLocalLib.Application.E6Continue.Spectral.phase z ξ =\n          NonLocalLib.Application.C9.Dirichlet.order (2 * s) ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7Weighted.power",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E12Energy.radial",
+        "NonLocalLib.Application.E6Conservation.exponent",
+        "NonLocalLib.Application.E6Continue.Spectral.calibrated",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.component_diff",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 56,
+      "end": 64,
+      "signature": "∀ {n : ℕ} (j : Fin n) (h : NonLocalLib.Application.C9.Space n)\n  (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n  ∀ᵐ (ξ : NonLocalLib.Application.C9.Space n),\n    ↑↑((NonLocalLib.Application.C9.Dirichlet.trans n)\n              ((NonLocalLib.Application.C9.Dirichlet.get j)\n                ((NonLocalLib.Application.C7.Interior.diff h) U)))\n        ξ =\n      (NonLocalLib.Application.C9.Dirichlet.twist h ξ - 1) *\n        ↑↑((NonLocalLib.Application.C9.Dirichlet.trans n)\n                ((NonLocalLib.Application.C9.Dirichlet.get j) U))\n          ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.component_tr",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.embed",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.shift",
+        "NonLocalLib.Application.C9.Dirichlet.shift_wave",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Dirichlet.twist",
+        "NonLocalLib.Application.C9.Dirichlet.wave",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.component_tr",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 47,
+      "end": 54,
+      "signature": "∀ {n : ℕ} (j : Fin n) (h : NonLocalLib.Application.C9.Space n)\n  (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n  (NonLocalLib.Application.C9.Dirichlet.embed n)\n      ((NonLocalLib.Application.C9.Dirichlet.get j)\n        ((NonLocalLib.Application.C7.Interior.tr h) U)) =\n    (NonLocalLib.Application.C9.Dirichlet.shift h)\n      ((NonLocalLib.Application.C9.Dirichlet.embed n)\n        ((NonLocalLib.Application.C9.Dirichlet.get j) U))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.embed",
+        "NonLocalLib.Application.C9.Dirichlet.embed_ae",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.get_ae",
+        "NonLocalLib.Application.C9.Dirichlet.shift",
+        "NonLocalLib.Application.C9.Dirichlet.shift_ae",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.coneKernel",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "definition",
+      "start": 32,
+      "end": 34,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [InnerProductSpace ℝ E] → ℝ → ℝ → Set E → (E → ℝ) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7Weighted.radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.cone_law",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "theorem",
+      "start": 37,
+      "end": 63,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] {s r a b : ℝ} {Λ : Set E},\n  0 < s →\n    s < 1 →\n      0 ≤ r →\n        NonLocalLib.Application.C7Tripods.Cone Λ →\n          (∀ (z : E), -z ∈ Λ ↔ z ∈ Λ) →\n            ∀ (m : E → ℝ),\n              Measurable m →\n                (∀ (z : E), m (-z) = m z) →\n                  0 < a →\n                    0 < b →\n                      (∀ (z : E), a ≤ m z ∧ m z ≤ b) →\n                        NonLocalLib.Application.C7.Interior.Law s b\n                          (NonLocalLib.Application.C7.Interior.coneKernel s r Λ m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.coneKernel",
+        "NonLocalLib.Application.C7Tripods.Cone",
+        "NonLocalLib.Application.C7Weighted.power",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C7Weighted.radial_nonneg"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.cost",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            (E → ℝ) → ↥(NonLocalLib.Application.C7.Interior.Fields E E) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.cost_meas",
+      "module": "NonLocalLib.Application.C7InteriorBounds",
+      "kind": "theorem",
+      "start": 45,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {k : E → ℝ},\n  Measurable k →\n    ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n      Measurable (NonLocalLib.Application.C7.Interior.cost k u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_meas",
+        "NonLocalLib.Application.C7.Interior.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.cost_nn",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 49,
+      "end": 50,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {k : E → ℝ},\n  (∀ (z : E), 0 ≤ k z) →\n    ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)) (z : E),\n      0 ≤ NonLocalLib.Application.C7.Interior.cost k u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.density",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "{n : ℕ} →\n  ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n) →\n    NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.density_diff",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 66,
+      "end": 73,
+      "signature": "∀ {n : ℕ} (h : NonLocalLib.Application.C9.Space n)\n  (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n  ∀ᵐ (ξ : NonLocalLib.Application.C9.Space n),\n    NonLocalLib.Application.C7.Interior.density\n        ((NonLocalLib.Application.C7.Interior.diff h) U) ξ =\n      NonLocalLib.Application.E6Continue.Spectral.phase h ξ *\n        NonLocalLib.Application.C7.Interior.density U ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.component_diff",
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Dirichlet.twist",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.density_int",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 38,
+      "end": 45,
+      "signature": "∀ {n : ℕ} (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n  MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.density U)\n      MeasureTheory.volume ∧\n    ∫ (ξ : NonLocalLib.Application.C9.Space n),\n        NonLocalLib.Application.C7.Interior.density U ξ =\n      ‖U‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.integrable_sq",
+        "NonLocalLib.Application.C9.Dirichlet.sq_real",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Dirichlet.trans_sq",
+        "NonLocalLib.Application.C9.Dirichlet.vector_norm",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.density_meas",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 34,
+      "end": 36,
+      "signature": "∀ {n : ℕ} (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n  Measurable (NonLocalLib.Application.C7.Interior.density U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.density_nn",
+      "module": "NonLocalLib.Application.C7InteriorSpectrum",
+      "kind": "theorem",
+      "start": 31,
+      "end": 32,
+      "signature": "∀ {n : ℕ} (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n))\n  (ξ : NonLocalLib.Application.C9.Space n),\n  0 ≤ NonLocalLib.Application.C7.Interior.density U ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C9.Dirichlet.Field",
+        "NonLocalLib.Application.C9.Dirichlet.Spectrum",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.get",
+        "NonLocalLib.Application.C9.Dirichlet.trans",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [inst_6 : InnerProductSpace ℝ V] →\n                  E →\n                    ↥(NonLocalLib.Application.C7.Interior.Fields E V) →L[ℝ]\n                      ↥(NonLocalLib.Application.C7.Interior.Fields E V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_ae",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 59,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ∀ᵐ (x : E), ↑↑((NonLocalLib.Application.C7.Interior.diff z) u) x = ↑↑u (x + z) - ↑↑u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_apply",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_apply",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 40,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.diff z) u =\n    (NonLocalLib.Application.C7.Interior.tr z) u - u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_bound",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 55,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖(NonLocalLib.Application.C7.Interior.diff z) u‖ ≤ 2 * ‖u‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_apply",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_comm",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 77,
+      "end": 81,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (h z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.diff h)\n      ((NonLocalLib.Application.C7.Interior.diff z) u) =\n    (NonLocalLib.Application.C7.Interior.diff z)\n      ((NonLocalLib.Application.C7.Interior.diff h) u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_cont",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 52,
+      "end": 53,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  Continuous fun z => (NonLocalLib.Application.C7.Interior.diff z) u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_cont"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.diff_neg_norm",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 46,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖(NonLocalLib.Application.C7.Interior.diff (-z)) f‖ =\n    ‖(NonLocalLib.Application.C7.Interior.diff z) f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_apply",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_tr",
+        "NonLocalLib.Application.C7.Interior.tr_zero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.directions",
+      "module": "NonLocalLib.Application.C7InteriorDirections",
+      "kind": "theorem",
+      "start": 64,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {ρ : ℝ} [Nontrivial E] (w : E),\n  0 < ρ →\n    ∃ c,\n      0 < c ∧\n        ∀ (v : E),\n          c * ‖v‖ ^ 2 ≤\n            ∫ (z : E) in Metric.ball w ρ,\n              inner ℝ (NonLocalLib.Application.C7.Interior.unit z) v ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.axial_bound",
+        "NonLocalLib.Application.C7.Interior.directions_pos",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.directions_field",
+      "module": "NonLocalLib.Application.C7InteriorAnchor",
+      "kind": "theorem",
+      "start": 33,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  [Nontrivial E] (w : E) {ρ : ℝ},\n  0 < ρ →\n    ∃ c,\n      0 < c ∧\n        ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n          MeasureTheory.IntegrableOn\n              (fun z => ‖(NonLocalLib.Application.C7.Interior.ax z) u‖ ^ 2)\n              (Metric.ball w ρ) MeasureTheory.volume ∧\n            c * ‖u‖ ^ 2 ≤\n              ∫ (z : E) in Metric.ball w ρ,\n                ‖(NonLocalLib.Application.C7.Interior.ax z) u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.axial_bound",
+        "NonLocalLib.Application.C7.Interior.directions",
+        "NonLocalLib.Application.C7.Interior.sq_int",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.directions_pos",
+      "module": "NonLocalLib.Application.C7InteriorDirections",
+      "kind": "theorem",
+      "start": 36,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {ρ : ℝ} (w : E),\n  0 < ρ →\n    ∀ {v : E},\n      ‖v‖ = 1 →\n        0 <\n          ∫ (z : E) in Metric.ball w ρ,\n            inner ℝ (NonLocalLib.Application.C7.Interior.unit z) v ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.axial_bound",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.dual_diff",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 83,
+      "end": 87,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (u v : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  inner ℝ ((NonLocalLib.Application.C7.Interior.diff z) u) v =\n    inner ℝ u ((NonLocalLib.Application.C7.Interior.diff (-z)) v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_apply",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_tr",
+        "NonLocalLib.Application.C7.Interior.tr_zero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.energyDensity",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "definition",
+      "start": 91,
+      "end": 91,
+      "signature": "{n : ℕ} →\n  ℝ →\n    ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n) →\n      NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.energy_bulk",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 72,
+      "end": 80,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (s : ℝ) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  NonLocalLib.Application.C7Fubini.energy\n      (NonLocalLib.Application.C7Weighted.full s ↑↑u) =\n    ∫⁻ (z : E), ENNReal.ofReal (NonLocalLib.Application.C7.Interior.bulk s u z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bulk",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.weighted_sq",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Weighted.full",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C7Weighted.radial_nonneg"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.energy_cost",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 62,
+      "end": 70,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {k : E → ℝ},\n  (∀ (z : E), 0 ≤ k z) →\n    ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n      NonLocalLib.Application.C7Fubini.energy\n          (NonLocalLib.Application.C7Weighted.coneCost k ↑↑u) =\n        ∫⁻ (z : E), ENNReal.ofReal (NonLocalLib.Application.C7.Interior.cost k u z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_ae",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.weighted_sq",
+        "NonLocalLib.Application.C7.projected",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Weighted.coneCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.energy_form",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 82,
+      "end": 85,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {k : E → ℝ} {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)},\n  (∀ (z : E), 0 ≤ k z) →\n    NonLocalLib.Application.C7.Interior.Admits k u →\n      NonLocalLib.Application.C7Fubini.energy\n          (NonLocalLib.Application.C7Weighted.coneCost k ↑↑u) =\n        ENNReal.ofReal (NonLocalLib.Application.C7.Interior.form k u u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.cost_nn",
+        "NonLocalLib.Application.C7.Interior.energy_cost",
+        "NonLocalLib.Application.C7.Interior.form",
+        "NonLocalLib.Application.C7.Interior.form_diag",
+        "NonLocalLib.Application.C7Fubini.energy",
+        "NonLocalLib.Application.C7Weighted.coneCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.form",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            (E → ℝ) →\n              ↥(NonLocalLib.Application.C7.Interior.Fields E E) →\n                ↥(NonLocalLib.Application.C7.Interior.Fields E E) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.form_diag",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 39,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (k : E → ℝ) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  NonLocalLib.Application.C7.Interior.form k u u =\n    ∫ (z : E), NonLocalLib.Application.C7.Interior.cost k u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.cost",
+        "NonLocalLib.Application.C7.Interior.form"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.form_integrable",
+      "module": "NonLocalLib.Application.C7InteriorVariation",
+      "kind": "theorem",
+      "start": 77,
+      "end": 85,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {s b : ℝ} {k : E → ℝ} {u v : ↥(NonLocalLib.Application.C7.Interior.Fields E E)},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    NonLocalLib.Application.C7.Interior.Admits k u →\n      NonLocalLib.Application.C7.Interior.Admits k v →\n        MeasureTheory.Integrable\n          (fun z =>\n            k z *\n              inner ℝ ((NonLocalLib.Application.C7.Interior.bond z) u)\n                ((NonLocalLib.Application.C7.Interior.bond z) v))\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Admits",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_meas",
+        "NonLocalLib.Application.C7.Interior.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.interior_regular",
+      "module": "NonLocalLib.Application.C7InteriorTheorem",
+      "kind": "theorem",
+      "start": 39,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {s b : ℝ} [NeZero n] {Ω Λ : Set (NonLocalLib.Application.C9.Space n)} {a r : ℝ},\n  Bornology.IsBounded Ω →\n    0 < s →\n      s < 1 →\n        0 ≤ r →\n          NonLocalLib.Application.C7Tripods.Cone Λ →\n            (∀ (z : NonLocalLib.Application.C9.Space n), -z ∈ Λ ↔ z ∈ Λ) →\n              ∀ (m : NonLocalLib.Application.C9.Space n → ℝ),\n                Measurable m →\n                  (∀ (z : NonLocalLib.Application.C9.Space n), m (-z) = m z) →\n                    0 < a →\n                      0 < b →\n                        (∀ (z : NonLocalLib.Application.C9.Space n), a ≤ m z ∧ m z ≤ b) →\n                          ∀ (η : NonLocalLib.Application.C9.Space n → ℝ),\n                            ContDiff ℝ (↑⊤) η →\n                              HasCompactSupport η →\n                                tsupport η ⊆ Ω →\n                                  ∃ C,\n                                    0 < C ∧\n                                      ∀\n                                        (f u :\n                                          ↥(NonLocalLib.Application.C9.Dirichlet.VectorField\n                                              n)),\n                                        NonLocalLib.Application.C7.Interior.Dirichlet Ω\n                                            (NonLocalLib.Application.C7.Interior.coneKernel\n                                              s r Λ m)\n                                            f u →\n                                          ∃ v,\n                                            (∀ᵐ (x : NonLocalLib.Application.C9.Space n),\n                                                ↑↑v x = η x • ↑↑u x) ∧\n                                              NonLocalLib.Application.C7.Interior.InSobolev\n                                                  (2 * s) v ∧\n                                                MeasureTheory.Integrable\n                                                    (NonLocalLib.Application.C7.Interior.energyDensity\n                                                      (2 * s) v)\n                                                    MeasureTheory.volume ∧\n                                                  NonLocalLib.Application.C7.Interior.seminorm\n                                                      (2 * s) v ≤\n                                                    C * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Dirichlet",
+        "NonLocalLib.Application.C7.Interior.InSobolev",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Law.solves",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.coneKernel",
+        "NonLocalLib.Application.C7.Interior.cone_law",
+        "NonLocalLib.Application.C7.Interior.energyDensity",
+        "NonLocalLib.Application.C7.Interior.regularity",
+        "NonLocalLib.Application.C7.Interior.seminorm",
+        "NonLocalLib.Application.C7Tripods.Cone",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space"
+      ],
+      "claim": "C7-result-6@1"
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.limit_bound",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "theorem",
+      "start": 93,
+      "end": 113,
+      "signature": "∀ {n : ℕ} {s : ℝ} [inst : NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)) {D : ℝ},\n        (∀ (g : NonLocalLib.Application.C9.Space n → ℝ),\n            NonLocalLib.Application.C7.Interior.Weight s g →\n              ‖NonLocalLib.Application.C7.Interior.op g U‖ ≤ D) →\n          MeasureTheory.Integrable\n              (NonLocalLib.Application.C7.Interior.energyDensity (2 * s) U)\n              MeasureTheory.volume ∧\n            ∫ (ξ : NonLocalLib.Application.C9.Space n),\n                NonLocalLib.Application.C7.Interior.energyDensity (2 * s) U ξ ≤\n              (NonLocalLib.Application.E6Continue.Spectral.coefficient\n                    (NonLocalLib.Application.C9.Space n) (2 * s) *\n                  D) ^\n                2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.Weight.spectral_sq",
+        "NonLocalLib.Application.C7.Interior.annulus",
+        "NonLocalLib.Application.C7.Interior.annulus_weight",
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C7.Interior.density_meas",
+        "NonLocalLib.Application.C7.Interior.density_nn",
+        "NonLocalLib.Application.C7.Interior.energyDensity",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C7.Interior.mark_tendsto",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient",
+        "NonLocalLib.Application.E6Continue.bounded_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.mark",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{n : ℕ} →\n  (NonLocalLib.Application.C9.Space n → ℝ) → NonLocalLib.Application.C9.Space n → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.mark_meas",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 40,
+      "end": 43,
+      "signature": "∀ {n : ℕ} {s : ℝ} {g : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    Measurable (NonLocalLib.Application.C7.Interior.mark g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase",
+        "NonLocalLib.Application.E6Continue.Spectral.phase_cont"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.mark_nn",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {n : ℕ} {s : ℝ} {g : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ (ξ : NonLocalLib.Application.C9.Space n),\n      0 ≤ NonLocalLib.Application.C7.Interior.mark g ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.mark_tendsto",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "theorem",
+      "start": 64,
+      "end": 89,
+      "signature": "∀ {n : ℕ} {s : ℝ} [inst : NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ (ξ : NonLocalLib.Application.C9.Space n),\n        Filter.Tendsto\n          (fun m =>\n            NonLocalLib.Application.E6Continue.Spectral.coefficient\n                (NonLocalLib.Application.C9.Space n) (2 * s) *\n              NonLocalLib.Application.C7.Interior.mark\n                (NonLocalLib.Application.C7.Interior.annulus s m) ξ)\n          Filter.atTop (nhds (NonLocalLib.Application.C9.Dirichlet.order (2 * s) ξ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.annulus",
+        "NonLocalLib.Application.C7.Interior.annulus_weight",
+        "NonLocalLib.Application.C7.Interior.calibrated_radial",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C7.Interior.uncut_symbol",
+        "NonLocalLib.Application.C7Tails.tail",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.mixed_meas",
+      "module": "NonLocalLib.Application.C7InteriorExchange",
+      "kind": "theorem",
+      "start": 54,
+      "end": 69,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)),\n  Measurable fun p =>\n    ‖(NonLocalLib.Application.C7.Interior.bond p.2)\n          ((NonLocalLib.Application.C7.Interior.diff p.1) u)‖ ^\n      2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.bond",
+        "NonLocalLib.Application.C7.Interior.bond_ae",
+        "NonLocalLib.Application.C7.Interior.bond_diff",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.sq_int",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.moment",
+      "module": "NonLocalLib.Application.C7InteriorVariation",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.nstep",
+      "module": "NonLocalLib.Application.C7InteriorAnchor",
+      "kind": "theorem",
+      "start": 59,
+      "end": 68,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)) (z : E) (n : ℕ),\n  ‖(NonLocalLib.Application.C7.Interior.diff (n • z)) u‖ ≤\n    ↑n * ‖(NonLocalLib.Application.C7.Interior.diff z) u‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_tr",
+        "NonLocalLib.Application.C7.Interior.tr_zero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.of_smooth",
+      "module": "NonLocalLib.Application.C7InteriorCutoff",
+      "kind": "theorem",
+      "start": 58,
+      "end": 85,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  {η : E → ℝ},\n  ContDiff ℝ (↑⊤) η →\n    HasCompactSupport η → ∃ A, NonLocalLib.Application.C7.Interior.Cut η A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.scale",
+        "NonLocalLib.Application.C7.Interior.second_order"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.op",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [InnerProductSpace ℝ V] →\n                  (E → ℝ) →\n                    ↥(NonLocalLib.Application.C7.Interior.Fields E V) →\n                      ↥(NonLocalLib.Application.C7.Interior.Fields E V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.phase_le",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 31,
+      "end": 35,
+      "signature": "∀ {n : ℕ} (z ξ : NonLocalLib.Application.C9.Space n),\n  NonLocalLib.Application.E6Continue.Spectral.phase z ξ ≤ 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.phase_swap",
+      "module": "NonLocalLib.Application.C7InteriorFrequencies",
+      "kind": "theorem",
+      "start": 45,
+      "end": 64,
+      "signature": "∀ {n : ℕ} {s : ℝ} {g : NonLocalLib.Application.C9.Space n → ℝ},\n  NonLocalLib.Application.C7.Interior.Weight s g →\n    ∀ {F : NonLocalLib.Application.C9.Space n → ℝ},\n      Measurable F →\n        MeasureTheory.Integrable F MeasureTheory.volume →\n          (∀ (ξ : NonLocalLib.Application.C9.Space n), 0 ≤ F ξ) →\n            MeasureTheory.Integrable\n                (fun ξ => NonLocalLib.Application.C7.Interior.mark g ξ * F ξ)\n                MeasureTheory.volume ∧\n              ∫ (z : NonLocalLib.Application.C9.Space n),\n                  g z *\n                    ∫ (ξ : NonLocalLib.Application.C9.Space n),\n                      NonLocalLib.Application.E6Continue.Spectral.phase z ξ * F ξ =\n                ∫ (ξ : NonLocalLib.Application.C9.Space n),\n                  NonLocalLib.Application.C7.Interior.mark g ξ * F ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.mark",
+        "NonLocalLib.Application.C7.Interior.phase_le",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.phase",
+        "NonLocalLib.Application.E6Continue.Spectral.phase_cont"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.regularity",
+      "module": "NonLocalLib.Application.C7InteriorSobolev",
+      "kind": "theorem",
+      "start": 54,
+      "end": 70,
+      "signature": "∀ {n : ℕ} {s b : ℝ} [NeZero n] {k η : NonLocalLib.Application.C9.Space n → ℝ}\n  {Ω : Set (NonLocalLib.Application.C9.Space n)},\n  NonLocalLib.Application.C7.Interior.Law s b k →\n    Bornology.IsBounded Ω →\n      ContDiff ℝ (↑⊤) η →\n        HasCompactSupport η →\n          tsupport η ⊆ Ω →\n            ∃ C,\n              0 < C ∧\n                ∀ (f u : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n                  NonLocalLib.Application.C7.Interior.Solves Ω k f u →\n                    ∃ v,\n                      (∀ᵐ (x : NonLocalLib.Application.C9.Space n), ↑↑v x = η x • ↑↑u x) ∧\n                        NonLocalLib.Application.C7.Interior.InSobolev (2 * s) v ∧\n                          MeasureTheory.Integrable\n                              (NonLocalLib.Application.C7.Interior.energyDensity (2 * s)\n                                v)\n                              MeasureTheory.volume ∧\n                            NonLocalLib.Application.C7.Interior.seminorm (2 * s) v ≤\n                              C * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Cut",
+        "NonLocalLib.Application.C7.Interior.Cut.mul",
+        "NonLocalLib.Application.C7.Interior.Cut.mul_ae",
+        "NonLocalLib.Application.C7.Interior.Cut.uniform",
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.InSobolev",
+        "NonLocalLib.Application.C7.Interior.Law",
+        "NonLocalLib.Application.C7.Interior.Solves",
+        "NonLocalLib.Application.C7.Interior.Weight",
+        "NonLocalLib.Application.C7.Interior.energyDensity",
+        "NonLocalLib.Application.C7.Interior.limit_bound",
+        "NonLocalLib.Application.C7.Interior.of_smooth",
+        "NonLocalLib.Application.C7.Interior.op",
+        "NonLocalLib.Application.C7.Interior.seminorm",
+        "NonLocalLib.Application.C7.Interior.sobolev_of_energy",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.scale",
+      "module": "NonLocalLib.Application.C7InteriorCutoff",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.scale_nn",
+      "module": "NonLocalLib.Application.C7InteriorCutoff",
+      "kind": "theorem",
+      "start": 31,
+      "end": 31,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] (z : E),\n  0 ≤ NonLocalLib.Application.C7.Interior.scale z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.second_order",
+      "module": "NonLocalLib.Application.C7InteriorCutoff",
+      "kind": "theorem",
+      "start": 40,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  {η : E → ℝ},\n  Differentiable ℝ η →\n    ∀ {L : NNReal},\n      LipschitzWith L (fderiv ℝ η) →\n        ∀ (x z : E), |η (x + z) - η x + (η (x + -z) - η x)| ≤ ↑L * ‖z‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.seminorm",
+      "module": "NonLocalLib.Application.C7InteriorSobolev",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{n : ℕ} → ℝ → ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.energyDensity",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.sobolev_of_energy",
+      "module": "NonLocalLib.Application.C7InteriorSobolev",
+      "kind": "theorem",
+      "start": 32,
+      "end": 50,
+      "signature": "∀ {n : ℕ} {t : ℝ},\n  0 ≤ t →\n    ∀ (U : ↥(NonLocalLib.Application.C9.Dirichlet.VectorField n)),\n      MeasureTheory.Integrable (NonLocalLib.Application.C7.Interior.energyDensity t U)\n          MeasureTheory.volume →\n        NonLocalLib.Application.C7.Interior.InSobolev t U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.InSobolev",
+        "NonLocalLib.Application.C7.Interior.density",
+        "NonLocalLib.Application.C7.Interior.density_int",
+        "NonLocalLib.Application.C7.Interior.density_meas",
+        "NonLocalLib.Application.C7.Interior.density_nn",
+        "NonLocalLib.Application.C7.Interior.energyDensity",
+        "NonLocalLib.Application.C9.Dirichlet.VectorField",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Dirichlet.order_sq",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.C9.freqSq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.sq_bound",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 42,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (h : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ‖(NonLocalLib.Application.C7.Interior.squareDiff h) f‖ ≤ 4 * ‖f‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_bound",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.square_sum"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.sq_cont",
+      "module": "NonLocalLib.Application.C7InteriorTruncated",
+      "kind": "theorem",
+      "start": 46,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  Continuous fun h => (NonLocalLib.Application.C7.Interior.squareDiff h) f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_cont",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.square_sum"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.sq_int",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 52,
+      "end": 55,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  MeasureTheory.Integrable (fun x => ‖↑↑u x‖ ^ 2) MeasureTheory.volume ∧\n    ∫ (x : E), ‖↑↑u x‖ ^ 2 = ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.squareDiff",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [inst_6 : InnerProductSpace ℝ V] →\n                  E →\n                    ↥(NonLocalLib.Application.C7.Interior.Fields E V) →L[ℝ]\n                      ↥(NonLocalLib.Application.C7.Interior.Fields E V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.square_pair",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (f g : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  inner ℝ ((NonLocalLib.Application.C7.Interior.squareDiff z) f) g =\n    inner ℝ ((NonLocalLib.Application.C7.Interior.diff z) f)\n      ((NonLocalLib.Application.C7.Interior.diff z) g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.dual_diff",
+        "NonLocalLib.Application.C7.Interior.squareDiff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.square_sum",
+      "module": "NonLocalLib.Application.C7InteriorPaired",
+      "kind": "theorem",
+      "start": 41,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (f : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.squareDiff z) f =\n    -((NonLocalLib.Application.C7.Interior.diff z) f +\n        (NonLocalLib.Application.C7.Interior.diff (-z)) f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.squareDiff",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_tr",
+        "NonLocalLib.Application.C7.Interior.tr_zero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.steps",
+      "module": "NonLocalLib.Application.C7InteriorZone",
+      "kind": "theorem",
+      "start": 59,
+      "end": 66,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [InnerProductSpace ℝ E] (R : ℝ) {t : ℝ},\n  0 < t → ∃ n, 0 < ↑n ∧ ∀ (z : E), t ≤ ‖z‖ → 2 * R ≤ ‖n • z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.supported_shift",
+      "module": "NonLocalLib.Application.C7InteriorAnchor",
+      "kind": "theorem",
+      "start": 70,
+      "end": 90,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {u : ↥(NonLocalLib.Application.C7.Interior.Fields E E)} {Ω : Set E},\n  NonLocalLib.Application.C7.Interior.Supported Ω u →\n    ∀ {R : ℝ},\n      Ω ⊆ Metric.ball 0 R →\n        ∀ (z h : E),\n          2 * R ≤ ‖h‖ →\n            ‖(NonLocalLib.Application.C7.Interior.ax z) u‖ ≤\n              ‖(NonLocalLib.Application.C7.Interior.diff h)\n                  ((NonLocalLib.Application.C7.Interior.ax z) u)‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.Supported",
+        "NonLocalLib.Application.C7.Interior.ax",
+        "NonLocalLib.Application.C7.Interior.ax_ae",
+        "NonLocalLib.Application.C7.Interior.diff",
+        "NonLocalLib.Application.C7.Interior.diff_ae",
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.tr",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            {V : Type u_2} →\n              [inst_5 : NormedAddCommGroup V] →\n                [inst_6 : InnerProductSpace ℝ V] →\n                  E →\n                    ↥(NonLocalLib.Application.C7.Interior.Fields E V) →ₗᵢ[ℝ]\n                      ↥(NonLocalLib.Application.C7.Interior.Fields E V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.tr_ae",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 42,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] (z : E)\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  ∀ᵐ (x : E), ↑↑((NonLocalLib.Application.C7.Interior.tr z) u) x = ↑↑u (x + z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.tr_cont",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 46,
+      "end": 50,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  Continuous fun z => (NonLocalLib.Application.C7.Interior.tr z) u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.tr_tr",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 64,
+      "end": 70,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (h z : E) (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.tr h)\n      ((NonLocalLib.Application.C7.Interior.tr z) u) =\n    (NonLocalLib.Application.C7.Interior.tr (h + z)) u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.tr_zero",
+      "module": "NonLocalLib.Application.C7InteriorShift",
+      "kind": "theorem",
+      "start": 72,
+      "end": 75,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V]\n  (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n  (NonLocalLib.Application.C7.Interior.tr 0) u = u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.tr",
+        "NonLocalLib.Application.C7.Interior.tr_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.uncut_symbol",
+      "module": "NonLocalLib.Application.C7InteriorLimit",
+      "kind": "theorem",
+      "start": 53,
+      "end": 62,
+      "signature": "∀ {n : ℕ} {s : ℝ} [NeZero n],\n  0 < s →\n    s < 1 →\n      ∀ (ξ : NonLocalLib.Application.C9.Space n),\n        MeasureTheory.Integrable\n          (fun z =>\n            NonLocalLib.Application.C7Weighted.radial s z *\n              NonLocalLib.Application.E6Continue.Spectral.phase z ξ)\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.calibrated_radial",
+        "NonLocalLib.Application.C7Weighted.radial",
+        "NonLocalLib.Application.C9.Dirichlet.order",
+        "NonLocalLib.Application.C9.Space",
+        "NonLocalLib.Application.E6Continue.Spectral.coefficient",
+        "NonLocalLib.Application.E6Continue.Spectral.phase"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.unit",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "{E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.unit_le",
+      "module": "NonLocalLib.Application.C7InteriorProjection",
+      "kind": "theorem",
+      "start": 31,
+      "end": 34,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (z : E),\n  ‖NonLocalLib.Application.C7.Interior.unit z‖ ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.weak",
+      "module": "NonLocalLib.Application.C7InteriorSystem",
+      "kind": "definition",
+      "start": 68,
+      "end": 70,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        [inst_3 : BorelSpace E] →\n          [inst_4 : FiniteDimensional ℝ E] →\n            (E → ℝ) →\n              ↥(NonLocalLib.Application.C7.Interior.Fields E E) →\n                ↥(NonLocalLib.Application.C7.Interior.Fields E E) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.projected"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.C7.Interior.weighted_sq",
+      "module": "NonLocalLib.Application.C7InteriorEnergy",
+      "kind": "theorem",
+      "start": 57,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]\n  {V : Type u_2} [inst_5 : NormedAddCommGroup V] [InnerProductSpace ℝ V] {w : ℝ},\n  0 ≤ w →\n    ∀ (u : ↥(NonLocalLib.Application.C7.Interior.Fields E V)),\n      ∫⁻ (x : E), ENNReal.ofReal (w * ‖↑↑u x‖ ^ 2) = ENNReal.ofReal (w * ‖u‖ ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.C7.Interior.Fields",
+        "NonLocalLib.Application.C7.Interior.sq_int"
+      ]
     },
     {
       "name": "NonLocalLib.Application.C7.fullDirectionInverse",
@@ -410543,14 +413740,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 12017,
-    "mappedTheorems": 1149,
+    "applicationTheorems": 12128,
+    "mappedTheorems": 1150,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "c7ccdfabb8ecff61cb69e815f9fe5881c396974a2016ea429d6ce2db1e294b65",
+    "NonLocalLib/Application.lean": "394b46cb25f4a1a5300b247676b2f15848d7676fcce4b7e101fa063f9bf9f4f9",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -410662,6 +413859,28 @@
     "NonLocalLib/Application/C7Forms.lean": "dc97ef2261bbf5436f23155b7d11e861fd52a656ec256f156566a56eeb32e696",
     "NonLocalLib/Application/C7Fubini.lean": "60f88d558f7b44c8fdaea2a0e06c556ee09fb8c7025b0dfdfcb62426436fbfef",
     "NonLocalLib/Application/C7Graph.lean": "f0d2b402cf538ee91b54b550b043608e71b8f42e15d68a40e407fff7fb647320",
+    "NonLocalLib/Application/C7InteriorAnchor.lean": "ce72ab64296b5705134270681bded94a550eaf909e5d650f4df4590473df1787",
+    "NonLocalLib/Application/C7InteriorBounds.lean": "58c1761bc050442dd5fd42bbc9faa2d8babc8528dd14be14084c134a727a4fd2",
+    "NonLocalLib/Application/C7InteriorCommutator.lean": "11c28927c01374eb18e6247fd791c246b2b7d9cc076136fb553e478d353bd0dc",
+    "NonLocalLib/Application/C7InteriorCutoff.lean": "62edb6959ff201339644f5e2b21c93bd16aa53ac59657fdedb6e2d95fef365f2",
+    "NonLocalLib/Application/C7InteriorDirections.lean": "cbb957e7acd16a93234f86e2388093e48398a419a0f0928fee55c389d069bd42",
+    "NonLocalLib/Application/C7InteriorEnergy.lean": "6aa1239f0bc536a43deb557a25dfb5d9344c1560ff1eb56b3f933fe13328d209",
+    "NonLocalLib/Application/C7InteriorExchange.lean": "f6b1394b3502059f977e9108c5f38ff328aebe1d55d503c070d3cba1b5908a2e",
+    "NonLocalLib/Application/C7InteriorFrequencies.lean": "d17703997c4f5f6d9f77e2f8e851605ef6675102fa72cc8e0e9e0942e5e34822",
+    "NonLocalLib/Application/C7InteriorLimit.lean": "dfe132266fcae245c0cb25fc74adf386a4c51b8ced8bca567458a3fcd4762b30",
+    "NonLocalLib/Application/C7InteriorMultiply.lean": "05596819b212aec2aeb1dc2593fa8948a8a999f2aa15bd271c21f9aa1a460480",
+    "NonLocalLib/Application/C7InteriorPaired.lean": "cf0c812c2614b02fd6d404b6a16c4a68ba730386259170c40ce772d5643178f6",
+    "NonLocalLib/Application/C7InteriorPoincare.lean": "dee2d69c6fffbc5268eaefa7006f5b93747bcfbf27a2d658ebc4037c32ed4bae",
+    "NonLocalLib/Application/C7InteriorProjection.lean": "a424275d6db8f7d608a87ee0feee365e0b86add421a621355d3772ad8c499d7f",
+    "NonLocalLib/Application/C7InteriorShift.lean": "26cd5504c0a2208174f61da29e620bc4b723815df1ce7d69eb27ea1ce936e41f",
+    "NonLocalLib/Application/C7InteriorSobolev.lean": "c1c11029ee559bc7343c4c7e5ab194e58758502c365686cefecb77686bf1ffe7",
+    "NonLocalLib/Application/C7InteriorSpectrum.lean": "250200a51aaf76281dfb37558cca9d991fc9617f620ca380aa7cc6ab53ec4aed",
+    "NonLocalLib/Application/C7InteriorSystem.lean": "67de29daa3a6b54f5bec07268dd6cb3bd7f80e1d33c8e2902e8e24e67e4b6466",
+    "NonLocalLib/Application/C7InteriorTheorem.lean": "19cb6f10eae5df9b069d4bf8117304d879464c7d6c93ef1db02d8000cb4ba055",
+    "NonLocalLib/Application/C7InteriorTruncated.lean": "2bd9ba272a4f80888f93195c952e5d69dae671d7928d3146840d43238df81dd0",
+    "NonLocalLib/Application/C7InteriorUniform.lean": "f2f21f78eb86e78ef7bd9364398702f4e1a9bd7417f92d81c9445cea28ea7e21",
+    "NonLocalLib/Application/C7InteriorVariation.lean": "0b28bf3f8f754f4071072f2c11f2d1e704f8b104eefa5d7849145f3fd3dbe168",
+    "NonLocalLib/Application/C7InteriorZone.lean": "97affcbe960ec09536031c3328be9de653ab2051896f0ad45fd6e1b8ed36f04c",
     "NonLocalLib/Application/C7Korn.lean": "9cb75fb3a4f8ad64d2b27534718901a78d188254b864bca1744272115cd2f467",
     "NonLocalLib/Application/C7Lifting.lean": "f029d0df55cec04c513d48d9b0ae346790550eb0c5dec0c265d8072cc74e27f5",
     "NonLocalLib/Application/C7RoundTwo.lean": "49be1387f54f20fb20e023975ee0d7d1f99f22188c3d96c66c19bfaa35441d91",
@@ -413391,7 +416610,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "ed1c9b40da4ad98b0e4c0b27a3aa00a2af6cede3099fdda90aede15ddb0f12f1",
+    "editions.json": "e2e730101e2b033cc4c14f27a2d61796cd16b897d6b501aa9d3756da48ce6181",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -413400,7 +416619,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "41484c3c35d1c4a00229e887052e9fc47e2885f02b21ef44f171d8fa310e63d1"
+    "targets.json": "c4c4cbd07e52c1104c7562da4a9389303d72685ef00121a315f03927257c20aa"
   },
-  "digest": "16381bbbf744acc20251cc940035bc5da28be71178bf38589155492d688e8570"
+  "digest": "9d77322670a514b1fe9ed7eec2637a6182fb81b77ce533361d44653747ae2ebb"
 }
