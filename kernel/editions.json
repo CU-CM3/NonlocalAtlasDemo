@@ -1375,6 +1375,30 @@
         "revision": "acc5a5110950cd3327fce8ca2b4c81661232df88",
         "proof": "11f6056b87987ef280b656d5562d79393fe48b9f38662a1e35d422c3079eb5a6",
         "correspondence": "Theorem 6.5, PDF p. 15. Take a classical local minimizer of perimeter in its open region, using the two-phase boundary representative fixed on p. 6. At every interior boundary point, every C² test touching the signed distance from above has nonnegative Laplacian and every lower test has nonpositive Laplacian. The proof derives unit contact slope from minimality, without assuming smoothness of the interface. The earlier touching_graphs gives the equivalent oriented quadratic graph tests described by the authors."
+      },
+      "F5-t6-8@1": {
+        "name": "NonLocalLib.Application.F5.Passage.dyadic_flatness",
+        "source": "1ae5695752b82e7bae23831533d5807e777666ebf9661a0e894f7496806ee608",
+        "target": "7a10a734423475b8190688f1cb8cfb5c0f4a32774c7ab70ebb75ded60d1d8299",
+        "revision": "c260c06c032bbc6cde73a77a769cc17999adb48d",
+        "proof": "b6b4e8e817d67691e8fb8df23e5f3cadde4bc84cfb3737f08fa926f192a7c6e8",
+        "correspondence": "Theorem 6.8, p. 17 of arXiv:0905.1183v1. The statement quantifies over Lebesgue measurable subsets of Euclidean space of any positive dimension. The directed integral counts the two regions in Definition 2.1 exactly once. The minimum fixes exterior values as in Definition 2.2. A Borel representative and finite energy are derived. The boundary is the two-sided measure support on p. 6, unaffected by changing null sets. The threshold depends only on the dimension, s and α, and precedes the choice of the set. Unit directions may vary at every dyadic radius. The proof establishes both missing inputs to infinite_slabs. It derives the translated Harnack alternative and the limiting equation at quadratic contacts. An independent square-root continuity estimate for that equation and its iterated differences forces linearity, without an assumed derivative bound."
+      },
+      "F5-t6-1@1": {
+        "name": "NonLocalLib.Application.F5.Chart.flat_graph",
+        "source": "1ae5695752b82e7bae23831533d5807e777666ebf9661a0e894f7496806ee608",
+        "target": "f3a06cf6256d4076d4bfefd58a2192cff6ac17a2689fa030cb2d8825eaeabb5a",
+        "revision": "c260c06c032bbc6cde73a77a769cc17999adb48d",
+        "proof": "c0397058a9bbdb0316cdddfcf4e10f890441638b8d618c932f781b77da4be9fb",
+        "correspondence": "For the Section 2 minimum among Lebesgue measurable competitors with fixed exterior data, the two-sided measure boundary in the half-ball is exactly a graph over the orthogonal hyperplane in the prescribed unit direction. The threshold depends only on n and s. The exponent is s/2. Fréchet differentiability and the operator-norm Hölder bound follow from uniform chord estimates and two-phase crossings at moving centers. No boundary point at the origin, pre-existing graph or finite energy is assumed."
+      },
+      "F5-t9-4@1": {
+        "name": "NonLocalLib.Application.F5.Chart.tangent_graph",
+        "source": "1ae5695752b82e7bae23831533d5807e777666ebf9661a0e894f7496806ee608",
+        "target": "ac5919c1fc4d8a7718ee7d045ec6da74e419e005e9fc311a8a8379ff66a3cb6b",
+        "revision": "c260c06c032bbc6cde73a77a769cc17999adb48d",
+        "proof": "257f0010b0abee2e837193748034e529e11102f6a86f719e25f9a9bb60db1678",
+        "correspondence": "Uses precisely one sequence of dilations tending to infinity whose indicator functions converge in local L¹ to the indicator of an oriented half-space through the origin. Choosing a Borel representative preserves the local L¹ limit and the two-sided measure boundary. The two-phase density estimates imply uniform flatness at some large dilation, Theorem 6.1 gives a graph, and the derivative and its Hölder estimate are transferred to an open neighborhood in the original coordinates."
       }
     },
     "checkedSteps": {}
@@ -4542,21 +4566,20 @@
         "models": [
           "NonLocalLib.Application.G8Trace.cutoff_limit"
         ]
+      },
+      "G8-t2-10@2": {
+        "name": "NonLocalLib.Application.G8.WeightedEq.regular_solution",
+        "source": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+        "target": "567eccf05c1269854c85380bc27dd614623420f150df59458340cc990514e392",
+        "revision": "c260c06c032bbc6cde73a77a769cc17999adb48d",
+        "proof": "b6eb24dac9f2e237d4624629a2440b615e39d8dd6d7887c22bcf75da32796e60",
+        "correspondence": "Atlas revision only, pp. 4, 12–13, equations (11), (38), (40). A connected bounded open domain is used through local boundary graphs. All weighted tests with zero label trace are allowed. The unique weak solution admits one continuous version with locally Hölder second derivatives off the finite nonempty label set. The proof keeps each prescribed Schauder exponent 0 < σ < 1. The companion for_some_exponent also treats the existential choice of a positive exponent on p. 12, without an endpoint claim. The drift estimate, weighted mean decay and direct comparison at zero inner radius give every 0 < β < α + 2 − d for α ≥ 0, uniformly over labels.",
+        "models": [
+          "NonLocalLib.Application.G8Trace.sign_near_label"
+        ]
       }
     },
-    "checkedSteps": {
-      "G8-t2-10@2": [
-        "NonLocalLib.Application.G8.Balls.Variational.equation_38",
-        "NonLocalLib.Application.G8.Balls.Variational.label_bounds",
-        "NonLocalLib.Application.G8.Balls.Variational.shrinking_holes",
-        "NonLocalLib.Application.G8.Balls.Variational.solution_representative",
-        "NonLocalLib.Application.G8.Balls.Variational.weak_label_estimate",
-        "NonLocalLib.Application.G8.Balls.Variational.weak_solution",
-        "NonLocalLib.Application.G8.Barrier.barrier",
-        "NonLocalLib.Application.G8.Barrier.limit_at_labels",
-        "NonLocalLib.Application.G8.Barrier.uniform_estimate"
-      ]
-    }
+    "checkedSteps": {}
   },
   "H10": {
     "year": 2018,
