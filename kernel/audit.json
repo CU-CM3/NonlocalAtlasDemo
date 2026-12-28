@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 59243,
+  "constants": 59435,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -5093,6 +5093,7 @@
       "NonLocalLib.Application.P13",
       "NonLocalLib.Application.P13Damage",
       "NonLocalLib.Application.P18",
+      "NonLocalLib.Application.P18AngularLimit",
       "NonLocalLib.Application.P18Antiplane",
       "NonLocalLib.Application.P18ChainTest",
       "NonLocalLib.Application.P18Compact",
@@ -5120,6 +5121,8 @@
       "NonLocalLib.Application.P18SectionsProfiles",
       "NonLocalLib.Application.P18SectionsResults",
       "NonLocalLib.Application.P18SectionsSlope",
+      "NonLocalLib.Application.P18SlicedMotion",
+      "NonLocalLib.Application.P18Slicing",
       "NonLocalLib.Application.P18Unique",
       "NonLocalLib.Application.P18Velocity",
       "NonLocalLib.Application.P18Wave",
@@ -5162,6 +5165,8 @@
       "NonLocalLib.Application.P19SectionLimit",
       "NonLocalLib.Application.P19Sections",
       "NonLocalLib.Application.P19Slice",
+      "NonLocalLib.Application.P19SlicedMotion",
+      "NonLocalLib.Application.P19Slicing",
       "NonLocalLib.Application.P19Spatial",
       "NonLocalLib.Application.P19SpatialLimit",
       "NonLocalLib.Application.P19StableDerivative",
@@ -34516,6 +34521,15 @@
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
       "NonLocalLib.Kernel.Trajectory"
     ],
+    "NonLocalLib.Application.P18AngularLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18P19Derivative",
+      "NonLocalLib.Kernel.SliceAngularField"
+    ],
     "NonLocalLib.Application.P18Antiplane": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.Linarith",
@@ -34728,6 +34742,24 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P18SectionsEvents"
+    ],
+    "NonLocalLib.Application.P18SlicedMotion": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18Slicing",
+      "NonLocalLib.Kernel.SliceMotion"
+    ],
+    "NonLocalLib.Application.P18Slicing": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceAmbient",
+      "NonLocalLib.Kernel.SliceReadings"
     ],
     "NonLocalLib.Application.P18Unique": [
       "NonLocalLib.Application.P18",
@@ -35063,6 +35095,24 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P19"
+    ],
+    "NonLocalLib.Application.P19SlicedMotion": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P19Slicing",
+      "NonLocalLib.Kernel.SliceMotion"
+    ],
+    "NonLocalLib.Application.P19Slicing": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceAmbient",
+      "NonLocalLib.Kernel.SliceReadings"
     ],
     "NonLocalLib.Application.P19Spatial": [
       "Mathlib.Analysis.Convex.Integral",
@@ -38353,44 +38403,66 @@
       "NonLocalLib.Kernel.SignedTest",
       "NonLocalLib.Kernel.SineSpan",
       "NonLocalLib.Kernel.SingularQuadrature",
+      "NonLocalLib.Kernel.SliceAmbient",
+      "NonLocalLib.Kernel.SliceAngular",
+      "NonLocalLib.Kernel.SliceAngularField",
       "NonLocalLib.Kernel.SliceApproximation",
       "NonLocalLib.Kernel.SliceAtoms",
       "NonLocalLib.Kernel.SliceBalance",
       "NonLocalLib.Kernel.SliceBonds",
       "NonLocalLib.Kernel.SliceBound",
       "NonLocalLib.Kernel.SliceBudget",
+      "NonLocalLib.Kernel.SliceBundle",
       "NonLocalLib.Kernel.SliceChain",
       "NonLocalLib.Kernel.SliceConcavity",
       "NonLocalLib.Kernel.SliceConstant",
       "NonLocalLib.Kernel.SliceData",
       "NonLocalLib.Kernel.SliceDensity",
       "NonLocalLib.Kernel.SliceDerivative",
+      "NonLocalLib.Kernel.SliceDiagonal",
       "NonLocalLib.Kernel.SliceEnergy",
       "NonLocalLib.Kernel.SliceExhaustion",
+      "NonLocalLib.Kernel.SliceFamily",
       "NonLocalLib.Kernel.SliceFidelity",
+      "NonLocalLib.Kernel.SliceField",
       "NonLocalLib.Kernel.SliceGradient",
       "NonLocalLib.Kernel.SliceGrid",
       "NonLocalLib.Kernel.SliceGriffith",
       "NonLocalLib.Kernel.SliceJumps",
+      "NonLocalLib.Kernel.SliceKernelMeasure",
       "NonLocalLib.Kernel.SliceLebesgue",
       "NonLocalLib.Kernel.SliceLocalize",
       "NonLocalLib.Kernel.SliceLower",
       "NonLocalLib.Kernel.SliceMean",
+      "NonLocalLib.Kernel.SliceMeasure",
       "NonLocalLib.Kernel.SliceMerge",
+      "NonLocalLib.Kernel.SliceMoment",
+      "NonLocalLib.Kernel.SliceMotion",
       "NonLocalLib.Kernel.SliceNeighborhood",
       "NonLocalLib.Kernel.SliceOffset",
       "NonLocalLib.Kernel.SlicePair",
+      "NonLocalLib.Kernel.SlicePartialLimit",
+      "NonLocalLib.Kernel.SlicePhysical",
       "NonLocalLib.Kernel.SlicePiece",
       "NonLocalLib.Kernel.SlicePotential",
       "NonLocalLib.Kernel.SlicePrimitive",
       "NonLocalLib.Kernel.SliceProfile",
+      "NonLocalLib.Kernel.SliceProjection",
+      "NonLocalLib.Kernel.SliceProjectionBound",
+      "NonLocalLib.Kernel.SliceProjectionLp",
       "NonLocalLib.Kernel.SliceQuadrature",
+      "NonLocalLib.Kernel.SliceRadial",
+      "NonLocalLib.Kernel.SliceRadialMass",
+      "NonLocalLib.Kernel.SliceReadings",
+      "NonLocalLib.Kernel.SliceRegion",
       "NonLocalLib.Kernel.SliceRemainder",
       "NonLocalLib.Kernel.SliceRepresentation",
       "NonLocalLib.Kernel.SliceRestriction",
       "NonLocalLib.Kernel.SliceSelect",
       "NonLocalLib.Kernel.SliceSequence",
+      "NonLocalLib.Kernel.SliceSlab",
       "NonLocalLib.Kernel.SliceSplit",
+      "NonLocalLib.Kernel.SliceSquare",
       "NonLocalLib.Kernel.SliceStep",
       "NonLocalLib.Kernel.SliceTest",
       "NonLocalLib.Kernel.SliceTraces",
@@ -40536,6 +40608,30 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Quadrature"
     ],
+    "NonLocalLib.Kernel.SliceAmbient": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceKernelMeasure"
+    ],
+    "NonLocalLib.Kernel.SliceAngular": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceRadialMass"
+    ],
+    "NonLocalLib.Kernel.SliceAngularField": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceAngular"
+    ],
     "NonLocalLib.Kernel.SliceApproximation": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40588,6 +40684,16 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceApproximation",
       "NonLocalLib.Kernel.SliceSplit"
+    ],
+    "NonLocalLib.Kernel.SliceBundle": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SlicePhysical",
+      "NonLocalLib.Kernel.SliceProjectionBound",
+      "NonLocalLib.Kernel.SliceProjectionLp"
     ],
     "NonLocalLib.Kernel.SliceChain": [
       "Mathlib.Tactic.FieldSimp",
@@ -40642,6 +40748,15 @@
       "NonLocalLib.Kernel.SliceSequence",
       "NonLocalLib.Kernel.SliceWeak"
     ],
+    "NonLocalLib.Kernel.SliceDiagonal": [
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProfile"
+    ],
     "NonLocalLib.Kernel.SliceEnergy": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40659,6 +40774,15 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceLocalize"
     ],
+    "NonLocalLib.Kernel.SliceFamily": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SlicePartialLimit",
+      "NonLocalLib.Kernel.SliceSquare"
+    ],
     "NonLocalLib.Kernel.SliceFidelity": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40666,6 +40790,16 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceOffset"
+    ],
+    "NonLocalLib.Kernel.SliceField": [
+      "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceAmbient",
+      "NonLocalLib.Kernel.Trajectory"
     ],
     "NonLocalLib.Kernel.SliceGradient": [
       "Mathlib.Tactic.FieldSimp",
@@ -40701,6 +40835,15 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceTraces"
     ],
+    "NonLocalLib.Kernel.SliceKernelMeasure": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceBundle",
+      "NonLocalLib.Kernel.SliceRadial"
+    ],
     "NonLocalLib.Kernel.SliceLebesgue": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40733,6 +40876,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceGradient"
     ],
+    "NonLocalLib.Kernel.SliceMeasure": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceSlab"
+    ],
     "NonLocalLib.Kernel.SliceMerge": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40740,6 +40891,25 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceAtoms"
+    ],
+    "NonLocalLib.Kernel.SliceMoment": [
+      "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.Isotropic",
+      "NonLocalLib.Kernel.SliceRadial"
+    ],
+    "NonLocalLib.Kernel.SliceMotion": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceField"
     ],
     "NonLocalLib.Kernel.SliceNeighborhood": [
       "Mathlib.Tactic.FieldSimp",
@@ -40765,6 +40935,22 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceTest"
+    ],
+    "NonLocalLib.Kernel.SlicePartialLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProfile"
+    ],
+    "NonLocalLib.Kernel.SlicePhysical": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProjection"
     ],
     "NonLocalLib.Kernel.SlicePiece": [
       "Mathlib.Tactic.FieldSimp",
@@ -40800,6 +40986,30 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceLower"
     ],
+    "NonLocalLib.Kernel.SliceProjection": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceRegion"
+    ],
+    "NonLocalLib.Kernel.SliceProjectionBound": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProjection"
+    ],
+    "NonLocalLib.Kernel.SliceProjectionLp": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProjection"
+    ],
     "NonLocalLib.Kernel.SliceQuadrature": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40807,6 +41017,41 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SlicePair"
+    ],
+    "NonLocalLib.Kernel.SliceRadial": [
+      "Mathlib.MeasureTheory.Measure.WithDensity",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceSlab"
+    ],
+    "NonLocalLib.Kernel.SliceRadialMass": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceMoment"
+    ],
+    "NonLocalLib.Kernel.SliceReadings": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceProjection",
+      "NonLocalLib.Kernel.SliceRadial"
+    ],
+    "NonLocalLib.Kernel.SliceRegion": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceFamily",
+      "NonLocalLib.Kernel.SliceMeasure"
     ],
     "NonLocalLib.Kernel.SliceRemainder": [
       "Mathlib.Tactic.FieldSimp",
@@ -40849,6 +41094,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceRemainder"
     ],
+    "NonLocalLib.Kernel.SliceSlab": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceDiagonal"
+    ],
     "NonLocalLib.Kernel.SliceSplit": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.GCongr",
@@ -40856,6 +41109,14 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SliceChain"
+    ],
+    "NonLocalLib.Kernel.SliceSquare": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SliceDiagonal"
     ],
     "NonLocalLib.Kernel.SliceStep": [
       "Mathlib.Tactic.FieldSimp",
@@ -476016,6 +476277,68 @@
       "claim": "P18-t2-2@1"
     },
     {
+      "name": "NonLocalLib.Application.P18Angular.bonds",
+      "module": "NonLocalLib.Application.P18AngularLimit",
+      "kind": "definition",
+      "start": 23,
+      "end": 24,
+      "signature": "Set (NonLocalLib.Kernel.SliceLimit.Body 2) →\n  (ℝ → ℝ) →\n    MeasureTheory.Measure\n      (NonLocalLib.Kernel.SliceLimit.Body 2 × NonLocalLib.Kernel.SliceLimit.Body 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18Angular.physical_pair",
+      "module": "NonLocalLib.Application.P18AngularLimit",
+      "kind": "theorem",
+      "start": 38,
+      "end": 66,
+      "signature": "∀ {U : Set (NonLocalLib.Kernel.SliceLimit.Body 2)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body 2} {J : ℝ → ℝ} {K : ℝ},\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, J r ∈ Set.Icc 0 K) →\n        ‖q‖ = 1 →\n          ∀ [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict U)]\n            {F V W :\n              ℕ → ↥(MeasureTheory.Lp ℝ 2 (NonLocalLib.Application.P18Angular.bonds U J))}\n            {v w : ↥(MeasureTheory.Lp ℝ 2 (NonLocalLib.Application.P18Angular.bonds U J))}\n            {s :\n              ℕ →\n                NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                    NonLocalLib.Kernel.SliceLimit.Body 2 →\n                  ℝ}\n            {D :\n              ℕ →\n                Set\n                  (NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                    NonLocalLib.Kernel.SliceLimit.Body 2)}\n            {B C M : ℝ} {p : ℝ → ℝ}\n            (G H :\n              NonLocalLib.Kernel.SliceLimit.Body 2 →\n                NonLocalLib.Kernel.SliceLimit.Body 2),\n            (∀ᵐ (x :\n                NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                  NonLocalLib.Kernel.SliceLimit.Body\n                    2) ∂NonLocalLib.Application.P18Angular.bonds U J,\n                ↑↑v x = inner ℝ (G x.1) (NonLocalLib.Kernel.SliceLimit.direction q x.2)) →\n              (∀ᵐ (x :\n                  NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                    NonLocalLib.Kernel.SliceLimit.Body\n                      2) ∂NonLocalLib.Application.P18Angular.bonds U J,\n                  ↑↑w x =\n                    inner ℝ (H x.1) (NonLocalLib.Kernel.SliceLimit.direction q x.2)) →\n                ContinuousWithinAt p (Set.Ici 0) 0 →\n                  (∀ r ≥ 0, |p r| ≤ M) →\n                    0 ≤ B →\n                      (∀ (n : ℕ), MeasurableSet (D n)) →\n                        Filter.Tendsto\n                            (fun n =>\n                              (NonLocalLib.Application.P18Angular.bonds U J).real (D n))\n                            Filter.atTop (nhds 0) →\n                          (∀ (n : ℕ), ‖V n‖ ^ 2 + ‖F n‖ ^ 2 ≤ C) →\n                            (∀ (δ : ℝ),\n                                0 < δ →\n                                  ∀ᶠ (n : ℕ) in Filter.atTop,\n                                    ∀ᵐ (x :\n                                      NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                                        NonLocalLib.Kernel.SliceLimit.Body\n                                          2) ∂NonLocalLib.Application.P18Angular.bonds U\n                                        J,\n                                      s n x ∈ Set.Icc 0 δ) →\n                              (∀ (n : ℕ),\n                                  ∀ᵐ (x :\n                                    NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                                      NonLocalLib.Kernel.SliceLimit.Body\n                                        2) ∂NonLocalLib.Application.P18Angular.bonds U J,\n                                    |↑↑(W n) x| ≤ B) →\n                                (∀ (n : ℕ),\n                                    ∀ᵐ (x :\n                                      NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                                        NonLocalLib.Kernel.SliceLimit.Body\n                                          2) ∂NonLocalLib.Application.P18Angular.bonds U\n                                        J,\n                                      (x ∈ D n → ↑↑(V n) x = 0) ∧\n                                        (x ∉ D n →\n                                          ↑↑(F n) x =\n                                            2 * ↑↑(V n) x * p (s n x * ↑↑(V n) x ^ 2))) →\n                                  (∀\n                                      (r :\n                                        ↥(MeasureTheory.Lp ℝ 2\n                                            (NonLocalLib.Application.P18Angular.bonds U\n                                              J))),\n                                      Filter.Tendsto (fun n => inner ℝ (V n) r)\n                                        Filter.atTop (nhds (inner ℝ v r))) →\n                                    Filter.Tendsto W Filter.atTop (nhds w) →\n                                      Filter.Tendsto (fun n => inner ℝ (F n) (W n))\n                                        Filter.atTop\n                                        (nhds\n                                          (2 *\n                                              (Real.pi * p 0 *\n                                                NonLocalLib.Kernel.SliceLimit.radialMass 2\n                                                  J) *\n                                            ∫ (x :\n                                              NonLocalLib.Kernel.SliceLimit.Body 2) in U,\n                                              inner ℝ (G x) (H x)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18Angular.bonds",
+        "NonLocalLib.Application.P18Angular.planar_moment",
+        "NonLocalLib.Application.P18P19.Derivative.scalarPair",
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radialMass",
+        "NonLocalLib.Kernel.SliceLimit.weight_finite"
+      ],
+      "claim": "P18-t4-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18Angular.planar_moment",
+      "module": "NonLocalLib.Application.P18AngularLimit",
+      "kind": "theorem",
+      "start": 26,
+      "end": 35,
+      "signature": "∀ {U : Set (NonLocalLib.Kernel.SliceLimit.Body 2)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body 2} {J : ℝ → ℝ} {K : ℝ},\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, J r ∈ Set.Icc 0 K) →\n        ‖q‖ = 1 →\n          ∀\n            (G H :\n              NonLocalLib.Kernel.SliceLimit.Body 2 → NonLocalLib.Kernel.SliceLimit.Body 2)\n            (v w :\n              ↥(MeasureTheory.Lp ℝ 2 (NonLocalLib.Application.P18Angular.bonds U J))),\n            (∀ᵐ (p :\n                NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                  NonLocalLib.Kernel.SliceLimit.Body\n                    2) ∂NonLocalLib.Application.P18Angular.bonds U J,\n                ↑↑v p = inner ℝ (G p.1) (NonLocalLib.Kernel.SliceLimit.direction q p.2)) →\n              (∀ᵐ (p :\n                  NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                    NonLocalLib.Kernel.SliceLimit.Body\n                      2) ∂NonLocalLib.Application.P18Angular.bonds U J,\n                  ↑↑w p =\n                    inner ℝ (H p.1) (NonLocalLib.Kernel.SliceLimit.direction q p.2)) →\n                inner ℝ v w =\n                  Real.pi * NonLocalLib.Kernel.SliceLimit.radialMass 2 J *\n                    ∫ (x : NonLocalLib.Kernel.SliceLimit.Body 2) in U, inner ℝ (G x) (H x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18Angular.bonds",
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.bond_field_product",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radialMass"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P18P19.BondFlow.Classical",
       "module": "NonLocalLib.Application.P18P19BondFlow",
       "kind": "definition",
@@ -476902,6 +477225,66 @@
         "NonLocalLib.Application.P18P19.Derivative.derivativeLimit"
       ],
       "claim": "P18-t4-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18Slicing.evolving_lines",
+      "module": "NonLocalLib.Application.P18SlicedMotion",
+      "kind": "theorem",
+      "start": 26,
+      "end": 56,
+      "signature": "∀ {U : Set (NonLocalLib.Kernel.SliceLimit.Body 2)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body 2} {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}\n  {ρ T B : ℝ} {load : ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U ℝ)}\n  {W : ℕ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U ℝ) → ℝ}\n  {u v A g : ℕ → ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U ℝ)}\n  {x : ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U ℝ)},\n  ‖q‖ = 1 →\n    0 ≤ K →\n      Measurable J →\n        (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n          ConcaveOn ℝ (Set.Ici 0) f →\n            ContinuousOn f (Set.Ici 0) →\n              0 < a →\n                Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                  Filter.Tendsto f Filter.atTop (nhds b) →\n                    IsOpen U →\n                      Bornology.IsBounded U →\n                        (∀ (n : ℕ), 0 < δ n) →\n                          Filter.Tendsto δ Filter.atTop (nhds 0) →\n                            0 < ρ →\n                              ContinuousOn load (Set.Icc 0 T) →\n                                (∀ (n : ℕ),\n                                    NonLocalLib.Kernel.Trajectory.Motion ρ T load (W n)\n                                      (u n) (v n) (A n) (g n)) →\n                                  (∀ (n : ℕ),\n                                      NonLocalLib.Kernel.Trajectory.total ρ (W n) (u n)\n                                          (v n) 0 ≤\n                                        B) →\n                                    (∀ (n : ℕ),\n                                        ∀ t ∈ Set.Icc 0 T,\n                                          ENNReal.ofReal (W n (u n t)) =\n                                            (NonLocalLib.Kernel.SliceLimit.transverse\n                                                  2).potential\n                                              U 1 J f (δ n)\n                                              (NonLocalLib.Kernel.SliceLimit.zeroOutside\n                                                (u n t))) →\n                                      0 ≤ M →\n                                        (∀ (n : ℕ),\n                                            ∀ t ∈ Set.Icc 0 T,\n                                              ∀ᵐ (y :\n                                                NonLocalLib.Kernel.SliceLimit.Body\n                                                  2) ∂MeasureTheory.volume.restrict U,\n                                                ‖↑↑(u n t) y‖ ≤ M) →\n                                          (∀ t ∈ Set.Icc 0 T,\n                                              Filter.Tendsto (fun n => u n t) Filter.atTop\n                                                (nhds (x t))) →\n                                            ∃ R,\n                                              0 < R ∧\n                                                ∀ t ∈ Set.Icc 0 T,\n                                                  have e :=\n                                                    NonLocalLib.Kernel.SliceLimit.direction\n                                                      q;\n                                                  have ν :=\n                                                    NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                                      (NonLocalLib.Kernel.SliceLimit.bondMeasure\n                                                        2 1 J)\n                                                      e;\n                                                  (∀ᵐ (p :\n                                                      NonLocalLib.Kernel.SliceLimit.Body\n                                                          2 ×\n                                                        NonLocalLib.Kernel.SliceLimit.Body\n                                                          2) ∂ν,\n                                                      NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                                          (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                            U e p)\n                                                          ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                                2).sectionAt\n                                                            e (↑↑(x t)) p) ∧\n                                                        MeasureTheory.MemLp\n                                                          ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                                2).sectionAt\n                                                            e (↑↑(x t)) p)\n                                                          ⊤\n                                                          (MeasureTheory.volume.restrict\n                                                            (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                              U e p))) ∧\n                                                    NonLocalLib.Kernel.SliceLimit.UpperBound\n                                                      ν\n                                                      (fun p =>\n                                                        NonLocalLib.Kernel.SliceLimit.griffith\n                                                          (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                            U e p)\n                                                          a b\n                                                          ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                                2).sectionAt\n                                                            e (↑↑(x t)) p))\n                                                      (ENNReal.ofReal R)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Projection.dynamic",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.transverse",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P18-t3-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18Slicing.integrated_lines",
+      "module": "NonLocalLib.Application.P18Slicing",
+      "kind": "theorem",
+      "start": 25,
+      "end": 49,
+      "signature": "∀ {U : Set (NonLocalLib.Kernel.SliceLimit.Body 2)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body 2} {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}\n  {w : NonLocalLib.Kernel.SliceLimit.Body 2 → ℝ}\n  {z : ℕ → NonLocalLib.Kernel.SliceLimit.Body 2 → ℝ},\n  ‖q‖ = 1 →\n    0 ≤ K →\n      Measurable J →\n        (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n          ConcaveOn ℝ (Set.Ici 0) f →\n            ContinuousOn f (Set.Ici 0) →\n              0 < a →\n                Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                  Filter.Tendsto f Filter.atTop (nhds b) →\n                    IsOpen U →\n                      Bornology.IsBounded U →\n                        (∀ (n : ℕ), 0 < δ n) →\n                          Filter.Tendsto δ Filter.atTop (nhds 0) →\n                            Measurable w →\n                              (∀ (n : ℕ), Measurable (z n)) →\n                                MeasureTheory.MemLp w 2\n                                    (MeasureTheory.volume.restrict U) →\n                                  Filter.Tendsto\n                                      (fun n =>\n                                        MeasureTheory.eLpNorm (z n - w) 2\n                                          (MeasureTheory.volume.restrict U))\n                                      Filter.atTop (nhds 0) →\n                                    0 ≤ M →\n                                      (∀ (n : ℕ),\n                                          ∀ᵐ (x :\n                                            NonLocalLib.Kernel.SliceLimit.Body\n                                              2) ∂MeasureTheory.volume.restrict U,\n                                            ‖z n x‖ ≤ M) →\n                                        Filter.liminf\n                                              (fun n =>\n                                                (NonLocalLib.Kernel.SliceLimit.transverse\n                                                      2).potential\n                                                  U 1 J f (δ n) (z n))\n                                              Filter.atTop <\n                                            ⊤ →\n                                          have e :=\n                                            NonLocalLib.Kernel.SliceLimit.direction q;\n                                          have ν :=\n                                            NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                              (NonLocalLib.Kernel.SliceLimit.bondMeasure 2\n                                                1 J)\n                                              e;\n                                          (∀ᵐ (p :\n                                              NonLocalLib.Kernel.SliceLimit.Body 2 ×\n                                                NonLocalLib.Kernel.SliceLimit.Body 2) ∂ν,\n                                              NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                                  (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                    U e p)\n                                                  ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                        2).sectionAt\n                                                    e w p) ∧\n                                                MeasureTheory.MemLp\n                                                  ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                        2).sectionAt\n                                                    e w p)\n                                                  ⊤\n                                                  (MeasureTheory.volume.restrict\n                                                    (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                      U e p))) ∧\n                                            NonLocalLib.Kernel.SliceLimit.UpperBound ν\n                                              (fun p =>\n                                                NonLocalLib.Kernel.SliceLimit.griffith\n                                                  (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                    U e p)\n                                                  a b\n                                                  ((NonLocalLib.Kernel.SliceLimit.transverse\n                                                        2).sectionAt\n                                                    e w p))\n                                              (Filter.liminf\n                                                (fun n =>\n                                                  (NonLocalLib.Kernel.SliceLimit.transverse\n                                                        2).potential\n                                                    U 1 J f (δ n) (z n))\n                                                Filter.atTop)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Projection.ambient",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.transverse",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ],
+      "claim": "P18-t3-1@1"
     },
     {
       "name": "NonLocalLib.Application.P18Wave.force",
@@ -481594,6 +481977,103 @@
         "NonLocalLib.Application.P19Slice.incrementSquare"
       ],
       "claim": "P19-t6-9@2"
+    },
+    {
+      "name": "NonLocalLib.Application.P19Slicing.evolving_lines",
+      "module": "NonLocalLib.Application.P19SlicedMotion",
+      "kind": "theorem",
+      "start": 26,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body d} {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}\n  {ρ T B : ℝ}\n  {load :\n    ℝ →\n      ↥(NonLocalLib.Kernel.SliceLimit.SliceField U\n          (NonLocalLib.Kernel.SliceLimit.Body d))}\n  {W :\n    ℕ →\n      ↥(NonLocalLib.Kernel.SliceLimit.SliceField U\n            (NonLocalLib.Kernel.SliceLimit.Body d)) →\n        ℝ}\n  {u v A g :\n    ℕ →\n      ℝ →\n        ↥(NonLocalLib.Kernel.SliceLimit.SliceField U\n            (NonLocalLib.Kernel.SliceLimit.Body d))}\n  {x :\n    ℝ →\n      ↥(NonLocalLib.Kernel.SliceLimit.SliceField U\n          (NonLocalLib.Kernel.SliceLimit.Body d))}\n  (hq : ‖q‖ = 1),\n  0 ≤ K →\n    Measurable J →\n      (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n        ConcaveOn ℝ (Set.Ici 0) f →\n          ContinuousOn f (Set.Ici 0) →\n            0 < a →\n              Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                Filter.Tendsto f Filter.atTop (nhds b) →\n                  IsOpen U →\n                    Bornology.IsBounded U →\n                      (∀ (n : ℕ), 0 < δ n) →\n                        Filter.Tendsto δ Filter.atTop (nhds 0) →\n                          0 < ρ →\n                            ContinuousOn load (Set.Icc 0 T) →\n                              (∀ (n : ℕ),\n                                  NonLocalLib.Kernel.Trajectory.Motion ρ T load (W n)\n                                    (u n) (v n) (A n) (g n)) →\n                                (∀ (n : ℕ),\n                                    NonLocalLib.Kernel.Trajectory.total ρ (W n) (u n)\n                                        (v n) 0 ≤\n                                      B) →\n                                  (∀ (n : ℕ),\n                                      ∀ t ∈ Set.Icc 0 T,\n                                        ENNReal.ofReal (W n (u n t)) =\n                                          (NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                hq).potential\n                                            U\n                                            (NonLocalLib.Application.P19Slicing.normalization\n                                              d)\n                                            J f (δ n)\n                                            (NonLocalLib.Kernel.SliceLimit.zeroOutside\n                                              (u n t))) →\n                                    0 ≤ M →\n                                      (∀ (n : ℕ),\n                                          ∀ t ∈ Set.Icc 0 T,\n                                            ∀ᵐ (y :\n                                              NonLocalLib.Kernel.SliceLimit.Body\n                                                d) ∂MeasureTheory.volume.restrict U,\n                                              ‖↑↑(u n t) y‖ ≤ M) →\n                                        (∀ t ∈ Set.Icc 0 T,\n                                            Filter.Tendsto (fun n => u n t) Filter.atTop\n                                              (nhds (x t))) →\n                                          ∃ R,\n                                            0 < R ∧\n                                              ∀ t ∈ Set.Icc 0 T,\n                                                have e :=\n                                                  NonLocalLib.Kernel.SliceLimit.direction\n                                                    q;\n                                                have ν :=\n                                                  NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                                    (NonLocalLib.Kernel.SliceLimit.bondMeasure\n                                                      d\n                                                      (NonLocalLib.Application.P19Slicing.normalization\n                                                        d)\n                                                      J)\n                                                    e;\n                                                (∀ᵐ (p :\n                                                    NonLocalLib.Kernel.SliceLimit.Body d ×\n                                                      NonLocalLib.Kernel.SliceLimit.Body\n                                                        d) ∂ν,\n                                                    NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                                        (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                          U e p)\n                                                        ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                              hq).sectionAt\n                                                          e (↑↑(x t)) p) ∧\n                                                      MeasureTheory.MemLp\n                                                        ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                              hq).sectionAt\n                                                          e (↑↑(x t)) p)\n                                                        ⊤\n                                                        (MeasureTheory.volume.restrict\n                                                          (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                            U e p))) ∧\n                                                  NonLocalLib.Kernel.SliceLimit.UpperBound\n                                                    ν\n                                                    (fun p =>\n                                                      NonLocalLib.Kernel.SliceLimit.griffith\n                                                        (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                          U e p)\n                                                        a b\n                                                        ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                              hq).sectionAt\n                                                          e (↑↑(x t)) p))\n                                                    (ENNReal.ofReal R)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P19Slicing.normalization",
+        "NonLocalLib.Application.P19Slicing.normalization_nonneg",
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Projection.dynamic",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.longitudinal",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P19-t5-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P19Slicing.integrated_lines",
+      "module": "NonLocalLib.Application.P19Slicing",
+      "kind": "theorem",
+      "start": 30,
+      "end": 55,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {q : NonLocalLib.Kernel.SliceLimit.Body d} {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → NonLocalLib.Kernel.SliceLimit.Body d}\n  {z : ℕ → NonLocalLib.Kernel.SliceLimit.Body d → NonLocalLib.Kernel.SliceLimit.Body d}\n  (hq : ‖q‖ = 1),\n  0 ≤ K →\n    Measurable J →\n      (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n        ConcaveOn ℝ (Set.Ici 0) f →\n          ContinuousOn f (Set.Ici 0) →\n            0 < a →\n              Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                Filter.Tendsto f Filter.atTop (nhds b) →\n                  IsOpen U →\n                    Bornology.IsBounded U →\n                      (∀ (n : ℕ), 0 < δ n) →\n                        Filter.Tendsto δ Filter.atTop (nhds 0) →\n                          Measurable w →\n                            (∀ (n : ℕ), Measurable (z n)) →\n                              MeasureTheory.MemLp w 2 (MeasureTheory.volume.restrict U) →\n                                Filter.Tendsto\n                                    (fun n =>\n                                      MeasureTheory.eLpNorm (z n - w) 2\n                                        (MeasureTheory.volume.restrict U))\n                                    Filter.atTop (nhds 0) →\n                                  0 ≤ M →\n                                    (∀ (n : ℕ),\n                                        ∀ᵐ (x :\n                                          NonLocalLib.Kernel.SliceLimit.Body\n                                            d) ∂MeasureTheory.volume.restrict U,\n                                          ‖z n x‖ ≤ M) →\n                                      Filter.liminf\n                                            (fun n =>\n                                              (NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                    hq).potential\n                                                U\n                                                (NonLocalLib.Application.P19Slicing.normalization\n                                                  d)\n                                                J f (δ n) (z n))\n                                            Filter.atTop <\n                                          ⊤ →\n                                        have e :=\n                                          NonLocalLib.Kernel.SliceLimit.direction q;\n                                        have ν :=\n                                          NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                            (NonLocalLib.Kernel.SliceLimit.bondMeasure d\n                                              (NonLocalLib.Application.P19Slicing.normalization\n                                                d)\n                                              J)\n                                            e;\n                                        (∀ᵐ (p :\n                                            NonLocalLib.Kernel.SliceLimit.Body d ×\n                                              NonLocalLib.Kernel.SliceLimit.Body d) ∂ν,\n                                            NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                                (NonLocalLib.Kernel.SliceLimit.windowSet U\n                                                  e p)\n                                                ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                      hq).sectionAt\n                                                  e w p) ∧\n                                              MeasureTheory.MemLp\n                                                ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                      hq).sectionAt\n                                                  e w p)\n                                                ⊤\n                                                (MeasureTheory.volume.restrict\n                                                  (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                    U e p))) ∧\n                                          NonLocalLib.Kernel.SliceLimit.UpperBound ν\n                                            (fun p =>\n                                              NonLocalLib.Kernel.SliceLimit.griffith\n                                                (NonLocalLib.Kernel.SliceLimit.windowSet U\n                                                  e p)\n                                                a b\n                                                ((NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                      hq).sectionAt\n                                                  e w p))\n                                            (Filter.liminf\n                                              (fun n =>\n                                                (NonLocalLib.Kernel.SliceLimit.longitudinal\n                                                      hq).potential\n                                                  U\n                                                  (NonLocalLib.Application.P19Slicing.normalization\n                                                    d)\n                                                  J f (δ n) (z n))\n                                              Filter.atTop)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P19Slicing.normalization",
+        "NonLocalLib.Application.P19Slicing.normalization_nonneg",
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Projection.ambient",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.longitudinal",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ],
+      "claim": "P19-t6-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P19Slicing.normalization",
+      "module": "NonLocalLib.Application.P19Slicing",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P19Slicing.normalization_nonneg",
+      "module": "NonLocalLib.Application.P19Slicing",
+      "kind": "theorem",
+      "start": 26,
+      "end": 27,
+      "signature": "∀ (d : ℕ), 0 ≤ NonLocalLib.Application.P19Slicing.normalization d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P19Slicing.normalization",
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
     },
     {
       "name": "NonLocalLib.Application.P1Cut.crossing",
@@ -583248,6 +583728,20 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.Body",
+      "module": "NonLocalLib.Kernel.SliceSlab",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.Chain",
       "module": "NonLocalLib.Kernel.SliceChain",
       "kind": "inductive",
@@ -585186,6 +585680,516 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "inductive",
+      "start": 26,
+      "end": 31,
+      "signature": "(ι : Type u_3) →\n  (V : Type u_4) →\n    [MeasurableSpace ι] →\n      [NormedAddCommGroup V] → [MeasurableSpace V] → Type (max u_3 u_4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.ambient",
+      "module": "NonLocalLib.Kernel.SliceAmbient",
+      "kind": "theorem",
+      "start": 37,
+      "end": 66,
+      "signature": "∀ {f : ℝ → ℝ} {a b M : ℝ} {d : ℕ} {J : ℝ → ℝ} {K C : ℝ}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V] [inst_1 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  {z : ℕ → NonLocalLib.Kernel.SliceLimit.Body d → V}\n  {q : NonLocalLib.Kernel.SliceLimit.Body d} {δ : ℕ → ℝ}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) V)\n  [BorelSpace V] [SecondCountableTopology V],\n  ‖q‖ = 1 →\n    0 ≤ C →\n      0 ≤ K →\n        Measurable J →\n          (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n            ConcaveOn ℝ (Set.Ici 0) f →\n              ContinuousOn f (Set.Ici 0) →\n                0 < a →\n                  Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                    Filter.Tendsto f Filter.atTop (nhds b) →\n                      IsOpen U →\n                        Bornology.IsBounded U →\n                          (∀ (n : ℕ), 0 < δ n) →\n                            Filter.Tendsto δ Filter.atTop (nhds 0) →\n                              Measurable w →\n                                (∀ (n : ℕ), Measurable (z n)) →\n                                  MeasureTheory.MemLp w 2\n                                      (MeasureTheory.volume.restrict U) →\n                                    Filter.Tendsto\n                                        (fun n =>\n                                          MeasureTheory.eLpNorm (z n - w) 2\n                                            (MeasureTheory.volume.restrict U))\n                                        Filter.atTop (nhds 0) →\n                                      0 ≤ M →\n                                        (∀ (n : ℕ),\n                                            ∀ᵐ (x :\n                                              NonLocalLib.Kernel.SliceLimit.Body\n                                                d) ∂MeasureTheory.volume.restrict U,\n                                              ‖z n x‖ ≤ M) →\n                                          Filter.liminf\n                                                (fun n => P.potential U C J f (δ n) (z n))\n                                                Filter.atTop <\n                                              ⊤ →\n                                            have e :=\n                                              NonLocalLib.Kernel.SliceLimit.direction q;\n                                            have ν :=\n                                              NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                                (NonLocalLib.Kernel.SliceLimit.bondMeasure\n                                                  d C J)\n                                                e;\n                                            (∀ᵐ (p :\n                                                NonLocalLib.Kernel.SliceLimit.Body d ×\n                                                  NonLocalLib.Kernel.SliceLimit.Body\n                                                    d) ∂ν,\n                                                NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                                    (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                      U e p)\n                                                    (P.sectionAt e w p) ∧\n                                                  MeasureTheory.MemLp (P.sectionAt e w p)\n                                                    ⊤\n                                                    (MeasureTheory.volume.restrict\n                                                      (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                        U e p))) ∧\n                                              NonLocalLib.Kernel.SliceLimit.UpperBound ν\n                                                (fun p =>\n                                                  NonLocalLib.Kernel.SliceLimit.griffith\n                                                    (NonLocalLib.Kernel.SliceLimit.windowSet\n                                                      U e p)\n                                                    a b (P.sectionAt e w p))\n                                                (Filter.liminf\n                                                  (fun n =>\n                                                    P.potential U C J f (δ n) (z n))\n                                                  Filter.atTop)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.energy",
+        "NonLocalLib.Kernel.SliceLimit.Projection.energy_eq",
+        "NonLocalLib.Kernel.SliceLimit.Projection.integral_lower",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential_extend",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.dir_unit",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.direction_meas",
+        "NonLocalLib.Kernel.SliceLimit.extend",
+        "NonLocalLib.Kernel.SliceLimit.extended",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.radius",
+        "NonLocalLib.Kernel.SliceLimit.radius_meas",
+        "NonLocalLib.Kernel.SliceLimit.radius_pos",
+        "NonLocalLib.Kernel.SliceLimit.weight_finite",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.bond",
+      "module": "NonLocalLib.Kernel.SlicePhysical",
+      "kind": "definition",
+      "start": 28,
+      "end": 30,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [inst_2 : MeasurableSpace V] →\n            NonLocalLib.Kernel.SliceLimit.Projection ι V →\n              (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n                (ι → ℝ) →\n                  (ℝ → ℝ) →\n                    (NonLocalLib.Kernel.SliceLimit.Body d → V) →\n                      ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.bound",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {V : Type u_2} [inst_1 : NormedAddCommGroup V]\n  [inst_2 : MeasurableSpace V] (P : NonLocalLib.Kernel.SliceLimit.Projection ι V) (i : ι)\n  (x : V), ‖P.read (i, x)‖ ≤ ‖x‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.dynamic",
+      "module": "NonLocalLib.Kernel.SliceMotion",
+      "kind": "theorem",
+      "start": 30,
+      "end": 72,
+      "signature": "∀ {f : ℝ → ℝ} {a b M : ℝ} {d : ℕ} {J : ℝ → ℝ} {K C : ℝ}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]\n  [inst_2 : MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]\n  {q : NonLocalLib.Kernel.SliceLimit.Body d} {δ : ℕ → ℝ}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) V)\n  {ρ T B : ℝ} {load : ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)}\n  {W : ℕ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V) → ℝ}\n  {u v A g : ℕ → ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)}\n  {x : ℝ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)},\n  ‖q‖ = 1 →\n    0 ≤ C →\n      0 ≤ K →\n        Measurable J →\n          (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n            ConcaveOn ℝ (Set.Ici 0) f →\n              ContinuousOn f (Set.Ici 0) →\n                0 < a →\n                  Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds a) →\n                    Filter.Tendsto f Filter.atTop (nhds b) →\n                      IsOpen U →\n                        Bornology.IsBounded U →\n                          (∀ (n : ℕ), 0 < δ n) →\n                            Filter.Tendsto δ Filter.atTop (nhds 0) →\n                              0 < ρ →\n                                ContinuousOn load (Set.Icc 0 T) →\n                                  (∀ (n : ℕ),\n                                      NonLocalLib.Kernel.Trajectory.Motion ρ T load (W n)\n                                        (u n) (v n) (A n) (g n)) →\n                                    (∀ (n : ℕ),\n                                        NonLocalLib.Kernel.Trajectory.total ρ (W n) (u n)\n                                            (v n) 0 ≤\n                                          B) →\n                                      (∀ (n : ℕ),\n                                          ∀ t ∈ Set.Icc 0 T,\n                                            ENNReal.ofReal (W n (u n t)) =\n                                              P.potential U C J f (δ n)\n                                                (NonLocalLib.Kernel.SliceLimit.zeroOutside\n                                                  (u n t))) →\n                                        0 ≤ M →\n                                          (∀ (n : ℕ),\n                                              ∀ t ∈ Set.Icc 0 T,\n                                                ∀ᵐ (y :\n                                                  NonLocalLib.Kernel.SliceLimit.Body\n                                                    d) ∂MeasureTheory.volume.restrict U,\n                                                  ‖↑↑(u n t) y‖ ≤ M) →\n                                            (∀ t ∈ Set.Icc 0 T,\n                                                Filter.Tendsto (fun n => u n t)\n                                                  Filter.atTop (nhds (x t))) →\n                                              ∃ R,\n                                                0 < R ∧\n                                                  ∀ t ∈ Set.Icc 0 T,\n                                                    have e :=\n                                                      NonLocalLib.Kernel.SliceLimit.direction\n                                                        q;\n                                                    have ν :=\n                                                      NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                                        (NonLocalLib.Kernel.SliceLimit.bondMeasure\n                                                          d C J)\n                                                        e;\n                                                    (∀ᵐ (p :\n                                                        NonLocalLib.Kernel.SliceLimit.Body\n                                                            d ×\n                                                          NonLocalLib.Kernel.SliceLimit.Body\n                                                            d) ∂ν,\n                                                        ⋯ ∧ ⋯) ∧\n                                                      NonLocalLib.Kernel.SliceLimit.UpperBound\n                                                        ν (fun p => ⋯) (ENNReal.ofReal R)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.ambient",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside",
+        "NonLocalLib.Kernel.SliceLimit.zero_inside",
+        "NonLocalLib.Kernel.SliceLimit.zero_limit",
+        "NonLocalLib.Kernel.SliceLimit.zero_meas",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.uniform_energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.energy",
+      "module": "NonLocalLib.Kernel.SlicePhysical",
+      "kind": "definition",
+      "start": 32,
+      "end": 34,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [inst_2 : MeasurableSpace V] →\n            NonLocalLib.Kernel.SliceLimit.Projection ι V →\n              MeasureTheory.Measure ι →\n                Set (NonLocalLib.Kernel.SliceLimit.Body d) →\n                  (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n                    (ι → ℝ) →\n                      (ℝ → ℝ) → (NonLocalLib.Kernel.SliceLimit.Body d → V) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.energy_eq",
+      "module": "NonLocalLib.Kernel.SliceKernelMeasure",
+      "kind": "theorem",
+      "start": 56,
+      "end": 72,
+      "signature": "∀ {f : ℝ → ℝ} {a b ε : ℝ} {d : ℕ} {J : ℝ → ℝ}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V] [inst_1 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) V),\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    0 < ε →\n      ∀ (C : ℝ),\n        Measurable J →\n          ∀ (q : NonLocalLib.Kernel.SliceLimit.Body d),\n            Measurable w →\n              P.energy (NonLocalLib.Kernel.SliceLimit.bondMeasure d C J) U\n                  (NonLocalLib.Kernel.SliceLimit.direction q)\n                  (fun i => ε * NonLocalLib.Kernel.SliceLimit.radius i) f w =\n                P.potential U C J f ε w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond",
+        "NonLocalLib.Kernel.SliceLimit.Projection.energy",
+        "NonLocalLib.Kernel.SliceLimit.Projection.meas_bond",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection.radial_cancel",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.direction_meas",
+        "NonLocalLib.Kernel.SliceLimit.radius",
+        "NonLocalLib.Kernel.SliceLimit.radius_meas",
+        "NonLocalLib.Kernel.SliceLimit.weight",
+        "NonLocalLib.Kernel.SliceLimit.weight_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.error_le",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "theorem",
+      "start": 57,
+      "end": 63,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w v₀ : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V),\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable w →\n          Measurable v₀ →\n            ∫⁻ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n                NonLocalLib.Kernel.SliceLimit.sectionSum U e (P.mismatch w v₀)\n                  p ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e ≤\n              μ Set.univ *\n                NonLocalLib.Kernel.SliceLimit.quadratic (MeasureTheory.volume.restrict U)\n                  (w - v₀)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch_meas",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.quadratic",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_change"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.integral_lower",
+      "module": "NonLocalLib.Kernel.SliceBundle",
+      "kind": "theorem",
+      "start": 31,
+      "end": 71,
+      "signature": "∀ {f : ℝ → ℝ} {a b M : ℝ} {ι : Type u_1} [inst : MeasurableSpace ι]\n  {μ : MeasureTheory.Measure ι} {d : ℕ} {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {r : ι → ℝ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  {z : ℕ → NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V) {δ : ℕ → ℝ}\n  [MeasureTheory.IsFiniteMeasure μ],\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    Measurable e →\n      (∀ (i : ι), ‖e i‖ = 1) →\n        Measurable r →\n          (∀ (i : ι), 0 < r i) →\n            IsOpen U →\n              Bornology.IsBounded U →\n                (∀ (n : ℕ), 0 < δ n) →\n                  Filter.Tendsto δ Filter.atTop (nhds 0) →\n                    Measurable w →\n                      (∀ (n : ℕ), Measurable (z n)) →\n                        MeasureTheory.MemLp w 2 (MeasureTheory.volume.restrict U) →\n                          (∀ (n : ℕ),\n                              MeasureTheory.AEStronglyMeasurable (z n - w)\n                                (MeasureTheory.volume.restrict U)) →\n                            Filter.Tendsto\n                                (fun n =>\n                                  MeasureTheory.eLpNorm (z n - w) 2\n                                    (MeasureTheory.volume.restrict U))\n                                Filter.atTop (nhds 0) →\n                              0 ≤ M →\n                                (∀ (n : ℕ),\n                                    ∀ᵐ (x :\n                                      NonLocalLib.Kernel.SliceLimit.Body\n                                        d) ∂MeasureTheory.volume.restrict U,\n                                      ‖z n x‖ ≤ M) →\n                                  Filter.liminf\n                                        (fun n =>\n                                          P.energy μ U e (fun i => δ n * r i) f (z n))\n                                        Filter.atTop <\n                                      ⊤ →\n                                    (∀ᵐ (p :\n                                        ι ×\n                                          NonLocalLib.Kernel.SliceLimit.Body\n                                            d) ∂NonLocalLib.Kernel.SliceLimit.lineMeasure\n                                          μ e,\n                                        NonLocalLib.Kernel.SliceLimit.FiniteSBV\n                                            (NonLocalLib.Kernel.SliceLimit.windowSet U e\n                                              p)\n                                            (P.sectionAt e w p) ∧\n                                          MeasureTheory.MemLp (P.sectionAt e w p) ⊤\n                                            (MeasureTheory.volume.restrict\n                                              (NonLocalLib.Kernel.SliceLimit.windowSet U e\n                                                p))) ∧\n                                      NonLocalLib.Kernel.SliceLimit.UpperBound\n                                        (NonLocalLib.Kernel.SliceLimit.lineMeasure μ e)\n                                        (fun p =>\n                                          NonLocalLib.Kernel.SliceLimit.griffith\n                                            (NonLocalLib.Kernel.SliceLimit.windowSet U e\n                                              p)\n                                            a b (P.sectionAt e w p))\n                                        (Filter.liminf\n                                          (fun n =>\n                                            P.energy μ U e (fun i => δ n * r i) f (z n))\n                                          Filter.atTop)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond",
+        "NonLocalLib.Kernel.SliceLimit.Projection.energy",
+        "NonLocalLib.Kernel.SliceLimit.Projection.limit_error",
+        "NonLocalLib.Kernel.SliceLimit.Projection.limit_mem",
+        "NonLocalLib.Kernel.SliceLimit.Projection.meas_bond",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch_meas",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.section_infty",
+        "NonLocalLib.Kernel.SliceLimit.Projection.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sequenceAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.split_bond",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.family_lower",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_change",
+        "NonLocalLib.Kernel.SliceLimit.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.sliceEnergy",
+        "NonLocalLib.Kernel.SliceLimit.sliceError",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.window_finite",
+        "NonLocalLib.Kernel.SliceLimit.window_open"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.limit_error",
+      "module": "NonLocalLib.Kernel.SliceProjectionLp",
+      "kind": "theorem",
+      "start": 52,
+      "end": 63,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  {z : ℕ → NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V) [MeasureTheory.IsFiniteMeasure μ],\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable w →\n          (∀ (n : ℕ), Measurable (z n)) →\n            (∀ (n : ℕ),\n                MeasureTheory.AEStronglyMeasurable (z n - w)\n                  (MeasureTheory.volume.restrict U)) →\n              Filter.Tendsto\n                  (fun n =>\n                    MeasureTheory.eLpNorm (z n - w) 2 (MeasureTheory.volume.restrict U))\n                  Filter.atTop (nhds 0) →\n                Filter.Tendsto\n                  (fun n =>\n                    ∫⁻ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n                      NonLocalLib.Kernel.SliceLimit.sliceError\n                        (NonLocalLib.Kernel.SliceLimit.windowSet U e) (P.sequenceAt e z)\n                        (P.sectionAt e w) n\n                        p ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e)\n                  Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.error_le",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sequenceAt",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.quadratic",
+        "NonLocalLib.Kernel.SliceLimit.quadratic_from_norm",
+        "NonLocalLib.Kernel.SliceLimit.sliceError",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.limit_mem",
+      "module": "NonLocalLib.Kernel.SliceProjectionLp",
+      "kind": "theorem",
+      "start": 28,
+      "end": 50,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V) [MeasureTheory.IsFiniteMeasure μ],\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable w →\n          MeasureTheory.MemLp w 2 (MeasureTheory.volume.restrict U) →\n            ∀ᵐ (p :\n              ι ×\n                NonLocalLib.Kernel.SliceLimit.Body\n                  d) ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e,\n              MeasureTheory.MemLp (P.sectionAt e w p) 2\n                (MeasureTheory.volume.restrict\n                  (NonLocalLib.Kernel.SliceLimit.windowSet U e p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.error_le",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch_meas",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.quadratic",
+        "NonLocalLib.Kernel.SliceLimit.quadratic_root",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.meas_bond",
+      "module": "NonLocalLib.Kernel.SlicePhysical",
+      "kind": "theorem",
+      "start": 36,
+      "end": 43,
+      "signature": "∀ {f : ℝ → ℝ} {a b : ℝ} {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d} {r : ι → ℝ} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V),\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    Measurable e → Measurable r → Measurable w → Measurable (P.bond e r f w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.mismatch",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "definition",
+      "start": 49,
+      "end": 50,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [inst_2 : MeasurableSpace V] →\n            NonLocalLib.Kernel.SliceLimit.Projection ι V →\n              (NonLocalLib.Kernel.SliceLimit.Body d → V) →\n                (NonLocalLib.Kernel.SliceLimit.Body d → V) →\n                  ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.mismatch_meas",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "theorem",
+      "start": 52,
+      "end": 55,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w v₀ : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V),\n  Measurable w → Measurable v₀ → Measurable (P.mismatch w v₀)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+      "module": "NonLocalLib.Kernel.SliceKernelMeasure",
+      "kind": "definition",
+      "start": 29,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  {V : Type u_2} →\n    [inst : NormedAddCommGroup V] →\n      [inst_1 : MeasurableSpace V] →\n        NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d)\n            V →\n          Set (NonLocalLib.Kernel.SliceLimit.Body d) →\n            ℝ →\n              (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (NonLocalLib.Kernel.SliceLimit.Body d → V) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.potential_extend",
+      "module": "NonLocalLib.Kernel.SliceAmbient",
+      "kind": "theorem",
+      "start": 28,
+      "end": 35,
+      "signature": "∀ {ε : ℝ} {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V] [inst_1 : MeasurableSpace V]\n  (P : NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) V),\n  0 < ε →\n    ∀ (C : ℝ) (J f : ℝ → ℝ) (w : NonLocalLib.Kernel.SliceLimit.Body d → V),\n      P.potential U C J (NonLocalLib.Kernel.SliceLimit.extend f) ε w =\n        P.potential U C J f ε w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.potential",
+        "NonLocalLib.Kernel.SliceLimit.extend"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.radial_cancel",
+      "module": "NonLocalLib.Kernel.SliceKernelMeasure",
+      "kind": "theorem",
+      "start": 42,
+      "end": 54,
+      "signature": "∀ {f : ℝ → ℝ} {a b ε : ℝ} {d : ℕ} {V : Type u_2} [inst : NormedAddCommGroup V]\n  [inst_1 : MeasurableSpace V] {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) V),\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    0 < ε →\n      ∀ (C : ℝ) (J : ℝ → ℝ) (q x ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n        NonLocalLib.Kernel.SliceLimit.weight C J ξ *\n            P.bond (NonLocalLib.Kernel.SliceLimit.direction q)\n              (fun i => ε * NonLocalLib.Kernel.SliceLimit.radius i) f w (ξ, x) =\n          ENNReal.ofReal\n            (C * J ‖ξ‖ / ε *\n              f ((P.read (ξ, w (x + ε • ξ)) - P.read (ξ, w x)) ^ 2 / (ε * ‖ξ‖)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Potential.nonneg",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radial_step",
+        "NonLocalLib.Kernel.SliceLimit.radius",
+        "NonLocalLib.Kernel.SliceLimit.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "definition",
+      "start": 38,
+      "end": 39,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [inst_2 : MeasurableSpace V] →\n            NonLocalLib.Kernel.SliceLimit.Projection ι V →\n              (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n                (NonLocalLib.Kernel.SliceLimit.Body d → V) →\n                  ι × NonLocalLib.Kernel.SliceLimit.Body d → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.point"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.section_infty",
+      "module": "NonLocalLib.Kernel.SliceProjectionBound",
+      "kind": "theorem",
+      "start": 28,
+      "end": 53,
+      "signature": "∀ {M : ℝ} {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V),\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable w →\n          (∀ᵐ (x : NonLocalLib.Kernel.SliceLimit.Body d) ∂MeasureTheory.volume.restrict U,\n              ‖w x‖ ≤ M) →\n            ∀ᵐ (p :\n              ι ×\n                NonLocalLib.Kernel.SliceLimit.Body\n                  d) ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e,\n              MeasureTheory.eLpNorm (P.sectionAt e w p) ⊤\n                  (MeasureTheory.volume.restrict\n                    (NonLocalLib.Kernel.SliceLimit.windowSet U e p)) ≤\n                ENNReal.ofReal M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bound",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.section_vanish",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.section_meas",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V)\n  (e : ι → NonLocalLib.Kernel.SliceLimit.Body d),\n  Measurable w →\n    ∀ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d), Measurable (P.sectionAt e w p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.point"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.sequenceAt",
+      "module": "NonLocalLib.Kernel.SliceProjection",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      {V : Type u_2} →\n        [inst_1 : NormedAddCommGroup V] →\n          [inst_2 : MeasurableSpace V] →\n            NonLocalLib.Kernel.SliceLimit.Projection ι V →\n              (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n                (ℕ → NonLocalLib.Kernel.SliceLimit.Body d → V) →\n                  ι × NonLocalLib.Kernel.SliceLimit.Body d → ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.Projection.split_bond",
+      "module": "NonLocalLib.Kernel.SlicePhysical",
+      "kind": "theorem",
+      "start": 56,
+      "end": 64,
+      "signature": "∀ {f : ℝ → ℝ} {a b : ℝ} {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d} {r : ι → ℝ}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] [inst_2 : MeasurableSpace V]\n  {w : NonLocalLib.Kernel.SliceLimit.Body d → V}\n  (P : NonLocalLib.Kernel.SliceLimit.Projection ι V),\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    Bornology.IsBounded U →\n      (∀ (i : ι), ‖e i‖ = 1) →\n        (∀ (i : ι), 0 < r i) →\n          Measurable w →\n            ∀ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n              ENNReal.ofReal\n                  (NonLocalLib.Kernel.SliceLimit.action\n                    (NonLocalLib.Kernel.SliceLimit.windowSet U e p) f (r p.1)\n                    (P.sectionAt e w p)) =\n                NonLocalLib.Kernel.SliceLimit.sectionSum U e (P.bond e r f w) p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.Projection.bond",
+        "NonLocalLib.Kernel.SliceLimit.Projection.sectionAt",
+        "NonLocalLib.Kernel.SliceLimit.Projection.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.action",
+        "NonLocalLib.Kernel.SliceLimit.action_ofReal",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.rate",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.window_finite"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.ScalarField",
       "module": "NonLocalLib.Kernel.SliceSplit",
       "kind": "definition",
@@ -585198,6 +586202,22 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.SliceField",
+      "module": "NonLocalLib.Kernel.SliceField",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{d : ℕ} →\n  (U : Set (NonLocalLib.Kernel.SliceLimit.Body d)) →\n    (V : Type u_3) →\n      [inst : NormedAddCommGroup V] →\n        AddSubgroup\n          (NonLocalLib.Kernel.SliceLimit.Body d →ₘ[MeasureTheory.volume.restrict U] V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.SliceLimit.Test",
@@ -585429,6 +586449,36 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.UpperBound",
+      "module": "NonLocalLib.Kernel.SliceFamily",
+      "kind": "definition",
+      "start": 31,
+      "end": 34,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] → MeasureTheory.Measure ι → (ι → ENNReal) → ENNReal → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.UpperBound.le",
+      "module": "NonLocalLib.Kernel.SliceFamily",
+      "kind": "theorem",
+      "start": 36,
+      "end": 39,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι}\n  {F : ι → ENNReal} {c : ENNReal},\n  NonLocalLib.Kernel.SliceLimit.UpperBound μ F c → ∫⁻ (i : ι), F i ∂μ ≤ c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.UpperBound"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.action",
       "module": "NonLocalLib.Kernel.SliceEnergy",
       "kind": "definition",
@@ -585480,6 +586530,26 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.action_ofReal",
+      "module": "NonLocalLib.Kernel.SlicePhysical",
+      "kind": "theorem",
+      "start": 45,
+      "end": 54,
+      "signature": "∀ {f : ℝ → ℝ} {a b h : ℝ} {D : Set ℝ} {v : ℝ → ℝ},\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    0 < h →\n      ∀ [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict D)],\n        Measurable v →\n          ENNReal.ofReal (NonLocalLib.Kernel.SliceLimit.action D f h v) =\n            ∫⁻ (t : ℝ) in D, ENNReal.ofReal (NonLocalLib.Kernel.SliceLimit.rate f h v t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Potential.le",
+        "NonLocalLib.Kernel.SliceLimit.Potential.rate_pos",
+        "NonLocalLib.Kernel.SliceLimit.action",
+        "NonLocalLib.Kernel.SliceLimit.rate"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.ae_abs_bound",
       "module": "NonLocalLib.Kernel.SliceGriffith",
       "kind": "theorem",
@@ -585492,6 +586562,30 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.angular_product",
+      "module": "NonLocalLib.Kernel.SliceAngular",
+      "kind": "theorem",
+      "start": 57,
+      "end": 68,
+      "signature": "∀ {d : ℕ} {J : ℝ → ℝ} {K : ℝ} [NeZero d],\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, |J r| ≤ K) →\n        ∀ {q : NonLocalLib.Kernel.SliceLimit.Body d},\n          ‖q‖ = 1 →\n            ∀ (x y : NonLocalLib.Kernel.SliceLimit.Body d),\n              ∫ (ξ : NonLocalLib.Kernel.SliceLimit.Body d) in Metric.ball 0 1,\n                  J ‖ξ‖ * ‖ξ‖ *\n                    (inner ℝ x (NonLocalLib.Kernel.SliceLimit.direction q ξ) *\n                      inner ℝ y (NonLocalLib.Kernel.SliceLimit.direction q ξ)) =\n                MeasureTheory.volume.real (Metric.ball 0 1) *\n                    NonLocalLib.Kernel.SliceLimit.radialMass d J *\n                  inner ℝ x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.quotient",
+        "NonLocalLib.Kernel.SliceLimit.quotient_identity",
+        "NonLocalLib.Kernel.SliceLimit.quotient_integrable",
+        "NonLocalLib.Kernel.SliceLimit.quotient_trace",
+        "NonLocalLib.Kernel.SliceLimit.radialMass",
+        "NonLocalLib.Kernel.SliceLimit.unscaled_product",
+        "NonLocalLib.Kernel.SliceLimit.unscaled_trace"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.SliceLimit.balance",
@@ -585520,6 +586614,40 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.baseSet",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "{ι : Type u_1} →\n  {d : ℕ} →\n    (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n      Set (ι × NonLocalLib.Kernel.SliceLimit.Body d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.slab"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.base_meas",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 34,
+      "end": 37,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d},\n  Measurable e → MeasurableSet (NonLocalLib.Kernel.SliceLimit.baseSet e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.baseSet"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.bond",
       "module": "NonLocalLib.Kernel.SliceBonds",
       "kind": "definition",
@@ -585532,6 +586660,23 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "definition",
+      "start": 45,
+      "end": 46,
+      "signature": "(d : ℕ) → ℝ → (ℝ → ℝ) → MeasureTheory.Measure (NonLocalLib.Kernel.SliceLimit.Body d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.weight"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.SliceLimit.bond_abs",
@@ -585549,6 +586694,49 @@
         "NonLocalLib.Kernel.SliceLimit.bond",
         "NonLocalLib.Kernel.SliceLimit.bounded",
         "NonLocalLib.Kernel.SliceLimit.bounded_abs"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.bond_angular_product",
+      "module": "NonLocalLib.Kernel.SliceAngularField",
+      "kind": "theorem",
+      "start": 28,
+      "end": 42,
+      "signature": "∀ {d : ℕ} {J : ℝ → ℝ} {K : ℝ} [NeZero d],\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, J r ∈ Set.Icc 0 K) →\n        ∀ {q : NonLocalLib.Kernel.SliceLimit.Body d},\n          ‖q‖ = 1 →\n            ∀ (x y : NonLocalLib.Kernel.SliceLimit.Body d),\n              ∫ (ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n                  inner ℝ x (NonLocalLib.Kernel.SliceLimit.direction q ξ) *\n                    inner ℝ y\n                      (NonLocalLib.Kernel.SliceLimit.direction q\n                        ξ) ∂NonLocalLib.Kernel.SliceLimit.bondMeasure d 1 J =\n                MeasureTheory.volume.real (Metric.ball 0 1) *\n                    NonLocalLib.Kernel.SliceLimit.radialMass d J *\n                  inner ℝ x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.angular_product",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radialMass",
+        "NonLocalLib.Kernel.SliceLimit.weight",
+        "NonLocalLib.Kernel.SliceLimit.weight_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.bond_field_product",
+      "module": "NonLocalLib.Kernel.SliceAngularField",
+      "kind": "theorem",
+      "start": 46,
+      "end": 59,
+      "signature": "∀ {d : ℕ} {J : ℝ → ℝ} {K : ℝ} {X : Type u_2} [inst : MeasurableSpace X]\n  {σ : MeasureTheory.Measure X} [MeasureTheory.SFinite σ] [NeZero d],\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, J r ∈ Set.Icc 0 K) →\n        ∀ {q : NonLocalLib.Kernel.SliceLimit.Body d},\n          ‖q‖ = 1 →\n            ∀ (G H : X → NonLocalLib.Kernel.SliceLimit.Body d)\n              (v w :\n                ↥(MeasureTheory.Lp ℝ 2\n                    (σ.prod (NonLocalLib.Kernel.SliceLimit.bondMeasure d 1 J)))),\n              (∀ᵐ (p :\n                  X ×\n                    NonLocalLib.Kernel.SliceLimit.Body\n                      d) ∂σ.prod (NonLocalLib.Kernel.SliceLimit.bondMeasure d 1 J),\n                  ↑↑v p =\n                    inner ℝ (G p.1) (NonLocalLib.Kernel.SliceLimit.direction q p.2)) →\n                (∀ᵐ (p :\n                    X ×\n                      NonLocalLib.Kernel.SliceLimit.Body\n                        d) ∂σ.prod (NonLocalLib.Kernel.SliceLimit.bondMeasure d 1 J),\n                    ↑↑w p =\n                      inner ℝ (H p.1) (NonLocalLib.Kernel.SliceLimit.direction q p.2)) →\n                  inner ℝ v w =\n                    MeasureTheory.volume.real (Metric.ball 0 1) *\n                        NonLocalLib.Kernel.SliceLimit.radialMass d J *\n                      ∫ (x : X), inner ℝ (G x) (H x) ∂σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.bond_angular_product",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radialMass",
+        "NonLocalLib.Kernel.SliceLimit.weight_finite"
       ]
     },
     {
@@ -585963,6 +587151,56 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.dir_unit",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 35,
+      "end": 38,
+      "signature": "∀ {d : ℕ} {q : NonLocalLib.Kernel.SliceLimit.Body d},\n  ‖q‖ = 1 →\n    ∀ (ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n      ‖NonLocalLib.Kernel.SliceLimit.direction q ξ‖ = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.direction",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "{d : ℕ} →\n  NonLocalLib.Kernel.SliceLimit.Body d →\n    NonLocalLib.Kernel.SliceLimit.Body d → NonLocalLib.Kernel.SliceLimit.Body d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.direction_meas",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 28,
+      "end": 30,
+      "signature": "∀ {d : ℕ} (q : NonLocalLib.Kernel.SliceLimit.Body d),\n  Measurable (NonLocalLib.Kernel.SliceLimit.direction q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.elastic_pair",
       "module": "NonLocalLib.Kernel.SliceQuadrature",
       "kind": "theorem",
@@ -586095,6 +587333,30 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.family_lower",
+      "module": "NonLocalLib.Kernel.SliceFamily",
+      "kind": "theorem",
+      "start": 41,
+      "end": 67,
+      "signature": "∀ {f : ℝ → ℝ} {a b M : ℝ} {ι : Type u_1} [inst : MeasurableSpace ι]\n  {μ : MeasureTheory.Measure ι} {O : ι → Set ℝ} {s : ι → ℕ → ℝ} {z : ι → ℕ → ℝ → ℝ}\n  {w : ι → ℝ → ℝ},\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    (∀ (i : ι), IsOpen (O i)) →\n      (∀ (i : ι), MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict (O i))) →\n        (∀ (i : ι) (n : ℕ), 0 < s i n) →\n          (∀ (i : ι), Filter.Tendsto (s i) Filter.atTop (nhds 0)) →\n            (∀ (i : ι) (n : ℕ), Measurable (z i n)) →\n              (∀ᵐ (i : ι) ∂μ,\n                  MeasureTheory.MemLp (w i) 2 (MeasureTheory.volume.restrict (O i))) →\n                0 ≤ M →\n                  (∀ᵐ (i : ι) ∂μ,\n                      ∀ (n : ℕ),\n                        MeasureTheory.eLpNorm (z i n) ⊤\n                            (MeasureTheory.volume.restrict (O i)) ≤\n                          ENNReal.ofReal M) →\n                    (∀ (n : ℕ),\n                        Measurable (NonLocalLib.Kernel.SliceLimit.sliceError O z w n)) →\n                      (∀ (n : ℕ),\n                          Measurable\n                            (NonLocalLib.Kernel.SliceLimit.sliceEnergy O f s z n)) →\n                        Filter.Tendsto\n                            (fun n =>\n                              ∫⁻ (i : ι),\n                                NonLocalLib.Kernel.SliceLimit.sliceError O z w n i ∂μ)\n                            Filter.atTop (nhds 0) →\n                          Filter.liminf\n                                (fun n =>\n                                  ∫⁻ (i : ι),\n                                    NonLocalLib.Kernel.SliceLimit.sliceEnergy O f s z n\n                                      i ∂μ)\n                                Filter.atTop <\n                              ⊤ →\n                            (∀ᵐ (i : ι) ∂μ,\n                                NonLocalLib.Kernel.SliceLimit.FiniteSBV (O i) (w i) ∧\n                                  MeasureTheory.MemLp (w i) ⊤\n                                    (MeasureTheory.volume.restrict (O i))) ∧\n                              NonLocalLib.Kernel.SliceLimit.UpperBound μ\n                                (fun i =>\n                                  NonLocalLib.Kernel.SliceLimit.griffith (O i) a b (w i))\n                                (Filter.liminf\n                                  (fun n =>\n                                    ∫⁻ (i : ι),\n                                      NonLocalLib.Kernel.SliceLimit.sliceEnergy O f s z n\n                                        i ∂μ)\n                                  Filter.atTop)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.UpperBound",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.partial_lower",
+        "NonLocalLib.Kernel.SliceLimit.quadratic_lim",
+        "NonLocalLib.Kernel.SliceLimit.sliceEnergy",
+        "NonLocalLib.Kernel.SliceLimit.sliceError",
+        "NonLocalLib.Kernel.SliceLimit.sliced_diagonal"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.finite_lower",
       "module": "NonLocalLib.Kernel.SliceLower",
       "kind": "theorem",
@@ -586120,6 +587382,20 @@
         "NonLocalLib.Kernel.SliceLimit.lowerLimit",
         "NonLocalLib.Kernel.SliceLimit.window"
       ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.finite_selection",
+      "module": "NonLocalLib.Kernel.SlicePartialLimit",
+      "kind": "theorem",
+      "start": 22,
+      "end": 34,
+      "signature": "∀ {F : ℕ → ℝ},\n  (∀ (n : ℕ), 0 ≤ F n) →\n    Filter.liminf (fun n => ENNReal.ofReal (F n)) Filter.atTop < ⊤ →\n      ∃ p,\n        Filter.Tendsto p Filter.atTop Filter.atTop ∧\n          (∃ C, 0 ≤ C ∧ ∀ (n : ℕ), F (p n) ≤ C) ∧\n            ENNReal.ofReal (Filter.liminf (F ∘ p) Filter.atTop) =\n              Filter.liminf (fun n => ENNReal.ofReal (F n)) Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Kernel.SliceLimit.from_uniform",
@@ -586340,6 +587616,83 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "definition",
+      "start": 26,
+      "end": 27,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {d : ℕ} →\n      MeasureTheory.Measure ι →\n        (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n          MeasureTheory.Measure (ι × NonLocalLib.Kernel.SliceLimit.Body d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.baseSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.lineSum",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "definition",
+      "start": 59,
+      "end": 60,
+      "signature": "{ι : Type u_1} →\n  {d : ℕ} →\n    (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n      (ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal) →\n        ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.point"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.line_change",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 66,
+      "end": 81,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d},\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      ∀ {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n        Measurable F →\n          ∫⁻ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n              NonLocalLib.Kernel.SliceLimit.lineSum e F\n                p ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e =\n            ∫⁻ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n              F p ∂μ.prod MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.baseSet",
+        "NonLocalLib.Kernel.SliceLimit.base_meas",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.lineSum",
+        "NonLocalLib.Kernel.SliceLimit.line_meas",
+        "NonLocalLib.Kernel.SliceLimit.slab",
+        "NonLocalLib.Kernel.SliceLimit.slab_change",
+        "NonLocalLib.Kernel.SliceLimit.slab_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.line_meas",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 62,
+      "end": 64,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d},\n  Measurable e →\n    ∀ {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n      Measurable F → Measurable (NonLocalLib.Kernel.SliceLimit.lineSum e F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.lineSum",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.point_meas"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.local_ae",
       "module": "NonLocalLib.Kernel.SliceTraces",
       "kind": "theorem",
@@ -586352,6 +587705,46 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.longitudinal",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "definition",
+      "start": 52,
+      "end": 53,
+      "signature": "{d : ℕ} →\n  {q : NonLocalLib.Kernel.SliceLimit.Body d} →\n    ‖q‖ = 1 →\n      NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d)\n        (NonLocalLib.Kernel.SliceLimit.Body d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.readAlong",
+        "NonLocalLib.Kernel.SliceLimit.readAlong_lip",
+        "NonLocalLib.Kernel.SliceLimit.readAlong_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.longitudinal_increment",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "theorem",
+      "start": 55,
+      "end": 57,
+      "signature": "∀ {d : ℕ} {q : NonLocalLib.Kernel.SliceLimit.Body d} (hq : ‖q‖ = 1)\n  (ξ x y : NonLocalLib.Kernel.SliceLimit.Body d),\n  (NonLocalLib.Kernel.SliceLimit.longitudinal hq).read (ξ, x) -\n      (NonLocalLib.Kernel.SliceLimit.longitudinal hq).read (ξ, y) =\n    inner ℝ (x - y) (NonLocalLib.Kernel.SliceLimit.direction q ξ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.longitudinal"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.SliceLimit.lowerLimit",
@@ -586510,6 +587903,30 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.partial_lower",
+      "module": "NonLocalLib.Kernel.SlicePartialLimit",
+      "kind": "theorem",
+      "start": 36,
+      "end": 53,
+      "signature": "∀ {f : ℝ → ℝ} {a b M : ℝ} {D : Set ℝ} {u : ℝ → ℝ} {z : ℕ → ℝ → ℝ} {s : ℕ → ℝ},\n  NonLocalLib.Kernel.SliceLimit.Potential f a b →\n    IsOpen D →\n      ∀ [MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict D)],\n        (∀ (n : ℕ), 0 < s n) →\n          Filter.Tendsto s Filter.atTop (nhds 0) →\n            (∀ (n : ℕ), Measurable (z n)) →\n              MeasureTheory.MemLp u 2 (MeasureTheory.volume.restrict D) →\n                Filter.Tendsto\n                    (fun n =>\n                      MeasureTheory.eLpNorm (z n - u) 2 (MeasureTheory.volume.restrict D))\n                    Filter.atTop (nhds 0) →\n                  0 ≤ M →\n                    (∀ (n : ℕ),\n                        MeasureTheory.eLpNorm (z n) ⊤ (MeasureTheory.volume.restrict D) ≤\n                          ENNReal.ofReal M) →\n                      Filter.liminf\n                            (fun n =>\n                              ENNReal.ofReal\n                                (NonLocalLib.Kernel.SliceLimit.action D f (s n) (z n)))\n                            Filter.atTop <\n                          ⊤ →\n                        NonLocalLib.Kernel.SliceLimit.FiniteSBV D u ∧\n                          MeasureTheory.MemLp u ⊤ (MeasureTheory.volume.restrict D) ∧\n                            NonLocalLib.Kernel.SliceLimit.griffith D a b u ≤\n                              Filter.liminf\n                                (fun n =>\n                                  ENNReal.ofReal\n                                    (NonLocalLib.Kernel.SliceLimit.action D f (s n)\n                                      (z n)))\n                                Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.FiniteSBV",
+        "NonLocalLib.Kernel.SliceLimit.Potential",
+        "NonLocalLib.Kernel.SliceLimit.Potential.rate_pos",
+        "NonLocalLib.Kernel.SliceLimit.Uniform",
+        "NonLocalLib.Kernel.SliceLimit.action",
+        "NonLocalLib.Kernel.SliceLimit.finite_lower",
+        "NonLocalLib.Kernel.SliceLimit.finite_selection",
+        "NonLocalLib.Kernel.SliceLimit.griffith",
+        "NonLocalLib.Kernel.SliceLimit.rate"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.piece_integrable",
       "module": "NonLocalLib.Kernel.SliceFidelity",
       "kind": "theorem",
@@ -586525,6 +587942,39 @@
         "NonLocalLib.Kernel.SliceLimit.Grid",
         "NonLocalLib.Kernel.SliceLimit.Grid.mem",
         "NonLocalLib.Kernel.SliceLimit.Grid.piece"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.point",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{ι : Type u_1} →\n  {d : ℕ} →\n    (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n      ι × NonLocalLib.Kernel.SliceLimit.Body d → ℝ → NonLocalLib.Kernel.SliceLimit.Body d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.point_meas",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 39,
+      "end": 40,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d},\n  Measurable e → Measurable (Function.uncurry (NonLocalLib.Kernel.SliceLimit.point e))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.point"
       ]
     },
     {
@@ -586620,6 +588070,236 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.quadratic",
+      "module": "NonLocalLib.Kernel.SliceSquare",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "{ι : Type u_1} →\n  [inst : MeasurableSpace ι] →\n    {V : Type u_2} → [NormedAddCommGroup V] → MeasureTheory.Measure ι → (ι → V) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quadratic_from_norm",
+      "module": "NonLocalLib.Kernel.SliceSquare",
+      "kind": "theorem",
+      "start": 39,
+      "end": 46,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] {w : ℕ → ι → V},\n  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (w n) μ) →\n    Filter.Tendsto (fun n => MeasureTheory.eLpNorm (w n) 2 μ) Filter.atTop (nhds 0) →\n      Filter.Tendsto (fun n => NonLocalLib.Kernel.SliceLimit.quadratic μ (w n))\n        Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.quadratic",
+        "NonLocalLib.Kernel.SliceLimit.quadratic_root"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quadratic_lim",
+      "module": "NonLocalLib.Kernel.SliceSquare",
+      "kind": "theorem",
+      "start": 32,
+      "end": 37,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] {w : ℕ → ι → V},\n  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (w n) μ) →\n    Filter.Tendsto (fun n => NonLocalLib.Kernel.SliceLimit.quadratic μ (w n)) Filter.atTop\n        (nhds 0) →\n      Filter.Tendsto (fun n => MeasureTheory.eLpNorm (w n) 2 μ) Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.quadratic",
+        "NonLocalLib.Kernel.SliceLimit.quadratic_root"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quadratic_root",
+      "module": "NonLocalLib.Kernel.SliceSquare",
+      "kind": "theorem",
+      "start": 27,
+      "end": 30,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {V : Type u_2}\n  [inst_1 : NormedAddCommGroup V] {w : ι → V},\n  MeasureTheory.AEStronglyMeasurable w μ →\n    MeasureTheory.eLpNorm w 2 μ = NonLocalLib.Kernel.SliceLimit.quadratic μ w ^ (1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.quadratic"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quotient",
+      "module": "NonLocalLib.Kernel.SliceRadialMass",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quotient_identity",
+      "module": "NonLocalLib.Kernel.SliceRadialMass",
+      "kind": "theorem",
+      "start": 56,
+      "end": 67,
+      "signature": "∀ {d : ℕ} (J : ℝ → ℝ) (q x y ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n  NonLocalLib.Kernel.SliceLimit.quotient J ‖ξ‖ * (inner ℝ x ξ * inner ℝ y ξ) =\n    (Metric.ball 0 1).indicator\n      (fun ξ =>\n        J ‖ξ‖ * ‖ξ‖ *\n          (inner ℝ x (NonLocalLib.Kernel.SliceLimit.direction q ξ) *\n            inner ℝ y (NonLocalLib.Kernel.SliceLimit.direction q ξ)))\n      ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.quotient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quotient_integrable",
+      "module": "NonLocalLib.Kernel.SliceAngular",
+      "kind": "theorem",
+      "start": 28,
+      "end": 55,
+      "signature": "∀ {d : ℕ} {J : ℝ → ℝ} {K : ℝ},\n  Measurable J →\n    0 ≤ K →\n      (∀ r ∈ Set.Ico 0 1, |J r| ≤ K) →\n        ∀ (x : NonLocalLib.Kernel.SliceLimit.Body d),\n          MeasureTheory.Integrable\n            (fun z => NonLocalLib.Kernel.SliceLimit.quotient J ‖z‖ * inner ℝ x z ^ 2)\n            MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.quotient",
+        "NonLocalLib.Kernel.SliceLimit.quotient_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quotient_meas",
+      "module": "NonLocalLib.Kernel.SliceRadialMass",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {J : ℝ → ℝ}, Measurable J → Measurable (NonLocalLib.Kernel.SliceLimit.quotient J)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.quotient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.quotient_trace",
+      "module": "NonLocalLib.Kernel.SliceRadialMass",
+      "kind": "theorem",
+      "start": 35,
+      "end": 54,
+      "signature": "∀ (d : ℕ) [NeZero d] (J : ℝ → ℝ),\n  ∫ (ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n      NonLocalLib.Kernel.SliceLimit.quotient J ‖ξ‖ * ‖ξ‖ ^ 2 =\n    ↑d * MeasureTheory.volume.real (Metric.ball 0 1) *\n      NonLocalLib.Kernel.SliceLimit.radialMass d J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.quotient",
+        "NonLocalLib.Kernel.SliceLimit.radialMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.radialMass",
+      "module": "NonLocalLib.Kernel.SliceRadialMass",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.radial_step",
+      "module": "NonLocalLib.Kernel.SliceKernelMeasure",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ {d : ℕ} {ξ : NonLocalLib.Kernel.SliceLimit.Body d},\n  ξ ≠ 0 →\n    ∀ (q : NonLocalLib.Kernel.SliceLimit.Body d) (ε : ℝ),\n      (ε * NonLocalLib.Kernel.SliceLimit.radius ξ) •\n          NonLocalLib.Kernel.SliceLimit.direction q ξ =\n        ε • ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.radius",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "{d : ℕ} → NonLocalLib.Kernel.SliceLimit.Body d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.radius_meas",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {d : ℕ}, Measurable NonLocalLib.Kernel.SliceLimit.radius",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.radius_pos",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 40,
+      "end": 41,
+      "signature": "∀ {d : ℕ} (ξ : NonLocalLib.Kernel.SliceLimit.Body d),\n  0 < NonLocalLib.Kernel.SliceLimit.radius ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.radius"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.rate",
       "module": "NonLocalLib.Kernel.SliceEnergy",
       "kind": "definition",
@@ -586647,6 +588327,60 @@
       ],
       "requires": [
         "NonLocalLib.Kernel.SliceLimit.rate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.readAlong",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{d : ℕ} →\n  NonLocalLib.Kernel.SliceLimit.Body d →\n    NonLocalLib.Kernel.SliceLimit.Body d × NonLocalLib.Kernel.SliceLimit.Body d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.readAlong_lip",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "theorem",
+      "start": 45,
+      "end": 50,
+      "signature": "∀ {d : ℕ} {q : NonLocalLib.Kernel.SliceLimit.Body d},\n  ‖q‖ = 1 →\n    ∀ (ξ x y : NonLocalLib.Kernel.SliceLimit.Body d),\n      ‖NonLocalLib.Kernel.SliceLimit.readAlong q (ξ, x) -\n            NonLocalLib.Kernel.SliceLimit.readAlong q (ξ, y)‖ ≤\n        ‖x - y‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.dir_unit",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.readAlong"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.readAlong_meas",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "theorem",
+      "start": 33,
+      "end": 43,
+      "signature": "∀ {d : ℕ} (q : NonLocalLib.Kernel.SliceLimit.Body d),\n  Measurable (NonLocalLib.Kernel.SliceLimit.readAlong q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.direction",
+        "NonLocalLib.Kernel.SliceLimit.readAlong"
       ]
     },
     {
@@ -586696,6 +588430,122 @@
         "NonLocalLib.Kernel.SliceLimit.meanDist",
         "NonLocalLib.Kernel.SliceLimit.meanDist_close",
         "NonLocalLib.Kernel.SliceLimit.rightSide"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.sectionSum",
+      "module": "NonLocalLib.Kernel.SliceRegion",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "{ι : Type u_1} →\n  {d : ℕ} →\n    Set (NonLocalLib.Kernel.SliceLimit.Body d) →\n      (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n        (ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal) →\n          ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.section_bound",
+      "module": "NonLocalLib.Kernel.SliceSquare",
+      "kind": "theorem",
+      "start": 48,
+      "end": 54,
+      "signature": "∀ {M : ℝ} {D : Set ℝ} {u : ℝ → ℝ},\n  Measurable u →\n    (∀ x ∈ D, |u x| ≤ M) →\n      IsOpen D →\n        MeasureTheory.eLpNorm u ⊤ (MeasureTheory.volume.restrict D) ≤ ENNReal.ofReal M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.section_change",
+      "module": "NonLocalLib.Kernel.SliceRegion",
+      "kind": "theorem",
+      "start": 48,
+      "end": 58,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable F →\n          ∫⁻ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n              NonLocalLib.Kernel.SliceLimit.sectionSum U e F\n                p ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e =\n            ∫⁻ (i : ι), ∫⁻ (x : NonLocalLib.Kernel.SliceLimit.Body d) in U, F (i, x) ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.lineSum",
+        "NonLocalLib.Kernel.SliceLimit.line_change",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_indicator"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.section_indicator",
+      "module": "NonLocalLib.Kernel.SliceRegion",
+      "kind": "theorem",
+      "start": 31,
+      "end": 41,
+      "signature": "∀ {ι : Type u_1} {d : ℕ} {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n  IsOpen U →\n    NonLocalLib.Kernel.SliceLimit.sectionSum U e F =\n      NonLocalLib.Kernel.SliceLimit.lineSum e ((Prod.snd ⁻¹' U).indicator F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.lineSum",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.windowSet",
+        "NonLocalLib.Kernel.SliceLimit.window_open"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.section_meas",
+      "module": "NonLocalLib.Kernel.SliceRegion",
+      "kind": "theorem",
+      "start": 43,
+      "end": 46,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n  Measurable e →\n    IsOpen U → Measurable F → Measurable (NonLocalLib.Kernel.SliceLimit.sectionSum U e F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.lineSum",
+        "NonLocalLib.Kernel.SliceLimit.line_meas",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_indicator"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.section_vanish",
+      "module": "NonLocalLib.Kernel.SliceRegion",
+      "kind": "theorem",
+      "start": 60,
+      "end": 71,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι} {d : ℕ}\n  {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)}\n  {F : ι × NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n  Measurable e →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      IsOpen U →\n        Measurable F →\n          (∀ (i : ι),\n              ∀ᵐ (x :\n                NonLocalLib.Kernel.SliceLimit.Body d) ∂MeasureTheory.volume.restrict U,\n                F (i, x) = 0) →\n            ∀ᵐ (p :\n              ι ×\n                NonLocalLib.Kernel.SliceLimit.Body\n                  d) ∂NonLocalLib.Kernel.SliceLimit.lineMeasure μ e,\n              ∀ᵐ (t :\n                ℝ) ∂MeasureTheory.volume.restrict\n                  (NonLocalLib.Kernel.SliceLimit.windowSet U e p),\n                F (p.1, NonLocalLib.Kernel.SliceLimit.point e p t) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.lineMeasure",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.sectionSum",
+        "NonLocalLib.Kernel.SliceLimit.section_change",
+        "NonLocalLib.Kernel.SliceLimit.section_meas",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
       ]
     },
     {
@@ -586754,6 +588604,123 @@
         "NonLocalLib.Kernel.SliceLimit.finite_lower",
         "NonLocalLib.Kernel.SliceLimit.griffith",
         "NonLocalLib.Kernel.SliceLimit.lowerLimit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.slab",
+      "module": "NonLocalLib.Kernel.SliceSlab",
+      "kind": "definition",
+      "start": 25,
+      "end": 27,
+      "signature": "{d : ℕ} →\n  NonLocalLib.Kernel.SliceLimit.Body d → Set (NonLocalLib.Kernel.SliceLimit.Body d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.slab_at",
+      "module": "NonLocalLib.Kernel.SliceSlab",
+      "kind": "theorem",
+      "start": 32,
+      "end": 39,
+      "signature": "∀ {d : ℕ} {e : NonLocalLib.Kernel.SliceLimit.Body d},\n  ‖e‖ = 1 →\n    ∀ (x : NonLocalLib.Kernel.SliceLimit.Body d) (v : ENNReal),\n      ∫⁻ (t : ℝ),\n          (NonLocalLib.Kernel.SliceLimit.slab e).indicator (fun x => v) (x - t • e) =\n        v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.slab"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.slab_change",
+      "module": "NonLocalLib.Kernel.SliceSlab",
+      "kind": "theorem",
+      "start": 41,
+      "end": 63,
+      "signature": "∀ {d : ℕ} {e : NonLocalLib.Kernel.SliceLimit.Body d},\n  ‖e‖ = 1 →\n    ∀ {F : NonLocalLib.Kernel.SliceLimit.Body d → ENNReal},\n      Measurable F →\n        ∫⁻ (y : NonLocalLib.Kernel.SliceLimit.Body d) in\n            NonLocalLib.Kernel.SliceLimit.slab e, ∫⁻ (t : ℝ), F (y + t • e) =\n          ∫⁻ (x : NonLocalLib.Kernel.SliceLimit.Body d), F x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.slab",
+        "NonLocalLib.Kernel.SliceLimit.slab_at",
+        "NonLocalLib.Kernel.SliceLimit.slab_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.slab_meas",
+      "module": "NonLocalLib.Kernel.SliceSlab",
+      "kind": "theorem",
+      "start": 29,
+      "end": 30,
+      "signature": "∀ {d : ℕ} (e : NonLocalLib.Kernel.SliceLimit.Body d),\n  MeasurableSet (NonLocalLib.Kernel.SliceLimit.slab e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.slab"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.sliceEnergy",
+      "module": "NonLocalLib.Kernel.SliceFamily",
+      "kind": "definition",
+      "start": 27,
+      "end": 29,
+      "signature": "{ι : Type u_1} → (ι → Set ℝ) → (ℝ → ℝ) → (ι → ℕ → ℝ) → (ι → ℕ → ℝ → ℝ) → ℕ → ι → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.action"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.sliceError",
+      "module": "NonLocalLib.Kernel.SliceFamily",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{ι : Type u_1} → (ι → Set ℝ) → (ι → ℕ → ℝ → ℝ) → (ι → ℝ → ℝ) → ℕ → ι → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.quadratic"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.sliced_diagonal",
+      "module": "NonLocalLib.Kernel.SliceDiagonal",
+      "kind": "theorem",
+      "start": 45,
+      "end": 54,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι}\n  {F E : ℕ → ι → ENNReal},\n  (∀ (n : ℕ), Measurable (F n)) →\n    (∀ (n : ℕ), Measurable (E n)) →\n      Filter.Tendsto (fun n => ∫⁻ (i : ι), F n i ∂μ) Filter.atTop (nhds 0) →\n        ∃ p,\n          Filter.Tendsto p Filter.atTop Filter.atTop ∧\n            (∀ᵐ (i : ι) ∂μ, Filter.Tendsto (fun n => F (p n) i) Filter.atTop (nhds 0)) ∧\n              ∫⁻ (i : ι), Filter.liminf (fun n => E (p n) i) Filter.atTop ∂μ ≤\n                Filter.liminf (fun n => ∫⁻ (i : ι), E n i ∂μ) Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.summable_extraction"
       ]
     },
     {
@@ -586821,6 +588788,106 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.summable_extraction",
+      "module": "NonLocalLib.Kernel.SliceDiagonal",
+      "kind": "theorem",
+      "start": 25,
+      "end": 43,
+      "signature": "∀ {ι : Type u_1} [inst : MeasurableSpace ι] {μ : MeasureTheory.Measure ι}\n  {F : ℕ → ι → ENNReal},\n  (∀ (n : ℕ), Measurable (F n)) →\n    Filter.Tendsto (fun n => ∫⁻ (i : ι), F n i ∂μ) Filter.atTop (nhds 0) →\n      ∃ p,\n        Filter.Tendsto p Filter.atTop Filter.atTop ∧\n          ∀ᵐ (i : ι) ∂μ, Filter.Tendsto (fun n => F (p n) i) Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.transverse",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "definition",
+      "start": 25,
+      "end": 29,
+      "signature": "(d : ℕ) →\n  NonLocalLib.Kernel.SliceLimit.Projection (NonLocalLib.Kernel.SliceLimit.Body d) ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.transverse_increment",
+      "module": "NonLocalLib.Kernel.SliceReadings",
+      "kind": "theorem",
+      "start": 59,
+      "end": 60,
+      "signature": "∀ {d : ℕ} (ξ : NonLocalLib.Kernel.SliceLimit.Body d) (x y : ℝ),\n  (NonLocalLib.Kernel.SliceLimit.transverse d).read (ξ, x) -\n      (NonLocalLib.Kernel.SliceLimit.transverse d).read (ξ, y) =\n    x - y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.Projection",
+        "NonLocalLib.Kernel.SliceLimit.transverse"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.unscaled_product",
+      "module": "NonLocalLib.Kernel.SliceMoment",
+      "kind": "theorem",
+      "start": 40,
+      "end": 52,
+      "signature": "∀ {d : ℕ} (k : ℝ → ℝ),\n  (∀ (u : NonLocalLib.Kernel.SliceLimit.Body d),\n      MeasureTheory.Integrable (fun z => k ‖z‖ * inner ℝ u z ^ 2) MeasureTheory.volume) →\n    ∀ {q : NonLocalLib.Kernel.SliceLimit.Body d},\n      ‖q‖ = 1 →\n        ∀ (x y : NonLocalLib.Kernel.SliceLimit.Body d),\n          ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d),\n              k ‖z‖ * (inner ℝ x z * inner ℝ y z) =\n            inner ℝ x y *\n              ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d), k ‖z‖ * inner ℝ q z ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.unscaled_variance"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.unscaled_trace",
+      "module": "NonLocalLib.Kernel.SliceMoment",
+      "kind": "theorem",
+      "start": 54,
+      "end": 65,
+      "signature": "∀ {d : ℕ} (k : ℝ → ℝ),\n  (∀ (u : NonLocalLib.Kernel.SliceLimit.Body d),\n      MeasureTheory.Integrable (fun z => k ‖z‖ * inner ℝ u z ^ 2) MeasureTheory.volume) →\n    ∀ {q : NonLocalLib.Kernel.SliceLimit.Body d},\n      ‖q‖ = 1 →\n        ↑d * ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d), k ‖z‖ * inner ℝ q z ^ 2 =\n          ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d), k ‖z‖ * ‖z‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Isotropic.variance",
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.unscaled_variance",
+      "module": "NonLocalLib.Kernel.SliceMoment",
+      "kind": "theorem",
+      "start": 31,
+      "end": 38,
+      "signature": "∀ {d : ℕ} (k : ℝ → ℝ) {q : NonLocalLib.Kernel.SliceLimit.Body d},\n  ‖q‖ = 1 →\n    ∀ (x : NonLocalLib.Kernel.SliceLimit.Body d),\n      ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d), k ‖z‖ * inner ℝ x z ^ 2 =\n        ‖x‖ ^ 2 * ∫ (z : NonLocalLib.Kernel.SliceLimit.Body d), k ‖z‖ * inner ℝ q z ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Isotropic.variance",
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.weak_cost",
       "module": "NonLocalLib.Kernel.SliceWeak",
       "kind": "theorem",
@@ -586859,6 +588926,57 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.SliceLimit.weight",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "definition",
+      "start": 43,
+      "end": 43,
+      "signature": "{d : ℕ} → ℝ → (ℝ → ℝ) → NonLocalLib.Kernel.SliceLimit.Body d → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.weight_finite",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 51,
+      "end": 65,
+      "signature": "∀ {J : ℝ → ℝ} {K C : ℝ} (d : ℕ),\n  0 ≤ C →\n    0 ≤ K →\n      (∀ t ∈ Set.Ico 0 1, J t ≤ K) →\n        MeasureTheory.IsFiniteMeasure (NonLocalLib.Kernel.SliceLimit.bondMeasure d C J)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.bondMeasure",
+        "NonLocalLib.Kernel.SliceLimit.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.weight_meas",
+      "module": "NonLocalLib.Kernel.SliceRadial",
+      "kind": "theorem",
+      "start": 48,
+      "end": 49,
+      "signature": "∀ {d : ℕ} {J : ℝ → ℝ} (C : ℝ),\n  Measurable J → Measurable (NonLocalLib.Kernel.SliceLimit.weight C J)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.SliceLimit.window",
       "module": "NonLocalLib.Kernel.SliceWindow",
       "kind": "theorem",
@@ -586885,6 +589003,130 @@
         "NonLocalLib.Kernel.SliceLimit.griffith",
         "NonLocalLib.Kernel.SliceLimit.lowerLimit",
         "NonLocalLib.Kernel.SliceLimit.rate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.windowSet",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{ι : Type u_1} →\n  {d : ℕ} →\n    Set (NonLocalLib.Kernel.SliceLimit.Body d) →\n      (ι → NonLocalLib.Kernel.SliceLimit.Body d) →\n        ι × NonLocalLib.Kernel.SliceLimit.Body d → Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.point"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.window_finite",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 48,
+      "end": 57,
+      "signature": "∀ {ι : Type u_1} {d : ℕ} {e : ι → NonLocalLib.Kernel.SliceLimit.Body d}\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)},\n  Bornology.IsBounded U →\n    (∀ (i : ι), ‖e i‖ = 1) →\n      ∀ (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n        MeasureTheory.IsFiniteMeasure\n          (MeasureTheory.volume.restrict (NonLocalLib.Kernel.SliceLimit.windowSet U e p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.window_open",
+      "module": "NonLocalLib.Kernel.SliceMeasure",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ {ι : Type u_1} {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)},\n  IsOpen U →\n    ∀ (e : ι → NonLocalLib.Kernel.SliceLimit.Body d)\n      (p : ι × NonLocalLib.Kernel.SliceLimit.Body d),\n      IsOpen (NonLocalLib.Kernel.SliceLimit.windowSet U e p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.point",
+        "NonLocalLib.Kernel.SliceLimit.windowSet"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.zeroOutside",
+      "module": "NonLocalLib.Kernel.SliceField",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} →\n    {V : Type u_2} →\n      [inst : NormedAddCommGroup V] →\n        ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V) →\n          NonLocalLib.Kernel.SliceLimit.Body d → V",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.SliceField"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.zero_inside",
+      "module": "NonLocalLib.Kernel.SliceField",
+      "kind": "theorem",
+      "start": 43,
+      "end": 46,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V],\n  IsOpen U →\n    ∀ (u : ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)),\n      NonLocalLib.Kernel.SliceLimit.zeroOutside u =ᵐ[MeasureTheory.volume.restrict U] ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.zero_limit",
+      "module": "NonLocalLib.Kernel.SliceField",
+      "kind": "theorem",
+      "start": 50,
+      "end": 54,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V],\n  IsOpen U →\n    ∀ {u : ℕ → ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)}\n      {x : ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)},\n      Filter.Tendsto u Filter.atTop (nhds x) →\n        Filter.Tendsto\n          (fun n =>\n            MeasureTheory.eLpNorm (NonLocalLib.Kernel.SliceLimit.zeroOutside (u n) - ↑↑x)\n              2 (MeasureTheory.volume.restrict U))\n          Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside",
+        "NonLocalLib.Kernel.SliceLimit.zero_inside"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.SliceLimit.zero_meas",
+      "module": "NonLocalLib.Kernel.SliceField",
+      "kind": "theorem",
+      "start": 38,
+      "end": 39,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Kernel.SliceLimit.Body d)} {V : Type u_2}\n  [inst : NormedAddCommGroup V] [inst_1 : MeasurableSpace V] [BorelSpace V],\n  IsOpen U →\n    ∀ (u : ↥(NonLocalLib.Kernel.SliceLimit.SliceField U V)),\n      Measurable (NonLocalLib.Kernel.SliceLimit.zeroOutside u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.SliceLimit.Body",
+        "NonLocalLib.Kernel.SliceLimit.SliceField",
+        "NonLocalLib.Kernel.SliceLimit.zeroOutside"
       ]
     },
     {
@@ -594371,16 +596613,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 2195,
-    "usedKernelTheorems": 2088,
-    "applicationTheorems": 17307,
-    "mappedTheorems": 1461,
+    "kernelTheorems": 2258,
+    "usedKernelTheorems": 2147,
+    "applicationTheorems": 17314,
+    "mappedTheorems": 1466,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "35e2a3ade27f48eb9ee3c39651c8414ef5fbeea56a65a9d73ca7f99c182628ef",
+    "NonLocalLib/Application.lean": "6395ca57488fd23040649492924181c3118a8f6993cf91211beb9faa2630b3ff",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -598276,6 +600518,7 @@
     "NonLocalLib/Application/P13.lean": "891e72afbb9bad3903f3e61aa57cc30f6344bf2b5071d0820e496cc1ca4613d7",
     "NonLocalLib/Application/P13Damage.lean": "9ba0de80719389425f14662f4f9795549dd71056531f7e39c9d59f6c9501211b",
     "NonLocalLib/Application/P18.lean": "1023e3f90cbc6275f6e7d7495d2961a80f6cd6f64c5292b5200adca96cd70c4b",
+    "NonLocalLib/Application/P18AngularLimit.lean": "b51382ce6d3c701a5eb389cdd9c59c2afb8382eade4a75b83c088460f32aa524",
     "NonLocalLib/Application/P18Antiplane.lean": "5037b4d49a34590f2e5c370b571aa5c0237de1454be65755eaf362565f844a5d",
     "NonLocalLib/Application/P18ChainTest.lean": "c075375fa25d91c0a396618bdaed50bf8c216538656cbea81cd8b78fffa056c6",
     "NonLocalLib/Application/P18Compact.lean": "92092610a91545c88c1a68e445067350ea7f8e5ca04310c2e7159f5a78dbd392",
@@ -598303,6 +600546,8 @@
     "NonLocalLib/Application/P18SectionsProfiles.lean": "fa287ed3708be0aca6f825f8918be6488893f5af91f5f690e747a996d18a5ebf",
     "NonLocalLib/Application/P18SectionsResults.lean": "cec4739d76d17a9cdbde257ed73bebac17e1fd4fad1bf8ef195b63d5e7070a63",
     "NonLocalLib/Application/P18SectionsSlope.lean": "1c879a92b0b0a9f75f1ad408ef20612e4d8d7f563b2757f2ac470bfc68358e6a",
+    "NonLocalLib/Application/P18SlicedMotion.lean": "104cb3244d88c80ef4125554b8ebe9765ce8a59eb822b9324dc2819ee6a54fc7",
+    "NonLocalLib/Application/P18Slicing.lean": "5a5df250e30c498249663f60c0f9e71a5b4c509edb8cff072f3fbe8b963739b8",
     "NonLocalLib/Application/P18Unique.lean": "c43b51283af1aa35bcfb897485ba5a125d755aa605a6518bb05ae36f80c07622",
     "NonLocalLib/Application/P18Velocity.lean": "34a85caa243e795859980f4302081bbf8fab9a8ea3c761c49dd3c95b62a4ccf2",
     "NonLocalLib/Application/P18Wave.lean": "306e201910a58ce20486792c53df0cf3f1924aa7c5701438aadd63b87659a258",
@@ -598345,6 +600590,8 @@
     "NonLocalLib/Application/P19SectionLimit.lean": "fec28bb1241d67fefa260035e3b9cf5f132f0b662c88c9dbc6842e4feace6f9f",
     "NonLocalLib/Application/P19Sections.lean": "4798aea6a16e8ed1ecbbc6904bfedd4248ac9d4aef692c3f6025ef658b3ac551",
     "NonLocalLib/Application/P19Slice.lean": "5a2c87e1bb2a7699a793d6f3e153f7ff687c3723be9ccbab738976b4a7ead053",
+    "NonLocalLib/Application/P19SlicedMotion.lean": "9ddb6eb90484cd353ef570986e7afab1fbd3f811cf2b13ada877b9f649a85dfb",
+    "NonLocalLib/Application/P19Slicing.lean": "561a72e5d7c2f34306e3b27134bd3225d1bab9596c429d6d0142c877bcf8b7b5",
     "NonLocalLib/Application/P19Spatial.lean": "31c564aa2d8d8283e13860c4d7506283c872334de6b1b113331d4431785bdf87",
     "NonLocalLib/Application/P19SpatialLimit.lean": "6002d8e9ae1064e555152cc728b8ee4380b3b422051dbf20ae3928ed263143b6",
     "NonLocalLib/Application/P19StableDerivative.lean": "159721dde3563008a0d37bcf534c03de58e0e2e187d82fb3981387135335b82b",
@@ -598711,7 +600958,7 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "6acc256f9d0268d7352b214e1b610763d2ab7333477c9557fc5f59f679fe0306",
+    "NonLocalLib/Kernel.lean": "09dcea6dc607eece53a1dfdc6cdb2e73f0eaf49f5d969269a3ff414b25426159",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/AlternatingCube.lean": "f40525b5357ec575477e5c270a7aeefe64f66eb571f49405335ca1bfef4f0b4b",
     "NonLocalLib/Kernel/AngleRange.lean": "c2de99af182b1b70f66459a33f8b6514950402f73cceede74f902f2b34969d19",
@@ -599005,44 +601252,66 @@
     "NonLocalLib/Kernel/SignedTest.lean": "ddc549a29a588685edd21762c3660a852d4b2c42509ec40938ac081e1907151d",
     "NonLocalLib/Kernel/SineSpan.lean": "5cbf16be821a44cca6af7967555c3608ade9a0174cf8abf364c142621d3f4ecb",
     "NonLocalLib/Kernel/SingularQuadrature.lean": "b7309c360e7f444850043e1ae95e233da33caed1ee3a7a520fc300dd4837a20b",
+    "NonLocalLib/Kernel/SliceAmbient.lean": "0495dfc1ebfaea38e9007d7ff364d8c85bdffd6c1278b66f24f068f806721532",
+    "NonLocalLib/Kernel/SliceAngular.lean": "8e9109f85475d64b3c7efcb1c5d9d21e33ea0a6766602933c42a75993d97cf98",
+    "NonLocalLib/Kernel/SliceAngularField.lean": "9f09ebb94d8198494a083f08cc07dfe28562a3a0f213040203d58c39ae7ab0b8",
     "NonLocalLib/Kernel/SliceApproximation.lean": "f5c07ecffec065da7f251804e4b8e4542df92ec50f7e6b37fbd1a413b9706a72",
     "NonLocalLib/Kernel/SliceAtoms.lean": "290a9226de6182ba945e650bf932c723f27eddc2183d66737ead18c8c4fb0cc7",
     "NonLocalLib/Kernel/SliceBalance.lean": "323494dda7f0e77753d8c0638749c1404c8dc39a66fe5ebb19893b07597668a2",
     "NonLocalLib/Kernel/SliceBonds.lean": "ae533dfa1d5eb94f52518a96026b493675d4dbaa4c7cc4544b39eb0a0721139c",
     "NonLocalLib/Kernel/SliceBound.lean": "35c1aa8b266a5b4bb6d590df857c584d97bdfd293ff835207240f37c3a9d280d",
     "NonLocalLib/Kernel/SliceBudget.lean": "40495c7274b90b7373636d411652aec139f7ec514d6a0d4dbe4a49c5978c32c6",
+    "NonLocalLib/Kernel/SliceBundle.lean": "ae073f5f5861940ebdfd3c74a9ec121a03f2ff6767ddbbcd184c8b46d274b561",
     "NonLocalLib/Kernel/SliceChain.lean": "a859b75fd1c7b2a48823280fa1d08109dfa1f0547f42489970193fbeccb112c3",
     "NonLocalLib/Kernel/SliceConcavity.lean": "a6c3ae206547336ee0ffc018d98c9b9ac87813d11fc5d738683afbdfd68fcc97",
     "NonLocalLib/Kernel/SliceConstant.lean": "b0434e78c2ca5779e3263c9330671195cc4ae6e24fb6a2d3028b4c46f0bed68c",
     "NonLocalLib/Kernel/SliceData.lean": "b405606ead078f5e5fd955cd7e44682d0dac25544f324e6c034ee0e3bc47c781",
     "NonLocalLib/Kernel/SliceDensity.lean": "f7927fac1802dbb7050e7ca3e426eef321a55ab34281baecf59bcffeba688a22",
     "NonLocalLib/Kernel/SliceDerivative.lean": "3282651ffe44047bb5e1ae72d4d5cf092aa8501c835f36a259d8a3209be2acd1",
+    "NonLocalLib/Kernel/SliceDiagonal.lean": "291bec59a3a79b5523e8d72c6141c890363cdb6f0381b6e376acaa4084e77c0c",
     "NonLocalLib/Kernel/SliceEnergy.lean": "5b15616db81be03ed7d2e0cfa9a71d9dc0139759d7e14c7f2f487194927f405c",
     "NonLocalLib/Kernel/SliceExhaustion.lean": "8582e718ab70a8513dab7beec31c35dbfb5e1411e19242994808326305fa8b5a",
+    "NonLocalLib/Kernel/SliceFamily.lean": "72b0d9b46a7a5d8785aada1e1ce7524d6509461e8d23cf4a5ef7ff0b5f7edc88",
     "NonLocalLib/Kernel/SliceFidelity.lean": "4f18a667bcbf51561557482c3303e693d36fd8d3fd2bb0e31802d6189f7a88c0",
+    "NonLocalLib/Kernel/SliceField.lean": "8b2955f6989f02aaee527f716c4d826b859c93e50970870cac04460cef6cadb9",
     "NonLocalLib/Kernel/SliceGradient.lean": "9f6db4cb561d7c609617147b2f024801f324e4da57f3e6a32e9e1d5fc36e1723",
     "NonLocalLib/Kernel/SliceGrid.lean": "f5b99ce084658b17a47b20db1c613940d5dea13aebe5008fe6fe9a9efd1dce9e",
     "NonLocalLib/Kernel/SliceGriffith.lean": "9370283269881871d5fe2699debdc7c8a56fdf42edd87f8d76159a1095cbd644",
     "NonLocalLib/Kernel/SliceJumps.lean": "66fd19990d3c6d54944212417bb2849b2a311c910b5ea3cd568d069716ca0591",
+    "NonLocalLib/Kernel/SliceKernelMeasure.lean": "46804229f965635e9ec56d94db6b22a6c5c785d84e695e1008a96bf3243118bb",
     "NonLocalLib/Kernel/SliceLebesgue.lean": "37ac31bda8795de0d1ece19c5f2678126d81683db81f21331871c80092a5c870",
     "NonLocalLib/Kernel/SliceLocalize.lean": "4c8e1d7268db21c0de75dfabe82f8fe77890b80c02aee82cbee7ca8d599314a9",
     "NonLocalLib/Kernel/SliceLower.lean": "80e71e7acbc734b55782f0cd391eff6fcae498b7839e90f20045bc4e3f106734",
     "NonLocalLib/Kernel/SliceMean.lean": "05a5ab2699b06621c394780a34c14f45fb802fd48cd9e2281dc9b6b203667efc",
+    "NonLocalLib/Kernel/SliceMeasure.lean": "8fb1cee009040e8b16e1a4578d098250a70bd18f2e4dcbbcd6ec0f2f8e0e92de",
     "NonLocalLib/Kernel/SliceMerge.lean": "6c0f06663cb4ebe689d01e88cccffc52d4e82a825c0a7e3b9d77272063cc5900",
+    "NonLocalLib/Kernel/SliceMoment.lean": "1e4804b63e32f269adebeef13def20b9c04f4381dc9fd247dd608808318f0d4f",
+    "NonLocalLib/Kernel/SliceMotion.lean": "5246bc3b1b14a9fbd9746cccd349efc9b4578bd81e11b923c769178abd8ae110",
     "NonLocalLib/Kernel/SliceNeighborhood.lean": "4873f55ac63a525faa17bb9270ae160215335061d7001b775534717619c38171",
     "NonLocalLib/Kernel/SliceOffset.lean": "24be81c80ce3c792235d3f5559724bc62dd7770147ec744baf280144fca7960f",
     "NonLocalLib/Kernel/SlicePair.lean": "4687b42eff9c2b87d3dd01f8b8e334bab9c4abd286122efea38b7f72b79b1c6f",
+    "NonLocalLib/Kernel/SlicePartialLimit.lean": "60853c8bd338aafd0ccb74cc2901e6939012e130b1b9cd067e5bd222e87d2459",
+    "NonLocalLib/Kernel/SlicePhysical.lean": "58f52d5cbc6ce438160500fb680bc1678817f73dd7fba1ee9ca32bd04b89536b",
     "NonLocalLib/Kernel/SlicePiece.lean": "66071f5a2734b54ce09f76f6f72adc67b2ea38b5fba56b08389db79c5a4df27a",
     "NonLocalLib/Kernel/SlicePotential.lean": "8204ecf270265dda61f5ea292b7792c0e0e12edb4ecb3f0c4c2377993527a730",
     "NonLocalLib/Kernel/SlicePrimitive.lean": "aa6867e60815d9a3e04ccde917075250714cbd20d8f6786b7d6d39bc34f6d347",
     "NonLocalLib/Kernel/SliceProfile.lean": "3e8d28062c917413d0c0ca101ab416ef48ff136c21d64b0ed30f29ca137a8fdc",
+    "NonLocalLib/Kernel/SliceProjection.lean": "ca2895a0a6db2a18e03a905d150a5d51ae5980e5aed6e01eec3e6e10916f17b9",
+    "NonLocalLib/Kernel/SliceProjectionBound.lean": "8ac0c381ef77f09a08dfab81ecc4a5117491e204800176e35d049317862c3d7e",
+    "NonLocalLib/Kernel/SliceProjectionLp.lean": "6f723f57e4c60e8f914c5b8f25a25db09546a3cb5c4c159f6e7682846eb6b16c",
     "NonLocalLib/Kernel/SliceQuadrature.lean": "9de3f1d528f62c950b156172b9eb6d99fd170cb086af8e4060b2f31ee9fcf309",
+    "NonLocalLib/Kernel/SliceRadial.lean": "00a394f767b4984f8f1f4d78a6718b3c50f07c0508e454c21ec2055ece218e47",
+    "NonLocalLib/Kernel/SliceRadialMass.lean": "fdde8af35576210a0ac725335270f20464d21a6b121d2c1fb286879d4bc5fc51",
+    "NonLocalLib/Kernel/SliceReadings.lean": "678ccd1402aa66992bb58639dc13eea97948dbd048f11e77ba52db2d866c0eec",
+    "NonLocalLib/Kernel/SliceRegion.lean": "a6e9c505e0b5ab4ba1f731f50ec76ea922017b7615bcad218aa0a29b4b9d2895",
     "NonLocalLib/Kernel/SliceRemainder.lean": "94cb0cd3f84bfbe470231e192f592f60ff0ade21e43c819ccb8343a6efdf61f4",
     "NonLocalLib/Kernel/SliceRepresentation.lean": "5ae6bed6f9d100fbd370333f8806d2c9b94a873478f9db8e6560f42f4ab330cf",
     "NonLocalLib/Kernel/SliceRestriction.lean": "6a6f12561925db41d575e69b21eedf8609ab7929461c7d43ad4122fdb414ebc7",
     "NonLocalLib/Kernel/SliceSelect.lean": "7a2a850bb6970a047c1d0df316789faec6216883b753855ed166cda3905835ff",
     "NonLocalLib/Kernel/SliceSequence.lean": "d9f948700e0d01f9e714ceecaa6bf997f71148d17ba66899c37bc157f2e4761e",
+    "NonLocalLib/Kernel/SliceSlab.lean": "9f1201e1923ca2291ef275956f7c36f4bb2af5d9e745926061253a16eb7db002",
     "NonLocalLib/Kernel/SliceSplit.lean": "e2d4ba38eda2103f96aa3de160db240c6b29dc6b8664aee2fa8fd72e5cc8e200",
+    "NonLocalLib/Kernel/SliceSquare.lean": "28b823f50aaae704999e9286e4c344e0435e597e31b19f1a7c1a23720060c566",
     "NonLocalLib/Kernel/SliceStep.lean": "31b41305ba3b2d494e19f35b39e09914784b5ae4d9bcc88a9d3d67c17bfeeb5c",
     "NonLocalLib/Kernel/SliceTest.lean": "8dde0c73acf1ce0fb2ab17026a34685e9f36b1fb2a6ba82f3763240ba831e1f6",
     "NonLocalLib/Kernel/SliceTraces.lean": "4387d2b9acea59bb9aa88412831b7bb68ca48b2f158bdfe98049e989fcc6d267",
@@ -599146,5 +601415,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "bceb8d3ab604004f90ca625e86d0f5178153e8dbf6e1dae25762118b117ba30a"
   },
-  "digest": "64f66c584e79f56ecb08ee32d854aa7143fa4db6dd1f039f6877200d26d63acb"
+  "digest": "32c2139adad8699d2345e0cb72e1b06851533570e0c9d3247ace898087630e0a"
 }

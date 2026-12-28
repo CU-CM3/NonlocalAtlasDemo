@@ -3895,6 +3895,7 @@ public import NonLocalLib.Application.P12Time
 public import NonLocalLib.Application.P13
 public import NonLocalLib.Application.P13Damage
 public import NonLocalLib.Application.P18
+public import NonLocalLib.Application.P18AngularLimit
 public import NonLocalLib.Application.P18Antiplane
 public import NonLocalLib.Application.P18ChainTest
 public import NonLocalLib.Application.P18Compact
@@ -3922,6 +3923,8 @@ public import NonLocalLib.Application.P18SectionsMoment
 public import NonLocalLib.Application.P18SectionsProfiles
 public import NonLocalLib.Application.P18SectionsResults
 public import NonLocalLib.Application.P18SectionsSlope
+public import NonLocalLib.Application.P18SlicedMotion
+public import NonLocalLib.Application.P18Slicing
 public import NonLocalLib.Application.P18Unique
 public import NonLocalLib.Application.P18Velocity
 public import NonLocalLib.Application.P18Wave
@@ -3964,6 +3967,8 @@ public import NonLocalLib.Application.P19SectionEnergy
 public import NonLocalLib.Application.P19SectionLimit
 public import NonLocalLib.Application.P19Sections
 public import NonLocalLib.Application.P19Slice
+public import NonLocalLib.Application.P19SlicedMotion
+public import NonLocalLib.Application.P19Slicing
 public import NonLocalLib.Application.P19Spatial
 public import NonLocalLib.Application.P19SpatialLimit
 public import NonLocalLib.Application.P19StableDerivative
