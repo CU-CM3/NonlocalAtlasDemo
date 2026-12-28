@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 56474,
+  "constants": 56627,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -4015,7 +4015,10 @@
       "NonLocalLib.Application.I1Table",
       "NonLocalLib.Application.I3",
       "NonLocalLib.Application.I3Extension",
+      "NonLocalLib.Application.I3FifthEssential",
       "NonLocalLib.Application.I3FifthObservation",
+      "NonLocalLib.Application.I3FifthRange",
+      "NonLocalLib.Application.I3FifthRunge",
       "NonLocalLib.Application.I3FifthSpectral",
       "NonLocalLib.Application.I3Measurements",
       "NonLocalLib.Application.I3MomentApproximate",
@@ -4048,7 +4051,9 @@
       "NonLocalLib.Application.I4",
       "NonLocalLib.Application.I4Blowup",
       "NonLocalLib.Application.I4FifthAverage",
+      "NonLocalLib.Application.I4FifthClosed",
       "NonLocalLib.Application.I4FifthEquation",
+      "NonLocalLib.Application.I4FifthForward",
       "NonLocalLib.Application.I4FifthReconstruction",
       "NonLocalLib.Application.I4FifthSingle",
       "NonLocalLib.Application.I4FifthState",
@@ -26400,6 +26405,14 @@
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
       "NonLocalLib.Application.I3"
     ],
+    "NonLocalLib.Application.I3FifthEssential": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.I3FifthRunge"
+    ],
     "NonLocalLib.Application.I3FifthObservation": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.FunProp",
@@ -26407,6 +26420,24 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.I3FifthSpectral"
+    ],
+    "NonLocalLib.Application.I3FifthRange": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.I3FifthObservation",
+      "NonLocalLib.Kernel.SobolevPoisson"
+    ],
+    "NonLocalLib.Application.I3FifthRunge": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.I3FifthRange",
+      "NonLocalLib.Kernel.SobolevPhysical"
     ],
     "NonLocalLib.Application.I3FifthSpectral": [
       "Mathlib.Tactic.FieldSimp",
@@ -26653,6 +26684,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.I4FifthEquation"
     ],
+    "NonLocalLib.Application.I4FifthClosed": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.I4FifthForward"
+    ],
     "NonLocalLib.Application.I4FifthEquation": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.FunProp",
@@ -26660,6 +26699,15 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.I4FifthState"
+    ],
+    "NonLocalLib.Application.I4FifthForward": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.I4FifthSingle",
+      "NonLocalLib.Kernel.SobolevPhysical"
     ],
     "NonLocalLib.Application.I4FifthReconstruction": [
       "Mathlib.Tactic.FieldSimp",
@@ -37038,9 +37086,20 @@
       "NonLocalLib.Kernel.SingularQuadrature",
       "NonLocalLib.Kernel.SmoothSeries",
       "NonLocalLib.Kernel.Smoothing",
+      "NonLocalLib.Kernel.SobolevBand",
+      "NonLocalLib.Kernel.SobolevBandLimit",
+      "NonLocalLib.Kernel.SobolevBoundary",
+      "NonLocalLib.Kernel.SobolevCut",
+      "NonLocalLib.Kernel.SobolevDefect",
       "NonLocalLib.Kernel.SobolevDual",
+      "NonLocalLib.Kernel.SobolevPhysical",
+      "NonLocalLib.Kernel.SobolevPoisson",
+      "NonLocalLib.Kernel.SobolevRellich",
+      "NonLocalLib.Kernel.SobolevResolvent",
       "NonLocalLib.Kernel.SobolevSeparation",
+      "NonLocalLib.Kernel.SobolevSupport",
       "NonLocalLib.Kernel.SobolevTests",
+      "NonLocalLib.Kernel.SobolevWeak",
       "NonLocalLib.Kernel.Softening",
       "NonLocalLib.Kernel.SourceAffine",
       "NonLocalLib.Kernel.SourceForm",
@@ -38599,13 +38658,101 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity"
     ],
+    "NonLocalLib.Kernel.SobolevBand": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.L1Inversion",
+      "NonLocalLib.Kernel.SobolevCut"
+    ],
+    "NonLocalLib.Kernel.SobolevBandLimit": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevBand",
+      "NonLocalLib.Kernel.SobolevWeak"
+    ],
+    "NonLocalLib.Kernel.SobolevBoundary": [
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Analysis.Normed.Operator.Banach",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.FractionalRestriction",
+      "NonLocalLib.Kernel.SobolevCut"
+    ],
+    "NonLocalLib.Kernel.SobolevCut": [
+      "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevSupport"
+    ],
+    "NonLocalLib.Kernel.SobolevDefect": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevBoundary",
+      "NonLocalLib.Kernel.SobolevRellich"
+    ],
     "NonLocalLib.Kernel.SobolevDual": [
       "Mathlib.Analysis.InnerProductSpace.Dual",
       "Mathlib.Analysis.Normed.Operator.Extend",
       "NonLocalLib.Kernel.RadialExtension",
       "NonLocalLib.Kernel.RadialPairing"
     ],
+    "NonLocalLib.Kernel.SobolevPhysical": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevResolvent"
+    ],
+    "NonLocalLib.Kernel.SobolevPoisson": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevBoundary"
+    ],
+    "NonLocalLib.Kernel.SobolevRellich": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevBandLimit"
+    ],
+    "NonLocalLib.Kernel.SobolevResolvent": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevDefect",
+      "NonLocalLib.Kernel.SobolevPoisson"
+    ],
     "NonLocalLib.Kernel.SobolevSeparation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.BesselEmbedding"
+    ],
+    "NonLocalLib.Kernel.SobolevSupport": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.FunProp",
       "Mathlib.Tactic.Linarith",
@@ -38621,6 +38768,18 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.RadialPairing"
+    ],
+    "NonLocalLib.Kernel.SobolevWeak": [
+      "Mathlib.Analysis.InnerProductSpace.Dual",
+      "Mathlib.Analysis.Normed.Module.WeakDual",
+      "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
+      "Mathlib.MeasureTheory.Measure.SeparableMeasure",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FunProp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SobolevCut"
     ],
     "NonLocalLib.Kernel.Softening": [
       "Mathlib.Tactic.FieldSimp",
@@ -345551,6 +345710,37 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.I3.Exterior.annihilator",
+      "module": "NonLocalLib.Application.I3FifthRange",
+      "kind": "theorem",
+      "start": 30,
+      "end": 49,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U W : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n]\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n)) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n))}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)),\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        IsOpen W →\n          W.Nonempty →\n            Disjoint U W →\n              ∀\n                (y :\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                      (NonLocalLib.Application.I3.Moment.Space n))),\n                (∀ (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n                    inner ℂ\n                        ((NonLocalLib.Kernel.FractionalObservation.restrictField s U)\n                          ((NonLocalLib.Kernel.FractionalObservation.extension W b) f))\n                        y =\n                      0) →\n                  ∀ᵐ (x : NonLocalLib.Application.I3.Moment.Space n), x ∈ U → ↑↑y x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Exterior.injective",
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.exterior_pair",
+        "NonLocalLib.Kernel.FractionalObservation.fromTrial",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.interior_test",
+        "NonLocalLib.Kernel.FractionalObservation.response",
+        "NonLocalLib.Kernel.FractionalObservation.response_of_trial",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.restrict_extension",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.I3.Exterior.coordinates",
       "module": "NonLocalLib.Application.I3FifthSpectral",
       "kind": "theorem",
@@ -345570,6 +345760,28 @@
         "NonLocalLib.Kernel.RadialDerivative.Data",
         "NonLocalLib.Kernel.RadialDerivative.bessel_realize",
         "NonLocalLib.Kernel.RadialDerivative.realize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.I3.Exterior.density",
+      "module": "NonLocalLib.Application.I3FifthRange",
+      "kind": "theorem",
+      "start": 51,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U W : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n]\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n)) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n))}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)),\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        IsOpen W →\n          W.Nonempty →\n            Disjoint U W →\n              ∀\n                (x :\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                      (NonLocalLib.Application.I3.Moment.Space n))),\n                (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n), z ∉ U → ↑↑x z = 0) →\n                  x ∈\n                    closure\n                      (Set.range fun f =>\n                        (NonLocalLib.Kernel.FractionalObservation.restrictField s U)\n                          ((NonLocalLib.Kernel.FractionalObservation.extension W b) f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Exterior.annihilator",
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
       ]
     },
     {
@@ -345648,6 +345860,34 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.I3.Exterior.on_patch",
+      "module": "NonLocalLib.Application.I3FifthRunge",
+      "kind": "theorem",
+      "start": 30,
+      "end": 52,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n]\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n)) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data\n          (NonLocalLib.Application.I3.Moment.Space n))},\n  Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q) →\n    0 < s →\n      s < 1 →\n        IsOpen U →\n          ∀ {V : Set (NonLocalLib.Application.I3.Moment.Space n)},\n            IsOpen V →\n              U ⊆ V →\n                (V \\ closure U).Nonempty →\n                  ∀\n                    (x :\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                          (NonLocalLib.Application.I3.Moment.Space n))),\n                    (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                        z ∉ U → ↑↑x z = 0) →\n                      ∀ {ε : ℝ},\n                        0 < ε →\n                          ∃ y,\n                            (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                                z ∉ V →\n                                  ↑↑((NonLocalLib.Kernel.FractionalObservation.field s) y)\n                                      z =\n                                    0) ∧\n                              (NonLocalLib.Kernel.FractionalObservation.interior s U Q)\n                                    y =\n                                  0 ∧\n                                ‖(NonLocalLib.Kernel.FractionalObservation.restrictField s\n                                          U)\n                                        y -\n                                      x‖ <\n                                  ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Exterior.density",
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.extension_eq",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.solves",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.support_field",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.I3.Exterior.pairing",
       "module": "NonLocalLib.Application.I3FifthSpectral",
       "kind": "theorem",
@@ -345695,6 +345935,88 @@
         "NonLocalLib.Kernel.RadialDerivative.mem_realize",
         "NonLocalLib.Kernel.RadialDerivative.realize"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.I3.Exterior.representative",
+      "module": "NonLocalLib.Application.I3FifthEssential",
+      "kind": "theorem",
+      "start": 31,
+      "end": 57,
+      "signature": "∀ {n : ℕ} {U : Set (NonLocalLib.Application.I3.Moment.Space n)},\n  IsOpen U →\n    ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℂ},\n      MeasureTheory.MemLp q ⊤ (MeasureTheory.volume.restrict U) →\n        ∃ r,\n          (∃ m, NonLocalLib.Kernel.L2Multiplier.Bound m r) ∧\n            ∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n), z ∈ U → r z = q z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.L2Multiplier.Bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.I3.Exterior.runge_essential",
+      "module": "NonLocalLib.Application.I3FifthEssential",
+      "kind": "theorem",
+      "start": 60,
+      "end": 87,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        Bornology.IsBounded U →\n          ∀ {V : Set (NonLocalLib.Application.I3.Moment.Space n)},\n            IsOpen V →\n              U ⊆ V →\n                (V \\ closure U).Nonempty →\n                  ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℂ},\n                    MeasureTheory.MemLp q ⊤ (MeasureTheory.volume.restrict U) →\n                      (∀ (u : ↥(NonLocalLib.Kernel.FractionalObservation.space s U))\n                          (g :\n                            ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                (NonLocalLib.Application.I3.Moment.Space n))),\n                          (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                              z ∈ U →\n                                ↑↑g z =\n                                  q z *\n                                    ↑↑((NonLocalLib.Kernel.FractionalObservation.field s)\n                                            ↑u)\n                                      z) →\n                            (∀\n                                (φ :\n                                  SchwartzMap (NonLocalLib.Application.I3.Moment.Space n)\n                                    ℂ),\n                                NonLocalLib.Kernel.FractionalObservation.Test U φ →\n                                  (MeasureTheory.Lp.toTemperedDistribution g) φ =\n                                    -(NonLocalLib.Kernel.RadialDerivative.realize (-s)\n                                          ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                              s)\n                                            ↑u))\n                                        φ) →\n                              u = 0) →\n                        ∀\n                          (x :\n                            ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                (NonLocalLib.Application.I3.Moment.Space n))),\n                          (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                              z ∉ U → ↑↑x z = 0) →\n                            ∀ {ε : ℝ},\n                              0 < ε →\n                                ∃ y g,\n                                  (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                                      z ∉ V →\n                                        ↑↑((NonLocalLib.Kernel.FractionalObservation.field\n                                                    s)\n                                                  y)\n                                            z =\n                                          0) ∧\n                                    (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                                        z ∈ U →\n                                          ↑↑g z =\n                                            q z *\n                                              ↑↑((NonLocalLib.Kernel.FractionalObservation.field\n                                                        s)\n                                                      y)\n                                                z) ∧\n                                      (∀\n                                          (φ :\n                                            SchwartzMap\n                                              (NonLocalLib.Application.I3.Moment.Space n)\n                                              ℂ),\n                                          NonLocalLib.Kernel.FractionalObservation.Test U\n                                              φ →\n                                            (MeasureTheory.Lp.toTemperedDistribution g)\n                                                φ =\n                                              -(NonLocalLib.Kernel.RadialDerivative.realize\n                                                    (-s)\n                                                    ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                                        s)\n                                                      y))\n                                                  φ) ∧\n                                        ‖(NonLocalLib.Kernel.FractionalObservation.restrictField\n                                                  s U)\n                                                y -\n                                              x‖ <\n                                          ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Exterior.representative",
+        "NonLocalLib.Application.I3.Exterior.runge_l2",
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.L2Multiplier.Bound",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ],
+      "claim": "I3-t1-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.I3.Exterior.runge_l2",
+      "module": "NonLocalLib.Application.I3FifthRunge",
+      "kind": "theorem",
+      "start": 55,
+      "end": 80,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        Bornology.IsBounded U →\n          ∀ {V : Set (NonLocalLib.Application.I3.Moment.Space n)},\n            IsOpen V →\n              U ⊆ V →\n                (V \\ closure U).Nonempty →\n                  ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℂ} {m : ℝ},\n                    NonLocalLib.Kernel.L2Multiplier.Bound m q →\n                      (∀ (u : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n                          (∀\n                              (φ :\n                                SchwartzMap (NonLocalLib.Application.I3.Moment.Space n)\n                                  ℂ),\n                              NonLocalLib.Kernel.FractionalObservation.Test U φ →\n                                (MeasureTheory.Lp.toTemperedDistribution\n                                      ((NonLocalLib.Kernel.L2Multiplier.op\n                                          MeasureTheory.volume m q)\n                                        ((NonLocalLib.Kernel.FractionalObservation.field\n                                            s)\n                                          ↑u)))\n                                    φ =\n                                  -(NonLocalLib.Kernel.RadialDerivative.realize (-s)\n                                        ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                            s)\n                                          ↑u))\n                                      φ) →\n                            u = 0) →\n                        ∀\n                          (x :\n                            ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                (NonLocalLib.Application.I3.Moment.Space n))),\n                          (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                              z ∉ U → ↑↑x z = 0) →\n                            ∀ {ε : ℝ},\n                              0 < ε →\n                                ∃ y g,\n                                  (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                                      z ∉ V →\n                                        ↑↑((NonLocalLib.Kernel.FractionalObservation.field\n                                                    s)\n                                                  y)\n                                            z =\n                                          0) ∧\n                                    (∀ᵐ (z : NonLocalLib.Application.I3.Moment.Space n),\n                                        z ∈ U →\n                                          ↑↑g z =\n                                            q z *\n                                              ↑↑((NonLocalLib.Kernel.FractionalObservation.field\n                                                        s)\n                                                      y)\n                                                z) ∧\n                                      (∀\n                                          (φ :\n                                            SchwartzMap\n                                              (NonLocalLib.Application.I3.Moment.Space n)\n                                              ℂ),\n                                          NonLocalLib.Kernel.FractionalObservation.Test U\n                                              φ →\n                                            (MeasureTheory.Lp.toTemperedDistribution g)\n                                                φ =\n                                              -(NonLocalLib.Kernel.RadialDerivative.realize\n                                                    (-s)\n                                                    ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                                        s)\n                                                      y))\n                                                  φ) ∧\n                                        ‖(NonLocalLib.Kernel.FractionalObservation.restrictField\n                                                  s U)\n                                                y -\n                                              x‖ <\n                                          ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Exterior.on_patch",
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solvable_by_tests",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.test_equation",
+        "NonLocalLib.Kernel.L2Multiplier.Bound",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ],
+      "claim": "I3-t1-3@1"
     },
     {
       "name": "NonLocalLib.Application.I3.Field",
@@ -348924,6 +349246,35 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.I4.Exterior.continuous_recovery",
+      "module": "NonLocalLib.Application.I4FifthForward",
+      "kind": "theorem",
+      "start": 57,
+      "end": 72,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U W : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        Bornology.IsBounded U →\n          ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℝ} {m : ℝ},\n            (NonLocalLib.Kernel.L2Multiplier.Bound m fun x => ↑(q x)) →\n              ContinuousOn q U →\n                (∀\n                    (u g :\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                          (NonLocalLib.Application.I3.Moment.Space n))),\n                    NonLocalLib.Application.I4.Exterior.Solution s U q 0 u g → u = 0) →\n                  ∀ {V : Set (NonLocalLib.Application.I3.Moment.Space n)},\n                    Disjoint U W →\n                      Disjoint U V →\n                        IsOpen V →\n                          V.Nonempty →\n                            ∀ (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n                              ↑f ≠ 0 →\n                                ∃ u g,\n                                  NonLocalLib.Application.I4.Exterior.Solution s U q (↑f)\n                                      u g ∧\n                                    (∀\n                                        (p :\n                                          NonLocalLib.Application.I3.Moment.Space n → ℝ),\n                                        ContinuousOn p U →\n                                          ∀\n                                            (v k :\n                                              ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                                  (NonLocalLib.Application.I3.Moment.Space\n                                                    n))),\n                                            NonLocalLib.Application.I4.Exterior.Solution s\n                                                U p (↑f) v k →\n                                              (NonLocalLib.Kernel.FractionalObservation.observe\n                                                      s V)\n                                                    u =\n                                                  (NonLocalLib.Kernel.FractionalObservation.observe\n                                                      s V)\n                                                    v →\n                                                u = v ∧ Set.EqOn q p U) ∧\n                                      ∀\n                                        (k :\n                                          ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                              (NonLocalLib.Application.I3.Moment.Space\n                                                n))),\n                                        (∀\n                                            (φ :\n                                              SchwartzMap\n                                                (NonLocalLib.Application.I3.Moment.Space\n                                                  n)\n                                                ℂ),\n                                            NonLocalLib.Kernel.FractionalObservation.Test\n                                                U φ →\n                                              NonLocalLib.Application.I4.Exterior.Pair k\n                                                  φ =\n                                                -(NonLocalLib.Kernel.RadialDerivative.realize\n                                                      (-s)\n                                                      ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                                          s)\n                                                        u))\n                                                    φ) →\n                                          ∀ x ∈ U,\n                                            Filter.Tendsto\n                                              (fun r =>\n                                                NonLocalLib.Application.I4.Exterior.average\n                                                  s u k (Metric.ball x r))\n                                              (nhdsWithin 0 (Set.Ioi 0)) (nhds (q x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Application.I4.Exterior.Pair",
+        "NonLocalLib.Application.I4.Exterior.Solution",
+        "NonLocalLib.Application.I4.Exterior.average",
+        "NonLocalLib.Application.I4.Exterior.forward",
+        "NonLocalLib.Application.I4.Exterior.single",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.observe",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.L2Multiplier.Bound",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ],
+      "claim": "I4-t1@1"
+    },
+    {
       "name": "NonLocalLib.Application.I4.Exterior.exact_limit",
       "module": "NonLocalLib.Application.I4FifthReconstruction",
       "kind": "theorem",
@@ -348946,6 +349297,99 @@
         "NonLocalLib.Kernel.Optimality.cost",
         "NonLocalLib.Kernel.RadialDerivative.Data",
         "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.I4.Exterior.forward",
+      "module": "NonLocalLib.Application.I4FifthForward",
+      "kind": "theorem",
+      "start": 32,
+      "end": 54,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U W : Set (NonLocalLib.Application.I3.Moment.Space n)},\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        Bornology.IsBounded U →\n          ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℝ} {m : ℝ},\n            (NonLocalLib.Kernel.L2Multiplier.Bound m fun x => ↑(q x)) →\n              (∀\n                  (u g :\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                        (NonLocalLib.Application.I3.Moment.Space n))),\n                  NonLocalLib.Application.I4.Exterior.Solution s U q 0 u g → u = 0) →\n                ∀ (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n                  ∃ u g, NonLocalLib.Application.I4.Exterior.Solution s U q (↑f) u g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Application.I4.Exterior.Pair",
+        "NonLocalLib.Application.I4.Exterior.Solution",
+        "NonLocalLib.Application.I4.Exterior.Trace",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solvable_by_tests",
+        "NonLocalLib.Kernel.FractionalObservation.solves",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.test_equation",
+        "NonLocalLib.Kernel.FractionalObservation.trace",
+        "NonLocalLib.Kernel.L2Multiplier.Bound",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.I4.Exterior.from_closed_domain",
+      "module": "NonLocalLib.Application.I4FifthClosed",
+      "kind": "theorem",
+      "start": 38,
+      "end": 69,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U W : Set (NonLocalLib.Application.I3.Moment.Space n)} [NeZero n],\n  0 < s →\n    s < 1 →\n      IsOpen U →\n        Bornology.IsBounded U →\n          ∀ {q : NonLocalLib.Application.I3.Moment.Space n → ℝ},\n            ContinuousOn q (closure U) →\n              (∀\n                  (u g :\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                        (NonLocalLib.Application.I3.Moment.Space n))),\n                  NonLocalLib.Application.I4.Exterior.Solution s U q 0 u g → u = 0) →\n                ∀ {V : Set (NonLocalLib.Application.I3.Moment.Space n)},\n                  Disjoint U W →\n                    Disjoint U V →\n                      IsOpen V →\n                        V.Nonempty →\n                          ∀ (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n                            ↑f ≠ 0 →\n                              ∃ u g,\n                                NonLocalLib.Application.I4.Exterior.Solution s U q (↑f) u\n                                    g ∧\n                                  (∀ (p : NonLocalLib.Application.I3.Moment.Space n → ℝ),\n                                      ContinuousOn p U →\n                                        ∀\n                                          (v k :\n                                            ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                                (NonLocalLib.Application.I3.Moment.Space\n                                                  n))),\n                                          NonLocalLib.Application.I4.Exterior.Solution s U\n                                              p (↑f) v k →\n                                            (NonLocalLib.Kernel.FractionalObservation.observe\n                                                    s V)\n                                                  u =\n                                                (NonLocalLib.Kernel.FractionalObservation.observe\n                                                    s V)\n                                                  v →\n                                              u = v ∧ Set.EqOn q p U) ∧\n                                    ∀\n                                      (k :\n                                        ↥(NonLocalLib.Kernel.RadialDerivative.Data\n                                            (NonLocalLib.Application.I3.Moment.Space n))),\n                                      (∀\n                                          (φ :\n                                            SchwartzMap\n                                              (NonLocalLib.Application.I3.Moment.Space n)\n                                              ℂ),\n                                          NonLocalLib.Kernel.FractionalObservation.Test U\n                                              φ →\n                                            NonLocalLib.Application.I4.Exterior.Pair k φ =\n                                              -(NonLocalLib.Kernel.RadialDerivative.realize\n                                                    (-s)\n                                                    ((NonLocalLib.Kernel.FractionalObservation.laplace\n                                                        s)\n                                                      u))\n                                                  φ) →\n                                        ∀ x ∈ U,\n                                          Filter.Tendsto\n                                            (fun r =>\n                                              NonLocalLib.Application.I4.Exterior.average\n                                                s u k (Metric.ball x r))\n                                            (nhdsWithin 0 (Set.Ioi 0)) (nhds (q x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Application.I4.Exterior.Pair",
+        "NonLocalLib.Application.I4.Exterior.Solution",
+        "NonLocalLib.Application.I4.Exterior.average",
+        "NonLocalLib.Application.I4.Exterior.forward",
+        "NonLocalLib.Application.I4.Exterior.local_solution",
+        "NonLocalLib.Application.I4.Exterior.single",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.observe",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.L2Multiplier.Bound",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ],
+      "claim": "I4-t1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.I4.Exterior.local_solution",
+      "module": "NonLocalLib.Application.I4FifthClosed",
+      "kind": "theorem",
+      "start": 31,
+      "end": 35,
+      "signature": "∀ {n : ℕ} {s : ℝ} {U : Set (NonLocalLib.Application.I3.Moment.Space n)}\n  {q p : NonLocalLib.Application.I3.Moment.Space n → ℝ}\n  {u g f :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data\n        (NonLocalLib.Application.I3.Moment.Space n))},\n  Set.EqOn q p U →\n    NonLocalLib.Application.I4.Exterior.Solution s U q f u g →\n      NonLocalLib.Application.I4.Exterior.Solution s U p f u g",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.I3.Moment.Space",
+        "NonLocalLib.Application.I4.Exterior.Pair",
+        "NonLocalLib.Application.I4.Exterior.Solution",
+        "NonLocalLib.Application.I4.Exterior.Trace",
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
       ]
     },
     {
@@ -536330,6 +536774,45 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.bandPhase",
+      "module": "NonLocalLib.Kernel.SobolevBand",
+      "kind": "definition",
+      "start": 57,
+      "end": 57,
+      "signature": "{E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.band_probe",
+      "module": "NonLocalLib.Kernel.SobolevBand",
+      "kind": "theorem",
+      "start": 65,
+      "end": 88,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {W : Set E},\n  MeasurableSet W →\n    MeasureTheory.volume W ≠ ⊤ →\n      ∃ v c,\n        0 ≤ c ∧\n          (∀ (x : E), ‖v x‖ ≤ c) ∧\n            ∀ (u : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n              ↑↑(FourierTransformInv.fourierInv\n                      ((NonLocalLib.Kernel.FractionalObservation.cut W)\n                        u)) =ᵐ[MeasureTheory.volume]\n                fun x => inner ℂ (v x) u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.bandPhase",
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.inv_ae",
+        "NonLocalLib.Kernel.FractionalObservation.phase_bound",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.op_norm",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.bounded",
       "module": "NonLocalLib.Kernel.FractionalObservation",
       "kind": "theorem",
@@ -536344,6 +536827,36 @@
       "requires": [
         "NonLocalLib.Kernel.FractionalObservation.symbol",
         "NonLocalLib.Kernel.L2Multiplier.Bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.compact_residual",
+      "module": "NonLocalLib.Kernel.SobolevResolvent",
+      "kind": "theorem",
+      "start": 35,
+      "end": 54,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 < s →\n    s < 1 →\n      MeasurableSet U →\n        MeasureTheory.volume U ≠ ⊤ →\n          ∀\n            (Q :\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n            IsCompactOperator\n              ⇑(↑(NonLocalLib.Kernel.FractionalObservation.principal s) • 1 -\n                  NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.defectOp",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.equation",
+        "NonLocalLib.Kernel.FractionalObservation.equation_apply",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.inside",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.principal",
+        "NonLocalLib.Kernel.FractionalObservation.principal_split",
+        "NonLocalLib.Kernel.FractionalObservation.rellich",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
       ]
     },
     {
@@ -536377,6 +536890,155 @@
       ],
       "requires": [
         "NonLocalLib.Kernel.RadialDerivative.conjugateTest"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.cut",
+      "module": "NonLocalLib.Kernel.SobolevSupport",
+      "kind": "definition",
+      "start": 42,
+      "end": 43,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            Set E →\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.mask",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+      "module": "NonLocalLib.Kernel.SobolevSupport",
+      "kind": "theorem",
+      "start": 45,
+      "end": 50,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {U : Set E},\n  MeasurableSet U →\n    ∀ (v : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n      ∀ᵐ (x : E),\n        ↑↑((NonLocalLib.Kernel.FractionalObservation.cut U) v) x =\n          if x ∈ U then ↑↑v x else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.mask",
+        "NonLocalLib.Kernel.FractionalObservation.mask_bound",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.defectOp",
+      "module": "NonLocalLib.Kernel.SobolevDefect",
+      "kind": "definition",
+      "start": 62,
+      "end": 64,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            ℝ →\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.deficit",
+        "NonLocalLib.Kernel.FractionalObservation.principal",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.deficit",
+      "module": "NonLocalLib.Kernel.SobolevDefect",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → ℝ → E → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.principal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.deficit_bound",
+      "module": "NonLocalLib.Kernel.SobolevDefect",
+      "kind": "theorem",
+      "start": 37,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E] [BorelSpace E]\n  {s : ℝ},\n  0 < s →\n    s < 1 →\n      NonLocalLib.Kernel.L2Multiplier.Bound\n        (NonLocalLib.Kernel.FractionalObservation.principal s)\n        (NonLocalLib.Kernel.FractionalObservation.deficit s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.deficit",
+        "NonLocalLib.Kernel.FractionalObservation.principal",
+        "NonLocalLib.Kernel.L2Multiplier.Bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "definition",
+      "start": 52,
+      "end": 54,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            (s : ℝ) →\n              (U : Set E) →\n                (↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E)) →\n                  ↥(NonLocalLib.Kernel.FractionalObservation.space s U) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.FractionalObservation.space s U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.equation",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "definition",
+      "start": 43,
+      "end": 46,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            ℝ →\n              Set E →\n                (↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E)) →\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.equation_apply",
+      "module": "NonLocalLib.Kernel.SobolevResolvent",
+      "kind": "theorem",
+      "start": 31,
+      "end": 33,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  (s : ℝ) (U : Set E)\n  (Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E))\n  (x : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n  (NonLocalLib.Kernel.FractionalObservation.equation s U Q) x =\n    (NonLocalLib.Kernel.FractionalObservation.laplace s) x +\n      (ContinuousLinearMap.adjoint\n          (NonLocalLib.Kernel.FractionalObservation.restrictField s U))\n        (Q ((NonLocalLib.Kernel.FractionalObservation.restrictField s U) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.equation",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
       ]
     },
     {
@@ -536444,6 +537106,73 @@
         "NonLocalLib.Kernel.RadialDerivative.realize",
         "NonLocalLib.Kernel.RadialDerivative.realize_neg_eval",
         "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.extension",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "definition",
+      "start": 48,
+      "end": 51,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            {s : ℝ} →\n              {U : Set E} →\n                {Q :\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)} →\n                  (W : Set E) →\n                    Function.Bijective\n                        ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q) →\n                      ↥(NonLocalLib.Kernel.FractionalObservation.space s W) →L[ℂ]\n                        ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.extension_eq",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 53,
+      "end": 54,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n  (NonLocalLib.Kernel.FractionalObservation.extension W b) f =\n    ↑f -\n      ↑((NonLocalLib.Kernel.FractionalObservation.solver b)\n          ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) ↑f))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.exterior_pair",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "theorem",
+      "start": 66,
+      "end": 71,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E},\n  0 ≤ s →\n    MeasurableSet U →\n      MeasurableSet W →\n        Disjoint U W →\n          ∀\n            (Q :\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E))\n            (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W))\n            (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n            inner ℂ ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) ↑f) w =\n              inner ℂ f ((NonLocalLib.Kernel.FractionalObservation.fromTrial s U W) w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.fromTrial",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.laplace_pair",
+        "NonLocalLib.Kernel.FractionalObservation.observe",
+        "NonLocalLib.Kernel.FractionalObservation.outside",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.trial_inner",
+        "NonLocalLib.Kernel.FractionalObservation.weak_equation",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
       ]
     },
     {
@@ -536595,6 +537324,88 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.inside",
+      "module": "NonLocalLib.Kernel.SobolevCut",
+      "kind": "theorem",
+      "start": 33,
+      "end": 41,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 ≤ s →\n    MeasurableSet U →\n      ∀ (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n        (NonLocalLib.Kernel.FractionalObservation.restrictField s U) ↑w =\n          (NonLocalLib.Kernel.FractionalObservation.field s) ↑w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.support_field",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.interior",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "definition",
+      "start": 48,
+      "end": 50,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            (s : ℝ) →\n              (U : Set E) →\n                (↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E)) →\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.FractionalObservation.space s U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.equation",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.interior_test",
+      "module": "NonLocalLib.Kernel.SobolevCut",
+      "kind": "theorem",
+      "start": 54,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 ≤ s →\n    IsOpen U →\n      ∀ (y : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n        (∀ (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n            inner ℂ ((NonLocalLib.Kernel.FractionalObservation.restrictField s U) ↑w) y =\n              0) →\n          ∀ᵐ (z : E), z ∈ U → ↑↑y z = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.field_test",
+        "NonLocalLib.Kernel.FractionalObservation.inside",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.test_mem",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.inv_ae",
+      "module": "NonLocalLib.Kernel.SobolevBand",
+      "kind": "theorem",
+      "start": 31,
+      "end": 55,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {v : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n  MeasureTheory.Integrable (↑↑v) MeasureTheory.volume →\n    ↑↑(FourierTransformInv.fourierInv v) =ᵐ[MeasureTheory.volume]\n      FourierTransformInv.fourierInv ↑↑v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.L1Inversion.inverse_continuous",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.laplace",
       "module": "NonLocalLib.Kernel.FractionalObservation",
       "kind": "definition",
@@ -536653,6 +537464,25 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.laplace_pair",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "theorem",
+      "start": 33,
+      "end": 41,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ},\n  0 ≤ s →\n    ∀ (x y : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n      inner ℂ ((NonLocalLib.Kernel.FractionalObservation.laplace s) x) y =\n        inner ℂ x ((NonLocalLib.Kernel.FractionalObservation.laplace s) y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.laplace_ae",
+        "NonLocalLib.Kernel.FractionalObservation.symbol",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.liftWeight",
       "module": "NonLocalLib.Kernel.BesselEmbedding",
       "kind": "definition",
@@ -536680,6 +537510,37 @@
       ],
       "requires": [
         "NonLocalLib.Kernel.FractionalObservation.liftWeight",
+        "NonLocalLib.Kernel.L2Multiplier.Bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.mask",
+      "module": "NonLocalLib.Kernel.SobolevSupport",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{E : Type u_1} → Set E → E → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.mask_bound",
+      "module": "NonLocalLib.Kernel.SobolevSupport",
+      "kind": "theorem",
+      "start": 33,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] {U : Set E},\n  MeasurableSet U →\n    NonLocalLib.Kernel.L2Multiplier.Bound 1\n      (NonLocalLib.Kernel.FractionalObservation.mask U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.mask",
         "NonLocalLib.Kernel.L2Multiplier.Bound"
       ]
     },
@@ -536744,6 +537605,198 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.outside",
+      "module": "NonLocalLib.Kernel.SobolevCut",
+      "kind": "theorem",
+      "start": 43,
+      "end": 52,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E},\n  0 ≤ s →\n    MeasurableSet U →\n      MeasurableSet W →\n        Disjoint U W →\n          ∀ (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n            (NonLocalLib.Kernel.FractionalObservation.restrictField s U) ↑w = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.support_field",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.phase_bound",
+      "module": "NonLocalLib.Kernel.SobolevBand",
+      "kind": "theorem",
+      "start": 60,
+      "end": 63,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] (x : E),\n  NonLocalLib.Kernel.L2Multiplier.Bound 1\n    (NonLocalLib.Kernel.FractionalObservation.bandPhase x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.bandPhase",
+        "NonLocalLib.Kernel.L2Multiplier.Bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.principal",
+      "module": "NonLocalLib.Kernel.SobolevDefect",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.principal_split",
+      "module": "NonLocalLib.Kernel.SobolevDefect",
+      "kind": "theorem",
+      "start": 66,
+      "end": 81,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ},\n  0 < s →\n    s < 1 →\n      ∀ (x : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n        (NonLocalLib.Kernel.FractionalObservation.defectOp s)\n            ((NonLocalLib.Kernel.FractionalObservation.field s) x) =\n          ↑(NonLocalLib.Kernel.FractionalObservation.principal s) • x -\n            (NonLocalLib.Kernel.FractionalObservation.laplace s) x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.defectOp",
+        "NonLocalLib.Kernel.FractionalObservation.deficit",
+        "NonLocalLib.Kernel.FractionalObservation.deficit_bound",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.laplace_ae",
+        "NonLocalLib.Kernel.FractionalObservation.liftWeight",
+        "NonLocalLib.Kernel.FractionalObservation.lift_bound",
+        "NonLocalLib.Kernel.FractionalObservation.principal",
+        "NonLocalLib.Kernel.FractionalObservation.symbol",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.rellich",
+      "module": "NonLocalLib.Kernel.SobolevRellich",
+      "kind": "theorem",
+      "start": 75,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 < s →\n    MeasurableSet U →\n      MeasureTheory.volume U ≠ ⊤ →\n        IsCompactOperator ⇑(NonLocalLib.Kernel.FractionalObservation.restrictField s U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.liftWeight",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.tail_norm",
+        "NonLocalLib.Kernel.FractionalObservation.truncated",
+        "NonLocalLib.Kernel.FractionalObservation.window",
+        "NonLocalLib.Kernel.FractionalObservation.window_compact",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.response",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "definition",
+      "start": 45,
+      "end": 46,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            {s : ℝ} →\n              {U : Set E} →\n                {Q :\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)} →\n                  Function.Bijective\n                      ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q) →\n                    ↥(NonLocalLib.Kernel.FractionalObservation.space s U) →L[ℂ]\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.response_of_trial",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 69,
+      "end": 72,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n  (NonLocalLib.Kernel.FractionalObservation.response b)\n      ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) ↑w) =\n    (NonLocalLib.Kernel.FractionalObservation.restrictField s U) ↑w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.response",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.solver_left",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.restrictField",
+      "module": "NonLocalLib.Kernel.SobolevCut",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            ℝ →\n              Set E →\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.restrict_extension",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 63,
+      "end": 67,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)),\n  0 ≤ s →\n    MeasurableSet U →\n      MeasurableSet W →\n        Disjoint U W →\n          ∀ (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n            (NonLocalLib.Kernel.FractionalObservation.restrictField s U)\n                ((NonLocalLib.Kernel.FractionalObservation.extension W b) f) =\n              -(NonLocalLib.Kernel.FractionalObservation.response b)\n                  ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) ↑f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.extension_eq",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.outside",
+        "NonLocalLib.Kernel.FractionalObservation.response",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.separate",
       "module": "NonLocalLib.Kernel.SobolevSeparation",
       "kind": "theorem",
@@ -536764,6 +537817,137 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solvable",
+      "module": "NonLocalLib.Kernel.SobolevResolvent",
+      "kind": "theorem",
+      "start": 56,
+      "end": 76,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 < s →\n    s < 1 →\n      MeasurableSet U →\n        MeasureTheory.volume U ≠ ⊤ →\n          ∀\n            {Q :\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n            (∀ (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n                (NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q) w = 0 →\n                  w = 0) →\n              Function.Bijective\n                ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.compact_residual",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.principal",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solvable_by_tests",
+      "module": "NonLocalLib.Kernel.SobolevPhysical",
+      "kind": "theorem",
+      "start": 51,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 < s →\n    s < 1 →\n      MeasurableSet U →\n        MeasureTheory.volume U ≠ ⊤ →\n          ∀\n            {Q :\n              ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n            (∀ (u : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n                (∀ (φ : SchwartzMap E ℂ),\n                    NonLocalLib.Kernel.FractionalObservation.Test U φ →\n                      (MeasureTheory.Lp.toTemperedDistribution\n                            (Q ((NonLocalLib.Kernel.FractionalObservation.field s) ↑u)))\n                          φ =\n                        -(NonLocalLib.Kernel.RadialDerivative.realize (-s)\n                              ((NonLocalLib.Kernel.FractionalObservation.laplace s) ↑u))\n                            φ) →\n                  u = 0) →\n              Function.Bijective\n                ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.inside",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.solvable",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.test_equation",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.realize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solver",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "definition",
+      "start": 33,
+      "end": 35,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            {s : ℝ} →\n              {U : Set E} →\n                {Q :\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)} →\n                  Function.Bijective\n                      ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q) →\n                    ↥(NonLocalLib.Kernel.FractionalObservation.space s U) ≃L[ℂ]\n                      ↥(NonLocalLib.Kernel.FractionalObservation.space s U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solver_left",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n  (NonLocalLib.Kernel.FractionalObservation.solver b)\n      ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) ↑w) =\n    w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solver_right",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 41,
+      "end": 43,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n  (NonLocalLib.Kernel.FractionalObservation.interior s U Q)\n      ↑((NonLocalLib.Kernel.FractionalObservation.solver b) w) =\n    w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.solves",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 56,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n  (NonLocalLib.Kernel.FractionalObservation.interior s U Q)\n      ((NonLocalLib.Kernel.FractionalObservation.extension W b) f) =\n    0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.extension_eq",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.solver_right",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.space",
       "module": "NonLocalLib.Kernel.SobolevTests",
       "kind": "definition",
@@ -536777,6 +537961,29 @@
       ],
       "requires": [
         "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.support_field",
+      "module": "NonLocalLib.Kernel.SobolevSupport",
+      "kind": "theorem",
+      "start": 52,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 ≤ s →\n    MeasurableSet U →\n      ∀ (v : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n        ∀ᵐ (x : E),\n          x ∉ U → ↑↑((NonLocalLib.Kernel.FractionalObservation.field s) ↑v) x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.field_test",
+        "NonLocalLib.Kernel.FractionalObservation.space",
         "NonLocalLib.Kernel.RadialDerivative.Data",
         "NonLocalLib.Kernel.RadialDerivative.testData"
       ]
@@ -536819,6 +538026,87 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Kernel.FractionalObservation.tail_norm",
+      "module": "NonLocalLib.Kernel.SobolevRellich",
+      "kind": "theorem",
+      "start": 49,
+      "end": 73,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 < s →\n    MeasurableSet U →\n      ∀ {R : ℝ},\n        0 ≤ R →\n          ‖NonLocalLib.Kernel.FractionalObservation.truncated s U R -\n                NonLocalLib.Kernel.FractionalObservation.restrictField s U‖ ≤\n            (1 + R ^ 2) ^ (-s / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.liftWeight",
+        "NonLocalLib.Kernel.FractionalObservation.lift_bound",
+        "NonLocalLib.Kernel.FractionalObservation.mask",
+        "NonLocalLib.Kernel.FractionalObservation.mask_bound",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.truncated",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.apply_ae",
+        "NonLocalLib.Kernel.L2Multiplier.Bound.op_norm",
+        "NonLocalLib.Kernel.L2Multiplier.Space",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.test_equation",
+      "module": "NonLocalLib.Kernel.SobolevPhysical",
+      "kind": "theorem",
+      "start": 38,
+      "end": 49,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U : Set E},\n  0 ≤ s →\n    MeasurableSet U →\n      ∀\n        {Q :\n          ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n            ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n        {u : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n        (NonLocalLib.Kernel.FractionalObservation.interior s U Q) u = 0 →\n          ∀ {φ : SchwartzMap E ℂ},\n            NonLocalLib.Kernel.FractionalObservation.Test U φ →\n              (MeasureTheory.Lp.toTemperedDistribution\n                    (Q ((NonLocalLib.Kernel.FractionalObservation.restrictField s U) u)))\n                  φ =\n                -(NonLocalLib.Kernel.RadialDerivative.realize (-s)\n                      ((NonLocalLib.Kernel.FractionalObservation.laplace s) u))\n                    φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.conjugate_test",
+        "NonLocalLib.Kernel.FractionalObservation.conjugate_twice",
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.inside",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.FractionalObservation.test_load",
+        "NonLocalLib.Kernel.FractionalObservation.test_mem",
+        "NonLocalLib.Kernel.FractionalObservation.weak_equation",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.conjugateTest",
+        "NonLocalLib.Kernel.RadialDerivative.realize",
+        "NonLocalLib.Kernel.RadialDerivative.realize_neg_eval",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.test_load",
+      "module": "NonLocalLib.Kernel.SobolevPhysical",
+      "kind": "theorem",
+      "start": 29,
+      "end": 36,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ},\n  0 ≤ s →\n    ∀ (g : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)) (φ : SchwartzMap E ℂ),\n      inner ℂ\n          ((NonLocalLib.Kernel.FractionalObservation.field s)\n            (NonLocalLib.Kernel.RadialDerivative.testData s\n              (NonLocalLib.Kernel.RadialDerivative.conjugateTest φ)))\n          g =\n        (MeasureTheory.Lp.toTemperedDistribution g) φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.field",
+        "NonLocalLib.Kernel.FractionalObservation.field_test",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.conjugateTest",
+        "NonLocalLib.Kernel.RadialDerivative.conjugateTest_apply",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.FractionalObservation.test_mem",
       "module": "NonLocalLib.Kernel.SobolevTests",
       "kind": "theorem",
@@ -536835,6 +538123,28 @@
         "NonLocalLib.Kernel.FractionalObservation.space",
         "NonLocalLib.Kernel.RadialDerivative.Data",
         "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.trace",
+      "module": "NonLocalLib.Kernel.SobolevPoisson",
+      "kind": "theorem",
+      "start": 59,
+      "end": 61,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {s : ℝ} {U W : Set E}\n  {Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E)}\n  (b : Function.Bijective ⇑(NonLocalLib.Kernel.FractionalObservation.dirichlet s U Q))\n  (f : ↥(NonLocalLib.Kernel.FractionalObservation.space s W)),\n  (NonLocalLib.Kernel.FractionalObservation.extension W b) f - ↑f ∈\n    NonLocalLib.Kernel.FractionalObservation.space s U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.dirichlet",
+        "NonLocalLib.Kernel.FractionalObservation.extension",
+        "NonLocalLib.Kernel.FractionalObservation.extension_eq",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.solver",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
       ]
     },
     {
@@ -536856,6 +538166,120 @@
         "NonLocalLib.Kernel.FractionalObservation.space",
         "NonLocalLib.Kernel.RadialDerivative.Data",
         "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.truncated",
+      "module": "NonLocalLib.Kernel.SobolevRellich",
+      "kind": "definition",
+      "start": 46,
+      "end": 47,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            ℝ →\n              Set E →\n                ℝ →\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                    ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.liftWeight",
+        "NonLocalLib.Kernel.FractionalObservation.window",
+        "NonLocalLib.Kernel.L2Multiplier.op",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.weak_ball",
+      "module": "NonLocalLib.Kernel.SobolevWeak",
+      "kind": "theorem",
+      "start": 33,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  (u : ℕ → ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n  (∀ (i : ℕ), ‖u i‖ ≤ 1) →\n    ∃ x,\n      ‖x‖ ≤ 1 ∧\n        ∃ φ,\n          StrictMono φ ∧\n            ∀ (y : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n              Filter.Tendsto (fun i => inner ℂ y (u (φ i))) Filter.atTop\n                (nhds (inner ℂ y x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.weak_equation",
+      "module": "NonLocalLib.Kernel.SobolevBoundary",
+      "kind": "theorem",
+      "start": 56,
+      "end": 64,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  (s : ℝ) (U : Set E)\n  (Q :\n    ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n      ↥(NonLocalLib.Kernel.RadialDerivative.Data E))\n  (x : ↥(NonLocalLib.Kernel.RadialDerivative.Data E))\n  (w : ↥(NonLocalLib.Kernel.FractionalObservation.space s U)),\n  inner ℂ w ((NonLocalLib.Kernel.FractionalObservation.interior s U Q) x) =\n    inner ℂ (↑w) ((NonLocalLib.Kernel.FractionalObservation.laplace s) x) +\n      inner ℂ ((NonLocalLib.Kernel.FractionalObservation.restrictField s U) ↑w)\n        (Q ((NonLocalLib.Kernel.FractionalObservation.restrictField s U) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.Test",
+        "NonLocalLib.Kernel.FractionalObservation.equation",
+        "NonLocalLib.Kernel.FractionalObservation.interior",
+        "NonLocalLib.Kernel.FractionalObservation.laplace",
+        "NonLocalLib.Kernel.FractionalObservation.restrictField",
+        "NonLocalLib.Kernel.FractionalObservation.space",
+        "NonLocalLib.Kernel.RadialDerivative.Data",
+        "NonLocalLib.Kernel.RadialDerivative.testData"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.window",
+      "module": "NonLocalLib.Kernel.SobolevBandLimit",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [inst_2 : FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [inst_4 : BorelSpace E] →\n            Set E →\n              Set E →\n                ↥(NonLocalLib.Kernel.RadialDerivative.Data E) →L[ℂ]\n                  ↥(NonLocalLib.Kernel.RadialDerivative.Data E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.window_compact",
+      "module": "NonLocalLib.Kernel.SobolevRellich",
+      "kind": "theorem",
+      "start": 30,
+      "end": 44,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {U W : Set E},\n  MeasurableSet U →\n    MeasureTheory.volume U ≠ ⊤ →\n      MeasurableSet W →\n        MeasureTheory.volume W ≠ ⊤ →\n          IsCompactOperator ⇑(NonLocalLib.Kernel.FractionalObservation.window U W)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.weak_ball",
+        "NonLocalLib.Kernel.FractionalObservation.window",
+        "NonLocalLib.Kernel.FractionalObservation.window_limit",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.FractionalObservation.window_limit",
+      "module": "NonLocalLib.Kernel.SobolevBandLimit",
+      "kind": "theorem",
+      "start": 34,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {U W : Set E},\n  MeasurableSet U →\n    MeasureTheory.volume U ≠ ⊤ →\n      MeasurableSet W →\n        MeasureTheory.volume W ≠ ⊤ →\n          ∀ {u : ℕ → ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n            (∀ (i : ℕ), ‖u i‖ ≤ 1) →\n              ∀ {x : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)},\n                ‖x‖ ≤ 1 →\n                  (∀ (y : ↥(NonLocalLib.Kernel.RadialDerivative.Data E)),\n                      Filter.Tendsto (fun i => inner ℂ y (u i)) Filter.atTop\n                        (nhds (inner ℂ y x))) →\n                    Filter.Tendsto\n                      (fun i =>\n                        (NonLocalLib.Kernel.FractionalObservation.window U W) (u i))\n                      Filter.atTop\n                      (nhds ((NonLocalLib.Kernel.FractionalObservation.window U W) x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.FractionalObservation.band_probe",
+        "NonLocalLib.Kernel.FractionalObservation.cut",
+        "NonLocalLib.Kernel.FractionalObservation.cut_ae",
+        "NonLocalLib.Kernel.FractionalObservation.window",
+        "NonLocalLib.Kernel.RadialDerivative.Data"
       ]
     },
     {
@@ -564604,16 +566028,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1729,
-    "usedKernelTheorems": 1633,
-    "applicationTheorems": 16808,
-    "mappedTheorems": 1397,
+    "kernelTheorems": 1761,
+    "usedKernelTheorems": 1666,
+    "applicationTheorems": 16818,
+    "mappedTheorems": 1401,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "ab7adcce483baa6f1a1db24f3af4c77440da636873a9055e921dc33c051ed30b",
+    "NonLocalLib/Application.lean": "7d551839cc171c036ccf8ab4c2b3c510c74b12d7266d795e290d35d71e4ffefb",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -567449,7 +568873,10 @@
     "NonLocalLib/Application/I1Table.lean": "b882a619cc29224a5f4396a0df7f44ccdd6eb0c3645ebefe3051ec2393f7e4f6",
     "NonLocalLib/Application/I3.lean": "2a9a13c58a0384d78e2f2654525b492bf99f28595ecb1eb950ce6c35cb3a3478",
     "NonLocalLib/Application/I3Extension.lean": "faf7ba0be2b240c6f5f7062ed835985d5041197bcd76766db9fb6f28220d09dc",
+    "NonLocalLib/Application/I3FifthEssential.lean": "7ed54645403a5700910a4a013a5ce518eb4fc817c9b56d03a6fb48eb87f5f8d6",
     "NonLocalLib/Application/I3FifthObservation.lean": "67489901522562ecb4c3628aa9384b3a0cbbbbf08ebd164a6c22e5f5f67c006a",
+    "NonLocalLib/Application/I3FifthRange.lean": "954aaabe4d4ffb02abe026077498fd10db4e3bd8bb52b16e15dd43123ad42604",
+    "NonLocalLib/Application/I3FifthRunge.lean": "499feba0a45133ec9f70c6e2ef5d96e9ca46358880c1faff7f9038e22a82fa0b",
     "NonLocalLib/Application/I3FifthSpectral.lean": "2cb2d7c9ede03b7af771c8759485c1ae6690546e5a11b5d328f99def83cbf635",
     "NonLocalLib/Application/I3Measurements.lean": "0138966fd81042e467741c1db1a55ae08d0b09b8703dc6f9a0517a32572380dc",
     "NonLocalLib/Application/I3MomentApproximate.lean": "ce352b8d2a16e058dd9156a405a9a03d2b731388ee9a92ef0413cb1b37c1df81",
@@ -567482,7 +568909,9 @@
     "NonLocalLib/Application/I4.lean": "c0dd7bf6dccad12d7af2b30c2d6228bc9b3fc9a94c340fe6794418981424d199",
     "NonLocalLib/Application/I4Blowup.lean": "e19d412be7972d8267353c803fcca92f85c4b00a4ea9a81920642faed8a3d566",
     "NonLocalLib/Application/I4FifthAverage.lean": "c601c742e7ab9e774106135862e8188e5d26e8ff524c08126b6c15402e3b3b3f",
+    "NonLocalLib/Application/I4FifthClosed.lean": "0608e9e4a709b8b8fa40d6e3d076305d2dcab275becdc334492959599636549c",
     "NonLocalLib/Application/I4FifthEquation.lean": "5bbd4dd65abeeb5fbde61afbb216393e4918ffd65e7da7b7a79115ea76e86f1e",
+    "NonLocalLib/Application/I4FifthForward.lean": "0dc46eddc6b2b34bcf8c24fc933bed2fc62901148968b5a3268bc24b28e9ee41",
     "NonLocalLib/Application/I4FifthReconstruction.lean": "cdd09638a8b42a32e2d0c2abb4cb83834c4ca18a222fa6a2975555d36addf809",
     "NonLocalLib/Application/I4FifthSingle.lean": "e7d68279bd0cde8414a661791d1a1b08833cc4066e03c0ac703d2fec8bd7a8f3",
     "NonLocalLib/Application/I4FifthState.lean": "9930bfef9c027cbb5c427c9c782d8cddb0e9abf35a4a82428787a672cf969162",
@@ -568783,7 +570212,7 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "4c0e5012f855438456657f3f89ade6bb4551ab4fc90064cd4ae903de58408fd6",
+    "NonLocalLib/Kernel.lean": "a247098e1da4b91a456abd57a676686f4b86aa0ad1919c53f97eafc75814a3cb",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/Angular.lean": "9162d945f9d387a08a7fa4e34657f2700637b07565d1899fbd79b240a5c1a884",
     "NonLocalLib/Kernel/AngularAverage.lean": "a6922fbd1a3aad9068f7b7876ea3174ba9b006cf1e7566671cfc12a94c55e3b1",
@@ -568999,9 +570428,20 @@
     "NonLocalLib/Kernel/SingularQuadrature.lean": "b7309c360e7f444850043e1ae95e233da33caed1ee3a7a520fc300dd4837a20b",
     "NonLocalLib/Kernel/SmoothSeries.lean": "3c26796fb369c256926dc733800bc68ba8650b695adcd908386bf5a9f2cf1ffe",
     "NonLocalLib/Kernel/Smoothing.lean": "7a56d9114038ed398045beb102fd0807281ca047831daabe1c2caf39d3d84360",
+    "NonLocalLib/Kernel/SobolevBand.lean": "6cdb19edb91b8246ab6f7f95dc13622e1f731cf754e1d599b90161ca39c99dee",
+    "NonLocalLib/Kernel/SobolevBandLimit.lean": "f9f25141e073275194049913df655566f0f0799aedea5ba84da89ba112185d7e",
+    "NonLocalLib/Kernel/SobolevBoundary.lean": "64554873e464d16272cfeeb593ee9e8d9889ad5cc957a80eb5cee66426e7237a",
+    "NonLocalLib/Kernel/SobolevCut.lean": "95a2ce98e48d4b4000c60793dd9b7e6fbcb62d9b9fb82358f970adb82c297d38",
+    "NonLocalLib/Kernel/SobolevDefect.lean": "ae871582ad0919c27291925dd73b6abe7d7d55ed9be6e8e535ea6775bddd8fb2",
     "NonLocalLib/Kernel/SobolevDual.lean": "0fce3ecb0758cad1f33099ab2dfbb3e0b6e0663897fbe660b678924dc98691f7",
+    "NonLocalLib/Kernel/SobolevPhysical.lean": "3d20f99d89ce6386b1f40b00afc83a2b731504986abffa9e96e76c22b44f64c5",
+    "NonLocalLib/Kernel/SobolevPoisson.lean": "d683f9b6676d4c6e1e823923a5796e0a0c03cd029275d74fff0a804b5ac18ca5",
+    "NonLocalLib/Kernel/SobolevRellich.lean": "8ef0476c973821c9dc0049fee140841db46f1f62cd017dced710de056de29125",
+    "NonLocalLib/Kernel/SobolevResolvent.lean": "7358a0be408f2833cf6e85e5fe2a5dc1cc95f4a55da1e7991ecb8c59051ece2d",
     "NonLocalLib/Kernel/SobolevSeparation.lean": "94388345d7a886c65e48309425402c585481c7d17d84614fa66276ed0e9b23b9",
+    "NonLocalLib/Kernel/SobolevSupport.lean": "a9da4a2132570bc81004a18aaf250e39805a3457e86eabbdbacccf3df35ad59d",
     "NonLocalLib/Kernel/SobolevTests.lean": "739f527c46a081407a5722a95641f9259308fee98f4ccaba8653b0a390147070",
+    "NonLocalLib/Kernel/SobolevWeak.lean": "e5ae883548d9455dd250cf81291119b817a41c7c505a04743b92066b78bb208c",
     "NonLocalLib/Kernel/Softening.lean": "4916ba313c260ee2f71d540152dbbc2a6355ce3239fbb502dc917fd01a2660fa",
     "NonLocalLib/Kernel/SourceAffine.lean": "fb4549a886b29f9f5af46d52a56006804664648596eda1c273c00669f0318ef3",
     "NonLocalLib/Kernel/SourceForm.lean": "3969a7284190bd7619c7286960406d75b59dfcb023f18006cb264361e6d07db7",
@@ -569047,7 +570487,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "1cb85c45d404d9b3c3507e5b265be5105ceed0e374ba5bb84a0e7ce8a97efebd",
+    "editions.json": "f75c8ec051523b2db3729ca13bb00a368e6ac1dc41b8664c68d3b7f8062fce92",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -569058,5 +570498,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "43e405d4e56a9e45e37da15380cedd6bc599052b8f31400964860f69921f0f58"
   },
-  "digest": "27108bd5e58648dbadbf1d190582b3130a4e9e05daf381c83939f27279481cc3"
+  "digest": "fa0c51119c9c91e6be4e676319fb8cf55e95ac3ef5b7f7dd3c790222f10ffe13"
 }

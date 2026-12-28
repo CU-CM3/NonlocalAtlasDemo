@@ -2835,7 +2835,10 @@ public import NonLocalLib.Application.I1Optimal
 public import NonLocalLib.Application.I1Table
 public import NonLocalLib.Application.I3
 public import NonLocalLib.Application.I3Extension
+public import NonLocalLib.Application.I3FifthEssential
 public import NonLocalLib.Application.I3FifthObservation
+public import NonLocalLib.Application.I3FifthRange
+public import NonLocalLib.Application.I3FifthRunge
 public import NonLocalLib.Application.I3FifthSpectral
 public import NonLocalLib.Application.I3Measurements
 public import NonLocalLib.Application.I3MomentApproximate
@@ -2868,7 +2871,9 @@ public import NonLocalLib.Application.I3Schrodinger
 public import NonLocalLib.Application.I4
 public import NonLocalLib.Application.I4Blowup
 public import NonLocalLib.Application.I4FifthAverage
+public import NonLocalLib.Application.I4FifthClosed
 public import NonLocalLib.Application.I4FifthEquation
+public import NonLocalLib.Application.I4FifthForward
 public import NonLocalLib.Application.I4FifthReconstruction
 public import NonLocalLib.Application.I4FifthSingle
 public import NonLocalLib.Application.I4FifthState
