@@ -8,6 +8,7 @@ public import NonLocalLib.Kernel.Balance
 public import NonLocalLib.Kernel.BallProfile
 public import NonLocalLib.Kernel.Barrier
 public import NonLocalLib.Kernel.BarrierStep
+public import NonLocalLib.Kernel.BesselEmbedding
 public import NonLocalLib.Kernel.BesselScale
 public import NonLocalLib.Kernel.BondBoundary
 public import NonLocalLib.Kernel.BondCells
@@ -88,8 +89,10 @@ public import NonLocalLib.Kernel.Fractional
 public import NonLocalLib.Kernel.FractionalFourier
 public import NonLocalLib.Kernel.FractionalInversion
 public import NonLocalLib.Kernel.FractionalLaplace
+public import NonLocalLib.Kernel.FractionalObservation
 public import NonLocalLib.Kernel.FractionalPV
 public import NonLocalLib.Kernel.FractionalPointwise
+public import NonLocalLib.Kernel.FractionalRestriction
 public import NonLocalLib.Kernel.FractionalSymbol
 public import NonLocalLib.Kernel.Frequency
 public import NonLocalLib.Kernel.Gamma
@@ -112,6 +115,7 @@ public import NonLocalLib.Kernel.ImplicitFlow
 public import NonLocalLib.Kernel.Increment
 public import NonLocalLib.Kernel.Interaction
 public import NonLocalLib.Kernel.InverseClock
+public import NonLocalLib.Kernel.InverseContinuity
 public import NonLocalLib.Kernel.Isotropic
 public import NonLocalLib.Kernel.Jump
 public import NonLocalLib.Kernel.JumpEnergy
@@ -209,6 +213,8 @@ public import NonLocalLib.Kernel.SingularQuadrature
 public import NonLocalLib.Kernel.SmoothSeries
 public import NonLocalLib.Kernel.Smoothing
 public import NonLocalLib.Kernel.SobolevDual
+public import NonLocalLib.Kernel.SobolevSeparation
+public import NonLocalLib.Kernel.SobolevTests
 public import NonLocalLib.Kernel.Softening
 public import NonLocalLib.Kernel.SourceAffine
 public import NonLocalLib.Kernel.SourceForm
