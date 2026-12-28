@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 48101,
+  "constants": 48296,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -888,6 +888,7 @@
     "Mathlib.Order.Notation",
     "Mathlib.Order.RelClasses",
     "Mathlib.Order.RelIso.Basic",
+    "Mathlib.Order.SetAccumulate",
     "Mathlib.Order.SetNotation",
     "Mathlib.Order.SuccPred.Nat",
     "Mathlib.Order.SymmDiff",
@@ -4038,6 +4039,19 @@
       "NonLocalLib.Application.P18P19Crack",
       "NonLocalLib.Application.P18P19Damage",
       "NonLocalLib.Application.P18P19Radial",
+      "NonLocalLib.Application.P18SectionsArea",
+      "NonLocalLib.Application.P18SectionsAverage",
+      "NonLocalLib.Application.P18SectionsBulk",
+      "NonLocalLib.Application.P18SectionsContact",
+      "NonLocalLib.Application.P18SectionsContent",
+      "NonLocalLib.Application.P18SectionsCrack",
+      "NonLocalLib.Application.P18SectionsEnergy",
+      "NonLocalLib.Application.P18SectionsEvents",
+      "NonLocalLib.Application.P18SectionsFibers",
+      "NonLocalLib.Application.P18SectionsMoment",
+      "NonLocalLib.Application.P18SectionsProfiles",
+      "NonLocalLib.Application.P18SectionsResults",
+      "NonLocalLib.Application.P18SectionsSlope",
       "NonLocalLib.Application.P18Unique",
       "NonLocalLib.Application.P18Velocity",
       "NonLocalLib.Application.P18Wave",
@@ -26138,6 +26152,111 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P18P19BondFlow"
+    ],
+    "NonLocalLib.Application.P18SectionsArea": [
+      "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsAverage"
+    ],
+    "NonLocalLib.Application.P18SectionsAverage": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.MetricSpace.Thickening",
+      "NonLocalLib.Application.P18Length"
+    ],
+    "NonLocalLib.Application.P18SectionsBulk": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsSlope"
+    ],
+    "NonLocalLib.Application.P18SectionsContact": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsArea"
+    ],
+    "NonLocalLib.Application.P18SectionsContent": [
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.MetricSpace.Thickening",
+      "NonLocalLib.Application.P18Length"
+    ],
+    "NonLocalLib.Application.P18SectionsCrack": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsEvents"
+    ],
+    "NonLocalLib.Application.P18SectionsEnergy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsBulk",
+      "NonLocalLib.Application.P18SectionsCrack",
+      "NonLocalLib.Application.P18SectionsMoment"
+    ],
+    "NonLocalLib.Application.P18SectionsEvents": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsFibers",
+      "NonLocalLib.Application.P18SectionsProfiles"
+    ],
+    "NonLocalLib.Application.P18SectionsFibers": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsContent"
+    ],
+    "NonLocalLib.Application.P18SectionsMoment": [
+      "Mathlib.Analysis.Convex.Function",
+      "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsArea"
+    ],
+    "NonLocalLib.Application.P18SectionsProfiles": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsContact"
+    ],
+    "NonLocalLib.Application.P18SectionsResults": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsEnergy"
+    ],
+    "NonLocalLib.Application.P18SectionsSlope": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18SectionsEvents"
     ],
     "NonLocalLib.Application.P18Unique": [
       "NonLocalLib.Application.P18",
@@ -367621,6 +367740,1578 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.P18.Sections.Crack",
+      "module": "NonLocalLib.Application.P18SectionsCrack",
+      "kind": "definition",
+      "start": 25,
+      "end": 29,
+      "signature": "Set NonLocalLib.Application.P18.Plane →\n  ↥NonLocalLib.Application.P18.Sections.State →\n    Set NonLocalLib.Application.P18.Plane → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.jump",
+        "NonLocalLib.Application.P18.Sections.regular"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.Crack.length",
+      "module": "NonLocalLib.Application.P18SectionsCrack",
+      "kind": "theorem",
+      "start": 46,
+      "end": 55,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {t : ℝ}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State}\n  {S : Set NonLocalLib.Application.P18.Plane},\n  NonLocalLib.Application.P18.Sections.Crack D (u t) S →\n    (MeasureTheory.Measure.hausdorffMeasure 1) S =\n      (MeasureTheory.Measure.hausdorffMeasure 1)\n        (NonLocalLib.Application.P18.Sections.fiber\n          (NonLocalLib.Application.P18.Sections.detects u D) t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Crack",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.detected_iff",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.detects_jump",
+        "NonLocalLib.Application.P18.Sections.excludes_regular",
+        "NonLocalLib.Application.P18.Sections.fiber",
+        "NonLocalLib.Application.P18.Sections.jump",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.regular"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.LimitMotion",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "inductive",
+      "start": 59,
+      "end": 67,
+      "signature": "NonLocalLib.Application.P18.Sections.Material →\n  Set NonLocalLib.Application.P18.Plane →\n    ℝ →\n      ℝ →\n        (ℝ → ↥NonLocalLib.Application.P18.Sections.State) →\n          (ℝ → NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane) →\n            (ℝ → Set NonLocalLib.Application.P18.Plane) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Crack",
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.griffith"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.Material",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "inductive",
+      "start": 29,
+      "end": 42,
+      "signature": "Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.fraction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.State",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "AddSubgroup (NonLocalLib.Application.P18.Plane →ₘ[MeasureTheory.volume] ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.affine",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "definition",
+      "start": 59,
+      "end": 59,
+      "signature": "ℝ →\n  NonLocalLib.Application.P18.Plane →\n    NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.affine_continuous",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "theorem",
+      "start": 61,
+      "end": 62,
+      "signature": "∀ (a : ℝ) (x v : NonLocalLib.Application.P18.Plane),\n  Continuous (NonLocalLib.Application.P18.Sections.affine a x v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.affine"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.approaching",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 25,
+      "end": 36,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {d : NonLocalLib.Application.P18.Plane} {a : ℝ}\n  {A : ℝ → Set NonLocalLib.Application.P18.Plane},\n  Filter.Tendsto\n      (fun r => NonLocalLib.Application.P18.Sections.residual f (fun x => a) (A r) r)\n      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) →\n    (∀ r > 0,\n        Metric.ball (NonLocalLib.Application.P18.Sections.offset x d r) r ⊆ A (3 * r)) →\n      (∀ r > 0, A (3 * r) ⊆ Metric.ball x (3 * r)) →\n        Filter.Tendsto\n          (fun r =>\n            NonLocalLib.Application.P18.Sections.sample f\n              (NonLocalLib.Application.P18.Sections.offset x d r) r)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.deviation",
+        "NonLocalLib.Application.P18.Sections.mean",
+        "NonLocalLib.Application.P18.Sections.mean_const",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.residual",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.triple"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.area",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "theorem",
+      "start": 26,
+      "end": 29,
+      "signature": "∀ {r : ℝ} (z : NonLocalLib.Application.P18.Plane),\n  0 < r → MeasureTheory.volume.real (Metric.ball z r) = Real.pi * r ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.axes",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "definition",
+      "start": 64,
+      "end": 64,
+      "signature": "OrthonormalBasis (Fin 2) ℝ NonLocalLib.Application.P18.Plane",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.compact_cost",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "theorem",
+      "start": 36,
+      "end": 47,
+      "signature": "∀ {S : Set (ℝ × NonLocalLib.Application.P18.Plane)},\n  IsCompact S →\n    ∀ (r : ENNReal),\n      UpperSemicontinuous fun t =>\n        NonLocalLib.Application.P18.Sections.cost r\n          (NonLocalLib.Application.P18.Sections.fiber S t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.cost",
+        "NonLocalLib.Application.P18.Sections.covered",
+        "NonLocalLib.Application.P18.Sections.fiber"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.compact_length",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "theorem",
+      "start": 49,
+      "end": 52,
+      "signature": "∀ {S : Set (ℝ × NonLocalLib.Application.P18.Plane)},\n  IsCompact S →\n    Measurable fun t =>\n      (MeasureTheory.Measure.hausdorffMeasure 1)\n        (NonLocalLib.Application.P18.Sections.fiber S t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.compact_cost",
+        "NonLocalLib.Application.P18.Sections.cost",
+        "NonLocalLib.Application.P18.Sections.covers",
+        "NonLocalLib.Application.P18.Sections.fiber"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.components",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 66,
+      "end": 71,
+      "signature": "∀ (v : NonLocalLib.Application.P18.Plane),\n  inner ℝ (NonLocalLib.Application.P18.Sections.axes 0) v ^ 2 +\n      inner ℝ (NonLocalLib.Application.P18.Sections.axes 1) v ^ 2 =\n    ‖v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.axes"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.cost",
+      "module": "NonLocalLib.Application.P18SectionsContent",
+      "kind": "definition",
+      "start": 25,
+      "end": 28,
+      "signature": "ENNReal → Set NonLocalLib.Application.P18.Plane → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.cost_le",
+      "module": "NonLocalLib.Application.P18SectionsContent",
+      "kind": "theorem",
+      "start": 30,
+      "end": 53,
+      "signature": "∀ {r : ENNReal} {A : Set NonLocalLib.Application.P18.Plane},\n  0 < r →\n    ∀ (U : ℕ → Set NonLocalLib.Application.P18.Plane),\n      A ⊆ ⋃ n, U n →\n        (∀ (n : ℕ), Metric.ediam (U n) ≤ r / 2) →\n          NonLocalLib.Application.P18.Sections.cost r A ≤ ∑' (n : ℕ), Metric.ediam (U n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.covered",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "theorem",
+      "start": 22,
+      "end": 34,
+      "signature": "∀ {S : Set (ℝ × NonLocalLib.Application.P18.Plane)},\n  IsCompact S →\n    ∀ {U : Set NonLocalLib.Application.P18.Plane},\n      IsOpen U → IsOpen {t | NonLocalLib.Application.P18.Sections.fiber S t ⊆ U}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.fiber"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.covers",
+      "module": "NonLocalLib.Application.P18SectionsContent",
+      "kind": "theorem",
+      "start": 55,
+      "end": 72,
+      "signature": "∀ (A : Set NonLocalLib.Application.P18.Plane),\n  (MeasureTheory.Measure.hausdorffMeasure 1) A =\n    ⨆ n, NonLocalLib.Application.P18.Sections.cost (↑n)⁻¹ A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.cost",
+        "NonLocalLib.Application.P18.Sections.cost_le"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.delta",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "definition",
+      "start": 45,
+      "end": 46,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State →\n  NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.delta_cont",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 41,
+      "end": 43,
+      "signature": "∀ {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  Continuous u →\n    ∀ (d : NonLocalLib.Application.P18.Plane) (r : ℝ),\n      Continuous fun z => NonLocalLib.Application.P18.Sections.delta (u z.1) z.2 d r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.samples"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.detected_iff",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 73,
+      "end": 81,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {t : ℝ}\n  {x : NonLocalLib.Application.P18.Plane}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  (t, x) ∈ NonLocalLib.Application.P18.Sections.detects u D ↔\n    x ∈ D ∧\n      ∃ i k,\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          NonLocalLib.Application.P18.Sections.radius k ≤\n            |NonLocalLib.Application.P18.Sections.delta (u t) x\n                (NonLocalLib.Application.P18.Sections.axes i)\n                (NonLocalLib.Application.P18.Sections.radius n)|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.detected_sigma",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 57,
+      "end": 71,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  Continuous u →\n    IsOpen D → IsSigmaCompact (NonLocalLib.Application.P18.Sections.detects u D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.delta_cont",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.sigma_open"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.detects",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "definition",
+      "start": 53,
+      "end": 55,
+      "signature": "(ℝ → ↥NonLocalLib.Application.P18.Sections.State) →\n  Set NonLocalLib.Application.P18.Plane → Set (ℝ × NonLocalLib.Application.P18.Plane)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.detects_jump",
+      "module": "NonLocalLib.Application.P18SectionsCrack",
+      "kind": "theorem",
+      "start": 31,
+      "end": 36,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {t : ℝ}\n  {x : NonLocalLib.Application.P18.Plane}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  x ∈ D →\n    NonLocalLib.Application.P18.Sections.jump (u t) x →\n      (t, x) ∈ NonLocalLib.Application.P18.Sections.detects u D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.detected_iff",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.jump",
+        "NonLocalLib.Application.P18.Sections.jump.visible",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.shrinking"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.deviation",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "theorem",
+      "start": 42,
+      "end": 57,
+      "signature": "∀ {r : ℝ} {x z : NonLocalLib.Application.P18.Plane}\n  {A : Set NonLocalLib.Application.P18.Plane}\n  (f : ↥NonLocalLib.Application.P18.Sections.State)\n  {l : NonLocalLib.Application.P18.Plane → ℝ},\n  Continuous l →\n    0 < r →\n      Metric.ball z r ⊆ A →\n        A ⊆ Metric.ball x (3 * r) →\n          |NonLocalLib.Application.P18.Sections.sample f z r -\n                NonLocalLib.Application.P18.Sections.mean l z r| ≤\n            9 * NonLocalLib.Application.P18.Sections.residual f l A (3 * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.area",
+        "NonLocalLib.Application.P18.Sections.mean",
+        "NonLocalLib.Application.P18.Sections.on_disk",
+        "NonLocalLib.Application.P18.Sections.residual",
+        "NonLocalLib.Application.P18.Sections.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.disk",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "NonLocalLib.Application.P18.Plane → ℝ → ↥NonLocalLib.Application.P18.Sections.State",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.disk_continuous",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "theorem",
+      "start": 34,
+      "end": 51,
+      "signature": "∀ (r : ℝ), Continuous fun x => NonLocalLib.Application.P18.Sections.disk x r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.disk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.excludes_regular",
+      "module": "NonLocalLib.Application.P18SectionsCrack",
+      "kind": "theorem",
+      "start": 38,
+      "end": 44,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {t : ℝ}\n  {x : NonLocalLib.Application.P18.Plane}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  NonLocalLib.Application.P18.Sections.regular (u t) x →\n    (t, x) ∉ NonLocalLib.Application.P18.Sections.detects u D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.detected_iff",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.radius_pos",
+        "NonLocalLib.Application.P18.Sections.regular",
+        "NonLocalLib.Application.P18.Sections.regular.delta_zero",
+        "NonLocalLib.Application.P18.Sections.shrinking"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.fiber",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "definition",
+      "start": 20,
+      "end": 20,
+      "signature": "Set (ℝ × NonLocalLib.Application.P18.Plane) → ℝ → Set NonLocalLib.Application.P18.Plane",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.finite_time",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "theorem",
+      "start": 75,
+      "end": 84,
+      "signature": "∀ {t : ℝ} {F : ℝ → ENNReal} {C : ENNReal},\n  C < ⊤ →\n    AEMeasurable F (MeasureTheory.volume.restrict (Set.Icc 0 t)) →\n      (∀ s ∈ Set.Icc 0 t, F s ≤ C) →\n        ∫⁻ (s : ℝ) in Set.Icc 0 t, F s ≤ C * ENNReal.ofReal t ∧\n          ∫⁻ (s : ℝ) in Set.Icc 0 t, F s < ⊤ ∧\n            MeasureTheory.IntegrableOn (fun s => (F s).toReal) (Set.Icc 0 t)\n              MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.firstOrder",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 38,
+      "end": 40,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State →\n  NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.affine",
+        "NonLocalLib.Application.P18.Sections.residual"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.firstOrder.direction",
+      "module": "NonLocalLib.Application.P18SectionsSlope",
+      "kind": "theorem",
+      "start": 43,
+      "end": 54,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {d v : NonLocalLib.Application.P18.Plane},\n  NonLocalLib.Application.P18.Sections.firstOrder f x v →\n    ‖d‖ = 1 →\n      Filter.Tendsto\n        (fun r => NonLocalLib.Application.P18.Sections.delta f x d r / (4 * r))\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds (inner ℝ d v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.affine",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.residual",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.scaled_error"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.firstOrder.energy",
+      "module": "NonLocalLib.Application.P18SectionsSlope",
+      "kind": "theorem",
+      "start": 56,
+      "end": 61,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {v : NonLocalLib.Application.P18.Plane},\n  NonLocalLib.Application.P18.Sections.firstOrder f x v →\n    Filter.Tendsto\n      (fun n =>\n        (NonLocalLib.Application.P18.Sections.delta f x\n                (NonLocalLib.Application.P18.Sections.axes 0)\n                (NonLocalLib.Application.P18.Sections.radius n) /\n              (4 * NonLocalLib.Application.P18.Sections.radius n)) ^\n            2 +\n          (NonLocalLib.Application.P18.Sections.delta f x\n                (NonLocalLib.Application.P18.Sections.axes 1)\n                (NonLocalLib.Application.P18.Sections.radius n) /\n              (4 * NonLocalLib.Application.P18.Sections.radius n)) ^\n            2)\n      Filter.atTop (nhds (‖v‖ ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.components",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.firstOrder.direction",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.shrinking"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.fraction",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "definition",
+      "start": 36,
+      "end": 38,
+      "signature": "(ℝ → ℝ) → Set NonLocalLib.Application.P18.Plane → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.fracture_integrals",
+      "module": "NonLocalLib.Application.P18SectionsResults",
+      "kind": "theorem",
+      "start": 40,
+      "end": 64,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {T : ℝ}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State}\n  {V : ℝ → NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane}\n  {S : ℝ → Set NonLocalLib.Application.P18.Plane} {M : ℝ}\n  (P : NonLocalLib.Application.P18.Sections.Material),\n  IsOpen D →\n    NonLocalLib.Application.P18.Sections.LimitMotion P D T M u V S →\n      ∀ t ∈ Set.Icc 0 T,\n        ∫⁻ (s : ℝ) in Set.Icc 0 t,\n              NonLocalLib.Application.P18.Sections.griffith P D (V s) (S s) ≤\n            ENNReal.ofReal M * ENNReal.ofReal t ∧\n          ∫⁻ (s : ℝ) in Set.Icc 0 t,\n                NonLocalLib.Application.P18.Sections.griffith P D (V s) (S s) <\n              ⊤ ∧\n            MeasureTheory.IntegrableOn\n                (fun s =>\n                  (NonLocalLib.Application.P18.Sections.griffith P D (V s) (S s)).toReal)\n                (Set.Icc 0 t) MeasureTheory.volume ∧\n              ∫⁻ (s : ℝ) in Set.Icc 0 t,\n                    (MeasureTheory.Measure.hausdorffMeasure 1) (S s) ≤\n                  ENNReal.ofReal M /\n                      ENNReal.ofReal (NonLocalLib.Application.P18.Sections.release P) *\n                    ENNReal.ofReal t ∧\n                ∫⁻ (s : ℝ) in Set.Icc 0 t,\n                      (MeasureTheory.Measure.hausdorffMeasure 1) (S s) <\n                    ⊤ ∧\n                  MeasureTheory.IntegrableOn\n                    (fun s => ((MeasureTheory.Measure.hausdorffMeasure 1) (S s)).toReal)\n                    (Set.Icc 0 t) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Crack",
+        "NonLocalLib.Application.P18.Sections.LimitMotion",
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.finite_time",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.gradientEnergy",
+        "NonLocalLib.Application.P18.Sections.griffith",
+        "NonLocalLib.Application.P18.Sections.meas_on",
+        "NonLocalLib.Application.P18.Sections.measurable_bulk",
+        "NonLocalLib.Application.P18.Sections.measurable_length",
+        "NonLocalLib.Application.P18.Sections.release",
+        "NonLocalLib.Application.P18.Sections.release_pos",
+        "NonLocalLib.Application.P18.Sections.shear"
+      ],
+      "claim": "P18-t3-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.freeze",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "(ℝ → ↥NonLocalLib.Application.P18.Sections.State) →\n  ℝ → ℝ → ↥NonLocalLib.Application.P18.Sections.State",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.freeze_eq",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {T t : ℝ} (u : ℝ → ↥NonLocalLib.Application.P18.Sections.State),\n  t ∈ Set.Icc 0 T → NonLocalLib.Application.P18.Sections.freeze u T t = u t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.freeze"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.frozen",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 28,
+      "end": 30,
+      "signature": "∀ {T : ℝ} {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  ContinuousOn u (Set.Icc 0 T) →\n    0 ≤ T → Continuous (NonLocalLib.Application.P18.Sections.freeze u T)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.freeze"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.gradientEnergy",
+      "module": "NonLocalLib.Application.P18SectionsBulk",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "Set NonLocalLib.Application.P18.Plane →\n  (NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.griffith",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "definition",
+      "start": 55,
+      "end": 57,
+      "signature": "NonLocalLib.Application.P18.Sections.Material →\n  Set NonLocalLib.Application.P18.Plane →\n    (NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane) →\n      Set NonLocalLib.Application.P18.Plane → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.gradientEnergy",
+        "NonLocalLib.Application.P18.Sections.release",
+        "NonLocalLib.Application.P18.Sections.shear"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.half",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "NonLocalLib.Application.P18.Plane →\n  NonLocalLib.Application.P18.Plane → ℝ → Set NonLocalLib.Application.P18.Plane",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.inside",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "theorem",
+      "start": 51,
+      "end": 60,
+      "signature": "∀ {r : ℝ} {d v : NonLocalLib.Application.P18.Plane},\n  ‖d‖ = 1 →\n    ‖v‖ = 1 →\n      1 / 2 ≤ inner ℝ d v →\n        ∀ (x : NonLocalLib.Application.P18.Plane),\n          0 < r →\n            Metric.ball (NonLocalLib.Application.P18.Sections.offset x d r) r ⊆\n              NonLocalLib.Application.P18.Sections.half x v (3 * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.half",
+        "NonLocalLib.Application.P18.Sections.near",
+        "NonLocalLib.Application.P18.Sections.offset"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.jump",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 35,
+      "end": 36,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State → NonLocalLib.Application.P18.Plane → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.side"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.jump.visible",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 82,
+      "end": 91,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State},\n  NonLocalLib.Application.P18.Sections.jump f x →\n    ∃ i a,\n      a ≠ 0 ∧\n        Filter.Tendsto\n          (NonLocalLib.Application.P18.Sections.delta f x\n            (NonLocalLib.Application.P18.Sections.axes i))\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.jump",
+        "NonLocalLib.Application.P18.Sections.oblique",
+        "NonLocalLib.Application.P18.Sections.side",
+        "NonLocalLib.Application.P18.Sections.side.profile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.mass",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "(ℝ → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.mean",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "(NonLocalLib.Application.P18.Plane → ℝ) → NonLocalLib.Application.P18.Plane → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.mean_affine",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "theorem",
+      "start": 64,
+      "end": 93,
+      "signature": "∀ {r : ℝ} (a : ℝ) (x v z : NonLocalLib.Application.P18.Plane),\n  0 < r →\n    NonLocalLib.Application.P18.Sections.mean\n        (NonLocalLib.Application.P18.Sections.affine a x v) z r =\n      NonLocalLib.Application.P18.Sections.affine a x v z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.affine",
+        "NonLocalLib.Application.P18.Sections.affine_continuous",
+        "NonLocalLib.Application.P18.Sections.area",
+        "NonLocalLib.Application.P18.Sections.mean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.mean_const",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ {r : ℝ} (a : ℝ) (z : NonLocalLib.Application.P18.Plane),\n  0 < r → NonLocalLib.Application.P18.Sections.mean (fun x => a) z r = a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.area",
+        "NonLocalLib.Application.P18.Sections.mean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.meas_on",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "theorem",
+      "start": 69,
+      "end": 73,
+      "signature": "∀ {T t : ℝ} {F : ℝ → ENNReal},\n  Measurable ((Set.Icc 0 T).indicator F) →\n    t ≤ T → AEMeasurable F (MeasureTheory.volume.restrict (Set.Icc 0 t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.measurable_bulk",
+      "module": "NonLocalLib.Application.P18SectionsBulk",
+      "kind": "theorem",
+      "start": 43,
+      "end": 60,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {T : ℝ}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  ContinuousOn u (Set.Icc 0 T) →\n    0 ≤ T →\n      ∀ {V : ℝ → NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane},\n        (∀ t ∈ Set.Icc 0 T,\n            ∀ᵐ (x : NonLocalLib.Application.P18.Plane) ∂MeasureTheory.volume.restrict D,\n              NonLocalLib.Application.P18.Sections.firstOrder (u t) x (V t x)) →\n          Measurable\n            ((Set.Icc 0 T).indicator fun t =>\n              NonLocalLib.Application.P18.Sections.gradientEnergy D (V t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.freeze",
+        "NonLocalLib.Application.P18.Sections.freeze_eq",
+        "NonLocalLib.Application.P18.Sections.frozen",
+        "NonLocalLib.Application.P18.Sections.gradientEnergy",
+        "NonLocalLib.Application.P18.Sections.readings",
+        "NonLocalLib.Application.P18.Sections.recovered",
+        "NonLocalLib.Application.P18.Sections.tested"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.measurable_length",
+      "module": "NonLocalLib.Application.P18SectionsCrack",
+      "kind": "theorem",
+      "start": 57,
+      "end": 66,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {T : ℝ}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  ContinuousOn u (Set.Icc 0 T) →\n    0 ≤ T →\n      IsOpen D →\n        ∀ {S : ℝ → Set NonLocalLib.Application.P18.Plane},\n          (∀ t ∈ Set.Icc 0 T, NonLocalLib.Application.P18.Sections.Crack D (u t) (S t)) →\n            Measurable\n              ((Set.Icc 0 T).indicator fun t =>\n                (MeasureTheory.Measure.hausdorffMeasure 1) (S t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Crack",
+        "NonLocalLib.Application.P18.Sections.Crack.length",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.detected_sigma",
+        "NonLocalLib.Application.P18.Sections.detects",
+        "NonLocalLib.Application.P18.Sections.fiber",
+        "NonLocalLib.Application.P18.Sections.freeze",
+        "NonLocalLib.Application.P18.Sections.freeze_eq",
+        "NonLocalLib.Application.P18.Sections.frozen",
+        "NonLocalLib.Application.P18.Sections.sigma_length"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.near",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "theorem",
+      "start": 42,
+      "end": 49,
+      "signature": "∀ {r : ℝ} {d : NonLocalLib.Application.P18.Plane},\n  ‖d‖ = 1 →\n    ∀ (x : NonLocalLib.Application.P18.Plane),\n      0 < r →\n        Metric.ball (NonLocalLib.Application.P18.Sections.offset x d r) r ⊆\n          Metric.ball x (3 * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.offset"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.oblique",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 73,
+      "end": 80,
+      "signature": "∀ {v : NonLocalLib.Application.P18.Plane},\n  ‖v‖ = 1 → ∃ i, 1 / 2 ≤ |inner ℝ (NonLocalLib.Application.P18.Sections.axes i) v|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.components"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.offset",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "NonLocalLib.Application.P18.Plane →\n  NonLocalLib.Application.P18.Plane → ℝ → NonLocalLib.Application.P18.Plane",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.on_disk",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "theorem",
+      "start": 70,
+      "end": 73,
+      "signature": "∀ (f : ↥NonLocalLib.Application.P18.Sections.State)\n  (x : NonLocalLib.Application.P18.Plane) (r : ℝ),\n  MeasureTheory.IntegrableOn (↑↑f) (Metric.ball x r) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.radial",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "theorem",
+      "start": 40,
+      "end": 62,
+      "signature": "∀ (J : ℝ → ℝ),\n  NonLocalLib.Application.P18.Sections.mass J =\n    2 * Real.pi * NonLocalLib.Application.P18.Sections.weight J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.area",
+        "NonLocalLib.Application.P18.Sections.mass",
+        "NonLocalLib.Application.P18.Sections.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.radius",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "definition",
+      "start": 45,
+      "end": 45,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.radius_pos",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 47,
+      "end": 47,
+      "signature": "∀ (n : ℕ), 0 < NonLocalLib.Application.P18.Sections.radius n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Sections.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.readings",
+      "module": "NonLocalLib.Application.P18SectionsBulk",
+      "kind": "theorem",
+      "start": 32,
+      "end": 34,
+      "signature": "∀ {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  Continuous u → ∀ (n : ℕ), Measurable (NonLocalLib.Application.P18.Sections.tested u n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.delta_cont",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.tested"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.recovered",
+      "module": "NonLocalLib.Application.P18SectionsBulk",
+      "kind": "theorem",
+      "start": 36,
+      "end": 41,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {t : ℝ}\n  {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State}\n  {V : NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane},\n  (∀ᵐ (x : NonLocalLib.Application.P18.Plane) ∂MeasureTheory.volume.restrict D,\n      NonLocalLib.Application.P18.Sections.firstOrder (u t) x (V x)) →\n    NonLocalLib.Application.P18.Sections.gradientEnergy D V =\n      ∫⁻ (x : NonLocalLib.Application.P18.Plane) in D,\n        Filter.liminf (fun n => NonLocalLib.Application.P18.Sections.tested u n (t, x))\n          Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.firstOrder",
+        "NonLocalLib.Application.P18.Sections.firstOrder.energy",
+        "NonLocalLib.Application.P18.Sections.gradientEnergy",
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.tested"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.regular",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State → NonLocalLib.Application.P18.Plane → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.residual"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.regular.delta_zero",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 48,
+      "end": 53,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {d : NonLocalLib.Application.P18.Plane},\n  NonLocalLib.Application.P18.Sections.regular f x →\n    ‖d‖ = 1 →\n      Filter.Tendsto (NonLocalLib.Application.P18.Sections.delta f x d)\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.regular",
+        "NonLocalLib.Application.P18.Sections.regular.sample_limit",
+        "NonLocalLib.Application.P18.Sections.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.regular.sample_limit",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 38,
+      "end": 43,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State},\n  NonLocalLib.Application.P18.Sections.regular f x →\n    ∃ a,\n      ∀ (d : NonLocalLib.Application.P18.Plane),\n        ‖d‖ = 1 →\n          Filter.Tendsto\n            (fun r =>\n              NonLocalLib.Application.P18.Sections.sample f\n                (NonLocalLib.Application.P18.Sections.offset x d r) r)\n            (nhdsWithin 0 (Set.Ioi 0)) (nhds a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.approaching",
+        "NonLocalLib.Application.P18.Sections.near",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.regular",
+        "NonLocalLib.Application.P18.Sections.residual",
+        "NonLocalLib.Application.P18.Sections.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.release",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "definition",
+      "start": 46,
+      "end": 46,
+      "signature": "NonLocalLib.Application.P18.Sections.Material → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.release_pos",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "theorem",
+      "start": 48,
+      "end": 50,
+      "signature": "∀ (P : NonLocalLib.Application.P18.Sections.Material),\n  0 < NonLocalLib.Application.P18.Sections.release P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.fraction",
+        "NonLocalLib.Application.P18.Sections.release",
+        "NonLocalLib.Application.P18.Sections.saturation_pos",
+        "NonLocalLib.Application.P18.Sections.weight",
+        "NonLocalLib.Application.P18.Sections.weight_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.residual",
+      "module": "NonLocalLib.Application.P18SectionsArea",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State →\n  (NonLocalLib.Application.P18.Plane → ℝ) → Set NonLocalLib.Application.P18.Plane → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.sample",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "definition",
+      "start": 53,
+      "end": 54,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State → NonLocalLib.Application.P18.Plane → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.sample_continuous",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "theorem",
+      "start": 60,
+      "end": 68,
+      "signature": "∀ {T : ℝ} {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  ContinuousOn u (Set.Icc 0 T) →\n    ∀ (b : NonLocalLib.Application.P18.Plane) (r : ℝ),\n      ContinuousOn\n        (fun z => NonLocalLib.Application.P18.Sections.sample (u z.1) (z.2 + b) r)\n        (Set.Icc 0 T ×ˢ Set.univ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.disk",
+        "NonLocalLib.Application.P18.Sections.disk_continuous",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.sample_eq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.sample_eq",
+      "module": "NonLocalLib.Application.P18SectionsAverage",
+      "kind": "theorem",
+      "start": 56,
+      "end": 58,
+      "signature": "∀ (f : ↥NonLocalLib.Application.P18.Sections.State)\n  (x : NonLocalLib.Application.P18.Plane) (r : ℝ),\n  NonLocalLib.Application.P18.Sections.sample f x r =\n    inner ℝ (NonLocalLib.Application.P18.Sections.disk x r) f /\n      MeasureTheory.volume.real (Metric.ball 0 r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.disk",
+        "NonLocalLib.Application.P18.Sections.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.samples",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 35,
+      "end": 39,
+      "signature": "∀ {u : ℝ → ↥NonLocalLib.Application.P18.Sections.State},\n  Continuous u →\n    ∀ (b : NonLocalLib.Application.P18.Plane) (r : ℝ),\n      Continuous fun z => NonLocalLib.Application.P18.Sections.sample (u z.1) (z.2 + b) r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.disk",
+        "NonLocalLib.Application.P18.Sections.disk_continuous",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.sample_eq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.saturation_pos",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "theorem",
+      "start": 75,
+      "end": 85,
+      "signature": "∀ {F : ℝ → ℝ} {L : ℝ},\n  (∀ r > 0, 0 < F r) →\n    ConcaveOn ℝ (Set.Ici 0) F → Filter.Tendsto F Filter.atTop (nhds L) → 0 < L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.scaled_error",
+      "module": "NonLocalLib.Application.P18SectionsSlope",
+      "kind": "theorem",
+      "start": 25,
+      "end": 41,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {d v : NonLocalLib.Application.P18.Plane} {a : ℝ},\n  Filter.Tendsto\n      (fun r =>\n        NonLocalLib.Application.P18.Sections.residual f\n            (NonLocalLib.Application.P18.Sections.affine a x v) (Metric.ball x r) r /\n          r)\n      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) →\n    ‖d‖ = 1 →\n      Filter.Tendsto\n        (fun r =>\n          (NonLocalLib.Application.P18.Sections.sample f\n                (NonLocalLib.Application.P18.Sections.offset x d r) r -\n              NonLocalLib.Application.P18.Sections.affine a x v\n                (NonLocalLib.Application.P18.Sections.offset x d r)) /\n            r)\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.affine",
+        "NonLocalLib.Application.P18.Sections.affine_continuous",
+        "NonLocalLib.Application.P18.Sections.deviation",
+        "NonLocalLib.Application.P18.Sections.mean",
+        "NonLocalLib.Application.P18.Sections.mean_affine",
+        "NonLocalLib.Application.P18.Sections.near",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.residual",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.triple"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.shear",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "definition",
+      "start": 44,
+      "end": 44,
+      "signature": "NonLocalLib.Application.P18.Sections.Material → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.shear_pos",
+      "module": "NonLocalLib.Application.P18SectionsEnergy",
+      "kind": "theorem",
+      "start": 52,
+      "end": 53,
+      "signature": "∀ (P : NonLocalLib.Application.P18.Sections.Material),\n  0 < NonLocalLib.Application.P18.Sections.shear P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.Material",
+        "NonLocalLib.Application.P18.Sections.fraction",
+        "NonLocalLib.Application.P18.Sections.shear",
+        "NonLocalLib.Application.P18.Sections.weight",
+        "NonLocalLib.Application.P18.Sections.weight_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.shrinking",
+      "module": "NonLocalLib.Application.P18SectionsEvents",
+      "kind": "theorem",
+      "start": 49,
+      "end": 51,
+      "signature": "Filter.Tendsto NonLocalLib.Application.P18.Sections.radius Filter.atTop\n  (nhdsWithin 0 (Set.Ioi 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Sections.radius",
+        "NonLocalLib.Application.P18.Sections.radius_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.side",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "↥NonLocalLib.Application.P18.Sections.State →\n  NonLocalLib.Application.P18.Plane → NonLocalLib.Application.P18.Plane → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.half",
+        "NonLocalLib.Application.P18.Sections.residual"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.side.profile",
+      "module": "NonLocalLib.Application.P18SectionsProfiles",
+      "kind": "theorem",
+      "start": 55,
+      "end": 62,
+      "signature": "∀ {x : NonLocalLib.Application.P18.Plane}\n  {f : ↥NonLocalLib.Application.P18.Sections.State}\n  {d v : NonLocalLib.Application.P18.Plane} {a b : ℝ},\n  NonLocalLib.Application.P18.Sections.side f x v a →\n    NonLocalLib.Application.P18.Sections.side f x (-v) b →\n      ‖v‖ = 1 →\n        ‖d‖ = 1 →\n          1 / 2 ≤ inner ℝ d v →\n            Filter.Tendsto (NonLocalLib.Application.P18.Sections.delta f x d)\n              (nhdsWithin 0 (Set.Ioi 0)) (nhds (a - b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.approaching",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.half",
+        "NonLocalLib.Application.P18.Sections.inside",
+        "NonLocalLib.Application.P18.Sections.offset",
+        "NonLocalLib.Application.P18.Sections.sample",
+        "NonLocalLib.Application.P18.Sections.side"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.sigma_length",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "theorem",
+      "start": 54,
+      "end": 66,
+      "signature": "∀ {S : Set (ℝ × NonLocalLib.Application.P18.Plane)},\n  IsSigmaCompact S →\n    Measurable fun t =>\n      (MeasureTheory.Measure.hausdorffMeasure 1)\n        (NonLocalLib.Application.P18.Sections.fiber S t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.compact_length",
+        "NonLocalLib.Application.P18.Sections.fiber"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.sigma_open",
+      "module": "NonLocalLib.Application.P18SectionsFibers",
+      "kind": "theorem",
+      "start": 68,
+      "end": 70,
+      "signature": "∀ {O : Set (ℝ × NonLocalLib.Application.P18.Plane)}, IsOpen O → IsSigmaCompact O",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.tested",
+      "module": "NonLocalLib.Application.P18SectionsBulk",
+      "kind": "definition",
+      "start": 28,
+      "end": 30,
+      "signature": "(ℝ → ↥NonLocalLib.Application.P18.Sections.State) →\n  ℕ → ℝ × NonLocalLib.Application.P18.Plane → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.State",
+        "NonLocalLib.Application.P18.Sections.axes",
+        "NonLocalLib.Application.P18.Sections.delta",
+        "NonLocalLib.Application.P18.Sections.radius"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.triple",
+      "module": "NonLocalLib.Application.P18SectionsContact",
+      "kind": "theorem",
+      "start": 62,
+      "end": 68,
+      "signature": "Filter.Tendsto (fun r => 3 * r) (nhdsWithin 0 (Set.Ioi 0)) (nhdsWithin 0 (Set.Ioi 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.weight",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "(ℝ → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Sections.weight_pos",
+      "module": "NonLocalLib.Application.P18SectionsMoment",
+      "kind": "theorem",
+      "start": 64,
+      "end": 73,
+      "signature": "∀ {J : ℝ → ℝ},\n  (∀ r ∈ Set.Icc 0 1, 0 ≤ J r) →\n    NonLocalLib.Application.P18.Sections.fraction J (Metric.ball 0 1) = 1 →\n      0 < NonLocalLib.Application.P18.Sections.weight J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18.Sections.fraction",
+        "NonLocalLib.Application.P18.Sections.mass",
+        "NonLocalLib.Application.P18.Sections.radial",
+        "NonLocalLib.Application.P18.Sections.weight"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P18.centroid_area",
       "module": "NonLocalLib.Application.P18Zone",
       "kind": "theorem",
@@ -468619,14 +470310,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 13885,
-    "mappedTheorems": 1172,
+    "applicationTheorems": 13937,
+    "mappedTheorems": 1173,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "a58983efa61e599ab9d20c1541a14dcb8468a6b3b6be4e8fe6f8493c901cac05",
+    "NonLocalLib/Application.lean": "07fd00f464d2129b5d1f4ebbbd6db33d84ef16f522a534f277ac2858af78df14",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -471536,6 +473227,19 @@
     "NonLocalLib/Application/P18P19Crack.lean": "ca395dea06df759178d4062f1e5a3e954baea0ccc1fbc343846d252616f96776",
     "NonLocalLib/Application/P18P19Damage.lean": "66d8d75eb62127b7042e09dc7e19c765fe51e6943cb90d13b29ad9e3c5ab9089",
     "NonLocalLib/Application/P18P19Radial.lean": "d331b04714e45e347672ddf9f022ab566ebf7963cb2892ff46aef82e904dc7e2",
+    "NonLocalLib/Application/P18SectionsArea.lean": "642db4006f520775da4659c7f19d56ff407370641ad6b1c03d710c855cc34dff",
+    "NonLocalLib/Application/P18SectionsAverage.lean": "2989f50b676afd8acb28dc99b8467e8dc83a88655b892cab1e9122606ff67505",
+    "NonLocalLib/Application/P18SectionsBulk.lean": "744f636f746b81a97e035b13d0288bc162e1fd08d88b375cecf840c27f5dc889",
+    "NonLocalLib/Application/P18SectionsContact.lean": "6613b8caa94754603b81c9f01093cd31710f48f495257c5bb5f80b5f2a676e2c",
+    "NonLocalLib/Application/P18SectionsContent.lean": "a4893c0f658077e461f5198807b78f60e8d48fd6e57ef3fb70b1be4ea83f75b3",
+    "NonLocalLib/Application/P18SectionsCrack.lean": "62ce0782924c4b4b564e7c31487079717d74977d810600b5daf576bb8bfd215b",
+    "NonLocalLib/Application/P18SectionsEnergy.lean": "e7ee59446b22bc59338e554c0dbf7c8aa05395db5d57c51ecf25064ebccf8aa8",
+    "NonLocalLib/Application/P18SectionsEvents.lean": "7a56f7188394aa2d52d0ed2b45ff670f8451615c4e2c82a6b6d761a3bbe11ee2",
+    "NonLocalLib/Application/P18SectionsFibers.lean": "0d7ffd4cbf321cf97d49f957d464226905894ebd18c895cf974288519aaf959b",
+    "NonLocalLib/Application/P18SectionsMoment.lean": "7854f637111a776c8c3917852d645c0e365c73850f9c8bbcf74bf757b6d4cb3e",
+    "NonLocalLib/Application/P18SectionsProfiles.lean": "fa287ed3708be0aca6f825f8918be6488893f5af91f5f690e747a996d18a5ebf",
+    "NonLocalLib/Application/P18SectionsResults.lean": "cec4739d76d17a9cdbde257ed73bebac17e1fd4fad1bf8ef195b63d5e7070a63",
+    "NonLocalLib/Application/P18SectionsSlope.lean": "1c879a92b0b0a9f75f1ad408ef20612e4d8d7f563b2757f2ac470bfc68358e6a",
     "NonLocalLib/Application/P18Unique.lean": "c43b51283af1aa35bcfb897485ba5a125d755aa605a6518bb05ae36f80c07622",
     "NonLocalLib/Application/P18Velocity.lean": "34a85caa243e795859980f4302081bbf8fab9a8ea3c761c49dd3c95b62a4ccf2",
     "NonLocalLib/Application/P18Wave.lean": "306e201910a58ce20486792c53df0cf3f1924aa7c5701438aadd63b87659a258",
@@ -472150,7 +473854,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "13b3b13619ab904acf3db6eca5a3a973de3f45d9574d100d36d950e50272ee3f",
+    "editions.json": "fb6be9aad79cd8475df29dee611afa82391af158bc066f0d9446447e88fab64c",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -472159,7 +473863,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "58b0beac6af7839e423f91126473cf86f009c6a3eb45a4adb20a6b1fe30e8de6"
+    "targets.json": "b901e1117508f6d670aa76572fa2c3a5de292fe01f5124d93060dd2e5579aab1"
   },
-  "digest": "2822a09cfd11ab98a5e839491c31ee44f2acd66dc52bf4dd1417a64568d050df"
+  "digest": "14bfa5ccd638be4a1baf1a98a18701956ede685036b535716ed0a539a77e0b25"
 }
