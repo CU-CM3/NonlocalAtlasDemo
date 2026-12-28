@@ -45,7 +45,12 @@ public import NonLocalLib.Kernel.Campanato
 public import NonLocalLib.Kernel.CaputoCell
 public import NonLocalLib.Kernel.CaputoInitial
 public import NonLocalLib.Kernel.CaputoInterpolation
+public import NonLocalLib.Kernel.CellAverage
 public import NonLocalLib.Kernel.CellBox
+public import NonLocalLib.Kernel.CellConvergence
+public import NonLocalLib.Kernel.CellDistance
+public import NonLocalLib.Kernel.CellRecovery
+public import NonLocalLib.Kernel.CellWeighted
 public import NonLocalLib.Kernel.CircleQuadrature
 public import NonLocalLib.Kernel.ClipEnergy
 public import NonLocalLib.Kernel.ClockCutoff
@@ -75,6 +80,12 @@ public import NonLocalLib.Kernel.CutoffDilation
 public import NonLocalLib.Kernel.DampedComparison
 public import NonLocalLib.Kernel.DampedEnvelope
 public import NonLocalLib.Kernel.DampedResponse
+public import NonLocalLib.Kernel.DegreeCompact
+public import NonLocalLib.Kernel.DegreeDensity
+public import NonLocalLib.Kernel.DegreeFloor
+public import NonLocalLib.Kernel.DegreeLimit
+public import NonLocalLib.Kernel.DegreeMultipliers
+public import NonLocalLib.Kernel.DegreeTransform
 public import NonLocalLib.Kernel.Delay
 public import NonLocalLib.Kernel.DelayedFlow
 public import NonLocalLib.Kernel.DenseEvolution
@@ -91,6 +102,7 @@ public import NonLocalLib.Kernel.DualProduct
 public import NonLocalLib.Kernel.EGHLevelIteration
 public import NonLocalLib.Kernel.EGHMomentGrowth
 public import NonLocalLib.Kernel.EffectiveWeight
+public import NonLocalLib.Kernel.EmpiricalEnergy
 public import NonLocalLib.Kernel.Energy
 public import NonLocalLib.Kernel.EnergyTrace
 public import NonLocalLib.Kernel.EventualSubspace
@@ -124,14 +136,19 @@ public import NonLocalLib.Kernel.Gamma
 public import NonLocalLib.Kernel.GaussianContrasts
 public import NonLocalLib.Kernel.Grading
 public import NonLocalLib.Kernel.GraphContinuity
+public import NonLocalLib.Kernel.GraphConvergence
+public import NonLocalLib.Kernel.GraphCoordinates
 public import NonLocalLib.Kernel.GraphDirichlet
 public import NonLocalLib.Kernel.GraphGame
 public import NonLocalLib.Kernel.GraphGradient
 public import NonLocalLib.Kernel.GraphJumps
 public import NonLocalLib.Kernel.GraphLaw
+public import NonLocalLib.Kernel.GraphLevels
 public import NonLocalLib.Kernel.GraphLine
 public import NonLocalLib.Kernel.GraphMatching
+public import NonLocalLib.Kernel.GraphPairing
 public import NonLocalLib.Kernel.GraphParam
+public import NonLocalLib.Kernel.GraphSpectrum
 public import NonLocalLib.Kernel.GraphStretch
 public import NonLocalLib.Kernel.GraphTraversal
 public import NonLocalLib.Kernel.GraphWeights
@@ -167,6 +184,7 @@ public import NonLocalLib.Kernel.L2Multiplier
 public import NonLocalLib.Kernel.L2Rows
 public import NonLocalLib.Kernel.LeastSquares
 public import NonLocalLib.Kernel.LevelDecay
+public import NonLocalLib.Kernel.LiftDistance
 public import NonLocalLib.Kernel.LiftEstimate
 public import NonLocalLib.Kernel.Lifting
 public import NonLocalLib.Kernel.LinearEvolution
@@ -179,9 +197,13 @@ public import NonLocalLib.Kernel.MildEvolution
 public import NonLocalLib.Kernel.MinimumNorm
 public import NonLocalLib.Kernel.MixtureOrbit
 public import NonLocalLib.Kernel.MixturePrimitive
+public import NonLocalLib.Kernel.ModeExtraction
+public import NonLocalLib.Kernel.ModeProjection
+public import NonLocalLib.Kernel.ModeVariation
 public import NonLocalLib.Kernel.ModifiedFrequency
 public import NonLocalLib.Kernel.Moments
 public import NonLocalLib.Kernel.MultiplierGraph
+public import NonLocalLib.Kernel.MultiplierLimit
 public import NonLocalLib.Kernel.NeumannForm
 public import NonLocalLib.Kernel.NeumannInverse
 public import NonLocalLib.Kernel.NeumannLimit
@@ -225,6 +247,7 @@ public import NonLocalLib.Kernel.Quadrature
 public import NonLocalLib.Kernel.RadialCoefficients
 public import NonLocalLib.Kernel.RadialCollar
 public import NonLocalLib.Kernel.RadialCommutation
+public import NonLocalLib.Kernel.RadialDegree
 public import NonLocalLib.Kernel.RadialDerivative
 public import NonLocalLib.Kernel.RadialEnergy
 public import NonLocalLib.Kernel.RadialExtension
@@ -234,9 +257,12 @@ public import NonLocalLib.Kernel.RadialMoment
 public import NonLocalLib.Kernel.RadialOrder
 public import NonLocalLib.Kernel.RadialOrderMap
 public import NonLocalLib.Kernel.RadialPairing
+public import NonLocalLib.Kernel.RadialPairs
 public import NonLocalLib.Kernel.RadialPotential
 public import NonLocalLib.Kernel.RadialPrincipalValue
+public import NonLocalLib.Kernel.RadialProfile
 public import NonLocalLib.Kernel.RadialRealization
+public import NonLocalLib.Kernel.RadialScales
 public import NonLocalLib.Kernel.RadialShift
 public import NonLocalLib.Kernel.RadialSobolev
 public import NonLocalLib.Kernel.RadialSystem
@@ -247,10 +273,14 @@ public import NonLocalLib.Kernel.RampEnergy
 public import NonLocalLib.Kernel.RampScales
 public import NonLocalLib.Kernel.RandomTime
 public import NonLocalLib.Kernel.RayleighFlow
+public import NonLocalLib.Kernel.RayleighLevel
 public import NonLocalLib.Kernel.ReflectedLoad
 public import NonLocalLib.Kernel.Regional
 public import NonLocalLib.Kernel.Resolvent
 public import NonLocalLib.Kernel.ResolventStability
+public import NonLocalLib.Kernel.SampleCompact
+public import NonLocalLib.Kernel.SampleLimit
+public import NonLocalLib.Kernel.SampleSpectrum
 public import NonLocalLib.Kernel.Schur
 public import NonLocalLib.Kernel.SecondOrder
 public import NonLocalLib.Kernel.SectorIntegral
@@ -289,6 +319,15 @@ public import NonLocalLib.Kernel.SourceLimit
 public import NonLocalLib.Kernel.SourceTest
 public import NonLocalLib.Kernel.SourceTrace
 public import NonLocalLib.Kernel.Spectral
+public import NonLocalLib.Kernel.SpectralCompact
+public import NonLocalLib.Kernel.SpectralCoordinates
+public import NonLocalLib.Kernel.SpectralEigen
+public import NonLocalLib.Kernel.SpectralFrame
+public import NonLocalLib.Kernel.SpectralMinMax
+public import NonLocalLib.Kernel.SpectralMode
+public import NonLocalLib.Kernel.SpectralOrdered
+public import NonLocalLib.Kernel.SpectralResidual
+public import NonLocalLib.Kernel.SpectralScale
 public import NonLocalLib.Kernel.SpectralSeries
 public import NonLocalLib.Kernel.SquareBarrier
 public import NonLocalLib.Kernel.SquareDamping
@@ -325,6 +364,7 @@ public import NonLocalLib.Kernel.Translation
 public import NonLocalLib.Kernel.Transport
 public import NonLocalLib.Kernel.Truncation
 public import NonLocalLib.Kernel.UniformExcess
+public import NonLocalLib.Kernel.UnitFactors
 public import NonLocalLib.Kernel.Variational
 public import NonLocalLib.Kernel.VariationalPath
 public import NonLocalLib.Kernel.VelocityContinuity
@@ -337,6 +377,7 @@ public import NonLocalLib.Kernel.WeakKinetic
 public import NonLocalLib.Kernel.WeakMinimum
 public import NonLocalLib.Kernel.WeakTimeOrder
 public import NonLocalLib.Kernel.WeightedCalculus
+public import NonLocalLib.Kernel.WeightedLaplacian
 public import NonLocalLib.Kernel.Wiener
 
 /-! Reusable nonlocal analysis. Import a single submodule for a smaller dependency closure. -/

@@ -1818,11 +1818,17 @@ public import NonLocalLib.Application.G2
 public import NonLocalLib.Application.G2Recovery
 public import NonLocalLib.Application.G5
 public import NonLocalLib.Application.G5Local
+public import NonLocalLib.Application.G5SamplingLimit
 public import NonLocalLib.Application.G6
 public import NonLocalLib.Application.G6Centers
 public import NonLocalLib.Application.G6Compact
 public import NonLocalLib.Application.G6Energies
+public import NonLocalLib.Application.G6NormalizedLimit
+public import NonLocalLib.Application.G6NormalizedOperator
+public import NonLocalLib.Application.G6Operator
 public import NonLocalLib.Application.G6Rows
+public import NonLocalLib.Application.G6SamplingLimit
+public import NonLocalLib.Application.G6SpectralLimit
 public import NonLocalLib.Application.G7
 public import NonLocalLib.Application.G7Angular
 public import NonLocalLib.Application.G7Barriers
