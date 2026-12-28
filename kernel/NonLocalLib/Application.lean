@@ -2037,11 +2037,13 @@ public import NonLocalLib.Application.H1Adjoint
 public import NonLocalLib.Application.H3
 public import NonLocalLib.Application.H3Attraction
 public import NonLocalLib.Application.H3BlocksRate
+public import NonLocalLib.Application.H3ClockEvents
 public import NonLocalLib.Application.H3ClockPaths
 public import NonLocalLib.Application.H3ClockPower
 public import NonLocalLib.Application.H3ClockTransform
 public import NonLocalLib.Application.H3ConvolutionPowers
 public import NonLocalLib.Application.H3CountAttraction
+public import NonLocalLib.Application.H3CountSchedule
 public import NonLocalLib.Application.H3FifthAbsorb
 public import NonLocalLib.Application.H3FifthAnnulus
 public import NonLocalLib.Application.H3FifthAtOrigin
@@ -2173,7 +2175,10 @@ public import NonLocalLib.Application.H3FifthWeakIntegrals
 public import NonLocalLib.Application.H3FifthWeight
 public import NonLocalLib.Application.H3FirstMoment
 public import NonLocalLib.Application.H3ForwardLaw
+public import NonLocalLib.Application.H3GraphLimit
 public import NonLocalLib.Application.H3InverseLaw
+public import NonLocalLib.Application.H3JointClock
+public import NonLocalLib.Application.H3JointFault
 public import NonLocalLib.Application.H3JumpBlock
 public import NonLocalLib.Application.H3JumpBudget
 public import NonLocalLib.Application.H3JumpControl
@@ -2191,6 +2196,8 @@ public import NonLocalLib.Application.H3OrbitDecay
 public import NonLocalLib.Application.H3PositiveClock
 public import NonLocalLib.Application.H3Projection
 public import NonLocalLib.Application.H3ProjectionStrict
+public import NonLocalLib.Application.H3RandomCells
+public import NonLocalLib.Application.H3RenewalPath
 public import NonLocalLib.Application.H3RenewalScaling
 public import NonLocalLib.Application.H3Scaling
 public import NonLocalLib.Application.H3Separated
