@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 56627,
+  "constants": 56656,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -3518,11 +3518,14 @@
       "NonLocalLib.Application.H5PathCoordinates",
       "NonLocalLib.Application.H5PathCrossing",
       "NonLocalLib.Application.H5PathCrossingLaw",
+      "NonLocalLib.Application.H5PathCrossingStrong",
       "NonLocalLib.Application.H5PathCylinderTests",
       "NonLocalLib.Application.H5PathDelay",
       "NonLocalLib.Application.H5PathExtendedField",
       "NonLocalLib.Application.H5PathFellerData",
       "NonLocalLib.Application.H5PathFiniteCharge",
+      "NonLocalLib.Application.H5PathFirstAbove",
+      "NonLocalLib.Application.H5PathFirstPassageHunt",
       "NonLocalLib.Application.H5PathFixedLag",
       "NonLocalLib.Application.H5PathFluctuation",
       "NonLocalLib.Application.H5PathFullPaths",
@@ -3578,6 +3581,7 @@
       "NonLocalLib.Application.H5PathReadingTime",
       "NonLocalLib.Application.H5PathReduction",
       "NonLocalLib.Application.H5PathReload",
+      "NonLocalLib.Application.H5PathRenewalOperator",
       "NonLocalLib.Application.H5PathRepresentatives",
       "NonLocalLib.Application.H5PathRestart",
       "NonLocalLib.Application.H5PathRestarts",
@@ -22788,6 +22792,9 @@
       "Mathlib.Tactic.Measurability",
       "NonLocalLib.Application.H5PathJoin"
     ],
+    "NonLocalLib.Application.H5PathCrossingStrong": [
+      "NonLocalLib.Application.H5PathRenewalOperator"
+    ],
     "NonLocalLib.Application.H5PathCylinderTests": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Measurability",
@@ -22813,6 +22820,13 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Measurability",
       "NonLocalLib.Application.H5PathOneCharge"
+    ],
+    "NonLocalLib.Application.H5PathFirstAbove": [
+      "NonLocalLib.Application.H5PathHunt",
+      "NonLocalLib.Application.H5PathInfiniteTimes"
+    ],
+    "NonLocalLib.Application.H5PathFirstPassageHunt": [
+      "NonLocalLib.Application.H5PathCrossingStrong"
     ],
     "NonLocalLib.Application.H5PathFixedLag": [
       "Mathlib.Tactic.Linarith",
@@ -23115,6 +23129,10 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Measurability",
       "NonLocalLib.Application.H5PathAfter"
+    ],
+    "NonLocalLib.Application.H5PathRenewalOperator": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.H5PathFirstAbove"
     ],
     "NonLocalLib.Application.H5PathRepresentatives": [
       "Mathlib.Tactic.Linarith",
@@ -284550,6 +284568,26 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.Clock.regular",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X]\n  {p : NonLocalLib.Application.H5Path.Path X},\n  NonLocalLib.Application.H5Path.Clock p → NonLocalLib.Application.H5Path.Regular p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Regular"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.Clock.upper",
       "module": "NonLocalLib.Application.H5PathClock",
       "kind": "theorem",
@@ -286122,6 +286160,42 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.FullData.adapted_crossing",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 58,
+      "end": 67,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X}\n  (h : NonLocalLib.Application.H5Path.FullData A L J) (z : X × ℝ) (t : ℝ),\n  Measurable (NonLocalLib.Application.H5Path.crossing t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.FellerData.state_meas",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullConditions",
+        "NonLocalLib.Application.H5Path.FullConditions.change",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.observed_iff",
+        "NonLocalLib.Application.H5Path.FullData.raw",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.Sees",
+        "NonLocalLib.Application.H5Path.coreFlow",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.observed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.FullData.all_times",
       "module": "NonLocalLib.Application.H5PathInfiniteTimes",
       "kind": "theorem",
@@ -286352,6 +286426,182 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.FullData.crossing_extended",
+      "module": "NonLocalLib.Application.H5PathCrossingStrong",
+      "kind": "theorem",
+      "start": 50,
+      "end": 62,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X} {z : X × ℝ} {d C : ℝ}\n  {g : X × NNReal → ℝ} {U : NonLocalLib.Application.H5Path.Extended X}\n  (h : NonLocalLib.Application.H5Path.FullData A L J)\n  (hu :\n    NonLocalLib.Application.H5Path.CutTime (NonLocalLib.Application.H5Path.observed h z)\n      U),\n  0 ≤ d →\n    Measurable g →\n      (∀ (y : X × NNReal), |g y| ≤ C) →\n        ∀ᵐ (p :\n          MeasureTheory.NullMeasurableSpace (NonLocalLib.Application.H5Path.Path X)\n            (L z)) ∂(L z).completion,\n          U (NonLocalLib.Application.H5Path.rawMap (L z) p) ≠ ⊤ →\n            (L\n                      z).completion[(fun p =>\n                      g\n                        (NonLocalLib.Application.H5Path.crossing\n                          (NonLocalLib.Application.H5Path.readTime U p + d) p)) ∘\n                    NonLocalLib.Application.H5Path.rawMap (L z) |\n                  NonLocalLib.Application.H5Path.extendedInfo (L z)\n                    (NonLocalLib.Application.H5Path.observed h z) U hu]\n                p =\n              NonLocalLib.Application.H5Path.renewalQ L\n                (NonLocalLib.Application.H5Path.readTime U\n                  (NonLocalLib.Application.H5Path.rawMap (L z) p))\n                (NonLocalLib.Application.H5Path.readTime U\n                    (NonLocalLib.Application.H5Path.rawMap (L z) p) +\n                  d)\n                g\n                (NonLocalLib.Application.H5Path.crossing\n                  (NonLocalLib.Application.H5Path.readTime U\n                    (NonLocalLib.Application.H5Path.rawMap (L z) p))\n                  (NonLocalLib.Application.H5Path.rawMap (L z) p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.CutTime",
+        "NonLocalLib.Application.H5Path.Extended",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.crossing_test",
+        "NonLocalLib.Application.H5Path.FullData.extended_strong",
+        "NonLocalLib.Application.H5Path.FullData.renewal_eq",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.extendedInfo",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.observed",
+        "NonLocalLib.Application.H5Path.outcome",
+        "NonLocalLib.Application.H5Path.rawMap",
+        "NonLocalLib.Application.H5Path.readTime",
+        "NonLocalLib.Application.H5Path.renewalQ",
+        "NonLocalLib.Application.H5Path.transition"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.crossing_limit",
+      "module": "NonLocalLib.Application.H5PathCrossingStrong",
+      "kind": "theorem",
+      "start": 64,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X} {z : X × ℝ}\n  {U : NonLocalLib.Application.H5Path.Extended X}\n  (h : NonLocalLib.Application.H5Path.FullData A L J),\n  NonLocalLib.Application.H5Path.CutTime (NonLocalLib.Application.H5Path.observed h z) U →\n    ∀ (S : ℕ → NonLocalLib.Application.H5Path.Extended X),\n      (∀ (n : ℕ),\n          NonLocalLib.Application.H5Path.CutTime\n            (NonLocalLib.Application.H5Path.observed h z) (S n)) →\n        (∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n            (Monotone fun n => S n p) ∧ IsLUB (Set.range fun n => S n p) (U p)) →\n          ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n            U p ≠ ⊤ →\n              Filter.Tendsto\n                (fun n =>\n                  NonLocalLib.Application.H5Path.crossing\n                    (NonLocalLib.Application.H5Path.readTime (S n) p) p)\n                Filter.atTop\n                (nhds\n                  (NonLocalLib.Application.H5Path.crossing\n                    (NonLocalLib.Application.H5Path.readTime U p) p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.CutTime",
+        "NonLocalLib.Application.H5Path.Extended",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.all_times",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.extendedInfo",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.observed",
+        "NonLocalLib.Application.H5Path.outcome",
+        "NonLocalLib.Application.H5Path.rawMap",
+        "NonLocalLib.Application.H5Path.readTime",
+        "NonLocalLib.Application.H5Path.transition"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.crossing_quasi",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 76,
+      "end": 84,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X} {z : X × ℝ}\n  (h : NonLocalLib.Application.H5Path.FullData A L J)\n  {S : ℕ → NonLocalLib.Application.H5Path.Path X → ℝ}\n  {T : NonLocalLib.Application.H5Path.Path X → ℝ},\n  (∀ (n : ℕ),\n      NonLocalLib.Application.H5Path.Time (NonLocalLib.Application.H5Path.observed h z)\n        (S n)) →\n    NonLocalLib.Application.H5Path.Time (NonLocalLib.Application.H5Path.observed h z) T →\n      (∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n          (Monotone fun n => S n p) ∧\n            Filter.Tendsto (fun n => S n p) Filter.atTop (nhds (T p))) →\n        ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n          Filter.Tendsto (fun n => NonLocalLib.Application.H5Path.crossing (S n p) p)\n            Filter.atTop (nhds (NonLocalLib.Application.H5Path.crossing (T p) p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.FellerData.positive_quasi",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.raw",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.Time",
+        "NonLocalLib.Application.H5Path.coreFlow",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.observed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.crossing_strong",
+      "module": "NonLocalLib.Application.H5PathCrossingStrong",
+      "kind": "theorem",
+      "start": 37,
+      "end": 48,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X} {z : X × ℝ} {d C : ℝ}\n  {g : X × NNReal → ℝ} {T : NonLocalLib.Application.H5Path.Path X → ℝ}\n  (h : NonLocalLib.Application.H5Path.FullData A L J)\n  (ht :\n    NonLocalLib.Application.H5Path.Time (NonLocalLib.Application.H5Path.observed h z) T),\n  0 ≤ d →\n    Measurable g →\n      (∀ (y : X × NNReal), |g y| ≤ C) →\n        (L\n                z).completion[(fun p =>\n                g (NonLocalLib.Application.H5Path.crossing (T p + d) p)) ∘\n              NonLocalLib.Application.H5Path.rawMap (L z) |\n            NonLocalLib.Application.H5Path.fieldAt h z T ht] =ᵐ[(L z).completion]\n          (fun p =>\n              NonLocalLib.Application.H5Path.renewalQ L (T p) (T p + d) g\n                (NonLocalLib.Application.H5Path.crossing (T p) p)) ∘\n            NonLocalLib.Application.H5Path.rawMap (L z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.FellerData.positive_strong",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.crossing_test",
+        "NonLocalLib.Application.H5Path.FullData.raw",
+        "NonLocalLib.Application.H5Path.FullData.renewal_eq",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.Time",
+        "NonLocalLib.Application.H5Path.atTime",
+        "NonLocalLib.Application.H5Path.coreFlow",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.fieldAt",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.observed",
+        "NonLocalLib.Application.H5Path.outcome",
+        "NonLocalLib.Application.H5Path.rawMap",
+        "NonLocalLib.Application.H5Path.renewalQ",
+        "NonLocalLib.Application.H5Path.transition"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.crossing_test",
+      "module": "NonLocalLib.Application.H5PathCrossingStrong",
+      "kind": "theorem",
+      "start": 30,
+      "end": 35,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X},\n  NonLocalLib.Application.H5Path.FullData A L J →\n    ∀ (z : X × ℝ) (g : X × NNReal → ℝ) (T : NonLocalLib.Application.H5Path.Path X → ℝ)\n      (d : ℝ),\n      (fun p => g (NonLocalLib.Application.H5Path.crossing (T p + d) p)) ∘\n          NonLocalLib.Application.H5Path.rawMap (L z) =ᵐ[(L z).completion]\n        NonLocalLib.Application.H5Path.outcome g d T ∘\n          NonLocalLib.Application.H5Path.rawMap (L z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.outcome",
+        "NonLocalLib.Application.H5Path.rawMap"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.FullData.extended_quasi",
       "module": "NonLocalLib.Application.H5PathCappedLimit",
       "kind": "theorem",
@@ -286449,6 +286699,65 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.FullData.first_field",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 67,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  [inst_2 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X}\n  (h : NonLocalLib.Application.H5Path.FullData A L J) (z : X × ℝ) (t : ℝ)\n  (B : Set (NonLocalLib.Application.H5Path.Path X)),\n  MeasurableSet B ↔\n    NonLocalLib.Application.H5Path.Sees (J z)\n      (NonLocalLib.Application.H5Path.firstAbove t) B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Clock.first_passage",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullConditions",
+        "NonLocalLib.Application.H5Path.FullConditions.change",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.observed_iff",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Sees",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.firstAbove",
+        "NonLocalLib.Application.H5Path.observed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.first_stops",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 77,
+      "end": 80,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X] [BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X},\n  NonLocalLib.Application.H5Path.FullData A L J →\n    ∀ (z : X × ℝ) (t : ℝ),\n      NonLocalLib.Application.H5Path.Stopping (J z)\n        (NonLocalLib.Application.H5Path.firstAbove t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.first_field",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Sees",
+        "NonLocalLib.Application.H5Path.Stopping",
+        "NonLocalLib.Application.H5Path.firstAbove",
+        "NonLocalLib.Application.H5Path.observed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.FullData.observed_iff",
       "module": "NonLocalLib.Application.H5PathObservationField",
       "kind": "theorem",
@@ -286535,6 +286844,36 @@
         "NonLocalLib.Application.H5Path.Usual",
         "NonLocalLib.Application.H5Path.coreFlow",
         "NonLocalLib.Application.H5Path.slot_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.FullData.renewal_eq",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 50,
+      "end": 56,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X},\n  NonLocalLib.Application.H5Path.FullData A L J →\n    NonLocalLib.Application.H5Path.renewalQ L =\n      NonLocalLib.Application.H5Path.transition L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.renewalQ",
+        "NonLocalLib.Application.H5Path.transition",
+        "NonLocalLib.Application.H5Path.transition_formula"
       ]
     },
     {
@@ -288673,6 +289012,55 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 41,
+      "end": 44,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X]\n  {p : NonLocalLib.Application.H5Path.Path X},\n  NonLocalLib.Application.H5Path.Regular p →\n    ∀ (t : ℝ),\n      NonLocalLib.Application.H5Path.crossing t p =\n        NonLocalLib.Application.H5Path.leading t p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Clock.first_passage",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.after",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.firstAbove",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.pair",
+        "NonLocalLib.Application.H5Path.tip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.Regular.crossing_paths",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 70,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X]\n  {p : NonLocalLib.Application.H5Path.Path X},\n  NonLocalLib.Application.H5Path.Regular p →\n    (∀ (t : ℝ),\n        Filter.Tendsto (fun u => NonLocalLib.Application.H5Path.crossing u p)\n          (nhdsWithin t (Set.Ioi t))\n          (nhds (NonLocalLib.Application.H5Path.crossing t p))) ∧\n      ∀ (t : ℝ),\n        ∃ y,\n          Filter.Tendsto (fun u => NonLocalLib.Application.H5Path.crossing u p)\n            (nhdsWithin t (Set.Iio t)) (nhds y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_eq",
+        "NonLocalLib.Application.H5Path.Regular.withLimits",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.leading"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.Regular.diagonal",
       "module": "NonLocalLib.Application.H5PathJoin",
       "kind": "theorem",
@@ -289198,6 +289586,31 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.Regular.next_renewal",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 55,
+      "end": 64,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X]\n  {p : NonLocalLib.Application.H5Path.Path X},\n  NonLocalLib.Application.H5Path.Regular p →\n    ∀ (t : ℝ),\n      IsGLB {s | t < s ∧ ∃ u, (↑p u).2 = s}\n        (↑p (NonLocalLib.Application.H5Path.firstAbove t p)).2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Clock.after_lt",
+        "NonLocalLib.Application.H5Path.Clock.first_passage",
+        "NonLocalLib.Application.H5Path.Clock.upper",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.firstAbove"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.Regular.reaches",
       "module": "NonLocalLib.Application.H5PathCrossing",
       "kind": "theorem",
@@ -289239,6 +289652,31 @@
         "NonLocalLib.Application.H5Path.from_right",
         "NonLocalLib.Application.H5Path.readAt",
         "NonLocalLib.Application.H5Path.timeAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.Regular.residual_at",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 47,
+      "end": 51,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X]\n  {p : NonLocalLib.Application.H5Path.Path X},\n  NonLocalLib.Application.H5Path.Regular p →\n    ∀ (t : ℝ),\n      ↑(NonLocalLib.Application.H5Path.crossing t p).2 =\n        (↑p (NonLocalLib.Application.H5Path.firstAbove t p)).2 - t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Clock.first_passage",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.reaches",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.firstAbove"
       ]
     },
     {
@@ -291373,6 +291811,25 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.H5Path.crossing",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "definition",
+      "start": 32,
+      "end": 34,
+      "signature": "{X : Type u_1} →\n  [inst : NormedAddCommGroup X] → ℝ → NonLocalLib.Application.H5Path.Path X → X × NNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.firstAbove"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H5Path.cut_agrees",
       "module": "NonLocalLib.Application.H5PathRepresentatives",
       "kind": "theorem",
@@ -291807,6 +292264,87 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.firstAbove",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{X : Type u_1} →\n  [inst : NormedAddCommGroup X] → ℝ → NonLocalLib.Application.H5Path.Path X → NNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Path"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.firstPassageHunt",
+      "module": "NonLocalLib.Application.H5PathFirstPassageHunt",
+      "kind": "theorem",
+      "start": 30,
+      "end": 93,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [ProperSpace X]\n  [inst_2 : MeasurableSpace X] [inst_3 : BorelSpace X]\n  {A : NonLocalLib.Application.H5Path.Action (NonLocalLib.Application.H5Path.Phase X)}\n  {L : NonLocalLib.Application.H5Path.Family X}\n  {J : X × ℝ → NonLocalLib.Application.H5Path.Flow X}\n  (hP : ∀ (z : X × ℝ), MeasureTheory.IsProbabilityMeasure (L z))\n  (hB :\n    ∀ (g : NonLocalLib.Application.H5Path.Path X → ℝ),\n      Measurable g →\n        (∀ (p : NonLocalLib.Application.H5Path.Path X), |g p| ≤ 1) →\n          Measurable fun z => ∫ (p : NonLocalLib.Application.H5Path.Path X), g p ∂L z)\n  (h₀ : ∀ (z : X × ℝ), ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z, ↑p 0 = z)\n  (hc :\n    ∀ (z : X × ℝ),\n      ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n        NonLocalLib.Application.H5Path.Clock p)\n  (ha : ∀ (z : X × ℝ), NonLocalLib.Application.H5Path.Adapted (J z))\n  (hu : ∀ (z : X × ℝ), NonLocalLib.Application.H5Path.FullConditions (J z) (L z))\n  (hm : ∀ (z : X × ℝ), NonLocalLib.Application.H5Path.FullTests (J z) A (L z)),\n  have h := ⋯;\n  (∀ (z : X × ℝ) (t : ℝ),\n      NonLocalLib.Application.H5Path.Stopping (J z)\n        (NonLocalLib.Application.H5Path.firstAbove t)) ∧\n    (∀ (z : X × ℝ) (t : ℝ) (B : Set (NonLocalLib.Application.H5Path.Path X)),\n        MeasurableSet B ↔\n          NonLocalLib.Application.H5Path.Sees (J z)\n            (NonLocalLib.Application.H5Path.firstAbove t) B) ∧\n      (∀ (z : X × ℝ),\n          NonLocalLib.Application.H5Path.CompleteHistory (L z)\n            (NonLocalLib.Application.H5Path.observed h z)) ∧\n        (∀ (z : X × ℝ) (t : ℝ), Measurable (NonLocalLib.Application.H5Path.crossing t)) ∧\n          (∀ (z : X × ℝ),\n              ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n                (∀ (t : ℝ),\n                    ↑(NonLocalLib.Application.H5Path.crossing t p).2 =\n                      (↑p (NonLocalLib.Application.H5Path.firstAbove t p)).2 - t) ∧\n                  (∀ (t : ℝ),\n                      Filter.Tendsto\n                        (fun u => NonLocalLib.Application.H5Path.crossing u p)\n                        (nhdsWithin t (Set.Ioi t))\n                        (nhds (NonLocalLib.Application.H5Path.crossing t p))) ∧\n                    ∀ (t : ℝ),\n                      ∃ y,\n                        Filter.Tendsto\n                          (fun u => NonLocalLib.Application.H5Path.crossing u p)\n                          (nhdsWithin t (Set.Iio t)) (nhds y)) ∧\n            (∀ (s t : ℝ) (y : X × NNReal),\n                NonLocalLib.Application.H5Path.renewalQ L s t (fun x => 1) y = 1) ∧\n              (∀ (g : X × NNReal → ℝ) (C : ℝ),\n                  Measurable g →\n                    (∀ (y : X × NNReal), |g y| ≤ C) →\n                      (Measurable fun y =>\n                          NonLocalLib.Application.H5Path.renewalQ L y.1.1 y.1.2 g y.2) ∧\n                        (∀ (s t : ℝ) (y : X × NNReal),\n                            |NonLocalLib.Application.H5Path.renewalQ L s t g y| ≤ C) ∧\n                          (∀ (s : ℝ) (y : X × NNReal),\n                              NonLocalLib.Application.H5Path.renewalQ L s s g y = g y) ∧\n                            (∀ (a s t : ℝ),\n                                a ≤ s →\n                                  s ≤ t →\n                                    ∀ (y : X × NNReal),\n                                      NonLocalLib.Application.H5Path.renewalQ L a s\n                                          (NonLocalLib.Application.H5Path.renewalQ L s t\n                                            g)\n                                          y =\n                                        NonLocalLib.Application.H5Path.renewalQ L a t g\n                                          y) ∧\n                              ∀ (z : X × ℝ)\n                                (T : NonLocalLib.Application.H5Path.Path X → ℝ)\n                                (ht :\n                                  NonLocalLib.Application.H5Path.Time\n                                    (NonLocalLib.Application.H5Path.observed h z) T)\n                                (d : ℝ),\n                                0 ≤ d →\n                                  (L\n                                          z).completion[(fun p =>\n                                          g\n                                            (NonLocalLib.Application.H5Path.crossing\n                                              (T p + d) p)) ∘\n                                        NonLocalLib.Application.H5Path.rawMap (L z) |\n                                      NonLocalLib.Application.H5Path.fieldAt h z T\n                                        ht] =ᵐ[(L z).completion]\n                                    (fun p =>\n                                        NonLocalLib.Application.H5Path.renewalQ L (T p)\n                                          (T p + d) g\n                                          (NonLocalLib.Application.H5Path.crossing (T p)\n                                            p)) ∘\n                                      NonLocalLib.Application.H5Path.rawMap (L z)) ∧\n                (∀ (z : X × ℝ) (S : ℕ → NonLocalLib.Application.H5Path.Path X → ℝ)\n                    (T : NonLocalLib.Application.H5Path.Path X → ℝ),\n                    (∀ (n : ℕ),\n                        NonLocalLib.Application.H5Path.Time\n                          (NonLocalLib.Application.H5Path.observed h z) (S n)) →\n                      NonLocalLib.Application.H5Path.Time\n                          (NonLocalLib.Application.H5Path.observed h z) T →\n                        (∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n                            (Monotone fun n => S n p) ∧\n                              Filter.Tendsto (fun n => S n p) Filter.atTop (nhds (T p))) →\n                          ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n                            Filter.Tendsto\n                              (fun n => NonLocalLib.Application.H5Path.crossing (S n p) p)\n                              Filter.atTop\n                              (nhds (NonLocalLib.Application.H5Path.crossing (T p) p))) ∧\n                  ∀ (z : X × ℝ) (U : NonLocalLib.Application.H5Path.Extended X)\n                    (ht :\n                      NonLocalLib.Application.H5Path.CutTime\n                        (NonLocalLib.Application.H5Path.observed h z) U),\n                    (∀ (g : X × NNReal → ℝ) (C d : ℝ),\n                        0 ≤ d →\n                          Measurable g →\n                            (∀ (y : X × NNReal), |g y| ≤ C) →\n                              ∀ᵐ (p :\n                                MeasureTheory.NullMeasurableSpace\n                                  (NonLocalLib.Application.H5Path.Path X)\n                                  (L z)) ∂(L z).completion,\n                                U (NonLocalLib.Application.H5Path.rawMap (L z) p) ≠ ⊤ →\n                                  (L\n                                            z).completion[(fun p =>\n                                            g\n                                              (NonLocalLib.Application.H5Path.crossing\n                                                (NonLocalLib.Application.H5Path.readTime U\n                                                    p +\n                                                  d)\n                                                p)) ∘\n                                          NonLocalLib.Application.H5Path.rawMap (L z) |\n                                        NonLocalLib.Application.H5Path.extendedInfo (L z)\n                                          (NonLocalLib.Application.H5Path.observed h z) U\n                                          ht]\n                                      p =\n                                    NonLocalLib.Application.H5Path.renewalQ L\n                                      (NonLocalLib.Application.H5Path.readTime U\n                                        (NonLocalLib.Application.H5Path.rawMap (L z) p))\n                                      (NonLocalLib.Application.H5Path.readTime U\n                                          (NonLocalLib.Application.H5Path.rawMap (L z)\n                                            p) +\n                                        d)\n                                      g\n                                      (NonLocalLib.Application.H5Path.crossing\n                                        (NonLocalLib.Application.H5Path.readTime U\n                                          (NonLocalLib.Application.H5Path.rawMap (L z) p))\n                                        (NonLocalLib.Application.H5Path.rawMap (L z)\n                                          p))) ∧\n                      ∀ (S : ℕ → NonLocalLib.Application.H5Path.Extended X),\n                        (∀ (n : ℕ),\n                            NonLocalLib.Application.H5Path.CutTime\n                              (NonLocalLib.Application.H5Path.observed h z) (S n)) →\n                          (∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n                              (Monotone fun n => S n p) ∧\n                                IsLUB (Set.range fun n => S n p) (U p)) →\n                            ∀ᵐ (p : NonLocalLib.Application.H5Path.Path X) ∂L z,\n                              U p ≠ ⊤ →\n                                Filter.Tendsto\n                                  (fun n =>\n                                    NonLocalLib.Application.H5Path.crossing\n                                      (NonLocalLib.Application.H5Path.readTime (S n) p) p)\n                                  Filter.atTop\n                                  (nhds\n                                    (NonLocalLib.Application.H5Path.crossing\n                                      (NonLocalLib.Application.H5Path.readTime U p) p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Action",
+        "NonLocalLib.Application.H5Path.Adapted",
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Clock",
+        "NonLocalLib.Application.H5Path.Clock.regular",
+        "NonLocalLib.Application.H5Path.CompleteHistory",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.CutTime",
+        "NonLocalLib.Application.H5Path.Extended",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Flow",
+        "NonLocalLib.Application.H5Path.FullConditions",
+        "NonLocalLib.Application.H5Path.FullData",
+        "NonLocalLib.Application.H5Path.FullData.adapted_crossing",
+        "NonLocalLib.Application.H5Path.FullData.crossing_extended",
+        "NonLocalLib.Application.H5Path.FullData.crossing_limit",
+        "NonLocalLib.Application.H5Path.FullData.crossing_quasi",
+        "NonLocalLib.Application.H5Path.FullData.crossing_strong",
+        "NonLocalLib.Application.H5Path.FullData.first_field",
+        "NonLocalLib.Application.H5Path.FullData.first_stops",
+        "NonLocalLib.Application.H5Path.FullData.renewal_eq",
+        "NonLocalLib.Application.H5Path.FullTests",
+        "NonLocalLib.Application.H5Path.LeftContinuousAtLimits",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.Phase",
+        "NonLocalLib.Application.H5Path.Regular",
+        "NonLocalLib.Application.H5Path.Regular.crossing_paths",
+        "NonLocalLib.Application.H5Path.Regular.residual_at",
+        "NonLocalLib.Application.H5Path.Sees",
+        "NonLocalLib.Application.H5Path.Stopping",
+        "NonLocalLib.Application.H5Path.Time",
+        "NonLocalLib.Application.H5Path.WithLimits",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.epoch",
+        "NonLocalLib.Application.H5Path.extendedInfo",
+        "NonLocalLib.Application.H5Path.fieldAt",
+        "NonLocalLib.Application.H5Path.firstAbove",
+        "NonLocalLib.Application.H5Path.hunt31",
+        "NonLocalLib.Application.H5Path.laws_measurable",
+        "NonLocalLib.Application.H5Path.leading",
+        "NonLocalLib.Application.H5Path.moveLaw",
+        "NonLocalLib.Application.H5Path.observed",
+        "NonLocalLib.Application.H5Path.pair",
+        "NonLocalLib.Application.H5Path.rawMap",
+        "NonLocalLib.Application.H5Path.readTime",
+        "NonLocalLib.Application.H5Path.renewalQ",
+        "NonLocalLib.Application.H5Path.transition"
+      ],
+      "claim": "H5-t3-1@1"
     },
     {
       "name": "NonLocalLib.Application.H5Path.formula",
@@ -292613,6 +293151,25 @@
         "NonLocalLib.Application.H5Path.sumAt",
         "NonLocalLib.Application.H5Path.tip",
         "NonLocalLib.Application.H5RoundTwo.crossing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.laws_measurable",
+      "module": "NonLocalLib.Application.H5PathFirstAbove",
+      "kind": "theorem",
+      "start": 84,
+      "end": 98,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  {L : NonLocalLib.Application.H5Path.Family X},\n  (∀ (z : X × ℝ), MeasureTheory.IsProbabilityMeasure (L z)) →\n    (∀ (g : NonLocalLib.Application.H5Path.Path X → ℝ),\n        Measurable g →\n          (∀ (p : NonLocalLib.Application.H5Path.Path X), |g p| ≤ 1) →\n            Measurable fun z => ∫ (p : NonLocalLib.Application.H5Path.Path X), g p ∂L z) →\n      Measurable L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Path"
       ]
     },
     {
@@ -294088,6 +294645,69 @@
         "NonLocalLib.Application.H5Path.Path",
         "NonLocalLib.Application.H5Path.sample",
         "NonLocalLib.Application.H5Path.sample_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.renewalQ",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "definition",
+      "start": 27,
+      "end": 29,
+      "signature": "{X : Type u_1} →\n  [inst : NormedAddCommGroup X] →\n    [inst_1 : MeasurableSpace X] →\n      NonLocalLib.Application.H5Path.Family X → ℝ → ℝ → (X × NNReal → ℝ) → X × NNReal → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.crossing"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.renewalQ_residual",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 38,
+      "end": 47,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  (L : NonLocalLib.Application.H5Path.Family X) (s t : ℝ) (g : X × NNReal → ℝ) (x : X)\n  (r : NNReal),\n  NonLocalLib.Application.H5Path.renewalQ L s t g (x, r) =\n    if t - s < ↑r then g (x, (↑r - (t - s)).toNNReal)\n    else NonLocalLib.Application.H5Path.renewalQ L (s + ↑r) t g (x, 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.renewalQ",
+        "NonLocalLib.Application.H5Path.renewalQ_zero"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H5Path.renewalQ_zero",
+      "module": "NonLocalLib.Application.H5PathRenewalOperator",
+      "kind": "theorem",
+      "start": 32,
+      "end": 35,
+      "signature": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : MeasurableSpace X]\n  (L : NonLocalLib.Application.H5Path.Family X) {s t : ℝ},\n  s ≤ t →\n    ∀ (g : X × NNReal → ℝ) (x : X),\n      NonLocalLib.Application.H5Path.renewalQ L s t g (x, 0) =\n        ∫ (p : NonLocalLib.Application.H5Path.Path X),\n          g (NonLocalLib.Application.H5Path.crossing t p) ∂L (x, s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H5Path.Cadlag",
+        "NonLocalLib.Application.H5Path.Coordinates",
+        "NonLocalLib.Application.H5Path.Family",
+        "NonLocalLib.Application.H5Path.Path",
+        "NonLocalLib.Application.H5Path.crossing",
+        "NonLocalLib.Application.H5Path.renewalQ"
       ]
     },
     {
@@ -566030,14 +566650,14 @@
   "counts": {
     "kernelTheorems": 1761,
     "usedKernelTheorems": 1666,
-    "applicationTheorems": 16818,
-    "mappedTheorems": 1401,
+    "applicationTheorems": 16836,
+    "mappedTheorems": 1402,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "7d551839cc171c036ccf8ab4c2b3c510c74b12d7266d795e290d35d71e4ffefb",
+    "NonLocalLib/Application.lean": "7e92ae8d04974150425ec769e8182a35ccd5426c156a226072177d9ea8b4f4b3",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -568376,11 +568996,14 @@
     "NonLocalLib/Application/H5PathCoordinates.lean": "eb09c4339d8a58da3d6a2e08f09bd0c2d11c293d424cdbcac44ecb1eb41f13a1",
     "NonLocalLib/Application/H5PathCrossing.lean": "e2365e403703e6291255c2b4b82b1e82cfc8c8e52458e505511930b2165fb82a",
     "NonLocalLib/Application/H5PathCrossingLaw.lean": "5dd37d8f6e822a9be45d5618e04d77589f07846be61e888ce1250194c4ee556b",
+    "NonLocalLib/Application/H5PathCrossingStrong.lean": "259ace2a6592a50375ab488daede85ddcf075c20d230e2a3c889f3099ed33cf3",
     "NonLocalLib/Application/H5PathCylinderTests.lean": "93dd462c18f63e354957db884ad0f28919723b34b405ebba6d1b3bd777e950a9",
     "NonLocalLib/Application/H5PathDelay.lean": "48d1450b2d4f2e1f32fa71ff9032e22c7587a0031eef562cf9d20b11b0f400c6",
     "NonLocalLib/Application/H5PathExtendedField.lean": "5a1afe5267340c5fbfacaec5267e95a475e38e612b9737d94883092a377f3de9",
     "NonLocalLib/Application/H5PathFellerData.lean": "b54324daa9839ee49e4f8cce10ec42ea5f1fc392a8f17efdc2738bc1bb4414f7",
     "NonLocalLib/Application/H5PathFiniteCharge.lean": "9feaf35ad2189516408314f142f0d9e8453facdc040163834658f607cf7adf47",
+    "NonLocalLib/Application/H5PathFirstAbove.lean": "d47b9699562e8ce1d3e720b8f3533d74ee6bc2b645f6532de64e0edd86bc8c21",
+    "NonLocalLib/Application/H5PathFirstPassageHunt.lean": "b6b11298896cd3b32b735375a46ab0acf9a797d7caa3daf9e0c61de5f4f6dc88",
     "NonLocalLib/Application/H5PathFixedLag.lean": "f34a8f3dc6a886bc545d7e92f8cf91de13f684d8edffb4536c860c53add0c1d5",
     "NonLocalLib/Application/H5PathFluctuation.lean": "90115928d312a1ace6cdc1d640c9c4601ebc10a0bdd8f23ec5d991a18b6c539b",
     "NonLocalLib/Application/H5PathFullPaths.lean": "ba2d705575840dea5139eff5aa9864d69604afec350c9f57da582c15f27a8795",
@@ -568436,6 +569059,7 @@
     "NonLocalLib/Application/H5PathReadingTime.lean": "531384ffee95a8e6f95b143911f27338db52325ac9fc1d4e7d327fbe03e724ca",
     "NonLocalLib/Application/H5PathReduction.lean": "493d76352eca2943551dc5ceab78f39d3103fccf4058817082d7c3a40fbe8ef9",
     "NonLocalLib/Application/H5PathReload.lean": "2cfe83ca48a8672350271c3633b5b97922ff72e875eef542af56a1366c51e26d",
+    "NonLocalLib/Application/H5PathRenewalOperator.lean": "2ac2a7711f0a59ca79dc979cf59aa69543d217cfff53c10d1e82c6e3114c935c",
     "NonLocalLib/Application/H5PathRepresentatives.lean": "88ef86d5bd4319670aef2a9f7c5df798fb32075cd354bd239acc7f49700a0c4b",
     "NonLocalLib/Application/H5PathRestart.lean": "e43972dbae19b7407a419e9f3fcc77128259b83b95c2a3348740c38ab6226416",
     "NonLocalLib/Application/H5PathRestarts.lean": "c702ed25e44a765d156681e3cd192ccc513ed38c40e4abbb83af7e8c7db37873",
@@ -570487,7 +571111,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "f75c8ec051523b2db3729ca13bb00a368e6ac1dc41b8664c68d3b7f8062fce92",
+    "editions.json": "f96368192c0ad4e9989c7352933b0b867ffc1d2137cdc95fcbd58ce026323160",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -570496,7 +571120,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "43e405d4e56a9e45e37da15380cedd6bc599052b8f31400964860f69921f0f58"
+    "targets.json": "dd9eef225358c628f92ddc4f23efaea16896a3f141a0166517696042be9cc9f1"
   },
-  "digest": "fa0c51119c9c91e6be4e676319fb8cf55e95ac3ef5b7f7dd3c790222f10ffe13"
+  "digest": "09c99c7017512d182ae628e52b518dd6a989bc0a1e7a5bf71c9e742458cf2d25"
 }

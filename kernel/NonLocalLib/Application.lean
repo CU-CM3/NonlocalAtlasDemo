@@ -2338,11 +2338,14 @@ public import NonLocalLib.Application.H5PathConnection
 public import NonLocalLib.Application.H5PathCoordinates
 public import NonLocalLib.Application.H5PathCrossing
 public import NonLocalLib.Application.H5PathCrossingLaw
+public import NonLocalLib.Application.H5PathCrossingStrong
 public import NonLocalLib.Application.H5PathCylinderTests
 public import NonLocalLib.Application.H5PathDelay
 public import NonLocalLib.Application.H5PathExtendedField
 public import NonLocalLib.Application.H5PathFellerData
 public import NonLocalLib.Application.H5PathFiniteCharge
+public import NonLocalLib.Application.H5PathFirstAbove
+public import NonLocalLib.Application.H5PathFirstPassageHunt
 public import NonLocalLib.Application.H5PathFixedLag
 public import NonLocalLib.Application.H5PathFluctuation
 public import NonLocalLib.Application.H5PathFullPaths
@@ -2398,6 +2401,7 @@ public import NonLocalLib.Application.H5PathQuasiRaw
 public import NonLocalLib.Application.H5PathReadingTime
 public import NonLocalLib.Application.H5PathReduction
 public import NonLocalLib.Application.H5PathReload
+public import NonLocalLib.Application.H5PathRenewalOperator
 public import NonLocalLib.Application.H5PathRepresentatives
 public import NonLocalLib.Application.H5PathRestart
 public import NonLocalLib.Application.H5PathRestarts
