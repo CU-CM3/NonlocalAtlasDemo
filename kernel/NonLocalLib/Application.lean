@@ -2035,6 +2035,12 @@ public import NonLocalLib.Application.H10Growth
 public import NonLocalLib.Application.H10Offset
 public import NonLocalLib.Application.H1Adjoint
 public import NonLocalLib.Application.H3
+public import NonLocalLib.Application.H3Attraction
+public import NonLocalLib.Application.H3BlocksRate
+public import NonLocalLib.Application.H3ClockPaths
+public import NonLocalLib.Application.H3ClockPower
+public import NonLocalLib.Application.H3ClockTransform
+public import NonLocalLib.Application.H3CountAttraction
 public import NonLocalLib.Application.H3FifthAbsorb
 public import NonLocalLib.Application.H3FifthAnnulus
 public import NonLocalLib.Application.H3FifthAtOrigin
@@ -2164,8 +2170,14 @@ public import NonLocalLib.Application.H3FifthWalkLimit
 public import NonLocalLib.Application.H3FifthWeak
 public import NonLocalLib.Application.H3FifthWeakIntegrals
 public import NonLocalLib.Application.H3FifthWeight
+public import NonLocalLib.Application.H3ForwardLaw
+public import NonLocalLib.Application.H3InverseLaw
 public import NonLocalLib.Application.H3Moments
+public import NonLocalLib.Application.H3NoCeiling
+public import NonLocalLib.Application.H3PositiveClock
+public import NonLocalLib.Application.H3RenewalScaling
 public import NonLocalLib.Application.H3Scaling
+public import NonLocalLib.Application.H3Separated
 public import NonLocalLib.Application.H4
 public import NonLocalLib.Application.H4Brownian
 public import NonLocalLib.Application.H4FifthBasis
@@ -2612,6 +2624,7 @@ public import NonLocalLib.Application.H7FifthUniform
 public import NonLocalLib.Application.H7FifthUnit
 public import NonLocalLib.Application.H7FifthVariational
 public import NonLocalLib.Application.H7FifthZero
+public import NonLocalLib.Application.H7FirstScale
 public import NonLocalLib.Application.H7Kernels
 public import NonLocalLib.Application.H7SideAbel
 public import NonLocalLib.Application.H7SideAdjoint
@@ -2693,6 +2706,7 @@ public import NonLocalLib.Application.H7SideUniform
 public import NonLocalLib.Application.H7SideUnit
 public import NonLocalLib.Application.H7SideWedge
 public import NonLocalLib.Application.H7SideWeights
+public import NonLocalLib.Application.H7WeightScale
 public import NonLocalLib.Application.H8
 public import NonLocalLib.Application.H8Complete
 public import NonLocalLib.Application.H8CompleteBarrier

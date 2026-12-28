@@ -61,6 +61,7 @@ public import NonLocalLib.Kernel.CutoffDilation
 public import NonLocalLib.Kernel.Delay
 public import NonLocalLib.Kernel.DelayedFlow
 public import NonLocalLib.Kernel.DenseEvolution
+public import NonLocalLib.Kernel.DeterministicLimits
 public import NonLocalLib.Kernel.DiracBoundary
 public import NonLocalLib.Kernel.DiracKernel
 public import NonLocalLib.Kernel.Directional
@@ -116,6 +117,8 @@ public import NonLocalLib.Kernel.Horizon
 public import NonLocalLib.Kernel.ImplicitEnergy
 public import NonLocalLib.Kernel.ImplicitFlow
 public import NonLocalLib.Kernel.Increment
+public import NonLocalLib.Kernel.IncrementLimits
+public import NonLocalLib.Kernel.IndependentLimits
 public import NonLocalLib.Kernel.Interaction
 public import NonLocalLib.Kernel.InverseClock
 public import NonLocalLib.Kernel.InverseContinuity
@@ -167,6 +170,7 @@ public import NonLocalLib.Kernel.PhaseChain
 public import NonLocalLib.Kernel.PhaseCost
 public import NonLocalLib.Kernel.PhaseLimit
 public import NonLocalLib.Kernel.PhaseStep
+public import NonLocalLib.Kernel.PositiveTransform
 public import NonLocalLib.Kernel.PowerConcentration
 public import NonLocalLib.Kernel.PowerInverse
 public import NonLocalLib.Kernel.PowerPairing
@@ -248,6 +252,7 @@ public import NonLocalLib.Kernel.SpectralSeries
 public import NonLocalLib.Kernel.SquarePairing
 public import NonLocalLib.Kernel.SquareRates
 public import NonLocalLib.Kernel.Stability
+public import NonLocalLib.Kernel.StableAtoms
 public import NonLocalLib.Kernel.StoppedIntegral
 public import NonLocalLib.Kernel.StrongGap
 public import NonLocalLib.Kernel.SupportedShift
@@ -265,6 +270,8 @@ public import NonLocalLib.Kernel.TrajectoryCompact
 public import NonLocalLib.Kernel.TrajectoryStability
 public import NonLocalLib.Kernel.TrajectoryWeak
 public import NonLocalLib.Kernel.TrajectoryWork
+public import NonLocalLib.Kernel.TransformPowers
+public import NonLocalLib.Kernel.TransformScale
 public import NonLocalLib.Kernel.Translation
 public import NonLocalLib.Kernel.Transport
 public import NonLocalLib.Kernel.Truncation

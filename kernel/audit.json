@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 56878,
+  "constants": 56993,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -799,6 +799,7 @@
     "Mathlib.MeasureTheory.Measure.Dirac.Basic",
     "Mathlib.MeasureTheory.Measure.Dirac.Def",
     "Mathlib.MeasureTheory.Measure.Filter",
+    "Mathlib.MeasureTheory.Measure.FiniteMeasureProd",
     "Mathlib.MeasureTheory.Measure.GiryMonad",
     "Mathlib.MeasureTheory.Measure.Haar.Basic",
     "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
@@ -874,6 +875,7 @@
     "Mathlib.Order.Defs.LinearOrder",
     "Mathlib.Order.Defs.PartialOrder",
     "Mathlib.Order.Defs.Prop",
+    "Mathlib.Order.Defs.Unbundled",
     "Mathlib.Order.Directed",
     "Mathlib.Order.Disjoint",
     "Mathlib.Order.Filter.AtTopBot.Archimedean",
@@ -920,6 +922,7 @@
     "Mathlib.Order.Monotone.Defs",
     "Mathlib.Order.Nat",
     "Mathlib.Order.Notation",
+    "Mathlib.Order.Preorder.Finite",
     "Mathlib.Order.RelClasses",
     "Mathlib.Order.RelIso.Basic",
     "Mathlib.Order.SetAccumulate",
@@ -3216,6 +3219,12 @@
       "NonLocalLib.Application.H10Offset",
       "NonLocalLib.Application.H1Adjoint",
       "NonLocalLib.Application.H3",
+      "NonLocalLib.Application.H3Attraction",
+      "NonLocalLib.Application.H3BlocksRate",
+      "NonLocalLib.Application.H3ClockPaths",
+      "NonLocalLib.Application.H3ClockPower",
+      "NonLocalLib.Application.H3ClockTransform",
+      "NonLocalLib.Application.H3CountAttraction",
       "NonLocalLib.Application.H3FifthAbsorb",
       "NonLocalLib.Application.H3FifthAnnulus",
       "NonLocalLib.Application.H3FifthAtOrigin",
@@ -3345,8 +3354,14 @@
       "NonLocalLib.Application.H3FifthWeak",
       "NonLocalLib.Application.H3FifthWeakIntegrals",
       "NonLocalLib.Application.H3FifthWeight",
+      "NonLocalLib.Application.H3ForwardLaw",
+      "NonLocalLib.Application.H3InverseLaw",
       "NonLocalLib.Application.H3Moments",
+      "NonLocalLib.Application.H3NoCeiling",
+      "NonLocalLib.Application.H3PositiveClock",
+      "NonLocalLib.Application.H3RenewalScaling",
       "NonLocalLib.Application.H3Scaling",
+      "NonLocalLib.Application.H3Separated",
       "NonLocalLib.Application.H4",
       "NonLocalLib.Application.H4Brownian",
       "NonLocalLib.Application.H4FifthBasis",
@@ -3793,6 +3808,7 @@
       "NonLocalLib.Application.H7FifthUnit",
       "NonLocalLib.Application.H7FifthVariational",
       "NonLocalLib.Application.H7FifthZero",
+      "NonLocalLib.Application.H7FirstScale",
       "NonLocalLib.Application.H7Kernels",
       "NonLocalLib.Application.H7SideAbel",
       "NonLocalLib.Application.H7SideAdjoint",
@@ -3874,6 +3890,7 @@
       "NonLocalLib.Application.H7SideUnit",
       "NonLocalLib.Application.H7SideWedge",
       "NonLocalLib.Application.H7SideWeights",
+      "NonLocalLib.Application.H7WeightScale",
       "NonLocalLib.Application.H8",
       "NonLocalLib.Application.H8Complete",
       "NonLocalLib.Application.H8CompleteBarrier",
@@ -20455,6 +20472,51 @@
     "NonLocalLib.Application.H3": [
       "NonLocalLib.Kernel.RandomTime"
     ],
+    "NonLocalLib.Application.H3Attraction": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3BlocksRate",
+      "NonLocalLib.Application.H3ClockPower",
+      "NonLocalLib.Kernel.DeterministicLimits",
+      "NonLocalLib.Kernel.TransformPowers"
+    ],
+    "NonLocalLib.Application.H3BlocksRate": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3Separated"
+    ],
+    "NonLocalLib.Application.H3ClockPaths": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3PositiveClock"
+    ],
+    "NonLocalLib.Application.H3ClockPower": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3ClockTransform"
+    ],
+    "NonLocalLib.Application.H3ClockTransform": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3ClockPaths",
+      "NonLocalLib.Application.H3FifthExponential",
+      "NonLocalLib.Application.H3Separated",
+      "NonLocalLib.Kernel.TransformScale"
+    ],
+    "NonLocalLib.Application.H3CountAttraction": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3InverseLaw",
+      "NonLocalLib.Application.H3NoCeiling"
+    ],
     "NonLocalLib.Application.H3FifthAbsorb": [
       "Mathlib.Tactic.FieldSimp",
       "Mathlib.Tactic.Linarith",
@@ -21423,11 +21485,45 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H3FifthKernelTransform"
     ],
+    "NonLocalLib.Application.H3ForwardLaw": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3Attraction",
+      "NonLocalLib.Application.H3FifthForwardCounts"
+    ],
+    "NonLocalLib.Application.H3InverseLaw": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3ClockPaths"
+    ],
     "NonLocalLib.Application.H3Moments": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.H3NoCeiling": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3ForwardLaw"
+    ],
+    "NonLocalLib.Application.H3PositiveClock": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3FifthCountVersion",
+      "NonLocalLib.Application.H3FifthLaw",
+      "NonLocalLib.Kernel.StableAtoms"
+    ],
+    "NonLocalLib.Application.H3RenewalScaling": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3CountAttraction"
     ],
     "NonLocalLib.Application.H3Scaling": [
       "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
@@ -21436,6 +21532,14 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.H3Separated": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3FifthHistories",
+      "NonLocalLib.Application.H3FifthOrdinary",
+      "NonLocalLib.Kernel.IncrementLimits"
     ],
     "NonLocalLib.Application.H4": [
       "Mathlib.Analysis.SpecialFunctions.Exp",
@@ -24628,6 +24732,13 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H7FifthImpulse"
     ],
+    "NonLocalLib.Application.H7FirstScale": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H7WeightScale"
+    ],
     "NonLocalLib.Application.H7Kernels": [
       "Mathlib.Analysis.Complex.Basic",
       "Mathlib.Tactic.Abel",
@@ -25205,6 +25316,13 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H7SideDual"
+    ],
+    "NonLocalLib.Application.H7WeightScale": [
+      "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H7FifthHistory"
     ],
     "NonLocalLib.Application.H8": [
       "Mathlib.Tactic.FieldSimp",
@@ -37054,6 +37172,7 @@
       "NonLocalLib.Kernel.Delay",
       "NonLocalLib.Kernel.DelayedFlow",
       "NonLocalLib.Kernel.DenseEvolution",
+      "NonLocalLib.Kernel.DeterministicLimits",
       "NonLocalLib.Kernel.DiracBoundary",
       "NonLocalLib.Kernel.DiracKernel",
       "NonLocalLib.Kernel.Directional",
@@ -37109,6 +37228,8 @@
       "NonLocalLib.Kernel.ImplicitEnergy",
       "NonLocalLib.Kernel.ImplicitFlow",
       "NonLocalLib.Kernel.Increment",
+      "NonLocalLib.Kernel.IncrementLimits",
+      "NonLocalLib.Kernel.IndependentLimits",
       "NonLocalLib.Kernel.Interaction",
       "NonLocalLib.Kernel.InverseClock",
       "NonLocalLib.Kernel.InverseContinuity",
@@ -37160,6 +37281,7 @@
       "NonLocalLib.Kernel.PhaseCost",
       "NonLocalLib.Kernel.PhaseLimit",
       "NonLocalLib.Kernel.PhaseStep",
+      "NonLocalLib.Kernel.PositiveTransform",
       "NonLocalLib.Kernel.PowerConcentration",
       "NonLocalLib.Kernel.PowerInverse",
       "NonLocalLib.Kernel.PowerPairing",
@@ -37241,6 +37363,7 @@
       "NonLocalLib.Kernel.SquarePairing",
       "NonLocalLib.Kernel.SquareRates",
       "NonLocalLib.Kernel.Stability",
+      "NonLocalLib.Kernel.StableAtoms",
       "NonLocalLib.Kernel.StoppedIntegral",
       "NonLocalLib.Kernel.StrongGap",
       "NonLocalLib.Kernel.SupportedShift",
@@ -37258,6 +37381,8 @@
       "NonLocalLib.Kernel.TrajectoryStability",
       "NonLocalLib.Kernel.TrajectoryWeak",
       "NonLocalLib.Kernel.TrajectoryWork",
+      "NonLocalLib.Kernel.TransformPowers",
+      "NonLocalLib.Kernel.TransformScale",
       "NonLocalLib.Kernel.Translation",
       "NonLocalLib.Kernel.Transport",
       "NonLocalLib.Kernel.Truncation",
@@ -37705,6 +37830,12 @@
       "Mathlib.Topology.MetricSpace.Cauchy",
       "Mathlib.Topology.MetricSpace.Lipschitz"
     ],
+    "NonLocalLib.Kernel.DeterministicLimits": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.IndependentLimits"
+    ],
     "NonLocalLib.Kernel.DiracBoundary": [
       "Mathlib.MeasureTheory.Integral.DivergenceTheorem",
       "Mathlib.Tactic.Ring",
@@ -38108,6 +38239,21 @@
       "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
       "Mathlib.Tactic.Ring"
     ],
+    "NonLocalLib.Kernel.IncrementLimits": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.IndependentLimits"
+    ],
+    "NonLocalLib.Kernel.IndependentLimits": [
+      "Mathlib.MeasureTheory.Function.ConvergenceInDistribution",
+      "Mathlib.MeasureTheory.Measure.FiniteMeasureProd",
+      "Mathlib.Probability.Independence.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "NonLocalLib.Kernel.Interaction": [
       "Mathlib.MeasureTheory.Integral.Prod",
       "Mathlib.Tactic.FieldSimp",
@@ -38448,6 +38594,14 @@
       "Mathlib.Analysis.Normed.Module.Basic",
       "Mathlib.Analysis.SpecialFunctions.Exp",
       "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Kernel.PositiveTransform": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Function.ConvergenceInDistribution",
+      "Mathlib.Probability.Independence.Integration",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
@@ -39026,6 +39180,14 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Ring"
     ],
+    "NonLocalLib.Kernel.StableAtoms": [
+      "Mathlib.MeasureTheory.Integral.Lebesgue.Markov",
+      "Mathlib.MeasureTheory.Measure.Prod",
+      "Mathlib.Probability.Independence.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "NonLocalLib.Kernel.StoppedIntegral": [
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
       "Mathlib.MeasureTheory.Integral.Prod",
@@ -39141,6 +39303,19 @@
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Kernel.TrajectoryWeak",
       "NonLocalLib.Kernel.WeakKinetic"
+    ],
+    "NonLocalLib.Kernel.TransformPowers": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.TransformScale"
+    ],
+    "NonLocalLib.Kernel.TransformScale": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.PositiveTransform"
     ],
     "NonLocalLib.Kernel.Translation": [
       "Mathlib.MeasureTheory.Function.L2Space",
@@ -262715,6 +262890,751 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted",
+      "module": "NonLocalLib.Application.H3Attraction",
+      "kind": "inductive",
+      "start": 35,
+      "end": 43,
+      "signature": "{Ω : Type u_1} →\n  {W : Type u_2} →\n    [inst : MeasurableSpace Ω] →\n      [inst_1 : MeasurableSpace W] →\n        (P : MeasureTheory.Measure Ω) →\n          (Q : MeasureTheory.Measure W) →\n            [MeasureTheory.IsProbabilityMeasure P] →\n              [MeasureTheory.IsProbabilityMeasure Q] →\n                (ℕ → Ω → ℝ) → (ℕ → ℝ) → (W → ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.waited"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.forward",
+      "module": "NonLocalLib.Application.H3ForwardLaw",
+      "kind": "theorem",
+      "start": 54,
+      "end": 62,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        ∀ {I : Type u_3} [inst_4 : Fintype I],\n          NonLocalLib.Kernel.IndependentLimits.Separated I Q U →\n            NonLocalLib.Application.H3Fifth.Renewal.Forward I P Q (fun r => b ⌊r⌋₊)\n              (NonLocalLib.Application.H3Fifth.Renewal.totals J) U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.normMap",
+        "NonLocalLib.Application.H3.Clock.Attracted.piece",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3.Clock.separated",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.vector"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.nonnegative",
+      "module": "NonLocalLib.Application.H3Attraction",
+      "kind": "theorem",
+      "start": 49,
+      "end": 54,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    ∀ (n : ℕ), ∀ᵐ (ω : Ω) ∂P, 0 ≤ NonLocalLib.Application.H3.Clock.waited J b n ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.waited",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.normMap",
+      "module": "NonLocalLib.Application.H3ForwardLaw",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "(ℕ → ℝ) → ℝ → ℝ →L[ℝ] ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.piece",
+      "module": "NonLocalLib.Application.H3ForwardLaw",
+      "kind": "theorem",
+      "start": 36,
+      "end": 52,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β s t : ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    0 ≤ s →\n      s < t →\n        NonLocalLib.Application.H3.Clock.Law Q U β →\n          NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n            MeasureTheory.TendstoInDistribution\n              (fun r ω =>\n                NonLocalLib.Application.H3.Clock.run r\n                    (NonLocalLib.Application.H3.Clock.Attracted.normMap b r) J ω t -\n                  NonLocalLib.Application.H3.Clock.run r\n                    (NonLocalLib.Application.H3.Clock.Attracted.normMap b r) J ω s)\n              Filter.atTop (fun w => U w t - U w s) (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.normMap",
+        "NonLocalLib.Application.H3.Clock.Attracted.transfer",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_limit",
+        "NonLocalLib.Application.H3.Clock.interval",
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3.Clock.waited",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.follow",
+        "NonLocalLib.Kernel.IndependentLimits.rescale",
+        "NonLocalLib.Kernel.IndependentLimits.same"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.test_sum",
+      "module": "NonLocalLib.Application.H3Attraction",
+      "kind": "theorem",
+      "start": 56,
+      "end": 64,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    ∀ {k : ℕ},\n      0 < k →\n        ∀ {a : ℝ},\n          0 ≤ a →\n            NonLocalLib.Kernel.PositiveTransform.trans P\n                (NonLocalLib.Application.H3.Clock.waited J b k) (a / b k) =\n              NonLocalLib.Kernel.PositiveTransform.trans P\n                (NonLocalLib.Kernel.PositiveTransform.addends J k) a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.nonnegative",
+        "NonLocalLib.Application.H3.Clock.waited",
+        "NonLocalLib.Kernel.PositiveTransform.addends",
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Attracted.transfer",
+      "module": "NonLocalLib.Application.H3Attraction",
+      "kind": "theorem",
+      "start": 66,
+      "end": 83,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β s t : ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    0 ≤ s →\n      s < t →\n        NonLocalLib.Application.H3.Clock.Law Q U β →\n          NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n            Filter.Tendsto\n              (fun r => b ⌊r⌋₊ / b (NonLocalLib.Application.H3.Clock.amount s t r))\n              Filter.atTop (nhds ((t - s) ^ (1 / β)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.nonnegative",
+        "NonLocalLib.Application.H3.Clock.Attracted.test_sum",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.laplace",
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_limit",
+        "NonLocalLib.Application.H3.Clock.amount_ratio",
+        "NonLocalLib.Application.H3.Clock.waited",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals_measurable",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.follow",
+        "NonLocalLib.Kernel.PositiveTransform.addends",
+        "NonLocalLib.Kernel.PositiveTransform.length_ratio",
+        "NonLocalLib.Kernel.PositiveTransform.pos",
+        "NonLocalLib.Kernel.PositiveTransform.scale",
+        "NonLocalLib.Kernel.PositiveTransform.trans",
+        "NonLocalLib.Kernel.PositiveTransform.weak"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law",
+      "module": "NonLocalLib.Application.H3PositiveClock",
+      "kind": "inductive",
+      "start": 28,
+      "end": 38,
+      "signature": "{Ω : Type u_1} →\n  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ → ℝ) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.at_time",
+      "module": "NonLocalLib.Application.H3PositiveClock",
+      "kind": "theorem",
+      "start": 49,
+      "end": 56,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {U : Ω → ℝ → ℝ}\n  {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ {t : ℝ},\n      0 < t →\n        ProbabilityTheory.IdentDistrib (fun ω => U ω t) (fun ω => t ^ (1 / β) * U ω 1) P P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.atomless",
+      "module": "NonLocalLib.Application.H3InverseLaw",
+      "kind": "theorem",
+      "start": 30,
+      "end": 40,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ {t : ℝ}, 0 < t → ∀ (a : ℝ), ∀ᵐ (ω : Ω) ∂P, U ω t ≠ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3.Clock.Law.unit_atom"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.continuous_rate",
+      "module": "NonLocalLib.Application.H3ClockTransform",
+      "kind": "theorem",
+      "start": 44,
+      "end": 60,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    Continuous fun t =>\n      NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1) (max t 0 ^ (1 / β))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.exponent",
+      "module": "NonLocalLib.Application.H3PositiveClock",
+      "kind": "theorem",
+      "start": 46,
+      "end": 46,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {U : Ω → ℝ → ℝ}\n  {β : ℝ}, NonLocalLib.Application.H3.Clock.Law P U β → 1 < 1 / β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.inverse_increments",
+      "module": "NonLocalLib.Application.H3InverseLaw",
+      "kind": "theorem",
+      "start": 43,
+      "end": 61,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∃ s t,\n      0 < s ∧\n        s < t ∧\n          ¬ProbabilityTheory.IndepFun\n              (fun ω =>\n                NonLocalLib.Kernel.InverseClock.inverse (U ω) s -\n                  NonLocalLib.Kernel.InverseClock.inverse (U ω) 0)\n              (fun ω =>\n                NonLocalLib.Kernel.InverseClock.inverse (U ω) t -\n                  NonLocalLib.Kernel.InverseClock.inverse (U ω) s)\n              P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.atomless",
+        "NonLocalLib.Application.H3.Clock.Law.valid",
+        "NonLocalLib.Application.H3.Dependence.dependence",
+        "NonLocalLib.Application.H3.Dependence.modification",
+        "NonLocalLib.Kernel.InverseClock.Path",
+        "NonLocalLib.Kernel.InverseClock.inverse",
+        "NonLocalLib.Kernel.RandomTime.inverse_zero"
+      ],
+      "claim": "H3-t3-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.laplace",
+      "module": "NonLocalLib.Application.H3ClockPower",
+      "kind": "theorem",
+      "start": 31,
+      "end": 59,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    NonLocalLib.Kernel.IndependentLimits.Separated Unit P U →\n      ∀ {t : ℝ},\n        0 < t →\n          NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1) (t ^ (1 / β)) =\n            NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1) 1 ^ t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.continuous_rate",
+        "NonLocalLib.Application.H3.Clock.Law.exponent",
+        "NonLocalLib.Application.H3.Clock.Law.product",
+        "NonLocalLib.Application.H3Fifth.Kinetic.MultiplicativeTime",
+        "NonLocalLib.Application.H3Fifth.Kinetic.MultiplicativeTime.exponential",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.PositiveTransform.pos",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.product",
+      "module": "NonLocalLib.Application.H3ClockTransform",
+      "kind": "theorem",
+      "start": 63,
+      "end": 79,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {U : Ω → ℝ → ℝ}\n  {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    NonLocalLib.Kernel.IndependentLimits.Separated Unit P U →\n      ∀ {s t : ℝ},\n        0 < s →\n          0 < t →\n            NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1)\n                ((s + t) ^ (1 / β)) =\n              NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1)\n                  (s ^ (1 / β)) *\n                NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1)\n                  (t ^ (1 / β))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3.Clock.Law.rate",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.rate",
+      "module": "NonLocalLib.Application.H3ClockTransform",
+      "kind": "theorem",
+      "start": 35,
+      "end": 42,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {U : Ω → ℝ → ℝ}\n  {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ {t : ℝ},\n      0 < t →\n        NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => U ω 1) (t ^ (1 / β)) =\n          ∫ (ω : Ω), Real.exp (-U ω t) ∂P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3.Clock.Law.rises",
+        "NonLocalLib.Kernel.PositiveTransform.dilate",
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.same",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.rises",
+      "module": "NonLocalLib.Application.H3ClockPaths",
+      "kind": "theorem",
+      "start": 32,
+      "end": 38,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {U : Ω → ℝ → ℝ}\n  {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ (s t : ℝ), 0 ≤ s → s < t → ∀ᵐ (ω : Ω) ∂P, U ω s < U ω t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.room",
+      "module": "NonLocalLib.Application.H3ClockPaths",
+      "kind": "theorem",
+      "start": 40,
+      "end": 79,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ (a : ℝ), ∀ᵐ (ω : Ω) ∂P, ∃ t > 0, a < U ω t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3.Clock.Law.exponent"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.unit_atom",
+      "module": "NonLocalLib.Application.H3PositiveClock",
+      "kind": "theorem",
+      "start": 58,
+      "end": 81,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ (x : ℝ), (MeasureTheory.Measure.map (fun ω => U ω 1) P) {x} = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3.Clock.Law.exponent",
+        "NonLocalLib.Kernel.StableAtoms.diffuse"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.Law.valid",
+      "module": "NonLocalLib.Application.H3ClockPaths",
+      "kind": "theorem",
+      "start": 81,
+      "end": 89,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {U : Ω → ℝ → ℝ} {β : ℝ},\n  NonLocalLib.Application.H3.Clock.Law P U β →\n    ∀ᵐ (ω : Ω) ∂P, NonLocalLib.Kernel.InverseClock.Path (U ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.rises",
+        "NonLocalLib.Application.H3.Clock.Law.room",
+        "NonLocalLib.Application.H3.Dependence.valid_paths",
+        "NonLocalLib.Kernel.InverseClock.Path"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.amount",
+      "module": "NonLocalLib.Application.H3BlocksRate",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "ℝ → ℝ → ℝ → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.amount_limit",
+      "module": "NonLocalLib.Application.H3BlocksRate",
+      "kind": "theorem",
+      "start": 45,
+      "end": 53,
+      "signature": "∀ {s t : ℝ},\n  0 ≤ s →\n    s < t →\n      Filter.Tendsto (NonLocalLib.Application.H3.Clock.amount s t) Filter.atTop\n        Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_rate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.amount_rate",
+      "module": "NonLocalLib.Application.H3BlocksRate",
+      "kind": "theorem",
+      "start": 39,
+      "end": 43,
+      "signature": "∀ {s t : ℝ},\n  0 ≤ s →\n    s < t →\n      Filter.Tendsto (fun r => ↑(NonLocalLib.Application.H3.Clock.amount s t r) / r)\n        Filter.atTop (nhds (t - s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.count_mono",
+        "NonLocalLib.Application.H3.Clock.floor_rate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.amount_ratio",
+      "module": "NonLocalLib.Application.H3BlocksRate",
+      "kind": "theorem",
+      "start": 55,
+      "end": 61,
+      "signature": "∀ {s t : ℝ},\n  0 ≤ s →\n    s < t →\n      Filter.Tendsto (fun r => ↑(NonLocalLib.Application.H3.Clock.amount s t r) / ↑⌊r⌋₊)\n        Filter.atTop (nhds (t - s))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_rate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.count_mono",
+      "module": "NonLocalLib.Application.H3Separated",
+      "kind": "theorem",
+      "start": 31,
+      "end": 35,
+      "signature": "∀ {s t : ℝ} (r : ℝ), 0 ≤ s → s ≤ t → ⌊r * s⌋₊ ≤ ⌊r * t⌋₊",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.finite_wait_limit",
+      "module": "NonLocalLib.Application.H3CountAttraction",
+      "kind": "theorem",
+      "start": 49,
+      "end": 88,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β : ℝ} {q : ℝ → ℝ} {I : Type u_3} [inst_4 : Fintype I],\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        NonLocalLib.Kernel.IndependentLimits.Separated I Q U →\n          Filter.Tendsto (fun r => NonLocalLib.Application.H3.Clock.normal b (q r) * r)\n              Filter.atTop (nhds 1) →\n            ∀ (z : I → ℝ),\n              (∀ (i : I), 0 ≤ z i) →\n                (∀ᵐ (ω : Ω) ∂P,\n                    ∀ t ≥ 0,\n                      IsGreatest\n                        {n | NonLocalLib.Application.H3Fifth.Renewal.totals J ω n ≤ t}\n                        (NonLocalLib.Application.H3Fifth.Renewal.renewals J ω t)) ∧\n                  MeasureTheory.TendstoInDistribution\n                    (NonLocalLib.Application.H3Fifth.Renewal.scaledCount q\n                      (NonLocalLib.Application.H3Fifth.Renewal.renewals J) z)\n                    Filter.atTop (NonLocalLib.Application.H3.clockVector U z) (fun x => P)\n                    Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.forward",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.atomless",
+        "NonLocalLib.Application.H3.Clock.Law.valid",
+        "NonLocalLib.Application.H3.Clock.no_ceiling",
+        "NonLocalLib.Application.H3.Clock.normal",
+        "NonLocalLib.Application.H3.Clock.scale_infinite",
+        "NonLocalLib.Application.H3.Dependence.modification",
+        "NonLocalLib.Application.H3.clockVector",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward.shift",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward.version_law",
+        "NonLocalLib.Application.H3Fifth.Renewal.good",
+        "NonLocalLib.Application.H3Fifth.Renewal.joint_count_limit",
+        "NonLocalLib.Application.H3Fifth.Renewal.ordinary",
+        "NonLocalLib.Application.H3Fifth.Renewal.positive_normalizer",
+        "NonLocalLib.Application.H3Fifth.Renewal.renewal_iff",
+        "NonLocalLib.Application.H3Fifth.Renewal.renewals",
+        "NonLocalLib.Application.H3Fifth.Renewal.renewals_measurable",
+        "NonLocalLib.Application.H3Fifth.Renewal.scaledCount",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Application.H3Fifth.Renewal.version",
+        "NonLocalLib.Application.H3Fifth.Renewal.version_measurable",
+        "NonLocalLib.Application.H3Fifth.Renewal.version_values",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.InverseClock.Path",
+        "NonLocalLib.Kernel.InverseClock.inverse"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.floor_rate",
+      "module": "NonLocalLib.Application.H3BlocksRate",
+      "kind": "theorem",
+      "start": 28,
+      "end": 37,
+      "signature": "∀ {t : ℝ}, 0 ≤ t → Filter.Tendsto (fun r => ↑⌊r * t⌋₊ / r) Filter.atTop (nhds t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.interval",
+      "module": "NonLocalLib.Application.H3Separated",
+      "kind": "theorem",
+      "start": 70,
+      "end": 76,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {E : Type u_2} [inst_2 : NormedAddCommGroup E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]\n  [inst_6 : NormedSpace ℝ E] {Y : ℕ → Ω → E} {s t : ℝ},\n  (∀ (j : ℕ), Measurable (Y j)) →\n    ProbabilityTheory.iIndepFun Y P →\n      (∀ (j : ℕ), ProbabilityTheory.IdentDistrib (Y j) (Y 0) P P) →\n        ∀ (r : ℝ) (L : E →L[ℝ] E),\n          0 ≤ s →\n            s < t →\n              ProbabilityTheory.IdentDistrib\n                (fun ω =>\n                  NonLocalLib.Application.H3.Clock.run r L Y ω t -\n                    NonLocalLib.Application.H3.Clock.run r L Y ω s)\n                (fun ω =>\n                  L\n                    (NonLocalLib.Application.H3Fifth.Spatial.walk Y (⌊r * t⌋₊ - ⌊r * s⌋₊)\n                      ω))\n                P P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.count_mono",
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3Fifth.Spatial.independent_block",
+        "NonLocalLib.Application.H3Fifth.Spatial.intervalBlock",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk_diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.no_ceiling",
+      "module": "NonLocalLib.Application.H3NoCeiling",
+      "kind": "theorem",
+      "start": 32,
+      "end": 67,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β : ℝ} {q : ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        Filter.Tendsto q Filter.atTop Filter.atTop →\n          Filter.Tendsto (fun r => NonLocalLib.Application.H3.Clock.normal b (q r) * r)\n              Filter.atTop (nhds 1) →\n            ∀ᵐ (ω : Ω) ∂P, ω ∈ NonLocalLib.Application.H3Fifth.Renewal.good J",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.forward",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.normal",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward",
+        "NonLocalLib.Application.H3Fifth.Renewal.Forward.along",
+        "NonLocalLib.Application.H3Fifth.Renewal.Room",
+        "NonLocalLib.Application.H3Fifth.Renewal.above_limit",
+        "NonLocalLib.Application.H3Fifth.Renewal.good",
+        "NonLocalLib.Application.H3Fifth.Renewal.measurable_room",
+        "NonLocalLib.Application.H3Fifth.Renewal.measure_of_ae",
+        "NonLocalLib.Application.H3Fifth.Renewal.normalizer_small",
+        "NonLocalLib.Application.H3Fifth.Renewal.ordinary",
+        "NonLocalLib.Application.H3Fifth.Renewal.positive_normalizer",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Kernel.IndependentLimits.Separated"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.normal",
+      "module": "NonLocalLib.Application.H3NoCeiling",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "(ℕ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.regular",
+      "module": "NonLocalLib.Application.H3RenewalScaling",
+      "kind": "theorem",
+      "start": 33,
+      "end": 92,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β : ℝ} {q : ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        Filter.Tendsto (fun r => NonLocalLib.Application.H3.Clock.normal b (q r) * r)\n            Filter.atTop (nhds 1) →\n          ∀ (y : ℝ),\n            0 < y → Filter.Tendsto (fun r => q (r * y) / q r) Filter.atTop (nhds (y ^ β))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Attracted.nonnegative",
+        "NonLocalLib.Application.H3.Clock.Attracted.test_sum",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.laplace",
+        "NonLocalLib.Application.H3.Clock.normal",
+        "NonLocalLib.Application.H3.Clock.scale_infinite",
+        "NonLocalLib.Application.H3.Clock.waited",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals_measurable",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.follow",
+        "NonLocalLib.Kernel.IndependentLimits.rescale",
+        "NonLocalLib.Kernel.PositiveTransform.addends",
+        "NonLocalLib.Kernel.PositiveTransform.dilate",
+        "NonLocalLib.Kernel.PositiveTransform.length_ratio",
+        "NonLocalLib.Kernel.PositiveTransform.pos",
+        "NonLocalLib.Kernel.PositiveTransform.strict",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans",
+        "NonLocalLib.Kernel.PositiveTransform.weak"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.renewal_scaling",
+      "module": "NonLocalLib.Application.H3RenewalScaling",
+      "kind": "theorem",
+      "start": 95,
+      "end": 105,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {J : ℕ → Ω → ℝ} {b : ℕ → ℝ}\n  {U : W → ℝ → ℝ} {β : ℝ} {q : ℝ → ℝ} {I : Type u_3} [inst_4 : Fintype I],\n  NonLocalLib.Application.H3.Clock.Attracted P Q J b U →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        NonLocalLib.Kernel.IndependentLimits.Separated I Q U →\n          Filter.Tendsto (fun r => NonLocalLib.Application.H3.Clock.normal b (q r) * r)\n              Filter.atTop (nhds 1) →\n            ∀ (z : I → ℝ),\n              (∀ (i : I), 0 ≤ z i) →\n                (∀ y > 0,\n                    Filter.Tendsto (fun r => q (r * y) / q r) Filter.atTop\n                      (nhds (y ^ β))) ∧\n                  (∀ᵐ (ω : Ω) ∂P,\n                      ∀ t ≥ 0,\n                        IsGreatest\n                          {n | NonLocalLib.Application.H3Fifth.Renewal.totals J ω n ≤ t}\n                          (NonLocalLib.Application.H3Fifth.Renewal.renewals J ω t)) ∧\n                    MeasureTheory.TendstoInDistribution\n                      (NonLocalLib.Application.H3Fifth.Renewal.scaledCount q\n                        (NonLocalLib.Application.H3Fifth.Renewal.renewals J) z)\n                      Filter.atTop (NonLocalLib.Application.H3.clockVector U z)\n                      (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Attracted",
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.finite_wait_limit",
+        "NonLocalLib.Application.H3.Clock.normal",
+        "NonLocalLib.Application.H3.Clock.regular",
+        "NonLocalLib.Application.H3.clockVector",
+        "NonLocalLib.Application.H3Fifth.Renewal.renewals",
+        "NonLocalLib.Application.H3Fifth.Renewal.scaledCount",
+        "NonLocalLib.Application.H3Fifth.Renewal.totals",
+        "NonLocalLib.Kernel.IndependentLimits.Separated"
+      ],
+      "claim": "H3-t3-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.run",
+      "module": "NonLocalLib.Application.H3Separated",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_2} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → ℝ → (E →L[ℝ] E) → (ℕ → Ω → E) → Ω → ℝ → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.scale_infinite",
+      "module": "NonLocalLib.Application.H3CountAttraction",
+      "kind": "theorem",
+      "start": 33,
+      "end": 47,
+      "signature": "∀ {b : ℕ → ℝ} {q : ℝ → ℝ},\n  Filter.Tendsto (fun r => NonLocalLib.Application.H3.Clock.normal b (q r) * r)\n      Filter.atTop (nhds 1) →\n    Filter.Tendsto q Filter.atTop Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.normal",
+        "NonLocalLib.Application.H3Fifth.Renewal.normalizer_small",
+        "NonLocalLib.Application.H3Fifth.Renewal.positive_normalizer"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.separated",
+      "module": "NonLocalLib.Application.H3Separated",
+      "kind": "theorem",
+      "start": 41,
+      "end": 68,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {E : Type u_2}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] [inst_5 : NormedSpace ℝ E] {I : Type u_3} {Y : ℕ → Ω → E},\n  (∀ (j : ℕ), Measurable (Y j)) →\n    ProbabilityTheory.iIndepFun Y P →\n      ∀ (r : ℝ) (L : E →L[ℝ] E),\n        NonLocalLib.Kernel.IndependentLimits.Separated I P\n          (NonLocalLib.Application.H3.Clock.run r L Y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.count_mono",
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3Fifth.Spatial.intervalBlock",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk_diff",
+        "NonLocalLib.Application.H3Fifth.Stopping.future_independent",
+        "NonLocalLib.Application.H3Fifth.Stopping.history",
+        "NonLocalLib.Kernel.IndependentLimits.Separated"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Clock.waited",
+      "module": "NonLocalLib.Application.H3Attraction",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{Ω : Type u_1} → (ℕ → Ω → ℝ) → (ℕ → ℝ) → ℕ → Ω → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Renewal.totals"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.H3.Dependence.Curves",
       "module": "NonLocalLib.Application.H3FifthPartition",
       "kind": "inductive",
@@ -299101,6 +300021,117 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.first_step",
+      "module": "NonLocalLib.Application.H7FirstScale",
+      "kind": "theorem",
+      "start": 48,
+      "end": 59,
+      "signature": "∀ {α τ : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  {A : E →ₗ[ℝ] E} {U : ℕ → E} {N : ℕ},\n  0 < α →\n    α < 1 →\n      1 ≤ N →\n        U 0 ≠ 0 →\n          NonLocalLib.Application.H7Continue.L1Equation α τ N A U →\n            ¬NonLocalLib.Application.H7.Fifth.Rows 1 α τ N A U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H7.Comparison.leading_gt_one",
+        "NonLocalLib.Application.H7.Comparison.separate",
+        "NonLocalLib.Application.H7.Fifth.Rows",
+        "NonLocalLib.Application.H7.Fifth.rows_L1",
+        "NonLocalLib.Application.H7.Fifth.rows_first",
+        "NonLocalLib.Application.H7Continue.L1Equation",
+        "NonLocalLib.Application.H7Continue.b"
+      ],
+      "claim": "H7-t4-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.gamma_inside",
+      "module": "NonLocalLib.Application.H7WeightScale",
+      "kind": "theorem",
+      "start": 25,
+      "end": 38,
+      "signature": "∀ {α : ℝ}, 0 < α → α < 1 → Real.Gamma (2 - α) < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.leading_gt_one",
+      "module": "NonLocalLib.Application.H7WeightScale",
+      "kind": "theorem",
+      "start": 40,
+      "end": 44,
+      "signature": "∀ {α : ℝ}, 0 < α → α < 1 → 1 < NonLocalLib.Application.H7Continue.b α 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H7.Comparison.gamma_inside",
+        "NonLocalLib.Application.H7Continue.b"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.normalized",
+      "module": "NonLocalLib.Application.H7FirstScale",
+      "kind": "theorem",
+      "start": 26,
+      "end": 39,
+      "signature": "∀ {α τ : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  {A : E →ₗ[ℝ] E} {U : ℕ → E},\n  0 < α →\n    α < 1 →\n      ∀ (k : ℕ) (F : E),\n        NonLocalLib.Application.H7Continue.b α 0 • U (k + 1) + τ ^ α • A (U (k + 1)) =\n            NonLocalLib.Application.H7.Fifth.history α U (k + 1) + τ ^ α • F ↔\n          U (k + 1) + (τ ^ α / NonLocalLib.Application.H7Continue.b α 0) • A (U (k + 1)) =\n            (NonLocalLib.Application.H7Continue.b α 0)⁻¹ •\n                NonLocalLib.Application.H7.Fifth.history α U (k + 1) +\n              (τ ^ α / NonLocalLib.Application.H7Continue.b α 0) • F",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H7.Comparison.leading_gt_one",
+        "NonLocalLib.Application.H7.Fifth.history",
+        "NonLocalLib.Application.H7Continue.b"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.separate",
+      "module": "NonLocalLib.Application.H7FirstScale",
+      "kind": "theorem",
+      "start": 41,
+      "end": 45,
+      "signature": "∀ {α : ℝ} {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E],\n  0 < α →\n    α < 1 →\n      ∀ {u s r : E},\n        NonLocalLib.Application.H7Continue.b α 0 • u + s = r → u + s = r → u = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H7.Comparison.leading_gt_one",
+        "NonLocalLib.Application.H7Continue.b"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H7.Comparison.weights",
+      "module": "NonLocalLib.Application.H7WeightScale",
+      "kind": "theorem",
+      "start": 46,
+      "end": 64,
+      "signature": "∀ {α : ℝ},\n  0 < α →\n    α < 1 →\n      (∀ (n : ℕ), 0 < NonLocalLib.Application.H7Continue.b α n) ∧\n        Antitone (NonLocalLib.Application.H7Continue.b α) ∧\n          ∃ m,\n            0 < m ∧\n              1 <\n                NonLocalLib.Application.H7Continue.b α 0 -\n                  NonLocalLib.Application.H7Continue.b α m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H7.Comparison.leading_gt_one",
+        "NonLocalLib.Application.H7Continue.W",
+        "NonLocalLib.Application.H7Continue.anti_W",
+        "NonLocalLib.Application.H7Continue.b",
+        "NonLocalLib.Application.H7Continue.mass_b",
+        "NonLocalLib.Application.H7Continue.pos_W",
+        "NonLocalLib.Application.H7Continue.upper_W"
+      ]
     },
     {
       "name": "NonLocalLib.Application.H7.Fifth.Accretive",
@@ -544419,6 +545450,159 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.IndependentLimits.Separated",
+      "module": "NonLocalLib.Kernel.IncrementLimits",
+      "kind": "definition",
+      "start": 29,
+      "end": 31,
+      "signature": "{Ω : Type u_1} →\n  [inst : MeasurableSpace Ω] →\n    {E : Type u_4} →\n      [NormedAddCommGroup E] →\n        [MeasurableSpace E] → Type u_6 → MeasureTheory.Measure Ω → (Ω → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.appendAt",
+      "module": "NonLocalLib.Kernel.IncrementLimits",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{E : Type u_4} →\n  [NormedAddCommGroup E] → {I : Type u_5} → ℝ → (I → ℝ) → (I → E) × E → I → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.append_cont",
+      "module": "NonLocalLib.Kernel.IncrementLimits",
+      "kind": "theorem",
+      "start": 37,
+      "end": 44,
+      "signature": "∀ {E : Type u_4} [inst : NormedAddCommGroup E] {I : Type u_5} (a : ℝ) (z : I → ℝ),\n  Continuous (NonLocalLib.Kernel.IndependentLimits.appendAt a z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.IndependentLimits.appendAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.append_exact",
+      "module": "NonLocalLib.Kernel.IncrementLimits",
+      "kind": "theorem",
+      "start": 47,
+      "end": 54,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_4} [inst : NormedAddCommGroup E] {I : Type u_5} {s a : ℝ},\n  s < a →\n    ∀ (z : I → ℝ),\n      (∀ (i : I), z i = a ∨ z i ≤ s) →\n        ∀ (X : Ω → ℝ → E),\n          (NonLocalLib.Kernel.IndependentLimits.appendAt a z ∘ fun ω =>\n              (fun i => X ω (min (z i) s), X ω a - X ω s)) =\n            fun ω i => X ω (z i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.IndependentLimits.appendAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.deterministic",
+      "module": "NonLocalLib.Kernel.DeterministicLimits",
+      "kind": "theorem",
+      "start": 34,
+      "end": 39,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {E : Type u_4} [inst_4 : MetricSpace E] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] {f : ι → E} {z : E},\n  Filter.Tendsto f l (nhds z) →\n    MeasureTheory.TendstoInDistribution (fun i x => f i) l (fun x => z) (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.follow",
+      "module": "NonLocalLib.Kernel.DeterministicLimits",
+      "kind": "theorem",
+      "start": 27,
+      "end": 31,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {E : Type u_4} [inst_4 : MetricSpace E] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] {κ : Type u_5} {u : Filter κ} {f : κ → ι} {X : ι → Ω → E}\n  {Y : W → E},\n  MeasureTheory.TendstoInDistribution X l Y (fun x => P) Q →\n    Filter.Tendsto f u l →\n      MeasureTheory.TendstoInDistribution (fun n => X (f n)) u Y (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.pair",
+      "module": "NonLocalLib.Kernel.IndependentLimits",
+      "kind": "theorem",
+      "start": 29,
+      "end": 45,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {E : Type u_4} [inst_4 : MetricSpace E] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] [SecondCountableTopology E] {F : Type u_5}\n  [inst_8 : MetricSpace F] [inst_9 : MeasurableSpace F] [inst_10 : BorelSpace F]\n  [inst_11 : SecondCountableTopology F] {X : ι → Ω → E} {Y : ι → Ω → F} {A : W → E}\n  {B : W → F},\n  MeasureTheory.TendstoInDistribution X l A (fun x => P) Q →\n    MeasureTheory.TendstoInDistribution Y l B (fun x => P) Q →\n      (∀ (i : ι), ProbabilityTheory.IndepFun (X i) (Y i) P) →\n        ProbabilityTheory.IndepFun A B Q →\n          MeasureTheory.TendstoInDistribution (fun i ω => (X i ω, Y i ω)) l\n            (fun w => (A w, B w)) (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.rescale",
+      "module": "NonLocalLib.Kernel.DeterministicLimits",
+      "kind": "theorem",
+      "start": 41,
+      "end": 45,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {X : ι → Ω → ℝ} {Y : W → ℝ} {f : ι → ℝ} {z : ℝ},\n  MeasureTheory.TendstoInDistribution X l Y (fun x => P) Q →\n    Filter.Tendsto f l (nhds z) →\n      MeasureTheory.TendstoInDistribution (fun i ω => f i * X i ω) l (fun w => z * Y w)\n        (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.IndependentLimits.deterministic",
+        "NonLocalLib.Kernel.IndependentLimits.pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.same",
+      "module": "NonLocalLib.Kernel.IndependentLimits",
+      "kind": "theorem",
+      "start": 48,
+      "end": 57,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {E : Type u_4} [inst_4 : MetricSpace E] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] {X Y : ι → Ω → E} {A B : W → E},\n  MeasureTheory.TendstoInDistribution X l A (fun x => P) Q →\n    (∀ (i : ι), ProbabilityTheory.IdentDistrib (X i) (Y i) P P) →\n      ProbabilityTheory.IdentDistrib A B Q Q →\n        MeasureTheory.TendstoInDistribution Y l B (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.IndependentLimits.vector",
+      "module": "NonLocalLib.Kernel.IncrementLimits",
+      "kind": "theorem",
+      "start": 56,
+      "end": 116,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {ι : Type u_3} {l : Filter ι}\n  {E : Type u_4} [inst_4 : NormedAddCommGroup E] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] [inst_7 : SecondCountableTopology E] {I : Type u_5}\n  [inst_8 : Fintype I] {X : ι → Ω → ℝ → E} {A : W → ℝ → E},\n  (∀ (n : ι), ∀ᵐ (ω : Ω) ∂P, X n ω 0 = 0) →\n    (∀ᵐ (w : W) ∂Q, A w 0 = 0) →\n      (∀ (n : ι), NonLocalLib.Kernel.IndependentLimits.Separated I P (X n)) →\n        NonLocalLib.Kernel.IndependentLimits.Separated I Q A →\n          (∀ (s t : ℝ),\n              0 ≤ s →\n                s < t →\n                  MeasureTheory.TendstoInDistribution (fun n ω => X n ω t - X n ω s) l\n                    (fun w => A w t - A w s) (fun x => P) Q) →\n            ∀ (z : I → ℝ),\n              (∀ (i : I), 0 ≤ z i) →\n                MeasureTheory.TendstoInDistribution (fun n ω i => X n ω (z i)) l\n                  (fun w i => A w (z i)) (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.appendAt",
+        "NonLocalLib.Kernel.IndependentLimits.append_cont",
+        "NonLocalLib.Kernel.IndependentLimits.append_exact",
+        "NonLocalLib.Kernel.IndependentLimits.pair"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.Interaction.Covers",
       "module": "NonLocalLib.Kernel.Interaction",
       "kind": "inductive",
@@ -553714,6 +554898,246 @@
         "NonLocalLib.Kernel.PhaseStep.propagate",
         "NonLocalLib.Kernel.PhaseStep.step",
         "NonLocalLib.Kernel.PhaseStep.triangle"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.addends",
+      "module": "NonLocalLib.Kernel.TransformPowers",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "{Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.antitone",
+      "module": "NonLocalLib.Kernel.TransformScale",
+      "kind": "theorem",
+      "start": 33,
+      "end": 40,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℝ},\n  Measurable X →\n    (∀ᵐ (ω : Ω) ∂P, 0 ≤ X ω) → Antitone (NonLocalLib.Kernel.PositiveTransform.trans P X)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.int",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.dilate",
+      "module": "NonLocalLib.Kernel.TransformScale",
+      "kind": "theorem",
+      "start": 26,
+      "end": 31,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {X : Ω → ℝ}\n  {a : ℝ},\n  (∀ᵐ (ω : Ω) ∂P, 0 ≤ X ω) →\n    0 ≤ a →\n      NonLocalLib.Kernel.PositiveTransform.trans P (fun ω => a * X ω) 1 =\n        NonLocalLib.Kernel.PositiveTransform.trans P X a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.eval",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 38,
+      "end": 40,
+      "signature": "∀ {a x : ℝ},\n  0 ≤ a → 0 ≤ x → (NonLocalLib.Kernel.PositiveTransform.test a) x = Real.exp (-a * x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.int",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 44,
+      "end": 50,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℝ},\n  Measurable X →\n    ∀ (a : ℝ),\n      MeasureTheory.Integrable\n        (fun ω => (NonLocalLib.Kernel.PositiveTransform.test a) (X ω)) P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.length_ratio",
+      "module": "NonLocalLib.Kernel.TransformPowers",
+      "kind": "theorem",
+      "start": 47,
+      "end": 53,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {a : ℝ} {Z : ℕ → Ω → ℝ},\n  (∀ (j : ℕ), Measurable (Z j)) →\n    ProbabilityTheory.iIndepFun Z P →\n      (∀ (j : ℕ), ProbabilityTheory.IdentDistrib (Z j) (Z 0) P P) →\n        (∀ (j : ℕ), ∀ᵐ (ω : Ω) ∂P, 0 ≤ Z j ω) →\n          0 ≤ a →\n            ∀ {n : ℕ},\n              0 < n →\n                ∀ (m : ℕ),\n                  NonLocalLib.Kernel.PositiveTransform.trans P\n                      (NonLocalLib.Kernel.PositiveTransform.addends Z m) a =\n                    NonLocalLib.Kernel.PositiveTransform.trans P\n                        (NonLocalLib.Kernel.PositiveTransform.addends Z n) a ^\n                      (↑m / ↑n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.addends",
+        "NonLocalLib.Kernel.PositiveTransform.pos",
+        "NonLocalLib.Kernel.PositiveTransform.power",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.pos",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 52,
+      "end": 53,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℝ},\n  Measurable X → ∀ (a : ℝ), 0 < NonLocalLib.Kernel.PositiveTransform.trans P X a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.int",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.power",
+      "module": "NonLocalLib.Kernel.TransformPowers",
+      "kind": "theorem",
+      "start": 30,
+      "end": 45,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {a : ℝ}\n  {Z : ℕ → Ω → ℝ},\n  (∀ (j : ℕ), Measurable (Z j)) →\n    ProbabilityTheory.iIndepFun Z P →\n      (∀ (j : ℕ), ProbabilityTheory.IdentDistrib (Z j) (Z 0) P P) →\n        (∀ (j : ℕ), ∀ᵐ (ω : Ω) ∂P, 0 ≤ Z j ω) →\n          0 ≤ a →\n            ∀ (n : ℕ),\n              NonLocalLib.Kernel.PositiveTransform.trans P\n                  (NonLocalLib.Kernel.PositiveTransform.addends Z n) a =\n                NonLocalLib.Kernel.PositiveTransform.trans P (Z 0) a ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.addends",
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.same",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.same",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 71,
+      "end": 72,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W} {X : Ω → ℝ} {Y : W → ℝ},\n  ProbabilityTheory.IdentDistrib X Y P Q →\n    ∀ (a : ℝ),\n      NonLocalLib.Kernel.PositiveTransform.trans P X a =\n        NonLocalLib.Kernel.PositiveTransform.trans Q Y a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.scale",
+      "module": "NonLocalLib.Kernel.TransformScale",
+      "kind": "theorem",
+      "start": 42,
+      "end": 63,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {Y : W → ℝ} {a : ℝ} {ι : Type u_3}\n  {l : Filter ι} {Z : ι → Ω → ℝ} {u : ι → ℝ},\n  MeasureTheory.TendstoInDistribution Z l Y (fun x => P) Q →\n    (∀ (i : ι), Measurable (Z i)) →\n      (∀ (i : ι), ∀ᵐ (ω : Ω) ∂P, 0 ≤ Z i ω) →\n        Measurable Y →\n          (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n            0 < a →\n              Filter.Tendsto\n                  (fun i => NonLocalLib.Kernel.PositiveTransform.trans P (Z i) (u i)) l\n                  (nhds (NonLocalLib.Kernel.PositiveTransform.trans Q Y a)) →\n                Filter.Tendsto u l (nhds a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.antitone",
+        "NonLocalLib.Kernel.PositiveTransform.strict",
+        "NonLocalLib.Kernel.PositiveTransform.trans",
+        "NonLocalLib.Kernel.PositiveTransform.weak"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.strict",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 55,
+      "end": 68,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℝ} {a b : ℝ},\n  Measurable X →\n    (∀ᵐ (ω : Ω) ∂P, 0 < X ω) →\n      0 ≤ a →\n        a < b →\n          NonLocalLib.Kernel.PositiveTransform.trans P X b <\n            NonLocalLib.Kernel.PositiveTransform.trans P X a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.int",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.test",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "definition",
+      "start": 27,
+      "end": 36,
+      "signature": "ℝ → BoundedContinuousFunction ℝ ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.trans",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "definition",
+      "start": 42,
+      "end": 42,
+      "signature": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.PositiveTransform.weak",
+      "module": "NonLocalLib.Kernel.PositiveTransform",
+      "kind": "theorem",
+      "start": 74,
+      "end": 78,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] {Y : W → ℝ} {ι : Type u_3}\n  {l : Filter ι} {Z : ι → Ω → ℝ},\n  MeasureTheory.TendstoInDistribution Z l Y (fun x => P) Q →\n    ∀ (a : ℝ),\n      Filter.Tendsto (fun i => NonLocalLib.Kernel.PositiveTransform.trans P (Z i) a) l\n        (nhds (NonLocalLib.Kernel.PositiveTransform.trans Q Y a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
       ]
     },
     {
@@ -565348,6 +566772,51 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.StableAtoms.at_atom",
+      "module": "NonLocalLib.Kernel.StableAtoms",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {μ : MeasureTheory.Measure ℝ} {a : ℝ},\n  0 < μ {a} → ∀ {p : ℝ → Prop}, (∀ᵐ (x : ℝ) ∂μ, p x) → p a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.StableAtoms.diffuse",
+      "module": "NonLocalLib.Kernel.StableAtoms",
+      "kind": "theorem",
+      "start": 49,
+      "end": 74,
+      "signature": "∀ {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ] {c : ℝ},\n  2 < c →\n    (∀ᵐ (x : ℝ) ∂μ, 0 < x) →\n      (∀ (a : ℝ), μ {a} = (μ.prod μ) {x | x.1 + x.2 = c * a}) → ∀ (x : ℝ), μ {x} = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.StableAtoms.at_atom",
+        "NonLocalLib.Kernel.StableAtoms.largest"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.StableAtoms.largest",
+      "module": "NonLocalLib.Kernel.StableAtoms",
+      "kind": "theorem",
+      "start": 26,
+      "end": 41,
+      "signature": "∀ {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ] {x : ℝ},\n  0 < μ {x} →\n    ∃ a, 0 < μ {a} ∧ (∀ (z : ℝ), μ {z} ≤ μ {a}) ∧ ∀ (z : ℝ), μ {a} ≤ μ {z} → z ≤ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.StoppedIntegral.Model",
       "module": "NonLocalLib.Kernel.StoppedIntegral",
       "kind": "inductive",
@@ -569271,16 +570740,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1788,
-    "usedKernelTheorems": 1693,
-    "applicationTheorems": 16894,
-    "mappedTheorems": 1407,
+    "kernelTheorems": 1810,
+    "usedKernelTheorems": 1715,
+    "applicationTheorems": 16929,
+    "mappedTheorems": 1410,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "f5966331543568c3ec2b714897169638fd78e2702daf2152007df51fd597add9",
+    "NonLocalLib/Application.lean": "9210c4bd94f0266b3a1c15adefb7ada11062b3a9e5018b09afa14a46ac1d6808",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -571316,6 +572785,12 @@
     "NonLocalLib/Application/H10Offset.lean": "d6e4589faa3244bb50fe6852eb297f9d60f8a6a1033a843cb8227c6258ab7c49",
     "NonLocalLib/Application/H1Adjoint.lean": "6a9b216d7fdb435524ea2949e90c96d68e49998bedad46cb9ed14bf7246f2fdd",
     "NonLocalLib/Application/H3.lean": "85328df73adeffff253e6ebe021ee65f15aab6063da03a0644be1d5a6ebaf67c",
+    "NonLocalLib/Application/H3Attraction.lean": "5239f986b2b4b15010de6e7ed8d0f36bbd8cf3d8283f82c4adfd48f1563e88a6",
+    "NonLocalLib/Application/H3BlocksRate.lean": "6d936c1534a6485981a98564755099708adbc71ccb89c6423b28d20c5ee4d873",
+    "NonLocalLib/Application/H3ClockPaths.lean": "00a1d769bb81cc08c02d3f1345dfedce9cc833c1d97126adf511fae314cedba6",
+    "NonLocalLib/Application/H3ClockPower.lean": "50fb02ee0ffe2e31b3a482db45b0387dccce6335d7509a582ba0d02e9655fce5",
+    "NonLocalLib/Application/H3ClockTransform.lean": "ae1f46e817cc161d4e80551ea2d509216d1e37183fb5c2c8b5d62f332ac0b61d",
+    "NonLocalLib/Application/H3CountAttraction.lean": "54374fa97c9bb9d25b2d69c6a5d85dedf92a4dd261bc2c21cfc00a9a367139e3",
     "NonLocalLib/Application/H3FifthAbsorb.lean": "131289bf8050c4020d5a1386841d461b2b1148d9486cfc3d1025aa028792d369",
     "NonLocalLib/Application/H3FifthAnnulus.lean": "7ab29a9d1ef77ffac06a96500f1e57442f3751ebbdada9556f74837d55ce3e4f",
     "NonLocalLib/Application/H3FifthAtOrigin.lean": "3315ae302d741b36c94067dac619c981f2b1de1c4bbff7a368381a558a6913c9",
@@ -571445,8 +572920,14 @@
     "NonLocalLib/Application/H3FifthWeak.lean": "32c478663454ec9425d5e8fc50cc73695961b9807a1ac1b6d7e3ab7826e23075",
     "NonLocalLib/Application/H3FifthWeakIntegrals.lean": "d10265106351bae849a6c9a94b195b5497f99a97bceea38ddcd68436348febe3",
     "NonLocalLib/Application/H3FifthWeight.lean": "2bd450632085ad0a47f3ef2c10e574d95a27586b47f85aeda6e1dd74dd59c0e3",
+    "NonLocalLib/Application/H3ForwardLaw.lean": "d96d97023dcfc7fc8ac74330f341d788c7142f9b48581d46ed2522b0b26a94ae",
+    "NonLocalLib/Application/H3InverseLaw.lean": "0b8030a818eef57e4d31b8ac0cde01cc3df4aa6ffaceae6c9ac0a696a9d74c49",
     "NonLocalLib/Application/H3Moments.lean": "52c23f3d0c7c557036743cdcb3069b5effb481ba7e34dd0fb7f69c4767fcefc9",
+    "NonLocalLib/Application/H3NoCeiling.lean": "e17f3e291b93af88cf3c96702ee44186c7352c613bfdb8eba3e41c1dce9724df",
+    "NonLocalLib/Application/H3PositiveClock.lean": "0048e166843b0c2cec3e377999929cf2a32038a9483ee894cfa7c41379860a71",
+    "NonLocalLib/Application/H3RenewalScaling.lean": "2ca52277f666612bfe60134404f610a1e4bad17250f7701c02e15b2e8af333e1",
     "NonLocalLib/Application/H3Scaling.lean": "55ba3f66588f454abd5389737bf22bbd4efe9e19c6ccf4809fcf8335d9dadd23",
+    "NonLocalLib/Application/H3Separated.lean": "ee3db5a5be6951467f98f46ec11fea63f1bd988a98386ca2b14cc482f70a4455",
     "NonLocalLib/Application/H4.lean": "0412496de6aff6a5df34235128e8011e30d8a8069b5f7e6d73732e1cbaf426da",
     "NonLocalLib/Application/H4Brownian.lean": "6cdac8c277861635ec372b3cac46d71df6323064791bfbf1c230f97887323221",
     "NonLocalLib/Application/H4FifthBasis.lean": "689ea003b0be2e6c8be56005b4c15aed5cd9d9358d38715adbefcf1cba3855ce",
@@ -571893,6 +573374,7 @@
     "NonLocalLib/Application/H7FifthUnit.lean": "469b5932e29e9968dd312f33680fe0f30aba1ba908145e73e7a9bf15b5aa4730",
     "NonLocalLib/Application/H7FifthVariational.lean": "0da2caafc97d684b1e4a78b8f0db22490093bb9c994cc016dab9cbdbb2546574",
     "NonLocalLib/Application/H7FifthZero.lean": "bbcc1b8344ad8bd0554816f589038d4b7c75ce67c85bd9e0e8bc02b63c96fe48",
+    "NonLocalLib/Application/H7FirstScale.lean": "314eb69165a71bce5f802d70945968df0dbcd6523f7e2fc999c1371801c8ce7a",
     "NonLocalLib/Application/H7Kernels.lean": "73d121e4a62b6d0c5b0fca0d7030917ce9ee9748d29d0f7f00fc2cdb6015d45e",
     "NonLocalLib/Application/H7SideAbel.lean": "c2de4ad38659c4bffcb083236ba86078875db032663a8f65a50f0337704ff68c",
     "NonLocalLib/Application/H7SideAdjoint.lean": "39cef16b0b796e6ec97e78b46e6055da05b9868a5ba6ff9a4a92e4055b3dc5fd",
@@ -571974,6 +573456,7 @@
     "NonLocalLib/Application/H7SideUnit.lean": "9a727127bfab92047ecf9d16991d4305f36057aa132df6a4932dcd081a814a7d",
     "NonLocalLib/Application/H7SideWedge.lean": "bca3ce77294af2d3543e9dd5d755a43fa4f2c8092673a9a3f77a76db17fa40a2",
     "NonLocalLib/Application/H7SideWeights.lean": "34495bb08c3a99e8ca506ab610a646a210753759879b2dd8dbb3d4eab65c6ad3",
+    "NonLocalLib/Application/H7WeightScale.lean": "54ff5ca8d4862d1544d8cc2053e3b12e4de51e003c7c778bf49425220d9b5803",
     "NonLocalLib/Application/H8.lean": "54e718b3127103d094ef0aa7743da4780c87fc9d5c229302ce89b9810cb37d9a",
     "NonLocalLib/Application/H8Complete.lean": "67e5f4c6b824076806bdfee7e0722906885b818498abfb4f96261f5e2085d9ac",
     "NonLocalLib/Application/H8CompleteBarrier.lean": "4f3625ca5ed3d3e231c557e20f38f49aaf98674b534826609c173f4a1f809d65",
@@ -573475,7 +574958,7 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "c1c101337ce6d0cb87684fea19a1f82ddf228d33c9fe3331b76056fed0f749b8",
+    "NonLocalLib/Kernel.lean": "f192c15be560fe7922b50e09f83da4df2bc2d883cc15d4ce2dbcb6318a6bc16c",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/Angular.lean": "9162d945f9d387a08a7fa4e34657f2700637b07565d1899fbd79b240a5c1a884",
     "NonLocalLib/Kernel/AngularAverage.lean": "a6922fbd1a3aad9068f7b7876ea3174ba9b006cf1e7566671cfc12a94c55e3b1",
@@ -573537,6 +575020,7 @@
     "NonLocalLib/Kernel/Delay.lean": "3ba4177ebb41d4d0b04992fcb2f792e7aacc7fb130273fefc2331586bd1ee49f",
     "NonLocalLib/Kernel/DelayedFlow.lean": "6c0e4ea2a2f868ca8433154f533b197f98d630a0614afc6645dfafe8284076a8",
     "NonLocalLib/Kernel/DenseEvolution.lean": "c65b477f37e4b29024bc1b51c21ddcdbf6e8fa1eb958d60a1325ab893174abbc",
+    "NonLocalLib/Kernel/DeterministicLimits.lean": "2e543bcaef454171fbeae49174979ba121c622fcd5ad0ab09dc4239711cfb381",
     "NonLocalLib/Kernel/DiracBoundary.lean": "7a0a42ee27e52e44c3748806af4c900a41da3b2c39d91271e2d832b051ac6bb2",
     "NonLocalLib/Kernel/DiracKernel.lean": "637cff0e5228a0dccb69b0fc9578f13a555fb655cf5a0916e2c6bcab09ea4e7c",
     "NonLocalLib/Kernel/Directional.lean": "0bfddf182bdc6465c6cd3a799920030f1a857b66a1686649946547e66f539b73",
@@ -573592,6 +575076,8 @@
     "NonLocalLib/Kernel/ImplicitEnergy.lean": "359abe2300c22df575ccc85ac9c8af8fcffb626f97fcff1ac3c30ba5fc94fbbd",
     "NonLocalLib/Kernel/ImplicitFlow.lean": "8900303f0a1d13d673c5eec9082a5579715a12af8d7da08e462caa43aea8df7d",
     "NonLocalLib/Kernel/Increment.lean": "47e26e81401cd96406ad675820ff7ae2cda48ebec5bafd95ac4e18cebb53ff38",
+    "NonLocalLib/Kernel/IncrementLimits.lean": "a9c259c0dbcb05d3cc2452b6dab1e356cae466cb79e6c71eaedb207e32415e82",
+    "NonLocalLib/Kernel/IndependentLimits.lean": "3aad88f8b1087fa14714ead41844a3351f5a865558496cd6262ffc91585aec5a",
     "NonLocalLib/Kernel/Interaction.lean": "910a697a8244e03cef10b43dee50f3dd4bd3a7cbbb71886f06c900b1df52a1b8",
     "NonLocalLib/Kernel/InverseClock.lean": "fb9d038e315f73e239990f06edb0af5b90ea5f06ac6bf00e7a7bdd883ec4bbda",
     "NonLocalLib/Kernel/InverseContinuity.lean": "74c6a5373e50bf4212c0f98745e3431b68f08c98a35986de50272a8a60f5155c",
@@ -573643,6 +575129,7 @@
     "NonLocalLib/Kernel/PhaseCost.lean": "164cfe238f32e1a0b1cb0503751c504fa609718a8c63c305ee1bb1d434a05582",
     "NonLocalLib/Kernel/PhaseLimit.lean": "966e2071dd3756114a69a0c6e102daffc495af2a7359fbe5b599787bf9f0c59f",
     "NonLocalLib/Kernel/PhaseStep.lean": "dc235b3a064f5555e24db4e5bd760164c7f7ffca2b2d188778bd7840937b367d",
+    "NonLocalLib/Kernel/PositiveTransform.lean": "976c8cd521d262fbe0a0e0e69de9983c933585c95b0ca3d7e4ef1ddb0ba1d042",
     "NonLocalLib/Kernel/PowerConcentration.lean": "1a52d5e5aaffe011be99aaa9b1efcd94b772caee69481ea730bc194820c9d8df",
     "NonLocalLib/Kernel/PowerInverse.lean": "9bd60fa8ee25192d39ea602f2cf3dd34274f3315c3c40461280e52e28353df51",
     "NonLocalLib/Kernel/PowerPairing.lean": "7da536dcf24577497d349a7824f211b03c0116a1a90714d54b0d8247b9f96d32",
@@ -573724,6 +575211,7 @@
     "NonLocalLib/Kernel/SquarePairing.lean": "417e3495e7b809d7b883bb8745c3fbf9507c8f046d99bc3ee608a2d8e706cc32",
     "NonLocalLib/Kernel/SquareRates.lean": "f47ee9f280eefefd52a63d519fc4f31d26a6ccba1b4b98709dd147aff5c34a89",
     "NonLocalLib/Kernel/Stability.lean": "0e5066f57442e15bb08a3184be5fd57990e39c8bb29d8b888048422497485a66",
+    "NonLocalLib/Kernel/StableAtoms.lean": "c7c247cde7bc9f009bdbc6091c923bd86d07414427427b989dca5ecce06476b0",
     "NonLocalLib/Kernel/StoppedIntegral.lean": "60571d6108af44b63439b0eb7cd881ec0679bd9803fd9d7acb5cbcfba990521f",
     "NonLocalLib/Kernel/StrongGap.lean": "4f8b976d9f1cea94d18f92fa29c04fd521858ff8c69d967ecd6260cfefdc5c3f",
     "NonLocalLib/Kernel/SupportedShift.lean": "5ea80bb125bb12833dd1ff8a3ef4c9887b0a8b9605893e55c7d6123bf7bf1820",
@@ -573741,6 +575229,8 @@
     "NonLocalLib/Kernel/TrajectoryStability.lean": "5c1d3dd21baf26feae5317c43f7ec27e981361cc3e2f0cfb89424594ab17d704",
     "NonLocalLib/Kernel/TrajectoryWeak.lean": "7d49277f7f2a622ffb236db7a84283c4f819bcedd52cee2356c83719d6a26236",
     "NonLocalLib/Kernel/TrajectoryWork.lean": "aa9fb1a6b29d5f6cff81eaf23df308082fcf99afd95413ae9d5bfc904d0e8680",
+    "NonLocalLib/Kernel/TransformPowers.lean": "78ee3e82f27ade13b75664135d42187ba6748e5991903f5ade74fafe7b25b88f",
+    "NonLocalLib/Kernel/TransformScale.lean": "5e9656415f09d42fd4cfab1424767d88da40e86d846f94292fdb39058d5cdd97",
     "NonLocalLib/Kernel/Translation.lean": "0a0392c23cedff2136568880278efa960c8b2d7e57f52d01bef267b5ebf7e07f",
     "NonLocalLib/Kernel/Transport.lean": "8b6379f2751590d94da6d59947dca4f525c9d10cf380c1c6f87fdff5efd29adf",
     "NonLocalLib/Kernel/Truncation.lean": "59ac59fc035844056c37aae3765cdcaf817d61f40fb860b22ca806dd1dcfd7e3",
@@ -573756,7 +575246,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "f96368192c0ad4e9989c7352933b0b867ffc1d2137cdc95fcbd58ce026323160",
+    "editions.json": "aa9fb5c004d717b2a924ab83823ad1bb5a00a439d149406838f93f13cf7eb4a8",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -573765,7 +575255,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "dd9eef225358c628f92ddc4f23efaea16896a3f141a0166517696042be9cc9f1"
+    "targets.json": "2111739d36cb7001dad2265c3604fba16cf58611d43d983b35f6dc74bf8fc77a"
   },
-  "digest": "7ab000b938d43c0c9a25d462eb65ec0e7a482757b99440ca8a86e9e954aa22df"
+  "digest": "26b0f025b6052123e9df64d1d2cbb67f69dd428c8e8c30d7b9530ac717711c9d"
 }

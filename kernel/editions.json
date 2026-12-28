@@ -5017,7 +5017,7 @@
     "year": 2004,
     "sourceVersion": "Published version (2004)",
     "sourceUrl": "https://www.stt.msu.edu/~mcubed/LimitCTRW.pdf",
-    "sha256": null,
+    "sha256": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
     "atlasSha256": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
     "steps": [
       "H3-t3-1@1",
@@ -5028,16 +5028,6 @@
       "H3-t5-1@1"
     ],
     "checkedSteps": {
-      "H3-t3-1@1": [
-        "NonLocalLib.Application.H3.Dependence.inverse_dependent"
-      ],
-      "H3-t3-2@1": [
-        "NonLocalLib.Application.H3Fifth.Renewal.Forward.counts",
-        "NonLocalLib.Application.H3Fifth.Renewal.Forward.renewal_limit",
-        "NonLocalLib.Application.H3Fifth.Renewal.Forward.shift",
-        "NonLocalLib.Application.H3Fifth.Renewal.count_rect_limit",
-        "NonLocalLib.Application.H3Fifth.Renewal.joint_count_limit"
-      ],
       "H3-t4-2@1": [
         "NonLocalLib.Application.H3Fifth.Change.compatible",
         "NonLocalLib.Application.H3Fifth.Change.independent_selection",
@@ -5083,6 +5073,30 @@
         "NonLocalLib.Application.H3Fifth.Kinetic.Stable.transformed",
         "NonLocalLib.Application.H3Fifth.Kinetic.Stable.weak_kinetic"
       ]
+    },
+    "full": {
+      "H3-t3-1@1": {
+        "name": "NonLocalLib.Application.H3.Clock.Law.inverse_increments",
+        "revision": "5f10ec1f8becf2580c830b583f9514cce2ca21ca",
+        "correspondence": "Theorem 3.1, p. 628, with the positive strictly stable subordinator of Section 2 and the first-passage infimum (3.1). From the law of stationary scaled increments, independence at the unit split, right continuity and positive unit value, derive absence of atoms, strict increase and unbounded paths almost surely. An independence rigidity argument gives two adjacent increments of the actual inverse clock that are dependent. No density or moment assumption is required.",
+        "source": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
+        "proof": "e36da6c9787898c6507b6abd0ffb8c38606de3c7cb16ed111a0378fd952dba99",
+        "target": "298dd981c8a4d0dd8cf5df58401cf2645ca84e5956c4a018e824ed82854365e4",
+        "models": [
+          "NonLocalLib.Application.H3Moments.moment_obstruction"
+        ]
+      },
+      "H3-t3-2@1": {
+        "name": "NonLocalLib.Application.H3.Clock.renewal_scaling",
+        "revision": "5f10ec1f8becf2580c830b583f9514cce2ca21ca",
+        "correspondence": "Theorem 3.2, pp. 628–629. The iid nonnegative waits satisfy the one-time attraction (2.3). The target is the positive stable subordinator in Section 2, including independence of increments. From these and the inverse normalization (3.6), prove the inverse scale has index β, derive the joint forward limits by iid block transforms, rule out accumulation, identify the true last renewal and obtain the finite-dimensional limit at arbitrary nonnegative times. No path convergence from Corollary 3.4 is used.",
+        "source": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
+        "proof": "2dc9c7047874f2b6304c9e5d876e4fde47f1e80abe3f263935272cf96855dbb3",
+        "target": "f17fa5c87e1cbb7db73f5ac54c7ea6f39e6c756641b396e91666a4a576f58535",
+        "models": [
+          "NonLocalLib.Application.H3Moments.renewal_events"
+        ]
+      }
     }
   },
   "H4": {
