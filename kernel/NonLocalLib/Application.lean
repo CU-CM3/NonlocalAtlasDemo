@@ -3901,6 +3901,7 @@ public import NonLocalLib.Application.P18ChainTest
 public import NonLocalLib.Application.P18Compact
 public import NonLocalLib.Application.P18Damage
 public import NonLocalLib.Application.P18Fracture
+public import NonLocalLib.Application.P18Initial
 public import NonLocalLib.Application.P18Length
 public import NonLocalLib.Application.P18MixedTest
 public import NonLocalLib.Application.P18P19BondFlow
@@ -3925,6 +3926,7 @@ public import NonLocalLib.Application.P18SectionsResults
 public import NonLocalLib.Application.P18SectionsSlope
 public import NonLocalLib.Application.P18SlicedMotion
 public import NonLocalLib.Application.P18Slicing
+public import NonLocalLib.Application.P18Translations
 public import NonLocalLib.Application.P18Unique
 public import NonLocalLib.Application.P18Velocity
 public import NonLocalLib.Application.P18Wave
@@ -3936,6 +3938,7 @@ public import NonLocalLib.Application.P19BondSteps
 public import NonLocalLib.Application.P19Cohesive
 public import NonLocalLib.Application.P19Compact
 public import NonLocalLib.Application.P19Damage
+public import NonLocalLib.Application.P19ExtendedLower
 public import NonLocalLib.Application.P19Fracture
 public import NonLocalLib.Application.P19Geometry
 public import NonLocalLib.Application.P19HorizonAngular
@@ -3954,7 +3957,9 @@ public import NonLocalLib.Application.P19HorizonProjection
 public import NonLocalLib.Application.P19HorizonRadial
 public import NonLocalLib.Application.P19HorizonSaturation
 public import NonLocalLib.Application.P19HorizonSphere
+public import NonLocalLib.Application.P19Initial
 public import NonLocalLib.Application.P19InitialMotion
+public import NonLocalLib.Application.P19Interior
 public import NonLocalLib.Application.P19Interpolation
 public import NonLocalLib.Application.P19LipschitzTests
 public import NonLocalLib.Application.P19MixedTest
