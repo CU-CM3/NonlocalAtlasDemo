@@ -295,11 +295,22 @@ test( 'Every review retains its original color across the paper and matrix, inde
         if ( !row.evidence.some( ( e ) => e.kind === 'formal' && e.status === 'passed' ) )
             assert( !marks.includes( 'full' ) );
     }
-    const model = rows.find( ( row ) => row.claim.id === 'H5-t4-1@1' );
+    const model = rows.find(
+        ( row ) => row.section === 'theory' && site.kernel.byClaim[ row.claim.id ]?.kind === 'model',
+    );
+    assert( model );
+    const mixed = rows.find( ( row ) => row.claim.id === 'H5-t4-1@1' );
+    assert.deepEqual( resultMarks( mixed ), [ 'step' ] );
+    const scopes = new Map( mixed.lean.declarations.map( ( d ) => [ d.name, d.kind ] ) );
+    assert.equal( scopes.get( 'NonLocalLib.Application.H5.augmented_composition' ), 'model' );
+    assert.equal( scopes.get( 'NonLocalLib.Application.H5Path.theorem41' ), 'step' );
     const step = rows.find( ( row ) => row.claim.id === 'H5-t3-2@1' );
     assert.deepEqual( resultMarks( model ), [ 'model' ] );
     assert.deepEqual( resultMarks( step ), [ 'step' ] );
-    assert.equal( step.lean.declarations.length, 2 );
+    const names = step.lean.declarations.map( ( d ) => d.name );
+    assert.deepEqual( names, site.kernel.byClaim[ step.claim.id ].names );
+    assert( names.includes( 'NonLocalLib.Application.H5RoundTwo.age_compose' ) );
+    assert( names.includes( 'NonLocalLib.Application.H5RoundTwo.age_preserves_one_iff' ) );
     assert.deepEqual( resultMarks( { ...step, lean: model.lean } ), [] );
     assert.match( markDescription( { ...step, lean: undefined } ), /unavailable/ );
     assert.equal( markCounts( [ model, step ] ).length, 2 );

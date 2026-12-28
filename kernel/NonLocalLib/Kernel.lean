@@ -122,6 +122,7 @@ public import NonLocalLib.Kernel.JumpEnergy
 public import NonLocalLib.Kernel.JumpSpace
 public import NonLocalLib.Kernel.KernelPerturbation
 public import NonLocalLib.Kernel.L1Formula
+public import NonLocalLib.Kernel.L1Inversion
 public import NonLocalLib.Kernel.L2Multiplier
 public import NonLocalLib.Kernel.L2Rows
 public import NonLocalLib.Kernel.LeastSquares

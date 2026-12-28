@@ -32,10 +32,21 @@ test( 'The research inspector and the paper share versioned rows and confidence'
         itemInspector( { data: atlas, items, papers, selected, results, tab: 'evidence' } );
     const h5 = inspect( 'H5' );
     assert.equal( h5.rows.length, atlas.claims.filter( ( c ) => c.paperId === 'H5' ).length );
+    // A formerly model-only claim can acquire a paper-specific proof step.
+    // Select the model fixture from individual declaration scopes, not the inspector.
+    const model = atlas.claims.find(
+        ( c ) =>
+            c.section === 'theory' &&
+            kernel.byClaim[ c.id ].names.every(
+                ( name ) => catalog.declarations.get( name ).scope === 'model',
+            ),
+    );
+    assert( model );
     for ( const [ key, kind ] of [
         [ 'F7-result-3@1', 'full' ],
         [ 'H5-t3-2@1', 'step' ],
-        [ 'H5-t4-1@1', 'model' ],
+        [ 'H5-t4-1@1', 'step' ],
+        [ model.id, 'model' ],
     ] ) {
         const inspector = inspect( key );
         assert.equal( inspector.rows.length, 1 );
@@ -43,6 +54,32 @@ test( 'The research inspector and the paper share versioned rows and confidence'
         assert.equal( inspector.rows[ 0 ].lean.kind, kind );
         assert.doesNotMatch( inspector.content, /No evidence recorded/ );
         assert.doesNotMatch( inspector.heading, /Unreviewed/ );
+    }
+} );
+
+test( 'A new step or complete proof retains the scope of its earlier model', () => {
+    for ( const [ id, proof, scope, model ] of [
+        [ 'H5-t4-1@1', 'H5Path.theorem41', 'step', 'H5.augmented_composition' ],
+        [ 'A7-t2-2@1', 'A7.Fifth.fractional_limit', 'full', 'A7Profiles.fractional' ],
+    ] ) {
+        const entry = kernel.byClaim[ id ];
+        const prefix = 'NonLocalLib.Application.';
+        assert.equal( entry.kind, scope );
+        for ( const [ label, expected ] of [
+            [ proof, scope ],
+            [ model, 'model' ],
+        ] ) {
+            const name = prefix + label;
+            assert( entry.names.includes( name ) );
+            const d = catalog.declarations.get( name );
+            assert.equal( d.claim, id );
+            assert.equal( d.scope, expected );
+            assert( visibleExcerpt( catalog, d ).source.includes( label.split( '.' ).at( -1 ) ) );
+        }
+        const passed = atlas.evidence.filter(
+            ( e ) => e.claimId === id && e.kind === 'formal' && e.status === 'passed',
+        );
+        assert.equal( passed.length, scope === 'full' ? 1 : 0 );
     }
 } );
 
