@@ -70,6 +70,9 @@ public import NonLocalLib.Kernel.CubicSeries
 public import NonLocalLib.Kernel.CubicSpline
 public import NonLocalLib.Kernel.Cutoff
 public import NonLocalLib.Kernel.CutoffDilation
+public import NonLocalLib.Kernel.DampedComparison
+public import NonLocalLib.Kernel.DampedEnvelope
+public import NonLocalLib.Kernel.DampedResponse
 public import NonLocalLib.Kernel.Delay
 public import NonLocalLib.Kernel.DelayedFlow
 public import NonLocalLib.Kernel.DenseEvolution
@@ -245,6 +248,7 @@ public import NonLocalLib.Kernel.SecondOrder
 public import NonLocalLib.Kernel.SectorIntegral
 public import NonLocalLib.Kernel.Semigroup
 public import NonLocalLib.Kernel.ShellFlux
+public import NonLocalLib.Kernel.ShiftResolvent
 public import NonLocalLib.Kernel.SignTest
 public import NonLocalLib.Kernel.SignedEnergy
 public import NonLocalLib.Kernel.SignedRows
@@ -277,6 +281,10 @@ public import NonLocalLib.Kernel.SourceTest
 public import NonLocalLib.Kernel.SourceTrace
 public import NonLocalLib.Kernel.Spectral
 public import NonLocalLib.Kernel.SpectralSeries
+public import NonLocalLib.Kernel.SquareBarrier
+public import NonLocalLib.Kernel.SquareDamping
+public import NonLocalLib.Kernel.SquareLoad
+public import NonLocalLib.Kernel.SquareMaximum
 public import NonLocalLib.Kernel.SquarePairing
 public import NonLocalLib.Kernel.SquareRates
 public import NonLocalLib.Kernel.Stability
