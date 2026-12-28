@@ -15,6 +15,7 @@ public import NonLocalLib.Kernel.BesselEmbedding
 public import NonLocalLib.Kernel.BesselScale
 public import NonLocalLib.Kernel.BondBoundary
 public import NonLocalLib.Kernel.BondCells
+public import NonLocalLib.Kernel.BondChain
 public import NonLocalLib.Kernel.BondCompact
 public import NonLocalLib.Kernel.BondForm
 public import NonLocalLib.Kernel.BondGradient
@@ -61,6 +62,7 @@ public import NonLocalLib.Kernel.ComplementaryWeights
 public import NonLocalLib.Kernel.ConservativeStep
 public import NonLocalLib.Kernel.Consistency
 public import NonLocalLib.Kernel.Contact
+public import NonLocalLib.Kernel.ContinuousWork
 public import NonLocalLib.Kernel.ContractiveExtension
 public import NonLocalLib.Kernel.Convergence
 public import NonLocalLib.Kernel.Convolution
@@ -81,6 +83,7 @@ public import NonLocalLib.Kernel.DiracBoundary
 public import NonLocalLib.Kernel.DiracKernel
 public import NonLocalLib.Kernel.Directional
 public import NonLocalLib.Kernel.DirichletSolve
+public import NonLocalLib.Kernel.DiscardedStrain
 public import NonLocalLib.Kernel.DiscreteComparison
 public import NonLocalLib.Kernel.DoubleWell
 public import NonLocalLib.Kernel.DualBall
@@ -103,6 +106,8 @@ public import NonLocalLib.Kernel.FiniteDiffusion
 public import NonLocalLib.Kernel.FiniteSquare
 public import NonLocalLib.Kernel.FixedTrial
 public import NonLocalLib.Kernel.Flow
+public import NonLocalLib.Kernel.ForceProjection
+public import NonLocalLib.Kernel.ForceTests
 public import NonLocalLib.Kernel.FourierWeight
 public import NonLocalLib.Kernel.FourthMoments
 public import NonLocalLib.Kernel.Fractional
@@ -144,6 +149,7 @@ public import NonLocalLib.Kernel.ImplicitFlow
 public import NonLocalLib.Kernel.Increment
 public import NonLocalLib.Kernel.IncrementLimits
 public import NonLocalLib.Kernel.IndependentLimits
+public import NonLocalLib.Kernel.InitialWorkBound
 public import NonLocalLib.Kernel.Interaction
 public import NonLocalLib.Kernel.InverseClock
 public import NonLocalLib.Kernel.InverseContinuity
@@ -193,6 +199,8 @@ public import NonLocalLib.Kernel.OrderedComposition
 public import NonLocalLib.Kernel.Oscillation
 public import NonLocalLib.Kernel.PIMPower
 public import NonLocalLib.Kernel.PairEnergy
+public import NonLocalLib.Kernel.PairedBalance
+public import NonLocalLib.Kernel.PairedLimit
 public import NonLocalLib.Kernel.PairedStencil
 public import NonLocalLib.Kernel.Penalty
 public import NonLocalLib.Kernel.Periodic
@@ -255,6 +263,7 @@ public import NonLocalLib.Kernel.SignedRows
 public import NonLocalLib.Kernel.SignedTest
 public import NonLocalLib.Kernel.SineSpan
 public import NonLocalLib.Kernel.SingularQuadrature
+public import NonLocalLib.Kernel.SmallStrain
 public import NonLocalLib.Kernel.SmoothSeries
 public import NonLocalLib.Kernel.Smoothing
 public import NonLocalLib.Kernel.SobolevBand
@@ -298,6 +307,8 @@ public import NonLocalLib.Kernel.Synthesis
 public import NonLocalLib.Kernel.TVProjection
 public import NonLocalLib.Kernel.TensorCalculus
 public import NonLocalLib.Kernel.TestSplit
+public import NonLocalLib.Kernel.TestedSlopes
+public import NonLocalLib.Kernel.TestedVelocity
 public import NonLocalLib.Kernel.Threshold
 public import NonLocalLib.Kernel.TimeMatching
 public import NonLocalLib.Kernel.TimeScaling
@@ -316,6 +327,8 @@ public import NonLocalLib.Kernel.Truncation
 public import NonLocalLib.Kernel.UniformExcess
 public import NonLocalLib.Kernel.Variational
 public import NonLocalLib.Kernel.VariationalPath
+public import NonLocalLib.Kernel.VelocityContinuity
+public import NonLocalLib.Kernel.VelocityRepresentative
 public import NonLocalLib.Kernel.WaveConvergence
 public import NonLocalLib.Kernel.WaveEstimate
 public import NonLocalLib.Kernel.WeakClosure

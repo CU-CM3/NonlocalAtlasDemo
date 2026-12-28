@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 58330,
+  "constants": 58388,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -5083,14 +5083,19 @@
       "NonLocalLib.Application.P13Damage",
       "NonLocalLib.Application.P18",
       "NonLocalLib.Application.P18Antiplane",
+      "NonLocalLib.Application.P18ChainTest",
       "NonLocalLib.Application.P18Compact",
       "NonLocalLib.Application.P18Damage",
       "NonLocalLib.Application.P18Fracture",
       "NonLocalLib.Application.P18Length",
+      "NonLocalLib.Application.P18MixedTest",
       "NonLocalLib.Application.P18P19BondFlow",
       "NonLocalLib.Application.P18P19Crack",
       "NonLocalLib.Application.P18P19Damage",
+      "NonLocalLib.Application.P18P19Derivative",
       "NonLocalLib.Application.P18P19Radial",
+      "NonLocalLib.Application.P18P19TestBound",
+      "NonLocalLib.Application.P18PointwiseWork",
       "NonLocalLib.Application.P18SectionsArea",
       "NonLocalLib.Application.P18SectionsAverage",
       "NonLocalLib.Application.P18SectionsBulk",
@@ -5136,13 +5141,16 @@
       "NonLocalLib.Application.P19InitialMotion",
       "NonLocalLib.Application.P19Interpolation",
       "NonLocalLib.Application.P19LipschitzTests",
+      "NonLocalLib.Application.P19MixedTest",
       "NonLocalLib.Application.P19Motion",
       "NonLocalLib.Application.P19MotionConvergence",
+      "NonLocalLib.Application.P19PointwiseWork",
       "NonLocalLib.Application.P19Recovery",
       "NonLocalLib.Application.P19Section",
       "NonLocalLib.Application.P19Slice",
       "NonLocalLib.Application.P19Spatial",
       "NonLocalLib.Application.P19SpatialLimit",
+      "NonLocalLib.Application.P19StableDerivative",
       "NonLocalLib.Application.P19Steps",
       "NonLocalLib.Application.P19TestedForce",
       "NonLocalLib.Application.P19Translation",
@@ -34449,6 +34457,12 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P18P19Radial"
     ],
+    "NonLocalLib.Application.P18ChainTest": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.BondChain"
+    ],
     "NonLocalLib.Application.P18Compact": [
       "NonLocalLib.Application.P18",
       "NonLocalLib.Kernel.TrajectoryCompact"
@@ -34477,6 +34491,11 @@
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Application.P18Compact",
       "NonLocalLib.Kernel.BoundedRecovery"
+    ],
+    "NonLocalLib.Application.P18MixedTest": [
+      "NonLocalLib.Application.P18Fracture",
+      "NonLocalLib.Application.P18P19TestBound",
+      "NonLocalLib.Kernel.PairedLimit"
     ],
     "NonLocalLib.Application.P18P19BondFlow": [
       "Mathlib.Analysis.Calculus.DSlope",
@@ -34511,6 +34530,11 @@
       "NonLocalLib.Application.P18P19Crack",
       "NonLocalLib.Kernel.ProcessZone"
     ],
+    "NonLocalLib.Application.P18P19Derivative": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.ForceProjection"
+    ],
     "NonLocalLib.Application.P18P19Radial": [
       "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
       "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
@@ -34519,6 +34543,20 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P18P19BondFlow"
+    ],
+    "NonLocalLib.Application.P18P19TestBound": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18P19BondFlow"
+    ],
+    "NonLocalLib.Application.P18PointwiseWork": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.P18Fracture",
+      "NonLocalLib.Application.P18P19TestBound",
+      "NonLocalLib.Kernel.ContinuousWork",
+      "NonLocalLib.Kernel.ForceTests",
+      "NonLocalLib.Kernel.InitialWorkBound"
     ],
     "NonLocalLib.Application.P18SectionsArea": [
       "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
@@ -34872,6 +34910,10 @@
       "NonLocalLib.Application.P19Compact",
       "NonLocalLib.Application.P19TestedForce"
     ],
+    "NonLocalLib.Application.P19MixedTest": [
+      "NonLocalLib.Application.P19MotionConvergence",
+      "NonLocalLib.Kernel.PairedLimit"
+    ],
     "NonLocalLib.Application.P19Motion": [
       "Mathlib.MeasureTheory.Integral.Bochner.Set",
       "Mathlib.MeasureTheory.Integral.DominatedConvergence",
@@ -34894,6 +34936,13 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P19InitialMotion",
       "NonLocalLib.Application.P19LipschitzTests"
+    ],
+    "NonLocalLib.Application.P19PointwiseWork": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.P19MotionConvergence",
+      "NonLocalLib.Kernel.ContinuousWork",
+      "NonLocalLib.Kernel.ForceTests",
+      "NonLocalLib.Kernel.InitialWorkBound"
     ],
     "NonLocalLib.Application.P19Recovery": [
       "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
@@ -34939,6 +34988,10 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P19Averages",
       "NonLocalLib.Application.P19Translation"
+    ],
+    "NonLocalLib.Application.P19StableDerivative": [
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P18P19Derivative"
     ],
     "NonLocalLib.Application.P19Steps": [
       "Mathlib.Analysis.InnerProductSpace.Adjoint",
@@ -37930,6 +37983,7 @@
       "NonLocalLib.Kernel.BesselScale",
       "NonLocalLib.Kernel.BondBoundary",
       "NonLocalLib.Kernel.BondCells",
+      "NonLocalLib.Kernel.BondChain",
       "NonLocalLib.Kernel.BondCompact",
       "NonLocalLib.Kernel.BondForm",
       "NonLocalLib.Kernel.BondGradient",
@@ -37976,6 +38030,7 @@
       "NonLocalLib.Kernel.ConservativeStep",
       "NonLocalLib.Kernel.Consistency",
       "NonLocalLib.Kernel.Contact",
+      "NonLocalLib.Kernel.ContinuousWork",
       "NonLocalLib.Kernel.ContractiveExtension",
       "NonLocalLib.Kernel.Convergence",
       "NonLocalLib.Kernel.Convolution",
@@ -37996,6 +38051,7 @@
       "NonLocalLib.Kernel.DiracKernel",
       "NonLocalLib.Kernel.Directional",
       "NonLocalLib.Kernel.DirichletSolve",
+      "NonLocalLib.Kernel.DiscardedStrain",
       "NonLocalLib.Kernel.DiscreteComparison",
       "NonLocalLib.Kernel.DoubleWell",
       "NonLocalLib.Kernel.DualBall",
@@ -38018,6 +38074,8 @@
       "NonLocalLib.Kernel.FiniteSquare",
       "NonLocalLib.Kernel.FixedTrial",
       "NonLocalLib.Kernel.Flow",
+      "NonLocalLib.Kernel.ForceProjection",
+      "NonLocalLib.Kernel.ForceTests",
       "NonLocalLib.Kernel.FourierWeight",
       "NonLocalLib.Kernel.FourthMoments",
       "NonLocalLib.Kernel.Fractional",
@@ -38059,6 +38117,7 @@
       "NonLocalLib.Kernel.Increment",
       "NonLocalLib.Kernel.IncrementLimits",
       "NonLocalLib.Kernel.IndependentLimits",
+      "NonLocalLib.Kernel.InitialWorkBound",
       "NonLocalLib.Kernel.Interaction",
       "NonLocalLib.Kernel.InverseClock",
       "NonLocalLib.Kernel.InverseContinuity",
@@ -38108,6 +38167,8 @@
       "NonLocalLib.Kernel.Oscillation",
       "NonLocalLib.Kernel.PIMPower",
       "NonLocalLib.Kernel.PairEnergy",
+      "NonLocalLib.Kernel.PairedBalance",
+      "NonLocalLib.Kernel.PairedLimit",
       "NonLocalLib.Kernel.PairedStencil",
       "NonLocalLib.Kernel.Penalty",
       "NonLocalLib.Kernel.Periodic",
@@ -38170,6 +38231,7 @@
       "NonLocalLib.Kernel.SignedTest",
       "NonLocalLib.Kernel.SineSpan",
       "NonLocalLib.Kernel.SingularQuadrature",
+      "NonLocalLib.Kernel.SmallStrain",
       "NonLocalLib.Kernel.SmoothSeries",
       "NonLocalLib.Kernel.Smoothing",
       "NonLocalLib.Kernel.SobolevBand",
@@ -38213,6 +38275,8 @@
       "NonLocalLib.Kernel.TVProjection",
       "NonLocalLib.Kernel.TensorCalculus",
       "NonLocalLib.Kernel.TestSplit",
+      "NonLocalLib.Kernel.TestedSlopes",
+      "NonLocalLib.Kernel.TestedVelocity",
       "NonLocalLib.Kernel.Threshold",
       "NonLocalLib.Kernel.TimeMatching",
       "NonLocalLib.Kernel.TimeScaling",
@@ -38231,6 +38295,8 @@
       "NonLocalLib.Kernel.UniformExcess",
       "NonLocalLib.Kernel.Variational",
       "NonLocalLib.Kernel.VariationalPath",
+      "NonLocalLib.Kernel.VelocityContinuity",
+      "NonLocalLib.Kernel.VelocityRepresentative",
       "NonLocalLib.Kernel.WaveConvergence",
       "NonLocalLib.Kernel.WaveEstimate",
       "NonLocalLib.Kernel.WeakClosure",
@@ -38338,6 +38404,15 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.BondBoundary"
+    ],
+    "NonLocalLib.Kernel.BondChain": [
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.Chebyshev",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
     ],
     "NonLocalLib.Kernel.BondCompact": [
       "Mathlib.MeasureTheory.Function.L2Space",
@@ -38650,6 +38725,11 @@
       "Mathlib.Analysis.Calculus.Deriv.MeanValue",
       "Mathlib.Topology.Order.Compact"
     ],
+    "NonLocalLib.Kernel.ContinuousWork": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.VelocityContinuity",
+      "NonLocalLib.Kernel.VelocityRepresentative"
+    ],
     "NonLocalLib.Kernel.ContractiveExtension": [
       "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp",
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -38785,6 +38865,13 @@
       "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.DiscreteComparison"
+    ],
+    "NonLocalLib.Kernel.DiscardedStrain": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.SmallStrain"
     ],
     "NonLocalLib.Kernel.DiscreteComparison": [
       "Mathlib.Tactic.Linarith",
@@ -38939,6 +39026,16 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Evolution"
+    ],
+    "NonLocalLib.Kernel.ForceProjection": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.DiscardedStrain"
+    ],
+    "NonLocalLib.Kernel.ForceTests": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.TestedVelocity"
     ],
     "NonLocalLib.Kernel.FourierWeight": [
       "Mathlib.Analysis.Complex.Basic",
@@ -39240,6 +39337,10 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Kernel.InitialWorkBound": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.Trajectory"
     ],
     "NonLocalLib.Kernel.Interaction": [
       "Mathlib.MeasureTheory.Integral.Prod",
@@ -39565,6 +39666,14 @@
       "Mathlib.MeasureTheory.Function.L2Space",
       "Mathlib.MeasureTheory.Integral.Prod",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Kernel.PairedBalance": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.TrajectoryWeak"
+    ],
+    "NonLocalLib.Kernel.PairedLimit": [
+      "NonLocalLib.Kernel.PairedBalance",
+      "NonLocalLib.Kernel.TrajectoryWork"
     ],
     "NonLocalLib.Kernel.PairedStencil": [
       "Mathlib.Tactic.Linarith",
@@ -39990,6 +40099,12 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Quadrature"
     ],
+    "NonLocalLib.Kernel.SmallStrain": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Instances.Real.Lemmas"
+    ],
     "NonLocalLib.Kernel.SmoothSeries": [
       "Mathlib.Analysis.Calculus.SmoothSeries",
       "Mathlib.Tactic.FieldSimp",
@@ -40299,6 +40414,16 @@
       "Mathlib.MeasureTheory.Integral.Prod",
       "Mathlib.Tactic.Ring"
     ],
+    "NonLocalLib.Kernel.TestedSlopes": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.TrajectoryWeak"
+    ],
+    "NonLocalLib.Kernel.TestedVelocity": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.TestedSlopes"
+    ],
     "NonLocalLib.Kernel.Threshold": [
       "Mathlib.Analysis.Calculus.Deriv.Slope",
       "Mathlib.Tactic.Linarith",
@@ -40419,6 +40544,17 @@
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Kernel.Convergence",
       "NonLocalLib.Kernel.Variational"
+    ],
+    "NonLocalLib.Kernel.VelocityContinuity": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.TestedVelocity"
+    ],
+    "NonLocalLib.Kernel.VelocityRepresentative": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.TestedVelocity",
+      "NonLocalLib.Kernel.TrajectoryWork"
     ],
     "NonLocalLib.Kernel.WaveConvergence": [
       "Mathlib.Tactic.Positivity",
@@ -472265,6 +472401,44 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P18.Antiplane.mixedTest",
+      "module": "NonLocalLib.Application.P18MixedTest",
+      "kind": "theorem",
+      "start": 20,
+      "end": 49,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {ρ T C B μ : ℝ}\n  {b u ψ dψ d₂ψ : ℝ → ↥(NonLocalLib.Application.P18.Field D)}\n  {x₀ w₀ : ↥(NonLocalLib.Application.P18.Field D)}\n  {x w : ℕ → ℝ → ↥(NonLocalLib.Application.P18.Field D)}\n  {p : NonLocalLib.Application.P18P19.BondFlow.Profile} (hD : MeasurableSet D)\n  (k : ℕ → NonLocalLib.Application.P18P19.BondFlow.Radial),\n  0 < ρ →\n    0 ≤ T →\n      NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw p →\n        ContinuousOn b (Set.Icc 0 T) →\n          (∀ (n : ℕ),\n              NonLocalLib.Application.P18P19.BondFlow.Classical ρ T b\n                (NonLocalLib.Application.P18.Antiplane.gradient hD (k n) p) x₀ w₀ (x n)\n                (w n)) →\n            (∀ (n : ℕ),\n                ∀ r ∈ Set.Icc 0 T,\n                  NonLocalLib.Kernel.Trajectory.total ρ\n                      (NonLocalLib.Application.P18.Antiplane.potential (k n) p) (x n)\n                      (w n) r ≤\n                    C) →\n              (∀ r ∈ Set.Icc 0 T,\n                  Filter.Tendsto (fun n => x n r) Filter.atTop (nhds (u r))) →\n                ContinuousOn d₂ψ (Set.Icc 0 T) →\n                  (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt ψ (dψ r) (Set.Icc 0 T) r) →\n                    (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt dψ (d₂ψ r) (Set.Icc 0 T) r) →\n                      ψ 0 = 0 →\n                        ψ T = 0 →\n                          dψ 0 = 0 →\n                            dψ T = 0 →\n                              (∀ (n : ℕ),\n                                  ∀ t ∈ Set.Icc 0 T,\n                                    ‖((NonLocalLib.Application.P18.Antiplane.bonds\n                                                  (k n)).operator\n                                              hD D)\n                                            (ψ t)‖ ^\n                                        2 ≤\n                                      B) →\n                                ∀ (G : ℝ → ℝ),\n                                  (∀ᵐ (r : ℝ) ∂NonLocalLib.Kernel.Trajectory.time T,\n                                      Filter.Tendsto\n                                        (fun n =>\n                                          ∫ (z :\n                                            NonLocalLib.Application.P18.Plane ×\n                                              NonLocalLib.Application.P18.Plane),\n                                            p.d\n                                                ((NonLocalLib.Application.P18.Antiplane.bonds\n                                                      (k n)).strain\n                                                  (x n r) z) *\n                                              (NonLocalLib.Application.P18.Antiplane.bonds\n                                                    (k n)).strain\n                                                (ψ r)\n                                                z ∂(NonLocalLib.Application.P18.Antiplane.bonds\n                                                  (k n)).measure\n                                              D)\n                                        Filter.atTop (nhds (2 * μ * G r))) →\n                                    (ρ *\n                                          ∫ (t : ℝ) in Set.Icc 0 T,\n                                            inner ℝ (u t) (d₂ψ t)) +\n                                        2 * μ * ∫ (t : ℝ) in Set.Icc 0 T, G t =\n                                      ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (b t) (ψ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Antiplane.bonds",
+        "NonLocalLib.Application.P18.Antiplane.gradient",
+        "NonLocalLib.Application.P18.Antiplane.motion",
+        "NonLocalLib.Application.P18.Antiplane.pairing",
+        "NonLocalLib.Application.P18.Antiplane.potential",
+        "NonLocalLib.Application.P18.Field",
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18P19.BondFlow.Classical",
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw",
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw.force",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.energy",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.measure",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.operator",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.strain",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.energy",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.gradient",
+        "NonLocalLib.Application.P18P19.BondFlow.Radial",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.pairedLimit",
+        "NonLocalLib.Kernel.Trajectory.time",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P18-t3-4@1"
+    },
+    {
       "name": "NonLocalLib.Application.P18.Antiplane.motion",
       "module": "NonLocalLib.Application.P18Fracture",
       "kind": "theorem",
@@ -472316,6 +472490,44 @@
         "NonLocalLib.Application.P18P19.BondFlow.Profile",
         "NonLocalLib.Application.P18P19.BondFlow.Radial"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Antiplane.pointwiseWork",
+      "module": "NonLocalLib.Application.P18PointwiseWork",
+      "kind": "theorem",
+      "start": 23,
+      "end": 63,
+      "signature": "∀ {D : Set NonLocalLib.Application.P18.Plane} {ρ T : ℝ}\n  {b db u : ℝ → ↥(NonLocalLib.Application.P18.Field D)}\n  {x₀ w₀ : ↥(NonLocalLib.Application.P18.Field D)}\n  {x w : ℕ → ℝ → ↥(NonLocalLib.Application.P18.Field D)}\n  {p : NonLocalLib.Application.P18P19.BondFlow.Profile} (hD : MeasurableSet D)\n  (k : ℕ → NonLocalLib.Application.P18P19.BondFlow.Radial),\n  0 < ρ →\n    0 < T →\n      NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw p →\n        (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt b (db t) (Set.Icc 0 T) t) →\n          ContinuousOn db (Set.Icc 0 T) →\n            (∀ (n : ℕ),\n                NonLocalLib.Application.P18P19.BondFlow.Classical ρ T b\n                  (NonLocalLib.Application.P18.Antiplane.gradient hD (k n) p) x₀ w₀ (x n)\n                  (w n)) →\n              Dense\n                  {q |\n                    ∃ B,\n                      ∀ (n : ℕ),\n                        ‖((NonLocalLib.Application.P18.Antiplane.bonds (k n)).operator hD\n                                  D)\n                                q‖ ^\n                            2 ≤\n                          B} →\n                (∀ t ∈ Set.Icc 0 T,\n                    Filter.Tendsto (fun n => x n t) Filter.atTop (nhds (u t))) →\n                  ∀ (G : ↥(NonLocalLib.Application.P18.Field D) → ℝ),\n                    (∀ c > G x₀,\n                        ∀ᶠ (n : ℕ) in Filter.atTop,\n                          NonLocalLib.Application.P18.Antiplane.potential (k n) p x₀ <\n                            c) →\n                      (∀ t ∈ Set.Icc 0 T,\n                          ∀ c < G (u t),\n                            ∀ᶠ (n : ℕ) in Filter.atTop,\n                              c <\n                                NonLocalLib.Application.P18.Antiplane.potential (k n) p\n                                  (x n t)) →\n                        ∃ z,\n                          z 0 = w₀ ∧\n                            (∀ (q : ↥(NonLocalLib.Application.P18.Field D)),\n                                ContinuousOn (fun r => inner ℝ (z r) q) (Set.Icc 0 T)) ∧\n                              (∀ (ψ dψ : ℝ → ↥(NonLocalLib.Application.P18.Field D)),\n                                  ContinuousOn dψ (Set.Icc 0 T) →\n                                    (∀ t ∈ Set.Icc 0 T,\n                                        HasDerivWithinAt ψ (dψ t) (Set.Icc 0 T) t) →\n                                      ψ 0 = 0 →\n                                        ψ T = 0 →\n                                          ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (z t) (ψ t) =\n                                            -∫ (t : ℝ) in Set.Icc 0 T,\n                                                inner ℝ (u t) (dψ t)) ∧\n                                ∀ t ∈ Set.Icc 0 T,\n                                  (∀ c < ‖z t‖ ^ 2,\n                                      ∀ᶠ (n : ℕ) in Filter.atTop, c < ‖w n t‖ ^ 2) ∧\n                                    G (u t) + ρ / 2 * ‖z t‖ ^ 2 - inner ℝ (b t) (u t) ≤\n                                      G x₀ + ρ / 2 * ‖w₀‖ ^ 2 - inner ℝ (b 0) x₀ -\n                                        ∫ (s : ℝ) in 0..t, inner ℝ (db s) (u s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Antiplane.bonds",
+        "NonLocalLib.Application.P18.Antiplane.gradient",
+        "NonLocalLib.Application.P18.Antiplane.motion",
+        "NonLocalLib.Application.P18.Antiplane.potential",
+        "NonLocalLib.Application.P18.Field",
+        "NonLocalLib.Application.P18.Plane",
+        "NonLocalLib.Application.P18P19.BondFlow.Classical",
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw",
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw.force",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.energy",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.measure",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.operator",
+        "NonLocalLib.Application.P18P19.BondFlow.Interaction.strain",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.energy",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.gradient",
+        "NonLocalLib.Application.P18P19.BondFlow.Radial",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.continuousWork",
+        "NonLocalLib.Kernel.Trajectory.initialWorkBound",
+        "NonLocalLib.Kernel.Trajectory.testedAcceleration",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P18-t3-2@1"
     },
     {
       "name": "NonLocalLib.Application.P18.Antiplane.potential",
@@ -472498,6 +472710,54 @@
         "NonLocalLib.Kernel.Trajectory.total"
       ],
       "claim": "P18-t4-3@2"
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Chains.identify",
+      "module": "NonLocalLib.Application.P18ChainTest",
+      "kind": "theorem",
+      "start": 61,
+      "end": 77,
+      "signature": "∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {f : ℕ → H} {E q : H} {M : ℝ},\n  0 ≤ M →\n    (∀ (δ : ℝ),\n        0 < δ →\n          ∀ᶠ (n : ℕ) in Filter.atTop,\n            ∃ A R d,\n              ‖A‖ ≤ M ∧\n                |inner ℝ (f n) q - inner ℝ A q| ≤ δ ∧\n                  inner ℝ A (q - d) = inner ℝ R (q - d) ∧\n                    ‖d‖ ≤ δ ∧ ‖q - d‖ ≤ ‖q‖ ∧ ‖R - E‖ ≤ δ) →\n      Filter.Tendsto (fun n => inner ℝ (f n) q) Filter.atTop (nhds (inner ℝ E q))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18.Chains.loss"
+      ],
+      "claim": "P18-t4-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Chains.longTest",
+      "module": "NonLocalLib.Application.P18ChainTest",
+      "kind": "theorem",
+      "start": 25,
+      "end": 39,
+      "signature": "∀ {Y : Type u_1} [inst : MeasurableSpace Y] {μ : MeasureTheory.Measure Y} {m : ℕ}\n  (x w : Y → ℕ → ℝ) (s : Y → ℝ) (A R q : ↥(MeasureTheory.Lp ℝ 2 μ)),\n  (∀ᵐ (y : Y) ∂μ, ↑↑A y = (∑ i ∈ Finset.range m, w y i) / ↑m) →\n    (∀ᵐ (y : Y) ∂μ, ↑↑R y = (x y m - x y 0) / (↑m * s y)) →\n      (∀ᵐ (y : Y) ∂μ, ↑↑q y ≠ 0 → ∀ i < m, w y i = (x y (i + 1) - x y i) / s y) →\n        inner ℝ A q = inner ℝ R q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondChain.clean"
+      ],
+      "claim": "P18-t4-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P18.Chains.loss",
+      "module": "NonLocalLib.Application.P18ChainTest",
+      "kind": "theorem",
+      "start": 43,
+      "end": 58,
+      "signature": "∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {F A R E q d : H} {δ M : ℝ},\n  0 ≤ δ →\n    ‖A‖ ≤ M →\n      |inner ℝ F q - inner ℝ A q| ≤ δ →\n        inner ℝ A (q - d) = inner ℝ R (q - d) →\n          ‖d‖ ≤ δ →\n            ‖q - d‖ ≤ ‖q‖ →\n              ‖R - E‖ ≤ δ → |inner ℝ F q - inner ℝ E q| ≤ δ * (1 + ‖q‖ + M + ‖E‖)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Application.P18.Field",
@@ -474434,6 +474694,42 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw",
+      "module": "NonLocalLib.Application.P18P19TestBound",
+      "kind": "inductive",
+      "start": 21,
+      "end": 23,
+      "signature": "NonLocalLib.Application.P18P19.BondFlow.Profile → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18P19.BondFlow.Profile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw.force",
+      "module": "NonLocalLib.Application.P18P19TestBound",
+      "kind": "theorem",
+      "start": 57,
+      "end": 74,
+      "signature": "∀ {H : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup H]\n  [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace X]\n  {μ : MeasureTheory.Measure X} {p : NonLocalLib.Application.P18P19.BondFlow.Profile},\n  NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw p →\n    ∀ (D : H →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)) (u v : H),\n      |inner ℝ (p.gradient D u) v| ≤ p.energy D u + p.M * ‖D v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.energy",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.gradient",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.pairing"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P18P19.BondFlow.Envelope",
       "module": "NonLocalLib.Application.P18P19Crack",
       "kind": "inductive",
@@ -475188,6 +475484,24 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P18P19.BondFlow.concaveLaw",
+      "module": "NonLocalLib.Application.P18P19TestBound",
+      "kind": "theorem",
+      "start": 25,
+      "end": 52,
+      "signature": "∀ (f f' : ℝ → ℝ) (M : ℝ) (hM : 0 ≤ M) (h0 : f 0 = 0) (hp : ∀ x ≥ 0, 0 ≤ f x)\n  (hd : ∀ x ≥ 0, HasDerivAt f (f' x) x) (hm : Measurable f')\n  (bound : ∀ x ≥ 0, |f' x| ≤ M),\n  AntitoneOn f' (Set.Ici 0) →\n    (∀ x ≥ 0, 0 ≤ f' x) →\n      NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw\n        (NonLocalLib.Application.P18P19.BondFlow.Profile.ofSquare f f' M hM h0 hp hd hm\n          bound)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18P19.BondFlow.ConcaveLaw",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile",
+        "NonLocalLib.Application.P18P19.BondFlow.Profile.ofSquare"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P18P19.BondFlow.dynamics",
       "module": "NonLocalLib.Application.P18P19BondFlow",
       "kind": "theorem",
@@ -475219,6 +475533,39 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P18P19.Derivative.derivativeLimit",
+      "module": "NonLocalLib.Application.P18P19Derivative",
+      "kind": "theorem",
+      "start": 21,
+      "end": 49,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {ν : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure ν] {F V W : ℕ → ↥(MeasureTheory.Lp ℝ 2 ν)}\n  {v w : ↥(MeasureTheory.Lp ℝ 2 ν)} {s : ℕ → X → ℝ} {D : ℕ → Set X} {B C M : ℝ}\n  {p : ℝ → ℝ},\n  ContinuousWithinAt p (Set.Ici 0) 0 →\n    (∀ r ≥ 0, |p r| ≤ M) →\n      0 ≤ B →\n        (∀ (n : ℕ), MeasurableSet (D n)) →\n          Filter.Tendsto (fun n => ν.real (D n)) Filter.atTop (nhds 0) →\n            (∀ (n : ℕ), ‖V n‖ ^ 2 + ‖F n‖ ^ 2 ≤ C) →\n              (∀ (δ : ℝ),\n                  0 < δ →\n                    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ᵐ (x : X) ∂ν, s n x ∈ Set.Icc 0 δ) →\n                (∀ (n : ℕ), ∀ᵐ (x : X) ∂ν, |↑↑(W n) x| ≤ B) →\n                  (∀ (n : ℕ),\n                      ∀ᵐ (x : X) ∂ν,\n                        (x ∈ D n → ↑↑(V n) x = 0) ∧\n                          (x ∉ D n →\n                            ↑↑(F n) x = 2 * ↑↑(V n) x * p (s n x * ↑↑(V n) x ^ 2))) →\n                    (∀ (q : ↥(MeasureTheory.Lp ℝ 2 ν)),\n                        Filter.Tendsto (fun n => inner ℝ (V n) q) Filter.atTop\n                          (nhds (inner ℝ v q))) →\n                      Filter.Tendsto W Filter.atTop (nhds w) →\n                        Filter.Tendsto (fun n => inner ℝ (F n) (W n)) Filter.atTop\n                          (nhds (2 * p 0 * inner ℝ v w))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondLimit.forceProjection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P18P19.Derivative.scalarPair",
+      "module": "NonLocalLib.Application.P18P19Derivative",
+      "kind": "theorem",
+      "start": 52,
+      "end": 70,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {ν : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure ν] {F V W : ℕ → ↥(MeasureTheory.Lp ℝ 2 ν)}\n  {v w : ↥(MeasureTheory.Lp ℝ 2 ν)} {s : ℕ → X → ℝ} {D : ℕ → Set X} {B C M : ℝ}\n  {p : ℝ → ℝ} {μ G : ℝ},\n  ContinuousWithinAt p (Set.Ici 0) 0 →\n    (∀ r ≥ 0, |p r| ≤ M) →\n      0 ≤ B →\n        (∀ (n : ℕ), MeasurableSet (D n)) →\n          Filter.Tendsto (fun n => ν.real (D n)) Filter.atTop (nhds 0) →\n            (∀ (n : ℕ), ‖V n‖ ^ 2 + ‖F n‖ ^ 2 ≤ C) →\n              (∀ (δ : ℝ),\n                  0 < δ →\n                    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ᵐ (x : X) ∂ν, s n x ∈ Set.Icc 0 δ) →\n                (∀ (n : ℕ), ∀ᵐ (x : X) ∂ν, |↑↑(W n) x| ≤ B) →\n                  (∀ (n : ℕ),\n                      ∀ᵐ (x : X) ∂ν,\n                        (x ∈ D n → ↑↑(V n) x = 0) ∧\n                          (x ∉ D n →\n                            ↑↑(F n) x = 2 * ↑↑(V n) x * p (s n x * ↑↑(V n) x ^ 2))) →\n                    (∀ (q : ↥(MeasureTheory.Lp ℝ 2 ν)),\n                        Filter.Tendsto (fun n => inner ℝ (V n) q) Filter.atTop\n                          (nhds (inner ℝ v q))) →\n                      Filter.Tendsto W Filter.atTop (nhds w) →\n                        p 0 * inner ℝ v w = μ * G →\n                          Filter.Tendsto (fun n => inner ℝ (F n) (W n)) Filter.atTop\n                            (nhds (2 * μ * G))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18P19.Derivative.derivativeLimit"
+      ],
+      "claim": "P18-t4-4@1"
     },
     {
       "name": "NonLocalLib.Application.P18Wave.force",
@@ -475860,6 +476207,23 @@
         "NonLocalLib.Application.P19.Space",
         "NonLocalLib.Kernel.ProcessZone.active"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.P19.Derivative.stablePair",
+      "module": "NonLocalLib.Application.P19StableDerivative",
+      "kind": "theorem",
+      "start": 19,
+      "end": 36,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {ν : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure ν] {F V W : ℕ → ↥(MeasureTheory.Lp ℝ 2 ν)}\n  {v w : ↥(MeasureTheory.Lp ℝ 2 ν)} {s : ℕ → X → ℝ} {B C M : ℝ} {p : ℝ → ℝ} (ω : ℝ),\n  ContinuousWithinAt p (Set.Ici 0) 0 →\n    (∀ r ≥ 0, |p r| ≤ M) →\n      0 ≤ B →\n        (∀ (n : ℕ), ‖V n‖ ^ 2 + ‖F n‖ ^ 2 ≤ C) →\n          (∀ (δ : ℝ),\n              0 < δ → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ᵐ (x : X) ∂ν, s n x ∈ Set.Icc 0 δ) →\n            (∀ (n : ℕ), ∀ᵐ (x : X) ∂ν, |↑↑(W n) x| ≤ B) →\n              (∀ (n : ℕ),\n                  ∀ᵐ (x : X) ∂ν, ↑↑(F n) x = 2 * ↑↑(V n) x * p (s n x * ↑↑(V n) x ^ 2)) →\n                (∀ (q : ↥(MeasureTheory.Lp ℝ 2 ν)),\n                    Filter.Tendsto (fun n => inner ℝ (V n) q) Filter.atTop\n                      (nhds (inner ℝ v q))) →\n                  Filter.Tendsto W Filter.atTop (nhds w) →\n                    Filter.Tendsto (fun n => inner ℝ (F n) (W n) / ω) Filter.atTop\n                      (nhds (2 * (p 0 * inner ℝ v w / ω)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P18P19.Derivative.derivativeLimit"
+      ],
+      "claim": "P19-t6-7@1"
     },
     {
       "name": "NonLocalLib.Application.P19.Field",
@@ -478397,6 +478761,40 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P19.Steps.mixedTest",
+      "module": "NonLocalLib.Application.P19MixedTest",
+      "kind": "theorem",
+      "start": 19,
+      "end": 46,
+      "signature": "∀ {d : ℕ} {D : Set (NonLocalLib.Application.P19.Space d)}\n  {σ : MeasureTheory.Measure (NonLocalLib.Application.P19.Steps.Pair d)} {ρ T K C κ : ℝ}\n  {p : NonLocalLib.Application.P19.Steps.Law} {l : NNReal}\n  {b u ψ dψ d₂ψ : ℝ → ↥(NonLocalLib.Application.P19.Field D)}\n  {x w a g : ℕ → ℝ → ↥(NonLocalLib.Application.P19.Field D)}\n  {x₀ : ↥(NonLocalLib.Application.P19.Field D)}\n  (J : NonLocalLib.Application.P19.Steps.Setting D σ p K),\n  0 < ρ →\n    0 ≤ T →\n      ContinuousOn b (Set.Icc 0 T) →\n        (∀ (n : ℕ),\n            NonLocalLib.Kernel.Trajectory.Motion ρ T b\n              (NonLocalLib.Application.P19.Steps.fullEnergy σ p\n                (NonLocalLib.Application.P19.Steps.step n))\n              (x n) (w n) (a n) (g n)) →\n          (∀ (n : ℕ), ContinuousOn (a n) (Set.Icc 0 T)) →\n            (∀ (n : ℕ),\n                ∀ r ∈ Set.Icc 0 T,\n                  NonLocalLib.Kernel.Trajectory.total ρ\n                      (NonLocalLib.Application.P19.Steps.fullEnergy σ p\n                        (NonLocalLib.Application.P19.Steps.step n))\n                      (x n) (w n) r ≤\n                    C) →\n              (∀ (n : ℕ), x n 0 = x₀) →\n                (∀ r ∈ Set.Icc 0 T,\n                    Filter.Tendsto (fun n => x n r) Filter.atTop (nhds (u r))) →\n                  ContinuousOn d₂ψ (Set.Icc 0 T) →\n                    (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt ψ (dψ r) (Set.Icc 0 T) r) →\n                      (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt dψ (d₂ψ r) (Set.Icc 0 T) r) →\n                        ψ 0 = 0 →\n                          ψ T = 0 →\n                            dψ 0 = 0 →\n                              dψ T = 0 →\n                                (∀ t ∈ Set.Icc 0 T,\n                                    NonLocalLib.Application.P19.Steps.Test σ (ψ t) l) →\n                                  ∀ (G : ℝ → ℝ),\n                                    (∀ᵐ (r : ℝ) ∂NonLocalLib.Kernel.Trajectory.time T,\n                                        Filter.Tendsto (fun n => inner ℝ (g n r) (ψ r))\n                                          Filter.atTop (nhds (κ * G r))) →\n                                      (ρ *\n                                            ∫ (t : ℝ) in Set.Icc 0 T,\n                                              inner ℝ (u t) (d₂ψ t)) +\n                                          κ * ∫ (t : ℝ) in Set.Icc 0 T, G t =\n                                        ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (b t) (ψ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P19.Field",
+        "NonLocalLib.Application.P19.Space",
+        "NonLocalLib.Application.P19.Steps.Averages",
+        "NonLocalLib.Application.P19.Steps.Law",
+        "NonLocalLib.Application.P19.Steps.Pair",
+        "NonLocalLib.Application.P19.Steps.Setting",
+        "NonLocalLib.Application.P19.Steps.Test",
+        "NonLocalLib.Application.P19.Steps.cost",
+        "NonLocalLib.Application.P19.Steps.fullEnergy",
+        "NonLocalLib.Application.P19.Steps.quadratic",
+        "NonLocalLib.Application.P19.Steps.step",
+        "NonLocalLib.Application.P19.Steps.step_pos",
+        "NonLocalLib.Application.P19.Steps.supported",
+        "NonLocalLib.Application.P19.Steps.test_force",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.pairedLimit",
+        "NonLocalLib.Kernel.Trajectory.time",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P19-t5-4@1"
+    },
+    {
       "name": "NonLocalLib.Application.P19.Steps.move",
       "module": "NonLocalLib.Application.P19BondSteps",
       "kind": "definition",
@@ -478430,6 +478828,41 @@
         "NonLocalLib.Application.P19.Steps.smoothScale",
         "NonLocalLib.Application.P19.Steps.step"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.P19.Steps.pointwiseWork",
+      "module": "NonLocalLib.Application.P19PointwiseWork",
+      "kind": "theorem",
+      "start": 22,
+      "end": 63,
+      "signature": "∀ {d : ℕ} {D : Set (NonLocalLib.Application.P19.Space d)}\n  {σ : MeasureTheory.Measure (NonLocalLib.Application.P19.Steps.Pair d)} {ρ T K : ℝ}\n  {p : NonLocalLib.Application.P19.Steps.Law}\n  {b db u : ℝ → ↥(NonLocalLib.Application.P19.Field D)}\n  {x w a g : ℕ → ℝ → ↥(NonLocalLib.Application.P19.Field D)}\n  {x₀ w₀ : ↥(NonLocalLib.Application.P19.Field D)}\n  (J : NonLocalLib.Application.P19.Steps.Setting D σ p K),\n  0 < ρ →\n    0 < T →\n      (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt b (db t) (Set.Icc 0 T) t) →\n        ContinuousOn db (Set.Icc 0 T) →\n          (∀ (n : ℕ),\n              NonLocalLib.Kernel.Trajectory.Motion ρ T b\n                (NonLocalLib.Application.P19.Steps.fullEnergy σ p\n                  (NonLocalLib.Application.P19.Steps.step n))\n                (x n) (w n) (a n) (g n)) →\n            (∀ (n : ℕ), x n 0 = x₀) →\n              (∀ (n : ℕ), w n 0 = w₀) →\n                (∀ t ∈ Set.Icc 0 T,\n                    Filter.Tendsto (fun n => x n t) Filter.atTop (nhds (u t))) →\n                  ∀ (G : ↥(NonLocalLib.Application.P19.Field D) → ℝ),\n                    (∀ c > G x₀,\n                        ∀ᶠ (n : ℕ) in Filter.atTop,\n                          NonLocalLib.Application.P19.Steps.fullEnergy σ p\n                              (NonLocalLib.Application.P19.Steps.step n) x₀ <\n                            c) →\n                      (∀ t ∈ Set.Icc 0 T,\n                          ∀ c < G (u t),\n                            ∀ᶠ (n : ℕ) in Filter.atTop,\n                              c <\n                                NonLocalLib.Application.P19.Steps.fullEnergy σ p\n                                  (NonLocalLib.Application.P19.Steps.step n) (x n t)) →\n                        ∃ z,\n                          z 0 = w₀ ∧\n                            (∀ (q : ↥(NonLocalLib.Application.P19.Field D)),\n                                ContinuousOn (fun r => inner ℝ (z r) q) (Set.Icc 0 T)) ∧\n                              (∀ (ψ dψ : ℝ → ↥(NonLocalLib.Application.P19.Field D)),\n                                  ContinuousOn dψ (Set.Icc 0 T) →\n                                    (∀ t ∈ Set.Icc 0 T,\n                                        HasDerivWithinAt ψ (dψ t) (Set.Icc 0 T) t) →\n                                      ψ 0 = 0 →\n                                        ψ T = 0 →\n                                          ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (z t) (ψ t) =\n                                            -∫ (t : ℝ) in Set.Icc 0 T,\n                                                inner ℝ (u t) (dψ t)) ∧\n                                ∀ t ∈ Set.Icc 0 T,\n                                  (∀ c < ‖z t‖ ^ 2,\n                                      ∀ᶠ (n : ℕ) in Filter.atTop, c < ‖w n t‖ ^ 2) ∧\n                                    G (u t) + ρ / 2 * ‖z t‖ ^ 2 - inner ℝ (b t) (u t) ≤\n                                      G x₀ + ρ / 2 * ‖w₀‖ ^ 2 - inner ℝ (b 0) x₀ -\n                                        ∫ (s : ℝ) in 0..t, inner ℝ (db s) (u s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P19.Field",
+        "NonLocalLib.Application.P19.Space",
+        "NonLocalLib.Application.P19.Steps.Averages",
+        "NonLocalLib.Application.P19.Steps.Law",
+        "NonLocalLib.Application.P19.Steps.Pair",
+        "NonLocalLib.Application.P19.Steps.Setting",
+        "NonLocalLib.Application.P19.Steps.Test",
+        "NonLocalLib.Application.P19.Steps.cost",
+        "NonLocalLib.Application.P19.Steps.fullEnergy",
+        "NonLocalLib.Application.P19.Steps.quadratic",
+        "NonLocalLib.Application.P19.Steps.step",
+        "NonLocalLib.Application.P19.Steps.step_pos",
+        "NonLocalLib.Application.P19.Steps.supported",
+        "NonLocalLib.Application.P19.Steps.test_force",
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.continuousWork",
+        "NonLocalLib.Kernel.Trajectory.initialWorkBound",
+        "NonLocalLib.Kernel.Trajectory.testedAcceleration",
+        "NonLocalLib.Kernel.Trajectory.total"
+      ],
+      "claim": "P19-t5-3@1"
     },
     {
       "name": "NonLocalLib.Application.P19.Steps.positive",
@@ -537293,6 +537726,67 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.BondChain.cap",
+      "module": "NonLocalLib.Kernel.BondChain",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondChain.cap_nonneg",
+      "module": "NonLocalLib.Kernel.BondChain",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ (a : ℝ) {s : ℝ}, 0 < s → 0 ≤ NonLocalLib.Kernel.BondChain.cap s a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondChain.cap"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondChain.clean",
+      "module": "NonLocalLib.Kernel.BondChain",
+      "kind": "theorem",
+      "start": 21,
+      "end": 29,
+      "signature": "∀ {m : ℕ} {s : ℝ} (x w : ℕ → ℝ),\n  (∀ i < m, w i = (x (i + 1) - x i) / s) →\n    (∑ i ∈ Finset.range m, w i) / ↑m = (x m - x 0) / (↑m * s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondChain.endpoint",
+      "module": "NonLocalLib.Kernel.BondChain",
+      "kind": "theorem",
+      "start": 37,
+      "end": 62,
+      "signature": "∀ (m : ℕ) (x : ℕ → ℝ) {s : ℝ},\n  0 < s →\n    min 1 ((x m - x 0) ^ 2) ≤\n      max 1 (↑m * s) *\n        ∑ i ∈ Finset.range m, NonLocalLib.Kernel.BondChain.cap s (x (i + 1) - x i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondChain.cap",
+        "NonLocalLib.Kernel.BondChain.cap_nonneg"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.BondGraph.Admissible",
       "module": "NonLocalLib.Kernel.BondSpace",
       "kind": "inductive",
@@ -538522,6 +539016,67 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondLimit.forceProjection",
+      "module": "NonLocalLib.Kernel.ForceProjection",
+      "kind": "theorem",
+      "start": 27,
+      "end": 60,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure μ] {F V W : ℕ → ↥(MeasureTheory.Lp ℝ 2 μ)}\n  {s : ℕ → X → ℝ} {D : ℕ → Set X} {B C : ℝ} {a : ℝ → ℝ} {M : ℝ},\n  ContinuousWithinAt a (Set.Ici 0) 0 →\n    (∀ r ≥ 0, |a r| ≤ M) →\n      0 ≤ B →\n        (∀ (n : ℕ), MeasurableSet (D n)) →\n          Filter.Tendsto (fun n => μ.real (D n)) Filter.atTop (nhds 0) →\n            (∀ (n : ℕ), ‖V n‖ ^ 2 + ‖F n‖ ^ 2 ≤ C) →\n              (∀ (δ : ℝ),\n                  0 < δ →\n                    ∀ᶠ (n : ℕ) in Filter.atTop, ∀ᵐ (x : X) ∂μ, s n x ∈ Set.Icc 0 δ) →\n                (∀ (n : ℕ), ∀ᵐ (x : X) ∂μ, |↑↑(W n) x| ≤ B) →\n                  (∀ (n : ℕ),\n                      ∀ᵐ (x : X) ∂μ,\n                        (x ∈ D n → ↑↑(V n) x = 0) ∧\n                          (x ∉ D n → ↑↑(F n) x = a (s n x * ↑↑(V n) x ^ 2) * ↑↑(V n) x)) →\n                    ∀ {L : ℝ},\n                      Filter.Tendsto (fun n => inner ℝ (V n) (W n)) Filter.atTop\n                          (nhds L) →\n                        Filter.Tendsto (fun n => inner ℝ (F n) (W n)) Filter.atTop\n                          (nhds (a 0 * L))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondLimit.smallStrain",
+        "NonLocalLib.Kernel.BondLimit.strainError"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondLimit.scalarSquare",
+      "module": "NonLocalLib.Kernel.DiscardedStrain",
+      "kind": "theorem",
+      "start": 27,
+      "end": 29,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  (P : ↥(MeasureTheory.Lp ℝ 2 μ)), ∫ (x : X), ↑↑P x ^ 2 ∂μ = ‖P‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondLimit.smallStrain",
+      "module": "NonLocalLib.Kernel.SmallStrain",
+      "kind": "theorem",
+      "start": 21,
+      "end": 54,
+      "signature": "∀ {a : ℝ → ℝ} {M τ : ℝ},\n  ContinuousWithinAt a (Set.Ici 0) 0 →\n    (∀ s ≥ 0, |a s| ≤ M) →\n      0 < τ →\n        ∃ δ,\n          0 < δ ∧\n            ∀ s ∈ Set.Icc 0 δ, ∀ (r : ℝ), |a (s * r ^ 2) * r - a 0 * r| ≤ τ * (1 + r ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BondLimit.strainError",
+      "module": "NonLocalLib.Kernel.DiscardedStrain",
+      "kind": "theorem",
+      "start": 31,
+      "end": 77,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure μ] {F V W : ↥(MeasureTheory.Lp ℝ 2 μ)} {s : X → ℝ}\n  {a : ℝ → ℝ} {B τ δ : ℝ} {D : Set X},\n  0 < τ →\n    MeasurableSet D →\n      (∀ h ∈ Set.Icc 0 δ, ∀ (r : ℝ), |a (h * r ^ 2) * r - a 0 * r| ≤ τ * (1 + r ^ 2)) →\n        (∀ᵐ (x : X) ∂μ, s x ∈ Set.Icc 0 δ) →\n          (∀ᵐ (x : X) ∂μ, |↑↑W x| ≤ B) →\n            (∀ᵐ (x : X) ∂μ,\n                (x ∈ D → ↑↑V x = 0) ∧ (x ∉ D → ↑↑F x = a (s x * ↑↑V x ^ 2) * ↑↑V x)) →\n              |inner ℝ F W - a 0 * inner ℝ V W| ≤\n                (τ * (μ.real Set.univ + ‖V‖ ^ 2 + ‖F‖ ^ 2) + μ.real D * τ⁻¹) * B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondLimit.scalarSquare"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.BondModel.affineForce",
@@ -583208,6 +583763,20 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.Trajectory.TestedBound",
+      "module": "NonLocalLib.Kernel.TestedVelocity",
+      "kind": "definition",
+      "start": 21,
+      "end": 24,
+      "signature": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → ℝ → (ℕ → ℝ → H) → Set H → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.Trajectory.amplitude",
       "module": "NonLocalLib.Kernel.Trajectory",
       "kind": "definition",
@@ -583262,6 +583831,75 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.Trajectory.continuousTest",
+      "module": "NonLocalLib.Kernel.VelocityContinuity",
+      "kind": "theorem",
+      "start": 22,
+      "end": 37,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {ρ T : ℝ}\n  {b : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {S : Set H} {z : ℝ → H},\n  (∀ (n : ℕ), NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n    NonLocalLib.Kernel.Trajectory.TestedBound T a S →\n      (∀ r ∈ Set.Icc 0 T,\n          ∀ (q : H),\n            Filter.Tendsto (fun n => inner ℝ (w n r) q) Filter.atTop\n              (nhds (inner ℝ (z r) q))) →\n        ∀ {q : H}, q ∈ S → ContinuousOn (fun r => inner ℝ (z r) q) (Set.Icc 0 T)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.TestedBound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.continuousVelocity",
+      "module": "NonLocalLib.Kernel.VelocityContinuity",
+      "kind": "theorem",
+      "start": 39,
+      "end": 58,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {T C : ℝ}\n  {S : Set H} {z : ℝ → H},\n  Dense S →\n    0 ≤ C →\n      (∀ r ∈ Set.Icc 0 T, ‖z r‖ ≤ C) →\n        (∀ q ∈ S, ContinuousOn (fun r => inner ℝ (z r) q) (Set.Icc 0 T)) →\n          ∀ (y : H), ContinuousOn (fun t => inner ℝ (z t) y) (Set.Icc 0 T)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.continuousWork",
+      "module": "NonLocalLib.Kernel.ContinuousWork",
+      "kind": "theorem",
+      "start": 71,
+      "end": 113,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T C : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {S : Set H} {db : ℝ → H}\n  {x₀ w₀ : H} {L : ℝ} [CompleteSpace H] [TopologicalSpace.SeparableSpace H],\n  0 < T →\n    Dense S →\n      NonLocalLib.Kernel.Trajectory.TestedBound T a S →\n        0 < ρ →\n          (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt b (db t) (Set.Icc 0 T) t) →\n            ContinuousOn db (Set.Icc 0 T) →\n              (∀ (n : ℕ),\n                  NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n)\n                    (g n)) →\n                (∀ (n : ℕ),\n                    ∀ t ∈ Set.Icc 0 T,\n                      NonLocalLib.Kernel.Trajectory.total ρ (p n) (x n) (w n) t ≤ C) →\n                  (∀ (n : ℕ), x n 0 = x₀) →\n                    (∀ (n : ℕ), w n 0 = w₀) →\n                      (∀ c > L, ∀ᶠ (n : ℕ) in Filter.atTop, p n x₀ < c) →\n                        (∀ t ∈ Set.Icc 0 T,\n                            Filter.Tendsto (fun n => x n t) Filter.atTop (nhds (u t))) →\n                          ∀ (G : H → ℝ),\n                            (∀ t ∈ Set.Icc 0 T,\n                                ∀ c < G (u t),\n                                  ∀ᶠ (n : ℕ) in Filter.atTop, c < p n (x n t)) →\n                              ∃ z,\n                                z 0 = w₀ ∧\n                                  (∀ (q : H),\n                                      ContinuousOn (fun r => inner ℝ (z r) q)\n                                        (Set.Icc 0 T)) ∧\n                                    (∀ (ψ dψ : ℝ → H),\n                                        ContinuousOn dψ (Set.Icc 0 T) →\n                                          (∀ t ∈ Set.Icc 0 T,\n                                              HasDerivWithinAt ψ (dψ t) (Set.Icc 0 T) t) →\n                                            ψ 0 = 0 →\n                                              ψ T = 0 →\n                                                ∫ (t : ℝ) in Set.Icc 0 T,\n                                                    inner ℝ (z t) (ψ t) =\n                                                  -∫ (t : ℝ) in Set.Icc 0 T,\n                                                      inner ℝ (u t) (dψ t)) ∧\n                                      ∀ t ∈ Set.Icc 0 T,\n                                        (∀ c < ‖z t‖ ^ 2,\n                                            ∀ᶠ (n : ℕ) in Filter.atTop, c < ‖w n t‖ ^ 2) ∧\n                                          G (u t) + ρ / 2 * ‖z t‖ ^ 2 -\n                                              inner ℝ (b t) (u t) ≤\n                                            L + ρ / 2 * ‖w₀‖ ^ 2 - inner ℝ (b 0) x₀ -\n                                              ∫ (s : ℝ) in 0..t, inner ℝ (db s) (u s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.TestedBound",
+        "NonLocalLib.Kernel.Trajectory.continuousTest",
+        "NonLocalLib.Kernel.Trajectory.continuousVelocity",
+        "NonLocalLib.Kernel.Trajectory.pointwiseParts",
+        "NonLocalLib.Kernel.Trajectory.pointwiseVelocity",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.weakKineticLower",
+        "NonLocalLib.Kernel.Trajectory.workAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.denseTestUnique",
+      "module": "NonLocalLib.Kernel.TestedVelocity",
+      "kind": "theorem",
+      "start": 43,
+      "end": 55,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {T t : ℝ}\n  {u : ℝ → H} {S : Set H},\n  0 < T →\n    t ∈ Set.Icc 0 T →\n      Dense S →\n        ∀ {v y : H},\n          (∀ q ∈ S,\n              HasDerivWithinAt (fun r => inner ℝ (u r) q) (inner ℝ v q) (Set.Icc 0 T) t) →\n            (∀ q ∈ S,\n                HasDerivWithinAt (fun r => inner ℝ (u r) q) (inner ℝ y q) (Set.Icc 0 T)\n                  t) →\n              v = y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.Trajectory.derivative_limit",
       "module": "NonLocalLib.Kernel.TrajectoryWeak",
       "kind": "theorem",
@@ -583285,6 +583923,24 @@
         "NonLocalLib.Kernel.Trajectory.time_parts",
         "NonLocalLib.Kernel.Trajectory.total",
         "NonLocalLib.Kernel.Trajectory.velocities"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.initialWorkBound",
+      "module": "NonLocalLib.Kernel.InitialWorkBound",
+      "kind": "theorem",
+      "start": 23,
+      "end": 36,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {ρ T : ℝ}\n  {b : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {L : ℝ} {x₀ w₀ : H},\n  0 < ρ →\n    ContinuousOn b (Set.Icc 0 T) →\n      (∀ (n : ℕ),\n          NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n        (∀ (n : ℕ), x n 0 = x₀) →\n          (∀ (n : ℕ), w n 0 = w₀) →\n            (∀ c > L, ∀ᶠ (n : ℕ) in Filter.atTop, p n x₀ < c) →\n              ∃ M,\n                0 < M ∧\n                  ∀ (n : ℕ),\n                    ∀ t ∈ Set.Icc 0 T,\n                      NonLocalLib.Kernel.Trajectory.total ρ (p n) (x n) (w n) t ≤ M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.uniform_energy"
       ]
     },
     {
@@ -583346,6 +584002,44 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.Trajectory.pairedBalance",
+      "module": "NonLocalLib.Kernel.PairedBalance",
+      "kind": "theorem",
+      "start": 26,
+      "end": 59,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {ρ T : ℝ}\n  {b u : ℝ → H} {P : H → ℝ} {v y q ψ dψ d₂ψ : ℝ → H},\n  0 ≤ T →\n    ContinuousOn b (Set.Icc 0 T) →\n      NonLocalLib.Kernel.Trajectory.Motion ρ T b P u v y q →\n        ContinuousOn (fun t => inner ℝ (q t) (ψ t)) (Set.Icc 0 T) →\n          ContinuousOn d₂ψ (Set.Icc 0 T) →\n            (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt ψ (dψ r) (Set.Icc 0 T) r) →\n              (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt dψ (d₂ψ r) (Set.Icc 0 T) r) →\n                ψ 0 = 0 →\n                  ψ T = 0 →\n                    dψ 0 = 0 →\n                      dψ T = 0 →\n                        (ρ * ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (u t) (d₂ψ t)) +\n                            ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (q t) (ψ t) =\n                          ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (b t) (ψ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.motion_continuous",
+        "NonLocalLib.Kernel.Trajectory.time_parts"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.pairedLimit",
+      "module": "NonLocalLib.Kernel.PairedLimit",
+      "kind": "theorem",
+      "start": 25,
+      "end": 63,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T C : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {x₀ : H}\n  {ψ dψ d₂ψ : ℝ → H},\n  0 < ρ →\n    0 ≤ T →\n      ContinuousOn b (Set.Icc 0 T) →\n        (∀ (n : ℕ),\n            NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n          (∀ (n : ℕ), ContinuousOn (a n) (Set.Icc 0 T)) →\n            (∀ (n : ℕ),\n                ∀ r ∈ Set.Icc 0 T,\n                  NonLocalLib.Kernel.Trajectory.total ρ (p n) (x n) (w n) r ≤ C) →\n              (∀ (n : ℕ), x n 0 = x₀) →\n                (∀ s ∈ Set.Icc 0 T,\n                    Filter.Tendsto (fun n => x n s) Filter.atTop (nhds (u s))) →\n                  ContinuousOn d₂ψ (Set.Icc 0 T) →\n                    (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt ψ (dψ r) (Set.Icc 0 T) r) →\n                      (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt dψ (d₂ψ r) (Set.Icc 0 T) r) →\n                        ψ 0 = 0 →\n                          ψ T = 0 →\n                            dψ 0 = 0 →\n                              dψ T = 0 →\n                                ∀ {κ M : ℝ} {G : ℝ → ℝ},\n                                  (∀ (n : ℕ),\n                                      ∀ r ∈ Set.Icc 0 T, |inner ℝ (g n r) (ψ r)| ≤ M) →\n                                    (∀ᵐ (r : ℝ) ∂NonLocalLib.Kernel.Trajectory.time T,\n                                        Filter.Tendsto (fun n => inner ℝ (g n r) (ψ r))\n                                          Filter.atTop (nhds (κ * G r))) →\n                                      (ρ *\n                                            ∫ (t : ℝ) in Set.Icc 0 T,\n                                              inner ℝ (u t) (d₂ψ t)) +\n                                          κ * ∫ (t : ℝ) in Set.Icc 0 T, G t =\n                                        ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (b t) (ψ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.pairedBalance",
+        "NonLocalLib.Kernel.Trajectory.time",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.work_integral_limit"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.Trajectory.pairing",
       "module": "NonLocalLib.Kernel.TrajectoryWeak",
       "kind": "theorem",
@@ -583395,6 +584089,46 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Kernel.Trajectory.pointwiseParts",
+      "module": "NonLocalLib.Kernel.VelocityRepresentative",
+      "kind": "theorem",
+      "start": 35,
+      "end": 72,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T C : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {z : ℝ → H} {x₀ : H},\n  0 < ρ →\n    0 ≤ T →\n      (∀ (n : ℕ),\n          NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n        (∀ (n : ℕ),\n            ∀ r ∈ Set.Icc 0 T,\n              NonLocalLib.Kernel.Trajectory.total ρ (p n) (x n) (w n) r ≤ C) →\n          (∀ (n : ℕ), x n 0 = x₀) →\n            (∀ s ∈ Set.Icc 0 T,\n                Filter.Tendsto (fun n => x n s) Filter.atTop (nhds (u s))) →\n              (∀ r ∈ Set.Icc 0 T,\n                  ∀ (q : H),\n                    Filter.Tendsto (fun n => inner ℝ (w n r) q) Filter.atTop\n                      (nhds (inner ℝ (z r) q))) →\n                ∀ (ψ dψ : ℝ → H),\n                  ContinuousOn dψ (Set.Icc 0 T) →\n                    (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt ψ (dψ t) (Set.Icc 0 T) t) →\n                      ψ 0 = 0 →\n                        ψ T = 0 →\n                          ∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (z t) (ψ t) =\n                            -∫ (t : ℝ) in Set.Icc 0 T, inner ℝ (u t) (dψ t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.motion_continuous",
+        "NonLocalLib.Kernel.Trajectory.time_parts",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.work_integral_limit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.pointwiseVelocity",
+      "module": "NonLocalLib.Kernel.TestedVelocity",
+      "kind": "theorem",
+      "start": 59,
+      "end": 81,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T C t : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {S : Set H}\n  [CompleteSpace H] [TopologicalSpace.SeparableSpace H],\n  0 < T →\n    t ∈ Set.Icc 0 T →\n      (∀ (n : ℕ),\n          NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n        Dense S →\n          NonLocalLib.Kernel.Trajectory.TestedBound T a S →\n            (∀ s ∈ Set.Icc 0 T,\n                Filter.Tendsto (fun n => x n s) Filter.atTop (nhds (u s))) →\n              (∀ (n : ℕ), ‖w n t‖ ≤ C) →\n                ∃ v,\n                  ‖v‖ ≤ C ∧\n                    (∀ q ∈ S,\n                        HasDerivWithinAt (fun r => inner ℝ (u r) q) (inner ℝ v q)\n                          (Set.Icc 0 T) t) ∧\n                      ∀ (y : H),\n                        Filter.Tendsto (fun n => inner ℝ (w n t) y) Filter.atTop\n                          (nhds (inner ℝ v y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.TestedBound",
+        "NonLocalLib.Kernel.Trajectory.denseTestUnique",
+        "NonLocalLib.Kernel.Trajectory.testedDerivative",
+        "NonLocalLib.Kernel.Trajectory.weak_subsequence"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.Trajectory.potential_bound",
       "module": "NonLocalLib.Kernel.TrajectoryCompact",
       "kind": "theorem",
@@ -583427,6 +584161,71 @@
         "NonLocalLib.Kernel.Trajectory.path_mem",
         "NonLocalLib.Kernel.Trajectory.time"
       ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.slopeLimit",
+      "module": "NonLocalLib.Kernel.TestedSlopes",
+      "kind": "theorem",
+      "start": 52,
+      "end": 70,
+      "signature": "∀ {T t K : ℝ} {x : ℝ → ℝ} {f g h : ℕ → ℝ → ℝ},\n  0 ≤ K →\n    (∀ (n : ℕ), ∀ r ∈ Set.Icc 0 T, HasDerivWithinAt (f n) (g n r) (Set.Icc 0 T) r) →\n      (∀ (n : ℕ), ∀ r ∈ Set.Icc 0 T, HasDerivWithinAt (g n) (h n r) (Set.Icc 0 T) r) →\n        (∀ (n : ℕ), ∀ r ∈ Set.Icc 0 T, ‖h n r‖ ≤ K) →\n          (∀ r ∈ Set.Icc 0 T, Filter.Tendsto (fun n => f n r) Filter.atTop (nhds (x r))) →\n            t ∈ Set.Icc 0 T →\n              ∀ {w : ℝ},\n                Filter.Tendsto (fun n => g n t) Filter.atTop (nhds w) →\n                  HasDerivWithinAt x w (Set.Icc 0 T) t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.testedSlope"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.testedAcceleration",
+      "module": "NonLocalLib.Kernel.ForceTests",
+      "kind": "theorem",
+      "start": 22,
+      "end": 39,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {ρ T : ℝ}\n  {b : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {S : Set H},\n  0 < ρ →\n    ContinuousOn b (Set.Icc 0 T) →\n      (∀ (n : ℕ),\n          NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n        (∀ q ∈ S, ∃ M, ∀ (n : ℕ), ∀ s ∈ Set.Icc 0 T, |inner ℝ (g n s) q| ≤ M) →\n          NonLocalLib.Kernel.Trajectory.TestedBound T a S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.TestedBound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.testedDerivative",
+      "module": "NonLocalLib.Kernel.TestedVelocity",
+      "kind": "theorem",
+      "start": 26,
+      "end": 41,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T t : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {S : Set H},\n  (∀ (n : ℕ), NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n    NonLocalLib.Kernel.Trajectory.TestedBound T a S →\n      (∀ s ∈ Set.Icc 0 T, Filter.Tendsto (fun n => x n s) Filter.atTop (nhds (u s))) →\n        t ∈ Set.Icc 0 T →\n          ∀ {v : H} {φ : ℕ → ℕ},\n            Filter.Tendsto φ Filter.atTop Filter.atTop →\n              (∀ (y : H),\n                  Filter.Tendsto (fun n => inner ℝ (w (φ n) t) y) Filter.atTop\n                    (nhds (inner ℝ v y))) →\n                ∀ {q : H},\n                  q ∈ S →\n                    HasDerivWithinAt (fun r => inner ℝ (u r) q) (inner ℝ v q)\n                      (Set.Icc 0 T) t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.TestedBound",
+        "NonLocalLib.Kernel.Trajectory.slopeLimit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.testedSlope",
+      "module": "NonLocalLib.Kernel.TestedSlopes",
+      "kind": "theorem",
+      "start": 23,
+      "end": 50,
+      "signature": "∀ {T t s K : ℝ} {x v a : ℝ → ℝ},\n  0 ≤ K →\n    (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt x (v r) (Set.Icc 0 T) r) →\n      (∀ r ∈ Set.Icc 0 T, HasDerivWithinAt v (a r) (Set.Icc 0 T) r) →\n        (∀ r ∈ Set.Icc 0 T, ‖a r‖ ≤ K) →\n          t ∈ Set.Icc 0 T → s ∈ Set.Icc 0 T → s ≠ t → ‖slope x t s - v t‖ ≤ K * ‖s - t‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Kernel.Trajectory.threshold_work",
@@ -583561,6 +584360,20 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.Trajectory.weakKineticLower",
+      "module": "NonLocalLib.Kernel.VelocityRepresentative",
+      "kind": "theorem",
+      "start": 25,
+      "end": 33,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {v : H}\n  {V : ℕ → H},\n  (∀ (y : H),\n      Filter.Tendsto (fun n => inner ℝ (V n) y) Filter.atTop (nhds (inner ℝ v y))) →\n    ∀ c < ‖v‖ ^ 2, ∀ᶠ (n : ℕ) in Filter.atTop, c < ‖V n‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.Trajectory.weak_subsequence",
       "module": "NonLocalLib.Kernel.TrajectoryWeak",
       "kind": "theorem",
@@ -583573,6 +584386,26 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Trajectory.workAt",
+      "module": "NonLocalLib.Kernel.ContinuousWork",
+      "kind": "theorem",
+      "start": 27,
+      "end": 67,
+      "signature": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]\n  {ρ T C t : ℝ} {b u : ℝ → H} {p : ℕ → H → ℝ} {x w a g : ℕ → ℝ → H} {db : ℝ → H}\n  {x₀ w₀ : H} {L : ℝ},\n  0 < ρ →\n    (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt b (db t) (Set.Icc 0 T) t) →\n      ContinuousOn db (Set.Icc 0 T) →\n        (∀ (n : ℕ),\n            NonLocalLib.Kernel.Trajectory.Motion ρ T b (p n) (x n) (w n) (a n) (g n)) →\n          (∀ (n : ℕ),\n              ∀ t ∈ Set.Icc 0 T,\n                NonLocalLib.Kernel.Trajectory.total ρ (p n) (x n) (w n) t ≤ C) →\n            (∀ (n : ℕ), x n 0 = x₀) →\n              (∀ (n : ℕ), w n 0 = w₀) →\n                (∀ c > L, ∀ᶠ (n : ℕ) in Filter.atTop, p n x₀ < c) →\n                  (∀ t ∈ Set.Icc 0 T,\n                      Filter.Tendsto (fun n => x n t) Filter.atTop (nhds (u t))) →\n                    ∀ (G : H → ℝ),\n                      (∀ t ∈ Set.Icc 0 T,\n                          ∀ c < G (u t), ∀ᶠ (n : ℕ) in Filter.atTop, c < p n (x n t)) →\n                        ∀ {z : ℝ → H},\n                          t ∈ Set.Icc 0 T →\n                            (∀ (q : H),\n                                Filter.Tendsto (fun n => inner ℝ (w n t) q) Filter.atTop\n                                  (nhds (inner ℝ (z t) q))) →\n                              G (u t) + ρ / 2 * ‖z t‖ ^ 2 - inner ℝ (b t) (u t) ≤\n                                L + ρ / 2 * ‖w₀‖ ^ 2 - inner ℝ (b 0) x₀ -\n                                  ∫ (s : ℝ) in 0..t, inner ℝ (db s) (u s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Trajectory.Motion",
+        "NonLocalLib.Kernel.Trajectory.Motion.work_balance",
+        "NonLocalLib.Kernel.Trajectory.total",
+        "NonLocalLib.Kernel.Trajectory.weakKineticLower",
+        "NonLocalLib.Kernel.Trajectory.work_integral_limit"
+      ]
     },
     {
       "name": "NonLocalLib.Kernel.Trajectory.work_integral_limit",
@@ -585586,16 +586419,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1926,
-    "usedKernelTheorems": 1830,
-    "applicationTheorems": 17277,
-    "mappedTheorems": 1442,
+    "kernelTheorems": 1948,
+    "usedKernelTheorems": 1850,
+    "applicationTheorems": 17289,
+    "mappedTheorems": 1450,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "0f8d166fde44696c47c62490d5ca93951d99c4a603e3898f7d49aeb4d18a6e60",
+    "NonLocalLib/Application.lean": "68d0ff049f20d2b13e25a49bd54a406cba89d4a518382d070ceffd16aed48144",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -589486,14 +590319,19 @@
     "NonLocalLib/Application/P13Damage.lean": "9ba0de80719389425f14662f4f9795549dd71056531f7e39c9d59f6c9501211b",
     "NonLocalLib/Application/P18.lean": "1023e3f90cbc6275f6e7d7495d2961a80f6cd6f64c5292b5200adca96cd70c4b",
     "NonLocalLib/Application/P18Antiplane.lean": "5037b4d49a34590f2e5c370b571aa5c0237de1454be65755eaf362565f844a5d",
+    "NonLocalLib/Application/P18ChainTest.lean": "c075375fa25d91c0a396618bdaed50bf8c216538656cbea81cd8b78fffa056c6",
     "NonLocalLib/Application/P18Compact.lean": "92092610a91545c88c1a68e445067350ea7f8e5ca04310c2e7159f5a78dbd392",
     "NonLocalLib/Application/P18Damage.lean": "f89f3724c335674e53b6485e88b69ffe35180baab948e103dd67527fc89832e5",
     "NonLocalLib/Application/P18Fracture.lean": "5f79a52e4ddaaa3080ee6a885ef0fd2cd97de0e2d13dcd43b5d1d11ea5efa509",
     "NonLocalLib/Application/P18Length.lean": "eaf758370096c51b5a21e97aa5783df08036138259abaaa2f40cc2c5ab610e74",
+    "NonLocalLib/Application/P18MixedTest.lean": "6fdc9897fdd9b84604a878f7920b8ffb7a3a3675020dca76342061afdc303ee8",
     "NonLocalLib/Application/P18P19BondFlow.lean": "90faf18cd1e6f2be43a1254bdccdb5287c1734c5345368e61c250b1d44daaa77",
     "NonLocalLib/Application/P18P19Crack.lean": "ca395dea06df759178d4062f1e5a3e954baea0ccc1fbc343846d252616f96776",
     "NonLocalLib/Application/P18P19Damage.lean": "66d8d75eb62127b7042e09dc7e19c765fe51e6943cb90d13b29ad9e3c5ab9089",
+    "NonLocalLib/Application/P18P19Derivative.lean": "7ee32b1559b4240b9325dc8521ceb1a0b165f2da191a4157eb1404e6195adc95",
     "NonLocalLib/Application/P18P19Radial.lean": "d331b04714e45e347672ddf9f022ab566ebf7963cb2892ff46aef82e904dc7e2",
+    "NonLocalLib/Application/P18P19TestBound.lean": "c22476d6ff7b371cadf665fe5d43902a7f2dd39f55bfdde02666a00af0fffe7f",
+    "NonLocalLib/Application/P18PointwiseWork.lean": "82de9245695648569892144156d8dc2a5c63e11c715634bad21ecb00af17faa3",
     "NonLocalLib/Application/P18SectionsArea.lean": "642db4006f520775da4659c7f19d56ff407370641ad6b1c03d710c855cc34dff",
     "NonLocalLib/Application/P18SectionsAverage.lean": "2989f50b676afd8acb28dc99b8467e8dc83a88655b892cab1e9122606ff67505",
     "NonLocalLib/Application/P18SectionsBulk.lean": "744f636f746b81a97e035b13d0288bc162e1fd08d88b375cecf840c27f5dc889",
@@ -589539,13 +590377,16 @@
     "NonLocalLib/Application/P19InitialMotion.lean": "42094178f064aa84649fa86c3166e0c2679b02268082dac56c0c55bac6c8aaf2",
     "NonLocalLib/Application/P19Interpolation.lean": "c02339dafb0d0d393985bf9026678812e164bda6110f4019e06a479e805bad90",
     "NonLocalLib/Application/P19LipschitzTests.lean": "c5ffc9800683d727b471dfc181c7d85609523c94970575f833b6f353986403e1",
+    "NonLocalLib/Application/P19MixedTest.lean": "48ddc158a747366a77e2af370d15093ffae0a59f3704585d2aabba5293a0d86e",
     "NonLocalLib/Application/P19Motion.lean": "68144c321ce477310aca1b487a2e9cb806deb9417fe6c1f3afe1d6c39c83570a",
     "NonLocalLib/Application/P19MotionConvergence.lean": "f45918ff5b912b3f39f02c45c9893c72cd0e60b3eeb081cef4822a04af4621e2",
+    "NonLocalLib/Application/P19PointwiseWork.lean": "d2d0569e45199c7040ab54aafb83c4ff364e659973e624085e9505362f3144c9",
     "NonLocalLib/Application/P19Recovery.lean": "2e914ada4f177a83f1d8000a6b10a4c165cf82a93cf72c182d7c758e2dfe33b6",
     "NonLocalLib/Application/P19Section.lean": "29c7b40c474c860e901b7fa51150bc3d17a54106c701e474e6c8650ecafe36ac",
     "NonLocalLib/Application/P19Slice.lean": "5a2c87e1bb2a7699a793d6f3e153f7ff687c3723be9ccbab738976b4a7ead053",
     "NonLocalLib/Application/P19Spatial.lean": "31c564aa2d8d8283e13860c4d7506283c872334de6b1b113331d4431785bdf87",
     "NonLocalLib/Application/P19SpatialLimit.lean": "6002d8e9ae1064e555152cc728b8ee4380b3b422051dbf20ae3928ed263143b6",
+    "NonLocalLib/Application/P19StableDerivative.lean": "159721dde3563008a0d37bcf534c03de58e0e2e187d82fb3981387135335b82b",
     "NonLocalLib/Application/P19Steps.lean": "ab1c69dc8306dade99907f7546cf863482ca733936bb51e71d2c9ec88a73d323",
     "NonLocalLib/Application/P19TestedForce.lean": "b3f9b759aaf34028bdb13df962fd108b42b2c2ba640435518ed4bba43b9e7b5a",
     "NonLocalLib/Application/P19Translation.lean": "6e1daa2399a3357ef307ba7512e4ff08856237c2c260c07aab2934da7c30e738",
@@ -589909,7 +590750,7 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "a8a955e2f2c5aa24a031c43846d845c3247e6d6fa26ac514cfe3124652342e8a",
+    "NonLocalLib/Kernel.lean": "a77c8024f248f4228f70f80ff0cd6fd9418f46f7a509cbea062bf084b8ba8083",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/AlternatingCube.lean": "f40525b5357ec575477e5c270a7aeefe64f66eb571f49405335ca1bfef4f0b4b",
     "NonLocalLib/Kernel/AngleRange.lean": "c2de99af182b1b70f66459a33f8b6514950402f73cceede74f902f2b34969d19",
@@ -589925,6 +590766,7 @@
     "NonLocalLib/Kernel/BesselScale.lean": "269a51dfffd61305d3ed62be50724e30dad3b3d7b9e599b1f688151f99b217e8",
     "NonLocalLib/Kernel/BondBoundary.lean": "7429caa5511b08b92da9b6deae2fc72335c64cb36ba8c81c3759f682f0fc8e7e",
     "NonLocalLib/Kernel/BondCells.lean": "43cb582e04ea1b6237e123f1cf61917fabdb100708c90951a63d5be2f78868aa",
+    "NonLocalLib/Kernel/BondChain.lean": "b03dfbec1f73351d5c4df936894467b3a9eae399f5931a2e5285387850336d49",
     "NonLocalLib/Kernel/BondCompact.lean": "e08b585e83593202df2d3d9120680d543a19a5849770253d3dc71e8146a96b6d",
     "NonLocalLib/Kernel/BondForm.lean": "9e56ab110033ffab5ba68b7dbd84b0e1b1c707af215c196078aeb510447ab91c",
     "NonLocalLib/Kernel/BondGradient.lean": "c0a65ed5e342e50756a87b7cae11715040e06360f56a726a346288a88241d3da",
@@ -589971,6 +590813,7 @@
     "NonLocalLib/Kernel/ConservativeStep.lean": "495409e5003896c8ed41a3eff740fa78250510c5f584e7f55f720229e4d82cfb",
     "NonLocalLib/Kernel/Consistency.lean": "8ab3a2ce670b1a4923280100395b739cdd02bf84ebd67928721995d2e168efbb",
     "NonLocalLib/Kernel/Contact.lean": "e056069ac15dade551a8abc68f69f6b10d85a4d30d610861670ca0932864ff71",
+    "NonLocalLib/Kernel/ContinuousWork.lean": "447d14e43a88c50fe59a9cb06fabb0a0688db3e1c7f95fb86868c5c43fff6645",
     "NonLocalLib/Kernel/ContractiveExtension.lean": "fdb53c0954002f004326e85d944ddf44bd24692a3f0d553b4f455d97bf87ceec",
     "NonLocalLib/Kernel/Convergence.lean": "27608fccd2f22edace9f240a3d998267feaad7431b34fae7578722fc27eebab3",
     "NonLocalLib/Kernel/Convolution.lean": "f8552bf89e3d8963b2e5aed970346ccbca6d7bc55f95c8172f39546f78bbc9a0",
@@ -589991,6 +590834,7 @@
     "NonLocalLib/Kernel/DiracKernel.lean": "637cff0e5228a0dccb69b0fc9578f13a555fb655cf5a0916e2c6bcab09ea4e7c",
     "NonLocalLib/Kernel/Directional.lean": "0bfddf182bdc6465c6cd3a799920030f1a857b66a1686649946547e66f539b73",
     "NonLocalLib/Kernel/DirichletSolve.lean": "3032dac98713ece92b2961e04a69a79c5d2f9d9c587b4bc884d452f14d75c493",
+    "NonLocalLib/Kernel/DiscardedStrain.lean": "e32d6f8b2f4e7110b735b952bb04a2da0266e30ff1b5d670f188804bf15d32e9",
     "NonLocalLib/Kernel/DiscreteComparison.lean": "b9205621a6b79db58d47036fd2b393ae57d6dfe0593bff6b3e6db7c7aa268373",
     "NonLocalLib/Kernel/DoubleWell.lean": "cd0e8c774e52b542c4a15bf2c604836a2aa28445847d27d7cda55d2ddeed8ec7",
     "NonLocalLib/Kernel/DualBall.lean": "886f5940fb70331c005421e8d89a946dfd51ad960fed981a9329afb6d08b9ffa",
@@ -590013,6 +590857,8 @@
     "NonLocalLib/Kernel/FiniteSquare.lean": "c41c327996cc22dedcb9114a686b8030ac81c135984a2d12b1b0b6eb3b24db7b",
     "NonLocalLib/Kernel/FixedTrial.lean": "fa56fa5ae9e96399a5a8ddd69a4c285a23800ffc94f1a2b5193e6ed75a0ec41d",
     "NonLocalLib/Kernel/Flow.lean": "df963cc38a6438b7ca80c299430054196307e35aeac4bdf22916d2e662ff53ac",
+    "NonLocalLib/Kernel/ForceProjection.lean": "89b98b031ca787d0b24557b8c345a6fac44793d9a764f0629b16803679b241d8",
+    "NonLocalLib/Kernel/ForceTests.lean": "161659b0fe20984c403f4ed347a72262ace536a7075a8ff514da7441eb42e095",
     "NonLocalLib/Kernel/FourierWeight.lean": "db4572f0bfd258c33530537465f3b4c1e6a4ef7829951114a063135bdc81d817",
     "NonLocalLib/Kernel/FourthMoments.lean": "e5122957a92339be32d42e1ecea1e030187f9e4702183538771bc080daa2c1c8",
     "NonLocalLib/Kernel/Fractional.lean": "33ad6c782d10814afc38cf50ddf367152ee2013852b92e02c7141df3479b51b8",
@@ -590054,6 +590900,7 @@
     "NonLocalLib/Kernel/Increment.lean": "47e26e81401cd96406ad675820ff7ae2cda48ebec5bafd95ac4e18cebb53ff38",
     "NonLocalLib/Kernel/IncrementLimits.lean": "a9c259c0dbcb05d3cc2452b6dab1e356cae466cb79e6c71eaedb207e32415e82",
     "NonLocalLib/Kernel/IndependentLimits.lean": "3aad88f8b1087fa14714ead41844a3351f5a865558496cd6262ffc91585aec5a",
+    "NonLocalLib/Kernel/InitialWorkBound.lean": "2ce12ac1737d78ca6fff53d2ded839c3fc5c839454d9d53c9f9665bf70a9c71d",
     "NonLocalLib/Kernel/Interaction.lean": "910a697a8244e03cef10b43dee50f3dd4bd3a7cbbb71886f06c900b1df52a1b8",
     "NonLocalLib/Kernel/InverseClock.lean": "fb9d038e315f73e239990f06edb0af5b90ea5f06ac6bf00e7a7bdd883ec4bbda",
     "NonLocalLib/Kernel/InverseContinuity.lean": "74c6a5373e50bf4212c0f98745e3431b68f08c98a35986de50272a8a60f5155c",
@@ -590103,6 +590950,8 @@
     "NonLocalLib/Kernel/Oscillation.lean": "1c9b25dad3fe7b885ae6724b7cfc0a5934af3aa18b33ae746aad2a2ff1c0db51",
     "NonLocalLib/Kernel/PIMPower.lean": "180c19681e91a85c2453a37ab3f4909b656e13f3131257260dceda07fde094f2",
     "NonLocalLib/Kernel/PairEnergy.lean": "cec554ad3d874e0580cf447fc4277526c9973f76702223cf88878886aef8fb32",
+    "NonLocalLib/Kernel/PairedBalance.lean": "7b0e8d8cdcf4a6ef6866b418d1123f60536b15e60a598f37f0726b94fe111192",
+    "NonLocalLib/Kernel/PairedLimit.lean": "c91c539eb247eac9f799b296ea90d493b013f67192a02df84129003def9fb305",
     "NonLocalLib/Kernel/PairedStencil.lean": "d661b925cf8aba4a8b38e5d0f55ee791d641b612d8c03d12564c24541f21998a",
     "NonLocalLib/Kernel/Penalty.lean": "5d6e3b43a06fb685e1bd678e51d9d5583d3726b01990b791d749e0a14ef54c0b",
     "NonLocalLib/Kernel/Periodic.lean": "d1302220d131a2aabd8262bed5792515365ee3542218f94fd0d7b944fef6dbb8",
@@ -590165,6 +591014,7 @@
     "NonLocalLib/Kernel/SignedTest.lean": "ddc549a29a588685edd21762c3660a852d4b2c42509ec40938ac081e1907151d",
     "NonLocalLib/Kernel/SineSpan.lean": "5cbf16be821a44cca6af7967555c3608ade9a0174cf8abf364c142621d3f4ecb",
     "NonLocalLib/Kernel/SingularQuadrature.lean": "b7309c360e7f444850043e1ae95e233da33caed1ee3a7a520fc300dd4837a20b",
+    "NonLocalLib/Kernel/SmallStrain.lean": "4becbcf55a1bf2e32fd7638211133374781a49b462e30d559c41f9a8a41a9402",
     "NonLocalLib/Kernel/SmoothSeries.lean": "3c26796fb369c256926dc733800bc68ba8650b695adcd908386bf5a9f2cf1ffe",
     "NonLocalLib/Kernel/Smoothing.lean": "7a56d9114038ed398045beb102fd0807281ca047831daabe1c2caf39d3d84360",
     "NonLocalLib/Kernel/SobolevBand.lean": "6cdb19edb91b8246ab6f7f95dc13622e1f731cf754e1d599b90161ca39c99dee",
@@ -590208,6 +591058,8 @@
     "NonLocalLib/Kernel/TVProjection.lean": "b46b8ed7616e93437f2daca34167195743a230e8bb3743ed80b0de253e976768",
     "NonLocalLib/Kernel/TensorCalculus.lean": "7f74175830ab414b0631866bcea97fea57948e55b579c56cfb55055355f4cdfc",
     "NonLocalLib/Kernel/TestSplit.lean": "1d575f0660686536adce90890a36d720b53bef0dcd4bd28dd7cf9e02a4e7cfa1",
+    "NonLocalLib/Kernel/TestedSlopes.lean": "45fa3081013369b05f2ccb254d3436705175bed6fd99e7cccca400eec0726d79",
+    "NonLocalLib/Kernel/TestedVelocity.lean": "6a46492a62a28a99d84c7c21b1f5abb968887da3eccf24d1514d351226020338",
     "NonLocalLib/Kernel/Threshold.lean": "6a6f931fd2a9f91bfd7527475bf6e1ce8e257b487069a5a710b321c0482f2434",
     "NonLocalLib/Kernel/TimeMatching.lean": "34786187325892881d1f9bcc24e9961dce2a25220fa4ada15dd811cb849dcd74",
     "NonLocalLib/Kernel/TimeScaling.lean": "53ab3fd3055f78ebc012a8b077e840061fbf22b5eb3ba32090daa7a4f2de0f7a",
@@ -590226,6 +591078,8 @@
     "NonLocalLib/Kernel/UniformExcess.lean": "5d65113251890263ce6ad302873ea9f5b0e7e5ab4584d415d2482b8b61deba8b",
     "NonLocalLib/Kernel/Variational.lean": "1d7aaa062910f73d09d415d9c508980aad9697c70a71030f708b71db99ee9d9c",
     "NonLocalLib/Kernel/VariationalPath.lean": "48f16981ad505b5e3c0391fa61dbcdf6a19da9e5486fd784da351682b790dd57",
+    "NonLocalLib/Kernel/VelocityContinuity.lean": "aaf5d129adfb1adb8583b0c4471d40726be3e36373b390b54c40cb08175c4320",
+    "NonLocalLib/Kernel/VelocityRepresentative.lean": "8be9d4e177f4af66007bcc91effcc72b631f9efe8238484f01948fc4e3ec8db6",
     "NonLocalLib/Kernel/WaveConvergence.lean": "485f236804e4b6fbc510ddcf53abf333c20184dbd1bbd697555debb83d774138",
     "NonLocalLib/Kernel/WaveEstimate.lean": "11ec373a98517285d37353ae63d77b8db85eb13e6183d5ffb795cff7ef3e04cb",
     "NonLocalLib/Kernel/WeakClosure.lean": "64d255a54c8664be3a1ec4f5ff7f2ccd43e3d6760cdc18a6e8f25d869ae80e20",
@@ -590246,5 +591100,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "56b645155d4df53aa99096f43acdf34a2e00126dad3d8ef132d373e60c8457b3"
   },
-  "digest": "8f59e82114328f7875e10c1ee171c0acbacf533faf58ee2c5455bb5959013c90"
+  "digest": "5492baaee09fee344bc52d78f87b042351f1e2d35b36113a39a42848c15b83c3"
 }
