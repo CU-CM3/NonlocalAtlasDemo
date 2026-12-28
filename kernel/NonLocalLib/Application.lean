@@ -2185,6 +2185,7 @@ public import NonLocalLib.Application.H3FifthWeakIntegrals
 public import NonLocalLib.Application.H3FifthWeight
 public import NonLocalLib.Application.H3FirstMoment
 public import NonLocalLib.Application.H3ForwardLaw
+public import NonLocalLib.Application.H3GammaSeries
 public import NonLocalLib.Application.H3GeneralEquation
 public import NonLocalLib.Application.H3GraphLimit
 public import NonLocalLib.Application.H3InverseLaw
@@ -2217,6 +2218,7 @@ public import NonLocalLib.Application.H3SameMotion
 public import NonLocalLib.Application.H3ScaleSolution
 public import NonLocalLib.Application.H3Scaling
 public import NonLocalLib.Application.H3Separated
+public import NonLocalLib.Application.H3SeriesClock
 public import NonLocalLib.Application.H3SpatialLaw
 public import NonLocalLib.Application.H3SpatialPath
 public import NonLocalLib.Application.H3SpatialResolved
@@ -3248,6 +3250,7 @@ public import NonLocalLib.Application.I6MatrixRange
 public import NonLocalLib.Application.I6MatrixShift
 public import NonLocalLib.Application.I6MatrixUpper
 public import NonLocalLib.Application.I6MixedFlux
+public import NonLocalLib.Application.I6ModeOptimum
 public import NonLocalLib.Application.I6Modes
 public import NonLocalLib.Application.I6OddApproximation
 public import NonLocalLib.Application.I6OppositeFaces
@@ -3264,6 +3267,7 @@ public import NonLocalLib.Application.I6SmoothRange
 public import NonLocalLib.Application.I6Spectral
 public import NonLocalLib.Application.I6Truncation
 public import NonLocalLib.Application.I6Vertical
+public import NonLocalLib.Application.I6WeakData
 public import NonLocalLib.Application.I7
 public import NonLocalLib.Application.I7Averages
 public import NonLocalLib.Application.I7Errors
