@@ -1,6 +1,8 @@
 module
 
 public import NonLocalLib.Kernel.ACGrowth
+public import NonLocalLib.Kernel.AlternatingCube
+public import NonLocalLib.Kernel.AngleRange
 public import NonLocalLib.Kernel.Angular
 public import NonLocalLib.Kernel.AngularAverage
 public import NonLocalLib.Kernel.AngularTransform
@@ -32,6 +34,8 @@ public import NonLocalLib.Kernel.BoundaryQuotient
 public import NonLocalLib.Kernel.BoundedAverage
 public import NonLocalLib.Kernel.BoundedJumps
 public import NonLocalLib.Kernel.BoundedRecovery
+public import NonLocalLib.Kernel.BoxFlux
+public import NonLocalLib.Kernel.BoxMinor
 public import NonLocalLib.Kernel.CFBallCut
 public import NonLocalLib.Kernel.Caccioppoli
 public import NonLocalLib.Kernel.Calculus
@@ -222,6 +226,7 @@ public import NonLocalLib.Kernel.SignTest
 public import NonLocalLib.Kernel.SignedEnergy
 public import NonLocalLib.Kernel.SignedRows
 public import NonLocalLib.Kernel.SignedTest
+public import NonLocalLib.Kernel.SineSpan
 public import NonLocalLib.Kernel.SingularQuadrature
 public import NonLocalLib.Kernel.SmoothSeries
 public import NonLocalLib.Kernel.Smoothing
