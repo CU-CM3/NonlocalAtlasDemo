@@ -38,6 +38,7 @@ public import NonLocalLib.Kernel.BoxFlux
 public import NonLocalLib.Kernel.BoxMinor
 public import NonLocalLib.Kernel.CFBallCut
 public import NonLocalLib.Kernel.Caccioppoli
+public import NonLocalLib.Kernel.CadlagCells
 public import NonLocalLib.Kernel.Calculus
 public import NonLocalLib.Kernel.Campanato
 public import NonLocalLib.Kernel.CaputoCell
@@ -46,6 +47,9 @@ public import NonLocalLib.Kernel.CaputoInterpolation
 public import NonLocalLib.Kernel.CellBox
 public import NonLocalLib.Kernel.CircleQuadrature
 public import NonLocalLib.Kernel.ClipEnergy
+public import NonLocalLib.Kernel.ClosedPathMeasurable
+public import NonLocalLib.Kernel.ClosedProbability
+public import NonLocalLib.Kernel.ClosedShadow
 public import NonLocalLib.Kernel.ClusterCost
 public import NonLocalLib.Kernel.Coercivity
 public import NonLocalLib.Kernel.CompactDescent
@@ -58,6 +62,7 @@ public import NonLocalLib.Kernel.ContractiveExtension
 public import NonLocalLib.Kernel.Convergence
 public import NonLocalLib.Kernel.Convolution
 public import NonLocalLib.Kernel.Corrections
+public import NonLocalLib.Kernel.CriticalMoment
 public import NonLocalLib.Kernel.CubicSeries
 public import NonLocalLib.Kernel.CubicSpline
 public import NonLocalLib.Kernel.Cutoff
@@ -79,6 +84,7 @@ public import NonLocalLib.Kernel.EGHMomentGrowth
 public import NonLocalLib.Kernel.EffectiveWeight
 public import NonLocalLib.Kernel.Energy
 public import NonLocalLib.Kernel.EnergyTrace
+public import NonLocalLib.Kernel.EventualSubspace
 public import NonLocalLib.Kernel.Evolution
 public import NonLocalLib.Kernel.EvolutionBound
 public import NonLocalLib.Kernel.Exchange
@@ -130,6 +136,8 @@ public import NonLocalLib.Kernel.Isotropic
 public import NonLocalLib.Kernel.Jump
 public import NonLocalLib.Kernel.JumpBilinear
 public import NonLocalLib.Kernel.JumpEnergy
+public import NonLocalLib.Kernel.JumpGrid
+public import NonLocalLib.Kernel.JumpLimit
 public import NonLocalLib.Kernel.JumpSpace
 public import NonLocalLib.Kernel.KernelPerturbation
 public import NonLocalLib.Kernel.L1Formula
@@ -148,6 +156,8 @@ public import NonLocalLib.Kernel.MassDissipation
 public import NonLocalLib.Kernel.MemoryStep
 public import NonLocalLib.Kernel.MildEvolution
 public import NonLocalLib.Kernel.MinimumNorm
+public import NonLocalLib.Kernel.MixtureOrbit
+public import NonLocalLib.Kernel.MixturePrimitive
 public import NonLocalLib.Kernel.ModifiedFrequency
 public import NonLocalLib.Kernel.Moments
 public import NonLocalLib.Kernel.MultiplierGraph
@@ -164,6 +174,7 @@ public import NonLocalLib.Kernel.OleinikTrace
 public import NonLocalLib.Kernel.Optimality
 public import NonLocalLib.Kernel.OptimalityStability
 public import NonLocalLib.Kernel.OrderGap
+public import NonLocalLib.Kernel.OrderedComposition
 public import NonLocalLib.Kernel.Oscillation
 public import NonLocalLib.Kernel.PIMPower
 public import NonLocalLib.Kernel.PairEnergy
@@ -268,7 +279,9 @@ public import NonLocalLib.Kernel.TVProjection
 public import NonLocalLib.Kernel.TensorCalculus
 public import NonLocalLib.Kernel.TestSplit
 public import NonLocalLib.Kernel.Threshold
+public import NonLocalLib.Kernel.TimeMatching
 public import NonLocalLib.Kernel.TimeScaling
+public import NonLocalLib.Kernel.TimeShadow
 public import NonLocalLib.Kernel.TimeStep
 public import NonLocalLib.Kernel.Trajectory
 public import NonLocalLib.Kernel.TrajectoryCompact

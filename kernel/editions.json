@@ -5040,28 +5040,6 @@
         "NonLocalLib.Application.H3Fifth.LimitWalk.walk_limit",
         "NonLocalLib.Application.H3Fifth.Payoff.observe"
       ],
-      "H3-t4-1@1": [
-        "NonLocalLib.Application.H3Fifth.Direct.iterated",
-        "NonLocalLib.Application.H3Fifth.Direct.short",
-        "NonLocalLib.Application.H3Fifth.Spatial.Regular.small",
-        "NonLocalLib.Application.H3Fifth.Spatial.short_increments",
-        "NonLocalLib.Application.H3Fifth.Spatial.short_limit",
-        "NonLocalLib.Application.H3Fifth.Stopping.compact_containment",
-        "NonLocalLib.Application.H3Fifth.Stopping.stopped_tail",
-        "NonLocalLib.Application.H3Fifth.Stopping.uniform_stopping",
-        "NonLocalLib.Application.H3Fifth.Variation.Pointwise.regular",
-        "NonLocalLib.Application.H3Fifth.Variation.from_rays"
-      ],
-      "H3-t4-3@1": [
-        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation.excludes_centered",
-        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation.not_stable",
-        "NonLocalLib.Application.H3Fifth.Kinetic.Increments.characteristic",
-        "NonLocalLib.Application.H3Fifth.Kinetic.Stable.no_integrable_orbit",
-        "NonLocalLib.Application.H3Fifth.Orbit.Scales.growth",
-        "NonLocalLib.Application.H3Fifth.Orbit.excludes_operator_form",
-        "NonLocalLib.Application.H3Fifth.Orbit.no_fast_mixture",
-        "NonLocalLib.Application.H3Fifth.Orbit.orbit_not_integrable"
-      ],
       "H3-t5-1@1": [
         "NonLocalLib.Application.H3Fifth.Kinetic.Increments.kinetic",
         "NonLocalLib.Application.H3Fifth.Kinetic.Increments.process_test",
@@ -5095,6 +5073,28 @@
         "target": "f17fa5c87e1cbb7db73f5ac54c7ea6f39e6c756641b396e91666a4a576f58535",
         "models": [
           "NonLocalLib.Application.H3Moments.renewal_events"
+        ]
+      },
+      "H3-t4-3@1": {
+        "name": "NonLocalLib.Application.H3.Projection.marginal",
+        "revision": "09a18b95c8c97db5267870f0d1bfa8952483568a",
+        "correspondence": "Theorem 4.3, pp. 633–634. The law of A(E(t)) at every t>0 is not operator stable, including affine centering. The process is the independent product of the full operator Lévy motion of Section 2 in positive dimension and the inverse of a strictly stable positive clock. Fullness excludes lattice projections. An integrable complex orbit would force a finite inverse moment, impossible by the Laplace law. Neither a density nor symmetry nor an a priori decay estimate is required.",
+        "source": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
+        "proof": "ac7c3f1090a16e4d3db7d3257f47f9d304e3cbf9d0f547091e5b06e470a65d2b",
+        "target": "aef5dc12c26641c440fbf882ee5d238d9ba3c1a729a1ed830a2625a98c972787",
+        "models": [
+          "NonLocalLib.Application.H3Scaling.no_stable_orbit"
+        ]
+      },
+      "H3-t4-1@1": {
+        "name": "NonLocalLib.Application.H3.Jump.spatial_j1",
+        "revision": "09a18b95c8c97db5267870f0d1bfa8952483568a",
+        "correspondence": "Theorem 4.1, pp. 630–631. Local J1 convergence on the positive half-line in the Portmanteau closed-set formulation, including path regularity and measurability. Starting at (2.8) with the measurable regularly varying normalization and the Section 2 operator motion, derive (2.9), control pairs of excursions across each grid, interpolate global time changes and pass from finite-dimensional observations to closed path events.",
+        "source": "caa832f3dfc3f53db5944ad43c0ddddf0376b073c3dc516c08f3343a81547fb2",
+        "proof": "263ff13a16e8c52bdf0af48d12a70d5ac82aec5cac97db1c55a579d42e6f5ea0",
+        "target": "2f9af757e4f04761f244c8bf3fca14421889ecb4f498758958d8c1aa905454fb",
+        "models": [
+          "NonLocalLib.Application.H3Scaling.tight_blocks"
         ]
       }
     }

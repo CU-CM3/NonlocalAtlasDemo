@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 57347,
+  "constants": 57560,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -739,8 +739,10 @@
     "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas",
     "Mathlib.MeasureTheory.Group.Action",
     "Mathlib.MeasureTheory.Group.Arithmetic",
+    "Mathlib.MeasureTheory.Group.Convolution",
     "Mathlib.MeasureTheory.Group.Defs",
     "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Group.IntegralConvolution",
     "Mathlib.MeasureTheory.Group.LIntegral",
     "Mathlib.MeasureTheory.Group.MeasurableEquiv",
     "Mathlib.MeasureTheory.Group.Measure",
@@ -956,6 +958,8 @@
     "Mathlib.RingTheory.Finiteness.Basic",
     "Mathlib.RingTheory.Finiteness.Defs",
     "Mathlib.RingTheory.Noetherian.Basic",
+    "Mathlib.RingTheory.Noetherian.Defs",
+    "Mathlib.RingTheory.PrincipalIdealDomain",
     "Mathlib.RingTheory.RootsOfUnity.Complex",
     "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
     "Mathlib.RingTheory.SimpleModule.Basic",
@@ -3225,6 +3229,7 @@
       "NonLocalLib.Application.H3ClockPaths",
       "NonLocalLib.Application.H3ClockPower",
       "NonLocalLib.Application.H3ClockTransform",
+      "NonLocalLib.Application.H3ConvolutionPowers",
       "NonLocalLib.Application.H3CountAttraction",
       "NonLocalLib.Application.H3FifthAbsorb",
       "NonLocalLib.Application.H3FifthAnnulus",
@@ -3355,14 +3360,32 @@
       "NonLocalLib.Application.H3FifthWeak",
       "NonLocalLib.Application.H3FifthWeakIntegrals",
       "NonLocalLib.Application.H3FifthWeight",
+      "NonLocalLib.Application.H3FirstMoment",
       "NonLocalLib.Application.H3ForwardLaw",
       "NonLocalLib.Application.H3InverseLaw",
+      "NonLocalLib.Application.H3JumpBlock",
+      "NonLocalLib.Application.H3JumpBudget",
+      "NonLocalLib.Application.H3JumpControl",
+      "NonLocalLib.Application.H3JumpPacking",
+      "NonLocalLib.Application.H3JumpSchedule",
+      "NonLocalLib.Application.H3JumpTwice",
+      "NonLocalLib.Application.H3Marginal",
+      "NonLocalLib.Application.H3MatrixSets",
+      "NonLocalLib.Application.H3MatrixTransfer",
+      "NonLocalLib.Application.H3MixtureExclusion",
+      "NonLocalLib.Application.H3MixtureSymbol",
       "NonLocalLib.Application.H3Moments",
       "NonLocalLib.Application.H3NoCeiling",
+      "NonLocalLib.Application.H3OrbitDecay",
       "NonLocalLib.Application.H3PositiveClock",
+      "NonLocalLib.Application.H3Projection",
+      "NonLocalLib.Application.H3ProjectionStrict",
       "NonLocalLib.Application.H3RenewalScaling",
       "NonLocalLib.Application.H3Scaling",
       "NonLocalLib.Application.H3Separated",
+      "NonLocalLib.Application.H3SpatialLaw",
+      "NonLocalLib.Application.H3SpatialPath",
+      "NonLocalLib.Application.H3SpatialResolved",
       "NonLocalLib.Application.H4",
       "NonLocalLib.Application.H4Brownian",
       "NonLocalLib.Application.H4FifthBasis",
@@ -20542,6 +20565,11 @@
       "NonLocalLib.Application.H3Separated",
       "NonLocalLib.Kernel.TransformScale"
     ],
+    "NonLocalLib.Application.H3ConvolutionPowers": [
+      "Mathlib.MeasureTheory.Group.IntegralConvolution",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3Projection"
+    ],
     "NonLocalLib.Application.H3CountAttraction": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
@@ -21517,6 +21545,13 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H3FifthKernelTransform"
     ],
+    "NonLocalLib.Application.H3FirstMoment": [
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3ClockPower",
+      "NonLocalLib.Application.H3InverseLaw",
+      "NonLocalLib.Application.H3Projection",
+      "NonLocalLib.Kernel.CriticalMoment"
+    ],
     "NonLocalLib.Application.H3ForwardLaw": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
@@ -21530,6 +21565,72 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H3ClockPaths"
     ],
+    "NonLocalLib.Application.H3JumpBlock": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3FifthDirectLimit",
+      "NonLocalLib.Application.H3FifthMaximal"
+    ],
+    "NonLocalLib.Application.H3JumpBudget": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3JumpSchedule"
+    ],
+    "NonLocalLib.Application.H3JumpControl": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3JumpPacking",
+      "NonLocalLib.Application.H3JumpTwice"
+    ],
+    "NonLocalLib.Application.H3JumpPacking": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3JumpBlock"
+    ],
+    "NonLocalLib.Application.H3JumpSchedule": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3JumpControl",
+      "NonLocalLib.Kernel.JumpLimit"
+    ],
+    "NonLocalLib.Application.H3JumpTwice": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3JumpBlock"
+    ],
+    "NonLocalLib.Application.H3Marginal": [
+      "NonLocalLib.Application.H3FirstMoment",
+      "NonLocalLib.Application.H3MixtureExclusion"
+    ],
+    "NonLocalLib.Application.H3MatrixSets": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3FifthAbsorb",
+      "NonLocalLib.Application.H3FifthLargeSet"
+    ],
+    "NonLocalLib.Application.H3MatrixTransfer": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3MatrixSets"
+    ],
+    "NonLocalLib.Application.H3MixtureExclusion": [
+      "Mathlib.Analysis.Normed.Module.HahnBanach",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3MixtureSymbol"
+    ],
+    "NonLocalLib.Application.H3MixtureSymbol": [
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3ConvolutionPowers",
+      "NonLocalLib.Application.H3OrbitDecay"
+    ],
     "NonLocalLib.Application.H3Moments": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
       "Mathlib.Tactic.Linarith",
@@ -21542,6 +21643,11 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.H3ForwardLaw"
     ],
+    "NonLocalLib.Application.H3OrbitDecay": [
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3ProjectionStrict",
+      "NonLocalLib.Kernel.MixtureOrbit"
+    ],
     "NonLocalLib.Application.H3PositiveClock": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
@@ -21549,6 +21655,17 @@
       "NonLocalLib.Application.H3FifthCountVersion",
       "NonLocalLib.Application.H3FifthLaw",
       "NonLocalLib.Kernel.StableAtoms"
+    ],
+    "NonLocalLib.Application.H3Projection": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.H3FifthTheorem43"
+    ],
+    "NonLocalLib.Application.H3ProjectionStrict": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3Projection",
+      "NonLocalLib.Kernel.EventualSubspace"
     ],
     "NonLocalLib.Application.H3RenewalScaling": [
       "Mathlib.Tactic.FieldSimp",
@@ -21572,6 +21689,28 @@
       "NonLocalLib.Application.H3FifthHistories",
       "NonLocalLib.Application.H3FifthOrdinary",
       "NonLocalLib.Kernel.IncrementLimits"
+    ],
+    "NonLocalLib.Application.H3SpatialLaw": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3BlocksRate",
+      "NonLocalLib.Application.H3MatrixTransfer",
+      "NonLocalLib.Application.H3SpatialResolved",
+      "NonLocalLib.Kernel.DeterministicLimits"
+    ],
+    "NonLocalLib.Application.H3SpatialPath": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.H3SpatialLaw",
+      "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "NonLocalLib.Kernel.OrderedComposition"
+    ],
+    "NonLocalLib.Application.H3SpatialResolved": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.H3JumpBudget"
     ],
     "NonLocalLib.Application.H4": [
       "Mathlib.Analysis.SpecialFunctions.Exp",
@@ -37399,6 +37538,7 @@
       "NonLocalLib.Kernel.BoxMinor",
       "NonLocalLib.Kernel.CFBallCut",
       "NonLocalLib.Kernel.Caccioppoli",
+      "NonLocalLib.Kernel.CadlagCells",
       "NonLocalLib.Kernel.Calculus",
       "NonLocalLib.Kernel.Campanato",
       "NonLocalLib.Kernel.CaputoCell",
@@ -37407,6 +37547,9 @@
       "NonLocalLib.Kernel.CellBox",
       "NonLocalLib.Kernel.CircleQuadrature",
       "NonLocalLib.Kernel.ClipEnergy",
+      "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "NonLocalLib.Kernel.ClosedProbability",
+      "NonLocalLib.Kernel.ClosedShadow",
       "NonLocalLib.Kernel.ClusterCost",
       "NonLocalLib.Kernel.Coercivity",
       "NonLocalLib.Kernel.CompactDescent",
@@ -37419,6 +37562,7 @@
       "NonLocalLib.Kernel.Convergence",
       "NonLocalLib.Kernel.Convolution",
       "NonLocalLib.Kernel.Corrections",
+      "NonLocalLib.Kernel.CriticalMoment",
       "NonLocalLib.Kernel.CubicSeries",
       "NonLocalLib.Kernel.CubicSpline",
       "NonLocalLib.Kernel.Cutoff",
@@ -37440,6 +37584,7 @@
       "NonLocalLib.Kernel.EffectiveWeight",
       "NonLocalLib.Kernel.Energy",
       "NonLocalLib.Kernel.EnergyTrace",
+      "NonLocalLib.Kernel.EventualSubspace",
       "NonLocalLib.Kernel.Evolution",
       "NonLocalLib.Kernel.EvolutionBound",
       "NonLocalLib.Kernel.Exchange",
@@ -37491,6 +37636,8 @@
       "NonLocalLib.Kernel.Jump",
       "NonLocalLib.Kernel.JumpBilinear",
       "NonLocalLib.Kernel.JumpEnergy",
+      "NonLocalLib.Kernel.JumpGrid",
+      "NonLocalLib.Kernel.JumpLimit",
       "NonLocalLib.Kernel.JumpSpace",
       "NonLocalLib.Kernel.KernelPerturbation",
       "NonLocalLib.Kernel.L1Formula",
@@ -37509,6 +37656,8 @@
       "NonLocalLib.Kernel.MemoryStep",
       "NonLocalLib.Kernel.MildEvolution",
       "NonLocalLib.Kernel.MinimumNorm",
+      "NonLocalLib.Kernel.MixtureOrbit",
+      "NonLocalLib.Kernel.MixturePrimitive",
       "NonLocalLib.Kernel.ModifiedFrequency",
       "NonLocalLib.Kernel.Moments",
       "NonLocalLib.Kernel.MultiplierGraph",
@@ -37525,6 +37674,7 @@
       "NonLocalLib.Kernel.Optimality",
       "NonLocalLib.Kernel.OptimalityStability",
       "NonLocalLib.Kernel.OrderGap",
+      "NonLocalLib.Kernel.OrderedComposition",
       "NonLocalLib.Kernel.Oscillation",
       "NonLocalLib.Kernel.PIMPower",
       "NonLocalLib.Kernel.PairEnergy",
@@ -37629,7 +37779,9 @@
       "NonLocalLib.Kernel.TensorCalculus",
       "NonLocalLib.Kernel.TestSplit",
       "NonLocalLib.Kernel.Threshold",
+      "NonLocalLib.Kernel.TimeMatching",
       "NonLocalLib.Kernel.TimeScaling",
+      "NonLocalLib.Kernel.TimeShadow",
       "NonLocalLib.Kernel.TimeStep",
       "NonLocalLib.Kernel.Trajectory",
       "NonLocalLib.Kernel.TrajectoryCompact",
@@ -37914,6 +38066,11 @@
       "NonLocalLib.Kernel.PowerTest",
       "NonLocalLib.Kernel.TestSplit"
     ],
+    "NonLocalLib.Kernel.CadlagCells": [
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.JumpGrid"
+    ],
     "NonLocalLib.Kernel.Calculus": [
       "Mathlib.Analysis.InnerProductSpace.PiL2",
       "Mathlib.Analysis.InnerProductSpace.Symmetric",
@@ -37971,6 +38128,24 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Kernel.ClosedPathMeasurable": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.ClosedProbability"
+    ],
+    "NonLocalLib.Kernel.ClosedProbability": [
+      "Mathlib.MeasureTheory.Function.ConvergenceInDistribution",
+      "Mathlib.MeasureTheory.Measure.Portmanteau",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.ClosedShadow"
+    ],
+    "NonLocalLib.Kernel.ClosedShadow": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.CadlagCells",
+      "NonLocalLib.Kernel.TimeShadow"
     ],
     "NonLocalLib.Kernel.ClusterCost": [
       "Mathlib.Analysis.Normed.Module.FiniteDimension",
@@ -38052,6 +38227,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Energy",
       "NonLocalLib.Kernel.Variational"
+    ],
+    "NonLocalLib.Kernel.CriticalMoment": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.PositiveTransform"
     ],
     "NonLocalLib.Kernel.CubicSeries": [
       "Mathlib.Tactic.Positivity",
@@ -38187,6 +38370,11 @@
     "NonLocalLib.Kernel.EnergyTrace": [
       "Mathlib.Analysis.InnerProductSpace.Adjoint",
       "NonLocalLib.Kernel.Energy"
+    ],
+    "NonLocalLib.Kernel.EventualSubspace": [
+      "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+      "Mathlib.MeasureTheory.Measure.Basic",
+      "Mathlib.RingTheory.Noetherian.Basic"
     ],
     "NonLocalLib.Kernel.Evolution": [
       "Mathlib.Analysis.Calculus.Deriv.MeanValue",
@@ -38571,6 +38759,17 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.BondScale"
     ],
+    "NonLocalLib.Kernel.JumpGrid": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.TimeMatching"
+    ],
+    "NonLocalLib.Kernel.JumpLimit": [
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.ClosedProbability"
+    ],
     "NonLocalLib.Kernel.JumpSpace": [
       "Mathlib.Analysis.InnerProductSpace.ProdL2",
       "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
@@ -38694,6 +38893,19 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Quadrature"
     ],
+    "NonLocalLib.Kernel.MixtureOrbit": [
+      "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+      "NonLocalLib.Kernel.MixturePrimitive"
+    ],
+    "NonLocalLib.Kernel.MixturePrimitive": [
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
     "NonLocalLib.Kernel.ModifiedFrequency": [
       "Mathlib.Analysis.Calculus.LocalExtr.Basic",
       "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
@@ -38805,6 +39017,10 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.SignTest"
+    ],
+    "NonLocalLib.Kernel.OrderedComposition": [
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Kernel.TimeMatching"
     ],
     "NonLocalLib.Kernel.Oscillation": [
       "Mathlib.Analysis.Convex.Integral",
@@ -39530,6 +39746,14 @@
       "Mathlib.Tactic.Linarith",
       "NonLocalLib.Kernel.Frequency"
     ],
+    "NonLocalLib.Kernel.TimeMatching": [
+      "Mathlib.Analysis.InnerProductSpace.Basic",
+      "Mathlib.MeasureTheory.Measure.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Order.Cadlag"
+    ],
     "NonLocalLib.Kernel.TimeScaling": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -39537,6 +39761,11 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Kernel.TimeShadow": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.JumpGrid"
     ],
     "NonLocalLib.Kernel.TimeStep": [
       "Mathlib.Analysis.SpecialFunctions.Exp",
@@ -264609,6 +264838,1606 @@
         "propext"
       ],
       "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Attraction",
+      "module": "NonLocalLib.Application.H3SpatialLaw",
+      "kind": "inductive",
+      "start": 40,
+      "end": 53,
+      "signature": "{Ω : Type u_1} →\n  {W : Type u_2} →\n    {E : Type u_3} →\n      [inst : MeasurableSpace Ω] →\n        [inst_1 : MeasurableSpace W] →\n          [inst_2 : NormedAddCommGroup E] →\n            [inst_3 : NormedSpace ℝ E] →\n              [inst_4 : MeasurableSpace E] →\n                [BorelSpace E] →\n                  (P : MeasureTheory.Measure Ω) →\n                    (Q : MeasureTheory.Measure W) →\n                      [MeasureTheory.IsProbabilityMeasure P] →\n                        [MeasureTheory.IsProbabilityMeasure Q] →\n                          (ℕ → Ω → E) →\n                            (ℝ → E ≃L[ℝ] E) → (ℝ → E →L[ℝ] E) → (W → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Matrix.Varying",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.integer",
+        "NonLocalLib.Application.H3Fifth.Spatial.normalized"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Attraction.marginals",
+      "module": "NonLocalLib.Application.H3SpatialLaw",
+      "kind": "theorem",
+      "start": 90,
+      "end": 97,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [inst_8 : SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {K : ℝ → E →L[ℝ] E} [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Jump.Attraction P Q Y B K A →\n    ∀ {I : Type u_4} [inst_10 : Fintype I],\n      NonLocalLib.Kernel.IndependentLimits.Separated I Q A →\n        NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals I P Q B Y A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3.Clock.separated",
+        "NonLocalLib.Application.H3.Jump.Attraction",
+        "NonLocalLib.Application.H3.Jump.Attraction.piece",
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.IndependentLimits.vector"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Attraction.observations",
+      "module": "NonLocalLib.Application.H3SpatialPath",
+      "kind": "theorem",
+      "start": 41,
+      "end": 53,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [inst_8 : SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {u : ℕ → ℝ} {K : ℝ → E →L[ℝ] E} [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Jump.Attraction P Q Y B K A →\n    NonLocalLib.Application.H3.Jump.Free Q A →\n      Filter.Tendsto u Filter.atTop Filter.atTop →\n        NonLocalLib.Kernel.Skorokhod.Observations P\n          (fun n => NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y (u n))\n          Filter.atTop Q A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Attraction",
+        "NonLocalLib.Application.H3.Jump.Attraction.marginals",
+        "NonLocalLib.Application.H3.Jump.Free",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.nonnegative",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.scaled",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.vector",
+        "NonLocalLib.Kernel.IndependentLimits.follow",
+        "NonLocalLib.Kernel.Skorokhod.Observations",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Attraction.piece",
+      "module": "NonLocalLib.Application.H3SpatialLaw",
+      "kind": "theorem",
+      "start": 69,
+      "end": 88,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {s t : ℝ} {K : ℝ → E →L[ℝ] E} [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Jump.Attraction P Q Y B K A →\n    0 ≤ s →\n      s < t →\n        MeasureTheory.TendstoInDistribution\n          (fun r ω =>\n            NonLocalLib.Application.H3.Clock.run r (↑(B r)) Y ω t -\n              NonLocalLib.Application.H3.Clock.run r (↑(B r)) Y ω s)\n          Filter.atTop (fun w => A w t - A w s) (fun x => P) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_limit",
+        "NonLocalLib.Application.H3.Clock.interval",
+        "NonLocalLib.Application.H3.Clock.run",
+        "NonLocalLib.Application.H3.Jump.Attraction",
+        "NonLocalLib.Application.H3.Jump.Attraction.varying",
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Matrix.quotient",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.integer",
+        "NonLocalLib.Application.H3Fifth.Spatial.normalized",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Kernel.IndependentLimits.deterministic",
+        "NonLocalLib.Kernel.IndependentLimits.follow",
+        "NonLocalLib.Kernel.IndependentLimits.pair",
+        "NonLocalLib.Kernel.IndependentLimits.same"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Attraction.varying",
+      "module": "NonLocalLib.Application.H3SpatialLaw",
+      "kind": "theorem",
+      "start": 60,
+      "end": 67,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E} {s t : ℝ} {K : ℝ → E →L[ℝ] E}\n  [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Jump.Attraction P Q Y B K A →\n    0 ≤ s →\n      s < t →\n        Filter.Tendsto\n          (fun r =>\n            NonLocalLib.Application.H3.Matrix.quotient B r\n              ↑(NonLocalLib.Application.H3.Clock.amount s t r))\n          Filter.atTop (nhds (K (t - s)⁻¹))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.amount",
+        "NonLocalLib.Application.H3.Clock.amount_limit",
+        "NonLocalLib.Application.H3.Clock.amount_rate",
+        "NonLocalLib.Application.H3.Jump.Attraction",
+        "NonLocalLib.Application.H3.Matrix.Varying",
+        "NonLocalLib.Application.H3.Matrix.Varying.transfer",
+        "NonLocalLib.Application.H3.Matrix.quotient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Control",
+      "module": "NonLocalLib.Application.H3JumpControl",
+      "kind": "definition",
+      "start": 33,
+      "end": 36,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : MeasurableSpace Ω] →\n      [inst_1 : NormedAddCommGroup E] →\n        [inst_2 : NormedSpace ℝ E] →\n          MeasureTheory.Measure Ω → (ℕ → Ω → E) → (E ≃L[ℝ] E) → ℝ → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Control.budget",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "theorem",
+      "start": 54,
+      "end": 68,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] {Y : ℕ → Ω → E} {a δ η r : ℝ}\n  {n : ℕ} {F : E ≃L[ℝ] E} {N : ℝ → ℕ} {h : ℝ},\n  NonLocalLib.Application.H3.Jump.Control P Y F r a η δ →\n    NonLocalLib.Application.H3.Jump.Schedule N →\n      0 < r →\n        0 < h →\n          0 ≤ η →\n            (∀ i < n, ↑(NonLocalLib.Application.H3.Jump.cost N h i) / r ≤ δ) →\n              P.real (NonLocalLib.Application.H3.Jump.fault Y F N a h n) ≤\n                η * (↑(N (NonLocalLib.Kernel.Skorokhod.tick h n)) / r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Control",
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.cost",
+        "NonLocalLib.Application.H3.Jump.cost_eq",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.fault",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Free",
+      "module": "NonLocalLib.Application.H3SpatialPath",
+      "kind": "definition",
+      "start": 38,
+      "end": 39,
+      "signature": "{W : Type u_2} →\n  {E : Type u_3} →\n    [inst : MeasurableSpace W] →\n      [NormedAddCommGroup E] →\n        [MeasurableSpace E] → MeasureTheory.Measure W → (W → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.IndependentLimits.Separated"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "inductive",
+      "start": 30,
+      "end": 33,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : MeasurableSpace Ω] →\n      [MeasurableSpace E] → MeasureTheory.Measure Ω → (ℕ → Ω → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.control",
+      "module": "NonLocalLib.Application.H3JumpControl",
+      "kind": "theorem",
+      "start": 63,
+      "end": 91,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [inst_8 : SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {ε η : ℝ},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals Unit P Q B Y A →\n      (∀ (w : W), IsCadlag (A w)) →\n        (∀ (t : ℝ), Measurable fun w => A w t) →\n          ∀ {u : ℕ → ℝ},\n            Filter.Tendsto u Filter.atTop Filter.atTop →\n              0 < ε →\n                0 < η →\n                  ∃ δ > 0,\n                    ∀ᶠ (n : ℕ) in Filter.atTop,\n                      NonLocalLib.Application.H3.Jump.Control P Y (B (u n)) (u n) ε η δ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Control",
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.linear",
+        "NonLocalLib.Application.H3.Jump.Sample.max_real",
+        "NonLocalLib.Application.H3.Jump.Sample.maximal_small",
+        "NonLocalLib.Application.H3.Jump.Sample.second",
+        "NonLocalLib.Application.H3.Jump.Sample.shifted",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.far_shift",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "theorem",
+      "start": 72,
+      "end": 75,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    ∀ (k m : ℕ) (F : E ≃L[ℝ] E) (a : ℝ),\n      P.real\n          (NonLocalLib.Application.H3.Jump.far (NonLocalLib.Application.H3.Jump.shift Y k)\n            F a m) =\n        P.real (NonLocalLib.Application.H3.Jump.far Y F a m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3Fifth.Spatial.independent_block",
+        "NonLocalLib.Application.H3Fifth.Spatial.intervalBlock",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.linear",
+      "module": "NonLocalLib.Application.H3JumpPacking",
+      "kind": "theorem",
+      "start": 75,
+      "end": 97,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {a r : ℝ} {F : E ≃L[ℝ] E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    0 ≤ a →\n      0 < r →\n        (∀ (n : ℕ),\n            ↑n ≤ r → P.real (NonLocalLib.Application.H3.Jump.escape Y F a n) ≤ 1 / 2) →\n          ∀ (k : ℕ),\n            P.real (NonLocalLib.Application.H3.Jump.far Y F (2 * a) k) ≤ 2 * (↑k / r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.packed",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.max_real",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "theorem",
+      "start": 77,
+      "end": 84,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {a η : ℝ} {m : ℕ} {F : E ≃L[ℝ] E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    0 ≤ η →\n      (∀ k ≤ m, P.real (NonLocalLib.Application.H3.Jump.far Y F a k) ≤ η) →\n        P.real (NonLocalLib.Application.H3.Jump.escape Y F (2 * a) m) ≤ 2 * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Stopping.maximal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.maximal_small",
+      "module": "NonLocalLib.Application.H3JumpControl",
+      "kind": "theorem",
+      "start": 42,
+      "end": 61,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [inst_8 : SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {ε η : ℝ},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals Unit P Q B Y A →\n      (∀ (w : W), IsCadlag (A w)) →\n        (∀ (t : ℝ), Measurable fun w => A w t) →\n          ∀ {u : ℕ → ℝ},\n            Filter.Tendsto u Filter.atTop Filter.atTop →\n              0 < ε →\n                0 < η →\n                  ∃ δ > 0,\n                    ∀ᶠ (n : ℕ) in Filter.atTop,\n                      ∀ (k m : ℕ),\n                        ↑m / u n ≤ δ →\n                          P.real\n                              (NonLocalLib.Application.H3.Jump.escape\n                                (NonLocalLib.Application.H3.Jump.shift Y k) (B (u n)) ε\n                                m) ≤\n                            η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.far_shift",
+        "NonLocalLib.Application.H3.Jump.Sample.max_real",
+        "NonLocalLib.Application.H3.Jump.Sample.shifted",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3Fifth.Direct.shifted",
+        "NonLocalLib.Application.H3Fifth.Direct.short",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.scaled",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.measurable_twice",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "theorem",
+      "start": 71,
+      "end": 74,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : MeasurableSpace E]\n  [BorelSpace E] [SecondCountableTopology E] {Y : ℕ → Ω → E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    ∀ (F : E ≃L[ℝ] E) (a : ℝ) (m : ℕ),\n      MeasurableSet (NonLocalLib.Application.H3.Jump.twice Y F a m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.shifted",
+        "NonLocalLib.Application.H3.Jump.crossed",
+        "NonLocalLib.Application.H3.Jump.crossed_past",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.escape_past",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.measurable"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.packed",
+      "module": "NonLocalLib.Application.H3JumpPacking",
+      "kind": "theorem",
+      "start": 35,
+      "end": 73,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {a : ℝ} {k : ℕ} {F : E ≃L[ℝ] E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    ∀ (m : ℕ),\n      P.real (NonLocalLib.Application.H3.Jump.escape Y F a (m * k)) ≤ 1 / 2 →\n        ↑m * P.real (NonLocalLib.Application.H3.Jump.far Y F (2 * a) k) ≤\n          2 * P.real (NonLocalLib.Application.H3.Jump.escape Y F a (m * k))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.escape_past",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3Fifth.Spatial.intervalBlock",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk_diff",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.compl",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.event",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.measurable"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.restart",
+      "module": "NonLocalLib.Application.H3JumpTwice",
+      "kind": "theorem",
+      "start": 46,
+      "end": 59,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : MeasurableSpace E]\n  [BorelSpace E] [SecondCountableTopology E] {Y : ℕ → Ω → E} {k : ℕ},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    ∀ {S : Set Ω},\n      NonLocalLib.Application.H3Fifth.Stopping.Past Y k S →\n        ∀ (F : E ≃L[ℝ] E) (a : ℝ) (m : ℕ),\n          P.real\n              (S ∩\n                NonLocalLib.Application.H3.Jump.escape\n                  (NonLocalLib.Application.H3.Jump.shift Y k) F a m) =\n            P.real S *\n              P.real\n                (NonLocalLib.Application.H3.Jump.escape\n                  (NonLocalLib.Application.H3.Jump.shift Y k) F a m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.escape_past",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.measurable",
+        "NonLocalLib.Application.H3Fifth.Stopping.future",
+        "NonLocalLib.Application.H3Fifth.Stopping.history"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.second",
+      "module": "NonLocalLib.Application.H3JumpTwice",
+      "kind": "theorem",
+      "start": 61,
+      "end": 81,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {a η : ℝ} {m : ℕ} {F : E ≃L[ℝ] E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    0 ≤ η →\n      (∀ (i : ℕ),\n          P.real\n              (NonLocalLib.Application.H3.Jump.escape\n                (NonLocalLib.Application.H3.Jump.shift Y i) F a m) ≤\n            η) →\n        P.real (NonLocalLib.Application.H3.Jump.twice Y F a m) ≤\n          P.real (NonLocalLib.Application.H3.Jump.escape Y F a m) * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.restart",
+        "NonLocalLib.Application.H3.Jump.crossed",
+        "NonLocalLib.Application.H3.Jump.crossed_past",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.measurable",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Sample.shifted",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "theorem",
+      "start": 67,
+      "end": 70,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : MeasurableSpace E] {Y : ℕ → Ω → E},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    ∀ (k : ℕ),\n      NonLocalLib.Application.H3.Jump.Sample P (NonLocalLib.Application.H3.Jump.shift Y k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Schedule",
+      "module": "NonLocalLib.Application.H3JumpSchedule",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "(ℝ → ℕ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Schedule.mono",
+      "module": "NonLocalLib.Application.H3JumpSchedule",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ {N : ℝ → ℕ} {s t : ℝ},\n  NonLocalLib.Application.H3.Jump.Schedule N → 0 ≤ s → s ≤ t → N s ≤ N t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.Schedule.regular",
+      "module": "NonLocalLib.Application.H3SpatialPath",
+      "kind": "theorem",
+      "start": 56,
+      "end": 67,
+      "signature": "∀ {E : Type u_3} [inst : NormedAddCommGroup E] {N : ℝ → ℕ},\n  NonLocalLib.Application.H3.Jump.Schedule N →\n    Monotone N → (∀ t < 0, N t = 0) → ∀ (f : ℕ → E), IsCadlag fun t => f (N t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Kernel.Skorokhod.counted"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.cost",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "(ℝ → ℕ) → ℝ → ℕ → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.cost_eq",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "theorem",
+      "start": 49,
+      "end": 51,
+      "signature": "∀ {N : ℝ → ℕ} {h : ℝ},\n  NonLocalLib.Application.H3.Jump.Schedule N →\n    0 < h →\n      ∀ (r : ℝ) (i : ℕ),\n        ↑(NonLocalLib.Application.H3.Jump.cost N h i) / r =\n          ↑(N (NonLocalLib.Kernel.Skorokhod.tick h (i + 1))) / r -\n            ↑(N (NonLocalLib.Kernel.Skorokhod.tick h i)) / r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.Schedule.mono",
+        "NonLocalLib.Application.H3.Jump.cost",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_mono",
+        "NonLocalLib.Kernel.Skorokhod.tick_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.counting",
+      "module": "NonLocalLib.Application.H3SpatialResolved",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "ℝ → ℝ → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.counting_schedule",
+      "module": "NonLocalLib.Application.H3SpatialResolved",
+      "kind": "theorem",
+      "start": 37,
+      "end": 40,
+      "signature": "∀ {r : ℝ},\n  0 < r →\n    NonLocalLib.Application.H3.Jump.Schedule (NonLocalLib.Application.H3.Jump.counting r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.counting"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.counting_tick",
+      "module": "NonLocalLib.Application.H3SpatialResolved",
+      "kind": "theorem",
+      "start": 42,
+      "end": 46,
+      "signature": "∀ {r h : ℝ},\n  0 < r →\n    0 < h →\n      ∀ (i : ℕ),\n        ↑(NonLocalLib.Application.H3.Jump.counting r\n                  (NonLocalLib.Kernel.Skorokhod.tick h i)) /\n              r ≤\n            NonLocalLib.Kernel.Skorokhod.tick h i ∧\n          NonLocalLib.Kernel.Skorokhod.tick h i <\n            ↑(NonLocalLib.Application.H3.Jump.counting r\n                    (NonLocalLib.Kernel.Skorokhod.tick h i)) /\n                r +\n              1 / r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.counting",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.crossed",
+      "module": "NonLocalLib.Application.H3JumpTwice",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → ℝ → ℕ → ℕ → Set Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.crossed_past",
+      "module": "NonLocalLib.Application.H3JumpTwice",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (Y : ℕ → Ω → E)\n  (F : E ≃L[ℝ] E) (a : ℝ) (m k : ℕ),\n  NonLocalLib.Application.H3Fifth.Stopping.Past Y k\n    (NonLocalLib.Application.H3.Jump.crossed Y F a m k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.crossed",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.far_past",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.inter",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit_stops"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.escape",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "definition",
+      "start": 40,
+      "end": 41,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → ℝ → ℕ → Set Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.escape_past",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "theorem",
+      "start": 50,
+      "end": 59,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (Y : ℕ → Ω → E)\n  (F : E ≃L[ℝ] E) (a : ℝ) (m : ℕ),\n  NonLocalLib.Application.H3Fifth.Stopping.Past Y m\n    (NonLocalLib.Application.H3.Jump.escape Y F a m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.far_past",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.later",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past.union",
+        "NonLocalLib.Application.H3Fifth.Stopping.history"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.failures",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "theorem",
+      "start": 40,
+      "end": 47,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {Y : ℕ → Ω → E} {a : ℝ} {n : ℕ} {F : E ≃L[ℝ] E} {N : ℝ → ℕ} {h : ℝ},\n  NonLocalLib.Application.H3.Jump.Schedule N →\n    0 < a →\n      0 < h →\n        {ω |\n            ¬NonLocalLib.Kernel.Skorokhod.Cells\n                (NonLocalLib.Application.H3.Jump.track Y F N ω) (2 * a) h n} ⊆\n          NonLocalLib.Application.H3.Jump.fault Y F N a h n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.cost",
+        "NonLocalLib.Application.H3.Jump.fault",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.split_cell",
+        "NonLocalLib.Application.H3.Jump.track",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_mono",
+        "NonLocalLib.Kernel.Skorokhod.tick_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.far",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → ℝ → ℕ → Set Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.far_past",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (Y : ℕ → Ω → E)\n  (F : E ≃L[ℝ] E) (a : ℝ) (k : ℕ),\n  NonLocalLib.Application.H3Fifth.Stopping.Past Y k\n    (NonLocalLib.Application.H3.Jump.far Y F a k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Stopping.Past",
+        "NonLocalLib.Application.H3Fifth.Stopping.test",
+        "NonLocalLib.Application.H3Fifth.Stopping.test_past"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.fault",
+      "module": "NonLocalLib.Application.H3JumpBudget",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → (ℝ → ℕ) → ℝ → ℝ → ℕ → Set Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.cost",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.grid",
+      "module": "NonLocalLib.Application.H3SpatialResolved",
+      "kind": "theorem",
+      "start": 48,
+      "end": 55,
+      "signature": "∀ {L d : ℝ},\n  0 < L → 0 < d → ∃ h ∈ Set.Ioo 0 d, ∃ n, NonLocalLib.Kernel.Skorokhod.tick h n = L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.regular_spatial",
+      "module": "NonLocalLib.Application.H3SpatialPath",
+      "kind": "theorem",
+      "start": 71,
+      "end": 77,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {r : ℝ},\n  0 < r →\n    ∀ (B : ℝ → E ≃L[ℝ] E) (Y : ℕ → Ω → E) (ω : Ω),\n      IsCadlag (NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y r ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule.regular",
+        "NonLocalLib.Application.H3.Jump.counting",
+        "NonLocalLib.Application.H3.Jump.counting_schedule",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.scaled",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.shift",
+      "module": "NonLocalLib.Application.H3JumpBlock",
+      "kind": "definition",
+      "start": 35,
+      "end": 35,
+      "signature": "{Ω : Type u_1} → {E : Type u_3} → (ℕ → Ω → E) → ℕ → ℕ → Ω → E",
+      "axioms": [],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.spatial_j1",
+      "module": "NonLocalLib.Application.H3SpatialPath",
+      "kind": "theorem",
+      "start": 80,
+      "end": 97,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {K : ℝ → E →L[ℝ] E} [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Jump.Attraction P Q Y B K A →\n    NonLocalLib.Application.H3.Jump.Free Q A →\n      (∀ (n : ℕ),\n          0 < n →\n            ∀ (ω : Ω),\n              IsCadlag (NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y (↑n) ω)) ∧\n        (∀ (C : Set (ℝ → E)),\n            NonLocalLib.Kernel.Skorokhod.ClosedJ C →\n              MeasurableSet (A ⁻¹' C) ∧\n                ∀ (n : ℕ),\n                  0 < n →\n                    MeasurableSet\n                      (NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y ↑n ⁻¹' C)) ∧\n          NonLocalLib.Kernel.Skorokhod.Weak NonLocalLib.Kernel.Skorokhod.ClosedJ P\n            (fun n => NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y ↑n)\n            Filter.atTop Q A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Attraction",
+        "NonLocalLib.Application.H3.Jump.Attraction.marginals",
+        "NonLocalLib.Application.H3.Jump.Attraction.observations",
+        "NonLocalLib.Application.H3.Jump.Free",
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.regular_spatial",
+        "NonLocalLib.Application.H3.Jump.spatial_resolved",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.scaled",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+        "NonLocalLib.Kernel.Skorokhod.Weak",
+        "NonLocalLib.Kernel.Skorokhod.functional",
+        "NonLocalLib.Kernel.Skorokhod.measurable_closed"
+      ],
+      "claim": "H3-t4-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.spatial_resolved",
+      "module": "NonLocalLib.Application.H3SpatialResolved",
+      "kind": "theorem",
+      "start": 57,
+      "end": 81,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_2 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_3 : MeasureTheory.IsProbabilityMeasure Q] [inst_4 : NormedAddCommGroup E]\n  [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E] [inst_7 : BorelSpace E]\n  [inst_8 : SecondCountableTopology E] {Y : ℕ → Ω → E} {B : ℝ → E ≃L[ℝ] E} {A : W → ℝ → E}\n  {u : ℕ → ℝ},\n  NonLocalLib.Application.H3.Jump.Sample P Y →\n    NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals Unit P Q B Y A →\n      (∀ (w : W), IsCadlag (A w)) →\n        (∀ (t : ℝ), Measurable fun w => A w t) →\n          Filter.Tendsto u Filter.atTop Filter.atTop →\n            NonLocalLib.Kernel.Skorokhod.Resolved P\n              (fun n => NonLocalLib.Application.H3Fifth.LimitWalk.scaled B Y (u n))\n              Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Control",
+        "NonLocalLib.Application.H3.Jump.Control.budget",
+        "NonLocalLib.Application.H3.Jump.Sample",
+        "NonLocalLib.Application.H3.Jump.Sample.control",
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.cost",
+        "NonLocalLib.Application.H3.Jump.cost_eq",
+        "NonLocalLib.Application.H3.Jump.counting",
+        "NonLocalLib.Application.H3.Jump.counting_schedule",
+        "NonLocalLib.Application.H3.Jump.counting_tick",
+        "NonLocalLib.Application.H3.Jump.failures",
+        "NonLocalLib.Application.H3.Jump.fault",
+        "NonLocalLib.Application.H3.Jump.grid",
+        "NonLocalLib.Application.H3.Jump.track",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.SpatialMarginals",
+        "NonLocalLib.Application.H3Fifth.LimitWalk.scaled",
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.Resolved",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.split_cell",
+      "module": "NonLocalLib.Application.H3JumpSchedule",
+      "kind": "theorem",
+      "start": 52,
+      "end": 110,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {Y : ℕ → Ω → E} {ε : ℝ} {F : E ≃L[ℝ] E} {N : ℝ → ℕ} {s t : ℝ},\n  NonLocalLib.Application.H3.Jump.Schedule N →\n    0 ≤ s →\n      s < t →\n        0 < ε →\n          ∀ {ω : Ω},\n            ω ∉\n                NonLocalLib.Application.H3.Jump.twice\n                  (NonLocalLib.Application.H3.Jump.shift Y (N s)) F ε (N t - N s) →\n              NonLocalLib.Kernel.Skorokhod.Split\n                (NonLocalLib.Application.H3.Jump.track Y F N ω) (2 * ε) s t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.Schedule",
+        "NonLocalLib.Application.H3.Jump.Schedule.mono",
+        "NonLocalLib.Application.H3.Jump.crossed",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.far",
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3.Jump.track",
+        "NonLocalLib.Application.H3.Jump.track_dist",
+        "NonLocalLib.Application.H3.Jump.twice",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit_event",
+        "NonLocalLib.Application.H3Fifth.Stopping.hit_le",
+        "NonLocalLib.Application.H3Fifth.Stopping.test",
+        "NonLocalLib.Kernel.Skorokhod.Split"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.track",
+      "module": "NonLocalLib.Application.H3JumpSchedule",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → (ℝ → ℕ) → Ω → ℝ → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Spatial.walk"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.track_dist",
+      "module": "NonLocalLib.Application.H3JumpSchedule",
+      "kind": "theorem",
+      "start": 45,
+      "end": 49,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {i j : ℕ},\n  i ≤ j →\n    ∀ (Y : ℕ → Ω → E) (F : E ≃L[ℝ] E) (ω : Ω),\n      dist (F (NonLocalLib.Application.H3Fifth.Spatial.walk Y j ω))\n          (F (NonLocalLib.Application.H3Fifth.Spatial.walk Y i ω)) =\n        ‖F\n            (NonLocalLib.Application.H3Fifth.Spatial.walk\n              (NonLocalLib.Application.H3.Jump.shift Y i) (j - i) ω)‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.shift",
+        "NonLocalLib.Application.H3Fifth.Spatial.intervalBlock",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk",
+        "NonLocalLib.Application.H3Fifth.Spatial.walk_diff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Jump.twice",
+      "module": "NonLocalLib.Application.H3JumpTwice",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] → (ℕ → Ω → E) → (E ≃L[ℝ] E) → ℝ → ℕ → Set Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Jump.crossed",
+        "NonLocalLib.Application.H3.Jump.escape",
+        "NonLocalLib.Application.H3.Jump.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.Varying",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "inductive",
+      "start": 35,
+      "end": 38,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] → (ℝ → E ≃L[ℝ] E) → (ℝ → E →L[ℝ] E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.ray",
+        "NonLocalLib.Application.H3Fifth.Variation.Matrices"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.Varying.localize",
+      "module": "NonLocalLib.Application.H3MatrixTransfer",
+      "kind": "theorem",
+      "start": 37,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {B : ℝ → E ≃L[ℝ] E} {K : ℝ → E →L[ℝ] E} {a ε : ℝ},\n  NonLocalLib.Application.H3.Matrix.Varying B K →\n    0 < a →\n      0 < ε →\n        ∃ d ∈ Set.Ioc 0 1,\n          ∀ (r : ℝ),\n            dist r a < d →\n              ∀ t ∈ Set.Icc 1 (1 + d),\n                r * t ∈ Set.Icc (a / 2) (2 * a) ∧ ‖K (r * t) - K a‖ < ε ∧ ‖K t - K 1‖ < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.Varying"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.Varying.one",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "theorem",
+      "start": 40,
+      "end": 46,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {B : ℝ → E ≃L[ℝ] E} {K : ℝ → E →L[ℝ] E},\n  NonLocalLib.Application.H3.Matrix.Varying B K → K 1 = ContinuousLinearMap.id ℝ E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.Varying",
+        "NonLocalLib.Application.H3.Matrix.ray"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.Varying.transfer",
+      "module": "NonLocalLib.Application.H3MatrixTransfer",
+      "kind": "theorem",
+      "start": 59,
+      "end": 87,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {B : ℝ → E ≃L[ℝ] E} {K : ℝ → E →L[ℝ] E} {u v : ℕ → ℝ} {a : ℝ}\n  [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Matrix.Varying B K →\n    Filter.Tendsto u Filter.atTop Filter.atTop →\n      Filter.Tendsto v Filter.atTop Filter.atTop →\n        0 < a →\n          Filter.Tendsto (fun n => u n / v n) Filter.atTop (nhds a) →\n            Filter.Tendsto\n              (fun n => NonLocalLib.Application.H3.Matrix.quotient B (u n) (v n))\n              Filter.atTop (nhds (K a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.Varying",
+        "NonLocalLib.Application.H3.Matrix.Varying.localize",
+        "NonLocalLib.Application.H3.Matrix.Varying.one",
+        "NonLocalLib.Application.H3.Matrix.Varying.uniform",
+        "NonLocalLib.Application.H3.Matrix.chain",
+        "NonLocalLib.Application.H3.Matrix.common",
+        "NonLocalLib.Application.H3.Matrix.quotient",
+        "NonLocalLib.Application.H3.Matrix.ray",
+        "NonLocalLib.Application.H3Fifth.Variation.absorption"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.Varying.uniform",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "theorem",
+      "start": 48,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  {B : ℝ → E ≃L[ℝ] E} {K : ℝ → E →L[ℝ] E} {u : ℕ → ℝ} {a d ε : ℝ}\n  [SecondCountableTopology (E →L[ℝ] E)],\n  NonLocalLib.Application.H3.Matrix.Varying B K →\n    Filter.Tendsto u Filter.atTop Filter.atTop →\n      0 < d →\n        0 < ε →\n          0 < a →\n            ∀ (b : ℝ),\n              ∃ S,\n                MeasureTheory.volume S ≤ ENNReal.ofReal d ∧\n                  ∀ᶠ (n : ℕ) in Filter.atTop,\n                    ∀ t ∈ Set.Icc a b,\n                      t ∉ S → ‖NonLocalLib.Application.H3.Matrix.ray B (u n) t - K t‖ < ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.Varying",
+        "NonLocalLib.Application.H3.Matrix.ray",
+        "NonLocalLib.Application.H3Fifth.Variation.Matrices"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.chain",
+      "module": "NonLocalLib.Application.H3MatrixTransfer",
+      "kind": "theorem",
+      "start": 28,
+      "end": 35,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  (B : ℝ → E ≃L[ℝ] E) {x y : ℝ},\n  0 < y →\n    ∀ (t : ℝ),\n      NonLocalLib.Application.H3.Matrix.ray B x t ∘SL\n          NonLocalLib.Application.H3.Matrix.quotient B x y =\n        NonLocalLib.Application.H3.Matrix.ray B y (x / y * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.quotient",
+        "NonLocalLib.Application.H3.Matrix.ray"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.common",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "theorem",
+      "start": 76,
+      "end": 93,
+      "signature": "∀ {a r d : ℝ} {S U : Set ℝ},\n  0 < d →\n    0 < a →\n      MeasureTheory.volume S ≤ ENNReal.ofReal (d / 4) →\n        MeasureTheory.volume U ≤ ENNReal.ofReal (a * d / 8) →\n          a / 2 ≤ r → ∃ t ∈ Set.Icc 1 (1 + d), t ∉ S ∧ r * t ∉ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.quotient",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] → (ℝ → E ≃L[ℝ] E) → ℝ → ℝ → E →L[ℝ] E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Matrix.ray",
+      "module": "NonLocalLib.Application.H3MatrixSets",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] → (ℝ → E ≃L[ℝ] E) → ℝ → ℝ → E →L[ℝ] E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Matrix.quotient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Freq",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "(E : Type u_4) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Type (max u_4 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "inductive",
+      "start": 34,
+      "end": 37,
+      "signature": "{Ω : Type u_1} →\n  {E : Type u_3} →\n    [inst : MeasurableSpace Ω] →\n      [inst_1 : NormedAddCommGroup E] →\n        [NormedSpace ℝ E] →\n          [MeasurableSpace E] → MeasureTheory.Measure Ω → (Ω → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.continuous",
+      "module": "NonLocalLib.Application.H3MixtureSymbol",
+      "kind": "theorem",
+      "start": 79,
+      "end": 94,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure Q]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E} {Y : W → ℝ},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    Measurable Y →\n      Continuous\n        (NonLocalLib.Application.H3.Projection.symbol\n          (MeasureTheory.Measure.map (NonLocalLib.Application.H3.Projection.observed A Y)\n            (P.prod Q)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.dual",
+        "NonLocalLib.Application.H3.Projection.Motion.measurable",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.observed",
+        "NonLocalLib.Application.H3.Projection.symbol",
+        "NonLocalLib.Application.H3.Projection.wave_cont",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_norm"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.contract",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "theorem",
+      "start": 65,
+      "end": 79,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E] {A : Ω → ℝ → E},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    ∀ [SecondCountableTopology E] {s : ℕ → ℝ} {R : ℕ → E ≃L[ℝ] E},\n      Filter.Tendsto s Filter.atTop (nhdsWithin 0 (Set.Ioi 0)) →\n        (∀ (n : ℕ),\n            ProbabilityTheory.IdentDistrib (fun ω => A ω (s n)) (fun ω => (R n) (A ω 1)) P\n              P) →\n          MeasureTheory.TendstoInMeasure P (fun n ω => (R n) (A ω 1)) Filter.atTop\n            fun x => 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.dual",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "theorem",
+      "start": 44,
+      "end": 54,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : MeasurableSpace E]\n  {A : Ω → ℝ → E},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    NonLocalLib.Application.H3Fifth.Kinetic.DualDilation P A\n      NonLocalLib.Application.H3.Projection.coord",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.transpose",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.measurable",
+      "module": "NonLocalLib.Application.H3MixtureSymbol",
+      "kind": "theorem",
+      "start": 40,
+      "end": 41,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω}\n  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E} {Y : W → ℝ},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    Measurable Y → Measurable (NonLocalLib.Application.H3.Projection.observed A Y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.observed",
+        "NonLocalLib.Application.H3Fifth.Change.joint",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.mixture",
+      "module": "NonLocalLib.Application.H3MixtureSymbol",
+      "kind": "theorem",
+      "start": 62,
+      "end": 76,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure Q]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E} {Y : W → ℝ}\n  {ψ : NonLocalLib.Application.H3.Projection.Freq E → ℂ},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    Measurable Y →\n      (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n        NonLocalLib.Application.H3Fifth.Kinetic.Exponents P A\n            NonLocalLib.Application.H3.Projection.coord ψ →\n          ∀ (v : NonLocalLib.Application.H3.Projection.Freq E),\n            NonLocalLib.Application.H3.Projection.symbol\n                (MeasureTheory.Measure.map\n                  (NonLocalLib.Application.H3.Projection.observed A Y) (P.prod Q))\n                v =\n              NonLocalLib.Kernel.MixtureOrbit.mix Q Y (ψ v) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.measurable",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.observed",
+        "NonLocalLib.Application.H3.Projection.symbol",
+        "NonLocalLib.Application.H3.Projection.wave_cont",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Exponents",
+        "NonLocalLib.Application.H3Fifth.Kinetic.fourierTime",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_norm",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.phase",
+      "module": "NonLocalLib.Application.H3ProjectionStrict",
+      "kind": "theorem",
+      "start": 38,
+      "end": 60,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E] {A : Ω → ℝ → E}\n  {v : NonLocalLib.Application.H3.Projection.Freq E} {z : ℂ} {r : ℝ} {R : E ≃L[ℝ] E},\n  (∀ y > 0,\n      NonLocalLib.Application.H3Fifth.Kinetic.fourierTime P A\n          (NonLocalLib.Application.H3.Projection.coord v) y =\n        Complex.exp (-z * ↑y)) →\n    ProbabilityTheory.IdentDistrib (fun ω => A ω r) (fun ω => R (A ω 1)) P P →\n      0 < r →\n        z.re ≤ 0 →\n          ∀ᵐ (ω : Ω) ∂P,\n            Complex.exp (-Complex.I * ↑(v (R (A ω 1)))) = Complex.exp (-z * ↑r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3Fifth.Kinetic.fourierTime",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_norm"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.required",
+      "module": "NonLocalLib.Application.H3MixtureExclusion",
+      "kind": "theorem",
+      "start": 55,
+      "end": 70,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure Q]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E} {Y : W → ℝ} [FiniteDimensional ℝ E] [Nontrivial E],\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    Measurable Y →\n      (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n        NonLocalLib.Application.H3.Projection.OperatorStable\n            (MeasureTheory.Measure.map\n              (NonLocalLib.Application.H3.Projection.observed A Y) (P.prod Q)) →\n          MeasureTheory.Integrable (fun w => (Y w)⁻¹) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.continuous",
+        "NonLocalLib.Application.H3.Projection.Motion.dual",
+        "NonLocalLib.Application.H3.Projection.Motion.measurable",
+        "NonLocalLib.Application.H3.Projection.Motion.mixture",
+        "NonLocalLib.Application.H3.Projection.Motion.symbols",
+        "NonLocalLib.Application.H3.Projection.OperatorStable",
+        "NonLocalLib.Application.H3.Projection.OperatorStable.modulus",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.observed",
+        "NonLocalLib.Application.H3.Projection.orbit_fast",
+        "NonLocalLib.Application.H3.Projection.strict_mix",
+        "NonLocalLib.Application.H3.Projection.symbol",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation.exponents",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Exponents",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave",
+        "NonLocalLib.Application.H3Fifth.Orbit.ModulusLaw.form",
+        "NonLocalLib.Application.H3Fifth.Orbit.Scales",
+        "NonLocalLib.Kernel.MixtureOrbit.mix"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.stretch",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "theorem",
+      "start": 57,
+      "end": 63,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E},\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    ∀ {r : ℝ},\n      0 < r →\n        ∃ R, ProbabilityTheory.IdentDistrib (fun ω => A ω r) (fun ω => R (A ω 1)) P P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.strict",
+      "module": "NonLocalLib.Application.H3ProjectionStrict",
+      "kind": "theorem",
+      "start": 62,
+      "end": 98,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E] {A : Ω → ℝ → E}\n  [FiniteDimensional ℝ E],\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    ∀ {v : NonLocalLib.Application.H3.Projection.Freq E} {z : ℂ},\n      v ≠ 0 →\n        (∀ y > 0,\n            NonLocalLib.Application.H3Fifth.Kinetic.fourierTime P A\n                (NonLocalLib.Application.H3.Projection.coord v) y =\n              Complex.exp (-z * ↑y)) →\n          0 < z.re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.contract",
+        "NonLocalLib.Application.H3.Projection.Motion.phase",
+        "NonLocalLib.Application.H3.Projection.Motion.stretch",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.transpose",
+        "NonLocalLib.Application.H3Fifth.Kinetic.fourierTime",
+        "NonLocalLib.Kernel.EventualSubspace.common"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.Motion.symbols",
+      "module": "NonLocalLib.Application.H3MixtureSymbol",
+      "kind": "theorem",
+      "start": 43,
+      "end": 59,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_3} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E] [BorelSpace E] {A : Ω → ℝ → E}\n  [FiniteDimensional ℝ E],\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    ∃ ψ,\n      NonLocalLib.Application.H3Fifth.Kinetic.Exponents P A\n          NonLocalLib.Application.H3.Projection.coord ψ ∧\n        NonLocalLib.Application.H3Fifth.Orbit.Scales fun v => (ψ v).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.dual",
+        "NonLocalLib.Application.H3.Projection.Motion.strict",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation",
+        "NonLocalLib.Application.H3Fifth.Kinetic.DualDilation.exponents",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Exponents",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments.exponential",
+        "NonLocalLib.Application.H3Fifth.Kinetic.Increments.frequency_continuous",
+        "NonLocalLib.Application.H3Fifth.Kinetic.fourierTime",
+        "NonLocalLib.Application.H3Fifth.Orbit.Scales"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.OperatorStable",
+      "module": "NonLocalLib.Application.H3ConvolutionPowers",
+      "kind": "definition",
+      "start": 32,
+      "end": 40,
+      "signature": "{E : Type u_3} →\n  [inst : NormedAddCommGroup E] →\n    [NormedSpace ℝ E] → [inst : MeasurableSpace E] → MeasureTheory.Measure E → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.symbol"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.OperatorStable.modulus",
+      "module": "NonLocalLib.Application.H3ConvolutionPowers",
+      "kind": "theorem",
+      "start": 50,
+      "end": 85,
+      "signature": "∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E] {μ : MeasureTheory.Measure E}\n  [SecondCountableTopology E],\n  NonLocalLib.Application.H3.Projection.OperatorStable μ →\n    NonLocalLib.Application.H3Fifth.Orbit.ModulusLaw\n      (NonLocalLib.Application.H3.Projection.symbol μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.OperatorStable",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3.Projection.symbol",
+        "NonLocalLib.Application.H3.Projection.transpose",
+        "NonLocalLib.Application.H3.Projection.wave_cont",
+        "NonLocalLib.Application.H3Fifth.Kinetic.MultiplicativeTime",
+        "NonLocalLib.Application.H3Fifth.Kinetic.MultiplicativeTime.exponential",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_add",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_norm",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave_zero",
+        "NonLocalLib.Application.H3Fifth.Orbit.ModulusLaw"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.coord",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{E : Type u_3} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] → NonLocalLib.Application.H3.Projection.Freq E → E →+ ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.inverse_diverges",
+      "module": "NonLocalLib.Application.H3FirstMoment",
+      "kind": "theorem",
+      "start": 64,
+      "end": 76,
+      "signature": "∀ {W : Type u_2} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] {U : W → ℝ → ℝ} {β t : ℝ} {V : W → ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Law Q U β →\n    NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n      0 < t →\n        (∀ (w : W), NonLocalLib.Kernel.InverseClock.Path (V w)) →\n          (∀ r ≥ 0, Measurable fun w => V w r) →\n            U =ᵐ[Q] V →\n              ¬MeasureTheory.Integrable\n                  (fun w => (NonLocalLib.Kernel.InverseClock.inverse (V w) t)⁻¹) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.laplace",
+        "NonLocalLib.Application.H3.Projection.inverse_law",
+        "NonLocalLib.Application.H3Fifth.Orbit.clock",
+        "NonLocalLib.Kernel.CriticalMoment.infinite",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.InverseClock.Path",
+        "NonLocalLib.Kernel.InverseClock.inverse"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.inverse_law",
+      "module": "NonLocalLib.Application.H3FirstMoment",
+      "kind": "theorem",
+      "start": 35,
+      "end": 62,
+      "signature": "∀ {W : Type u_2} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] {U : W → ℝ → ℝ} {β t : ℝ} {V : W → ℝ → ℝ},\n  NonLocalLib.Application.H3.Clock.Law Q U β →\n    0 < t →\n      (∀ (w : W), NonLocalLib.Kernel.InverseClock.Path (V w)) →\n        (∀ r ≥ 0, Measurable fun w => V w r) →\n          U =ᵐ[Q] V →\n            ProbabilityTheory.IdentDistrib\n              (fun w => NonLocalLib.Kernel.InverseClock.inverse (V w) t)\n              (fun w => NonLocalLib.Application.H3Fifth.Orbit.clock t β (U w 1)) Q Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.at_time",
+        "NonLocalLib.Application.H3Fifth.Kinetic.clock_le",
+        "NonLocalLib.Application.H3Fifth.Kinetic.rootTime",
+        "NonLocalLib.Application.H3Fifth.Orbit.clock",
+        "NonLocalLib.Application.H3Fifth.Orbit.clock_pos",
+        "NonLocalLib.Kernel.InverseClock.Path",
+        "NonLocalLib.Kernel.InverseClock.Path.inverse_le_iff",
+        "NonLocalLib.Kernel.InverseClock.Path.inverse_pos",
+        "NonLocalLib.Kernel.InverseClock.inverse",
+        "NonLocalLib.Kernel.RandomTime.inverse_measurable"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.marginal",
+      "module": "NonLocalLib.Application.H3Marginal",
+      "kind": "theorem",
+      "start": 32,
+      "end": 49,
+      "signature": "∀ {Ω : Type u_1} {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace Ω]\n  [inst_1 : MeasurableSpace W] {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure Q]\n  [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace ℝ E] [inst_6 : MeasurableSpace E]\n  [BorelSpace E] {A : Ω → ℝ → E} {U : W → ℝ → ℝ} {β t : ℝ} [FiniteDimensional ℝ E]\n  [Nontrivial E],\n  NonLocalLib.Application.H3.Projection.Motion P A →\n    NonLocalLib.Application.H3.Clock.Law Q U β →\n      NonLocalLib.Kernel.IndependentLimits.Separated Unit Q U →\n        0 < t →\n          ¬NonLocalLib.Application.H3.Projection.OperatorStable\n              (MeasureTheory.Measure.map\n                (NonLocalLib.Application.H3Fifth.Kinetic.process A U t) (P.prod Q))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Clock.Law",
+        "NonLocalLib.Application.H3.Clock.Law.valid",
+        "NonLocalLib.Application.H3.Dependence.modification",
+        "NonLocalLib.Application.H3.Projection.Motion",
+        "NonLocalLib.Application.H3.Projection.Motion.required",
+        "NonLocalLib.Application.H3.Projection.OperatorStable",
+        "NonLocalLib.Application.H3.Projection.inverse_diverges",
+        "NonLocalLib.Application.H3.Projection.observed",
+        "NonLocalLib.Application.H3Fifth.Kinetic.process",
+        "NonLocalLib.Kernel.IndependentLimits.Separated",
+        "NonLocalLib.Kernel.InverseClock.Path",
+        "NonLocalLib.Kernel.InverseClock.Path.inverse_pos",
+        "NonLocalLib.Kernel.InverseClock.inverse",
+        "NonLocalLib.Kernel.RandomTime.inverse_measurable"
+      ],
+      "claim": "H3-t4-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.observed",
+      "module": "NonLocalLib.Application.H3MixtureSymbol",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "{Ω : Type u_1} → {W : Type u_2} → {E : Type u_3} → (Ω → ℝ → E) → (W → ℝ) → Ω × W → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.orbit_fast",
+      "module": "NonLocalLib.Application.H3OrbitDecay",
+      "kind": "theorem",
+      "start": 62,
+      "end": 94,
+      "signature": "∀ {W : Type u_2} {E : Type u_3} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] [inst_2 : NormedAddCommGroup E]\n  [inst_3 : NormedSpace ℝ E] {Y : W → ℝ} [FiniteDimensional ℝ E]\n  [Nontrivial (NonLocalLib.Application.H3.Projection.Freq E)]\n  {ψ φ : NonLocalLib.Application.H3.Projection.Freq E → ℂ},\n  Measurable Y →\n    (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n      (∀ (v : NonLocalLib.Application.H3.Projection.Freq E),\n          φ v = NonLocalLib.Kernel.MixtureOrbit.mix Q Y (ψ v) 1) →\n        (NonLocalLib.Application.H3Fifth.Orbit.Scales fun v => (ψ v).re) →\n          (∀ (r : ℝ),\n              0 < r →\n                ∃ T,\n                  ∀ (v : NonLocalLib.Application.H3.Projection.Freq E),\n                    ψ (T v) = ↑r * ψ v) →\n            NonLocalLib.Application.H3Fifth.Orbit.OperatorForm φ →\n              MeasureTheory.Integrable (fun w => (Y w)⁻¹) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.orbit_forces",
+        "NonLocalLib.Application.H3Fifth.Orbit.Fast",
+        "NonLocalLib.Application.H3Fifth.Orbit.OperatorForm",
+        "NonLocalLib.Application.H3Fifth.Orbit.Scales",
+        "NonLocalLib.Application.H3Fifth.Orbit.Scales.fast",
+        "NonLocalLib.Application.H3Fifth.Orbit.Scales.growth",
+        "NonLocalLib.Application.H3Fifth.Orbit.power_lower",
+        "NonLocalLib.Application.H3Fifth.Orbit.ray_escapes",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.orbit_forces",
+      "module": "NonLocalLib.Application.H3OrbitDecay",
+      "kind": "theorem",
+      "start": 31,
+      "end": 56,
+      "signature": "∀ {W : Type u_2} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] {Y : W → ℝ} {z : ℂ} {p b : ℝ},\n  Measurable Y →\n    (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n      0 < z.re →\n        0 < p →\n          0 < b →\n            (∀ᶠ (r : ℝ) in Filter.atTop,\n                ‖NonLocalLib.Kernel.MixtureOrbit.mix Q Y z r‖ ≤ Real.exp (-b * r ^ p)) →\n              MeasureTheory.Integrable (fun w => (Y w)⁻¹) Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3Fifth.Orbit.positive",
+        "NonLocalLib.Kernel.MixtureOrbit.bound",
+        "NonLocalLib.Kernel.MixtureOrbit.inverse_integrable",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.strict_mix",
+      "module": "NonLocalLib.Application.H3MixtureExclusion",
+      "kind": "theorem",
+      "start": 33,
+      "end": 51,
+      "signature": "∀ {W : Type u_2} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] {Y : W → ℝ} {z : ℂ},\n  Measurable Y →\n    (∀ᵐ (w : W) ∂Q, 0 < Y w) →\n      0 < z.re → ‖NonLocalLib.Kernel.MixtureOrbit.mix Q Y z 1‖ < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.bound",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.modulus"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.symbol",
+      "module": "NonLocalLib.Application.H3ConvolutionPowers",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{E : Type u_3} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] →\n      [inst_2 : MeasurableSpace E] →\n        MeasureTheory.Measure E → NonLocalLib.Application.H3.Projection.Freq E → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.transpose",
+      "module": "NonLocalLib.Application.H3Projection",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{E : Type u_3} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : NormedSpace ℝ E] →\n      (E ≃L[ℝ] E) →\n        NonLocalLib.Application.H3.Projection.Freq E ≃L[ℝ]\n          NonLocalLib.Application.H3.Projection.Freq E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.H3.Projection.wave_cont",
+      "module": "NonLocalLib.Application.H3ConvolutionPowers",
+      "kind": "theorem",
+      "start": 43,
+      "end": 46,
+      "signature": "∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  (v : NonLocalLib.Application.H3.Projection.Freq E),\n  Continuous\n    (NonLocalLib.Application.H3Fifth.Kinetic.wave\n      (NonLocalLib.Application.H3.Projection.coord v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.H3.Projection.Freq",
+        "NonLocalLib.Application.H3.Projection.coord",
+        "NonLocalLib.Application.H3Fifth.Kinetic.wave"
+      ]
     },
     {
       "name": "NonLocalLib.Application.H3.clockVector",
@@ -537182,6 +539011,80 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.CriticalMoment.estimates",
+      "module": "NonLocalLib.Kernel.CriticalMoment",
+      "kind": "theorem",
+      "start": 31,
+      "end": 48,
+      "signature": "∀ {x t β : ℝ},\n  0 < β →\n    β < 1 →\n      0 < x →\n        0 < t →\n          0 ≤ NonLocalLib.Kernel.CriticalMoment.loss β t x ∧\n            NonLocalLib.Kernel.CriticalMoment.loss β t x ≤ t ^ (1 / β - 1) * x ∧\n              NonLocalLib.Kernel.CriticalMoment.loss β t x ≤ x ^ β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.CriticalMoment.loss",
+        "NonLocalLib.Kernel.PositiveTransform.eval",
+        "NonLocalLib.Kernel.PositiveTransform.test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.CriticalMoment.infinite",
+      "module": "NonLocalLib.Kernel.CriticalMoment",
+      "kind": "theorem",
+      "start": 61,
+      "end": 99,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {X : Ω → ℝ} {β : ℝ},\n  0 < β →\n    β < 1 →\n      Measurable X →\n        (∀ᵐ (ω : Ω) ∂P, 0 < X ω) →\n          (∀ t > 0,\n              NonLocalLib.Kernel.PositiveTransform.trans P X (t ^ (1 / β)) =\n                NonLocalLib.Kernel.PositiveTransform.trans P X 1 ^ t) →\n            ¬MeasureTheory.Integrable (fun ω => X ω ^ β) P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.CriticalMoment.estimates",
+        "NonLocalLib.Kernel.CriticalMoment.loss",
+        "NonLocalLib.Kernel.CriticalMoment.vanishes",
+        "NonLocalLib.Kernel.PositiveTransform.int",
+        "NonLocalLib.Kernel.PositiveTransform.pos",
+        "NonLocalLib.Kernel.PositiveTransform.strict",
+        "NonLocalLib.Kernel.PositiveTransform.test",
+        "NonLocalLib.Kernel.PositiveTransform.trans"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.CriticalMoment.loss",
+      "module": "NonLocalLib.Kernel.CriticalMoment",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.PositiveTransform.test"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.CriticalMoment.vanishes",
+      "module": "NonLocalLib.Kernel.CriticalMoment",
+      "kind": "theorem",
+      "start": 50,
+      "end": 59,
+      "signature": "∀ {x β : ℝ},\n  0 < β →\n    β < 1 →\n      0 < x →\n        Filter.Tendsto (fun t => NonLocalLib.Kernel.CriticalMoment.loss β t x)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.CriticalMoment.estimates",
+        "NonLocalLib.Kernel.CriticalMoment.loss"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.CubicSpline.Bound",
       "module": "NonLocalLib.Kernel.CubicSpline",
       "kind": "definition",
@@ -541209,6 +543112,20 @@
       "requires": [
         "NonLocalLib.Kernel.Energy.Galerkin"
       ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.EventualSubspace.common",
+      "module": "NonLocalLib.Kernel.EventualSubspace",
+      "kind": "theorem",
+      "start": 25,
+      "end": 43,
+      "signature": "∀ {Ω : Type u_1} {E : Type u_2} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [inst_1 : AddCommGroup E] [inst_2 : _root_.Module ℝ E] [FiniteDimensional ℝ E]\n  {Y : Ω → E} {L : ℕ → E →ₗ[ℝ] ℝ},\n  (∀ᵐ (ω : Ω) ∂P, ∀ᶠ (n : ℕ) in Filter.atTop, (L n) (Y ω) = 0) →\n    ∃ n, ∀ᵐ (ω : Ω) ∂P, (L n) (Y ω) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Kernel.Evolution.coupledBound",
@@ -553742,6 +555659,179 @@
         "NonLocalLib.Kernel.MinimumNorm.isMinimum_weights",
         "NonLocalLib.Kernel.MinimumNorm.transform_iff",
         "NonLocalLib.Kernel.MinimumNorm.weights"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.bound",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "theorem",
+      "start": 35,
+      "end": 37,
+      "signature": "∀ {z : ℂ} {y r : ℝ},\n  0 < z.re → 0 < y → 0 ≤ r → ‖NonLocalLib.Kernel.MixtureOrbit.mode z y r‖ ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.modulus"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.formula",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "theorem",
+      "start": 53,
+      "end": 65,
+      "signature": "∀ {z : ℂ} {b y : ℝ},\n  0 < z.re →\n    0 < y →\n      0 ≤ b →\n        (∫ (r : ℝ) in Set.Ioc 0 b, z * NonLocalLib.Kernel.MixtureOrbit.mode z y r).re =\n          NonLocalLib.Kernel.MixtureOrbit.primitive z b y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.primitive"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.inverse_integrable",
+      "module": "NonLocalLib.Kernel.MixtureOrbit",
+      "kind": "theorem",
+      "start": 58,
+      "end": 84,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {Y : Ω → ℝ} {z : ℂ},\n  Measurable Y →\n    (∀ᵐ (ω : Ω) ∂P, 0 < Y ω) →\n      0 < z.re →\n        MeasureTheory.Integrable (NonLocalLib.Kernel.MixtureOrbit.mix P Y z)\n            (MeasureTheory.volume.restrict (Set.Ioi 0)) →\n          MeasureTheory.Integrable (fun ω => (Y ω)⁻¹) P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.limit",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.nonneg",
+        "NonLocalLib.Kernel.MixtureOrbit.primitive",
+        "NonLocalLib.Kernel.MixtureOrbit.rectangle"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.limit",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "theorem",
+      "start": 43,
+      "end": 51,
+      "signature": "∀ {z : ℂ} {y : ℝ},\n  0 < z.re →\n    0 < y →\n      Filter.Tendsto (fun n => NonLocalLib.Kernel.MixtureOrbit.primitive z (↑n) y)\n        Filter.atTop (nhds y⁻¹)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.modulus",
+        "NonLocalLib.Kernel.MixtureOrbit.primitive"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.mix",
+      "module": "NonLocalLib.Kernel.MixtureOrbit",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{Ω : Type u_1} →\n  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℂ → ℝ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.mode",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℂ → ℝ → ℝ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.modulus",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {z : ℂ} {y r : ℝ},\n  ‖NonLocalLib.Kernel.MixtureOrbit.mode z y r‖ = Real.exp (-(z.re * y) * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.nonneg",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "theorem",
+      "start": 39,
+      "end": 41,
+      "signature": "∀ {z : ℂ} {b y : ℝ},\n  0 < z.re → 0 < y → 0 ≤ b → 0 ≤ NonLocalLib.Kernel.MixtureOrbit.primitive z b y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.bound",
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.primitive"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.primitive",
+      "module": "NonLocalLib.Kernel.MixturePrimitive",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "ℂ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.mode"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.MixtureOrbit.rectangle",
+      "module": "NonLocalLib.Kernel.MixtureOrbit",
+      "kind": "theorem",
+      "start": 27,
+      "end": 56,
+      "signature": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n  [MeasureTheory.IsProbabilityMeasure P] {Y : Ω → ℝ} {z : ℂ} {b : ℝ},\n  Measurable Y →\n    (∀ᵐ (ω : Ω) ∂P, 0 < Y ω) →\n      0 < z.re →\n        0 ≤ b →\n          MeasureTheory.Integrable\n              (fun ω => NonLocalLib.Kernel.MixtureOrbit.primitive z b (Y ω)) P ∧\n            ∫ (ω : Ω), NonLocalLib.Kernel.MixtureOrbit.primitive z b (Y ω) ∂P =\n              (z *\n                  ∫ (r : ℝ) in Set.Ioc 0 b,\n                    NonLocalLib.Kernel.MixtureOrbit.mix P Y z r).re",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MixtureOrbit.bound",
+        "NonLocalLib.Kernel.MixtureOrbit.formula",
+        "NonLocalLib.Kernel.MixtureOrbit.mix",
+        "NonLocalLib.Kernel.MixtureOrbit.mode",
+        "NonLocalLib.Kernel.MixtureOrbit.primitive"
       ]
     },
     {
@@ -568840,6 +570930,658 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.Skorokhod.Cells",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "definition",
+      "start": 43,
+      "end": 44,
+      "signature": "{E : Type u_1} → [MetricSpace E] → (ℝ → E) → ℝ → ℝ → ℕ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Split",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Cells.marks",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "theorem",
+      "start": 52,
+      "end": 76,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {n : ℕ} {h ε : ℝ},\n  NonLocalLib.Kernel.Skorokhod.Cells x ε h n →\n    0 < h → 0 < ε → ∃ s, NonLocalLib.Kernel.Skorokhod.Marks x ε h n s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.Marks",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ",
+        "NonLocalLib.Kernel.Skorokhod.zero_tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+      "module": "NonLocalLib.Kernel.TimeShadow",
+      "kind": "definition",
+      "start": 32,
+      "end": 36,
+      "signature": "{E : Type u_1} → [MetricSpace E] → Set (ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Near"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Marks",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "inductive",
+      "start": 46,
+      "end": 50,
+      "signature": "{E : Type u_1} → [MetricSpace E] → (ℝ → E) → ℝ → ℝ → ℕ → (ℕ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Near",
+      "module": "NonLocalLib.Kernel.TimeShadow",
+      "kind": "definition",
+      "start": 25,
+      "end": 30,
+      "signature": "{E : Type u_1} → [MetricSpace E] → ℝ → ℝ → (ℝ → E) → (ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Observations",
+      "module": "NonLocalLib.Kernel.JumpLimit",
+      "kind": "definition",
+      "start": 42,
+      "end": 45,
+      "signature": "{E : Type u_1} →\n  [inst : MetricSpace E] →\n    {Ω : Type u_2} →\n      {W : Type u_3} →\n        {ι : Type u_4} →\n          [inst_1 : MeasurableSpace Ω] →\n            [inst_2 : MeasurableSpace W] →\n              [inst_3 : MeasurableSpace E] →\n                [BorelSpace E] →\n                  [SecondCountableTopology E] →\n                    (P : MeasureTheory.Measure Ω) →\n                      [MeasureTheory.IsProbabilityMeasure P] →\n                        (ι → Ω → ℝ → E) →\n                          Filter ι →\n                            (Q : MeasureTheory.Measure W) →\n                              [MeasureTheory.IsProbabilityMeasure Q] → (W → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Resolved",
+      "module": "NonLocalLib.Kernel.JumpLimit",
+      "kind": "definition",
+      "start": 38,
+      "end": 40,
+      "signature": "{E : Type u_1} →\n  [MetricSpace E] →\n    {Ω : Type u_2} →\n      {ι : Type u_4} →\n        [inst : MeasurableSpace Ω] →\n          MeasureTheory.Measure Ω → (ι → Ω → ℝ → E) → Filter ι → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Split",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "definition",
+      "start": 38,
+      "end": 41,
+      "signature": "{E : Type u_1} → [MetricSpace E] → (ℝ → E) → ℝ → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.Weak",
+      "module": "NonLocalLib.Kernel.JumpLimit",
+      "kind": "definition",
+      "start": 31,
+      "end": 36,
+      "signature": "{E : Type u_1} →\n  {Ω : Type u_2} →\n    {W : Type u_3} →\n      {ι : Type u_4} →\n        [inst : MeasurableSpace Ω] →\n          [inst_1 : MeasurableSpace W] →\n            (Set (ℝ → E) → Prop) →\n              MeasureTheory.Measure Ω →\n                (ι → Ω → ℝ → E) → Filter ι → MeasureTheory.Measure W → (W → ℝ → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.bend",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.bend_above",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "theorem",
+      "start": 30,
+      "end": 33,
+      "signature": "∀ {a b c : ℝ},\n  a < b → a < c → ∀ {u : ℝ}, a < u → a < NonLocalLib.Kernel.Skorokhod.bend a b c u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.bend"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.bend_cancel",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "theorem",
+      "start": 35,
+      "end": 44,
+      "signature": "∀ {a b c : ℝ},\n  a < b →\n    a < c →\n      ∀ (u : ℝ),\n        NonLocalLib.Kernel.Skorokhod.bend a c b\n            (NonLocalLib.Kernel.Skorokhod.bend a b c u) =\n          u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.bend",
+        "NonLocalLib.Kernel.Skorokhod.bend_above"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.bracket",
+      "module": "NonLocalLib.Kernel.TimeShadow",
+      "kind": "theorem",
+      "start": 38,
+      "end": 46,
+      "signature": "∀ {s : ℕ → ℝ} {n : ℕ} {u : ℝ}, s 0 ≤ u → u < s n → ∃ i < n, u ∈ Set.Ico (s i) (s (i + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.compact_cells",
+      "module": "NonLocalLib.Kernel.CadlagCells",
+      "kind": "theorem",
+      "start": 62,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {ε : ℝ},\n  IsCadlag x →\n    0 < ε →\n      ∀ (T : ℝ),\n        ∃ δ > 0,\n          ∀ h ∈ Set.Ioo 0 δ,\n            ∀ (n : ℕ),\n              NonLocalLib.Kernel.Skorokhod.tick h n ≤ T →\n                NonLocalLib.Kernel.Skorokhod.Cells x ε h n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.Split",
+        "NonLocalLib.Kernel.Skorokhod.local_split",
+        "NonLocalLib.Kernel.Skorokhod.small_sides",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_mono",
+        "NonLocalLib.Kernel.Skorokhod.tick_nn",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.composed",
+      "module": "NonLocalLib.Kernel.OrderedComposition",
+      "kind": "theorem",
+      "start": 24,
+      "end": 39,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {N : ℝ → ℝ},\n  IsCadlag x → Monotone N → Continuous N → IsCadlag fun t => x (N t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.counted",
+      "module": "NonLocalLib.Kernel.OrderedComposition",
+      "kind": "theorem",
+      "start": 41,
+      "end": 61,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {N : ℝ → ℕ},\n  Monotone N →\n    (∀ (t : ℝ), ∃ b > t, ∀ v ∈ Set.Ioo t b, N v = N t) →\n      ∀ (f : ℕ → E), IsCadlag fun t => f (N t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.eventual_upper",
+      "module": "NonLocalLib.Kernel.ClosedProbability",
+      "kind": "theorem",
+      "start": 32,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {ε : ℝ} {Ω : Type u_2} {W : Type u_3}\n  {ι : Type u_4} [inst_1 : MeasurableSpace Ω] [inst_2 : MeasurableSpace W]\n  {P : MeasureTheory.Measure Ω} {Q : MeasureTheory.Measure W}\n  [inst_3 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_4 : MeasureTheory.IsProbabilityMeasure Q] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] {l : Filter ι} {f : ι → Ω → E} {g : W → E},\n  MeasureTheory.TendstoInDistribution f l g (fun x => P) Q →\n    ∀ {C : Set E},\n      IsClosed C → 0 < ε → ∀ᶠ (i : ι) in l, P.real (f i ⁻¹' C) < Q.real (g ⁻¹' C) + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.finite_mesh",
+      "module": "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "kind": "theorem",
+      "start": 29,
+      "end": 37,
+      "signature": "∀ (T : ℝ),\n  Filter.Tendsto (NonLocalLib.Kernel.Skorokhod.mesh T) Filter.atTop (nhds 0) ∧\n    ∀ (n : ℕ),\n      NonLocalLib.Kernel.Skorokhod.tick (NonLocalLib.Kernel.Skorokhod.mesh T n) (n + 1) =\n        T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.mesh",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.functional",
+      "module": "NonLocalLib.Kernel.JumpLimit",
+      "kind": "theorem",
+      "start": 49,
+      "end": 84,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {Ω : Type u_2} {W : Type u_3} {ι : Type u_4}\n  [inst_1 : MeasurableSpace Ω] [inst_2 : MeasurableSpace W] {P : MeasureTheory.Measure Ω}\n  {Q : MeasureTheory.Measure W} [inst_3 : MeasureTheory.IsProbabilityMeasure P]\n  [inst_4 : MeasureTheory.IsProbabilityMeasure Q] [inst_5 : MeasurableSpace E]\n  [inst_6 : BorelSpace E] {l : Filter ι} {X : ι → Ω → ℝ → E} {A : W → ℝ → E}\n  [inst_7 : SecondCountableTopology E],\n  (∀ᵐ (w : W) ∂Q, IsCadlag (A w)) →\n    NonLocalLib.Kernel.Skorokhod.Observations P X l Q A →\n      NonLocalLib.Kernel.Skorokhod.Resolved P X l →\n        NonLocalLib.Kernel.Skorokhod.Weak NonLocalLib.Kernel.Skorokhod.ClosedJ P X l Q A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+        "NonLocalLib.Kernel.Skorokhod.Observations",
+        "NonLocalLib.Kernel.Skorokhod.Resolved",
+        "NonLocalLib.Kernel.Skorokhod.Weak",
+        "NonLocalLib.Kernel.Skorokhod.eventual_upper",
+        "NonLocalLib.Kernel.Skorokhod.outside",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.shadow",
+        "NonLocalLib.Kernel.Skorokhod.tail_upper",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.interpolate",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "theorem",
+      "start": 70,
+      "end": 97,
+      "signature": "∀ {s t : ℕ → ℝ} {n : ℕ},\n  s 0 = 0 →\n    t 0 = 0 →\n      (∀ i < n, s i < s (i + 1)) →\n        (∀ i < n, t i < t (i + 1)) → ∃ τ, τ 0 = 0 ∧ ∀ i ≤ n, τ (s i) = t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.bend",
+        "NonLocalLib.Kernel.Skorokhod.stretch",
+        "NonLocalLib.Kernel.Skorokhod.stretch_mark"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.local_split",
+      "module": "NonLocalLib.Kernel.CadlagCells",
+      "kind": "theorem",
+      "start": 42,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {a b ε : ℝ},\n  0 < ε →\n    a < b →\n      ∀ {u : ℝ},\n        (∀ v ∈ Set.Icc a b,\n            ∀ w ∈ Set.Icc a b, v < u ∧ w < u ∨ u ≤ v ∧ u ≤ w → dist (x v) (x w) ≤ ε) →\n          NonLocalLib.Kernel.Skorokhod.Split x ε a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Split"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.match_marks",
+      "module": "NonLocalLib.Kernel.TimeShadow",
+      "kind": "theorem",
+      "start": 48,
+      "end": 71,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x y : ℝ → E} {s t : ℕ → ℝ} {n : ℕ}\n  {a b c h T ε : ℝ},\n  NonLocalLib.Kernel.Skorokhod.Marks x a h n s →\n    NonLocalLib.Kernel.Skorokhod.Marks y b h n t →\n      (∀ i < n,\n          dist (x (NonLocalLib.Kernel.Skorokhod.tick h i))\n              (y (NonLocalLib.Kernel.Skorokhod.tick h i)) ≤\n            c) →\n        T < NonLocalLib.Kernel.Skorokhod.tick h n - h →\n          2 * h ≤ ε → a + c + b ≤ ε → NonLocalLib.Kernel.Skorokhod.Near T ε x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Marks",
+        "NonLocalLib.Kernel.Skorokhod.Near",
+        "NonLocalLib.Kernel.Skorokhod.bracket",
+        "NonLocalLib.Kernel.Skorokhod.interpolate",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.measurable_closed",
+      "module": "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "kind": "theorem",
+      "start": 63,
+      "end": 83,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {C : Set (ℝ → E)} [inst_1 : MeasurableSpace E]\n  [BorelSpace E] [SecondCountableTopology E] {Ω : Type u_2} [inst_4 : MeasurableSpace Ω]\n  {X : Ω → ℝ → E},\n  (∀ (ω : Ω), IsCadlag (X ω)) →\n    (∀ (t : ℝ), Measurable fun ω => X ω t) →\n      NonLocalLib.Kernel.Skorokhod.ClosedJ C → MeasurableSet (X ⁻¹' C)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+        "NonLocalLib.Kernel.Skorokhod.mesh",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.shadow",
+        "NonLocalLib.Kernel.Skorokhod.shadow_test",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.mesh",
+      "module": "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "ℝ → ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.nearby",
+      "module": "NonLocalLib.Kernel.ClosedShadow",
+      "kind": "theorem",
+      "start": 32,
+      "end": 42,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {n : ℕ} {a h T ε δ : ℝ}\n  {C : Set (ℝ → E)},\n  0 < a →\n    0 < h →\n      0 < ε →\n        NonLocalLib.Kernel.Skorokhod.Cells x a h n →\n          ∀ {m : ℕ},\n            n ≤ m →\n              T < NonLocalLib.Kernel.Skorokhod.tick h n - h →\n                2 * h ≤ δ →\n                  a + ε + ε ≤ δ →\n                    NonLocalLib.Kernel.Skorokhod.sample h m x ∈\n                        NonLocalLib.Kernel.Skorokhod.shadow C ε h m →\n                      ∃ y ∈ C, NonLocalLib.Kernel.Skorokhod.Near T δ x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.Cells.marks",
+        "NonLocalLib.Kernel.Skorokhod.Marks",
+        "NonLocalLib.Kernel.Skorokhod.Near",
+        "NonLocalLib.Kernel.Skorokhod.match_marks",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.shadow",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.outside",
+      "module": "NonLocalLib.Kernel.ClosedShadow",
+      "kind": "theorem",
+      "start": 44,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {C : Set (ℝ → E)},\n  NonLocalLib.Kernel.Skorokhod.ClosedJ C →\n    IsCadlag x →\n      x ∉ C →\n        ∃ L > 0,\n          ∃ d > 0,\n            ∀ ε ∈ Set.Ioo 0 d,\n              ∀ h ∈ Set.Ioo 0 d,\n                ∀ (n : ℕ),\n                  L ≤ NonLocalLib.Kernel.Skorokhod.tick h n →\n                    NonLocalLib.Kernel.Skorokhod.sample h n x ∉\n                      NonLocalLib.Kernel.Skorokhod.shadow C ε h n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+        "NonLocalLib.Kernel.Skorokhod.Near",
+        "NonLocalLib.Kernel.Skorokhod.bracket",
+        "NonLocalLib.Kernel.Skorokhod.compact_cells",
+        "NonLocalLib.Kernel.Skorokhod.nearby",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.shadow",
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ",
+        "NonLocalLib.Kernel.Skorokhod.zero_tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.sample",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "definition",
+      "start": 36,
+      "end": 36,
+      "signature": "{E : Type u_1} → ℝ → (n : ℕ) → (ℝ → E) → Fin (n + 1) → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.shadow",
+      "module": "NonLocalLib.Kernel.ClosedShadow",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{E : Type u_1} → [MetricSpace E] → Set (ℝ → E) → ℝ → ℝ → (n : ℕ) → Set (Fin (n + 1) → E)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.sample"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.shadow_test",
+      "module": "NonLocalLib.Kernel.ClosedPathMeasurable",
+      "kind": "theorem",
+      "start": 39,
+      "end": 61,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {C : Set (ℝ → E)},\n  NonLocalLib.Kernel.Skorokhod.ClosedJ C →\n    IsCadlag x →\n      (x ∈ C ↔\n        ∀ (m : ℕ),\n          ∃ n,\n            have T := ↑m + 1;\n            have h := NonLocalLib.Kernel.Skorokhod.mesh T n;\n            h < 1 / T ∧\n              NonLocalLib.Kernel.Skorokhod.sample h (n + 1) x ∈\n                NonLocalLib.Kernel.Skorokhod.shadow C (1 / T) h (n + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.Cells",
+        "NonLocalLib.Kernel.Skorokhod.ClosedJ",
+        "NonLocalLib.Kernel.Skorokhod.compact_cells",
+        "NonLocalLib.Kernel.Skorokhod.finite_mesh",
+        "NonLocalLib.Kernel.Skorokhod.mesh",
+        "NonLocalLib.Kernel.Skorokhod.outside",
+        "NonLocalLib.Kernel.Skorokhod.sample",
+        "NonLocalLib.Kernel.Skorokhod.shadow",
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.small_sides",
+      "module": "NonLocalLib.Kernel.CadlagCells",
+      "kind": "theorem",
+      "start": 25,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : ℝ → E} {ε : ℝ},\n  IsCadlag x →\n    0 < ε →\n      ∀ (u : ℝ),\n        ∃ r > 0,\n          ∀ v ∈ Metric.ball u r,\n            ∀ w ∈ Metric.ball u r, v < u ∧ w < u ∨ u ≤ v ∧ u ≤ w → dist (x v) (x w) ≤ ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.stretch",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "definition",
+      "start": 46,
+      "end": 64,
+      "signature": "{a b c : ℝ} → a < b → a < c → ℝ ≃o ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.bend",
+        "NonLocalLib.Kernel.Skorokhod.bend_above",
+        "NonLocalLib.Kernel.Skorokhod.bend_cancel"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.stretch_mark",
+      "module": "NonLocalLib.Kernel.TimeMatching",
+      "kind": "theorem",
+      "start": 66,
+      "end": 68,
+      "signature": "∀ {a b c : ℝ} (hab : a < b) (hac : a < c),\n  (NonLocalLib.Kernel.Skorokhod.stretch hab hac) b = c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.bend",
+        "NonLocalLib.Kernel.Skorokhod.stretch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.tail_upper",
+      "module": "NonLocalLib.Kernel.ClosedProbability",
+      "kind": "theorem",
+      "start": 49,
+      "end": 71,
+      "signature": "∀ {ε : ℝ} {W : Type u_3} [inst : MeasurableSpace W] {Q : MeasureTheory.Measure W}\n  [MeasureTheory.IsProbabilityMeasure Q] {D : ℕ → Set W} {S : Set W},\n  (∀ (i : ℕ), MeasureTheory.NullMeasurableSet (D i) Q) →\n    (∀ᵐ (w : W) ∂Q, w ∉ S → ∀ᶠ (i : ℕ) in Filter.atTop, w ∉ D i) →\n      0 < ε → ∀ᶠ (i : ℕ) in Filter.atTop, Q.real (D i) < Q.real S + ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.tick",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "ℝ → ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.tick_mono",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "theorem",
+      "start": 31,
+      "end": 32,
+      "signature": "∀ {h : ℝ}, 0 < h → StrictMono (NonLocalLib.Kernel.Skorokhod.tick h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick",
+        "NonLocalLib.Kernel.Skorokhod.tick_succ"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.tick_nn",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "theorem",
+      "start": 34,
+      "end": 34,
+      "signature": "∀ {h : ℝ}, 0 < h → ∀ (i : ℕ), 0 ≤ NonLocalLib.Kernel.Skorokhod.tick h i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.tick_succ",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "theorem",
+      "start": 29,
+      "end": 29,
+      "signature": "∀ (h : ℝ) (i : ℕ),\n  NonLocalLib.Kernel.Skorokhod.tick h (i + 1) = NonLocalLib.Kernel.Skorokhod.tick h i + h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.Skorokhod.zero_tick",
+      "module": "NonLocalLib.Kernel.JumpGrid",
+      "kind": "theorem",
+      "start": 27,
+      "end": 27,
+      "signature": "∀ (h : ℝ), NonLocalLib.Kernel.Skorokhod.tick h 0 = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.Skorokhod.tick"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.Smoothing.average",
       "module": "NonLocalLib.Kernel.Smoothing",
       "kind": "definition",
@@ -575205,16 +577947,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1826,
-    "usedKernelTheorems": 1731,
-    "applicationTheorems": 17036,
-    "mappedTheorems": 1417,
+    "kernelTheorems": 1861,
+    "usedKernelTheorems": 1765,
+    "applicationTheorems": 17090,
+    "mappedTheorems": 1419,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "b0f8e3c480e3753f6d67fc2f83c97b972ad963a9aabe473d907311cd974e0194",
+    "NonLocalLib/Application.lean": "cdf492e06094bd4a5bc42f0ad0af3745013768036926b4b5aa0cb201fcf43b2c",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -577255,6 +579997,7 @@
     "NonLocalLib/Application/H3ClockPaths.lean": "00a1d769bb81cc08c02d3f1345dfedce9cc833c1d97126adf511fae314cedba6",
     "NonLocalLib/Application/H3ClockPower.lean": "50fb02ee0ffe2e31b3a482db45b0387dccce6335d7509a582ba0d02e9655fce5",
     "NonLocalLib/Application/H3ClockTransform.lean": "ae1f46e817cc161d4e80551ea2d509216d1e37183fb5c2c8b5d62f332ac0b61d",
+    "NonLocalLib/Application/H3ConvolutionPowers.lean": "24964f22739d69d87e90d618fe5e6c429a2e3733e00e4a4d59402e9ac6b8c5d1",
     "NonLocalLib/Application/H3CountAttraction.lean": "54374fa97c9bb9d25b2d69c6a5d85dedf92a4dd261bc2c21cfc00a9a367139e3",
     "NonLocalLib/Application/H3FifthAbsorb.lean": "131289bf8050c4020d5a1386841d461b2b1148d9486cfc3d1025aa028792d369",
     "NonLocalLib/Application/H3FifthAnnulus.lean": "7ab29a9d1ef77ffac06a96500f1e57442f3751ebbdada9556f74837d55ce3e4f",
@@ -577385,14 +580128,32 @@
     "NonLocalLib/Application/H3FifthWeak.lean": "32c478663454ec9425d5e8fc50cc73695961b9807a1ac1b6d7e3ab7826e23075",
     "NonLocalLib/Application/H3FifthWeakIntegrals.lean": "d10265106351bae849a6c9a94b195b5497f99a97bceea38ddcd68436348febe3",
     "NonLocalLib/Application/H3FifthWeight.lean": "2bd450632085ad0a47f3ef2c10e574d95a27586b47f85aeda6e1dd74dd59c0e3",
+    "NonLocalLib/Application/H3FirstMoment.lean": "a5efb5a8460e6c477536ac7e8f8753833c3733886fb807d1ac8bc9e7d4239b00",
     "NonLocalLib/Application/H3ForwardLaw.lean": "d96d97023dcfc7fc8ac74330f341d788c7142f9b48581d46ed2522b0b26a94ae",
     "NonLocalLib/Application/H3InverseLaw.lean": "0b8030a818eef57e4d31b8ac0cde01cc3df4aa6ffaceae6c9ac0a696a9d74c49",
+    "NonLocalLib/Application/H3JumpBlock.lean": "c4644008e85c89adfbca178103aab2f68155a12008380924de0b29bf9c4ebf20",
+    "NonLocalLib/Application/H3JumpBudget.lean": "1ef3ba01872ceb4689a469b33e922ed02aaa3868844c1912c3cd9db2eb039c7a",
+    "NonLocalLib/Application/H3JumpControl.lean": "25c8d181505d6a377544a2624afb2c860eb66459b4d7f42b82778d6525376273",
+    "NonLocalLib/Application/H3JumpPacking.lean": "ea7c2800850e8c771ba0830cef5a5774dc4596c3b4518d330c78b1f55eb382d5",
+    "NonLocalLib/Application/H3JumpSchedule.lean": "5515d82c7450707e1c17e2dac7d5aa522864f73bc2f2a2aa5881e3c0071bab37",
+    "NonLocalLib/Application/H3JumpTwice.lean": "43ec3da2f2d1fdbd4f9cc335e79eb0ed78bbfc460374a050d4f07dc894078cfb",
+    "NonLocalLib/Application/H3Marginal.lean": "1e8ef60d56bb457d273ceff3ad8ccea4aa86a7e926d315ec613db1e7822abc20",
+    "NonLocalLib/Application/H3MatrixSets.lean": "7df0732cf689105a32521aac2e01743b4757c419957b7b80f478f2a30bb204fe",
+    "NonLocalLib/Application/H3MatrixTransfer.lean": "2f1b25618d3f6df72f333922d12785e02a6b558eb79b2c8801c0781d2cc22f6b",
+    "NonLocalLib/Application/H3MixtureExclusion.lean": "79f19e4ead42edf6df64629c505e4d4ad91ab9fc7bf990012d50ae714c333ba6",
+    "NonLocalLib/Application/H3MixtureSymbol.lean": "3b7bc9194ea5792331f19cb575eef25d5f3a29ae755fc5bb4dc40a9c6455e41f",
     "NonLocalLib/Application/H3Moments.lean": "52c23f3d0c7c557036743cdcb3069b5effb481ba7e34dd0fb7f69c4767fcefc9",
     "NonLocalLib/Application/H3NoCeiling.lean": "e17f3e291b93af88cf3c96702ee44186c7352c613bfdb8eba3e41c1dce9724df",
+    "NonLocalLib/Application/H3OrbitDecay.lean": "e63124608b12b319c072438c37351da561d742e480fa8f1592c057a7b175d104",
     "NonLocalLib/Application/H3PositiveClock.lean": "0048e166843b0c2cec3e377999929cf2a32038a9483ee894cfa7c41379860a71",
+    "NonLocalLib/Application/H3Projection.lean": "ae4685ace78661a9a50dae6b7b503a573ac92c22715e56268eb68d7e5b1a6bb0",
+    "NonLocalLib/Application/H3ProjectionStrict.lean": "fe8dbf51616c03da44f283ceb74d78738f8e5afdd5dbe24c66082acb855cfccf",
     "NonLocalLib/Application/H3RenewalScaling.lean": "2ca52277f666612bfe60134404f610a1e4bad17250f7701c02e15b2e8af333e1",
     "NonLocalLib/Application/H3Scaling.lean": "55ba3f66588f454abd5389737bf22bbd4efe9e19c6ccf4809fcf8335d9dadd23",
     "NonLocalLib/Application/H3Separated.lean": "ee3db5a5be6951467f98f46ec11fea63f1bd988a98386ca2b14cc482f70a4455",
+    "NonLocalLib/Application/H3SpatialLaw.lean": "a54a8eb8628e06591c86f7826ad008b5cae612a6958afb2ef1f8efc3d9cfc6ea",
+    "NonLocalLib/Application/H3SpatialPath.lean": "d8fbdd459425cfada08ab4c061375685739feb9b849b171a59ba7b9684e73ca6",
+    "NonLocalLib/Application/H3SpatialResolved.lean": "57eab33cd531f782923b89580fc81f738883d126eec9c6d7a5d1be0353c8abc1",
     "NonLocalLib/Application/H4.lean": "0412496de6aff6a5df34235128e8011e30d8a8069b5f7e6d73732e1cbaf426da",
     "NonLocalLib/Application/H4Brownian.lean": "6cdac8c277861635ec372b3cac46d71df6323064791bfbf1c230f97887323221",
     "NonLocalLib/Application/H4FifthBasis.lean": "689ea003b0be2e6c8be56005b4c15aed5cd9d9358d38715adbefcf1cba3855ce",
@@ -579454,7 +582215,7 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "71293d0de9a74591fb0ba8b7cf04f98f59117415626982fc201d92b5a82f75f7",
+    "NonLocalLib/Kernel.lean": "333ab1f9f9f7bfdaed3b5323643e6f22c1165b1ec174dde1d5440c160c8e113f",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/AlternatingCube.lean": "f40525b5357ec575477e5c270a7aeefe64f66eb571f49405335ca1bfef4f0b4b",
     "NonLocalLib/Kernel/AngleRange.lean": "c2de99af182b1b70f66459a33f8b6514950402f73cceede74f902f2b34969d19",
@@ -579493,6 +582254,7 @@
     "NonLocalLib/Kernel/BoxMinor.lean": "3097ef5cc331dd771664be86897b871a9b021fc7e37bd22785e8935e7ce48e2e",
     "NonLocalLib/Kernel/CFBallCut.lean": "6ab711dbea3ce758ee85b9af282345c6dfaf6080817981c2cd10a13c964ebe50",
     "NonLocalLib/Kernel/Caccioppoli.lean": "231d83dfb0754f36031c2092659dc2fe502c108aa6c9892986d5d9b313ec0bf2",
+    "NonLocalLib/Kernel/CadlagCells.lean": "fcf5a33609842e50b8ed86e4b965bd068d0213abec3da42ac9bf32b2b52ca8d2",
     "NonLocalLib/Kernel/Calculus.lean": "3ce1b1a3a94d046d18495b27bf6b80f9d8a75dfa1f25ae03805368a7dedc8ae5",
     "NonLocalLib/Kernel/Campanato.lean": "8c5de08bc08256dc3a1751c0cfcdbb45ba9f969fd69420e143f63d9baefd8b38",
     "NonLocalLib/Kernel/CaputoCell.lean": "b008664ad547066cce87ee1ad51d0c52b4beadf207bd401523c6a0bf53ad7488",
@@ -579501,6 +582263,9 @@
     "NonLocalLib/Kernel/CellBox.lean": "5b039fa24984720d8eba0408aafbe95ea7a9bc97737829753e91f4a65a24813e",
     "NonLocalLib/Kernel/CircleQuadrature.lean": "38b18ae86dcf7937bf0f2132b6448c85e352fcd409ef2a879c6d58ae2d94620c",
     "NonLocalLib/Kernel/ClipEnergy.lean": "3bbdff5945dae66eaa4ee7f663bbd9091c5d8eade3478f161fcd883a9604b46f",
+    "NonLocalLib/Kernel/ClosedPathMeasurable.lean": "df4b5ebaff97612e22eebeb44c6675b63041eb1533d95db9320232f3d8a41b40",
+    "NonLocalLib/Kernel/ClosedProbability.lean": "c8db083fc08b0485f5336aa68430770d729db48fa8ff7bc19ffac0a63af31ee1",
+    "NonLocalLib/Kernel/ClosedShadow.lean": "d7d635401c624cc7b7f2dbf1f52d9446a6b9af2887c852b8d6054305aa42392d",
     "NonLocalLib/Kernel/ClusterCost.lean": "09823b943cd7f7ffe7a64c402d7edee20ceda301fc6f3a8b92d61e4536864cc5",
     "NonLocalLib/Kernel/Coercivity.lean": "6d30b842d23b79070f4f57afe766ad07da4fbcc34f3b4b02204e283f6c7586a2",
     "NonLocalLib/Kernel/CompactDescent.lean": "c92c3d4450f5cce3cd150c5f17245ccff162c34d40d0b53e561cc264b2f9681f",
@@ -579513,6 +582278,7 @@
     "NonLocalLib/Kernel/Convergence.lean": "27608fccd2f22edace9f240a3d998267feaad7431b34fae7578722fc27eebab3",
     "NonLocalLib/Kernel/Convolution.lean": "f8552bf89e3d8963b2e5aed970346ccbca6d7bc55f95c8172f39546f78bbc9a0",
     "NonLocalLib/Kernel/Corrections.lean": "725bd592a065dd39ee94d1a016702a032db6ae57c850722468a1f330666a3119",
+    "NonLocalLib/Kernel/CriticalMoment.lean": "b88df92513bdb931d2db77bb25f9c87d5471edaa130c9b661d116caf98c4c27b",
     "NonLocalLib/Kernel/CubicSeries.lean": "42c4588a9669faec4bca220e585d6083ecb35fcb3201b2eec9ee2ae16d88c1d4",
     "NonLocalLib/Kernel/CubicSpline.lean": "70bcc0db0a0bdd378987a2e147161122d4df49fef493d2a40597ef1ebe6f2172",
     "NonLocalLib/Kernel/Cutoff.lean": "6285f8fce0cdb9afc7eb917b3b6451f1141a7baba9e83be1aae575963853e73e",
@@ -579534,6 +582300,7 @@
     "NonLocalLib/Kernel/EffectiveWeight.lean": "bd479056f7eaf4e1a51536cbf5418c460c4b6a423789fdb0227e91f7a41e8a3a",
     "NonLocalLib/Kernel/Energy.lean": "d082dd54f0fa67cdda0456b01ba4061f37300e7e691b340ec65fa989a169b1c6",
     "NonLocalLib/Kernel/EnergyTrace.lean": "72272270375d2ead102eeed42fcb3b6a83161c73a74689047cc61708eec23b57",
+    "NonLocalLib/Kernel/EventualSubspace.lean": "12f8059c3d8a4c36a1353b63834df224ea02aee95102833f27aeeeac6b47da36",
     "NonLocalLib/Kernel/Evolution.lean": "0cbd7a8dc8f7c92edadddfaaed07879b59b72a6d77ffa9ddb7b75295cc1e3942",
     "NonLocalLib/Kernel/EvolutionBound.lean": "b18f189943f884fb1ade0b67bc5ec220f9bb21f92e54d9181bcdff9a10f88cac",
     "NonLocalLib/Kernel/Exchange.lean": "8be124195ac2e7c59aaab7e0a92ed44b7c7d7ccd8bef12963822e0c97d3141cf",
@@ -579585,6 +582352,8 @@
     "NonLocalLib/Kernel/Jump.lean": "f012ffc043a247a084ffe701f36d21c45bbea7ba4fa0ec392b60cb6e9c27ed42",
     "NonLocalLib/Kernel/JumpBilinear.lean": "75176be2fe0a0311e5c1675d0225ac5ade72603aee3f276536b34d7208bb500c",
     "NonLocalLib/Kernel/JumpEnergy.lean": "d195baf55342ebc6629b4baec3ead714de317ba723617585a928039ba2ad16f5",
+    "NonLocalLib/Kernel/JumpGrid.lean": "59ed85520cb13e64c9c63edca488a1f5f07a68641e34eeea12587356474dfd43",
+    "NonLocalLib/Kernel/JumpLimit.lean": "dd225884f0f9c9311d1c440b4e07db1ec43ed9bc17f93c157202d4d9e75774c2",
     "NonLocalLib/Kernel/JumpSpace.lean": "edfb3b439cdce3cabefb7c4f2de4a5b61712a927f8c6f04be535a44300d774e5",
     "NonLocalLib/Kernel/KernelPerturbation.lean": "e426e92b0d18a415ff74ad38451893cdd5d9c1344808c13f514358689ac21fe7",
     "NonLocalLib/Kernel/L1Formula.lean": "e5f6ce3e8f0f488ba70fc5beec0523ccec47a8126c560d8e085617cf92dc83d4",
@@ -579603,6 +582372,8 @@
     "NonLocalLib/Kernel/MemoryStep.lean": "d168d95823e419f3a37f3b7ae6a4ca56f3d8d8a7fab5958ed4e1c4ab97650974",
     "NonLocalLib/Kernel/MildEvolution.lean": "999561963156a7ddd811999adec867eb91770161123fb73ff3b29b3e769fec5f",
     "NonLocalLib/Kernel/MinimumNorm.lean": "5c9732b421e22ca5f0ab7584849df3e368140b064c7c9fc266ad4310f9a6cfec",
+    "NonLocalLib/Kernel/MixtureOrbit.lean": "9afce91549b260d3f84be797400a31d06c2e43e2fbf4824611d60c803d607a40",
+    "NonLocalLib/Kernel/MixturePrimitive.lean": "17bc9974bd20fa5a3de802f745daafb1196278a3bf08cbcfdc3b114234d06fd6",
     "NonLocalLib/Kernel/ModifiedFrequency.lean": "a8b6503cfa6319012ed28d102cca4943b4adc46bb6ea3b5841b784ecc286e22d",
     "NonLocalLib/Kernel/Moments.lean": "88bcbc5f4baeb619cbd7059158141dee89b4043c78b784cd7894d29cf6c8e77b",
     "NonLocalLib/Kernel/MultiplierGraph.lean": "9850a7718855c0ab0fb7172f58234d0e102dedb6461e7f1a1876f2bf8d7cdb27",
@@ -579619,6 +582390,7 @@
     "NonLocalLib/Kernel/Optimality.lean": "85267151cd07644c66865219e803c75c9ff75a8b5e467679527f530103141d14",
     "NonLocalLib/Kernel/OptimalityStability.lean": "af8651784f3b46eb805002d53793a4cf729805bb3a7d0c9959c75bf0551afd78",
     "NonLocalLib/Kernel/OrderGap.lean": "8921bc87d3baabe4fa906d44e1cb0d4da0e3ee6c52b33c7de820827ccba09189",
+    "NonLocalLib/Kernel/OrderedComposition.lean": "09c57aab6f9e5a33b4b4a910a4a8a0da3a334806b3a59b389a9f3c97482e2c60",
     "NonLocalLib/Kernel/Oscillation.lean": "1c9b25dad3fe7b885ae6724b7cfc0a5934af3aa18b33ae746aad2a2ff1c0db51",
     "NonLocalLib/Kernel/PIMPower.lean": "180c19681e91a85c2453a37ab3f4909b656e13f3131257260dceda07fde094f2",
     "NonLocalLib/Kernel/PairEnergy.lean": "cec554ad3d874e0580cf447fc4277526c9973f76702223cf88878886aef8fb32",
@@ -579723,7 +582495,9 @@
     "NonLocalLib/Kernel/TensorCalculus.lean": "7f74175830ab414b0631866bcea97fea57948e55b579c56cfb55055355f4cdfc",
     "NonLocalLib/Kernel/TestSplit.lean": "1d575f0660686536adce90890a36d720b53bef0dcd4bd28dd7cf9e02a4e7cfa1",
     "NonLocalLib/Kernel/Threshold.lean": "6a6f931fd2a9f91bfd7527475bf6e1ce8e257b487069a5a710b321c0482f2434",
+    "NonLocalLib/Kernel/TimeMatching.lean": "34786187325892881d1f9bcc24e9961dce2a25220fa4ada15dd811cb849dcd74",
     "NonLocalLib/Kernel/TimeScaling.lean": "53ab3fd3055f78ebc012a8b077e840061fbf22b5eb3ba32090daa7a4f2de0f7a",
+    "NonLocalLib/Kernel/TimeShadow.lean": "52640fbcb0da30f3255eff3c00280d17f48e4e8d3dc60dcf1a9b85d26c2f3045",
     "NonLocalLib/Kernel/TimeStep.lean": "d1071eda2ec42901cf7ead3026b91eb5b7d096a586345204eaf54951e51ecf6a",
     "NonLocalLib/Kernel/Trajectory.lean": "59e9fa5707137a7eff21dee58ad575de1e07650d6b539542eb20bbcd4d4992e9",
     "NonLocalLib/Kernel/TrajectoryCompact.lean": "d289a72f2e39064898b33b08916f737893616744052f03b9d853ae207640da40",
@@ -579747,7 +582521,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "aa9fb5c004d717b2a924ab83823ad1bb5a00a439d149406838f93f13cf7eb4a8",
+    "editions.json": "098088346ff5225fb83d038f215db9d23825b27a3e49788201cbde72e19fa27a",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -579756,7 +582530,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "2111739d36cb7001dad2265c3604fba16cf58611d43d983b35f6dc74bf8fc77a"
+    "targets.json": "af4260b6ef4f0b637115cdfa82fb1026687df752432d76e097527463e663738f"
   },
-  "digest": "bf9d7aa826573aa75b8c527a7dba116e97c67dfc6909e9f729fba55cee2f5c35"
+  "digest": "2499d50c2f98d15b869eea4ac7f2da5fa633c084c1a1633f44c6bddf192544ec"
 }
