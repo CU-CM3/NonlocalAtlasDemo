@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 57828,
+  "constants": 58305,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -18,6 +18,7 @@
     "Mathlib.Algebra.BigOperators.Fin",
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Indicator",
     "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
     "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
     "Mathlib.Algebra.BigOperators.Group.List.Defs",
@@ -1105,6 +1106,7 @@
     "Mathlib.Topology.Instances.Rat",
     "Mathlib.Topology.Instances.RealVectorSpace",
     "Mathlib.Topology.Instances.ZMultiples",
+    "Mathlib.Topology.LocallyFinite",
     "Mathlib.Topology.Maps.Basic",
     "Mathlib.Topology.Maps.Proper.Basic",
     "Mathlib.Topology.MetricSpace.Algebra",
@@ -4547,8 +4549,31 @@
       "NonLocalLib.Application.N10Weak",
       "NonLocalLib.Application.N10Weights",
       "NonLocalLib.Application.N11",
+      "NonLocalLib.Application.N11AffinePieces",
+      "NonLocalLib.Application.N11CellPieces",
+      "NonLocalLib.Application.N11CellShift",
+      "NonLocalLib.Application.N11CriticalBall",
+      "NonLocalLib.Application.N11CriticalEnergy",
+      "NonLocalLib.Application.N11DiagonalOverlap",
+      "NonLocalLib.Application.N11ElementMass",
+      "NonLocalLib.Application.N11ElementSum",
+      "NonLocalLib.Application.N11Exterior",
+      "NonLocalLib.Application.N11HatEnergy",
+      "NonLocalLib.Application.N11HatGeometry",
+      "NonLocalLib.Application.N11HatSlope",
+      "NonLocalLib.Application.N11MeshDiagonal",
+      "NonLocalLib.Application.N11MeshEnergy",
+      "NonLocalLib.Application.N11NodalPower",
+      "NonLocalLib.Application.N11P1Bounds",
+      "NonLocalLib.Application.N11PatchBound",
       "NonLocalLib.Application.N11Quadrature",
+      "NonLocalLib.Application.N11QuadratureCounts",
+      "NonLocalLib.Application.N11ShiftBridge",
+      "NonLocalLib.Application.N11ShiftProfile",
+      "NonLocalLib.Application.N11SpectralIntervals",
+      "NonLocalLib.Application.N11Stiffness",
       "NonLocalLib.Application.N11Threshold",
+      "NonLocalLib.Application.N11Triangulation",
       "NonLocalLib.Application.N12",
       "NonLocalLib.Application.N12Areas",
       "NonLocalLib.Application.N12ContinueAlgebra",
@@ -5181,6 +5206,7 @@
       "NonLocalLib.Application.P5Minorant",
       "NonLocalLib.Application.P5Moment",
       "NonLocalLib.Application.P5Norm",
+      "NonLocalLib.Application.P5ProfileSupport",
       "NonLocalLib.Application.P5ProjectedControl",
       "NonLocalLib.Application.P5ProjectedRows",
       "NonLocalLib.Application.P5SignedCompact",
@@ -5189,6 +5215,7 @@
       "NonLocalLib.Application.P5SmallRatio",
       "NonLocalLib.Application.P5SmoothCore",
       "NonLocalLib.Application.P5StrongEmbedding",
+      "NonLocalLib.Application.P5UnitProbe",
       "NonLocalLib.Application.P5ZeroMass",
       "NonLocalLib.Application.P6",
       "NonLocalLib.Application.P6Coercivity",
@@ -30389,6 +30416,125 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "NonLocalLib.Application.N11AffinePieces": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11CellShift"
+    ],
+    "NonLocalLib.Application.N11CellPieces": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.N11HatGeometry"
+    ],
+    "NonLocalLib.Application.N11CellShift": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11ShiftBridge"
+    ],
+    "NonLocalLib.Application.N11CriticalBall": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.N11CriticalEnergy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11CriticalBall"
+    ],
+    "NonLocalLib.Application.N11DiagonalOverlap": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11PatchBound",
+      "NonLocalLib.Kernel.JumpSpace"
+    ],
+    "NonLocalLib.Application.N11ElementMass": [
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11ElementSum"
+    ],
+    "NonLocalLib.Application.N11ElementSum": [
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.N11Exterior": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11Stiffness"
+    ],
+    "NonLocalLib.Application.N11HatEnergy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11AffinePieces"
+    ],
+    "NonLocalLib.Application.N11HatGeometry": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11Triangulation"
+    ],
+    "NonLocalLib.Application.N11HatSlope": [
+      "Mathlib.Analysis.Convex.Measure",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11SpectralIntervals"
+    ],
+    "NonLocalLib.Application.N11MeshDiagonal": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11MeshEnergy"
+    ],
+    "NonLocalLib.Application.N11MeshEnergy": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11Stiffness"
+    ],
+    "NonLocalLib.Application.N11NodalPower": [
+      "Mathlib.Analysis.MeanInequalities",
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11CriticalEnergy"
+    ],
+    "NonLocalLib.Application.N11P1Bounds": [
+      "NonLocalLib.Application.N11CellPieces"
+    ],
+    "NonLocalLib.Application.N11PatchBound": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11NodalPower"
+    ],
     "NonLocalLib.Application.N11Quadrature": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
       "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -30397,11 +30543,53 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
     ],
+    "NonLocalLib.Application.N11QuadratureCounts": [
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11ElementSum"
+    ],
+    "NonLocalLib.Application.N11ShiftBridge": [
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11ShiftProfile",
+      "NonLocalLib.Kernel.BondScale"
+    ],
+    "NonLocalLib.Application.N11ShiftProfile": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11DiagonalOverlap",
+      "NonLocalLib.Kernel.FractionalSymbol"
+    ],
+    "NonLocalLib.Application.N11SpectralIntervals": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11MeshDiagonal"
+    ],
+    "NonLocalLib.Application.N11Stiffness": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11",
+      "NonLocalLib.Application.N11HatEnergy"
+    ],
     "NonLocalLib.Application.N11Threshold": [
       "Mathlib.Analysis.PSeries",
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.N11Triangulation": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11HatSlope"
     ],
     "NonLocalLib.Application.N12": [
       "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
@@ -35250,6 +35438,9 @@
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Application.P5ProjectedControl"
     ],
+    "NonLocalLib.Application.P5ProfileSupport": [
+      "NonLocalLib.Application.P5StrongEmbedding"
+    ],
     "NonLocalLib.Application.P5ProjectedControl": [
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
@@ -35296,6 +35487,12 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "NonLocalLib.Application.P5SmallRatio"
+    ],
+    "NonLocalLib.Application.P5UnitProbe": [
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.FourthMoments"
     ],
     "NonLocalLib.Application.P5ZeroMass": [
       "NonLocalLib.Application.P5SmoothCore"
@@ -402472,6 +402669,3252 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.N11.Critical.AffineOnCell",
+      "module": "NonLocalLib.Application.N11HatSlope",
+      "kind": "definition",
+      "start": 27,
+      "end": 29,
+      "signature": "{d : ℕ} →\n  (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n    Set (NonLocalLib.Application.N11.Critical.Space d) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Coeff",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "Type u_2 → Type u_2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "inductive",
+      "start": 27,
+      "end": 36,
+      "signature": "{d : ℕ} → (NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ → ℝ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.cover",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "{d : ℕ} →\n  {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n    {h A : ℝ} →\n      NonLocalLib.Application.N11.Critical.Hat u h A →\n        NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.cover_integrable",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 43,
+      "end": 44,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A),\n  MeasureTheory.Integrable H.cover MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.cover_mass",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 45,
+      "end": 46,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A),\n  ∫ (x : NonLocalLib.Application.N11.Critical.Space d), H.cover x =\n    MeasureTheory.volume.real H.region",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.cover_nn",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 41,
+      "end": 42,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A)\n  (x : NonLocalLib.Application.N11.Critical.Space d), 0 ≤ H.cover x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.dominated",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 48,
+      "end": 52,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A)\n  (x : NonLocalLib.Application.N11.Critical.Space d), u x ^ 2 ≤ H.cover x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.linear",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 103,
+      "end": 120,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A t : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A) [NeZero d],\n  0 < t →\n    t < 1 →\n      ∀ (s : NonLocalLib.Application.N11.Critical.Split u h) (L : ℝ),\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n            (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n          NonLocalLib.Application.N11.Critical.energy t u ≤\n            NonLocalLib.Application.N11.Critical.localConstant d 1 t A L * h ^ (↑d - t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.mass_bound",
+        "NonLocalLib.Application.N11.Critical.Hat.square",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.Split.shift_linear",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.localConstant",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.shift_energy",
+        "NonLocalLib.Kernel.BondScale.mass",
+        "NonLocalLib.Kernel.BondScale.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.mass_bound",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 62,
+      "end": 64,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A),\n  NonLocalLib.Kernel.BondScale.mass u ≤ A * h ^ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_integrable",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_mass",
+        "NonLocalLib.Application.N11.Critical.Hat.dominated",
+        "NonLocalLib.Application.N11.Critical.Hat.square",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.quadratic",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 123,
+      "end": 137,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A L t : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A) [NeZero d],\n  0 < t →\n    t < 2 →\n      NonLocalLib.Application.N11.Critical.Slope u h L →\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n            (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n          NonLocalLib.Application.N11.Critical.energy t u ≤\n            NonLocalLib.Application.N11.Critical.localConstant d 2 t A L * h ^ (↑d - t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.mass_bound",
+        "NonLocalLib.Application.N11.Critical.Hat.shift_quadratic",
+        "NonLocalLib.Application.N11.Critical.Hat.square",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.localConstant",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.shift_energy",
+        "NonLocalLib.Kernel.BondScale.mass",
+        "NonLocalLib.Kernel.BondScale.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.shift_quadratic",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 70,
+      "end": 95,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A L : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A),\n  NonLocalLib.Application.N11.Critical.Slope u h L →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      NonLocalLib.Kernel.BondScale.shift Set.univ u z ≤\n        2 * L ^ 2 * A * h ^ d * (‖z‖ / h) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_integrable",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_mass",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_nn",
+        "NonLocalLib.Application.N11.Critical.Hat.square",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.Square.integrable",
+        "NonLocalLib.Kernel.BondScale.increment",
+        "NonLocalLib.Kernel.BondScale.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Hat.square",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "theorem",
+      "start": 55,
+      "end": 59,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h A : ℝ}\n  (H : NonLocalLib.Application.N11.Critical.Hat u h A),\n  NonLocalLib.Kernel.BondScale.Square u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_integrable",
+        "NonLocalLib.Application.N11.Critical.Hat.dominated",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "inductive",
+      "start": 28,
+      "end": 39,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [Fintype ι] →\n      (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n        ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Type u_1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.field"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.diagonal",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 84,
+      "end": 96,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [NeZero d],\n  0 < t →\n    t < 2 →\n      ∀ (i : ι),\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t (φ i))\n            (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n          NonLocalLib.Application.N11.Critical.energy t (φ i) ≤\n            NonLocalLib.Application.N11.Critical.capCost d t A L * m.radius i ^ (↑d - t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.linear",
+        "NonLocalLib.Application.N11.Critical.Hat.quadratic",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.localConstant",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.diagonal_by_weight",
+      "module": "NonLocalLib.Application.N11MeshDiagonal",
+      "kind": "theorem",
+      "start": 48,
+      "end": 58,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        ∀ (i : ι),\n          b ^ (1 - t / ↑d) * NonLocalLib.Application.N11.Critical.energy t (φ i) ≤\n            NonLocalLib.Application.N11.Critical.capCost d t A L * m.patch.weight t i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.diagonal",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.weight",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.cap_pos",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.entries_positive",
+      "module": "NonLocalLib.Application.N11MeshDiagonal",
+      "kind": "theorem",
+      "start": 26,
+      "end": 46,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < ↑d →\n      t < 2 → 0 < c → ∀ (i : ι), 0 < NonLocalLib.Application.N11.Critical.entry t c φ i i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.lower_unweighted",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.entry_self",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.meshCost_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.field_integrable",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 52,
+      "end": 80,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) {p : ℝ},\n  0 < p →\n    ∀ (a : ι → ℝ),\n      MeasureTheory.Integrable\n        (fun x => |NonLocalLib.Application.N11.Critical.field φ a x| ^ p)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Hat.cover",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_integrable",
+        "NonLocalLib.Application.N11.Critical.Hat.cover_nn",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.field"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.intervals",
+      "module": "NonLocalLib.Application.N11SpectralIntervals",
+      "kind": "theorem",
+      "start": 79,
+      "end": 101,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {b A L hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} [Nonempty ι] {s : ℝ}\n  (m' : NonLocalLib.Application.N11.Critical.Mesh φ (2 * s) b A L hmin h),\n  0 < s →\n    2 * s < ↑d →\n      s < 1 →\n        0 < c →\n          have a := 1 - 2 * s / ↑d;\n          have U := NonLocalLib.Application.N11.Critical.capCost d (2 * s) A L;\n          have V := NonLocalLib.Application.N11.Critical.meshCost d (2 * s);\n          have N := ↑(Fintype.card ι) ^ (-(2 * s / ↑d));\n          0 < U ∧\n            0 < V ∧\n              spectrum ℝ (NonLocalLib.Application.N11.Critical.stiffness (2 * s) c φ) ⊆\n                  Set.Icc (c * b ^ a / V * N * hmin ^ (↑d - 2 * s))\n                    (c * (2 * (↑d + 1)) * U * h ^ (↑d - 2 * s)) ∧\n                spectrum ℝ\n                    (NonLocalLib.Application.N11.Critical.symmetricStiffness (2 * s) c\n                      φ) ⊆\n                  Set.Icc (b ^ a / (U * V) * N) (2 * (↑d + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.plain_spectrum",
+        "NonLocalLib.Application.N11.Critical.Mesh.rescaled_spectrum",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.cap_pos",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.meshCost_pos",
+        "NonLocalLib.Application.N11.Critical.stiffness",
+        "NonLocalLib.Application.N11.Critical.symmetricStiffness"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.lower",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 104,
+      "end": 108,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [NeZero d],\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        ∀ (a : ι → ℝ),\n          ∑ i, m.patch.weight t i * a i ^ 2 ≤\n            ↑(Fintype.card ι) ^ (t / ↑d) *\n              (NonLocalLib.Application.N11.Critical.meshCost d t *\n                NonLocalLib.Application.N11.Critical.energy t\n                  (NonLocalLib.Application.N11.Critical.field φ a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.field_integrable",
+        "NonLocalLib.Application.N11.Critical.Mesh.upper",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Patch.weight",
+        "NonLocalLib.Application.N11.Critical.Patch.weighted",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.lower_unweighted",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 111,
+      "end": 117,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [NeZero d],\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        ∀ (a : NonLocalLib.Application.N11.Critical.Coeff ι),\n          b ^ (1 - t / ↑d) * hmin ^ (↑d - t) * ‖a‖ ^ 2 ≤\n            ↑(Fintype.card ι) ^ (t / ↑d) *\n              (NonLocalLib.Application.N11.Critical.meshCost d t *\n                NonLocalLib.Application.N11.Critical.energy t\n                  (NonLocalLib.Application.N11.Critical.field φ a.ofLp))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.field_integrable",
+        "NonLocalLib.Application.N11.Critical.Mesh.upper",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.unscaled",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.euclidean_sq",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.plain_spectrum",
+      "module": "NonLocalLib.Application.N11SpectralIntervals",
+      "kind": "theorem",
+      "start": 42,
+      "end": 56,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [Nonempty ι],\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        0 < c →\n          spectrum ℝ (NonLocalLib.Application.N11.Critical.stiffness t c φ) ⊆\n            Set.Icc\n              (c * b ^ (1 - t / ↑d) / NonLocalLib.Application.N11.Critical.meshCost d t *\n                  ↑(Fintype.card ι) ^ (-(t / ↑d)) *\n                hmin ^ (↑d - t))\n              (c * (2 * (↑d + 1)) * NonLocalLib.Application.N11.Critical.capCost d t A L *\n                h ^ (↑d - t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.lower_unweighted",
+        "NonLocalLib.Application.N11.Critical.Mesh.quadratic",
+        "NonLocalLib.Application.N11.Critical.Mesh.unweighted_upper",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.meshCost_pos",
+        "NonLocalLib.Application.N11.Critical.stiffness",
+        "NonLocalLib.Application.N11.rayleigh"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.quadratic",
+      "module": "NonLocalLib.Application.N11SpectralIntervals",
+      "kind": "theorem",
+      "start": 30,
+      "end": 32,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < 2 →\n      ∀ (c : ℝ) (v : NonLocalLib.Application.N11.Critical.Coeff ι),\n        inner ℝ ((NonLocalLib.Application.N11.Critical.stiffness t c φ) v) v =\n          c *\n            NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ v.ofLp)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.diagonal",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.stiffness",
+        "NonLocalLib.Application.N11.Critical.stiffness_energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.rescaled_spectrum",
+      "module": "NonLocalLib.Application.N11SpectralIntervals",
+      "kind": "theorem",
+      "start": 58,
+      "end": 74,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [Nonempty ι],\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        0 < c →\n          spectrum ℝ (NonLocalLib.Application.N11.Critical.symmetricStiffness t c φ) ⊆\n            Set.Icc\n              (b ^ (1 - t / ↑d) /\n                  (NonLocalLib.Application.N11.Critical.capCost d t A L *\n                    NonLocalLib.Application.N11.Critical.meshCost d t) *\n                ↑(Fintype.card ι) ^ (-(t / ↑d)))\n              (2 * (↑d + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.scaled_norm",
+        "NonLocalLib.Application.N11.Critical.Mesh.symmetric_quadratic",
+        "NonLocalLib.Application.N11.Critical.Mesh.upper",
+        "NonLocalLib.Application.N11.Critical.Mesh.weighted_diagonal",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.cap_pos",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.inverseRoot",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.meshCost_pos",
+        "NonLocalLib.Application.N11.Critical.symmetricStiffness",
+        "NonLocalLib.Application.N11.rayleigh"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.scaled_norm",
+      "module": "NonLocalLib.Application.N11MeshDiagonal",
+      "kind": "theorem",
+      "start": 69,
+      "end": 73,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        0 < c →\n          ∀ (v : NonLocalLib.Application.N11.Critical.Coeff ι),\n            c *\n                ∑ i,\n                  ((NonLocalLib.Application.N11.Critical.inverseRoot t c φ) v).ofLp i ^\n                      2 *\n                    NonLocalLib.Application.N11.Critical.energy t (φ i) =\n              ‖v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.entries_positive",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.diagonal_identity",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.entry_self",
+        "NonLocalLib.Application.N11.Critical.inverseRoot"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.symmetric_quadratic",
+      "module": "NonLocalLib.Application.N11SpectralIntervals",
+      "kind": "theorem",
+      "start": 34,
+      "end": 38,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < 2 →\n      ∀ (c : ℝ) (v : NonLocalLib.Application.N11.Critical.Coeff ι),\n        inner ℝ ((NonLocalLib.Application.N11.Critical.symmetricStiffness t c φ) v) v =\n          c *\n            NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ\n                ((NonLocalLib.Application.N11.Critical.inverseRoot t c φ) v).ofLp)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.quadratic",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.inverseRoot",
+        "NonLocalLib.Application.N11.Critical.stiffness",
+        "NonLocalLib.Application.N11.Critical.symmetricStiffness",
+        "NonLocalLib.Application.N11.Critical.symmetric_pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.unweighted_upper",
+      "module": "NonLocalLib.Application.N11MeshDiagonal",
+      "kind": "theorem",
+      "start": 75,
+      "end": 85,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        ∀ (a : NonLocalLib.Application.N11.Critical.Coeff ι),\n          NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ a.ofLp) ≤\n            2 * (↑d + 1) *\n                (NonLocalLib.Application.N11.Critical.capCost d t A L * h ^ (↑d - t)) *\n              ‖a‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.diagonal",
+        "NonLocalLib.Application.N11.Critical.Mesh.upper",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.cap_pos",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.euclidean_sq",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.upper",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 99,
+      "end": 102,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h) [NeZero d],\n  0 < t →\n    t < 2 →\n      ∀ (a : ι → ℝ),\n        MeasureTheory.Integrable\n            (NonLocalLib.Application.N11.Critical.loss t\n              (NonLocalLib.Application.N11.Critical.field φ a))\n            (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n          NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ a) ≤\n            2 * (↑d + 1) *\n              ∑ i, a i ^ 2 * NonLocalLib.Application.N11.Critical.energy t (φ i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.diagonal",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.diagonal_upper",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Mesh.weighted_diagonal",
+      "module": "NonLocalLib.Application.N11MeshDiagonal",
+      "kind": "theorem",
+      "start": 60,
+      "end": 67,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] {t b A L hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Mesh φ t b A L hmin h),\n  0 < t →\n    t < ↑d →\n      t < 2 →\n        ∀ (a : ι → ℝ),\n          b ^ (1 - t / ↑d) *\n              ∑ i, a i ^ 2 * NonLocalLib.Application.N11.Critical.energy t (φ i) ≤\n            NonLocalLib.Application.N11.Critical.capCost d t A L *\n              (↑(Fintype.card ι) ^ (t / ↑d) *\n                (NonLocalLib.Application.N11.Critical.meshCost d t *\n                  NonLocalLib.Application.N11.Critical.energy t\n                    (NonLocalLib.Application.N11.Critical.field φ a)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Mesh.diagonal_by_weight",
+        "NonLocalLib.Application.N11.Critical.Mesh.lower",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.weight",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.cap_pos",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.meshCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "inductive",
+      "start": 26,
+      "end": 32,
+      "signature": "(ι : Type u_2) → [Fintype ι] → ℕ → Type u_2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.half"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch.power_sum",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "theorem",
+      "start": 49,
+      "end": 60,
+      "signature": "∀ {d : ℕ} {p : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {ι : Type u_1}\n  [inst : Fintype ι] (m : NonLocalLib.Application.N11.Critical.Patch ι d) {a : ι → ℝ},\n  0 < p →\n    MeasureTheory.Integrable (fun x => |u x| ^ p) MeasureTheory.volume →\n      m.values u a →\n        ∑ i, MeasureTheory.volume.real (m.cells i) * |a i| ^ p ≤\n          NonLocalLib.Application.N11.Critical.nodalCost d p * ↑(d + 1) *\n            NonLocalLib.Application.N11.Critical.moment p u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.half",
+        "NonLocalLib.Application.N11.Critical.moment",
+        "NonLocalLib.Application.N11.Critical.nodalCost",
+        "NonLocalLib.Application.N11.Critical.one_node",
+        "NonLocalLib.Application.N11.Critical.patch_sum"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch.unscaled",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "theorem",
+      "start": 94,
+      "end": 108,
+      "signature": "∀ {d : ℕ} {t : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {ι : Type u_1}\n  [inst : Fintype ι] (m : NonLocalLib.Application.N11.Critical.Patch ι d) {a : ι → ℝ},\n  0 < t →\n    t < ↑d →\n      m.values u a →\n        MeasureTheory.Integrable\n            (fun x => |u x| ^ NonLocalLib.Application.N11.Critical.power d t)\n            MeasureTheory.volume →\n          MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n              (MeasureTheory.volume.prod MeasureTheory.volume) →\n            ∀ {hmin b : ℝ},\n              0 ≤ hmin →\n                0 ≤ b →\n                  (∀ (i : ι), b * hmin ^ d ≤ MeasureTheory.volume.real (m.cells i)) →\n                    b ^ (1 - t / ↑d) * hmin ^ (↑d - t) * ∑ i, a i ^ 2 ≤\n                      ↑(Fintype.card ι) ^ (t / ↑d) *\n                        (NonLocalLib.Application.N11.Critical.meshCost d t *\n                          NonLocalLib.Application.N11.Critical.energy t u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Patch.weight",
+        "NonLocalLib.Application.N11.Critical.Patch.weighted",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch.values",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [inst : Fintype ι] →\n      NonLocalLib.Application.N11.Critical.Patch ι d →\n        (NonLocalLib.Application.N11.Critical.Space d → ℝ) → (ι → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.half"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch.weight",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [inst : Fintype ι] → NonLocalLib.Application.N11.Critical.Patch ι d → ℝ → ι → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Patch.weighted",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "theorem",
+      "start": 63,
+      "end": 92,
+      "signature": "∀ {d : ℕ} {t : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {ι : Type u_1}\n  [inst : Fintype ι] (m : NonLocalLib.Application.N11.Critical.Patch ι d) {a : ι → ℝ},\n  0 < t →\n    t < ↑d →\n      m.values u a →\n        MeasureTheory.Integrable\n            (fun x => |u x| ^ NonLocalLib.Application.N11.Critical.power d t)\n            MeasureTheory.volume →\n          MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n              (MeasureTheory.volume.prod MeasureTheory.volume) →\n            ∑ i, m.weight t i * a i ^ 2 ≤\n              ↑(Fintype.card ι) ^ (t / ↑d) *\n                (NonLocalLib.Application.N11.Critical.meshCost d t *\n                  NonLocalLib.Application.N11.Critical.energy t u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.power_sum",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Patch.weight",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.concave_card",
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.critical_norm",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.moment",
+        "NonLocalLib.Application.N11.Critical.moment_pos",
+        "NonLocalLib.Application.N11.Critical.nodalCost",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Piece",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "inductive",
+      "start": 53,
+      "end": 59,
+      "signature": "{d : ℕ} →\n  (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n    NonLocalLib.Application.N11.Critical.Space d → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Piece.correlation",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "theorem",
+      "start": 78,
+      "end": 110,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {r h : ℝ}\n  {c : NonLocalLib.Application.N11.Critical.Space d},\n  NonLocalLib.Application.N11.Critical.Piece u c h →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      0 < r →\n        r < 1 →\n          ‖z‖ ≤ r * h →\n            (1 - r) ^ (d + 2) * NonLocalLib.Kernel.BondScale.mass u ≤\n              NonLocalLib.Application.N11.Critical.correlate u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.correlate",
+        "NonLocalLib.Application.N11.Critical.prod_int",
+        "NonLocalLib.Application.N11.Critical.product",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Slope",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "definition",
+      "start": 66,
+      "end": 67,
+      "signature": "{d : ℕ} → (NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Space",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "inductive",
+      "start": 25,
+      "end": 31,
+      "signature": "{d : ℕ} → (NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split.correlation",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 58,
+      "end": 63,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h r : ℝ}\n  (s : NonLocalLib.Application.N11.Critical.Split u h),\n  NonLocalLib.Kernel.BondScale.Square u →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      0 < r →\n        r < 1 →\n          ‖z‖ ≤ r * h →\n            (1 - r) ^ (d + 2) * NonLocalLib.Kernel.BondScale.mass u ≤\n              NonLocalLib.Application.N11.Critical.correlate u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Piece.correlation",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.Split.mass_sum",
+        "NonLocalLib.Application.N11.Critical.Split.products",
+        "NonLocalLib.Application.N11.Critical.correlate",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split.mass_sum",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 33,
+      "end": 36,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  (s : NonLocalLib.Application.N11.Critical.Split u h),\n  NonLocalLib.Kernel.BondScale.mass u = ∑ i, NonLocalLib.Kernel.BondScale.mass (s.part i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split.nonneg",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 38,
+      "end": 41,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  (s : NonLocalLib.Application.N11.Critical.Split u h),\n  ∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d), 0 ≤ u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split.products",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 43,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  (s : NonLocalLib.Application.N11.Critical.Split u h),\n  NonLocalLib.Kernel.BondScale.Square u →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      ∑ i, NonLocalLib.Application.N11.Critical.correlate (s.part i) z ≤\n        NonLocalLib.Application.N11.Critical.correlate u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.correlate",
+        "NonLocalLib.Application.N11.Critical.prod_int",
+        "NonLocalLib.Application.N11.Critical.product",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Split.shift_linear",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 69,
+      "end": 94,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  (s : NonLocalLib.Application.N11.Critical.Split u h),\n  NonLocalLib.Kernel.BondScale.Square u →\n    0 < h →\n      ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n        ‖z‖ ≤ h →\n          NonLocalLib.Kernel.BondScale.shift Set.univ u z ≤\n            2 * (↑d + 2) * NonLocalLib.Kernel.BondScale.mass u * (‖z‖ / h)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.Split.correlation",
+        "NonLocalLib.Application.N11.Critical.correlate",
+        "NonLocalLib.Application.N11.Critical.mass_nonnegative",
+        "NonLocalLib.Application.N11.Critical.shift_correlation",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.increment",
+        "NonLocalLib.Kernel.BondScale.mass",
+        "NonLocalLib.Kernel.BondScale.shift",
+        "NonLocalLib.Kernel.BondScale.shift_bound"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "inductive",
+      "start": 27,
+      "end": 55,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ → ℝ → ℝ → ℝ → Type u_1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 65,
+      "end": 65,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h), 0 < C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.cell_pos",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 67,
+      "end": 67,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (k : Fin m.count),\n  0 < m.size k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.cell_volume",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 85,
+      "end": 94,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (k : Fin m.count),\n  NonLocalLib.Application.N11.Critical.volumeFactor d C * m.size k ^ d ≤\n    MeasureTheory.volume.real (m.T k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.cell_pos",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_scale",
+        "NonLocalLib.Application.N11.Critical.volumeFactor"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.extension_continuous",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "theorem",
+      "start": 64,
+      "end": 81,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h),\n  1 ≤ t → ∀ (i : ι), Continuous (φ i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.hat",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "definition",
+      "start": 49,
+      "end": 61,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) →\n          (i : ι) →\n            NonLocalLib.Application.N11.Critical.Hat (φ i) (m.rad i)\n              (NonLocalLib.Application.N11.Critical.supportFactor d C)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.region",
+        "NonLocalLib.Application.N11.Critical.Triangulation.region_size",
+        "NonLocalLib.Application.N11.Critical.Triangulation.supported",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_pos",
+        "NonLocalLib.Application.N11.Critical.supportFactor"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.incident",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "theorem",
+      "start": 33,
+      "end": 38,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) {i : ι}\n  {x : NonLocalLib.Application.N11.Critical.Space d},\n  φ i x ≠ 0 → ∃ k, i ∈ m.nodes k ∧ x ∈ m.T k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.inscribed",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 76,
+      "end": 83,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) {i : ι}\n  {k : Fin m.count}, i ∈ m.nodes k → Metric.closedBall (m.c k) (m.rad i) ⊆ m.T k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.interpolates",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 139,
+      "end": 152,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) [inst : Fintype ι]\n  (a : ι → ℝ), m.patchData.values (NonLocalLib.Application.N11.Critical.field φ a) a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.patchData",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.half"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.mesh",
+      "module": "NonLocalLib.Application.N11CellPieces",
+      "kind": "definition",
+      "start": 77,
+      "end": 97,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h →\n          [inst : Fintype ι] →\n            NonLocalLib.Application.N11.Critical.Mesh φ t\n              (NonLocalLib.Application.N11.Critical.volumeFactor d C)\n              (NonLocalLib.Application.N11.Critical.supportFactor d C) 1 hmin h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Hat",
+        "NonLocalLib.Application.N11.Critical.Mesh",
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Patch.values",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.cell_volume",
+        "NonLocalLib.Application.N11.Critical.Triangulation.hat",
+        "NonLocalLib.Application.N11.Critical.Triangulation.interpolates",
+        "NonLocalLib.Application.N11.Critical.Triangulation.overlap",
+        "NonLocalLib.Application.N11.Critical.Triangulation.patchData",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad_le",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.slope",
+        "NonLocalLib.Application.N11.Critical.Triangulation.split",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_pos",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.supportFactor",
+        "NonLocalLib.Application.N11.Critical.volumeFactor"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.overlap",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 110,
+      "end": 127,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h)\n  [inst : Fintype ι],\n  ∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d),\n    (NonLocalLib.Application.N11.Critical.active φ x).card ≤ d + 1 ∧\n      {i | x ∈ m.T (m.select i)}.card ≤ d + 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.separated",
+        "NonLocalLib.Application.N11.Critical.active"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.p1_spectra",
+      "module": "NonLocalLib.Application.N11P1Bounds",
+      "kind": "theorem",
+      "start": 25,
+      "end": 43,
+      "signature": "∀ {d : ℕ} [NeZero d] {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] {s C hmin h c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ (2 * s) C hmin h),\n  0 < s →\n    2 * s < ↑d →\n      s < 1 →\n        0 < c →\n          have b := NonLocalLib.Application.N11.Critical.volumeFactor d C;\n          have A := NonLocalLib.Application.N11.Critical.supportFactor d C;\n          have a := 1 - 2 * s / ↑d;\n          have U := NonLocalLib.Application.N11.Critical.capCost d (2 * s) A 1;\n          have V := NonLocalLib.Application.N11.Critical.meshCost d (2 * s);\n          have N := ↑(Fintype.card ι) ^ (-(2 * s / ↑d));\n          0 < U ∧\n            0 < V ∧\n              spectrum ℝ (NonLocalLib.Application.N11.Critical.stiffness (2 * s) c φ) ⊆\n                  Set.Icc (c * b ^ a / V * N * hmin ^ (↑d - 2 * s))\n                    (c * (2 * (↑d + 1)) * U * h ^ (↑d - 2 * s)) ∧\n                spectrum ℝ\n                    (NonLocalLib.Application.N11.Critical.symmetricStiffness (2 * s) c\n                      φ) ⊆\n                  Set.Icc (b ^ a / (U * V) * N) (2 * (↑d + 1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Mesh.intervals",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.mesh",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.stiffness",
+        "NonLocalLib.Application.N11.Critical.supportFactor",
+        "NonLocalLib.Application.N11.Critical.symmetricStiffness",
+        "NonLocalLib.Application.N11.Critical.volumeFactor"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.part",
+      "module": "NonLocalLib.Application.N11CellPieces",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) →\n          ι → Fin m.count → NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.patchData",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "definition",
+      "start": 129,
+      "end": 137,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h →\n          [inst : Fintype ι] → NonLocalLib.Application.N11.Critical.Patch ι d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Patch",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.overlap",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.half"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.piece",
+      "module": "NonLocalLib.Application.N11CellPieces",
+      "kind": "theorem",
+      "start": 29,
+      "end": 52,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (i : ι)\n  (k : Fin m.count),\n  NonLocalLib.Application.N11.Critical.Piece (m.part i k) (m.c k) (m.rad i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Hat.square",
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.hat",
+        "NonLocalLib.Application.N11.Critical.Triangulation.inscribed",
+        "NonLocalLib.Application.N11.Critical.Triangulation.part",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.piece_of_affine",
+        "NonLocalLib.Application.N11.Critical.supportFactor",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "definition",
+      "start": 69,
+      "end": 69,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h → ι → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.rad_le",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 73,
+      "end": 74,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (i : ι),\n  m.rad i ≤ m.size (m.select i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.cell_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.rad_pos",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 71,
+      "end": 71,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (i : ι),\n  0 < m.rad i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.cell_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.region",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h →\n          ι → Set (NonLocalLib.Application.N11.Critical.Space d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.region_size",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "theorem",
+      "start": 26,
+      "end": 31,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (i : ι),\n  MeasureTheory.volume.real (m.region i) =\n    NonLocalLib.Application.N11.Critical.supportFactor d C * m.rad i ^ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.region",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_scale",
+        "NonLocalLib.Application.N11.Critical.supportFactor"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.separated",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "theorem",
+      "start": 96,
+      "end": 106,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h),\n  ∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d),\n    ∀ (k l : Fin m.count), x ∈ m.T k → x ∈ m.T l → k = l",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.slope",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "theorem",
+      "start": 83,
+      "end": 93,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h),\n  1 ≤ t → ∀ (i : ι), NonLocalLib.Application.N11.Critical.Slope (φ i) (m.rad i) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.extension_continuous",
+        "NonLocalLib.Application.N11.Critical.Triangulation.incident",
+        "NonLocalLib.Application.N11.Critical.Triangulation.inscribed",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad_pos",
+        "NonLocalLib.Application.N11.Critical.affine_slope",
+        "NonLocalLib.Application.N11.Critical.global_slope"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.split",
+      "module": "NonLocalLib.Application.N11CellPieces",
+      "kind": "definition",
+      "start": 67,
+      "end": 73,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    {t C hmin h : ℝ} →\n      {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n        (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) →\n          (i : ι) → NonLocalLib.Application.N11.Critical.Split (φ i) (m.rad i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Split",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.part",
+        "NonLocalLib.Application.N11.Critical.Triangulation.piece",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.total_power"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.supported",
+      "module": "NonLocalLib.Application.N11HatGeometry",
+      "kind": "theorem",
+      "start": 40,
+      "end": 47,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) {i : ι}\n  {x : NonLocalLib.Application.N11.Critical.Space d}, φ i x ≠ 0 → x ∈ m.region i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.C_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.cell_pos",
+        "NonLocalLib.Application.N11.Critical.Triangulation.incident",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rad",
+        "NonLocalLib.Application.N11.Critical.Triangulation.region"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.total_power",
+      "module": "NonLocalLib.Application.N11CellPieces",
+      "kind": "theorem",
+      "start": 54,
+      "end": 65,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} {t C hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ t C hmin h) (i : ι) (n : ℕ),\n  n ≠ 0 →\n    ∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d),\n      φ i x ^ n = ∑ k, m.part i k x ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.part",
+        "NonLocalLib.Application.N11.Critical.Triangulation.separated"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.active",
+      "module": "NonLocalLib.Application.N11DiagonalOverlap",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [Fintype ι] →\n      (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n        NonLocalLib.Application.N11.Critical.Space d → Finset ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.admissible",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "ℕ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.affine_slope",
+      "module": "NonLocalLib.Application.N11HatSlope",
+      "kind": "theorem",
+      "start": 31,
+      "end": 66,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  {T : Set (NonLocalLib.Application.N11.Critical.Space d)}\n  {c : NonLocalLib.Application.N11.Critical.Space d},\n  0 < h →\n    Metric.closedBall c h ⊆ T →\n      NonLocalLib.Application.N11.Critical.AffineOnCell u T →\n        (∀ (x : NonLocalLib.Application.N11.Critical.Space d), u x ∈ Set.Icc 0 1) →\n          ∀ {x y : NonLocalLib.Application.N11.Critical.Space d},\n            x ∈ T → y ∈ T → u x - u y ≤ dist x y / h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.AffineOnCell",
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.along_segment",
+      "module": "NonLocalLib.Application.N11HatSlope",
+      "kind": "theorem",
+      "start": 68,
+      "end": 89,
+      "signature": "∀ {f : ℝ → ℝ},\n  Continuous f →\n    (∀ (x : ℝ), 0 ≤ f x) →\n      ∀ {L : ℝ},\n        0 ≤ L →\n          (∀ t ∈ Set.Ico 0 1,\n              0 < f t → ∀ᶠ (s : ℝ) in nhdsWithin t (Set.Ioi t), f t - f s ≤ L * (s - t)) →\n            f 0 - f 1 ≤ L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ballSize",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ball_bound",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 87,
+      "end": 105,
+      "signature": "∀ {d : ℕ} {t p R : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  0 < t →\n    0 < p →\n      p * (t / ↑d) + 2 = p →\n        0 < R →\n          ∀ (x : NonLocalLib.Application.N11.Critical.Space d),\n            0 < |u x| →\n              MeasureTheory.Integrable (fun y => |u y| ^ p) MeasureTheory.volume →\n                MeasureTheory.Integrable\n                    (fun y => NonLocalLib.Application.N11.Critical.loss t u (x, y))\n                    MeasureTheory.volume →\n                  R ^ ↑d * NonLocalLib.Application.N11.Critical.ballSize d * |u x| ^ p ≤\n                    2 ^ p * NonLocalLib.Application.N11.Critical.moment p u +\n                      4 * (|u x| ^ p) ^ (t / ↑d) * R ^ (↑d + t) *\n                        NonLocalLib.Application.N11.Critical.row t u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_scale",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos",
+        "NonLocalLib.Application.N11.Critical.moment",
+        "NonLocalLib.Application.N11.Critical.row",
+        "NonLocalLib.Application.N11.Critical.separate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ball_pos",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 40,
+      "end": 42,
+      "signature": "∀ (d : ℕ), 0 < NonLocalLib.Application.N11.Critical.ballSize d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.ballSize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ball_scale",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 44,
+      "end": 48,
+      "signature": "∀ {d : ℕ} {R : ℝ} (x : NonLocalLib.Application.N11.Critical.Space d),\n  0 < R →\n    MeasureTheory.volume.real (Metric.ball x R) =\n      R ^ ↑d * NonLocalLib.Application.N11.Critical.ballSize d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.ballSize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.boundary_reduction",
+      "module": "NonLocalLib.Application.N11Exterior",
+      "kind": "theorem",
+      "start": 71,
+      "end": 91,
+      "signature": "∀ {d : ℕ} {S : Set (NonLocalLib.Application.N11.Critical.Space d)} {s c : ℝ}\n  {u v : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  MeasurableSet S →\n    0 < s →\n      (∀ x ∉ S, u x = 0) →\n        (∀ x ∉ S, v x = 0) →\n          MeasureTheory.Integrable\n              (NonLocalLib.Application.N11.Critical.mixed (2 * s) u v)\n              (MeasureTheory.volume.prod MeasureTheory.volume) →\n            ∀ (B : NonLocalLib.Application.N11.Critical.Space d → ℝ),\n              (∀ᵐ (x :\n                  NonLocalLib.Application.N11.Critical.Space\n                    d) ∂MeasureTheory.volume.restrict S,\n                  B x =\n                    2 * s *\n                      ∫ (y : NonLocalLib.Application.N11.Critical.Space d) in Sᶜ,\n                        (dist x y ^ (↑d + 2 * s))⁻¹) →\n                c *\n                    ∫ (z :\n                      NonLocalLib.Application.N11.Critical.Space d ×\n                        NonLocalLib.Application.N11.Critical.Space d),\n                      NonLocalLib.Application.N11.Critical.mixed (2 * s) u v\n                        z ∂MeasureTheory.volume.prod MeasureTheory.volume =\n                  (c *\n                      ∫ (x : NonLocalLib.Application.N11.Critical.Space d) (y :\n                        NonLocalLib.Application.N11.Critical.Space d) in S,\n                        NonLocalLib.Application.N11.Critical.mixed (2 * s) u v (x, y)) +\n                    c / s *\n                      ∫ (x : NonLocalLib.Application.N11.Critical.Space d) in S,\n                        u x * v x * B x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.mixed",
+        "NonLocalLib.Application.N11.Critical.mixed_split"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.capCost",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "definition",
+      "start": 41,
+      "end": 42,
+      "signature": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.localConstant"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.cap_pos",
+      "module": "NonLocalLib.Application.N11MeshEnergy",
+      "kind": "theorem",
+      "start": 44,
+      "end": 46,
+      "signature": "∀ (d : ℕ) (t A L : ℝ), 0 < NonLocalLib.Application.N11.Critical.capCost d t A L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.localConstant"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.concave_card",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "theorem",
+      "start": 98,
+      "end": 110,
+      "signature": "∀ {ι : Type u_1} [inst : Fintype ι] {α : ℝ},\n  0 < α →\n    α ≤ 1 →\n      ∀ (f : ι → ℝ),\n        (∀ (i : ι), 0 ≤ f i) → ∑ i, f i ^ α ≤ ↑(Fintype.card ι) ^ (1 - α) * (∑ i, f i) ^ α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.correlate",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "{d : ℕ} →\n  (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n    NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.product"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.cost",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "ℕ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ratio"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.costShift",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "ℕ → ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.template"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.cost_pos",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 31,
+      "end": 32,
+      "signature": "∀ (d : ℕ) (t p : ℝ), 0 < NonLocalLib.Application.N11.Critical.cost d t p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_pos",
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.ratio",
+        "NonLocalLib.Application.N11.Critical.ratio_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.critical_norm",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 97,
+      "end": 117,
+      "signature": "∀ {d : ℕ} {t : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  0 < t →\n    t < ↑d →\n      MeasureTheory.Integrable\n          (fun x => |u x| ^ NonLocalLib.Application.N11.Critical.power d t)\n          MeasureTheory.volume →\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n            (MeasureTheory.volume.prod MeasureTheory.volume) →\n          NonLocalLib.Application.N11.Critical.moment\n                (NonLocalLib.Application.N11.Critical.power d t) u ^\n              (1 - t / ↑d) ≤\n            NonLocalLib.Application.N11.Critical.cost d t\n                (NonLocalLib.Application.N11.Critical.power d t) *\n              NonLocalLib.Application.N11.Critical.energy t u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.cost_pos",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.energy_pos",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.moment",
+        "NonLocalLib.Application.N11.Critical.moment_pos",
+        "NonLocalLib.Application.N11.Critical.power",
+        "NonLocalLib.Application.N11.Critical.power_info",
+        "NonLocalLib.Application.N11.Critical.row",
+        "NonLocalLib.Application.N11.Critical.row_bound"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.diagonal_identity",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 89,
+      "end": 95,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  (∀ (i : ι), 0 < NonLocalLib.Application.N11.Critical.entry t c φ i i) →\n    ∀ (v : NonLocalLib.Application.N11.Critical.Coeff ι),\n      ∑ i,\n          ((NonLocalLib.Application.N11.Critical.inverseRoot t c φ) v).ofLp i ^ 2 *\n            NonLocalLib.Application.N11.Critical.entry t c φ i i =\n        ‖v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.euclidean_sq",
+        "NonLocalLib.Application.N11.Critical.inverseRoot"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.diagonal_upper",
+      "module": "NonLocalLib.Application.N11DiagonalOverlap",
+      "kind": "theorem",
+      "start": 67,
+      "end": 97,
+      "signature": "∀ {d : ℕ} {t : ℝ} {ι : Type u_1} [inst : Fintype ι]\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} (a : ι → ℝ),\n  (∀ (i : ι), Measurable (φ i)) →\n    (∀ (i : ι),\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t (φ i))\n          (MeasureTheory.volume.prod MeasureTheory.volume)) →\n      (∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d),\n          (NonLocalLib.Application.N11.Critical.active φ x).card ≤ d + 1) →\n        MeasureTheory.Integrable\n            (NonLocalLib.Application.N11.Critical.loss t\n              (NonLocalLib.Application.N11.Critical.field φ a))\n            (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n          NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ a) ≤\n            2 * (↑d + 1) *\n              ∑ i, a i ^ 2 * NonLocalLib.Application.N11.Critical.energy t (φ i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_bound",
+        "NonLocalLib.Application.N11.Critical.loss_pos",
+        "NonLocalLib.Kernel.JumpSpace.endpoints"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.energy",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "definition",
+      "start": 84,
+      "end": 85,
+      "signature": "{d : ℕ} → ℝ → (NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.energy_of_translation",
+      "module": "NonLocalLib.Application.N11ShiftBridge",
+      "kind": "theorem",
+      "start": 29,
+      "end": 64,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {t : ℝ},\n  NonLocalLib.Kernel.BondScale.Square u →\n    MeasureTheory.Integrable\n        (fun z =>\n          NonLocalLib.Kernel.Fractional.weight t z *\n            NonLocalLib.Kernel.BondScale.shift Set.univ u z)\n        MeasureTheory.volume →\n      MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n          (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n        NonLocalLib.Application.N11.Critical.energy t u =\n          ∫ (z : NonLocalLib.Application.N11.Critical.Space d),\n            NonLocalLib.Kernel.Fractional.weight t z *\n              NonLocalLib.Kernel.BondScale.shift Set.univ u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos",
+        "NonLocalLib.Application.N11.Critical.transported",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.Square.integrable",
+        "NonLocalLib.Kernel.BondScale.increment",
+        "NonLocalLib.Kernel.BondScale.shift",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.energy_pos",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 87,
+      "end": 88,
+      "signature": "∀ {d : ℕ} (t : ℝ) (u : NonLocalLib.Application.N11.Critical.Space d → ℝ),\n  0 ≤ NonLocalLib.Application.N11.Critical.energy t u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.entry",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    ℝ → ℝ → (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) → ι → ι → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.entry_self",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 36,
+      "end": 38,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} (t c : ℝ)\n  (φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) (i : ι),\n  NonLocalLib.Application.N11.Critical.entry t c φ i i =\n    c * NonLocalLib.Application.N11.Critical.energy t (φ i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.euclidean_sq",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 86,
+      "end": 87,
+      "signature": "∀ {ι : Type u_1} [inst : Fintype ι] (a : NonLocalLib.Application.N11.Critical.Coeff ι),\n  ‖a‖ ^ 2 = ∑ i, a.ofLp i ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.field",
+      "module": "NonLocalLib.Application.N11DiagonalOverlap",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [Fintype ι] →\n      (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n        (ι → ℝ) → NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.global_slope",
+      "module": "NonLocalLib.Application.N11HatSlope",
+      "kind": "theorem",
+      "start": 93,
+      "end": 125,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ} {ι : Type u_1}\n  [Finite ι],\n  0 < h →\n    Continuous u →\n      (∀ (x : NonLocalLib.Application.N11.Critical.Space d), u x ∈ Set.Icc 0 1) →\n        ∀ (cells : ι → Set (NonLocalLib.Application.N11.Critical.Space d)),\n          (∀ (i : ι), IsClosed (cells i)) →\n            (∀ (x : NonLocalLib.Application.N11.Critical.Space d),\n                0 < u x → ∃ i, x ∈ cells i) →\n              (∀ (i : ι), ∀ x ∈ cells i, ∀ y ∈ cells i, u x - u y ≤ dist x y / h) →\n                NonLocalLib.Application.N11.Critical.Slope u h 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Slope",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.along_segment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.half",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{d : ℕ} →\n  NonLocalLib.Application.N11.Critical.Space d →\n    NonLocalLib.Application.N11.Critical.Space d →\n      NonLocalLib.Application.N11.Critical.Space d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.inverseRoot",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 65,
+      "end": 72,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    ℝ →\n      ℝ →\n        (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n          Module.End ℝ (NonLocalLib.Application.N11.Critical.Coeff ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.entry"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.jump_control",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 50,
+      "end": 62,
+      "signature": "∀ {d : ℕ} {t R : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  0 < t →\n    0 < R →\n      ∀ (x y : NonLocalLib.Application.N11.Critical.Space d),\n        y ∈ Metric.ball x R →\n          (u x - u y) ^ 2 ≤\n            R ^ (↑d + t) * NonLocalLib.Application.N11.Critical.loss t u (x, y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.localConstant",
+      "module": "NonLocalLib.Application.N11HatEnergy",
+      "kind": "definition",
+      "start": 99,
+      "end": 100,
+      "signature": "ℕ → ℕ → ℝ → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.costShift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.loss",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n      NonLocalLib.Application.N11.Critical.Space d ×\n          NonLocalLib.Application.N11.Critical.Space d →\n        ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.loss_bound",
+      "module": "NonLocalLib.Application.N11DiagonalOverlap",
+      "kind": "theorem",
+      "start": 58,
+      "end": 64,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι]\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} (t : ℝ) (a : ι → ℝ)\n  (z :\n    NonLocalLib.Application.N11.Critical.Space d ×\n      NonLocalLib.Application.N11.Critical.Space d),\n  (NonLocalLib.Application.N11.Critical.active φ z.1).card ≤ d + 1 →\n    (NonLocalLib.Application.N11.Critical.active φ z.2).card ≤ d + 1 →\n      NonLocalLib.Application.N11.Critical.loss t\n          (NonLocalLib.Application.N11.Critical.field φ a) z ≤\n        2 * (↑d + 1) * ∑ i, a i ^ 2 * NonLocalLib.Application.N11.Critical.loss t (φ i) z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.nodal_difference"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.loss_pos",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {d : ℕ} (t : ℝ) (u : NonLocalLib.Application.N11.Critical.Space d → ℝ)\n  (z :\n    NonLocalLib.Application.N11.Critical.Space d ×\n      NonLocalLib.Application.N11.Critical.Space d),\n  0 ≤ NonLocalLib.Application.N11.Critical.loss t u z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.mass_nonnegative",
+      "module": "NonLocalLib.Application.N11AffinePieces",
+      "kind": "theorem",
+      "start": 65,
+      "end": 66,
+      "signature": "∀ {d : ℕ} (u : NonLocalLib.Application.N11.Critical.Space d → ℝ),\n  0 ≤ NonLocalLib.Kernel.BondScale.mass u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.meshCost",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "definition",
+      "start": 40,
+      "end": 41,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.nodalCost",
+        "NonLocalLib.Application.N11.Critical.power"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.meshCost_pos",
+      "module": "NonLocalLib.Application.N11PatchBound",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ (d : ℕ) (t : ℝ), 0 < NonLocalLib.Application.N11.Critical.meshCost d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.cost_pos",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.nodalCost",
+        "NonLocalLib.Application.N11.Critical.power"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.midpoint_power",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "theorem",
+      "start": 31,
+      "end": 44,
+      "signature": "∀ {p : ℝ}, 0 < p → ∀ (a b c : ℝ), 2 * b = a + c → |c| ^ p ≤ 4 ^ p * (|a| ^ p + |b| ^ p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.mixed",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{d : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n      (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n        NonLocalLib.Application.N11.Critical.Space d ×\n            NonLocalLib.Application.N11.Critical.Space d →\n          ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.mixed_integrable",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 40,
+      "end": 53,
+      "signature": "∀ {d : ℕ} {t : ℝ} {u v : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  Measurable u →\n    Measurable v →\n      MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n          (MeasureTheory.volume.prod MeasureTheory.volume) →\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t v)\n            (MeasureTheory.volume.prod MeasureTheory.volume) →\n          MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.mixed t u v)\n            (MeasureTheory.volume.prod MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.mixed_split",
+      "module": "NonLocalLib.Application.N11Exterior",
+      "kind": "theorem",
+      "start": 39,
+      "end": 68,
+      "signature": "∀ {d : ℕ} {S : Set (NonLocalLib.Application.N11.Critical.Space d)} {t : ℝ}\n  {u v : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  MeasurableSet S →\n    (∀ x ∉ S, u x = 0) →\n      (∀ x ∉ S, v x = 0) →\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.mixed t u v)\n            (MeasureTheory.volume.prod MeasureTheory.volume) →\n          ∫ (z :\n              NonLocalLib.Application.N11.Critical.Space d ×\n                NonLocalLib.Application.N11.Critical.Space d),\n              NonLocalLib.Application.N11.Critical.mixed t u v\n                z ∂MeasureTheory.volume.prod MeasureTheory.volume =\n            (∫ (x : NonLocalLib.Application.N11.Critical.Space d) (y :\n                NonLocalLib.Application.N11.Critical.Space d) in S,\n                NonLocalLib.Application.N11.Critical.mixed t u v (x, y)) +\n              2 *\n                ∫ (x : NonLocalLib.Application.N11.Critical.Space d) in S,\n                  u x * v x *\n                    ∫ (y : NonLocalLib.Application.N11.Critical.Space d) in Sᶜ,\n                      (dist x y ^ (↑d + t))⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.moment",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 84,
+      "end": 84,
+      "signature": "{d : ℕ} → ℝ → (NonLocalLib.Application.N11.Critical.Space d → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.moment_pos",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {d : ℕ} (p : ℝ) (u : NonLocalLib.Application.N11.Critical.Space d → ℝ),\n  0 ≤ NonLocalLib.Application.N11.Critical.moment p u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.moment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.nodalCost",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "definition",
+      "start": 46,
+      "end": 46,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.nodal_difference",
+      "module": "NonLocalLib.Application.N11DiagonalOverlap",
+      "kind": "theorem",
+      "start": 33,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι]\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} (a : ι → ℝ)\n  (x y : NonLocalLib.Application.N11.Critical.Space d),\n  (NonLocalLib.Application.N11.Critical.active φ x).card ≤ d + 1 →\n    (NonLocalLib.Application.N11.Critical.active φ y).card ≤ d + 1 →\n      (NonLocalLib.Application.N11.Critical.field φ a x -\n            NonLocalLib.Application.N11.Critical.field φ a y) ^\n          2 ≤\n        2 * (↑d + 1) * ∑ i, a i ^ 2 * (φ i x - φ i y) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.active",
+        "NonLocalLib.Application.N11.Critical.field"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.one_node",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "theorem",
+      "start": 48,
+      "end": 79,
+      "signature": "∀ {d : ℕ} {p a : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  {S : Set (NonLocalLib.Application.N11.Critical.Space d)},\n  0 < p →\n    MeasureTheory.Integrable (fun x => |u x| ^ p) MeasureTheory.volume →\n      ∀ (v : NonLocalLib.Application.N11.Critical.Space d),\n        MeasurableSet S →\n          MeasureTheory.volume S ≠ ⊤ →\n            (∀ x ∈ S,\n                NonLocalLib.Application.N11.Critical.half v x ∈ S ∧\n                  2 * u (NonLocalLib.Application.N11.Critical.half v x) = u x + a) →\n              MeasureTheory.volume.real S * |a| ^ p ≤\n                NonLocalLib.Application.N11.Critical.nodalCost d p *\n                  ∫ (x : NonLocalLib.Application.N11.Critical.Space d) in S, |u x| ^ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.half",
+        "NonLocalLib.Application.N11.Critical.midpoint_power",
+        "NonLocalLib.Application.N11.Critical.nodalCost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.patch_sum",
+      "module": "NonLocalLib.Application.N11NodalPower",
+      "kind": "theorem",
+      "start": 83,
+      "end": 96,
+      "signature": "∀ {d : ℕ} {p : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {ι : Type u_1}\n  [inst : Fintype ι] (T : ι → Set (NonLocalLib.Application.N11.Critical.Space d)) (m : ℕ),\n  (∀ (i : ι), MeasurableSet (T i)) →\n    (∀ᵐ (x : NonLocalLib.Application.N11.Critical.Space d), {i | x ∈ T i}.card ≤ m) →\n      MeasureTheory.Integrable (fun x => |u x| ^ p) MeasureTheory.volume →\n        ∑ i, ∫ (x : NonLocalLib.Application.N11.Critical.Space d) in T i, |u x| ^ p ≤\n          ↑m * NonLocalLib.Application.N11.Critical.moment p u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.moment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.piece_of_affine",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "theorem",
+      "start": 63,
+      "end": 76,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {h : ℝ}\n  {c : NonLocalLib.Application.N11.Critical.Space d},\n  NonLocalLib.Kernel.BondScale.Square u →\n    (∀ (x : NonLocalLib.Application.N11.Critical.Space d), 0 ≤ u x) →\n      ∀ (S : Set (NonLocalLib.Application.N11.Critical.Space d)),\n        Metric.closedBall c h ⊆ S →\n          (∀ x ∉ S, u x = 0) →\n            (∀ x ∈ S,\n                ∀ y ∈ S,\n                  ∀ (r : ℝ),\n                    0 ≤ r → r ≤ 1 → u ((1 - r) • x + r • y) = (1 - r) * u x + r * u y) →\n              NonLocalLib.Application.N11.Critical.Piece u c h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Piece",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.power",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.power_info",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 90,
+      "end": 94,
+      "signature": "∀ {d : ℕ} {t : ℝ},\n  0 < t →\n    t < ↑d →\n      0 < 1 - t / ↑d ∧\n        0 < NonLocalLib.Application.N11.Critical.power d t ∧\n          NonLocalLib.Application.N11.Critical.power d t * (t / ↑d) + 2 =\n            NonLocalLib.Application.N11.Critical.power d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.power"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.prod_int",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "theorem",
+      "start": 29,
+      "end": 37,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  NonLocalLib.Kernel.BondScale.Square u →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.product u z)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.product",
+        "NonLocalLib.Kernel.BondScale.Square"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.product",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "definition",
+      "start": 26,
+      "end": 26,
+      "signature": "{d : ℕ} →\n  (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n    NonLocalLib.Application.N11.Critical.Space d →\n      NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.profile",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.profile_pos",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "theorem",
+      "start": 35,
+      "end": 37,
+      "signature": "∀ (q : ℕ) {r : ℝ}, 0 ≤ r → 0 ≤ NonLocalLib.Application.N11.Critical.profile q r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.profile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.quadratic_density",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 97,
+      "end": 106,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] (t : ℝ)\n  (φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) (a : ι → ℝ)\n  (z :\n    NonLocalLib.Application.N11.Critical.Space d ×\n      NonLocalLib.Application.N11.Critical.Space d),\n  NonLocalLib.Application.N11.Critical.loss t\n      (NonLocalLib.Application.N11.Critical.field φ a) z =\n    ∑ i, ∑ j, NonLocalLib.Application.N11.Critical.mixed t (φ i) (φ j) z * a j * a i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.radialCost",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "definition",
+      "start": 72,
+      "end": 73,
+      "signature": "(d : ℕ) → ℕ → ℝ → ℝ → ℝ → NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.template"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ratio",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.ratio_pos",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 28,
+      "end": 29,
+      "signature": "∀ (d : ℕ) (p : ℝ), 0 < NonLocalLib.Application.N11.Critical.ratio d p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_pos",
+        "NonLocalLib.Application.N11.Critical.ratio"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.rescale_template",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "theorem",
+      "start": 59,
+      "end": 70,
+      "signature": "∀ {h : ℝ} (d q : ℕ) (t : ℝ),\n  0 < h →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      NonLocalLib.Kernel.Fractional.weight t z *\n          (h ^ d * NonLocalLib.Application.N11.Critical.profile q (‖z‖ / h)) =\n        h ^ (-t) * NonLocalLib.Application.N11.Critical.template d q t (h⁻¹ • z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.profile",
+        "NonLocalLib.Application.N11.Critical.template",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.row",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "definition",
+      "start": 85,
+      "end": 85,
+      "signature": "{d : ℕ} →\n  ℝ →\n    (NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n      NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.row_bound",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 40,
+      "end": 82,
+      "signature": "∀ {d : ℕ} {t p : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  0 < t →\n    t < ↑d →\n      0 < p →\n        p * (t / ↑d) + 2 = p →\n          0 < NonLocalLib.Application.N11.Critical.moment p u →\n            MeasureTheory.Integrable (fun y => |u y| ^ p) MeasureTheory.volume →\n              ∀ (x : NonLocalLib.Application.N11.Critical.Space d),\n                MeasureTheory.Integrable\n                    (fun y => NonLocalLib.Application.N11.Critical.loss t u (x, y))\n                    MeasureTheory.volume →\n                  |u x| ^ p ≤\n                    NonLocalLib.Application.N11.Critical.cost d t p *\n                        NonLocalLib.Application.N11.Critical.moment p u ^ (t / ↑d) *\n                      NonLocalLib.Application.N11.Critical.row t u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.ballSize",
+        "NonLocalLib.Application.N11.Critical.ball_bound",
+        "NonLocalLib.Application.N11.Critical.ball_pos",
+        "NonLocalLib.Application.N11.Critical.cost",
+        "NonLocalLib.Application.N11.Critical.cost_pos",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.moment",
+        "NonLocalLib.Application.N11.Critical.ratio",
+        "NonLocalLib.Application.N11.Critical.ratio_pos",
+        "NonLocalLib.Application.N11.Critical.row",
+        "NonLocalLib.Application.N11.Critical.row_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.row_pos",
+      "module": "NonLocalLib.Application.N11CriticalEnergy",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {d : ℕ} (t : ℝ) (u : NonLocalLib.Application.N11.Critical.Space d → ℝ)\n  (x : NonLocalLib.Application.N11.Critical.Space d),\n  0 ≤ NonLocalLib.Application.N11.Critical.row t u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos",
+        "NonLocalLib.Application.N11.Critical.row"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.scale_total",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "theorem",
+      "start": 75,
+      "end": 81,
+      "signature": "∀ {h : ℝ} (d q : ℕ) (t C : ℝ),\n  0 < h →\n    ∫ (z : NonLocalLib.Application.N11.Critical.Space d),\n        NonLocalLib.Application.N11.Critical.radialCost d q t h C z =\n      C * NonLocalLib.Application.N11.Critical.costShift d q t * h ^ (↑d - t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.costShift",
+        "NonLocalLib.Application.N11.Critical.radialCost",
+        "NonLocalLib.Application.N11.Critical.template"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.separate",
+      "module": "NonLocalLib.Application.N11CriticalBall",
+      "kind": "theorem",
+      "start": 64,
+      "end": 82,
+      "signature": "∀ {d : ℕ} {t p R : ℝ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  0 < t →\n    0 < p →\n      p * (t / ↑d) + 2 = p →\n        0 < R →\n          ∀ (x y : NonLocalLib.Application.N11.Critical.Space d),\n            y ∈ Metric.ball x R →\n              0 < |u x| →\n                |u x| ^ p ≤\n                  2 ^ p * |u y| ^ p +\n                    4 * (|u x| ^ p) ^ (t / ↑d) * R ^ (↑d + t) *\n                      NonLocalLib.Application.N11.Critical.loss t u (x, y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.jump_control",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.loss_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.shift_correlation",
+      "module": "NonLocalLib.Application.N11CellShift",
+      "kind": "theorem",
+      "start": 39,
+      "end": 51,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  NonLocalLib.Kernel.BondScale.Square u →\n    ∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n      NonLocalLib.Kernel.BondScale.shift Set.univ u z =\n        2 *\n          (NonLocalLib.Kernel.BondScale.mass u -\n            NonLocalLib.Application.N11.Critical.correlate u z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.correlate",
+        "NonLocalLib.Application.N11.Critical.prod_int",
+        "NonLocalLib.Application.N11.Critical.product",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.increment",
+        "NonLocalLib.Kernel.BondScale.mass",
+        "NonLocalLib.Kernel.BondScale.shift"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.shift_energy",
+      "module": "NonLocalLib.Application.N11ShiftBridge",
+      "kind": "theorem",
+      "start": 67,
+      "end": 92,
+      "signature": "∀ {d q : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {t h C : ℝ} [NeZero d],\n  NonLocalLib.Application.N11.Critical.admissible q t →\n    0 < h →\n      NonLocalLib.Kernel.BondScale.Square u →\n        4 * NonLocalLib.Kernel.BondScale.mass u ≤ C * h ^ d →\n          (∀ (z : NonLocalLib.Application.N11.Critical.Space d),\n              ‖z‖ ≤ h →\n                NonLocalLib.Kernel.BondScale.shift Set.univ u z ≤\n                  C * h ^ d * (‖z‖ / h) ^ q) →\n            MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t u)\n                (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n              NonLocalLib.Application.N11.Critical.energy t u ≤\n                C * NonLocalLib.Application.N11.Critical.costShift d q t * h ^ (↑d - t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.admissible",
+        "NonLocalLib.Application.N11.Critical.costShift",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.energy_of_translation",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.profile",
+        "NonLocalLib.Application.N11.Critical.radialCost",
+        "NonLocalLib.Application.N11.Critical.rescale_template",
+        "NonLocalLib.Application.N11.Critical.scale_total",
+        "NonLocalLib.Application.N11.Critical.template",
+        "NonLocalLib.Application.N11.Critical.template_integrable",
+        "NonLocalLib.Kernel.BondScale.Square",
+        "NonLocalLib.Kernel.BondScale.Square.meas_shift",
+        "NonLocalLib.Kernel.BondScale.mass",
+        "NonLocalLib.Kernel.BondScale.shift",
+        "NonLocalLib.Kernel.BondScale.shift_bound",
+        "NonLocalLib.Kernel.BondScale.shift_nonneg",
+        "NonLocalLib.Kernel.Fractional.weight",
+        "NonLocalLib.Kernel.Fractional.weight_measurable",
+        "NonLocalLib.Kernel.Fractional.weight_nonneg"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.stiffness",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 55,
+      "end": 63,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [Fintype ι] →\n      ℝ →\n        ℝ →\n          (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n            Module.End ℝ (NonLocalLib.Application.N11.Critical.Coeff ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.entry"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.stiffness_energy",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 109,
+      "end": 130,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ},\n  (∀ (i : ι), Measurable (φ i)) →\n    (∀ (i : ι),\n        MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.loss t (φ i))\n          (MeasureTheory.volume.prod MeasureTheory.volume)) →\n      ∀ (a : NonLocalLib.Application.N11.Critical.Coeff ι),\n        inner ℝ ((NonLocalLib.Application.N11.Critical.stiffness t c φ) a) a =\n          c *\n            NonLocalLib.Application.N11.Critical.energy t\n              (NonLocalLib.Application.N11.Critical.field φ a.ofLp)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.energy",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.field",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Application.N11.Critical.mixed",
+        "NonLocalLib.Application.N11.Critical.mixed_integrable",
+        "NonLocalLib.Application.N11.Critical.quadratic_density",
+        "NonLocalLib.Application.N11.Critical.stiffness"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.supportFactor",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "definition",
+      "start": 58,
+      "end": 58,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.symmetricStiffness",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "definition",
+      "start": 74,
+      "end": 75,
+      "signature": "{d : ℕ} →\n  {ι : Type u_1} →\n    [Fintype ι] →\n      ℝ →\n        ℝ →\n          (ι → NonLocalLib.Application.N11.Critical.Space d → ℝ) →\n            NonLocalLib.Application.N11.Critical.Coeff ι →ₗ[ℝ]\n              NonLocalLib.Application.N11.Critical.Coeff ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.inverseRoot",
+        "NonLocalLib.Application.N11.Critical.stiffness"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.symmetric_pair",
+      "module": "NonLocalLib.Application.N11Stiffness",
+      "kind": "theorem",
+      "start": 77,
+      "end": 84,
+      "signature": "∀ {d : ℕ} {ι : Type u_1} [inst : Fintype ι] {t c : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (v w : NonLocalLib.Application.N11.Critical.Coeff ι),\n  inner ℝ ((NonLocalLib.Application.N11.Critical.inverseRoot t c φ) v) w =\n    inner ℝ v ((NonLocalLib.Application.N11.Critical.inverseRoot t c φ) w)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.entry",
+        "NonLocalLib.Application.N11.Critical.inverseRoot"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.template",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "(d : ℕ) → ℕ → ℝ → NonLocalLib.Application.N11.Critical.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.profile",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.template_integrable",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "theorem",
+      "start": 42,
+      "end": 57,
+      "signature": "∀ {d q : ℕ} {t : ℝ} [NeZero d],\n  NonLocalLib.Application.N11.Critical.admissible q t →\n    MeasureTheory.Integrable (NonLocalLib.Application.N11.Critical.template d q t)\n      MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.admissible",
+        "NonLocalLib.Application.N11.Critical.profile",
+        "NonLocalLib.Application.N11.Critical.template",
+        "NonLocalLib.Kernel.Fractional.majorant",
+        "NonLocalLib.Kernel.Fractional.majorant_integrable",
+        "NonLocalLib.Kernel.Fractional.quadratic_integrable",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.template_pos",
+      "module": "NonLocalLib.Application.N11ShiftProfile",
+      "kind": "theorem",
+      "start": 39,
+      "end": 40,
+      "signature": "∀ (d q : ℕ) (t : ℝ) (z : NonLocalLib.Application.N11.Critical.Space d),\n  0 ≤ NonLocalLib.Application.N11.Critical.template d q t z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.profile",
+        "NonLocalLib.Application.N11.Critical.profile_pos",
+        "NonLocalLib.Application.N11.Critical.template",
+        "NonLocalLib.Kernel.Fractional.weight",
+        "NonLocalLib.Kernel.Fractional.weight_nonneg"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.transported",
+      "module": "NonLocalLib.Application.N11ShiftBridge",
+      "kind": "theorem",
+      "start": 22,
+      "end": 27,
+      "signature": "∀ {d : ℕ} {u : NonLocalLib.Application.N11.Critical.Space d → ℝ} {t : ℝ}\n  (z x : NonLocalLib.Application.N11.Critical.Space d),\n  NonLocalLib.Application.N11.Critical.loss t u (x, x + z) =\n    NonLocalLib.Kernel.Fractional.weight t z *\n      NonLocalLib.Kernel.BondScale.increment Set.univ u z x ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.loss",
+        "NonLocalLib.Kernel.BondScale.increment",
+        "NonLocalLib.Kernel.Fractional.weight"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.volumeFactor",
+      "module": "NonLocalLib.Application.N11Triangulation",
+      "kind": "definition",
+      "start": 57,
+      "end": 57,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.ballSize"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.aggregate",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "theorem",
+      "start": 24,
+      "end": 32,
+      "signature": "∀ {τ : Type u_2} [inst : Fintype τ] (w U V : τ → ℝ) {B : ℝ},\n  (∀ (i : τ), 0 ≤ U i) →\n    (∀ (i : τ), 0 ≤ V i) →\n      0 ≤ B →\n        (∀ (i : τ), |w i| ≤ B * (√(U i) * √(V i))) →\n          |∑ i, w i| ≤ B * (√(∑ i, U i) * √(∑ i, V i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.assembled",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "theorem",
+      "start": 54,
+      "end": 96,
+      "signature": "∀ {ι : Type u_1} {τ : Type u_2} {ε : Type u_3} [inst : DecidableEq ι] [inst_1 : Fintype τ]\n  [inst_2 : Fintype ε] (s : τ → Finset ι) (A : τ → ℝ) (W : τ → τ → ι → ι → ℝ)\n  (F : τ → ε → ι → ι → ℝ) (u v : ι → ℝ) {B D : ℝ},\n  0 ≤ B →\n    0 ≤ D →\n      (∀ (k : τ), 0 ≤ A k) →\n        (∀ (k : τ), (s k).card ≤ 3) →\n          (∀ (k l : τ),\n              ∀ i ∈ s k ∪ s l, ∀ j ∈ s k ∪ s l, |W k l i j| ≤ B * min (A k) (A l)) →\n            (∀ (k : τ) (e : ε), ∀ i ∈ s k, ∀ j ∈ s k, |F k e i j| ≤ D * A k) →\n              |∑ k,\n                      ∑ l,\n                        NonLocalLib.Application.N11.Elements.block (s k ∪ s l) (W k l) u\n                          v +\n                    ∑ k,\n                      ∑ e, NonLocalLib.Application.N11.Elements.block (s k) (F k e) u v| ≤\n                (144 * ↑(Fintype.card τ) * B + 36 * ↑(Fintype.card ε) * D) *\n                  (NonLocalLib.Application.N11.Elements.normP1 s A u *\n                    NonLocalLib.Application.N11.Elements.normP1 s A v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.aggregate",
+        "NonLocalLib.Application.N11.Elements.block",
+        "NonLocalLib.Application.N11.Elements.block_bound",
+        "NonLocalLib.Application.N11.Elements.double_mass",
+        "NonLocalLib.Application.N11.Elements.factor",
+        "NonLocalLib.Application.N11.Elements.mass",
+        "NonLocalLib.Application.N11.Elements.mass_control",
+        "NonLocalLib.Application.N11.Elements.mass_pair",
+        "NonLocalLib.Application.N11.Elements.mass_pos",
+        "NonLocalLib.Application.N11.Elements.normP1",
+        "NonLocalLib.Application.N11.Elements.trace_mass"
+      ],
+      "claim": "N11-t10@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.block",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{ι : Type u_1} → Finset ι → (ι → ι → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.block_bound",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 70,
+      "end": 94,
+      "signature": "∀ {ι : Type u_1} (s : Finset ι) (w : ι → ι → ℝ) (u v : ι → ℝ) {a U V B m : ℝ},\n  0 ≤ a →\n    0 ≤ B →\n      ↑s.card ≤ m →\n        (∀ i ∈ s, ∀ j ∈ s, |w i j| ≤ B * a) →\n          a * NonLocalLib.Application.N11.Elements.nodal s u ≤ 12 * U →\n            a * NonLocalLib.Application.N11.Elements.nodal s v ≤ 12 * V →\n              |NonLocalLib.Application.N11.Elements.block s w u v| ≤\n                12 * m * B * (√U * √V)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.block",
+        "NonLocalLib.Application.N11.Elements.coefficient_bound",
+        "NonLocalLib.Application.N11.Elements.nodal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.coefficient_bound",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 61,
+      "end": 68,
+      "signature": "∀ {ι : Type u_1} (s : Finset ι) (u : ι → ℝ) {a U : ℝ},\n  0 ≤ a →\n    a * NonLocalLib.Application.N11.Elements.nodal s u ≤ 12 * U →\n      √a * ∑ i ∈ s, |u i| ≤ √↑s.card * √12 * √U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.nodal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.cubic",
+      "module": "NonLocalLib.Application.N11ElementMass",
+      "kind": "theorem",
+      "start": 22,
+      "end": 31,
+      "signature": "∀ (a b c d r : ℝ),\n  ∫ (t : ℝ) in 0..r, a + b * t ^ 1 + c * t ^ 2 + d * t ^ 3 =\n    a * r + b * r ^ 2 / 2 + c * r ^ 3 / 3 + d * r ^ 4 / 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.double_mass",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "theorem",
+      "start": 34,
+      "end": 38,
+      "signature": "∀ {τ : Type u_2} [inst : Fintype τ] (U : τ → ℝ),\n  ∑ p, (U p.1 + U p.2) = 2 * ↑(Fintype.card τ) * ∑ i, U i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.factor",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "theorem",
+      "start": 44,
+      "end": 46,
+      "signature": "∀ {a : ℝ}, 0 ≤ a → ∀ (x y b : ℝ), b * (√(a * x) * √(a * y)) = b * a * (√x * √y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.local_mass",
+      "module": "NonLocalLib.Application.N11ElementMass",
+      "kind": "theorem",
+      "start": 62,
+      "end": 68,
+      "signature": "∀ (A : ℝ) (u : Fin 3 → ℝ),\n  2 * A *\n      ∫ (x : ℝ) in 0..1,\n        ∫ (y : ℝ) in 0..1 - x, (u 0 * (1 - x - y) + u 1 * x + u 2 * y) ^ 2 =\n    NonLocalLib.Application.N11.Elements.mass A Finset.univ u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.mass",
+        "NonLocalLib.Application.N11.Elements.nodal",
+        "NonLocalLib.Application.N11.Elements.reference"
+      ],
+      "claim": "N11-t10@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.mass",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{ι : Type u_1} → ℝ → Finset ι → (ι → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.nodal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.mass_control",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 42,
+      "end": 45,
+      "signature": "∀ {ι : Type u_1} {a : ℝ},\n  0 ≤ a →\n    ∀ (s : Finset ι) (u : ι → ℝ),\n      a * NonLocalLib.Application.N11.Elements.nodal s u ≤\n        12 * NonLocalLib.Application.N11.Elements.mass a s u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.mass",
+        "NonLocalLib.Application.N11.Elements.nodal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.mass_pair",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 47,
+      "end": 59,
+      "signature": "∀ {ι : Type u_1} [inst : DecidableEq ι] {a b : ℝ},\n  0 ≤ a →\n    0 ≤ b →\n      ∀ (s t : Finset ι) (u : ι → ℝ),\n        min a b * NonLocalLib.Application.N11.Elements.nodal (s ∪ t) u ≤\n          12 *\n            (NonLocalLib.Application.N11.Elements.mass a s u +\n              NonLocalLib.Application.N11.Elements.mass b t u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.mass",
+        "NonLocalLib.Application.N11.Elements.mass_control",
+        "NonLocalLib.Application.N11.Elements.nodal",
+        "NonLocalLib.Application.N11.Elements.nodal_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.mass_pos",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 38,
+      "end": 40,
+      "signature": "∀ {ι : Type u_1} {a : ℝ},\n  0 ≤ a →\n    ∀ (s : Finset ι) (u : ι → ℝ), 0 ≤ NonLocalLib.Application.N11.Elements.mass a s u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.mass",
+        "NonLocalLib.Application.N11.Elements.nodal",
+        "NonLocalLib.Application.N11.Elements.nodal_pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.nodal",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "definition",
+      "start": 27,
+      "end": 27,
+      "signature": "{ι : Type u_1} → Finset ι → (ι → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.nodal_pos",
+      "module": "NonLocalLib.Application.N11ElementSum",
+      "kind": "theorem",
+      "start": 35,
+      "end": 36,
+      "signature": "∀ {ι : Type u_1} (s : Finset ι) (u : ι → ℝ),\n  0 ≤ NonLocalLib.Application.N11.Elements.nodal s u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.nodal"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.normP1",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "definition",
+      "start": 50,
+      "end": 51,
+      "signature": "{ι : Type u_1} → {τ : Type u_2} → [Fintype τ] → (τ → Finset ι) → (τ → ℝ) → (ι → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.reference",
+      "module": "NonLocalLib.Application.N11ElementMass",
+      "kind": "theorem",
+      "start": 40,
+      "end": 59,
+      "signature": "∀ (a b c : ℝ),\n  ∫ (x : ℝ) in 0..1, ∫ (y : ℝ) in 0..1 - x, (a * (1 - x - y) + b * x + c * y) ^ 2 =\n    (a ^ 2 + b ^ 2 + c ^ 2 + (a + b + c) ^ 2) / 24",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.cubic",
+        "NonLocalLib.Application.N11.Elements.strip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.strip",
+      "module": "NonLocalLib.Application.N11ElementMass",
+      "kind": "theorem",
+      "start": 33,
+      "end": 38,
+      "signature": "∀ (a b r : ℝ),\n  ∫ (t : ℝ) in 0..r, (a + b * t) ^ 2 = a ^ 2 * r + a * b * r ^ 2 + b ^ 2 * r ^ 3 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Elements.cubic"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Elements.trace_mass",
+      "module": "NonLocalLib.Application.N11QuadratureCounts",
+      "kind": "theorem",
+      "start": 40,
+      "end": 42,
+      "signature": "∀ {τ : Type u_2} (ε : Type u_4) [inst : Fintype τ] [inst_1 : Fintype ε] (U : τ → ℝ),\n  ∑ p, U p.1 = ↑(Fintype.card ε) * ∑ i, U i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Application.N11.Rule.Exact",
       "module": "NonLocalLib.Application.N11Quadrature",
       "kind": "inductive",
@@ -484275,6 +487718,159 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P5.Probe.Density",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "inductive",
+      "start": 29,
+      "end": 34,
+      "signature": "ℕ → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.Density.normalized",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "theorem",
+      "start": 54,
+      "end": 70,
+      "signature": "∀ {d : ℕ} {g : ℝ → ℝ} [NeZero d],\n  NonLocalLib.Application.P5.Probe.Density d g →\n    NonLocalLib.Kernel.Isotropic.Profile (NonLocalLib.Application.P5.Probe.Space d)\n      (NonLocalLib.Application.P5.Probe.weight d g)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Density",
+        "NonLocalLib.Application.P5.Probe.Space",
+        "NonLocalLib.Application.P5.Probe.weight",
+        "NonLocalLib.Kernel.Isotropic.Profile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.Density.rescaled",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "theorem",
+      "start": 38,
+      "end": 50,
+      "signature": "∀ {d : ℕ} {g : ℝ → ℝ},\n  NonLocalLib.Application.P5.Probe.Density d g →\n    ∀ {δ : ℝ},\n      0 < δ →\n        δ ≤ 1 →\n          NonLocalLib.Application.P5.Probe.Density d\n            (NonLocalLib.Application.P5.Probe.rescale d g δ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Density",
+        "NonLocalLib.Application.P5.Probe.Space",
+        "NonLocalLib.Application.P5.Probe.rescale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.Space",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "ℕ → Type",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.action",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "definition",
+      "start": 72,
+      "end": 73,
+      "signature": "{d : ℕ} →\n  (ℝ → ℝ) →\n    (NonLocalLib.Application.P5.Probe.Space d →\n        NonLocalLib.Application.P5.Probe.Space d) →\n      NonLocalLib.Application.P5.Probe.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.contraction",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "definition",
+      "start": 75,
+      "end": 76,
+      "signature": "{d : ℕ} →\n  NonLocalLib.Application.P5.Probe.Space d →\n    NonLocalLib.Application.P5.Probe.Space d →\n      NonLocalLib.Application.P5.Probe.Space d →\n        NonLocalLib.Application.P5.Probe.Space d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Space"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.quadratic",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "theorem",
+      "start": 79,
+      "end": 108,
+      "signature": "∀ {d : ℕ} {g : ℝ → ℝ} [NeZero d],\n  NonLocalLib.Application.P5.Probe.Density d g →\n    ∀ (e v a b : NonLocalLib.Application.P5.Probe.Space d)\n      (u :\n        NonLocalLib.Application.P5.Probe.Space d →\n          NonLocalLib.Application.P5.Probe.Space d),\n      (∀ᶠ (z : NonLocalLib.Application.P5.Probe.Space d) in nhds 0,\n          u z - u 0 = (inner ℝ a z * inner ℝ b z) • v) →\n        ∀ᶠ (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),\n          ↑d * (↑d + 2) *\n              NonLocalLib.Application.P5.Probe.action\n                (NonLocalLib.Application.P5.Probe.rescale d g δ) u e =\n            2 * NonLocalLib.Application.P5.Probe.contraction e v a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Probe.Density",
+        "NonLocalLib.Application.P5.Probe.Density.normalized",
+        "NonLocalLib.Application.P5.Probe.Density.rescaled",
+        "NonLocalLib.Application.P5.Probe.Space",
+        "NonLocalLib.Application.P5.Probe.action",
+        "NonLocalLib.Application.P5.Probe.contraction",
+        "NonLocalLib.Application.P5.Probe.rescale",
+        "NonLocalLib.Application.P5.Probe.weight",
+        "NonLocalLib.Kernel.Isotropic.Profile.fourth",
+        "NonLocalLib.Kernel.Isotropic.four"
+      ],
+      "claim": "P5-result-7@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.rescale",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "definition",
+      "start": 36,
+      "end": 36,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Probe.weight",
+      "module": "NonLocalLib.Application.P5UnitProbe",
+      "kind": "definition",
+      "start": 52,
+      "end": 52,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Application.P5.V",
       "module": "NonLocalLib.Application.P5",
       "kind": "definition",
@@ -484411,6 +488007,31 @@
         "NonLocalLib.Kernel.BoundedAverage.WeakZero",
         "NonLocalLib.Kernel.JumpSpace.Ambient",
         "NonLocalLib.Kernel.Trajectory.weak_subsequence"
+      ],
+      "claim": "P5-result-5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.compact_from_support",
+      "module": "NonLocalLib.Application.P5ProfileSupport",
+      "kind": "theorem",
+      "start": 65,
+      "end": 83,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)} {σ : ℝ} [NeZero d],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsCompact (closure U) →\n        closure U ⊆ Ω →\n          Measurable ρ →\n            (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n              MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                  MeasureTheory.volume →\n                0 < σ →\n                  Set.Ioo 0 σ ⊆ tsupport ρ →\n                    AntitoneOn (NonLocalLib.Application.P5.hat ρ) (Set.Ioi 0) ∨\n                        AntitoneOn ρ (Set.Ioi 0) →\n                      Filter.Tendsto\n                          (fun ε =>\n                            ε ^ 2 /\n                              ∫ (z : NonLocalLib.Application.P5.V d) in Metric.ball 0 ε,\n                                ‖z‖ ^ 2 * ρ ‖z‖)\n                          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) →\n                        ∀ (v : ℕ → ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n                          (∀ (n : ℕ), NonLocalLib.Application.P5.constrained U (v n)) →\n                            ∀ {M : ℝ},\n                              (∀ (n : ℕ), ‖v n‖ ≤ M) →\n                                ∃ f φ,\n                                  StrictMono φ ∧\n                                    Filter.Tendsto (fun n => WithLp.fst ↑(v (φ n)))\n                                      Filter.atTop (nhds f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.compact_embedding",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.hat",
+        "NonLocalLib.Application.P5.interior_mass",
+        "NonLocalLib.Application.P5.profile_antitone",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
       ],
       "claim": "P5-result-5@1"
     },
@@ -485050,6 +488671,24 @@
       "claim": "P5-result-4@1"
     },
     {
+      "name": "NonLocalLib.Application.P5.interior_mass",
+      "module": "NonLocalLib.Application.P5ProfileSupport",
+      "kind": "theorem",
+      "start": 47,
+      "end": 62,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {σ : ℝ} [NeZero d],\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    AntitoneOn ρ (Set.Ioi 0) →\n      0 < σ → Set.Ioo 0 σ ⊆ tsupport ρ → NonLocalLib.Application.P5.PositiveMass d ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.positive_inside"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.leading_inverse",
       "module": "NonLocalLib.Application.P5Criterion",
       "kind": "theorem",
@@ -485206,6 +488845,20 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P5.positive_inside",
+      "module": "NonLocalLib.Application.P5ProfileSupport",
+      "kind": "theorem",
+      "start": 38,
+      "end": 45,
+      "signature": "∀ {ρ : ℝ → ℝ} {σ : ℝ},\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    AntitoneOn ρ (Set.Ioi 0) →\n      Set.Ioo 0 σ ⊆ tsupport ρ → ∀ {r : ℝ}, 0 < r → r < σ → 0 < ρ r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Application.P5.profile",
       "module": "NonLocalLib.Application.P5Moment",
       "kind": "definition",
@@ -485219,6 +488872,22 @@
       ],
       "requires": [
         "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.profile_antitone",
+      "module": "NonLocalLib.Application.P5ProfileSupport",
+      "kind": "theorem",
+      "start": 27,
+      "end": 36,
+      "signature": "∀ {ρ : ℝ → ℝ},\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    AntitoneOn (NonLocalLib.Application.P5.hat ρ) (Set.Ioi 0) → AntitoneOn ρ (Set.Ioi 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.hat"
       ]
     },
     {
@@ -581622,14 +585291,14 @@
   "counts": {
     "kernelTheorems": 1926,
     "usedKernelTheorems": 1830,
-    "applicationTheorems": 17150,
-    "mappedTheorems": 1423,
+    "applicationTheorems": 17269,
+    "mappedTheorems": 1436,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "ce76a82d82c71f75dbf90077e552af636051ee47fd42db98be0a253f28fb55b9",
+    "NonLocalLib/Application.lean": "91eacabdf13e7b031c36903763b1a6fd6c13885d001d0e95a4b37f5f14296bfd",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -584986,8 +588655,31 @@
     "NonLocalLib/Application/N10Weak.lean": "2bec8339ab6c3d2e0b11b8fccb8e0b94f89a20fe7ed0705893ad6b1a5a989d3f",
     "NonLocalLib/Application/N10Weights.lean": "367d919243f49528028e896632d155ec485f4310c239b2374430e2b149880d1a",
     "NonLocalLib/Application/N11.lean": "9d90e0dbd62813a1efbc101617b06384b5b8e32d870c47781b2c142e822980af",
+    "NonLocalLib/Application/N11AffinePieces.lean": "74a3aaf1f83a1f349c9d733c5b6d16c2c20dc4973bac8abbc462422531f798bd",
+    "NonLocalLib/Application/N11CellPieces.lean": "c6c135dba674571455f5e154fc0673d7ee298e1a9558478db714cfbe1c849b79",
+    "NonLocalLib/Application/N11CellShift.lean": "46752fc590c543ad0a4461311e51eed4b826ffbf48f30f4ff273592181805d0f",
+    "NonLocalLib/Application/N11CriticalBall.lean": "45af6b08239b6fdfd519592756643c133283dd47600c1973f2f59048b8948720",
+    "NonLocalLib/Application/N11CriticalEnergy.lean": "0bde078e1b95131763fb6240ce70a802d7f529b76ab34316da2e58e29b127ab8",
+    "NonLocalLib/Application/N11DiagonalOverlap.lean": "a40ee01101fdee62bedc488c462c242778e5bc97d881f187877822693052ff00",
+    "NonLocalLib/Application/N11ElementMass.lean": "fc0c741d947e9b376b89c7b68a65dca8634b69390a0f1e009a3599650e541b2b",
+    "NonLocalLib/Application/N11ElementSum.lean": "a0c8a4f68b59d18c77da2cebdcf87b64dc124d8c788108d5759a3e85a561a1b2",
+    "NonLocalLib/Application/N11Exterior.lean": "5df07bdf86068c2bf44c005eefe0438b25736772f9d969e529ee3da506f2ef0f",
+    "NonLocalLib/Application/N11HatEnergy.lean": "f819b556b35ce6c077b4fd0d83f72bf5df808f6540773692725c255b85c5c418",
+    "NonLocalLib/Application/N11HatGeometry.lean": "edd324fd49cede6ebde93051b5dc9141750b976ef32070cbfc49a1e3daed3908",
+    "NonLocalLib/Application/N11HatSlope.lean": "eb7dbce21352339f788c185a01880d9045a6a03ac513b99f6225d5053c0ce98f",
+    "NonLocalLib/Application/N11MeshDiagonal.lean": "85c3ace02f98cdd8e54ee8b9c3c11d560a92ab32e7eb7ae059c8442dcd674362",
+    "NonLocalLib/Application/N11MeshEnergy.lean": "9d6ccbc3c1e0c381f7977d7b39002e4d3d1dd0412f84bb504c53283c2f94b484",
+    "NonLocalLib/Application/N11NodalPower.lean": "2da63c5752d2855301d682c78aa12f482a1d8d7eb5c8554d4f502e391a46d352",
+    "NonLocalLib/Application/N11P1Bounds.lean": "fef343ed5e2b43c7ef9452cc56fe6fa23f68e4aac4d6203e4dffefe1f85835d4",
+    "NonLocalLib/Application/N11PatchBound.lean": "ccc25478b01bbb2757587a6b13e9c77c71a0529e87820d5748fb5c85df0fc6de",
     "NonLocalLib/Application/N11Quadrature.lean": "55a2ed69183f717c08c9ed89a199a422c057954faecdeb8f709b6805bf5c1ba2",
+    "NonLocalLib/Application/N11QuadratureCounts.lean": "5b511771c177b4e1f9a710a5b22c7b17cf8b178c4828036a3c985494f3df9a42",
+    "NonLocalLib/Application/N11ShiftBridge.lean": "ea5df9daa350b4636132e508487be34d1928544e9e8b91d07cefc4cd8bca6d89",
+    "NonLocalLib/Application/N11ShiftProfile.lean": "0097f8de6bca9ce794d9dc78b46e0836c170c2f34ed6183a4e1b9f88b8577a2a",
+    "NonLocalLib/Application/N11SpectralIntervals.lean": "7ee42954e79a73d3d41b534a8c5a0b8742a16179f588fea1a22e4d9f7344f725",
+    "NonLocalLib/Application/N11Stiffness.lean": "3505e92aea150133bfe8e936ac671de022cb081d6b02529b74deecfd1874877f",
     "NonLocalLib/Application/N11Threshold.lean": "f7687d8ae191776a2ff5fea9308ef89562d00f1c3facb0d8fba30dda236505bb",
+    "NonLocalLib/Application/N11Triangulation.lean": "3de2fbdda63fb4fc16c727826261cf7006a7f57ed426b6951b95044dc6e27fbb",
     "NonLocalLib/Application/N12.lean": "9dd4a4e54021dd638e385644ae7e865320f04812d6735b1569cb25b5f235ce35",
     "NonLocalLib/Application/N12Areas.lean": "589dc5019d61051928c8ddbfd15d9922e28ba52494b26e279ede32f90426859b",
     "NonLocalLib/Application/N12ContinueAlgebra.lean": "8374b7c444772baa9fbd80987add5294146c48519a7a2e8746a29fb1cc402626",
@@ -585620,6 +589312,7 @@
     "NonLocalLib/Application/P5Minorant.lean": "cd7d08be63f03095f9f87ef748e5c971ebbd97b73707a4b1b999b7d6a5333624",
     "NonLocalLib/Application/P5Moment.lean": "8e25bf398a722abc1918c778dca0c0b42eef4cce2d838ef52e06c445c852bfee",
     "NonLocalLib/Application/P5Norm.lean": "eda017351d64de95e3b1cf276a5a170f199967214c128103e9d72f2ad57bebfb",
+    "NonLocalLib/Application/P5ProfileSupport.lean": "cea2b9443c67d96bd0c1d6274061b3a09b1845fc3875e191771e05f3ee282c65",
     "NonLocalLib/Application/P5ProjectedControl.lean": "a695147091c281fd43ec8f02ea3bbe11d90e4f04eca2c1094bd3f8891c954b7e",
     "NonLocalLib/Application/P5ProjectedRows.lean": "df361c26713312c750e177f358c8fbfe68a52a4ed43f09903cc685e7814401c7",
     "NonLocalLib/Application/P5SignedCompact.lean": "1994e5a871f9f3ca77d05df87da5e9ab19bfa19843e4a0aa1f5e3ede3a8f9f3f",
@@ -585628,6 +589321,7 @@
     "NonLocalLib/Application/P5SmallRatio.lean": "d8857dce6bdb249d72decbe221b79a83c7f370344ec390eec08473ccc299443d",
     "NonLocalLib/Application/P5SmoothCore.lean": "044635c86bd5d4da75a7632dfed25dc4e654a0d40114685e8bed833e246ec888",
     "NonLocalLib/Application/P5StrongEmbedding.lean": "845ce2635f95c521f3886f97a01f682a251fca9cc3f82f5d39a24b01d7593770",
+    "NonLocalLib/Application/P5UnitProbe.lean": "43f35b3ec7b71b40ab6804ede03bc931d92753d15324492aa2ca8ad174d8ada7",
     "NonLocalLib/Application/P5ZeroMass.lean": "58926efb6c7092003a5e675e9cf658767b67546ab150dfe614644de91bd57f24",
     "NonLocalLib/Application/P6.lean": "ccb412bb69e47063c76132f6356545630ff862aac06f3cef6ea3ad7ff867ffc6",
     "NonLocalLib/Application/P6Coercivity.lean": "51bb140a2ffcc1b5719ca3d9f3b48fbd2b6cbf227b790f264a1aed2752026189",
@@ -586240,7 +589934,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "4a564a84b33aaf96f3a9b2ed2a60a7a5ad5ee4271863c72c41178181006d529a",
+    "editions.json": "a66499d62ba5971a9bdb3525dd24980515c6c43a46ef3dad9c1e899ccd8248aa",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -586249,7 +589943,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "7485b17503c727a5d42fc43d6b76788bf6ba7c271a9af29837671a2cabed7a24"
+    "targets.json": "56b645155d4df53aa99096f43acdf34a2e00126dad3d8ef132d373e60c8457b3"
   },
-  "digest": "4052b9da06ec15eff52ba344f0ff5f09f37a904e9b7e74c627e2427fd7a3a353"
+  "digest": "8b06c14a3a8db5d46699b8a2b06e9305d9f89fd3488cb36bac080d65f9fe4440"
 }
