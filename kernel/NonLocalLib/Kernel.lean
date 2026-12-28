@@ -2,6 +2,7 @@ module
 
 public import NonLocalLib.Kernel.ACGrowth
 public import NonLocalLib.Kernel.Angular
+public import NonLocalLib.Kernel.AngularAverage
 public import NonLocalLib.Kernel.AngularTransform
 public import NonLocalLib.Kernel.Balance
 public import NonLocalLib.Kernel.BallProfile
