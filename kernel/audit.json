@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 56656,
+  "constants": 56878,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -507,6 +507,7 @@
     "Mathlib.Data.ENat.Defs",
     "Mathlib.Data.ENat.Lattice",
     "Mathlib.Data.ENat.Monoid",
+    "Mathlib.Data.Fin.Basic",
     "Mathlib.Data.Fin.SuccPred",
     "Mathlib.Data.Fin.Tuple.Basic",
     "Mathlib.Data.Fin.VecNotation",
@@ -5072,7 +5073,23 @@
       "NonLocalLib.Application.P4Elastic",
       "NonLocalLib.Application.P5",
       "NonLocalLib.Application.P5Compact",
+      "NonLocalLib.Application.P5Criterion",
       "NonLocalLib.Application.P5Gap",
+      "NonLocalLib.Application.P5Inner",
+      "NonLocalLib.Application.P5Interior",
+      "NonLocalLib.Application.P5Mass",
+      "NonLocalLib.Application.P5Minorant",
+      "NonLocalLib.Application.P5Moment",
+      "NonLocalLib.Application.P5Norm",
+      "NonLocalLib.Application.P5ProjectedControl",
+      "NonLocalLib.Application.P5ProjectedRows",
+      "NonLocalLib.Application.P5SignedCompact",
+      "NonLocalLib.Application.P5SignedLimit",
+      "NonLocalLib.Application.P5SignedPair",
+      "NonLocalLib.Application.P5SmallRatio",
+      "NonLocalLib.Application.P5SmoothCore",
+      "NonLocalLib.Application.P5StrongEmbedding",
+      "NonLocalLib.Application.P5ZeroMass",
       "NonLocalLib.Application.P6",
       "NonLocalLib.Application.P6Coercivity",
       "NonLocalLib.Application.P6Comparison",
@@ -34498,6 +34515,12 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity"
     ],
+    "NonLocalLib.Application.P5Criterion": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.P5Mass",
+      "NonLocalLib.Kernel.Coercivity"
+    ],
     "NonLocalLib.Application.P5Gap": [
       "Mathlib.Analysis.SpecificLimits.Basic",
       "Mathlib.Tactic.FieldSimp",
@@ -34506,6 +34529,87 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.Convergence",
       "NonLocalLib.Kernel.Variational"
+    ],
+    "NonLocalLib.Application.P5Inner": [
+      "NonLocalLib.Application.P5",
+      "NonLocalLib.Kernel.JumpBilinear"
+    ],
+    "NonLocalLib.Application.P5Interior": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Topology.MetricSpace.Thickening",
+      "NonLocalLib.Application.P5Inner",
+      "NonLocalLib.Kernel.RadialCollar"
+    ],
+    "NonLocalLib.Application.P5Mass": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P5SignedCompact"
+    ],
+    "NonLocalLib.Application.P5Minorant": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5ProjectedRows"
+    ],
+    "NonLocalLib.Application.P5Moment": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5Interior"
+    ],
+    "NonLocalLib.Application.P5Norm": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5ProjectedControl"
+    ],
+    "NonLocalLib.Application.P5ProjectedControl": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5Moment"
+    ],
+    "NonLocalLib.Application.P5ProjectedRows": [
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P5Norm",
+      "NonLocalLib.Kernel.AverageLimit"
+    ],
+    "NonLocalLib.Application.P5SignedCompact": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5Compact",
+      "NonLocalLib.Application.P5SignedLimit"
+    ],
+    "NonLocalLib.Application.P5SignedLimit": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P5SignedPair"
+    ],
+    "NonLocalLib.Application.P5SignedPair": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P5Norm",
+      "NonLocalLib.Kernel.AverageLimit"
+    ],
+    "NonLocalLib.Application.P5SmallRatio": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P5Minorant"
+    ],
+    "NonLocalLib.Application.P5SmoothCore": [
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+      "Mathlib.Tactic.Linarith",
+      "NonLocalLib.Application.P5Criterion"
+    ],
+    "NonLocalLib.Application.P5StrongEmbedding": [
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Application.P5SmallRatio"
+    ],
+    "NonLocalLib.Application.P5ZeroMass": [
+      "NonLocalLib.Application.P5SmoothCore"
     ],
     "NonLocalLib.Application.P6": [
       "Mathlib.Tactic.FunProp",
@@ -36893,6 +36997,7 @@
       "NonLocalLib.Kernel.Angular",
       "NonLocalLib.Kernel.AngularAverage",
       "NonLocalLib.Kernel.AngularTransform",
+      "NonLocalLib.Kernel.AverageLimit",
       "NonLocalLib.Kernel.Balance",
       "NonLocalLib.Kernel.BallProfile",
       "NonLocalLib.Kernel.Barrier",
@@ -36917,6 +37022,7 @@
       "NonLocalLib.Kernel.Boundary",
       "NonLocalLib.Kernel.BoundaryHolder",
       "NonLocalLib.Kernel.BoundaryQuotient",
+      "NonLocalLib.Kernel.BoundedAverage",
       "NonLocalLib.Kernel.BoundedJumps",
       "NonLocalLib.Kernel.BoundedRecovery",
       "NonLocalLib.Kernel.CFBallCut",
@@ -37008,6 +37114,7 @@
       "NonLocalLib.Kernel.InverseContinuity",
       "NonLocalLib.Kernel.Isotropic",
       "NonLocalLib.Kernel.Jump",
+      "NonLocalLib.Kernel.JumpBilinear",
       "NonLocalLib.Kernel.JumpEnergy",
       "NonLocalLib.Kernel.JumpSpace",
       "NonLocalLib.Kernel.KernelPerturbation",
@@ -37067,18 +37174,21 @@
       "NonLocalLib.Kernel.PucciComparison",
       "NonLocalLib.Kernel.Quadrature",
       "NonLocalLib.Kernel.RadialCoefficients",
+      "NonLocalLib.Kernel.RadialCollar",
       "NonLocalLib.Kernel.RadialCommutation",
       "NonLocalLib.Kernel.RadialDerivative",
       "NonLocalLib.Kernel.RadialEnergy",
       "NonLocalLib.Kernel.RadialExtension",
       "NonLocalLib.Kernel.RadialFourier",
       "NonLocalLib.Kernel.RadialIntegral",
+      "NonLocalLib.Kernel.RadialMoment",
       "NonLocalLib.Kernel.RadialOrder",
       "NonLocalLib.Kernel.RadialOrderMap",
       "NonLocalLib.Kernel.RadialPairing",
       "NonLocalLib.Kernel.RadialPotential",
       "NonLocalLib.Kernel.RadialPrincipalValue",
       "NonLocalLib.Kernel.RadialRealization",
+      "NonLocalLib.Kernel.RadialShift",
       "NonLocalLib.Kernel.RadialSobolev",
       "NonLocalLib.Kernel.RadialSystem",
       "NonLocalLib.Kernel.RadialTransform",
@@ -37187,6 +37297,10 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.FractionalInversion"
+    ],
+    "NonLocalLib.Kernel.AverageLimit": [
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.BoundedAverage"
     ],
     "NonLocalLib.Kernel.Balance": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -37363,6 +37477,13 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.BoundaryHolder"
+    ],
+    "NonLocalLib.Kernel.BoundedAverage": [
+      "Mathlib.MeasureTheory.Function.SpecialFunctions.Inner",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "NonLocalLib.Kernel.BoundedJumps",
+      "NonLocalLib.Kernel.TrajectoryWeak"
     ],
     "NonLocalLib.Kernel.BoundedJumps": [
       "Mathlib.MeasureTheory.Group.Integral",
@@ -38017,6 +38138,10 @@
       "NonLocalLib.Kernel.Interaction",
       "NonLocalLib.Kernel.Semigroup"
     ],
+    "NonLocalLib.Kernel.JumpBilinear": [
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.BoundedJumps"
+    ],
     "NonLocalLib.Kernel.JumpEnergy": [
       "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
       "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
@@ -38423,6 +38548,11 @@
       "NonLocalLib.Kernel.RadialSobolev",
       "NonLocalLib.Kernel.RadialSystem"
     ],
+    "NonLocalLib.Kernel.RadialCollar": [
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.BoundedJumps",
+      "NonLocalLib.Kernel.RadialShift"
+    ],
     "NonLocalLib.Kernel.RadialCommutation": [
       "NonLocalLib.Kernel.RadialSystem"
     ],
@@ -38461,6 +38591,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.L2Rows",
       "NonLocalLib.Kernel.RadialTranslation"
+    ],
+    "NonLocalLib.Kernel.RadialMoment": [
+      "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+      "Mathlib.MeasureTheory.Function.SpecialFunctions.Inner",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.BondHistory"
     ],
     "NonLocalLib.Kernel.RadialOrder": [
       "Mathlib.Analysis.SpecialFunctions.Pow.Real",
@@ -38501,6 +38639,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Kernel.RadialSobolev",
       "NonLocalLib.Kernel.RadialTransform"
+    ],
+    "NonLocalLib.Kernel.RadialShift": [
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.MeasureTheory.Group.Prod",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Kernel.RadialMoment",
+      "NonLocalLib.Kernel.SupportedShift"
     ],
     "NonLocalLib.Kernel.RadialSobolev": [
       "Mathlib.Analysis.Distribution.Sobolev",
@@ -474718,6 +474864,221 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Application.P5.Confined",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    Set (NonLocalLib.Application.P5.V d) →\n      ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n        Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.diagonal_mass",
+      "module": "NonLocalLib.Application.P5ProjectedRows",
+      "kind": "theorem",
+      "start": 69,
+      "end": 99,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ}\n  {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)]\n  {u :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    MeasurableSet Ω →\n      (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n        Measurable w →\n          (∀ (z : NonLocalLib.Application.P5.V d), |w z| ≤ B) →\n            NonLocalLib.Kernel.RadialMoment.Radial w →\n              MeasureTheory.Integrable w MeasureTheory.volume →\n                w 0 = 0 →\n                  (∀ (z : NonLocalLib.Application.P5.V d), D ≤ ‖z‖ → w z = 0) →\n                    ↑d *\n                        ∫ (p :\n                          NonLocalLib.Application.P5.V d ×\n                            NonLocalLib.Application.P5.V d),\n                          NonLocalLib.Application.P5.diagonal w u\n                            p ∂(NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                            (NonLocalLib.Application.P5.fieldMeasure Ω) =\n                      (∫ (z : NonLocalLib.Application.P5.V d), w z) * ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.diagonal",
+        "NonLocalLib.Application.P5.diagonal_integrable",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.JumpSpace.integral_norm_sq",
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.isotropic"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.incident",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 62,
+      "end": 65,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {u :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    NonLocalLib.Application.P5.zeroField U u =ᵐ[NonLocalLib.Application.P5.fieldMeasure Ω]\n      ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.zeroField"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.lower",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 95,
+      "end": 120,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)} {R D : ℝ}\n  {u :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    MeasurableSet Ω →\n      MeasurableSet U →\n        U ⊆ Ω →\n          0 ≤ R →\n            (∀ x ∈ U, ∀ y ∈ U, ‖y - x‖ < R) →\n              (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n                (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n                  MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                      MeasureTheory.volume →\n                    MeasureTheory.Integrable\n                        (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n                        ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                          (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n                      NonLocalLib.Application.P5.innerMoment d ρ D * ‖u‖ ^ 2 ≤\n                        ↑d * ((R + D) ^ 2 * NonLocalLib.Application.P5.energy ρ u)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.mass",
+        "NonLocalLib.Application.P5.Confined.shifted_control",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_integrable",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Application.P5.zeroField",
+        "NonLocalLib.Application.P5.zeroField_mem",
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.shift_bound",
+        "NonLocalLib.Kernel.RadialMoment.shifted",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.mass",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 72,
+      "end": 83,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {u :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    MeasurableSet Ω →\n      U ⊆ Ω →\n        ∫ (x : NonLocalLib.Application.P5.V d),\n            ‖NonLocalLib.Application.P5.zeroField U u x‖ ^ 2 =\n          ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.incident",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.zeroField",
+        "NonLocalLib.Kernel.JumpSpace.integral_norm_sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.shifted_control",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 75,
+      "end": 93,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ}\n  {u :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    MeasurableSet Ω →\n      (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n        (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n          MeasureTheory.Integrable (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n              ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n            MeasureTheory.Integrable\n                (NonLocalLib.Kernel.RadialMoment.shifted\n                  (NonLocalLib.Kernel.RadialMoment.short\n                    (NonLocalLib.Application.P5.profile ρ) D)\n                  (NonLocalLib.Application.P5.zeroField U u))\n                (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n              ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                  NonLocalLib.Kernel.RadialMoment.shifted\n                    (NonLocalLib.Kernel.RadialMoment.short\n                      (NonLocalLib.Application.P5.profile ρ) D)\n                    (NonLocalLib.Application.P5.zeroField U u)\n                    p ∂MeasureTheory.volume.prod MeasureTheory.volume ≤\n                NonLocalLib.Application.P5.energy ρ u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.incident",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Application.P5.zeroField",
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.JumpSpace.endpoints",
+        "NonLocalLib.Kernel.RadialMoment.Collar",
+        "NonLocalLib.Kernel.RadialMoment.localized",
+        "NonLocalLib.Kernel.RadialMoment.pairDensity",
+        "NonLocalLib.Kernel.RadialMoment.shifted",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.signed_diagonal",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "theorem",
+      "start": 79,
+      "end": 93,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ},\n  MeasurableSet Ω →\n    (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n      Measurable a →\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a)\n            MeasureTheory.volume →\n          (∀ (r : ℝ), D ≤ r → a r = 0) →\n            ∀ {v : ↥(NonLocalLib.Application.P5.H Ω)},\n              NonLocalLib.Application.P5.Confined U v →\n                ∀ (u : ↥(NonLocalLib.Application.P5.H Ω)),\n                  2 *\n                      ∫ (p :\n                        NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                        NonLocalLib.Application.P5.selfDensity a v u\n                          p ∂NonLocalLib.Application.P5.both Ω =\n                    NonLocalLib.Application.P5.signedMass d a D * inner ℝ v u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mass_row",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.selfDensity",
+        "NonLocalLib.Application.P5.self_integrable",
+        "NonLocalLib.Application.P5.signedMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.split",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "theorem",
+      "start": 95,
+      "end": 105,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ},\n  MeasurableSet Ω →\n    (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n      Measurable a →\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a)\n            MeasureTheory.volume →\n          (∀ (r : ℝ), D ≤ r → a r = 0) →\n            ∀ {v : ↥(NonLocalLib.Application.P5.H Ω)},\n              NonLocalLib.Application.P5.Confined U v →\n                ∀ (u : ↥(NonLocalLib.Application.P5.H Ω)),\n                  2 *\n                      ∫ (p :\n                        NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                        NonLocalLib.Application.P5.perturbation a v u\n                          p ∂NonLocalLib.Application.P5.both Ω =\n                    2 *\n                        ∫ (p :\n                          NonLocalLib.Application.P5.V d ×\n                            NonLocalLib.Application.P5.V d),\n                          NonLocalLib.Application.P5.mixedDensity a v u\n                            p ∂NonLocalLib.Application.P5.both Ω -\n                      NonLocalLib.Application.P5.signedMass d a D * inner ℝ v u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.signed_diagonal",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.mixed_control",
+        "NonLocalLib.Application.P5.perturbation",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.selfDensity",
+        "NonLocalLib.Application.P5.self_integrable",
+        "NonLocalLib.Application.P5.signedMass",
+        "NonLocalLib.Application.P5.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Confined.sub",
+      "module": "NonLocalLib.Application.P5StrongEmbedding",
+      "kind": "theorem",
+      "start": 31,
+      "end": 34,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {u v :\n    ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n        (NonLocalLib.Application.P5.fieldMeasure Ω))},\n  NonLocalLib.Application.P5.Confined U u →\n    NonLocalLib.Application.P5.Confined U v →\n      NonLocalLib.Application.P5.Confined U (u - v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.EnergySpace",
       "module": "NonLocalLib.Application.P5",
       "kind": "definition",
@@ -474735,6 +475096,149 @@
         "NonLocalLib.Application.P5.fieldMeasure",
         "NonLocalLib.Kernel.JumpSpace.Ambient",
         "NonLocalLib.Kernel.JumpSpace.graph"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.H",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{d : ℕ} →\n  (Ω : Set (NonLocalLib.Application.P5.V d)) →\n    AddSubgroup\n      (NonLocalLib.Application.P5.V d →ₘ[NonLocalLib.Application.P5.fieldMeasure Ω]\n        NonLocalLib.Application.P5.V d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Minorant",
+      "module": "NonLocalLib.Application.P5Minorant",
+      "kind": "inductive",
+      "start": 32,
+      "end": 41,
+      "signature": "{d : ℕ} → (ℝ → ℝ) → ℝ → ℝ → (NonLocalLib.Application.P5.V d → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Kernel.RadialMoment.Radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Minorant.estimate",
+      "module": "NonLocalLib.Application.P5SmallRatio",
+      "kind": "theorem",
+      "start": 43,
+      "end": 58,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ}\n  {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)],\n  NonLocalLib.Application.P5.Minorant ρ D B w →\n    MeasurableSet Ω →\n      (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n        ∀\n          {u :\n            ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                (NonLocalLib.Application.P5.fieldMeasure Ω))},\n          NonLocalLib.Application.P5.Confined U u →\n            MeasureTheory.Integrable (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n                ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                  (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n              NonLocalLib.Application.P5.innerMoment d ρ D / 2 * ‖u‖ ^ 2 ≤\n                ↑d *\n                  (D ^ 2 * NonLocalLib.Application.P5.energy ρ u +\n                    2 *\n                      ∫ (p :\n                        NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                        NonLocalLib.Kernel.BoundedAverage.mixed\n                          (NonLocalLib.Application.P5.projector w) u u\n                          p ∂(NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                          (NonLocalLib.Application.P5.fieldMeasure Ω))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.diagonal_mass",
+        "NonLocalLib.Application.P5.Minorant",
+        "NonLocalLib.Application.P5.Minorant.pointwise",
+        "NonLocalLib.Application.P5.Minorant.rows",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.diagonal",
+        "NonLocalLib.Application.P5.diagonal_integrable",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.projector",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_integrable",
+        "NonLocalLib.Kernel.BoundedAverage.mixed",
+        "NonLocalLib.Kernel.RadialMoment.Radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Minorant.pointwise",
+      "module": "NonLocalLib.Application.P5SmallRatio",
+      "kind": "theorem",
+      "start": 34,
+      "end": 41,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)} {D : ℝ}\n  {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ},\n  NonLocalLib.Application.P5.Minorant ρ D B w →\n    ∀\n      (u :\n        ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω)))\n      (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n      NonLocalLib.Application.P5.diagonal w u p ≤\n        D ^ 2 * NonLocalLib.Application.P5.squareDensity ρ (↑↑u) p +\n          2 *\n            NonLocalLib.Kernel.BoundedAverage.mixed\n              (NonLocalLib.Application.P5.projector w) u u p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Minorant",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.diagonal",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.projector",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.Minorant.rows",
+      "module": "NonLocalLib.Application.P5Minorant",
+      "kind": "theorem",
+      "start": 91,
+      "end": 92,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {D : ℝ} {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ},\n  NonLocalLib.Application.P5.Minorant ρ D B w →\n    NonLocalLib.Kernel.BoundedAverage.Rows (NonLocalLib.Application.P5.projector w) B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Minorant",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.projected_rows",
+        "NonLocalLib.Application.P5.projector",
+        "NonLocalLib.Kernel.BoundedAverage.Rows"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.PositiveMass",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "definition",
+      "start": 30,
+      "end": 31,
+      "signature": "ℕ → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.PositiveMass.weighted",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "theorem",
+      "start": 35,
+      "end": 39,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ},\n  NonLocalLib.Application.P5.PositiveMass d ρ →\n    NonLocalLib.Application.P5.PositiveMass d (NonLocalLib.Application.P5.hat ρ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.hat"
       ]
     },
     {
@@ -474771,6 +475275,393 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P5.both",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "{d : ℕ} →\n  Set (NonLocalLib.Application.P5.V d) →\n    MeasureTheory.Measure\n      (NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.clip",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "(ℝ → ℝ) → ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.P5.clip_meas",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {a : ℝ → ℝ}, Measurable a → ∀ (n : ℕ), Measurable (NonLocalLib.Application.P5.clip a n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.clipped_limit",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 85,
+      "end": 90,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ} {M N : ℝ}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)],\n  Measurable a →\n    ∀ {u v : ℕ → ↥(NonLocalLib.Application.P5.H Ω)},\n      (∀ (n : ℕ), ‖u n‖ ≤ M) →\n        NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n          (∀ (n : ℕ), ‖v n‖ ≤ N) →\n            ∀ (j : ℕ),\n              Filter.Tendsto\n                (fun n =>\n                  ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                    NonLocalLib.Application.P5.mixedDensity\n                      (NonLocalLib.Application.P5.clip a j) (v n) (u n)\n                      p ∂NonLocalLib.Application.P5.both Ω)\n                Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.scalarRow",
+        "NonLocalLib.Application.P5.scalar_clip",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_limit",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.compact_embedding",
+      "module": "NonLocalLib.Application.P5StrongEmbedding",
+      "kind": "theorem",
+      "start": 47,
+      "end": 94,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      IsCompact (closure U) →\n        closure U ⊆ Ω →\n          Measurable ρ →\n            (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n              MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                  MeasureTheory.volume →\n                NonLocalLib.Application.P5.PositiveMass d ρ →\n                  Filter.Tendsto\n                      (fun ε =>\n                        ε ^ 2 /\n                          ∫ (z : NonLocalLib.Application.P5.V d) in Metric.ball 0 ε,\n                            ‖z‖ ^ 2 * ρ ‖z‖)\n                      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) →\n                    ∀ (v : ℕ → ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n                      (∀ (n : ℕ), NonLocalLib.Application.P5.constrained U (v n)) →\n                        ∀ {M : ℝ},\n                          (∀ (n : ℕ), ‖v n‖ ≤ M) →\n                            ∃ f φ,\n                              StrictMono φ ∧\n                                Filter.Tendsto (fun n => WithLp.fst ↑(v (φ n)))\n                                  Filter.atTop (nhds f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.sub",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.constrained.confined",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_finite",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.graph_bounds",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_eq",
+        "NonLocalLib.Application.P5.projected_vanish",
+        "NonLocalLib.Application.P5.smallRatio",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.Trajectory.weak_subsequence"
+      ],
+      "claim": "P5-result-5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.constrained",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{d : ℕ} →\n  {ρ : ℝ → ℝ} →\n    {Ω : Set (NonLocalLib.Application.P5.V d)} →\n      Set (NonLocalLib.Application.P5.V d) →\n        ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.constrained.confined",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 36,
+      "end": 46,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)},\n  NonLocalLib.Application.P5.constrained U z →\n    NonLocalLib.Application.P5.Confined U (WithLp.fst ↑z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.core_free",
+      "module": "NonLocalLib.Application.P5SmoothCore",
+      "kind": "theorem",
+      "start": 71,
+      "end": 98,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)}\n  {W : Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)},\n  IsOpen Ω →\n    ∀ {n : ℕ} {c : NonLocalLib.Application.P5.V d},\n      c ≠ 0 →\n        ∀ {x : Fin n → NonLocalLib.Application.P5.V d},\n          (∀ (i : Fin n), x i ∈ Ω) →\n            ∀ {v : Fin n → ↥W}\n              {f :\n                Fin n → NonLocalLib.Application.P5.V d → NonLocalLib.Application.P5.V d},\n              (∀ (i : Fin n), Continuous (f i)) →\n                (∀ (i : Fin n),\n                    ↑↑↑(v i) =ᵐ[NonLocalLib.Application.P5.fieldMeasure Ω] f i) →\n                  (∀ (i : Fin n), f i (x i) = c) →\n                    (∀ (i j : Fin n), j ≠ i → f i (x j) = 0) → LinearIndependent ℝ v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.core_infinite",
+      "module": "NonLocalLib.Application.P5SmoothCore",
+      "kind": "theorem",
+      "start": 100,
+      "end": 119,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {W : Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)} [NeZero d],\n  IsOpen Ω →\n    U ⊆ Ω →\n      (interior U).Nonempty →\n        NonLocalLib.Application.P5.smoothCore Ω U ⊆ ↑W → ¬FiniteDimensional ℝ ↥W",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.core_free",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.smoothCore",
+        "NonLocalLib.Application.P5.smooth_values"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.core_stays",
+      "module": "NonLocalLib.Application.P5SmoothCore",
+      "kind": "theorem",
+      "start": 36,
+      "end": 47,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {v : ↥(NonLocalLib.Application.P5.H Ω)},\n  v ∈ closure (NonLocalLib.Application.P5.smoothCore Ω U) →\n    NonLocalLib.Application.P5.Confined U v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.smoothCore"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.diagonal",
+      "module": "NonLocalLib.Application.P5ProjectedRows",
+      "kind": "definition",
+      "start": 52,
+      "end": 53,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (NonLocalLib.Application.P5.V d → ℝ) →\n      ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n        NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.diagonal_integrable",
+      "module": "NonLocalLib.Application.P5ProjectedRows",
+      "kind": "theorem",
+      "start": 55,
+      "end": 67,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)}\n  {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)],\n  Measurable w →\n    (∀ (z : NonLocalLib.Application.P5.V d), |w z| ≤ B) →\n      ∀\n        (u :\n          ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n              (NonLocalLib.Application.P5.fieldMeasure Ω))),\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.diagonal w u)\n          ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n            (NonLocalLib.Application.P5.fieldMeasure Ω))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.diagonal",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.projection_measurable",
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.axis_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (ℝ → ℝ) →\n      ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n        ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.squareDensity"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy_control",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "theorem",
+      "start": 41,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    MeasurableSet U →\n      IsCompact (closure U) →\n        closure U ⊆ Ω →\n          (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n            MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                MeasureTheory.volume →\n              NonLocalLib.Application.P5.PositiveMass d ρ →\n                ∃ C,\n                  0 < C ∧\n                    ∀\n                      (u :\n                        ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                            (NonLocalLib.Application.P5.fieldMeasure Ω))),\n                      NonLocalLib.Application.P5.Confined U u →\n                        MeasureTheory.Integrable\n                            (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n                            ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                              (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n                          ‖u‖ ^ 2 ≤ C * NonLocalLib.Application.P5.energy ρ u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.lower",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_nonneg",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_pos",
+        "NonLocalLib.Application.P5.inside_bounds",
+        "NonLocalLib.Application.P5.squareDensity"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy_finite",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "theorem",
+      "start": 58,
+      "end": 67,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)},\n  Measurable ρ →\n    (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n      ∀ (z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n        MeasureTheory.Integrable\n          (NonLocalLib.Application.P5.squareDensity ρ ↑↑(WithLp.fst ↑z))\n          ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n            (NonLocalLib.Application.P5.fieldMeasure Ω))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.bondCoefficient",
+        "NonLocalLib.Application.P5.energy_inner",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy_hat_finite",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "theorem",
+      "start": 69,
+      "end": 84,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      ∀\n        {u :\n          ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n              (NonLocalLib.Application.P5.fieldMeasure Ω))},\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n            ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n              (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n          MeasureTheory.Integrable\n            (NonLocalLib.Application.P5.squareDensity (NonLocalLib.Application.P5.hat ρ)\n              ↑↑u)\n            ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n              (NonLocalLib.Application.P5.fieldMeasure Ω))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.hat",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.endpoints"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy_inner",
+      "module": "NonLocalLib.Application.P5Inner",
+      "kind": "theorem",
+      "start": 32,
+      "end": 52,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} (Ω : Set (NonLocalLib.Application.P5.V d)),\n  Measurable ρ →\n    (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n      CompleteSpace ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ) ∧\n        (∀\n            (u :\n              ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                  (NonLocalLib.Application.P5.fieldMeasure Ω))),\n            MeasureTheory.Integrable (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n                ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                  (NonLocalLib.Application.P5.fieldMeasure Ω)) ↔\n              ∃! q, WithLp.toLp 2 (u, q) ∈ NonLocalLib.Application.P5.EnergySpace Ω ρ) ∧\n          (∀ (z v : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n              inner ℝ z v =\n                inner ℝ (WithLp.fst ↑z) (WithLp.fst ↑v) +\n                  ∫ (x : NonLocalLib.Application.P5.V d),\n                    ∫ (y : NonLocalLib.Application.P5.V d),\n                      ρ ‖y - x‖ *\n                          inner ℝ (↑↑(WithLp.fst ↑z) x - ↑↑(WithLp.fst ↑z) y)\n                            (NonLocalLib.Application.P5.projection (x, y)) *\n                        inner ℝ (↑↑(WithLp.fst ↑v) x - ↑↑(WithLp.fst ↑v) y)\n                          (NonLocalLib.Application.P5.projection\n                            (x,\n                              y)) ∂NonLocalLib.Application.P5.fieldMeasure\n                        Ω ∂NonLocalLib.Application.P5.fieldMeasure Ω) ∧\n            ∀ (z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n              ‖z‖ ^ 2 =\n                ‖WithLp.fst ↑z‖ ^ 2 +\n                  ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                    NonLocalLib.Application.P5.squareDensity ρ (↑↑(WithLp.fst ↑z))\n                      p ∂(NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                      (NonLocalLib.Application.P5.fieldMeasure Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.bondCoefficient",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.hilbertGraph",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.projection_measurable",
+        "NonLocalLib.Application.P5.radial",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.energy_iff",
+        "NonLocalLib.Kernel.JumpSpace.graph",
+        "NonLocalLib.Kernel.JumpSpace.graph_closed",
+        "NonLocalLib.Kernel.JumpSpace.graph_inner",
+        "NonLocalLib.Kernel.JumpSpace.jump"
+      ],
+      "claim": "P5-result-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.energy_nonneg",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 37,
+      "end": 39,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)},\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    ∀\n      (u :\n        ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω))),\n      0 ≤ NonLocalLib.Application.P5.energy ρ u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.squareDensity"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.fieldMeasure",
       "module": "NonLocalLib.Application.P5",
       "kind": "definition",
@@ -474785,6 +475676,97 @@
       "requires": [
         "NonLocalLib.Application.P5.V"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.fixed_interior",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "theorem",
+      "start": 87,
+      "end": 105,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      MeasurableSet U →\n        IsCompact (closure U) →\n          closure U ⊆ Ω →\n            Measurable ρ →\n              (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n                MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                    MeasureTheory.volume →\n                  NonLocalLib.Application.P5.PositiveMass d ρ →\n                    ∃ C B,\n                      0 < C ∧\n                        0 < B ∧\n                          ∀ (z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n                            NonLocalLib.Application.P5.constrained U z →\n                              ‖WithLp.fst ↑z‖ ^ 2 ≤\n                                  C *\n                                    NonLocalLib.Application.P5.energy ρ (WithLp.fst ↑z) ∧\n                                ‖WithLp.fst ↑z‖ ^ 2 ≤\n                                  B *\n                                    NonLocalLib.Application.P5.energy\n                                      (NonLocalLib.Application.P5.hat ρ) (WithLp.fst ↑z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.PositiveMass.weighted",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.constrained.confined",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_control",
+        "NonLocalLib.Application.P5.energy_finite",
+        "NonLocalLib.Application.P5.energy_hat_finite",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.hat",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
+      ],
+      "claim": "P5-result-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.from_core",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 48,
+      "end": 57,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)},\n  z ∈\n      closure\n        {v |\n          ∃ f,\n            Function.support f ⊆ U ∧\n              ↑↑(WithLp.fst ↑v) =ᵐ[NonLocalLib.Application.P5.fieldMeasure Ω] f} →\n    NonLocalLib.Application.P5.constrained U z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.graph_bounds",
+      "module": "NonLocalLib.Application.P5StrongEmbedding",
+      "kind": "theorem",
+      "start": 36,
+      "end": 44,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)},\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    ∀ {z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)} {M : ℝ},\n      ‖z‖ ≤ M →\n        ‖WithLp.fst ↑z‖ ≤ M ∧ NonLocalLib.Application.P5.energy ρ (WithLp.fst ↑z) ≤ M ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.bondCoefficient",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_nonneg",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.hilbertGraph",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.hat",
+      "module": "NonLocalLib.Application.P5ProjectedControl",
+      "kind": "definition",
+      "start": 33,
+      "end": 33,
+      "signature": "(ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Application.P5.hilbertGraph",
@@ -474816,6 +475798,142 @@
       "claim": "P5-result-2@1"
     },
     {
+      "name": "NonLocalLib.Application.P5.innerMoment",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.innerMoment_eq",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 41,
+      "end": 47,
+      "signature": "∀ (d : ℕ) (ρ : ℝ → ℝ) (D : ℝ),\n  NonLocalLib.Application.P5.innerMoment d ρ D =\n    ∫ (z : NonLocalLib.Application.P5.V d) in Metric.ball 0 D, ‖z‖ ^ 2 * ρ ‖z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.innerMoment_integrable",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 49,
+      "end": 56,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ},\n  MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖) MeasureTheory.volume →\n    ∀ (D : ℝ),\n      MeasureTheory.Integrable\n        (NonLocalLib.Kernel.RadialMoment.moment\n          (NonLocalLib.Kernel.RadialMoment.short (NonLocalLib.Application.P5.profile ρ)\n            D))\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.innerMoment_pos",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "theorem",
+      "start": 58,
+      "end": 73,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {D : ℝ},\n  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n    MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖) MeasureTheory.volume →\n      0 < MeasureTheory.volume {z | 0 < ‖z‖ ∧ ‖z‖ < D ∧ 0 < ρ ‖z‖} →\n        0 < NonLocalLib.Application.P5.innerMoment d ρ D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_integrable",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.inside",
+      "module": "NonLocalLib.Application.P5ZeroMass",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{d : ℕ} →\n  (Ω : Set (NonLocalLib.Application.P5.V d)) →\n    Set (NonLocalLib.Application.P5.V d) → Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.smoothCore"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.inside_bounds",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 85,
+      "end": 96,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    IsCompact (closure U) →\n      closure U ⊆ Ω →\n        ∃ R D,\n          0 < R ∧\n            0 < D ∧\n              (∀ x ∈ U, ∀ y ∈ U, ‖y - x‖ < R) ∧\n                ∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.inside_confined",
+      "module": "NonLocalLib.Application.P5ZeroMass",
+      "kind": "theorem",
+      "start": 47,
+      "end": 54,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  (v : ↥(NonLocalLib.Application.P5.inside Ω U)), NonLocalLib.Application.P5.Confined U ↑v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.inside",
+        "NonLocalLib.Application.P5.smoothCore",
+        "NonLocalLib.Application.P5.span_stays"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.integrableKernel",
       "module": "NonLocalLib.Application.P5",
       "kind": "theorem",
@@ -474841,6 +475959,309 @@
       "claim": "P5-result-4@1"
     },
     {
+      "name": "NonLocalLib.Application.P5.integrable_bound",
+      "module": "NonLocalLib.Application.P5Norm",
+      "kind": "theorem",
+      "start": 36,
+      "end": 50,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} (Ω : Set (NonLocalLib.Application.P5.V d)),\n  Measurable ρ →\n    (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n      MeasureTheory.Integrable (NonLocalLib.Application.P5.profile ρ)\n          MeasureTheory.volume →\n        ∀\n          (u :\n            ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                (NonLocalLib.Application.P5.fieldMeasure Ω))),\n          MeasureTheory.Integrable (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n              ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                (NonLocalLib.Application.P5.fieldMeasure Ω)) ∧\n            NonLocalLib.Application.P5.energy ρ u ≤\n              (4 *\n                  ∫ (z : NonLocalLib.Application.P5.V d),\n                    NonLocalLib.Application.P5.profile ρ z) *\n                ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.bondCoefficient",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.integrableKernel",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.radial",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.jump",
+        "NonLocalLib.Kernel.JumpSpace.square_jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.integrable_equivalence",
+      "module": "NonLocalLib.Application.P5Norm",
+      "kind": "theorem",
+      "start": 53,
+      "end": 84,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  IsOpen Ω →\n    MeasurableSet U →\n      IsCompact (closure U) →\n        closure U ⊆ Ω →\n          Measurable ρ →\n            (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n              MeasureTheory.LocallyIntegrable (NonLocalLib.Application.P5.profile ρ)\n                  MeasureTheory.volume →\n                HasCompactSupport (NonLocalLib.Application.P5.profile ρ) →\n                  NonLocalLib.Application.P5.PositiveMass d ρ →\n                    (∀\n                        (u :\n                          ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                              (NonLocalLib.Application.P5.fieldMeasure Ω))),\n                        MeasureTheory.Integrable\n                            (NonLocalLib.Application.P5.squareDensity ρ ↑↑u)\n                            ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                              (NonLocalLib.Application.P5.fieldMeasure Ω)) ∧\n                          ∃! q,\n                            WithLp.toLp 2 (u, q) ∈\n                              NonLocalLib.Application.P5.EnergySpace Ω ρ) ∧\n                      ∃ c C,\n                        0 < c ∧\n                          c ≤ C ∧\n                            ∀ (z : ↥(NonLocalLib.Application.P5.EnergySpace Ω ρ)),\n                              NonLocalLib.Application.P5.constrained U z →\n                                c * ‖WithLp.fst ↑z‖ ≤\n                                    √(NonLocalLib.Application.P5.energy ρ\n                                        (WithLp.fst ↑z)) ∧\n                                  √(NonLocalLib.Application.P5.energy ρ (WithLp.fst ↑z)) ≤\n                                    C * ‖WithLp.fst ↑z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.EnergySpace",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.constrained",
+        "NonLocalLib.Application.P5.constrained.confined",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_control",
+        "NonLocalLib.Application.P5.energy_inner",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.integrable_bound",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.profile_integrable",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.JumpSpace.Ambient"
+      ],
+      "claim": "P5-result-4@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.leading_inverse",
+      "module": "NonLocalLib.Application.P5Criterion",
+      "kind": "theorem",
+      "start": 33,
+      "end": 58,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)}\n  {W : Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)}\n  {U : Set (NonLocalLib.Application.P5.V d)} [CompleteSpace ↥W],\n  IsOpen Ω →\n    MeasurableSet U →\n      IsCompact (closure U) →\n        closure U ⊆ Ω →\n          (∀ (v : ↥W), NonLocalLib.Application.P5.Confined U ↑v) →\n            Measurable ρ →\n              (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n                MeasureTheory.LocallyIntegrable (NonLocalLib.Application.P5.profile ρ)\n                    MeasureTheory.volume →\n                  HasCompactSupport (NonLocalLib.Application.P5.profile ρ) →\n                    NonLocalLib.Application.P5.PositiveMass d ρ →\n                      ∀ (L : ↥W →L[ℝ] ↥W),\n                        (∀ (v : ↥W),\n                            inner ℝ (L v) v = -NonLocalLib.Application.P5.energy ρ ↑v) →\n                          ∃ T, ∀ (v : ↥W), T v = L v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.energy_control",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.integrable_bound",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.profile_integrable",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.Coercivity.inverse"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.mass_criterion",
+      "module": "NonLocalLib.Application.P5Criterion",
+      "kind": "theorem",
+      "start": 60,
+      "end": 95,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {W : Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)}\n  {U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ} [CompleteSpace ↥W],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      MeasurableSet U →\n        IsCompact (closure U) →\n          closure U ⊆ Ω →\n            (∀ (v : ↥W), NonLocalLib.Application.P5.Confined U ↑v) →\n              ¬FiniteDimensional ℝ ↥W →\n                Measurable ρ →\n                  (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n                    MeasureTheory.LocallyIntegrable (NonLocalLib.Application.P5.profile ρ)\n                        MeasureTheory.volume →\n                      HasCompactSupport (NonLocalLib.Application.P5.profile ρ) →\n                        NonLocalLib.Application.P5.PositiveMass d ρ →\n                          Measurable a →\n                            MeasureTheory.Integrable\n                                (NonLocalLib.Application.P5.profile a)\n                                MeasureTheory.volume →\n                              (∀ (r : ℝ), D ≤ r → a r = 0) →\n                                (∀ x ∈ U,\n                                    ∀ (y : NonLocalLib.Application.P5.V d),\n                                      ‖y - x‖ < D → y ∈ Ω) →\n                                  ∀ (L : ↥W →L[ℝ] ↥W),\n                                    (∀ (v : ↥W),\n                                        inner ℝ (L v) v =\n                                          -NonLocalLib.Application.P5.energy ρ ↑v) →\n                                      ∀ (K : ↥(NonLocalLib.Application.P5.H Ω) →L[ℝ] ↥W),\n                                        (∀ (u : ↥(NonLocalLib.Application.P5.H Ω))\n                                            (v : ↥W),\n                                            inner ℝ v (L (K u)) =\n                                              2 *\n                                                ∫ (p :\n                                                  NonLocalLib.Application.P5.V d ×\n                                                    NonLocalLib.Application.P5.V d),\n                                                  NonLocalLib.Application.P5.perturbation\n                                                    a (↑v) u\n                                                    p ∂NonLocalLib.Application.P5.both\n                                                    Ω) →\n                                          (IsCompactOperator ⇑K ↔\n                                            ∫ (z : NonLocalLib.Application.P5.V d) in\n                                                Metric.ball 0 D, a ‖z‖ =\n                                              0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Confined.split",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.leading_inverse",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.perturbation",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.signedMass",
+        "NonLocalLib.Application.P5.signed_compact",
+        "NonLocalLib.Application.P5Compact.zeroMass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.mass_row",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "theorem",
+      "start": 56,
+      "end": 77,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ},\n  MeasurableSet Ω →\n    (∀ x ∈ U, ∀ (y : NonLocalLib.Application.P5.V d), ‖y - x‖ < D → y ∈ Ω) →\n      (∀ (r : ℝ), D ≤ r → a r = 0) →\n        ∀ x ∈ U,\n          ∫ (y : NonLocalLib.Application.P5.V d) in Ω, a ‖y - x‖ =\n            ∫ (z : NonLocalLib.Application.P5.V d) in Metric.ball 0 D, a ‖z‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.minorant_exists",
+      "module": "NonLocalLib.Application.P5Minorant",
+      "kind": "theorem",
+      "start": 43,
+      "end": 89,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {D : ℝ},\n  Measurable ρ →\n    (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n      MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖) MeasureTheory.volume →\n        0 < NonLocalLib.Application.P5.innerMoment d ρ D →\n          ∃ B w, NonLocalLib.Application.P5.Minorant ρ D B w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Minorant",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_integrable",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.mixedDensity",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (ℝ → ℝ) →\n      ↥(NonLocalLib.Application.P5.H Ω) →\n        ↥(NonLocalLib.Application.P5.H Ω) →\n          NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.mixed_control",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "theorem",
+      "start": 67,
+      "end": 93,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ},\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ (v u : ↥(NonLocalLib.Application.P5.H Ω)),\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.mixedDensity a v u)\n            (NonLocalLib.Application.P5.both Ω) ∧\n          |∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                NonLocalLib.Application.P5.mixedDensity a v u\n                  p ∂NonLocalLib.Application.P5.both Ω| ≤\n            NonLocalLib.Application.P5.total d a * (‖v‖ ^ 2 + ‖u‖ ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.total",
+        "NonLocalLib.Application.P5.upper",
+        "NonLocalLib.Application.P5.upper_estimate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.perturbation",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (ℝ → ℝ) →\n      ↥(NonLocalLib.Application.P5.H Ω) →\n        ↥(NonLocalLib.Application.P5.H Ω) →\n          NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.profile",
+      "module": "NonLocalLib.Application.P5Moment",
+      "kind": "definition",
+      "start": 29,
+      "end": 29,
+      "signature": "{d : ℕ} → (ℝ → ℝ) → NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.profile_integrable",
+      "module": "NonLocalLib.Application.P5Norm",
+      "kind": "theorem",
+      "start": 30,
+      "end": 34,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ},\n  MeasureTheory.LocallyIntegrable (NonLocalLib.Application.P5.profile ρ)\n      MeasureTheory.volume →\n    HasCompactSupport (NonLocalLib.Application.P5.profile ρ) →\n      MeasureTheory.Integrable (NonLocalLib.Application.P5.profile ρ) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.profile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.projected_rows",
+      "module": "NonLocalLib.Application.P5ProjectedRows",
+      "kind": "theorem",
+      "start": 36,
+      "end": 50,
+      "signature": "∀ {d : ℕ} {w : NonLocalLib.Application.P5.V d → ℝ} {B : ℝ},\n  Measurable w →\n    0 ≤ B →\n      (∀ (z : NonLocalLib.Application.P5.V d), |w z| ≤ B) →\n        NonLocalLib.Kernel.BoundedAverage.Rows (NonLocalLib.Application.P5.projector w) B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.projection",
+        "NonLocalLib.Application.P5.projection_measurable",
+        "NonLocalLib.Application.P5.projector",
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.BondHistory.axis_unit",
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.RadialMoment.axis_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.projected_vanish",
+      "module": "NonLocalLib.Application.P5SmallRatio",
+      "kind": "theorem",
+      "start": 74,
+      "end": 105,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)] {L M : ℝ},\n  IsOpen Ω →\n    IsCompact (closure U) →\n      closure U ⊆ Ω →\n        Measurable ρ →\n          (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n            MeasureTheory.LocallyIntegrable (fun z => ‖z‖ ^ 2 * ρ ‖z‖)\n                MeasureTheory.volume →\n              NonLocalLib.Application.P5.PositiveMass d ρ →\n                NonLocalLib.Application.P5.smallRatio d ρ →\n                  ∀\n                    {u :\n                      ℕ →\n                        ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n                            (NonLocalLib.Application.P5.fieldMeasure Ω))},\n                    (∀ (n : ℕ), NonLocalLib.Application.P5.Confined U (u n)) →\n                      (∀ (n : ℕ),\n                          MeasureTheory.Integrable\n                            (NonLocalLib.Application.P5.squareDensity ρ ↑↑(u n))\n                            ((NonLocalLib.Application.P5.fieldMeasure Ω).prod\n                              (NonLocalLib.Application.P5.fieldMeasure Ω))) →\n                        (∀ (n : ℕ), NonLocalLib.Application.P5.energy ρ (u n) ≤ L) →\n                          (∀ (n : ℕ), ‖u n‖ ≤ M) →\n                            NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n                              Filter.Tendsto (fun n => ‖u n‖) Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.Minorant",
+        "NonLocalLib.Application.P5.Minorant.estimate",
+        "NonLocalLib.Application.P5.Minorant.rows",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.innerMoment_pos",
+        "NonLocalLib.Application.P5.minorant_exists",
+        "NonLocalLib.Application.P5.projector",
+        "NonLocalLib.Application.P5.select_scale",
+        "NonLocalLib.Application.P5.smallRatio",
+        "NonLocalLib.Application.P5.squareDensity",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_limit",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.projection",
       "module": "NonLocalLib.Application.P5",
       "kind": "definition",
@@ -474858,6 +476279,40 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.P5.projection_measurable",
+      "module": "NonLocalLib.Application.P5Inner",
+      "kind": "theorem",
+      "start": 24,
+      "end": 26,
+      "signature": "∀ {d : ℕ}, MeasureTheory.StronglyMeasurable NonLocalLib.Application.P5.projection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.projector",
+      "module": "NonLocalLib.Application.P5ProjectedRows",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{d : ℕ} →\n  (NonLocalLib.Application.P5.V d → ℝ) →\n    NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d →\n      NonLocalLib.Application.P5.V d → NonLocalLib.Application.P5.V d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.projection"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P5.radial",
       "module": "NonLocalLib.Application.P5",
       "kind": "definition",
@@ -474871,6 +476326,479 @@
       ],
       "requires": [
         "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.scalarRow",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "definition",
+      "start": 68,
+      "end": 68,
+      "signature": "{d : ℕ} →\n  (ℝ → ℝ) →\n    NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d →\n      NonLocalLib.Application.P5.V d → NonLocalLib.Application.P5.V d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.scalar_clip",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 70,
+      "end": 83,
+      "signature": "∀ {d : ℕ} {a : ℝ → ℝ},\n  Measurable a →\n    ∀ (n : ℕ),\n      NonLocalLib.Kernel.BoundedAverage.Rows\n        (NonLocalLib.Application.P5.scalarRow (NonLocalLib.Application.P5.clip a n)) ↑n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.clip_meas",
+        "NonLocalLib.Application.P5.scalarRow",
+        "NonLocalLib.Kernel.BoundedAverage.Rows"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.select_scale",
+      "module": "NonLocalLib.Application.P5SmallRatio",
+      "kind": "theorem",
+      "start": 63,
+      "end": 72,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ},\n  NonLocalLib.Application.P5.smallRatio d ρ →\n    ∀ {a ε L : ℝ},\n      0 < a →\n        0 < ε →\n          ∃ D,\n            0 < D ∧\n              D < a ∧\n                2 * ↑d * (D ^ 2 / NonLocalLib.Application.P5.innerMoment d ρ D) * L <\n                  ε ^ 2 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.innerMoment",
+        "NonLocalLib.Application.P5.smallRatio"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.selfDensity",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "definition",
+      "start": 33,
+      "end": 34,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (ℝ → ℝ) →\n      ↥(NonLocalLib.Application.P5.H Ω) →\n        ↥(NonLocalLib.Application.P5.H Ω) →\n          NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.self_integrable",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "theorem",
+      "start": 42,
+      "end": 54,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ},\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ (v u : ↥(NonLocalLib.Application.P5.H Ω)),\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.selfDensity a v u)\n          (NonLocalLib.Application.P5.both Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.selfDensity",
+        "NonLocalLib.Application.P5.total",
+        "NonLocalLib.Application.P5.upper",
+        "NonLocalLib.Application.P5.upper_estimate"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.signedMass",
+      "module": "NonLocalLib.Application.P5Mass",
+      "kind": "definition",
+      "start": 39,
+      "end": 40,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.signed_compact",
+      "module": "NonLocalLib.Application.P5SignedCompact",
+      "kind": "theorem",
+      "start": 34,
+      "end": 69,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {W : Submodule ℝ ↥(NonLocalLib.Application.P5.H Ω)}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)],\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ (C : ↥(NonLocalLib.Application.P5.H Ω) →L[ℝ] ↥W),\n        (∀ (u : ↥(NonLocalLib.Application.P5.H Ω)) (v : ↥W),\n            inner ℝ v (C u) =\n              2 *\n                ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                  NonLocalLib.Application.P5.mixedDensity a (↑v) u\n                    p ∂NonLocalLib.Application.P5.both Ω) →\n          IsCompactOperator ⇑C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.signed_limit",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.Trajectory.weak_subsequence"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.signed_limit",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 92,
+      "end": 119,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ} {M N : ℝ}\n  [MeasureTheory.IsFiniteMeasure (NonLocalLib.Application.P5.fieldMeasure Ω)],\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ {u v : ℕ → ↥(NonLocalLib.Application.P5.H Ω)},\n        (∀ (n : ℕ), ‖u n‖ ≤ M) →\n          NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n            (∀ (n : ℕ), ‖v n‖ ≤ N) →\n              Filter.Tendsto\n                (fun n =>\n                  ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n                    NonLocalLib.Application.P5.mixedDensity a (v n) (u n)\n                      p ∂NonLocalLib.Application.P5.both Ω)\n                Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.clipped_limit",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.mixedDensity",
+        "NonLocalLib.Application.P5.mixed_control",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.scalarRow",
+        "NonLocalLib.Application.P5.scalar_clip",
+        "NonLocalLib.Application.P5.tailProfile",
+        "NonLocalLib.Application.P5.tail_integrable",
+        "NonLocalLib.Application.P5.tail_meas",
+        "NonLocalLib.Application.P5.tail_vanish",
+        "NonLocalLib.Application.P5.total",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_integrable",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.signed_mass_iff",
+      "module": "NonLocalLib.Application.P5ZeroMass",
+      "kind": "theorem",
+      "start": 57,
+      "end": 84,
+      "signature": "∀ {d : ℕ} {ρ : ℝ → ℝ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ}\n  {U : Set (NonLocalLib.Application.P5.V d)} {D : ℝ} [NeZero d],\n  IsOpen Ω →\n    Bornology.IsBounded Ω →\n      MeasurableSet U →\n        IsCompact (closure U) →\n          closure U ⊆ Ω →\n            (interior U).Nonempty →\n              Measurable ρ →\n                (∀ (r : ℝ), 0 ≤ r → 0 ≤ ρ r) →\n                  MeasureTheory.LocallyIntegrable (NonLocalLib.Application.P5.profile ρ)\n                      MeasureTheory.volume →\n                    HasCompactSupport (NonLocalLib.Application.P5.profile ρ) →\n                      NonLocalLib.Application.P5.PositiveMass d ρ →\n                        Measurable a →\n                          MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a)\n                              MeasureTheory.volume →\n                            (∀ (r : ℝ), D ≤ r → a r = 0) →\n                              (∀ x ∈ U,\n                                  ∀ (y : NonLocalLib.Application.P5.V d),\n                                    ‖y - x‖ < D → y ∈ Ω) →\n                                ∀\n                                  (L :\n                                    ↥(NonLocalLib.Application.P5.inside Ω U) →L[ℝ]\n                                      ↥(NonLocalLib.Application.P5.inside Ω U)),\n                                  (∀ (v : ↥(NonLocalLib.Application.P5.inside Ω U)),\n                                      inner ℝ (L v) v =\n                                        -NonLocalLib.Application.P5.energy ρ ↑v) →\n                                    ∀\n                                      (K :\n                                        ↥(NonLocalLib.Application.P5.H Ω) →L[ℝ]\n                                          ↥(NonLocalLib.Application.P5.inside Ω U)),\n                                      (∀ (u : ↥(NonLocalLib.Application.P5.H Ω))\n                                          (v : ↥(NonLocalLib.Application.P5.inside Ω U)),\n                                          inner ℝ v (L (K u)) =\n                                            2 *\n                                              ∫ (p :\n                                                NonLocalLib.Application.P5.V d ×\n                                                  NonLocalLib.Application.P5.V d),\n                                                NonLocalLib.Application.P5.perturbation a\n                                                  (↑v) u\n                                                  p ∂NonLocalLib.Application.P5.both Ω) →\n                                        (IsCompactOperator ⇑K ↔\n                                          ∫ (z : NonLocalLib.Application.P5.V d) in\n                                              Metric.ball 0 D, a ‖z‖ =\n                                            0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.PositiveMass",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.core_infinite",
+        "NonLocalLib.Application.P5.energy",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.inside",
+        "NonLocalLib.Application.P5.inside_confined",
+        "NonLocalLib.Application.P5.mass_criterion",
+        "NonLocalLib.Application.P5.perturbation",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.smoothCore"
+      ],
+      "claim": "P5-result-6@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P5.smallRatio",
+      "module": "NonLocalLib.Application.P5SmallRatio",
+      "kind": "definition",
+      "start": 60,
+      "end": 61,
+      "signature": "ℕ → (ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.innerMoment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.smoothCore",
+      "module": "NonLocalLib.Application.P5SmoothCore",
+      "kind": "definition",
+      "start": 32,
+      "end": 34,
+      "signature": "{d : ℕ} →\n  (Ω : Set (NonLocalLib.Application.P5.V d)) →\n    Set (NonLocalLib.Application.P5.V d) → Set ↥(NonLocalLib.Application.P5.H Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.smooth_values",
+      "module": "NonLocalLib.Application.P5SmoothCore",
+      "kind": "theorem",
+      "start": 49,
+      "end": 69,
+      "signature": "∀ {d : ℕ} {U : Set (NonLocalLib.Application.P5.V d)} {n : ℕ}\n  (x : Fin n → NonLocalLib.Application.P5.V d),\n  Function.Injective x →\n    (∀ (i : Fin n), x i ∈ interior U) →\n      ∀ (c : NonLocalLib.Application.P5.V d) (i : Fin n),\n        ∃ f,\n          ContDiff ℝ (↑⊤) f ∧\n            HasCompactSupport f ∧\n              tsupport f ⊆ U ∧ f (x i) = c ∧ ∀ (j : Fin n), j ≠ i → f (x j) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.span_stays",
+      "module": "NonLocalLib.Application.P5ZeroMass",
+      "kind": "theorem",
+      "start": 34,
+      "end": 45,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)}\n  {v : ↥(NonLocalLib.Application.P5.H Ω)},\n  v ∈ Submodule.span ℝ (NonLocalLib.Application.P5.smoothCore Ω U) →\n    NonLocalLib.Application.P5.Confined U v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.Confined",
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.core_stays",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.smoothCore"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.squareDensity",
+      "module": "NonLocalLib.Application.P5Inner",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "{d : ℕ} →\n  (ℝ → ℝ) →\n    (NonLocalLib.Application.P5.V d → NonLocalLib.Application.P5.V d) →\n      NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.projection"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.tailProfile",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "definition",
+      "start": 32,
+      "end": 32,
+      "signature": "(ℝ → ℝ) → ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.clip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.tail_integrable",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 45,
+      "end": 48,
+      "signature": "∀ {d : ℕ} {a : ℝ → ℝ},\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ (n : ℕ),\n        MeasureTheory.Integrable\n          (NonLocalLib.Application.P5.profile\n            (NonLocalLib.Application.P5.tailProfile a n))\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.tailProfile",
+        "NonLocalLib.Application.P5.tail_le",
+        "NonLocalLib.Application.P5.tail_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.tail_le",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 40,
+      "end": 43,
+      "signature": "∀ (a : ℝ → ℝ) (n : ℕ) (r : ℝ), |NonLocalLib.Application.P5.tailProfile a n r| ≤ |a r|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.tailProfile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.tail_meas",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 37,
+      "end": 38,
+      "signature": "∀ {a : ℝ → ℝ},\n  Measurable a → ∀ (n : ℕ), Measurable (NonLocalLib.Application.P5.tailProfile a n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.clip_meas",
+        "NonLocalLib.Application.P5.tailProfile"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.tail_vanish",
+      "module": "NonLocalLib.Application.P5SignedLimit",
+      "kind": "theorem",
+      "start": 50,
+      "end": 66,
+      "signature": "∀ {d : ℕ} {a : ℝ → ℝ},\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      Filter.Tendsto\n        (fun n =>\n          NonLocalLib.Application.P5.total d (NonLocalLib.Application.P5.tailProfile a n))\n        Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.clip",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.tailProfile",
+        "NonLocalLib.Application.P5.tail_integrable",
+        "NonLocalLib.Application.P5.tail_le",
+        "NonLocalLib.Application.P5.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.total",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "definition",
+      "start": 40,
+      "end": 40,
+      "signature": "ℕ → (ℝ → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.upper",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    (ℝ → ℝ) →\n      ↥(NonLocalLib.Application.P5.H Ω) →\n        NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.upper_estimate",
+      "module": "NonLocalLib.Application.P5SignedPair",
+      "kind": "theorem",
+      "start": 42,
+      "end": 65,
+      "signature": "∀ {d : ℕ} {Ω : Set (NonLocalLib.Application.P5.V d)} {a : ℝ → ℝ},\n  Measurable a →\n    MeasureTheory.Integrable (NonLocalLib.Application.P5.profile a) MeasureTheory.volume →\n      ∀ (u : ↥(NonLocalLib.Application.P5.H Ω)),\n        MeasureTheory.Integrable (NonLocalLib.Application.P5.upper a u)\n            (NonLocalLib.Application.P5.both Ω) ∧\n          ∫ (p : NonLocalLib.Application.P5.V d × NonLocalLib.Application.P5.V d),\n              NonLocalLib.Application.P5.upper a u p ∂NonLocalLib.Application.P5.both Ω ≤\n            NonLocalLib.Application.P5.total d a * ‖u‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.H",
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.both",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.profile",
+        "NonLocalLib.Application.P5.total",
+        "NonLocalLib.Application.P5.upper",
+        "NonLocalLib.Kernel.Interaction.net",
+        "NonLocalLib.Kernel.JumpSpace.integral_norm_sq",
+        "NonLocalLib.Kernel.JumpSpace.weighted_endpoint"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.zeroField",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "definition",
+      "start": 59,
+      "end": 60,
+      "signature": "{d : ℕ} →\n  {Ω : Set (NonLocalLib.Application.P5.V d)} →\n    Set (NonLocalLib.Application.P5.V d) →\n      ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n            (NonLocalLib.Application.P5.fieldMeasure Ω)) →\n        NonLocalLib.Application.P5.V d → NonLocalLib.Application.P5.V d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P5.zeroField_mem",
+      "module": "NonLocalLib.Application.P5Interior",
+      "kind": "theorem",
+      "start": 67,
+      "end": 70,
+      "signature": "∀ {d : ℕ} {Ω U : Set (NonLocalLib.Application.P5.V d)},\n  MeasurableSet U →\n    U ⊆ Ω →\n      ∀\n        (u :\n          ↥(MeasureTheory.Lp (NonLocalLib.Application.P5.V d) 2\n              (NonLocalLib.Application.P5.fieldMeasure Ω))),\n        MeasureTheory.MemLp (NonLocalLib.Application.P5.zeroField U u) 2\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P5.V",
+        "NonLocalLib.Application.P5.fieldMeasure",
+        "NonLocalLib.Application.P5.zeroField"
       ]
     },
     {
@@ -526281,6 +528209,250 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "inductive",
+      "start": 30,
+      "end": 34,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [MeasurableSpace X] →\n      [inst : NormedAddCommGroup E] →\n        [InnerProductSpace ℝ E] → [MeasurableSpace E] → (X × X → E → E) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.average_bound",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 60,
+      "end": 67,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B M : ℝ},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    ∀ {u : ↥(MeasureTheory.Lp E 2 μ)},\n      ‖u‖ ≤ M →\n        ∀ (x : X),\n          ‖NonLocalLib.Kernel.BoundedAverage.average μ K u x‖ ≤\n            B * (M ^ 2 + μ.real Set.univ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.row",
+        "NonLocalLib.Kernel.BoundedAverage.average",
+        "NonLocalLib.Kernel.BoundedAverage.field_l1"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.average_limit",
+      "module": "NonLocalLib.Kernel.AverageLimit",
+      "kind": "theorem",
+      "start": 43,
+      "end": 64,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [inst_3 : FiniteDimensional ℝ E]\n  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {μ : MeasureTheory.Measure X}\n  [inst_6 : MeasureTheory.IsFiniteMeasure μ] {K : X × X → E → E} {B M : ℝ}\n  {u : ℕ → ↥(MeasureTheory.Lp E 2 μ)} (hk : NonLocalLib.Kernel.BoundedAverage.Rows K B),\n  (∀ (n : ℕ), ‖u n‖ ≤ M) →\n    NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n      Filter.Tendsto\n        (fun n =>\n          ‖MeasureTheory.MemLp.toLp (NonLocalLib.Kernel.BoundedAverage.average μ K (u n))\n              ⋯‖)\n        Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.average_bound",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.avg_mem",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.square_limit",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.average",
+        "NonLocalLib.Kernel.JumpSpace.integral_norm_sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.avg_mem",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 69,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B : ℝ},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    ∀ (u : ↥(MeasureTheory.Lp E 2 μ)),\n      MeasureTheory.MemLp (NonLocalLib.Kernel.BoundedAverage.average μ K u) 2 μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.average_bound",
+        "NonLocalLib.Kernel.BoundedAverage.average"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_integrable",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 91,
+      "end": 102,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B : ℝ},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    ∀ (v u : ↥(MeasureTheory.Lp E 2 μ)),\n      MeasureTheory.Integrable (NonLocalLib.Kernel.BoundedAverage.mixed K v u) (μ.prod μ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_limit",
+      "module": "NonLocalLib.Kernel.AverageLimit",
+      "kind": "theorem",
+      "start": 66,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B M : ℝ} {u v : ℕ → ↥(MeasureTheory.Lp E 2 μ)},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    (∀ (n : ℕ), ‖u n‖ ≤ M) →\n      NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n        ∀ {N : ℝ},\n          (∀ (n : ℕ), ‖v n‖ ≤ N) →\n            Filter.Tendsto\n              (fun n =>\n                ∫ (p : X × X),\n                  NonLocalLib.Kernel.BoundedAverage.mixed K (v n) (u n) p ∂μ.prod μ)\n              Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.average_limit",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.avg_mem",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.pairing",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.average",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.pairing",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 104,
+      "end": 110,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [inst_3 : FiniteDimensional ℝ E]\n  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] {μ : MeasureTheory.Measure X}\n  [inst_6 : MeasureTheory.IsFiniteMeasure μ] {K : X × X → E → E} {B : ℝ}\n  (hk : NonLocalLib.Kernel.BoundedAverage.Rows K B) (v u : ↥(MeasureTheory.Lp E 2 μ)),\n  ∫ (p : X × X), NonLocalLib.Kernel.BoundedAverage.mixed K v u p ∂μ.prod μ =\n    inner ℝ v\n      (MeasureTheory.MemLp.toLp (NonLocalLib.Kernel.BoundedAverage.average μ K u) ⋯)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.avg_mem",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.mixed_integrable",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.row",
+        "NonLocalLib.Kernel.BoundedAverage.average",
+        "NonLocalLib.Kernel.BoundedAverage.mixed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.row",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 53,
+      "end": 58,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B : ℝ},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    ∀ (u : ↥(MeasureTheory.Lp E 2 μ)) (x : X),\n      MeasureTheory.Integrable (fun y => K (x, y) (↑↑u y)) μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.square_limit",
+      "module": "NonLocalLib.Kernel.AverageLimit",
+      "kind": "theorem",
+      "start": 32,
+      "end": 41,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B : ℝ} {u : ℕ → ↥(MeasureTheory.Lp E 2 μ)},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    NonLocalLib.Kernel.BoundedAverage.WeakZero u →\n      ∀ (x : X),\n        Filter.Tendsto\n          (fun n => ‖NonLocalLib.Kernel.BoundedAverage.average μ K (u n) x‖ ^ 2)\n          Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.test",
+        "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+        "NonLocalLib.Kernel.BoundedAverage.average"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.Rows.test",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 76,
+      "end": 86,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]\n  [BorelSpace E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {K : X × X → E → E} {B : ℝ},\n  NonLocalLib.Kernel.BoundedAverage.Rows K B →\n    ∀ (x : X) (v : E),\n      ∃ w,\n        ∀ (u : ↥(MeasureTheory.Lp E 2 μ)),\n          inner ℝ v (NonLocalLib.Kernel.BoundedAverage.average μ K u x) = inner ℝ u w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BoundedAverage.Rows",
+        "NonLocalLib.Kernel.BoundedAverage.Rows.row",
+        "NonLocalLib.Kernel.BoundedAverage.average"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.WeakZero",
+      "module": "NonLocalLib.Kernel.AverageLimit",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] →\n      [inst_1 : NormedAddCommGroup E] →\n        [InnerProductSpace ℝ E] →\n          {μ : MeasureTheory.Measure X} → (ℕ → ↥(MeasureTheory.Lp E 2 μ)) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.average",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] →\n      [inst_1 : NormedAddCommGroup E] →\n        [InnerProductSpace ℝ E] →\n          (μ : MeasureTheory.Measure X) →\n            (X × X → E → E) → ↥(MeasureTheory.Lp E 2 μ) → X → E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.field_l1",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "theorem",
+      "start": 40,
+      "end": 51,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [InnerProductSpace ℝ E] {μ : MeasureTheory.Measure X} [MeasureTheory.IsFiniteMeasure μ]\n  {M : ℝ} (u : ↥(MeasureTheory.Lp E 2 μ)),\n  ‖u‖ ≤ M → ∫ (x : X), ‖↑↑u x‖ ∂μ ≤ M ^ 2 + μ.real Set.univ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.JumpSpace.integral_norm_sq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.BoundedAverage.mixed",
+      "module": "NonLocalLib.Kernel.BoundedAverage",
+      "kind": "definition",
+      "start": 88,
+      "end": 89,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] →\n      [inst_1 : NormedAddCommGroup E] →\n        [InnerProductSpace ℝ E] →\n          {μ : MeasureTheory.Measure X} →\n            (X × X → E → E) →\n              ↥(MeasureTheory.Lp E 2 μ) → ↥(MeasureTheory.Lp E 2 μ) → X × X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Kernel.Caccioppoli.Admissible",
       "module": "NonLocalLib.Kernel.Caccioppoli",
       "kind": "inductive",
@@ -543881,6 +546053,28 @@
       "requires": []
     },
     {
+      "name": "NonLocalLib.Kernel.JumpSpace.energy_iff",
+      "module": "NonLocalLib.Kernel.JumpBilinear",
+      "kind": "theorem",
+      "start": 27,
+      "end": 35,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] {μ : MeasureTheory.Measure X} {w : X → X → ℝ}\n  {e : X × X → E},\n  Measurable (Function.uncurry w) →\n    (∀ (x y : X), 0 ≤ w x y) →\n      MeasureTheory.StronglyMeasurable e →\n        ∀ (u : ↥(MeasureTheory.Lp E 2 μ)),\n          MeasureTheory.Integrable\n              (fun p => w p.1 p.2 * NonLocalLib.Kernel.JumpSpace.jump e (↑↑u) p ^ 2)\n              (μ.prod μ) ↔\n            ∃! q,\n              WithLp.toLp 2 (u, q) ∈\n                NonLocalLib.Kernel.JumpSpace.graph μ\n                  (NonLocalLib.Kernel.JumpSpace.coefficient w e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.coefficient",
+        "NonLocalLib.Kernel.JumpSpace.field_iff",
+        "NonLocalLib.Kernel.JumpSpace.graph",
+        "NonLocalLib.Kernel.JumpSpace.jump",
+        "NonLocalLib.Kernel.JumpSpace.measurable_jump",
+        "NonLocalLib.Kernel.JumpSpace.square_jump"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.JumpSpace.field_iff",
       "module": "NonLocalLib.Kernel.JumpSpace",
       "kind": "theorem",
@@ -543959,6 +546153,46 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.JumpSpace.graph_inner",
+      "module": "NonLocalLib.Kernel.JumpBilinear",
+      "kind": "theorem",
+      "start": 49,
+      "end": 58,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] {μ : MeasureTheory.Measure X} {w : X → X → ℝ}\n  {e : X × X → E} [MeasureTheory.SFinite μ],\n  (∀ (x y : X), 0 ≤ w x y) →\n    ∀\n      (z v :\n        ↥(NonLocalLib.Kernel.JumpSpace.graph μ\n            (NonLocalLib.Kernel.JumpSpace.coefficient w e))),\n      inner ℝ z v =\n        inner ℝ (WithLp.fst ↑z) (WithLp.fst ↑v) +\n          ∫ (x : X),\n            ∫ (y : X),\n              NonLocalLib.Kernel.JumpSpace.weightedPair w e ↑↑(WithLp.fst ↑z)\n                ↑↑(WithLp.fst ↑v) (x, y) ∂μ ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.coefficient",
+        "NonLocalLib.Kernel.JumpSpace.graph",
+        "NonLocalLib.Kernel.JumpSpace.graph_inner_integrand",
+        "NonLocalLib.Kernel.JumpSpace.weightedPair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.JumpSpace.graph_inner_integrand",
+      "module": "NonLocalLib.Kernel.JumpBilinear",
+      "kind": "theorem",
+      "start": 37,
+      "end": 47,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : InnerProductSpace ℝ E] {μ : MeasureTheory.Measure X} {w : X → X → ℝ}\n  {e : X × X → E},\n  (∀ (x y : X), 0 ≤ w x y) →\n    ∀\n      (z v :\n        ↥(NonLocalLib.Kernel.JumpSpace.graph μ\n            (NonLocalLib.Kernel.JumpSpace.coefficient w e))),\n      (fun p => inner ℝ (↑↑(WithLp.snd ↑z) p) (↑↑(WithLp.snd ↑v) p)) =ᵐ[μ.prod μ]\n        NonLocalLib.Kernel.JumpSpace.weightedPair w e ↑↑(WithLp.fst ↑z) ↑↑(WithLp.fst ↑v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.JumpSpace.Ambient",
+        "NonLocalLib.Kernel.JumpSpace.coefficient",
+        "NonLocalLib.Kernel.JumpSpace.graph",
+        "NonLocalLib.Kernel.JumpSpace.jump",
+        "NonLocalLib.Kernel.JumpSpace.weightedPair"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.JumpSpace.graph_norm",
       "module": "NonLocalLib.Kernel.JumpSpace",
       "kind": "theorem",
@@ -544034,6 +546268,22 @@
       ],
       "requires": [
         "NonLocalLib.Kernel.JumpSpace.coefficient",
+        "NonLocalLib.Kernel.JumpSpace.jump"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.JumpSpace.weightedPair",
+      "module": "NonLocalLib.Kernel.JumpBilinear",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : NormedAddCommGroup E] →\n      [InnerProductSpace ℝ E] → (X → X → ℝ) → (X × X → E) → (X → E) → (X → E) → X × X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
         "NonLocalLib.Kernel.JumpSpace.jump"
       ]
     },
@@ -557377,6 +559627,379 @@
       ]
     },
     {
+      "name": "NonLocalLib.Kernel.RadialMoment.Collar",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "definition",
+      "start": 35,
+      "end": 36,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → Set E → ℝ → (E → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.Collar.localize",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "theorem",
+      "start": 39,
+      "end": 55,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  {Ω : Set E} {f : E → E} {D : ℝ},\n  NonLocalLib.Kernel.RadialMoment.Collar Ω D f →\n    ∀ (k : E → ℝ),\n      NonLocalLib.Kernel.RadialMoment.pairDensity\n          (NonLocalLib.Kernel.RadialMoment.short k D) f =\n        (Ω ×ˢ Ω).indicator\n          (NonLocalLib.Kernel.RadialMoment.pairDensity\n            (NonLocalLib.Kernel.RadialMoment.short k D) f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.Collar",
+        "NonLocalLib.Kernel.RadialMoment.pairDensity",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.Radial",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "definition",
+      "start": 31,
+      "end": 31,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.Radial.moment_radial",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "theorem",
+      "start": 43,
+      "end": 45,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] {k : E → ℝ},\n  NonLocalLib.Kernel.RadialMoment.Radial k →\n    NonLocalLib.Kernel.RadialMoment.Radial (NonLocalLib.Kernel.RadialMoment.moment k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.moment"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.angular_integrable",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 41,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ},\n  MeasureTheory.Integrable w MeasureTheory.volume →\n    ∀ (v : E),\n      MeasureTheory.Integrable\n        (fun z => w z * inner ℝ v (NonLocalLib.Kernel.BondHistory.axis z) ^ 2)\n        MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.axis_bound",
+        "NonLocalLib.Kernel.RadialMoment.axis_meas"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.axis_bound",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 38,
+      "end": 39,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (v z : E),\n  |inner ℝ v (NonLocalLib.Kernel.BondHistory.axis z)| ≤ ‖v‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.BondHistory.axis_unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.axis_meas",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 34,
+      "end": 35,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : MeasurableSpace E] [BorelSpace E],\n  Measurable NonLocalLib.Kernel.BondHistory.axis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.end_integrable",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "theorem",
+      "start": 47,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ} {f : E → E},\n  MeasureTheory.Integrable w MeasureTheory.volume →\n    MeasureTheory.MemLp f 2 MeasureTheory.volume →\n      MeasureTheory.Integrable (NonLocalLib.Kernel.RadialMoment.endpoint w f)\n        (MeasureTheory.volume.prod MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.axis_bound",
+        "NonLocalLib.Kernel.RadialMoment.axis_meas",
+        "NonLocalLib.Kernel.RadialMoment.endpoint"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.end_mass",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "theorem",
+      "start": 59,
+      "end": 65,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ} {d : ℕ} {f : E → E} (b : OrthonormalBasis (Fin d) ℝ E),\n  NonLocalLib.Kernel.RadialMoment.Radial w →\n    MeasureTheory.Integrable w MeasureTheory.volume →\n      w 0 = 0 →\n        MeasureTheory.MemLp f 2 MeasureTheory.volume →\n          ↑d *\n              ∫ (p : E × E),\n                NonLocalLib.Kernel.RadialMoment.endpoint w f\n                  p ∂MeasureTheory.volume.prod MeasureTheory.volume =\n            (∫ (z : E), w z) * ∫ (x : E), ‖f x‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.end_integrable",
+        "NonLocalLib.Kernel.RadialMoment.endpoint",
+        "NonLocalLib.Kernel.RadialMoment.isotropic"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.endpoint",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "definition",
+      "start": 36,
+      "end": 37,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E → ℝ) → (E → E) → E × E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.isotropic",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 80,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ} {d : ℕ} (b : OrthonormalBasis (Fin d) ℝ E),\n  NonLocalLib.Kernel.RadialMoment.Radial w →\n    MeasureTheory.Integrable w MeasureTheory.volume →\n      w 0 = 0 →\n        ∀ (v : E),\n          ↑d * ∫ (z : E), w z * inner ℝ v (NonLocalLib.Kernel.BondHistory.axis z) ^ 2 =\n            (∫ (z : E), w z) * ‖v‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.BondHistory.axis_cancel",
+        "NonLocalLib.Kernel.BondHistory.axis_unit_of_ne",
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.trace"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.localized",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "theorem",
+      "start": 66,
+      "end": 99,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {Ω : Set E} {k : E → ℝ} {f : E → E} {D : ℝ},\n  MeasurableSet Ω →\n    NonLocalLib.Kernel.RadialMoment.Collar Ω D f →\n      (∀ (z : E), 0 ≤ k z) →\n        MeasureTheory.Integrable (NonLocalLib.Kernel.RadialMoment.pairDensity k f)\n            ((MeasureTheory.volume.restrict Ω).prod (MeasureTheory.volume.restrict Ω)) →\n          MeasureTheory.Integrable\n              (NonLocalLib.Kernel.RadialMoment.shifted\n                (NonLocalLib.Kernel.RadialMoment.short k D) f)\n              (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n            ∫ (p : E × E),\n                NonLocalLib.Kernel.RadialMoment.shifted\n                  (NonLocalLib.Kernel.RadialMoment.short k D) f\n                  p ∂MeasureTheory.volume.prod MeasureTheory.volume ≤\n              ∫ (p : E × E),\n                NonLocalLib.Kernel.RadialMoment.pairDensity k f\n                  p ∂(MeasureTheory.volume.restrict Ω).prod\n                  (MeasureTheory.volume.restrict Ω)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.Collar",
+        "NonLocalLib.Kernel.RadialMoment.Collar.localize",
+        "NonLocalLib.Kernel.RadialMoment.pairDensity",
+        "NonLocalLib.Kernel.RadialMoment.shear",
+        "NonLocalLib.Kernel.RadialMoment.shifted",
+        "NonLocalLib.Kernel.RadialMoment.short"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.moment",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.pairDensity",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E → ℝ) → (E → E) → E × E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.rotate",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 50,
+      "end": 59,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ} {v u : E},\n  NonLocalLib.Kernel.RadialMoment.Radial w →\n    ‖u‖ = ‖v‖ →\n      ∫ (z : E), w z * inner ℝ u (NonLocalLib.Kernel.BondHistory.axis z) ^ 2 =\n        ∫ (z : E), w z * inner ℝ v (NonLocalLib.Kernel.BondHistory.axis z) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.Radial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.shear",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "theorem",
+      "start": 58,
+      "end": 64,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  (k : E → ℝ) (f : E → E),\n  NonLocalLib.Kernel.RadialMoment.shifted k f =\n    NonLocalLib.Kernel.RadialMoment.pairDensity k f ∘ fun p => (p.2, p.2 + p.1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.pairDensity",
+        "NonLocalLib.Kernel.RadialMoment.shifted"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.shift_bound",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "theorem",
+      "start": 88,
+      "end": 101,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {d : ℕ} {k : E → ℝ} {f : E → E} {R D : ℝ} (b : OrthonormalBasis (Fin d) ℝ E),\n  0 ≤ R →\n    MeasureTheory.MemLp f 2 MeasureTheory.volume →\n      (∀ (x y : E), f x ≠ 0 → f y ≠ 0 → ‖y - x‖ < R) →\n        NonLocalLib.Kernel.RadialMoment.Radial k →\n          (∀ (z : E), 0 ≤ k z) →\n            (∀ (z : E), k z ≠ 0 → ‖z‖ ≤ D) →\n              MeasureTheory.Integrable (NonLocalLib.Kernel.RadialMoment.moment k)\n                  MeasureTheory.volume →\n                MeasureTheory.Integrable (NonLocalLib.Kernel.RadialMoment.shifted k f)\n                    (MeasureTheory.volume.prod MeasureTheory.volume) →\n                  (∫ (z : E), NonLocalLib.Kernel.RadialMoment.moment k z) *\n                      ∫ (x : E), ‖f x‖ ^ 2 ≤\n                    ↑d *\n                      ((R + D) ^ 2 *\n                        ∫ (p : E × E),\n                          NonLocalLib.Kernel.RadialMoment.shifted k f\n                            p ∂MeasureTheory.volume.prod MeasureTheory.volume)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.Radial.moment_radial",
+        "NonLocalLib.Kernel.RadialMoment.end_integrable",
+        "NonLocalLib.Kernel.RadialMoment.end_mass",
+        "NonLocalLib.Kernel.RadialMoment.endpoint",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.shift_slice",
+        "NonLocalLib.Kernel.RadialMoment.shifted"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.shift_slice",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "theorem",
+      "start": 67,
+      "end": 86,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {k : E → ℝ} {f : E → E} {R D : ℝ},\n  0 ≤ R →\n    MeasureTheory.MemLp f 2 MeasureTheory.volume →\n      (∀ (x y : E), f x ≠ 0 → f y ≠ 0 → ‖y - x‖ < R) →\n        (∀ (z : E), 0 ≤ k z) →\n          (∀ (z : E), k z ≠ 0 → ‖z‖ ≤ D) →\n            ∀ (z : E),\n              ∫ (x : E),\n                  NonLocalLib.Kernel.RadialMoment.endpoint\n                    (NonLocalLib.Kernel.RadialMoment.moment k) f (z, x) ≤\n                (R + D) ^ 2 *\n                  ∫ (x : E), NonLocalLib.Kernel.RadialMoment.shifted k f (z, x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.RadialMoment.endpoint",
+        "NonLocalLib.Kernel.RadialMoment.moment",
+        "NonLocalLib.Kernel.RadialMoment.shifted",
+        "NonLocalLib.Kernel.SupportedShift.Narrow",
+        "NonLocalLib.Kernel.SupportedShift.edge",
+        "NonLocalLib.Kernel.SupportedShift.jump_control",
+        "NonLocalLib.Kernel.SupportedShift.jumps",
+        "NonLocalLib.Kernel.SupportedShift.massSq"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.shifted",
+      "module": "NonLocalLib.Kernel.RadialShift",
+      "kind": "definition",
+      "start": 39,
+      "end": 40,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E → ℝ) → (E → E) → E × E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.short",
+      "module": "NonLocalLib.Kernel.RadialCollar",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → ℝ → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Kernel.RadialMoment.trace",
+      "module": "NonLocalLib.Kernel.RadialMoment",
+      "kind": "theorem",
+      "start": 61,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {w : E → ℝ} {u : E} {d : ℕ} (b : OrthonormalBasis (Fin d) ℝ E),\n  NonLocalLib.Kernel.RadialMoment.Radial w →\n    MeasureTheory.Integrable w MeasureTheory.volume →\n      w 0 = 0 →\n        ‖u‖ = 1 →\n          ↑d * ∫ (z : E), w z * inner ℝ u (NonLocalLib.Kernel.BondHistory.axis z) ^ 2 =\n            ∫ (z : E), w z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.BondHistory.axis",
+        "NonLocalLib.Kernel.BondHistory.axis_unit_of_ne",
+        "NonLocalLib.Kernel.RadialMoment.Radial",
+        "NonLocalLib.Kernel.RadialMoment.angular_integrable",
+        "NonLocalLib.Kernel.RadialMoment.rotate"
+      ]
+    },
+    {
       "name": "NonLocalLib.Kernel.RadialPotential.Small",
       "module": "NonLocalLib.Kernel.RadialPotential",
       "kind": "definition",
@@ -566648,16 +569271,16 @@
     }
   ],
   "counts": {
-    "kernelTheorems": 1761,
-    "usedKernelTheorems": 1666,
-    "applicationTheorems": 16836,
-    "mappedTheorems": 1402,
+    "kernelTheorems": 1788,
+    "usedKernelTheorems": 1693,
+    "applicationTheorems": 16894,
+    "mappedTheorems": 1407,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "7e92ae8d04974150425ec769e8182a35ccd5426c156a226072177d9ea8b4f4b3",
+    "NonLocalLib/Application.lean": "f5966331543568c3ec2b714897169638fd78e2702daf2152007df51fd597add9",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -570550,7 +573173,23 @@
     "NonLocalLib/Application/P4Elastic.lean": "aba6b7ce5686ffd6a9e6bb29a96ec9b4501f379d258c35a2482b18c7bbdc7e5f",
     "NonLocalLib/Application/P5.lean": "8db258d30577abe8f566ee7f573731ef885b6d1a9265576e5f75027136ef0aec",
     "NonLocalLib/Application/P5Compact.lean": "c33ca36cd1740f1e8a982c50138c594c3caa2ee4760b2a7b01c71045607926b7",
+    "NonLocalLib/Application/P5Criterion.lean": "a03a56115724538c306cfd256adee845d471c06492b2d4ac8fbbc4ad2ae34921",
     "NonLocalLib/Application/P5Gap.lean": "57636757a4d2367d638e282141d9e7b5c8bf9178ba7ff258096c9ae6fd3a9931",
+    "NonLocalLib/Application/P5Inner.lean": "87b13731b6d155bf585863cd005a76a3d1a3134f011d9eab95e1925e796ac90c",
+    "NonLocalLib/Application/P5Interior.lean": "33f7ba5abaab208ddde6516d47e7d32719d1321eb278d28e834397d3ded6c734",
+    "NonLocalLib/Application/P5Mass.lean": "ed85ed6f47c2b355ffa528b7b3c43236c1ea5ec8dfa0c31c72b30bef4df046a9",
+    "NonLocalLib/Application/P5Minorant.lean": "cd7d08be63f03095f9f87ef748e5c971ebbd97b73707a4b1b999b7d6a5333624",
+    "NonLocalLib/Application/P5Moment.lean": "8e25bf398a722abc1918c778dca0c0b42eef4cce2d838ef52e06c445c852bfee",
+    "NonLocalLib/Application/P5Norm.lean": "eda017351d64de95e3b1cf276a5a170f199967214c128103e9d72f2ad57bebfb",
+    "NonLocalLib/Application/P5ProjectedControl.lean": "a695147091c281fd43ec8f02ea3bbe11d90e4f04eca2c1094bd3f8891c954b7e",
+    "NonLocalLib/Application/P5ProjectedRows.lean": "df361c26713312c750e177f358c8fbfe68a52a4ed43f09903cc685e7814401c7",
+    "NonLocalLib/Application/P5SignedCompact.lean": "1994e5a871f9f3ca77d05df87da5e9ab19bfa19843e4a0aa1f5e3ede3a8f9f3f",
+    "NonLocalLib/Application/P5SignedLimit.lean": "e72bca6ab93e15523a82b1c29e695f8402cbd39b2e657e6b5d8343ee419921f0",
+    "NonLocalLib/Application/P5SignedPair.lean": "9f71e1b06ce5104569f7215f01990923a376ba9872928946f5d51d3b9ecd8662",
+    "NonLocalLib/Application/P5SmallRatio.lean": "d8857dce6bdb249d72decbe221b79a83c7f370344ec390eec08473ccc299443d",
+    "NonLocalLib/Application/P5SmoothCore.lean": "044635c86bd5d4da75a7632dfed25dc4e654a0d40114685e8bed833e246ec888",
+    "NonLocalLib/Application/P5StrongEmbedding.lean": "845ce2635f95c521f3886f97a01f682a251fca9cc3f82f5d39a24b01d7593770",
+    "NonLocalLib/Application/P5ZeroMass.lean": "58926efb6c7092003a5e675e9cf658767b67546ab150dfe614644de91bd57f24",
     "NonLocalLib/Application/P6.lean": "ccb412bb69e47063c76132f6356545630ff862aac06f3cef6ea3ad7ff867ffc6",
     "NonLocalLib/Application/P6Coercivity.lean": "51bb140a2ffcc1b5719ca3d9f3b48fbd2b6cbf227b790f264a1aed2752026189",
     "NonLocalLib/Application/P6Comparison.lean": "403110b7e75dc44b70702c829f9ca53fd7c35557825619944d64da55b184ec82",
@@ -570836,11 +573475,12 @@
     "NonLocalLib/Application/T2Suprema.lean": "da3e6822114df59806f565ff3d5ab2ffd23209fe39fdf96df68c811f5e53f503",
     "NonLocalLib/Application/T2Transport.lean": "b9cc479a1bba638ab95383ee4b0d8348fdbfaa9cc3f24c01e07611f563f7a9ee",
     "NonLocalLib/Application/T2TwoLimits.lean": "85254c561fc09ab5334f00f29be6791975e1781fd60314b2f72f4560f15b0368",
-    "NonLocalLib/Kernel.lean": "a247098e1da4b91a456abd57a676686f4b86aa0ad1919c53f97eafc75814a3cb",
+    "NonLocalLib/Kernel.lean": "c1c101337ce6d0cb87684fea19a1f82ddf228d33c9fe3331b76056fed0f749b8",
     "NonLocalLib/Kernel/ACGrowth.lean": "34108092374db8c187d9e6d0087ecccd9be6e7fd0e0f51d6a5ebcd1aa3e79bb7",
     "NonLocalLib/Kernel/Angular.lean": "9162d945f9d387a08a7fa4e34657f2700637b07565d1899fbd79b240a5c1a884",
     "NonLocalLib/Kernel/AngularAverage.lean": "a6922fbd1a3aad9068f7b7876ea3174ba9b006cf1e7566671cfc12a94c55e3b1",
     "NonLocalLib/Kernel/AngularTransform.lean": "ba6179efbd79275eacff98bca4bd6cdde87c77fcb2069d62eabf3d6501928c50",
+    "NonLocalLib/Kernel/AverageLimit.lean": "a306f4702c0d443012bc96ab9eac98eefcfb6f79c4f5ade9c769b67dfc6b4342",
     "NonLocalLib/Kernel/Balance.lean": "99d20f8ea5b8262f9996653306dd6a850f4a727b96fe3ff7dff23efdcfc1fe8f",
     "NonLocalLib/Kernel/BallProfile.lean": "e320e8438b6f0087acce382c58633378fd95cffa818967209e5a0791eb03b285",
     "NonLocalLib/Kernel/Barrier.lean": "26d3dd8e178fae0c732bc9eef6dce447a8ada3454d834207ba5068834c706cb1",
@@ -570865,6 +573505,7 @@
     "NonLocalLib/Kernel/Boundary.lean": "918837fd3e24e8ea0efc03473e1fdf1635e00fa0d1d4e0185b34fc86a126e763",
     "NonLocalLib/Kernel/BoundaryHolder.lean": "5a914222cedbf706ec7b9327beb00c0f9cb8a4611340880742825055c7f04e03",
     "NonLocalLib/Kernel/BoundaryQuotient.lean": "c75e23f6f3defc464498bf17846c2baafa5a4becc20e699f7462147dd6b9c23e",
+    "NonLocalLib/Kernel/BoundedAverage.lean": "15e6371dd80896a68ef77c971cebdb100fe4107cbbf138434b122c6dee7fcd9b",
     "NonLocalLib/Kernel/BoundedJumps.lean": "9f714ac8533fca01af5a39f3844ceae69386d3a61318b19c3192f59bbc4fc19f",
     "NonLocalLib/Kernel/BoundedRecovery.lean": "d52a65d5d2dba02fbdbccdca0cd17305911909e6e29eaaebb39e884a8d34e834",
     "NonLocalLib/Kernel/CFBallCut.lean": "6ab711dbea3ce758ee85b9af282345c6dfaf6080817981c2cd10a13c964ebe50",
@@ -570956,6 +573597,7 @@
     "NonLocalLib/Kernel/InverseContinuity.lean": "74c6a5373e50bf4212c0f98745e3431b68f08c98a35986de50272a8a60f5155c",
     "NonLocalLib/Kernel/Isotropic.lean": "36b59a7ec95fceb75f498a0741003fa9e58f0177a4748edc32aff238c3bdfd23",
     "NonLocalLib/Kernel/Jump.lean": "f012ffc043a247a084ffe701f36d21c45bbea7ba4fa0ec392b60cb6e9c27ed42",
+    "NonLocalLib/Kernel/JumpBilinear.lean": "75176be2fe0a0311e5c1675d0225ac5ade72603aee3f276536b34d7208bb500c",
     "NonLocalLib/Kernel/JumpEnergy.lean": "d195baf55342ebc6629b4baec3ead714de317ba723617585a928039ba2ad16f5",
     "NonLocalLib/Kernel/JumpSpace.lean": "edfb3b439cdce3cabefb7c4f2de4a5b61712a927f8c6f04be535a44300d774e5",
     "NonLocalLib/Kernel/KernelPerturbation.lean": "e426e92b0d18a415ff74ad38451893cdd5d9c1344808c13f514358689ac21fe7",
@@ -571015,18 +573657,21 @@
     "NonLocalLib/Kernel/PucciComparison.lean": "a2faeade85f0ec635c7746e92ecbeb281cc843c4a6e71ffed8916dae597a2c01",
     "NonLocalLib/Kernel/Quadrature.lean": "c30a038c2818027773d0187eff408a215628b08f9c632206e5156d6ed48bec0e",
     "NonLocalLib/Kernel/RadialCoefficients.lean": "06bae724cd1b4601deca2627af79895163db34f6ea922c1a621c18e36a4a33ae",
+    "NonLocalLib/Kernel/RadialCollar.lean": "769958e12059162a64b6c95d994bb6914066dc03c76c5c79e5e5dd9496619cd1",
     "NonLocalLib/Kernel/RadialCommutation.lean": "704a2b3f4b9e1e346db7a8d1275c1f9538a8ffd6167ad3e7932c0dbdf6695077",
     "NonLocalLib/Kernel/RadialDerivative.lean": "6ce63d84e5e3e2382aa7364d4bdfc8b9aa66ffbaf86a4399a4ad67ce8314a7d0",
     "NonLocalLib/Kernel/RadialEnergy.lean": "a1826e0ae67a0f0ba65163b4123ddd1d4b989dfd803d7b43027c385341bb400e",
     "NonLocalLib/Kernel/RadialExtension.lean": "0ba88d15ff84a89ffd718924e3d2157dba19dac70ad03cf83e30ed0769723f59",
     "NonLocalLib/Kernel/RadialFourier.lean": "498ccbd4b3d7e4b56821dcc0870b2e9fec4bed85ced1a8819363a13962e1b90e",
     "NonLocalLib/Kernel/RadialIntegral.lean": "edf673e44b09010d779fad2ec13061e00b6348ae4c05f09b68ace5f57b3a6a89",
+    "NonLocalLib/Kernel/RadialMoment.lean": "86631724163e0cb1b60495119f8679c2941b6eddb538278715cfbcf354a6db81",
     "NonLocalLib/Kernel/RadialOrder.lean": "9537e5187c0006d2ed494969077c48e8db0551d0ba32645831ec08520feb571e",
     "NonLocalLib/Kernel/RadialOrderMap.lean": "e575a87764eb360784bcaf01cc147c9c8bffbde7605fd207fa3e389a7b7830e0",
     "NonLocalLib/Kernel/RadialPairing.lean": "c6701a78ff2f5046c1d18c6e28df9490e15d22ef35c18bf229696f4dbccf8151",
     "NonLocalLib/Kernel/RadialPotential.lean": "314bbea48f8248e210338e347d99eac6096f3660109ebc6ba98b8b5fdab809e2",
     "NonLocalLib/Kernel/RadialPrincipalValue.lean": "7fea099723a94707e2840e0897f04e09e904005f78859be03c78ad5999659cb5",
     "NonLocalLib/Kernel/RadialRealization.lean": "68ebdb855d4aeb592b9375a50b99a0da863a3df32b51594ac827872f510a9f80",
+    "NonLocalLib/Kernel/RadialShift.lean": "d4e351183aefe98610145608cb8fd1479e0ac7e23aa7b290fa94640ef4b0cdae",
     "NonLocalLib/Kernel/RadialSobolev.lean": "c9aaccc34cdebf4fc6f233a44daee9c1bab071c4ad7ae755c7b7af32b1efa8d3",
     "NonLocalLib/Kernel/RadialSystem.lean": "83c759f7d10b37d60773991c84be057fa142d510765fe8339a19bee6cf6112d1",
     "NonLocalLib/Kernel/RadialTransform.lean": "db9b002c8b5b6f96a2dd0b3c3391213d32644df5ca2cc6042efe769049a8b4d9",
@@ -571122,5 +573767,5 @@
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
     "targets.json": "dd9eef225358c628f92ddc4f23efaea16896a3f141a0166517696042be9cc9f1"
   },
-  "digest": "09c99c7017512d182ae628e52b518dd6a989bc0a1e7a5bf71c9e742458cf2d25"
+  "digest": "7ab000b938d43c0c9a25d462eb65ec0e7a482757b99440ca8a86e9e954aa22df"
 }

@@ -4,6 +4,7 @@ public import NonLocalLib.Kernel.ACGrowth
 public import NonLocalLib.Kernel.Angular
 public import NonLocalLib.Kernel.AngularAverage
 public import NonLocalLib.Kernel.AngularTransform
+public import NonLocalLib.Kernel.AverageLimit
 public import NonLocalLib.Kernel.Balance
 public import NonLocalLib.Kernel.BallProfile
 public import NonLocalLib.Kernel.Barrier
@@ -28,6 +29,7 @@ public import NonLocalLib.Kernel.BondWeak
 public import NonLocalLib.Kernel.Boundary
 public import NonLocalLib.Kernel.BoundaryHolder
 public import NonLocalLib.Kernel.BoundaryQuotient
+public import NonLocalLib.Kernel.BoundedAverage
 public import NonLocalLib.Kernel.BoundedJumps
 public import NonLocalLib.Kernel.BoundedRecovery
 public import NonLocalLib.Kernel.CFBallCut
@@ -119,6 +121,7 @@ public import NonLocalLib.Kernel.InverseClock
 public import NonLocalLib.Kernel.InverseContinuity
 public import NonLocalLib.Kernel.Isotropic
 public import NonLocalLib.Kernel.Jump
+public import NonLocalLib.Kernel.JumpBilinear
 public import NonLocalLib.Kernel.JumpEnergy
 public import NonLocalLib.Kernel.JumpSpace
 public import NonLocalLib.Kernel.KernelPerturbation
@@ -178,18 +181,21 @@ public import NonLocalLib.Kernel.Pucci
 public import NonLocalLib.Kernel.PucciComparison
 public import NonLocalLib.Kernel.Quadrature
 public import NonLocalLib.Kernel.RadialCoefficients
+public import NonLocalLib.Kernel.RadialCollar
 public import NonLocalLib.Kernel.RadialCommutation
 public import NonLocalLib.Kernel.RadialDerivative
 public import NonLocalLib.Kernel.RadialEnergy
 public import NonLocalLib.Kernel.RadialExtension
 public import NonLocalLib.Kernel.RadialFourier
 public import NonLocalLib.Kernel.RadialIntegral
+public import NonLocalLib.Kernel.RadialMoment
 public import NonLocalLib.Kernel.RadialOrder
 public import NonLocalLib.Kernel.RadialOrderMap
 public import NonLocalLib.Kernel.RadialPairing
 public import NonLocalLib.Kernel.RadialPotential
 public import NonLocalLib.Kernel.RadialPrincipalValue
 public import NonLocalLib.Kernel.RadialRealization
+public import NonLocalLib.Kernel.RadialShift
 public import NonLocalLib.Kernel.RadialSobolev
 public import NonLocalLib.Kernel.RadialSystem
 public import NonLocalLib.Kernel.RadialTransform
