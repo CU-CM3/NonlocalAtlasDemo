@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 48296,
+  "constants": 48502,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -535,6 +535,7 @@
     "Mathlib.Data.Fintype.Pi",
     "Mathlib.Data.Fintype.Prod",
     "Mathlib.Data.Fintype.Sets",
+    "Mathlib.Data.Fintype.Sum",
     "Mathlib.Data.Int.Cast.Basic",
     "Mathlib.Data.Int.Cast.Defs",
     "Mathlib.Data.Int.Cast.Field",
@@ -559,6 +560,7 @@
     "Mathlib.Data.Nat.Factorial.Basic",
     "Mathlib.Data.Nat.Find",
     "Mathlib.Data.Nat.Init",
+    "Mathlib.Data.Nat.Log",
     "Mathlib.Data.Prod.Basic",
     "Mathlib.Data.Quot",
     "Mathlib.Data.Rat.Defs",
@@ -681,6 +683,7 @@
     "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
     "Mathlib.MeasureTheory.Function.ContinuousMapDense",
     "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+    "Mathlib.MeasureTheory.Function.EssSup",
     "Mathlib.MeasureTheory.Function.Floor",
     "Mathlib.MeasureTheory.Function.Holder",
     "Mathlib.MeasureTheory.Function.Jacobian",
@@ -743,6 +746,7 @@
     "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Integral.Lebesgue.Countable",
     "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Map",
     "Mathlib.MeasureTheory.Integral.Lebesgue.Markov",
@@ -2961,6 +2965,34 @@
       "NonLocalLib.Application.G8Saturation",
       "NonLocalLib.Application.G8Shrinking",
       "NonLocalLib.Application.G8Trace",
+      "NonLocalLib.Application.G8VoidsAllSizes",
+      "NonLocalLib.Application.G8VoidsAvoid",
+      "NonLocalLib.Application.G8VoidsBound",
+      "NonLocalLib.Application.G8VoidsBuffer",
+      "NonLocalLib.Application.G8VoidsChance",
+      "NonLocalLib.Application.G8VoidsCompare",
+      "NonLocalLib.Application.G8VoidsCutoff",
+      "NonLocalLib.Application.G8VoidsDensity",
+      "NonLocalLib.Application.G8VoidsDyadic",
+      "NonLocalLib.Application.G8VoidsEdge",
+      "NonLocalLib.Application.G8VoidsField",
+      "NonLocalLib.Application.G8VoidsGraph",
+      "NonLocalLib.Application.G8VoidsHoles",
+      "NonLocalLib.Application.G8VoidsLabels",
+      "NonLocalLib.Application.G8VoidsMaps",
+      "NonLocalLib.Application.G8VoidsMeans",
+      "NonLocalLib.Application.G8VoidsNeighbors",
+      "NonLocalLib.Application.G8VoidsOverlap",
+      "NonLocalLib.Application.G8VoidsPairs",
+      "NonLocalLib.Application.G8VoidsPull",
+      "NonLocalLib.Application.G8VoidsResults",
+      "NonLocalLib.Application.G8VoidsRow",
+      "NonLocalLib.Application.G8VoidsScales",
+      "NonLocalLib.Application.G8VoidsSelection",
+      "NonLocalLib.Application.G8VoidsSmall",
+      "NonLocalLib.Application.G8VoidsTransfer",
+      "NonLocalLib.Application.G8VoidsTrialSum",
+      "NonLocalLib.Application.G8VoidsVariance",
       "NonLocalLib.Application.G8WeakLabels",
       "NonLocalLib.Application.H1",
       "NonLocalLib.Application.H10",
@@ -17965,6 +17997,212 @@
       "Mathlib.Tactic.Linarith",
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring"
+    ],
+    "NonLocalLib.Application.G8VoidsAllSizes": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsDyadic"
+    ],
+    "NonLocalLib.Application.G8VoidsAvoid": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Probability.Independence.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8Energy"
+    ],
+    "NonLocalLib.Application.G8VoidsBound": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsCompare"
+    ],
+    "NonLocalLib.Application.G8VoidsBuffer": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsTrialSum"
+    ],
+    "NonLocalLib.Application.G8VoidsChance": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsHoles",
+      "NonLocalLib.Application.G8VoidsVariance"
+    ],
+    "NonLocalLib.Application.G8VoidsCompare": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsField"
+    ],
+    "NonLocalLib.Application.G8VoidsCutoff": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsSelection"
+    ],
+    "NonLocalLib.Application.G8VoidsDensity": [
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsAllSizes",
+      "NonLocalLib.Application.G8VoidsMaps"
+    ],
+    "NonLocalLib.Application.G8VoidsDyadic": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsChance",
+      "NonLocalLib.Application.G8VoidsScales"
+    ],
+    "NonLocalLib.Application.G8VoidsEdge": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsNeighbors"
+    ],
+    "NonLocalLib.Application.G8VoidsField": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsBuffer"
+    ],
+    "NonLocalLib.Application.G8VoidsGraph": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsResults"
+    ],
+    "NonLocalLib.Application.G8VoidsHoles": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsOverlap"
+    ],
+    "NonLocalLib.Application.G8VoidsLabels": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsBound",
+      "NonLocalLib.Application.G8VoidsCutoff"
+    ],
+    "NonLocalLib.Application.G8VoidsMaps": [
+      "Mathlib.MeasureTheory.Function.EssSup",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsDyadic"
+    ],
+    "NonLocalLib.Application.G8VoidsMeans": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsAvoid"
+    ],
+    "NonLocalLib.Application.G8VoidsNeighbors": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsSmall"
+    ],
+    "NonLocalLib.Application.G8VoidsOverlap": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsPairs"
+    ],
+    "NonLocalLib.Application.G8VoidsPairs": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsMeans"
+    ],
+    "NonLocalLib.Application.G8VoidsPull": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsGraph"
+    ],
+    "NonLocalLib.Application.G8VoidsResults": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsDensity"
+    ],
+    "NonLocalLib.Application.G8VoidsRow": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsPull"
+    ],
+    "NonLocalLib.Application.G8VoidsScales": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsVariance"
+    ],
+    "NonLocalLib.Application.G8VoidsSelection": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsTransfer"
+    ],
+    "NonLocalLib.Application.G8VoidsSmall": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsSelection"
+    ],
+    "NonLocalLib.Application.G8VoidsTransfer": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsRow"
+    ],
+    "NonLocalLib.Application.G8VoidsTrialSum": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsEdge"
+    ],
+    "NonLocalLib.Application.G8VoidsVariance": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G8VoidsOverlap"
     ],
     "NonLocalLib.Application.G8WeakLabels": [
       "Mathlib.Tactic.FieldSimp",
@@ -232348,6 +232586,2082 @@
         "NonLocalLib.Application.G8.Interior.vanish_large",
         "NonLocalLib.Application.G8.Interior.weight",
         "NonLocalLib.Application.G8.Interior.weight_smooth"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Band",
+      "module": "NonLocalLib.Application.G8VoidsSelection",
+      "kind": "definition",
+      "start": 33,
+      "end": 35,
+      "signature": "{E : Type u_1} →\n  [inst : MeasurableSpace E] →\n    [MetricSpace E] → MeasureTheory.Measure E → (ℕ → E) → (ℕ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.cost",
+        "NonLocalLib.Application.G8.Voids.empirical"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Band.select",
+      "module": "NonLocalLib.Application.G8VoidsSelection",
+      "kind": "theorem",
+      "start": 41,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] {z : ℕ → E}\n  {μ : MeasureTheory.Measure E} {e : ℕ → ℝ},\n  NonLocalLib.Application.G8.Voids.Band μ z e →\n    ∃ T,\n      ∀ᶠ (n : ℕ) in Filter.atTop, NonLocalLib.Application.G8.Voids.Fits μ z n (e n) (T n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Band",
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.cost",
+        "NonLocalLib.Application.G8.Voids.displacement",
+        "NonLocalLib.Application.G8.Voids.empirical"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "inductive",
+      "start": 31,
+      "end": 34,
+      "signature": "{E : Type u_1} → {ι : Type u_2} → [MetricSpace E] → Set E → (ι → E) → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer.location",
+      "module": "NonLocalLib.Application.G8VoidsCompare",
+      "kind": "theorem",
+      "start": 38,
+      "end": 45,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] {L : ι → E} {D : Set E} {a : ℝ},\n  NonLocalLib.Application.G8.Voids.Buffer D L a →\n    NonLocalLib.Application.G8.Voids.shell L a ⊆ D \\ Set.range L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.shell"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer.off",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "theorem",
+      "start": 57,
+      "end": 59,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {x : E} {D : Set E} {a : ℝ},\n  NonLocalLib.Application.G8.Voids.Buffer D L a →\n    ∀ (g : ι → ℝ),\n      (∀ (i : ι), 2 * a ≤ dist x (L i)) →\n        NonLocalLib.Application.G8.Voids.field L g a x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.tent",
+        "NonLocalLib.Application.G8.Voids.tent_off"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer.on",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "theorem",
+      "start": 45,
+      "end": 54,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {x : E} {D : Set E} {a : ℝ},\n  NonLocalLib.Application.G8.Voids.Buffer D L a →\n    ∀ (g : ι → ℝ) (i : ι),\n      dist x (L i) ≤ a → NonLocalLib.Application.G8.Voids.field L g a x = g i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.tent",
+        "NonLocalLib.Application.G8.Voids.tent_off",
+        "NonLocalLib.Application.G8.Voids.tent_on"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer.trials",
+      "module": "NonLocalLib.Application.G8VoidsCompare",
+      "kind": "theorem",
+      "start": 48,
+      "end": 65,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {D : Set E} {e : ℕ → ℝ} {W : ℕ → E → ENNReal} {γ : E → ℝ} {a : ℝ} [ProperSpace E],\n  NonLocalLib.Application.G8.Voids.Buffer D L a →\n    ∀ (g : ι → ℝ),\n      ContinuousOn γ (D \\ Set.range L) →\n        (∀ (n : ℕ), ∀ x ∈ D \\ Set.range L, W n x ≤ ENNReal.ofReal (γ x)) →\n          Filter.Tendsto e Filter.atTop (nhds 0) →\n            ∃ C,\n              C ≠ ⊤ ∧\n                ∀ᶠ (n : ℕ) in Filter.atTop,\n                  NonLocalLib.Application.G8.Voids.Trial L g\n                    (NonLocalLib.Application.G8.Voids.field L g a) (W n) (e n) C\n                    (NonLocalLib.Application.G8.Voids.lip g a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.Buffer.location",
+        "NonLocalLib.Application.G8.Voids.Buffer.on",
+        "NonLocalLib.Application.G8.Voids.Buffer.where_changes",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.extension_bound",
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.lip",
+        "NonLocalLib.Application.G8.Voids.shell",
+        "NonLocalLib.Application.G8.Voids.shell_compact"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Buffer.where_changes",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "theorem",
+      "start": 65,
+      "end": 81,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {x : E} {D : Set E} {a : ℝ},\n  NonLocalLib.Application.G8.Voids.Buffer D L a →\n    ∀ (g : ι → ℝ) {y : E},\n      dist y x ≤ a / 2 →\n        NonLocalLib.Application.G8.Voids.field L g a y ≠\n            NonLocalLib.Application.G8.Voids.field L g a x →\n          x ∈ NonLocalLib.Application.G8.Voids.shell L a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.Buffer.off",
+        "NonLocalLib.Application.G8.Voids.Buffer.on",
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.shell"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Fits",
+      "module": "NonLocalLib.Application.G8VoidsSelection",
+      "kind": "definition",
+      "start": 37,
+      "end": 38,
+      "signature": "{E : Type u_1} →\n  [inst : MeasurableSpace E] →\n    [MetricSpace E] → MeasureTheory.Measure E → (ℕ → E) → ℕ → ℝ → (E → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Growth",
+      "module": "NonLocalLib.Application.G8VoidsChance",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{E : Type u_2} →\n  [inst : MeasurableSpace E] → [MetricSpace E] → MeasureTheory.Measure E → ℕ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Minimizes",
+      "module": "NonLocalLib.Application.G8VoidsCompare",
+      "kind": "definition",
+      "start": 67,
+      "end": 70,
+      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    [MetricSpace E] →\n      [Fintype ι] →\n        (ℕ → E) → (ι → E) → (ι → ℝ) → ℕ → ℕ → (ℝ → ℝ) → ℝ → (E → ENNReal) → (E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.graph"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Profile",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "inductive",
+      "start": 31,
+      "end": 34,
+      "signature": "(ℝ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "inductive",
+      "start": 30,
+      "end": 32,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] →\n      [inst_1 : MeasurableSpace E] →\n        MeasureTheory.Measure X → MeasureTheory.Measure E → (ℕ → X → E) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.all_sizes",
+      "module": "NonLocalLib.Application.G8VoidsAllSizes",
+      "kind": "theorem",
+      "start": 58,
+      "end": 64,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] [SecondCountableTopology E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {Z : ℕ → X → E} {d : ℕ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    NonLocalLib.Application.G8.Voids.Growth μ d K →\n      d ≠ 0 →\n        0 < K →\n          ∀ᵐ (ω : X) ∂P,\n            ∀ᶠ (n : ℕ) in Filter.atTop,\n              ∃ N r,\n                n ≤ N ∧\n                  NonLocalLib.Application.G8.Voids.factor d K *\n                        NonLocalLib.Application.G8.Voids.scale d n ≤\n                      r ∧\n                    NonLocalLib.Application.G8.Voids.uncovered μ Z N r ω ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.dyadic",
+        "NonLocalLib.Application.G8.Voids.blocks",
+        "NonLocalLib.Application.G8.Voids.factor",
+        "NonLocalLib.Application.G8.Voids.interp",
+        "NonLocalLib.Application.G8.Voids.rad",
+        "NonLocalLib.Application.G8.Voids.scale",
+        "NonLocalLib.Application.G8.Voids.uncovered"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.balls",
+      "module": "NonLocalLib.Application.G8VoidsHoles",
+      "kind": "theorem",
+      "start": 30,
+      "end": 43,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] [SecondCountableTopology E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E} {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) (r : ℝ),\n      NonLocalLib.Application.G8.Voids.UnitKernel\n        (NonLocalLib.Application.G8.Voids.emptyBall Z n r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.emptyBall",
+        "NonLocalLib.Application.G8.Voids.voidAt",
+        "NonLocalLib.Application.G8.Voids.void_iff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.coverage",
+      "module": "NonLocalLib.Application.G8VoidsChance",
+      "kind": "theorem",
+      "start": 44,
+      "end": 52,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] [SecondCountableTopology E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {Z : ℕ → X → E} {r : ℝ} {d : ℕ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    NonLocalLib.Application.G8.Voids.Growth μ d K →\n      0 < r →\n        K * r ^ d ≤ 1 / 2 →\n          ∀ (n : ℕ),\n            P.real {ω | NonLocalLib.Application.G8.Voids.uncovered μ Z n r ω = 0} ≤\n              K * (2 * r) ^ d / Real.exp (↑n * -(2 * (K * r ^ d))) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.balls",
+        "NonLocalLib.Application.G8.Voids.Sample.disjoint",
+        "NonLocalLib.Application.G8.Voids.Sample.fixed",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.zeros",
+        "NonLocalLib.Application.G8.Voids.chance",
+        "NonLocalLib.Application.G8.Voids.emptyBall",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.joint",
+        "NonLocalLib.Application.G8.Voids.uncovered"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.disjoint",
+      "module": "NonLocalLib.Application.G8VoidsHoles",
+      "kind": "theorem",
+      "start": 52,
+      "end": 67,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] {P : MeasureTheory.Measure X}\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) (r : ℝ) (x y : E),\n      y ∉ Metric.ball x (2 * r) →\n        NonLocalLib.Application.G8.Voids.joint P\n            (NonLocalLib.Application.G8.Voids.emptyBall Z n r) x y ≤\n          NonLocalLib.Application.G8.Voids.flipMean P\n              (NonLocalLib.Application.G8.Voids.emptyBall Z n r) x *\n            NonLocalLib.Application.G8.Voids.flipMean P\n              (NonLocalLib.Application.G8.Voids.emptyBall Z n r) y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.event",
+        "NonLocalLib.Application.G8.Voids.Sample.fixed",
+        "NonLocalLib.Application.G8.Voids.Sample.negative",
+        "NonLocalLib.Application.G8.Voids.Sample.probability",
+        "NonLocalLib.Application.G8.Voids.emptyBall",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.joint",
+        "NonLocalLib.Application.G8.Voids.voidAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.dyadic",
+      "module": "NonLocalLib.Application.G8VoidsDyadic",
+      "kind": "theorem",
+      "start": 29,
+      "end": 46,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] [SecondCountableTopology E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {Z : ℕ → X → E} {d : ℕ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    NonLocalLib.Application.G8.Voids.Growth μ d K →\n      d ≠ 0 →\n        0 < K →\n          ∀ᵐ (ω : X) ∂P,\n            ∀ᶠ (k : ℕ) in Filter.atTop,\n              NonLocalLib.Application.G8.Voids.uncovered μ Z (2 ^ k)\n                  (NonLocalLib.Application.G8.Voids.rad d K k) ω ≠\n                0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.coverage",
+        "NonLocalLib.Application.G8.Voids.chance_eq",
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.fraction",
+        "NonLocalLib.Application.G8.Voids.geometric",
+        "NonLocalLib.Application.G8.Voids.rad",
+        "NonLocalLib.Application.G8.Voids.rad_pos",
+        "NonLocalLib.Application.G8.Voids.rad_pow",
+        "NonLocalLib.Application.G8.Voids.ratio",
+        "NonLocalLib.Application.G8.Voids.small",
+        "NonLocalLib.Application.G8.Voids.uncovered"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.event",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "theorem",
+      "start": 44,
+      "end": 47,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E} {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) {B : Set E},\n      MeasurableSet B → MeasurableSet (NonLocalLib.Application.G8.Voids.voidAt Z n B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.voidAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.fixed",
+      "module": "NonLocalLib.Application.G8VoidsHoles",
+      "kind": "theorem",
+      "start": 46,
+      "end": 49,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  [inst_2 : MetricSpace E] [BorelSpace E] {P : MeasureTheory.Measure X}\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) (r : ℝ) (x : E),\n      NonLocalLib.Application.G8.Voids.flipMean P\n          (NonLocalLib.Application.G8.Voids.emptyBall Z n r) x =\n        (1 - μ.real (Metric.ball x r)) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.event",
+        "NonLocalLib.Application.G8.Voids.Sample.probability",
+        "NonLocalLib.Application.G8.Voids.emptyBall",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.voidAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.negative",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "theorem",
+      "start": 62,
+      "end": 74,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure μ] {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) {B C : Set E},\n      MeasurableSet B →\n        MeasurableSet C →\n          Disjoint B C →\n            P.real\n                (NonLocalLib.Application.G8.Voids.voidAt Z n B ∩\n                  NonLocalLib.Application.G8.Voids.voidAt Z n C) ≤\n              P.real (NonLocalLib.Application.G8.Voids.voidAt Z n B) *\n                P.real (NonLocalLib.Application.G8.Voids.voidAt Z n C)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.probability",
+        "NonLocalLib.Application.G8.Voids.voidAt",
+        "NonLocalLib.Application.G8.Voids.void_iff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Sample.probability",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "theorem",
+      "start": 50,
+      "end": 59,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure μ] {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    ∀ (n : ℕ) {B : Set E},\n      MeasurableSet B →\n        P.real (NonLocalLib.Application.G8.Voids.voidAt Z n B) = (1 - μ.real B) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.voidAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "inductive",
+      "start": 36,
+      "end": 43,
+      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    [MetricSpace E] → (ι → E) → (ι → ℝ) → (E → ℝ) → (E → ENNReal) → ℝ → ENNReal → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.at_site",
+      "module": "NonLocalLib.Application.G8VoidsTrialSum",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] {L : ι → E} {g : ι → ℝ} {r : ℝ}\n  {w : E → ENNReal} {C : ENNReal} {v : E → ℝ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K → 0 < r → ∀ (i : ι), v (L i) = g i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Trial"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.edge",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "theorem",
+      "start": 59,
+      "end": 80,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {r : ℝ} {w : E → ENNReal} {C : ENNReal} {v : E → ℝ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K →\n    NonLocalLib.Application.G8.Voids.Profile η →\n      0 < r →\n        ∀ (x y : E),\n          NonLocalLib.Application.G8.Voids.bond η r w v x y ≤\n            NonLocalLib.Application.G8.Voids.edgeCost η C K * ENNReal.ofReal r ^ 2 *\n              (Metric.closedBall x (2 * r)).indicator (fun x => 1) y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.beyond",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.edgeCost",
+        "NonLocalLib.Application.G8.Voids.equal_cost",
+        "NonLocalLib.Application.G8.Voids.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.from_site",
+      "module": "NonLocalLib.Application.G8VoidsTrialSum",
+      "kind": "theorem",
+      "start": 36,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {r : ℝ} {w : E → ENNReal} {C : ENNReal} {v : E → ℝ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K →\n    NonLocalLib.Application.G8.Voids.Profile η →\n      0 < r → ∀ (i : ι) (y : E), NonLocalLib.Application.G8.Voids.bond η r w v (L i) y = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.Trial.at_site",
+        "NonLocalLib.Application.G8.Voids.beyond",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.equal_cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.graph_bound",
+      "module": "NonLocalLib.Application.G8VoidsTrialSum",
+      "kind": "theorem",
+      "start": 59,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MeasurableSpace E] [inst_1 : MetricSpace E]\n  [BorelSpace E] [inst_3 : Fintype ι] {z : ℕ → E} {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {μ : MeasureTheory.Measure E} {T : E → E} {d n : ℕ} {r : ℝ} {w : E → ENNReal}\n  {C : ENNReal} {v : E → ℝ} {K : ℝ} [MeasureTheory.IsProbabilityMeasure μ],\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K →\n    NonLocalLib.Application.G8.Voids.Profile η →\n      0 < r →\n        0 < n →\n          NonLocalLib.Application.G8.Voids.Fits μ z n r T →\n            ∀ {B : ℝ},\n              NonLocalLib.Application.G8.Voids.Growth μ d B →\n                0 < B →\n                  NonLocalLib.Application.G8.Voids.graph z L n d η r w v ≤\n                    NonLocalLib.Application.G8.Voids.edgeCost η C K *\n                      ENNReal.ofReal (B * 3 ^ d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.Trial.from_site",
+        "NonLocalLib.Application.G8.Voids.Trial.row",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.count",
+        "NonLocalLib.Application.G8.Voids.edgeCost",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.neighbor_count",
+        "NonLocalLib.Application.G8.Voids.node",
+        "NonLocalLib.Application.G8.Voids.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.row",
+      "module": "NonLocalLib.Application.G8VoidsTrialSum",
+      "kind": "theorem",
+      "start": 51,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {g : ι → ℝ} {η : ℝ → ℝ} {r : ℝ} {w : E → ENNReal} {C : ENNReal} {v : E → ℝ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K →\n    NonLocalLib.Application.G8.Voids.Profile η →\n      0 < r →\n        ∀ (x : E) (n : ℕ) (z : ℕ → E),\n          ∑ j,\n              NonLocalLib.Application.G8.Voids.bond η r w v x\n                (NonLocalLib.Application.G8.Voids.node z L n j) ≤\n            NonLocalLib.Application.G8.Voids.edgeCost η C K * ENNReal.ofReal r ^ 2 *\n              NonLocalLib.Application.G8.Voids.count z n x (2 * r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.Trial.edge",
+        "NonLocalLib.Application.G8.Voids.Trial.to_site",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.count",
+        "NonLocalLib.Application.G8.Voids.edgeCost",
+        "NonLocalLib.Application.G8.Voids.node"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.Trial.to_site",
+      "module": "NonLocalLib.Application.G8VoidsTrialSum",
+      "kind": "theorem",
+      "start": 43,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {r : ℝ} {w : E → ENNReal} {C : ENNReal} {v : E → ℝ} {K : ℝ},\n  NonLocalLib.Application.G8.Voids.Trial L g v w r C K →\n    NonLocalLib.Application.G8.Voids.Profile η →\n      0 < r → ∀ (x : E) (i : ι), NonLocalLib.Application.G8.Voids.bond η r w v x (L i) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.Trial.at_site",
+        "NonLocalLib.Application.G8.Voids.beyond",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.equal_cost"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "inductive",
+      "start": 24,
+      "end": 26,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} → [MeasurableSpace X] → [MeasurableSpace E] → (X → E → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.control",
+      "module": "NonLocalLib.Application.G8VoidsOverlap",
+      "kind": "theorem",
+      "start": 56,
+      "end": 73,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {F : X → E → ℝ} {A : ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    (∀ (x : E),\n        ∃ B,\n          MeasurableSet B ∧\n            μ.real B ≤ A ∧\n              ∀ y ∉ B,\n                NonLocalLib.Application.G8.Voids.joint P F x y ≤\n                  NonLocalLib.Application.G8.Voids.flipMean P F x *\n                    NonLocalLib.Application.G8.Voids.flipMean P F y) →\n      ∫ (ω : X), NonLocalLib.Application.G8.Voids.average μ F ω ^ 2 ∂P ≤\n        (∫ (ω : X), NonLocalLib.Application.G8.Voids.average μ F ω ∂P) ^ 2 + A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.expected",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.other",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.pair",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.point",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.row",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.second",
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.bounded_int",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.joint"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.expected",
+      "module": "NonLocalLib.Application.G8VoidsPairs",
+      "kind": "theorem",
+      "start": 50,
+      "end": 54,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    (∫ (ω : X), NonLocalLib.Application.G8.Voids.average μ F ω ∂P) ^ 2 =\n      ∫ (x : E),\n        ∫ (y : E),\n          NonLocalLib.Application.G8.Voids.flipMean P F x *\n            NonLocalLib.Application.G8.Voids.flipMean P F y ∂μ ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.swap",
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.flipMean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.factor",
+      "module": "NonLocalLib.Application.G8VoidsPairs",
+      "kind": "theorem",
+      "start": 27,
+      "end": 30,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ {g : X → ℝ},\n      Measurable g →\n        (∀ (x : X), g x ∈ Set.Icc 0 1) →\n          NonLocalLib.Application.G8.Voids.UnitKernel fun x y => g x * F x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.prod_unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.left",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 48,
+      "end": 49,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F → ∀ (y : E), Measurable fun x => F x y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.mean",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 51,
+      "end": 53,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ],\n      Measurable (NonLocalLib.Application.G8.Voids.average μ F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.average"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.other",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 55,
+      "end": 57,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (P : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure P],\n      Measurable (NonLocalLib.Application.G8.Voids.flipMean P F)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.flipMean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.pair",
+      "module": "NonLocalLib.Application.G8VoidsOverlap",
+      "kind": "theorem",
+      "start": 30,
+      "end": 32,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (P : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure P] (x y : E),\n      NonLocalLib.Application.G8.Voids.joint P F x y ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.bounded_avg",
+        "NonLocalLib.Application.G8.Voids.joint",
+        "NonLocalLib.Application.G8.Voids.prod_unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.point",
+      "module": "NonLocalLib.Application.G8VoidsOverlap",
+      "kind": "theorem",
+      "start": 27,
+      "end": 28,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (P : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure P] (x : E),\n      NonLocalLib.Application.G8.Voids.flipMean P F x ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.bounded_avg",
+        "NonLocalLib.Application.G8.Voids.flipMean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.row",
+      "module": "NonLocalLib.Application.G8VoidsOverlap",
+      "kind": "theorem",
+      "start": 34,
+      "end": 54,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {F : X → E → ℝ} {A : ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (x : E) {B : Set E},\n      MeasurableSet B →\n        μ.real B ≤ A →\n          (∀ y ∉ B,\n              NonLocalLib.Application.G8.Voids.joint P F x y ≤\n                NonLocalLib.Application.G8.Voids.flipMean P F x *\n                  NonLocalLib.Application.G8.Voids.flipMean P F y) →\n            ∫ (y : E), NonLocalLib.Application.G8.Voids.joint P F x y ∂μ ≤\n              ∫ (y : E),\n                  NonLocalLib.Application.G8.Voids.flipMean P F x *\n                    NonLocalLib.Application.G8.Voids.flipMean P F y ∂μ +\n                A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.other",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.pair",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.point",
+        "NonLocalLib.Application.G8.Voids.bounded_int",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.joint",
+        "NonLocalLib.Application.G8.Voids.prod_unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.second",
+      "module": "NonLocalLib.Application.G8VoidsPairs",
+      "kind": "theorem",
+      "start": 32,
+      "end": 48,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∫ (ω : X), NonLocalLib.Application.G8.Voids.average μ F ω ^ 2 ∂P =\n      ∫ (x : E), ∫ (y : E), ∫ (ω : X), F ω x * F ω y ∂P ∂μ ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.factor",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.left",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.mean",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.swap",
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.bounded_avg",
+        "NonLocalLib.Application.G8.Voids.flipMean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.swap",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 59,
+      "end": 62,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {F : X → E → ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ (P : MeasureTheory.Measure X) (μ : MeasureTheory.Measure E)\n      [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ],\n      ∫ (x : X), NonLocalLib.Application.G8.Voids.average μ F x ∂P =\n        ∫ (y : E), NonLocalLib.Application.G8.Voids.flipMean P F y ∂μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.bounded_int",
+        "NonLocalLib.Application.G8.Voids.flipMean"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.UnitKernel.zeros",
+      "module": "NonLocalLib.Application.G8VoidsVariance",
+      "kind": "theorem",
+      "start": 53,
+      "end": 66,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace E]\n  {P : MeasureTheory.Measure X} {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {F : X → E → ℝ} {A : ℝ},\n  NonLocalLib.Application.G8.Voids.UnitKernel F →\n    ∀ {m : ℝ},\n      0 < m →\n        (∀ (x : E), m ≤ NonLocalLib.Application.G8.Voids.flipMean P F x) →\n          (∀ (x : E),\n              ∃ B,\n                MeasurableSet B ∧\n                  μ.real B ≤ A ∧\n                    ∀ y ∉ B,\n                      NonLocalLib.Application.G8.Voids.joint P F x y ≤\n                        NonLocalLib.Application.G8.Voids.flipMean P F x *\n                          NonLocalLib.Application.G8.Voids.flipMean P F y) →\n            P.real {ω | NonLocalLib.Application.G8.Voids.average μ F ω = 0} ≤ A / m ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.UnitKernel",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.control",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.mean",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.other",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.point",
+        "NonLocalLib.Application.G8.Voids.UnitKernel.swap",
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.bounded_avg",
+        "NonLocalLib.Application.G8.Voids.bounded_int",
+        "NonLocalLib.Application.G8.Voids.flipMean",
+        "NonLocalLib.Application.G8.Voids.joint",
+        "NonLocalLib.Application.G8.Voids.variance_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.average",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace E] → MeasureTheory.Measure E → (X → E → ℝ) → X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.beyond",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "theorem",
+      "start": 46,
+      "end": 48,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {η : ℝ → ℝ} {r : ℝ} {x : E},\n  NonLocalLib.Application.G8.Voids.Profile η →\n    0 < r →\n      ∀ {y : E},\n        2 * r < dist y x →\n          ∀ (w : E → ENNReal) (v : E → ℝ),\n            NonLocalLib.Application.G8.Voids.bond η r w v x y = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.blocks",
+      "module": "NonLocalLib.Application.G8VoidsDyadic",
+      "kind": "theorem",
+      "start": 48,
+      "end": 51,
+      "signature": "Filter.Tendsto (fun n => Nat.log 2 n + 1) Filter.atTop Filter.atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.bond",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{E : Type u_1} → [MetricSpace E] → (ℝ → ℝ) → ℝ → (E → ENNReal) → (E → ℝ) → E → E → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.bounded_avg",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 39,
+      "end": 46,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {P : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure P] {f : X → ℝ},\n  (∀ (x : X), f x ∈ Set.Icc 0 1) → ∫ (x : X), f x ∂P ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.bounded_int",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "theorem",
+      "start": 32,
+      "end": 37,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {P : MeasureTheory.Measure X}\n  [MeasureTheory.IsFiniteMeasure P] {f : X → ℝ},\n  Measurable f → (∀ (x : X), f x ∈ Set.Icc 0 1) → MeasureTheory.Integrable f P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.buffer",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "theorem",
+      "start": 37,
+      "end": 58,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [Fintype ι] {L : ι → E}\n  {D : Set E},\n  IsOpen D →\n    (∀ (i : ι), L i ∈ D) →\n      Function.Injective L → ∃ a, NonLocalLib.Application.G8.Voids.Buffer D L a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.capped",
+      "module": "NonLocalLib.Application.G8VoidsBound",
+      "kind": "definition",
+      "start": 49,
+      "end": 52,
+      "signature": "{E : Type u_1} → {ι : Type u_2} → [Fintype ι] → (ι → E) → (E → ℝ) → ENNReal → E → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.capped_le",
+      "module": "NonLocalLib.Application.G8VoidsBound",
+      "kind": "theorem",
+      "start": 59,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : Fintype ι] {L : ι → E} {D : Set E} (γ : E → ℝ)\n  (ζ : ENNReal),\n  ∀ x ∈ D \\ Set.range L,\n    NonLocalLib.Application.G8.Voids.capped L γ ζ x ≤ ENNReal.ofReal (γ x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.capped"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.capped_site",
+      "module": "NonLocalLib.Application.G8VoidsBound",
+      "kind": "theorem",
+      "start": 55,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : Fintype ι] {L : ι → E} (γ : E → ℝ) (ζ : ENNReal)\n  (i : ι), NonLocalLib.Application.G8.Voids.capped L γ ζ (L i) = ζ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.capped"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.chance",
+      "module": "NonLocalLib.Application.G8VoidsChance",
+      "kind": "theorem",
+      "start": 35,
+      "end": 42,
+      "signature": "∀ {p u : ℝ}, p ≤ u → u ≤ 1 / 2 → 0 ≤ u → ∀ (n : ℕ), Real.exp (↑n * -(2 * u)) ≤ (1 - p) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.chance_eq",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 55,
+      "end": 64,
+      "signature": "∀ {d : ℕ} {K : ℝ},\n  d ≠ 0 →\n    0 < K →\n      ∀ (k : ℕ),\n        K * (2 * NonLocalLib.Application.G8.Voids.rad d K k) ^ d /\n            Real.exp\n                (↑(2 ^ k) * -(2 * (K * NonLocalLib.Application.G8.Voids.rad d K k ^ d))) ^\n              2 =\n          2 ^ d * NonLocalLib.Application.G8.Voids.c₀ *\n            (↑k * NonLocalLib.Application.G8.Voids.ratio ^ k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.fraction",
+        "NonLocalLib.Application.G8.Voids.rad",
+        "NonLocalLib.Application.G8.Voids.rad_pow",
+        "NonLocalLib.Application.G8.Voids.ratio"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.cost",
+      "module": "NonLocalLib.Application.G8VoidsSelection",
+      "kind": "definition",
+      "start": 29,
+      "end": 31,
+      "signature": "{E : Type u_1} →\n  [inst : MeasurableSpace E] →\n    [MetricSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.displacement"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.count",
+      "module": "NonLocalLib.Application.G8VoidsNeighbors",
+      "kind": "definition",
+      "start": 29,
+      "end": 30,
+      "signature": "{E : Type u_1} → [MetricSpace E] → (ℕ → E) → ℕ → E → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.cutoff",
+      "module": "NonLocalLib.Application.G8VoidsCutoff",
+      "kind": "theorem",
+      "start": 46,
+      "end": 74,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] {z : ℕ → E}\n  {μ : MeasureTheory.Measure E} {d : ℕ} {e : ℕ → ℝ} {cap : ℕ → ENNReal},\n  NonLocalLib.Application.G8.Voids.Band μ z e →\n    (∀ (n : ℕ), 0 < e n) →\n      Filter.Tendsto e Filter.atTop (nhds 0) →\n        2 ≤ d →\n          ∀ {c : ℝ},\n            0 < c →\n              (∀ᶠ (n : ℕ) in Filter.atTop,\n                  ∀ (T : E → E),\n                    MeasureTheory.MeasurePreserving T μ\n                        (NonLocalLib.Application.G8.Voids.empirical z n) →\n                      ENNReal.ofReal (c * NonLocalLib.Application.G8.Voids.scale d n) ≤\n                        NonLocalLib.Application.G8.Voids.displacement μ T) →\n                (∀ (n : ℕ), cap n ≠ 0) →\n                  Filter.Tendsto\n                      (fun n =>\n                        NonLocalLib.Application.G8.Voids.scaleRatio n (e n) (cap n))\n                      Filter.atTop (nhds 0) →\n                    Filter.Tendsto cap Filter.atTop (nhds ⊤)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Band",
+        "NonLocalLib.Application.G8.Voids.cost",
+        "NonLocalLib.Application.G8.Voids.displacement",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.scale",
+        "NonLocalLib.Application.G8.Voids.scaleRatio",
+        "NonLocalLib.Application.G8.Voids.speed"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.c₀",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "definition",
+      "start": 22,
+      "end": 22,
+      "signature": "ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.density_bound",
+      "module": "NonLocalLib.Application.G8VoidsTransfer",
+      "kind": "theorem",
+      "start": 28,
+      "end": 36,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] {μ ν : MeasureTheory.Measure E}\n  {ρ : E → ENNReal} {C : ENNReal} {D : Set E},\n  μ = ν.withDensity ρ →\n    (∀ᵐ (y : E) ∂ν.restrict D, C ≤ ρ y) →\n      ∀ {s : Set E}, MeasurableSet s → s ⊆ D → C • ν.restrict s ≤ μ.restrict s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.density_growth",
+      "module": "NonLocalLib.Application.G8VoidsDensity",
+      "kind": "theorem",
+      "start": 28,
+      "end": 46,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E]\n  [inst_5 : BorelSpace E] {μ : MeasureTheory.Measure E} {ρ : E → ENNReal} {B : ℝ},\n  μ = MeasureTheory.volume.withDensity ρ →\n    0 < B →\n      (∀ᵐ (x : E), ρ x ≤ ENNReal.ofReal B) →\n        ∃ K > 0, NonLocalLib.Application.G8.Voids.Growth μ (Module.finrank ℝ E) K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Growth"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.displacement",
+      "module": "NonLocalLib.Application.G8VoidsMaps",
+      "kind": "definition",
+      "start": 27,
+      "end": 28,
+      "signature": "{E : Type u_1} →\n  [inst : MeasurableSpace E] →\n    [MetricSpace E] → MeasureTheory.Measure E → (E → E) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.distance_bound",
+      "module": "NonLocalLib.Application.G8VoidsMaps",
+      "kind": "theorem",
+      "start": 42,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {T : E → E} {r : ℝ} {n N : ℕ} {X : Type u_2}\n  {Z : ℕ → X → E} {ω : X},\n  NonLocalLib.Application.G8.Voids.uncovered μ Z N r ω ≠ 0 →\n    n ≤ N →\n      MeasureTheory.MeasurePreserving T μ\n          (NonLocalLib.Application.G8.Voids.empirical (fun i => Z i ω) n) →\n        ENNReal.ofReal r ≤ NonLocalLib.Application.G8.Voids.displacement μ T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.displacement",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.empirical_ae",
+        "NonLocalLib.Application.G8.Voids.emptyBall",
+        "NonLocalLib.Application.G8.Voids.uncovered",
+        "NonLocalLib.Application.G8.Voids.voidAt",
+        "NonLocalLib.Application.G8.Voids.void_iff"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.edgeCost",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "definition",
+      "start": 55,
+      "end": 56,
+      "signature": "(ℝ → ℝ) → ENNReal → ℝ → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.empirical",
+      "module": "NonLocalLib.Application.G8VoidsMaps",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{E : Type u_1} → [inst : MeasurableSpace E] → (ℕ → E) → ℕ → MeasureTheory.Measure E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.empirical_ae",
+      "module": "NonLocalLib.Application.G8VoidsMaps",
+      "kind": "theorem",
+      "start": 31,
+      "end": 40,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [MeasurableSingletonClass E] (z : ℕ → E)\n  (n : ℕ), ∀ᵐ (x : E) ∂NonLocalLib.Application.G8.Voids.empirical z n, ∃ i < n, x = z i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.emptyBall",
+      "module": "NonLocalLib.Application.G8VoidsHoles",
+      "kind": "definition",
+      "start": 26,
+      "end": 27,
+      "signature": "{X : Type u_1} → {E : Type u_2} → [MetricSpace E] → (ℕ → X → E) → ℕ → ℝ → X → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.voidAt"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.equal_cost",
+      "module": "NonLocalLib.Application.G8VoidsEdge",
+      "kind": "theorem",
+      "start": 51,
+      "end": 53,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : E} {v : E → ℝ} {y : E},\n  v y = v x →\n    ∀ (η : ℝ → ℝ) (r : ℝ) (w : E → ENNReal),\n      NonLocalLib.Application.G8.Voids.bond η r w v x y = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.extension_bound",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "theorem",
+      "start": 37,
+      "end": 42,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] (L : ι → E)\n  (g : ι → ℝ) (a : ℝ) (x y : E),\n  |NonLocalLib.Application.G8.Voids.field L g a y -\n        NonLocalLib.Application.G8.Voids.field L g a x| ≤\n    NonLocalLib.Application.G8.Voids.lip g a * dist y x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.lip",
+        "NonLocalLib.Application.G8.Voids.tent",
+        "NonLocalLib.Application.G8.Voids.tent_lip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.factor",
+      "module": "NonLocalLib.Application.G8VoidsAllSizes",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "ℕ → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.factor_pos",
+      "module": "NonLocalLib.Application.G8VoidsAllSizes",
+      "kind": "theorem",
+      "start": 32,
+      "end": 33,
+      "signature": "∀ {K : ℝ} (d : ℕ), 0 < K → 0 < NonLocalLib.Application.G8.Voids.factor d K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.factor"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.field",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "definition",
+      "start": 31,
+      "end": 32,
+      "signature": "{E : Type u_1} →\n  {ι : Type u_2} → [MetricSpace E] → [Fintype ι] → (ι → E) → (ι → ℝ) → ℝ → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.tent"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.fixed_label",
+      "module": "NonLocalLib.Application.G8VoidsRow",
+      "kind": "theorem",
+      "start": 42,
+      "end": 53,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MeasurableSpace E] [inst_1 : MetricSpace E]\n  [BorelSpace E] [inst_3 : Fintype ι] {z : ℕ → E} {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {μ : MeasureTheory.Measure E} {T : E → E} {u : E → ℝ} {d n : ℕ} {r : ℝ}\n  {w : E → ENNReal} {M ζ : ENNReal},\n  0 < r →\n    0 < n →\n      (∀ t ∈ Set.Icc 0 1, 1 ≤ η t) →\n        MeasureTheory.MeasurePreserving T μ\n            (NonLocalLib.Application.G8.Voids.empirical z n) →\n          (∀ᵐ (y : E) ∂μ, dist (T y) y ≤ r / 2) →\n            M ≠ ⊤ →\n              ζ ≠ 0 →\n                NonLocalLib.Application.G8.Voids.graph z L n d η r w u ≤ M →\n                  ∀ (i : ι),\n                    w (L i) = ζ →\n                      u (L i) = g i →\n                        (∫⁻ (y : E) in Metric.ball (L i) (r / 2),\n                              NonLocalLib.Application.G8.Voids.mismatch u (g i)\n                                (T y) ∂μ) /\n                            ENNReal.ofReal r ^ d ≤\n                          M * NonLocalLib.Application.G8.Voids.scaleRatio n r ζ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.label_row",
+        "NonLocalLib.Application.G8.Voids.local_pull",
+        "NonLocalLib.Application.G8.Voids.mismatch",
+        "NonLocalLib.Application.G8.Voids.normalized",
+        "NonLocalLib.Application.G8.Voids.scaleRatio",
+        "NonLocalLib.Application.G8.Voids.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.flipMean",
+      "module": "NonLocalLib.Application.G8VoidsMeans",
+      "kind": "definition",
+      "start": 30,
+      "end": 30,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → E → ℝ) → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.fraction",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "definition",
+      "start": 23,
+      "end": 23,
+      "signature": "ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.fraction_nonneg",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 29,
+      "end": 30,
+      "signature": "∀ (k : ℕ), 0 ≤ NonLocalLib.Application.G8.Voids.fraction k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.fraction",
+        "NonLocalLib.Application.G8.Voids.pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.geometric",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 47,
+      "end": 53,
+      "signature": "Summable fun k => ↑k * NonLocalLib.Application.G8.Voids.ratio ^ k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.ratio"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.graph",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "definition",
+      "start": 39,
+      "end": 43,
+      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    [MetricSpace E] →\n      [Fintype ι] →\n        (ℕ → E) → (ι → E) → ℕ → ℕ → (ℝ → ℝ) → ℝ → (E → ENNReal) → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.graph_labels",
+      "module": "NonLocalLib.Application.G8VoidsLabels",
+      "kind": "theorem",
+      "start": 42,
+      "end": 71,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E]\n  [inst_5 : BorelSpace E] {μ : MeasureTheory.Measure E} {ρ : E → ENNReal} {B : ℝ}\n  {X : Type u_2} [inst_6 : MeasurableSpace X] {P : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {Z : ℕ → X → E} {ι : Type u_3} [inst_9 : Fintype ι] {D : Set E} {L : ι → E} {γ : E → ℝ}\n  {η : ℝ → ℝ} {C : ENNReal},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    2 ≤ Module.finrank ℝ E →\n      μ = MeasureTheory.volume.withDensity ρ →\n        0 < B →\n          (∀ᵐ (x : E), ρ x ≤ ENNReal.ofReal B) →\n            C ≠ 0 →\n              C ≠ ⊤ →\n                (∀ᵐ (x : E) ∂MeasureTheory.volume.restrict D, C ≤ ρ x) →\n                  IsOpen D →\n                    (∀ (i : ι), L i ∈ D) →\n                      Function.Injective L →\n                        ContinuousOn γ (D \\ Set.range L) →\n                          NonLocalLib.Application.G8.Voids.Profile η →\n                            ∀ (g : ι → ℝ),\n                              ∀ᵐ (ω : X) ∂P,\n                                ∀ (e : ℕ → ℝ) (cap : ℕ → ENNReal) (U : ℕ → E → ℝ),\n                                  (∀ (n : ℕ), 0 < e n) →\n                                    Filter.Tendsto e Filter.atTop (nhds 0) →\n                                      NonLocalLib.Application.G8.Voids.Band μ\n                                          (fun i => Z i ω) e →\n                                        (∀ (n : ℕ), cap n ≠ 0) →\n                                          Filter.Tendsto\n                                              (fun n =>\n                                                NonLocalLib.Application.G8.Voids.scaleRatio\n                                                  n (e n) (cap n))\n                                              Filter.atTop (nhds 0) →\n                                            (∀ᶠ (n : ℕ) in Filter.atTop,\n                                                NonLocalLib.Application.G8.Voids.Minimizes\n                                                  (fun i => Z i ω) L g n\n                                                  (Module.finrank ℝ E) η (e n)\n                                                  (NonLocalLib.Application.G8.Voids.capped\n                                                    L γ (cap n))\n                                                  (U n)) →\n                                              Filter.Tendsto cap Filter.atTop (nhds ⊤) ∧\n                                                (∃ M, M ≠ ⊤ ∧ ⋯) ∧\n                                                  ∃ A,\n                                                    (∀ᶠ (n : ℕ) in Filter.atTop,\n                                                        NonLocalLib.Application.G8.Voids.Fits\n                                                          μ (fun i => Z i ω) n (e n)\n                                                          (A n)) ∧\n                                                      ⋯",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Band",
+        "NonLocalLib.Application.G8.Voids.Band.select",
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Minimizes",
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.capped",
+        "NonLocalLib.Application.G8.Voids.capped_le",
+        "NonLocalLib.Application.G8.Voids.capped_site",
+        "NonLocalLib.Application.G8.Voids.cutoff",
+        "NonLocalLib.Application.G8.Voids.density_growth",
+        "NonLocalLib.Application.G8.Voids.displacement",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.labelError",
+        "NonLocalLib.Application.G8.Voids.label_convergence",
+        "NonLocalLib.Application.G8.Voids.scaleRatio",
+        "NonLocalLib.Application.G8.Voids.transport_lower",
+        "NonLocalLib.Application.G8.Voids.uniform"
+      ],
+      "claim": "G8-t3-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.interp",
+      "module": "NonLocalLib.Application.G8VoidsAllSizes",
+      "kind": "theorem",
+      "start": 35,
+      "end": 56,
+      "signature": "∀ {n d : ℕ} {K : ℝ},\n  0 < K →\n    0 < n →\n      NonLocalLib.Application.G8.Voids.factor d K *\n          NonLocalLib.Application.G8.Voids.scale d n ≤\n        NonLocalLib.Application.G8.Voids.rad d K (Nat.log 2 n + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.factor",
+        "NonLocalLib.Application.G8.Voids.fraction",
+        "NonLocalLib.Application.G8.Voids.rad",
+        "NonLocalLib.Application.G8.Voids.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.joint",
+      "module": "NonLocalLib.Application.G8VoidsOverlap",
+      "kind": "definition",
+      "start": 24,
+      "end": 25,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → E → ℝ) → E → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.labelError",
+      "module": "NonLocalLib.Application.G8VoidsSmall",
+      "kind": "definition",
+      "start": 29,
+      "end": 31,
+      "signature": "{E : Type u_1} →\n  [inst : MeasurableSpace E] →\n    [MetricSpace E] →\n      MeasureTheory.Measure E → E → ℝ → ℕ → ℝ → (E → E) → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.mismatch"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.label_convergence",
+      "module": "NonLocalLib.Application.G8VoidsSmall",
+      "kind": "theorem",
+      "start": 33,
+      "end": 49,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MeasurableSpace E] [inst_1 : MetricSpace E]\n  [BorelSpace E] [inst_3 : Fintype ι] {z : ℕ → E} {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {μ : MeasureTheory.Measure E} {d : ℕ} {M : ENNReal} {D : Set E} {ρ : E → ENNReal}\n  {ν : MeasureTheory.Measure E} {e : ℕ → ℝ} {cap : ℕ → ENNReal} {W : ℕ → E → ENNReal}\n  {U : ℕ → E → ℝ} {C : ENNReal} (i : ι),\n  (∀ (n : ℕ), 0 < e n) →\n    Filter.Tendsto e Filter.atTop (nhds 0) →\n      (∀ t ∈ Set.Icc 0 1, 1 ≤ η t) →\n        μ = ν.withDensity ρ →\n          IsOpen D →\n            L i ∈ D →\n              (∀ᵐ (y : E) ∂ν.restrict D, C ≤ ρ y) →\n                C ≠ 0 →\n                  C ≠ ⊤ →\n                    (∀ (n : ℕ), cap n ≠ 0) →\n                      Filter.Tendsto\n                          (fun n =>\n                            NonLocalLib.Application.G8.Voids.scaleRatio n (e n) (cap n))\n                          Filter.atTop (nhds 0) →\n                        (∀ (n : ℕ), W n (L i) = cap n) →\n                          (∀ᶠ (n : ℕ) in Filter.atTop, U n (L i) = g i) →\n                            M ≠ ⊤ →\n                              (∀ᶠ (n : ℕ) in Filter.atTop,\n                                  NonLocalLib.Application.G8.Voids.graph z L n d η (e n)\n                                      (W n) (U n) ≤\n                                    M) →\n                                ∀ {A : ℕ → E → E},\n                                  (∀ᶠ (n : ℕ) in Filter.atTop,\n                                      NonLocalLib.Application.G8.Voids.Fits μ z n (e n)\n                                        (A n)) →\n                                    Filter.Tendsto\n                                      (fun n =>\n                                        NonLocalLib.Application.G8.Voids.labelError ν\n                                          (L i) (g i) d (e n) (A n) (U n))\n                                      Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.labelError",
+        "NonLocalLib.Application.G8.Voids.nearby",
+        "NonLocalLib.Application.G8.Voids.scaleRatio",
+        "NonLocalLib.Application.G8.Voids.small_label"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.label_row",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "theorem",
+      "start": 46,
+      "end": 66,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [inst_1 : Fintype ι] {L : ι → E}\n  {g : ι → ℝ} {η : ℝ → ℝ} {u : E → ℝ} {r : ℝ} {w : E → ENNReal} {ζ : ENNReal},\n  0 < r →\n    (∀ t ∈ Set.Icc 0 1, 1 ≤ η t) →\n      ∀ (i : ι),\n        w (L i) = ζ →\n          u (L i) = g i →\n            ∀ (n : ℕ) (z : ℕ → E),\n              ζ *\n                  ∑ j ∈ Finset.range n,\n                    (Metric.ball (L i) r).indicator\n                      (NonLocalLib.Application.G8.Voids.mismatch u (g i)) (z j) ≤\n                NonLocalLib.Application.G8.Voids.total z L n η r w u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.mismatch",
+        "NonLocalLib.Application.G8.Voids.node",
+        "NonLocalLib.Application.G8.Voids.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.lip",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "definition",
+      "start": 34,
+      "end": 34,
+      "signature": "{ι : Type u_2} → [Fintype ι] → (ι → ℝ) → ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.local_pull",
+      "module": "NonLocalLib.Application.G8VoidsPull",
+      "kind": "theorem",
+      "start": 47,
+      "end": 60,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {z : ℕ → E} {μ : MeasureTheory.Measure E} {T : E → E} {n : ℕ} {r : ℝ},\n  MeasureTheory.MeasurePreserving T μ (NonLocalLib.Application.G8.Voids.empirical z n) →\n    ∀ (x : E),\n      (∀ᵐ (y : E) ∂μ, dist (T y) y ≤ r / 2) →\n        ∀ (F : E → ENNReal),\n          ∫⁻ (y : E) in Metric.ball x (r / 2), F (T y) ∂μ ≤\n            (∑ i ∈ Finset.range n, (Metric.ball x r).indicator F (z i)) / ↑n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.push_sum"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.mismatch",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "definition",
+      "start": 28,
+      "end": 29,
+      "signature": "{E : Type u_1} → (E → ℝ) → ℝ → E → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.nearby",
+      "module": "NonLocalLib.Application.G8VoidsTransfer",
+      "kind": "theorem",
+      "start": 58,
+      "end": 67,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MeasurableSpace E] [inst_1 : MetricSpace E]\n  [BorelSpace E] [inst_3 : Fintype ι] {z : ℕ → E} {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {μ : MeasureTheory.Measure E} {T : E → E} {u : E → ℝ} {d n : ℕ} {r : ℝ}\n  {w : E → ENNReal} {M ζ : ENNReal} {ν : MeasureTheory.Measure E} {ρ : E → ENNReal}\n  {C : ENNReal} {D : Set E},\n  0 < r →\n    0 < n →\n      (∀ t ∈ Set.Icc 0 1, 1 ≤ η t) →\n        MeasureTheory.MeasurePreserving T μ\n            (NonLocalLib.Application.G8.Voids.empirical z n) →\n          (∀ᵐ (y : E) ∂μ, dist (T y) y ≤ r / 2) →\n            M ≠ ⊤ →\n              ζ ≠ 0 →\n                NonLocalLib.Application.G8.Voids.graph z L n d η r w u ≤ M →\n                  ∀ (i : ι),\n                    w (L i) = ζ →\n                      u (L i) = g i →\n                        μ = ν.withDensity ρ →\n                          (∀ᵐ (y : E) ∂ν.restrict D, C ≤ ρ y) →\n                            C ≠ 0 →\n                              C ≠ ⊤ →\n                                Metric.ball (L i) (r / 2) ⊆ D →\n                                  ⨆ b ∈ Metric.ball (L i) (r / 4),\n                                      (∫⁻ (y : E) in Metric.ball b (r / 4),\n                                          NonLocalLib.Application.G8.Voids.mismatch u\n                                            (g i) (T y) ∂ν) /\n                                        ENNReal.ofReal r ^ d ≤\n                                    C⁻¹ *\n                                      (M *\n                                        NonLocalLib.Application.G8.Voids.scaleRatio n r ζ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.fixed_label",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.mismatch",
+        "NonLocalLib.Application.G8.Voids.scaleRatio",
+        "NonLocalLib.Application.G8.Voids.shift_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.neighbor_count",
+      "module": "NonLocalLib.Application.G8VoidsNeighbors",
+      "kind": "theorem",
+      "start": 49,
+      "end": 57,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {z : ℕ → E} {μ : MeasureTheory.Measure E} {T : E → E} {d n : ℕ} {r : ℝ}\n  [MeasureTheory.IsProbabilityMeasure μ],\n  NonLocalLib.Application.G8.Voids.Fits μ z n r T →\n    ∀ {K : ℝ},\n      NonLocalLib.Application.G8.Voids.Growth μ d K →\n        0 < K →\n          0 < r →\n            0 < n →\n              ∀ (x : E),\n                NonLocalLib.Application.G8.Voids.count z n x (2 * r) ≤\n                  ↑n * (ENNReal.ofReal (K * 3 ^ d) * ENNReal.ofReal r ^ d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.count",
+        "NonLocalLib.Application.G8.Voids.neighbor_mass"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.neighbor_mass",
+      "module": "NonLocalLib.Application.G8VoidsNeighbors",
+      "kind": "theorem",
+      "start": 32,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {z : ℕ → E} {μ : MeasureTheory.Measure E} {T : E → E} {n : ℕ} {r : ℝ},\n  NonLocalLib.Application.G8.Voids.Fits μ z n r T →\n    0 < r →\n      0 < n →\n        ∀ (x : E),\n          NonLocalLib.Application.G8.Voids.count z n x (2 * r) ≤\n            ↑n * μ (Metric.ball x (3 * r))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.count",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.push_sum"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.node",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "{E : Type u_1} → {ι : Type u_2} → (ℕ → E) → (ι → E) → (n : ℕ) → Fin n ⊕ ι → E",
+      "axioms": [],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.normalized",
+      "module": "NonLocalLib.Application.G8VoidsRow",
+      "kind": "theorem",
+      "start": 28,
+      "end": 40,
+      "signature": "∀ {d : ℕ} {M ζ S N R : ENNReal},\n  N ≠ 0 →\n    N ≠ ⊤ →\n      R ≠ 0 →\n        R ≠ ⊤ →\n          M ≠ ⊤ →\n            ζ ≠ 0 →\n              ζ * S ≤ M * (N ^ 2 * R ^ (d + 2)) → S / N / R ^ d ≤ M * (N * R ^ 2 / ζ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.pos",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 27,
+      "end": 27,
+      "signature": "0 < NonLocalLib.Application.G8.Voids.c₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.prod_unit",
+      "module": "NonLocalLib.Application.G8VoidsPairs",
+      "kind": "theorem",
+      "start": 24,
+      "end": 25,
+      "signature": "∀ {a b : ℝ}, a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → a * b ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.push_sum",
+      "module": "NonLocalLib.Application.G8VoidsPull",
+      "kind": "theorem",
+      "start": 25,
+      "end": 45,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {z : ℕ → E} {μ : MeasureTheory.Measure E} {T : E → E} {n : ℕ},\n  MeasureTheory.MeasurePreserving T μ (NonLocalLib.Application.G8.Voids.empirical z n) →\n    ∀ (F : E → ENNReal), ∫⁻ (y : E), F (T y) ∂μ = (∑ j ∈ Finset.range n, F (z j)) / ↑n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.empirical_ae"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.rad",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "definition",
+      "start": 24,
+      "end": 24,
+      "signature": "ℕ → ℝ → ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.fraction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.rad_pos",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 32,
+      "end": 34,
+      "signature": "∀ {d k : ℕ} {K : ℝ}, 0 < K → 0 < k → 0 < NonLocalLib.Application.G8.Voids.rad d K k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.pos",
+        "NonLocalLib.Application.G8.Voids.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.rad_pow",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 36,
+      "end": 38,
+      "signature": "∀ {d : ℕ} {K : ℝ},\n  d ≠ 0 →\n    0 < K →\n      ∀ (k : ℕ),\n        NonLocalLib.Application.G8.Voids.rad d K k ^ d =\n          NonLocalLib.Application.G8.Voids.fraction k / K",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.fraction",
+        "NonLocalLib.Application.G8.Voids.fraction_nonneg",
+        "NonLocalLib.Application.G8.Voids.rad"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.ratio",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "definition",
+      "start": 25,
+      "end": 25,
+      "signature": "ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.scale",
+      "module": "NonLocalLib.Application.G8VoidsAllSizes",
+      "kind": "definition",
+      "start": 28,
+      "end": 28,
+      "signature": "ℕ → ℕ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.scaleRatio",
+      "module": "NonLocalLib.Application.G8VoidsRow",
+      "kind": "definition",
+      "start": 25,
+      "end": 26,
+      "signature": "ℕ → ℝ → ENNReal → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.shell",
+      "module": "NonLocalLib.Application.G8VoidsField",
+      "kind": "definition",
+      "start": 61,
+      "end": 62,
+      "signature": "{E : Type u_1} → {ι : Type u_2} → [MetricSpace E] → (ι → E) → ℝ → Set E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.shell_compact",
+      "module": "NonLocalLib.Application.G8VoidsCompare",
+      "kind": "theorem",
+      "start": 32,
+      "end": 35,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E] [Fintype ι] [ProperSpace E]\n  (L : ι → E) (a : ℝ), IsCompact (NonLocalLib.Application.G8.Voids.shell L a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.shell"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.shift_bound",
+      "module": "NonLocalLib.Application.G8VoidsTransfer",
+      "kind": "theorem",
+      "start": 38,
+      "end": 56,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] [inst_1 : MetricSpace E] [BorelSpace E]\n  {μ : MeasureTheory.Measure E} {r : ℝ} {x : E} {ν : MeasureTheory.Measure E}\n  {ρ : E → ENNReal} {C : ENNReal} {D : Set E},\n  μ = ν.withDensity ρ →\n    (∀ᵐ (y : E) ∂ν.restrict D, C ≤ ρ y) →\n      C ≠ 0 →\n        C ≠ ⊤ →\n          Metric.ball x (r / 2) ⊆ D →\n            ∀ {b : E},\n              b ∈ Metric.ball x (r / 4) →\n                ∀ (F : E → ENNReal) (d : ℕ),\n                  (∫⁻ (y : E) in Metric.ball b (r / 4), F y ∂ν) / ENNReal.ofReal r ^ d ≤\n                    C⁻¹ *\n                      ((∫⁻ (y : E) in Metric.ball x (r / 2), F y ∂μ) /\n                        ENNReal.ofReal r ^ d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.density_bound"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.small",
+      "module": "NonLocalLib.Application.G8VoidsScales",
+      "kind": "theorem",
+      "start": 40,
+      "end": 45,
+      "signature": "Filter.Tendsto NonLocalLib.Application.G8.Voids.fraction Filter.atTop (nhds 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.c₀",
+        "NonLocalLib.Application.G8.Voids.fraction"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.small_label",
+      "module": "NonLocalLib.Application.G8VoidsSelection",
+      "kind": "theorem",
+      "start": 60,
+      "end": 64,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {x : E} {D : Set E} {e : ℕ → ℝ},\n  Filter.Tendsto e Filter.atTop (nhds 0) →\n    IsOpen D → x ∈ D → ∀ᶠ (n : ℕ) in Filter.atTop, Metric.ball x (e n / 2) ⊆ D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.speed",
+      "module": "NonLocalLib.Application.G8VoidsCutoff",
+      "kind": "theorem",
+      "start": 29,
+      "end": 43,
+      "signature": "∀ {d n : ℕ} {c r : ℝ},\n  2 ≤ d →\n    0 < n →\n      0 < c →\n        0 < r →\n          r ≤ c →\n            c * NonLocalLib.Application.G8.Voids.scale d n ≤ r →\n              c ^ 2 * Real.log ↑n ≤ ↑n * r ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.scale"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.tent",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "definition",
+      "start": 60,
+      "end": 60,
+      "signature": "{E : Type u_1} → [MetricSpace E] → ℝ → E → E → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.tent_lip",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "theorem",
+      "start": 63,
+      "end": 68,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] (a : ℝ) (z x y : E),\n  |NonLocalLib.Application.G8.Voids.tent a z y -\n        NonLocalLib.Application.G8.Voids.tent a z x| ≤\n    dist y x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.tent"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.tent_off",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "theorem",
+      "start": 71,
+      "end": 72,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {a : ℝ},\n  0 < a → ∀ {z x : E}, 2 * a ≤ dist x z → NonLocalLib.Application.G8.Voids.tent a z x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.tent"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.tent_on",
+      "module": "NonLocalLib.Application.G8VoidsBuffer",
+      "kind": "theorem",
+      "start": 75,
+      "end": 76,
+      "signature": "∀ {E : Type u_1} [inst : MetricSpace E] {a : ℝ},\n  0 < a → ∀ {z x : E}, dist x z ≤ a → NonLocalLib.Application.G8.Voids.tent a z x = a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.tent"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.total",
+      "module": "NonLocalLib.Application.G8VoidsGraph",
+      "kind": "definition",
+      "start": 34,
+      "end": 37,
+      "signature": "{E : Type u_1} →\n  {ι : Type u_2} →\n    [MetricSpace E] →\n      [Fintype ι] →\n        (ℕ → E) → (ι → E) → ℕ → (ℝ → ℝ) → ℝ → (E → ENNReal) → (E → ℝ) → ENNReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.bond",
+        "NonLocalLib.Application.G8.Voids.node"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.transport_lower",
+      "module": "NonLocalLib.Application.G8VoidsResults",
+      "kind": "theorem",
+      "start": 38,
+      "end": 52,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [Nontrivial E] [inst_4 : MeasurableSpace E]\n  [inst_5 : BorelSpace E] {μ : MeasureTheory.Measure E} {ρ : E → ENNReal} {B : ℝ}\n  {X : Type u_2} [inst_6 : MeasurableSpace X] {P : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure μ]\n  {Z : ℕ → X → E},\n  NonLocalLib.Application.G8.Voids.Sample P μ Z →\n    μ = MeasureTheory.volume.withDensity ρ →\n      0 < B →\n        (∀ᵐ (x : E), ρ x ≤ ENNReal.ofReal B) →\n          ∃ c,\n            0 < c ∧\n              ∀ᵐ (ω : X) ∂P,\n                ∀ᶠ (n : ℕ) in Filter.atTop,\n                  ∀ (T : E → E),\n                    MeasureTheory.MeasurePreserving T μ\n                        (NonLocalLib.Application.G8.Voids.empirical (fun i => Z i ω) n) →\n                      ENNReal.ofReal\n                          (c * (Real.log ↑n / ↑n) ^ (↑(Module.finrank ℝ E))⁻¹) ≤\n                        NonLocalLib.Application.G8.Voids.displacement μ T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Sample",
+        "NonLocalLib.Application.G8.Voids.Sample.all_sizes",
+        "NonLocalLib.Application.G8.Voids.density_growth",
+        "NonLocalLib.Application.G8.Voids.displacement",
+        "NonLocalLib.Application.G8.Voids.distance_bound",
+        "NonLocalLib.Application.G8.Voids.empirical",
+        "NonLocalLib.Application.G8.Voids.factor",
+        "NonLocalLib.Application.G8.Voids.factor_pos",
+        "NonLocalLib.Application.G8.Voids.scale",
+        "NonLocalLib.Application.G8.Voids.uncovered"
+      ],
+      "claim": "G8-ta-3@1"
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.uncovered",
+      "module": "NonLocalLib.Application.G8VoidsChance",
+      "kind": "definition",
+      "start": 32,
+      "end": 33,
+      "signature": "{X : Type u_1} →\n  {E : Type u_2} →\n    [inst : MeasurableSpace E] →\n      [MetricSpace E] → MeasureTheory.Measure E → (ℕ → X → E) → ℕ → ℝ → X → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.average",
+        "NonLocalLib.Application.G8.Voids.emptyBall"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.uniform",
+      "module": "NonLocalLib.Application.G8VoidsBound",
+      "kind": "theorem",
+      "start": 31,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} {ι : Type u_2} [inst : MeasurableSpace E] [inst_1 : MetricSpace E]\n  [BorelSpace E] [inst_3 : Fintype ι] {z : ℕ → E} {L : ι → E} {g : ι → ℝ} {η : ℝ → ℝ}\n  {μ : MeasureTheory.Measure E} {d : ℕ} {D : Set E} {e : ℕ → ℝ} {W : ℕ → E → ENNReal}\n  {U : ℕ → E → ℝ} {γ : E → ℝ} [ProperSpace E] [MeasureTheory.IsProbabilityMeasure μ],\n  IsOpen D →\n    (∀ (i : ι), L i ∈ D) →\n      Function.Injective L →\n        ContinuousOn γ (D \\ Set.range L) →\n          NonLocalLib.Application.G8.Voids.Profile η →\n            (∀ (n : ℕ), ∀ x ∈ D \\ Set.range L, W n x ≤ ENNReal.ofReal (γ x)) →\n              (∀ (n : ℕ), 0 < e n) →\n                Filter.Tendsto e Filter.atTop (nhds 0) →\n                  (∀ᶠ (n : ℕ) in Filter.atTop,\n                      NonLocalLib.Application.G8.Voids.Minimizes z L g n d η (e n) (W n)\n                        (U n)) →\n                    ∀ {A : ℕ → E → E},\n                      (∀ᶠ (n : ℕ) in Filter.atTop,\n                          NonLocalLib.Application.G8.Voids.Fits μ z n (e n) (A n)) →\n                        ∀ {B : ℝ},\n                          0 < B →\n                            NonLocalLib.Application.G8.Voids.Growth μ d B →\n                              ∃ M,\n                                M ≠ ⊤ ∧\n                                  ∀ᶠ (n : ℕ) in Filter.atTop,\n                                    NonLocalLib.Application.G8.Voids.graph z L n d η (e n)\n                                        (W n) (U n) ≤\n                                      M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.Buffer",
+        "NonLocalLib.Application.G8.Voids.Buffer.trials",
+        "NonLocalLib.Application.G8.Voids.Fits",
+        "NonLocalLib.Application.G8.Voids.Growth",
+        "NonLocalLib.Application.G8.Voids.Minimizes",
+        "NonLocalLib.Application.G8.Voids.Profile",
+        "NonLocalLib.Application.G8.Voids.Trial",
+        "NonLocalLib.Application.G8.Voids.Trial.at_site",
+        "NonLocalLib.Application.G8.Voids.Trial.graph_bound",
+        "NonLocalLib.Application.G8.Voids.buffer",
+        "NonLocalLib.Application.G8.Voids.edgeCost",
+        "NonLocalLib.Application.G8.Voids.field",
+        "NonLocalLib.Application.G8.Voids.graph",
+        "NonLocalLib.Application.G8.Voids.lip"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.variance_bound",
+      "module": "NonLocalLib.Application.G8VoidsVariance",
+      "kind": "theorem",
+      "start": 24,
+      "end": 51,
+      "signature": "∀ {X : Type u_1} [inst : MeasurableSpace X] {P : MeasureTheory.Measure X}\n  [MeasureTheory.IsProbabilityMeasure P] {A : ℝ} {H : X → ℝ},\n  Measurable H →\n    (∀ (x : X), H x ∈ Set.Icc 0 1) →\n      ∫ (x : X), H x ^ 2 ∂P ≤ (∫ (x : X), H x ∂P) ^ 2 + A →\n        P.real {x | H x = 0} * (∫ (x : X), H x ∂P) ^ 2 ≤ A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.bounded_int",
+        "NonLocalLib.Application.G8.Voids.prod_unit"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.voidAt",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "definition",
+      "start": 34,
+      "end": 35,
+      "signature": "{X : Type u_1} → {E : Type u_2} → (ℕ → X → E) → ℕ → Set E → Set X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
+      "name": "NonLocalLib.Application.G8.Voids.void_iff",
+      "module": "NonLocalLib.Application.G8VoidsAvoid",
+      "kind": "theorem",
+      "start": 39,
+      "end": 40,
+      "signature": "∀ {X : Type u_1} {E : Type u_2} {Z : ℕ → X → E} {n : ℕ} {B : Set E} {ω : X},\n  ω ∈ NonLocalLib.Application.G8.Voids.voidAt Z n B ↔ ∀ i < n, Z i ω ∉ B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G8.Voids.voidAt"
       ]
     },
     {
@@ -470310,14 +472624,14 @@
   "counts": {
     "kernelTheorems": 1693,
     "usedKernelTheorems": 1594,
-    "applicationTheorems": 13937,
-    "mappedTheorems": 1173,
+    "applicationTheorems": 14016,
+    "mappedTheorems": 1175,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "07fd00f464d2129b5d1f4ebbbd6db33d84ef16f522a534f277ac2858af78df14",
+    "NonLocalLib/Application.lean": "6e67865c3d543836b177017204fc4ffd3c2aaf0644ec6547ca303646775445e8",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7Limits.lean": "c4c4ce86bae3f037091650c4f8550e76bd63428778575b5c7b5a23a9af6a5680",
@@ -472149,6 +474463,34 @@
     "NonLocalLib/Application/G8Saturation.lean": "247d63c880d9c54fbf37f08eb8b1b69d7ae1ff6c06c94b3a59cae00d6e832b26",
     "NonLocalLib/Application/G8Shrinking.lean": "d56fe2b55f50a454fd56308b4737b1955a67b9035017ba99ed283036ad6460cc",
     "NonLocalLib/Application/G8Trace.lean": "bd92ff69ca529e7fc22fa80f51fadc129b1b325669793cd7a70181cbe8c9a64c",
+    "NonLocalLib/Application/G8VoidsAllSizes.lean": "a47d331755987b379ece12866b7aff439a4a5970f01b51875a3c4e0caaab6acf",
+    "NonLocalLib/Application/G8VoidsAvoid.lean": "7df0ec9b2fff2ea3344de071739fdcdd5cd3b61746fe6d5bc9ead334dde14073",
+    "NonLocalLib/Application/G8VoidsBound.lean": "763197f68f4e93554af08836871e2672c1a23d2d1c40a080dd362842a0bd20a8",
+    "NonLocalLib/Application/G8VoidsBuffer.lean": "bdb9f612e1b2f70b65bfc7565b94325298a3c78c26877e49f83cff6f8fd6076c",
+    "NonLocalLib/Application/G8VoidsChance.lean": "488882557aa5414ad71116cb1786278e66cda47cce8451a374d01c56232817d0",
+    "NonLocalLib/Application/G8VoidsCompare.lean": "816b4caf0a1f0e2b9960df2cfc394a14c4b30fd67a55c80dddcf77249a0d9ab9",
+    "NonLocalLib/Application/G8VoidsCutoff.lean": "f9fd76053d8fa325bda2d2da2d0c9d77c29fe79c6e3b1a0ee9528cc87741eac5",
+    "NonLocalLib/Application/G8VoidsDensity.lean": "6863f6657b34d25dda408540e078a751896f3901e86ecad7bc8f800ddd856095",
+    "NonLocalLib/Application/G8VoidsDyadic.lean": "e781e5bd62791036dfe3bffffad891eadfd7c46a6c4188fb1373cf79d1b525de",
+    "NonLocalLib/Application/G8VoidsEdge.lean": "e7fa7adcd7670e2866c16f89a5d09edc6d421f3691efeff892035f59d14317a9",
+    "NonLocalLib/Application/G8VoidsField.lean": "6afdb65932d1ac2cfe2875108c27b05779170220e32f283addd80e5b0ed26435",
+    "NonLocalLib/Application/G8VoidsGraph.lean": "2708ecc5c8a7d3358580fbdcd9fe40dc9ae94600e8845b2fa8d69a14599894b3",
+    "NonLocalLib/Application/G8VoidsHoles.lean": "d8f4ad2f78ef70f122aa085ab00d0a62853307b6d9a7063ab4652d9848bc13f9",
+    "NonLocalLib/Application/G8VoidsLabels.lean": "5a3902b278107deaa76b308f7a0da9803101815ce4b0327a6dfc46c034332cd4",
+    "NonLocalLib/Application/G8VoidsMaps.lean": "2d02f32de2a5af2cddb89aff3ed6e58c10c1decb9cc215a8b552c6fb57c05292",
+    "NonLocalLib/Application/G8VoidsMeans.lean": "cc0beda4532211cbbebe2ed617c52ac9d8d62944f2a6fdb44e8733a1f39dde86",
+    "NonLocalLib/Application/G8VoidsNeighbors.lean": "fbeea4d6ef5027c4dd24a756cfaf5281fca8b23115be5c219236c8e2c9a6e010",
+    "NonLocalLib/Application/G8VoidsOverlap.lean": "d54710ef57813ea98b321d5d2cfd8a2c6370f9c4e1195640ebee7d94f289623b",
+    "NonLocalLib/Application/G8VoidsPairs.lean": "168118cccfe18443fec60d3ad747582b1466e4c08ad633916896d7cf32f79b7c",
+    "NonLocalLib/Application/G8VoidsPull.lean": "00587f6dc9fe19100bfe9d90e529365ee44ee799f30a19447192afd61878319d",
+    "NonLocalLib/Application/G8VoidsResults.lean": "032ecf4986602de0fdb06942442ec005f4a81ad62d08d0e4e06fde11eba76012",
+    "NonLocalLib/Application/G8VoidsRow.lean": "36923fa2fad780eccbc4b47eeda6bb4bc54fc874d4d960f5414564a2e3913482",
+    "NonLocalLib/Application/G8VoidsScales.lean": "c66093a347b976052879fb2eea9cfeb1630e8fd557da54d004282ba0011d3583",
+    "NonLocalLib/Application/G8VoidsSelection.lean": "2da17a9865dab3d0466d3cb47ad707d368093a88dddcd412856c654f8ffc156f",
+    "NonLocalLib/Application/G8VoidsSmall.lean": "41c64f3781dec723f3f26290c756386e1836b969a06bf7c3517b0891c46a39f3",
+    "NonLocalLib/Application/G8VoidsTransfer.lean": "1d7c2565a6963a086706ea22d08d0ad667137335f176cce68ee3dc3090505179",
+    "NonLocalLib/Application/G8VoidsTrialSum.lean": "aebd7cde1b61bbf4ae8c084c08e41cdde78bd885e2de3e9aaf9735cbd9d01e52",
+    "NonLocalLib/Application/G8VoidsVariance.lean": "2f1df68b121621483403a3bc50559650e6a007c713d09944dffc80259e9384c7",
     "NonLocalLib/Application/G8WeakLabels.lean": "3a6b5f89017abfd5f4370cd1d1d8f53bfcea7129f33c7ddf48aa749aa915e265",
     "NonLocalLib/Application/H1.lean": "8ac02304c6a9beaa2cce9762fc99d0030e912ca9a3ea1b262054c14033b6de3e",
     "NonLocalLib/Application/H10.lean": "d5abec4b303f0b4d975793a32b1ae267331492bdc5a3848eb15188e7a6bf836f",
@@ -473854,7 +476196,7 @@
     "NonLocalLib/Kernel/WeakTimeOrder.lean": "369f3c8e1c9617f979a8b524f7c245fe18a8309f3f665992d8d6e1072740b456",
     "NonLocalLib/Kernel/WeightedCalculus.lean": "6c4f9af6d131ed7f54a1ec6d760632be19789d45e41c3f26f1cc94ed81d22a14",
     "NonLocalLib/Kernel/Wiener.lean": "8fc3738263a0dbd857a9ea76f81ffd99a132dedc229affd9d68c210589fe01a4",
-    "editions.json": "fb6be9aad79cd8475df29dee611afa82391af158bc066f0d9446447e88fab64c",
+    "editions.json": "32bf03cca9bd1d9b0c48e2610072dc521035ee45603cfd3a15a119f33eb05597",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -473863,7 +476205,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "b901e1117508f6d670aa76572fa2c3a5de292fe01f5124d93060dd2e5579aab1"
+    "targets.json": "c9536e8d876a71a5954838a0b4bfa762d176d7f834f3e13732a4e6de2246009d"
   },
-  "digest": "14bfa5ccd638be4a1baf1a98a18701956ede685036b535716ed0a539a77e0b25"
+  "digest": "06543e72888295d2c17f0eabc0918ae29c1c2b4568ab0159acfae3c7f60cbfb2"
 }
