@@ -3960,6 +3960,9 @@ public import NonLocalLib.Application.P19MotionConvergence
 public import NonLocalLib.Application.P19PointwiseWork
 public import NonLocalLib.Application.P19Recovery
 public import NonLocalLib.Application.P19Section
+public import NonLocalLib.Application.P19SectionEnergy
+public import NonLocalLib.Application.P19SectionLimit
+public import NonLocalLib.Application.P19Sections
 public import NonLocalLib.Application.P19Slice
 public import NonLocalLib.Application.P19Spatial
 public import NonLocalLib.Application.P19SpatialLimit
