@@ -221,7 +221,16 @@ test( 'Public data, displayed scope and source catalog must match the release', 
     assert( !validIndex( mixed ) );
     [ a.kind, full.kind ] = [ full.kind, a.kind ];
     assert( validIndex( mixed ) );
-    const b = Object.values( mixed.kernel.byClaim ).find( ( entry ) => entry.kind === 'step' );
+    // Mixed records carry an explicit list of steps. An experiment cannot inherit it.
+    const entries = Object.values( mixed.kernel.byClaim );
+    const combined = entries.find( ( entry ) => entry.kind === 'step' && entry.steps );
+    assert( combined?.steps.length && combined.steps.length < combined.names.length );
+    [ a.kind, combined.kind ] = [ combined.kind, a.kind ];
+    assert( !validIndex( mixed ) );
+    [ a.kind, combined.kind ] = [ combined.kind, a.kind ];
+    assert( validIndex( mixed ) );
+    // A pure step has no such marker. The digest and catalog must still catch the swap.
+    const b = entries.find( ( entry ) => entry.kind === 'step' && !Object.hasOwn( entry, 'steps' ) );
     assert.equal( a.kind, 'experiment' );
     assert.equal( b.kind, 'step' );
     [ a.kind, b.kind ] = [ b.kind, a.kind ];

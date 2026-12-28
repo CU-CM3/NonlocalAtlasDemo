@@ -81,6 +81,7 @@ public import NonLocalLib.Kernel.ExtensionMode
 public import NonLocalLib.Kernel.ExtensionSpectrum
 public import NonLocalLib.Kernel.Extinction
 public import NonLocalLib.Kernel.FiniteDiffusion
+public import NonLocalLib.Kernel.FiniteSquare
 public import NonLocalLib.Kernel.FixedTrial
 public import NonLocalLib.Kernel.Flow
 public import NonLocalLib.Kernel.FourierWeight
@@ -197,6 +198,7 @@ public import NonLocalLib.Kernel.RadialWeak
 public import NonLocalLib.Kernel.RampEnergy
 public import NonLocalLib.Kernel.RampScales
 public import NonLocalLib.Kernel.RandomTime
+public import NonLocalLib.Kernel.RayleighFlow
 public import NonLocalLib.Kernel.ReflectedLoad
 public import NonLocalLib.Kernel.Regional
 public import NonLocalLib.Kernel.Resolvent
@@ -226,6 +228,8 @@ public import NonLocalLib.Kernel.SourceTest
 public import NonLocalLib.Kernel.SourceTrace
 public import NonLocalLib.Kernel.Spectral
 public import NonLocalLib.Kernel.SpectralSeries
+public import NonLocalLib.Kernel.SquarePairing
+public import NonLocalLib.Kernel.SquareRates
 public import NonLocalLib.Kernel.Stability
 public import NonLocalLib.Kernel.StoppedIntegral
 public import NonLocalLib.Kernel.StrongGap
