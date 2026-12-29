@@ -34,7 +34,7 @@ theorem Deformation.sections (h : Deformation k D u) (hd : d = k+1)
 theorem Deformation.area_eq (h : Deformation k D u) :
     surface k (Body d) h.carrier = surface k (Body d) (jumpSet D u) := measure_congr h.represents
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Jump part of (6.149) in the lower bound. Given SBD membership
 and the two line outputs of integrated_lines, the coefficient in
 (5.8) follows for the actual jump set. This step does not infer SBD

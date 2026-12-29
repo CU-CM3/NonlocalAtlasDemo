@@ -32,7 +32,7 @@ def Controlled (U : Set (Body d)) (w : Body d → Body d) (a β : ℝ) (e : Body
       let g := fun t : ℝ => ⟪w (y+t•e),e⟫
       (FiniteSBV D g ∧ MemLp g ∞ (volume.restrict D)) ∧ griffith D a β g ≤ H y
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- When the radial moment is positive, the bound on bonds yields one
 basis with simultaneous control along all pair sums, including diagonals.
 This selection does not assume that the limit is SBD. -/

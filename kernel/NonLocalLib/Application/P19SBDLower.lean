@@ -21,7 +21,7 @@ variable {D : Set (Body d)} {u : Body d → Body d}
 variable {U : Set (Body d)} {f : ℝ → ℝ} {δ : ℕ → ℝ} {M : ℝ}
 variable {w : Body d → Body d} {z : ℕ → Body d → Body d} {ι : Type*} [Fintype ι]
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Spatial lower bound (6.31) with SBD membership of the limit
 supplied separately. Both terms follow from the peridynamic sequence
 itself. The input energy allows bonds leaving the body, with exterior

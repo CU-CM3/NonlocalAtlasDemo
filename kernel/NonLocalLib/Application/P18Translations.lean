@@ -24,7 +24,7 @@ open NonLocalLib.Kernel.Trajectory
 variable {ρ T B : ℝ} {load : ℝ → SliceField U ℝ} {q : Body 2}
     {u v A₀ g : ℕ → ℝ → SliceField U ℝ} {δ : ℕ → ℝ}
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- Theorem 3.1, (3.1) and (4.16)–(4.18). For motions of the
 actual antiplane potential, extract one trajectory subsequence and
 obtain the sliced lower bound at every time. The amplitude need

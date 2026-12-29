@@ -21,7 +21,7 @@ variable {U : Set (Body 2)} {q : Body 2}
 variable {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}
 variable {w : Body 2 → ℝ} {z : ℕ → Body 2 → ℝ}
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- Antiplane strain energy. Apply the spatial lower bound to any time
 slice on which the displacements converge strongly in L². With C = 1
 the scalar bond has exactly the weight J / ε. This yields SBV on

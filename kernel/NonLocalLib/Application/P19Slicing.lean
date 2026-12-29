@@ -26,7 +26,7 @@ def normalization (d : ℕ) : ℝ := (volume.real (Metric.ball (0:Body d) 1))⁻
 theorem normalization_nonneg (d : ℕ) : 0 ≤ normalization d :=
   inv_nonneg.mpr measureReal_nonneg
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Longitudinal strain energy. With C equal to the reciprocal of unit
 ball volume, the effective weight is J / (ε ω). The displacement
 sequence is only assumed to converge in the ambient L² space.

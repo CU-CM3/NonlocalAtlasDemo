@@ -364,7 +364,7 @@ theorem basis_to_bd (hw : IntegrableOn w U)
 open NonLocalLib.Application.P19Slicing
 variable {K β : ℝ} {W f : ℝ → ℝ} {δ : ℕ → ℝ} {z : ℕ → Body d → Body d}
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- With positive radial moment, the nonlocal hypotheses imply the
 uniform displacement bound and an order-zero bound for every mixed
 component of the symmetric distributional derivative. This conclusion

@@ -25,7 +25,7 @@ open NonLocalLib.Kernel.Trajectory
 variable {ρ T : ℝ} {load : ℝ → SliceField U ℝ} {q : Body 2}
     {u v A₀ g : ℕ → ℝ → SliceField U ℝ} {δ : ℕ → ℝ}
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- From the one-dimensional consequences of the initial SBV
 condition, including finite integrated interior line cost, derive
 the required bound at every horizon. Outgoing bonds are included.

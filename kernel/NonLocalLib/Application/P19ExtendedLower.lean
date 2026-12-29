@@ -21,7 +21,7 @@ variable {d : ℕ} {U O : Set (Body d)} {q : Body d}
 variable {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}
 variable {w : Body d → Body d} {z : ℕ → Body d → Body d}
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Testing the zero extension on any bounded open observation region
 captures boundary jumps. A factor of two allows both orientations
 of every crossing bond. This estimate does not identify the sharp

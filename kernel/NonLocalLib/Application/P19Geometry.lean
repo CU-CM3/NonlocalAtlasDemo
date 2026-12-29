@@ -76,7 +76,7 @@ theorem integratedUpper [SFinite σ] [IsFiniteMeasure μ]
   exact h.trans_eq (by ring)
 #print axioms integratedUpper
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Theorem 6.4, energy part. From the simultaneous slice liminf bound
 for almost every direction and transverse location, apply Fatou twice
 to the nonnegative sliced densities. With the fixed change of variables

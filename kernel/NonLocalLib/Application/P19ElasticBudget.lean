@@ -33,7 +33,7 @@ def fractureEnergy (s : Deformation k D u) (B : OrthonormalBasis ι ℝ (Body d)
     ENNReal.ofReal (2 * omega k / omega d * β * radialMass d W) *
       surface k (Body d) (jumpSet D u)
 
--- claim: P19-t6-4@1
+-- claim: P19-t6-4@2
 /-- Joint bound from both conclusions of line compactness, after SBD
 membership. For d = 2 and 3 the shear and dilation coefficients are
 a times the radial mass divided by 4 and 5 respectively. -/

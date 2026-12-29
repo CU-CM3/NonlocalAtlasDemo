@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.P18
 variable {D : Set Plane} {ρ T L : ℝ} {b : ℝ → Field D}
     {P : ℝ → Field D → ℝ} {u v a g : ℕ → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- Theorem 3.1, PDF p. 12 and (4.16)–(4.18), pp. 17–18.
 Derive the common mechanical bound, extract a single subsequence
 converging uniformly in time in planar L², and bound the extended

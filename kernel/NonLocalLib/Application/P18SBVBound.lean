@@ -23,7 +23,7 @@ open NonLocalLib.Application.P18Slicing NonLocalLib.Kernel.SliceLimit
 variable {U : Set (Body 2)} {f : ℝ → ℝ} {δ : ℕ → ℝ} {M : ℝ}
 variable {w : Body 2 → ℝ} {z : ℕ → Body 2 → ℝ}
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- Estimate for the full left side of (3.2) at a fixed time, given the
 SBV representation of the limit. No a priori bound on the L² norm of
 its gradient or on its crack length. Uniform time compactness and

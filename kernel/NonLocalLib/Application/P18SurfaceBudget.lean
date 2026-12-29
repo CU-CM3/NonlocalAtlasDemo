@@ -32,7 +32,7 @@ theorem coefficient (β r : ℝ) : ENNReal.ofReal (2 * Real.pi * β * r) =
   congr 1
   ring
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- Surface contribution to the boundedness in (3.2), for a limit with
 the SBV representation. The normal projection integral contributes 4
 in the plane. Multiplying its bound by π/2 controls the coefficient

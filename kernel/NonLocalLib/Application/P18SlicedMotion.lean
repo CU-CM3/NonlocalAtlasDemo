@@ -22,7 +22,7 @@ variable {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}
 
 open NonLocalLib.Kernel.Trajectory
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- The time-uniform bound on the limiting slice energies. The equation
 and initial energy bound control the actual zero-extended potentials.
 The argument uses the L² limit at each time and allows the exceptional

@@ -53,7 +53,7 @@ def fractureCost (h : Variation D J u) (a β : ℝ) (W : ℝ → ℝ) :=
   ENNReal.ofReal (Real.pi * a * radialMass 2 W) * gradientMass D h.grad +
     ENNReal.ofReal (2 * Real.pi * β * radialMass 2 W) * surface 1 (Body 2) J
 
--- claim: P18-t3-1@1
+-- claim: P18-t3-1@2
 /-- The full spatial expression in (3.2) is bounded by π/2 times a
 majorant for the projected costs, for a limit with the SBV structure.
 No extra L² gradient or finite jump length is assumed. -/
