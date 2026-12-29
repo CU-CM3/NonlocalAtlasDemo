@@ -13,6 +13,7 @@ public import NonLocalLib.Kernel.Barrier
 public import NonLocalLib.Kernel.BarrierStep
 public import NonLocalLib.Kernel.BesselEmbedding
 public import NonLocalLib.Kernel.BesselScale
+public import NonLocalLib.Kernel.BochnerPath
 public import NonLocalLib.Kernel.BondBoundary
 public import NonLocalLib.Kernel.BondCells
 public import NonLocalLib.Kernel.BondChain
@@ -249,6 +250,8 @@ public import NonLocalLib.Kernel.PhaseChain
 public import NonLocalLib.Kernel.PhaseCost
 public import NonLocalLib.Kernel.PhaseLimit
 public import NonLocalLib.Kernel.PhaseStep
+public import NonLocalLib.Kernel.PolynomialRules
+public import NonLocalLib.Kernel.PolynomialSample
 public import NonLocalLib.Kernel.PositiveTransform
 public import NonLocalLib.Kernel.PowerConcentration
 public import NonLocalLib.Kernel.PowerInverse
@@ -256,10 +259,14 @@ public import NonLocalLib.Kernel.PowerPairing
 public import NonLocalLib.Kernel.PowerProfile
 public import NonLocalLib.Kernel.PowerTest
 public import NonLocalLib.Kernel.PowerWeight
+public import NonLocalLib.Kernel.PrimitiveAnnihilator
+public import NonLocalLib.Kernel.PrimitiveRamps
+public import NonLocalLib.Kernel.PrimitiveTop
 public import NonLocalLib.Kernel.PrincipalValue
 public import NonLocalLib.Kernel.ProcessZone
 public import NonLocalLib.Kernel.Profile
 public import NonLocalLib.Kernel.ProjectedControl
+public import NonLocalLib.Kernel.ProjectedTrace
 public import NonLocalLib.Kernel.Pucci
 public import NonLocalLib.Kernel.PucciComparison
 public import NonLocalLib.Kernel.Quadrature
@@ -319,6 +326,7 @@ public import NonLocalLib.Kernel.SliceApproximation
 public import NonLocalLib.Kernel.SliceAtoms
 public import NonLocalLib.Kernel.SliceBalance
 public import NonLocalLib.Kernel.SliceBonds
+public import NonLocalLib.Kernel.SliceBothSides
 public import NonLocalLib.Kernel.SliceBound
 public import NonLocalLib.Kernel.SliceBudget
 public import NonLocalLib.Kernel.SliceBundle
@@ -327,21 +335,27 @@ public import NonLocalLib.Kernel.SliceClearUpper
 public import NonLocalLib.Kernel.SliceClearance
 public import NonLocalLib.Kernel.SliceConcavity
 public import NonLocalLib.Kernel.SliceConstant
+public import NonLocalLib.Kernel.SliceCounting
+public import NonLocalLib.Kernel.SliceCrossing
 public import NonLocalLib.Kernel.SliceData
 public import NonLocalLib.Kernel.SliceDensity
 public import NonLocalLib.Kernel.SliceDerivative
 public import NonLocalLib.Kernel.SliceDiagonal
+public import NonLocalLib.Kernel.SliceEndValue
 public import NonLocalLib.Kernel.SliceEnergy
 public import NonLocalLib.Kernel.SliceExhaustion
+public import NonLocalLib.Kernel.SliceExitBound
 public import NonLocalLib.Kernel.SliceExterior
 public import NonLocalLib.Kernel.SliceFamily
 public import NonLocalLib.Kernel.SliceFidelity
 public import NonLocalLib.Kernel.SliceField
+public import NonLocalLib.Kernel.SliceFieldLimit
 public import NonLocalLib.Kernel.SliceGradient
 public import NonLocalLib.Kernel.SliceGrid
 public import NonLocalLib.Kernel.SliceGriffith
 public import NonLocalLib.Kernel.SliceJumps
 public import NonLocalLib.Kernel.SliceKernelMeasure
+public import NonLocalLib.Kernel.SliceLayer
 public import NonLocalLib.Kernel.SliceLebesgue
 public import NonLocalLib.Kernel.SliceLocalize
 public import NonLocalLib.Kernel.SliceLower
@@ -355,6 +369,7 @@ public import NonLocalLib.Kernel.SliceObservation
 public import NonLocalLib.Kernel.SliceObservationBound
 public import NonLocalLib.Kernel.SliceOffset
 public import NonLocalLib.Kernel.SlicePair
+public import NonLocalLib.Kernel.SlicePairedLimit
 public import NonLocalLib.Kernel.SlicePartialLimit
 public import NonLocalLib.Kernel.SlicePhysical
 public import NonLocalLib.Kernel.SlicePhysicalBounds
@@ -368,12 +383,16 @@ public import NonLocalLib.Kernel.SliceProjectionLp
 public import NonLocalLib.Kernel.SliceQuadrature
 public import NonLocalLib.Kernel.SliceRadial
 public import NonLocalLib.Kernel.SliceRadialMass
+public import NonLocalLib.Kernel.SliceReadBound
 public import NonLocalLib.Kernel.SliceReadings
 public import NonLocalLib.Kernel.SliceRecovery
 public import NonLocalLib.Kernel.SliceRegion
 public import NonLocalLib.Kernel.SliceRemainder
 public import NonLocalLib.Kernel.SliceRepresentation
 public import NonLocalLib.Kernel.SliceRestriction
+public import NonLocalLib.Kernel.SliceRetained
+public import NonLocalLib.Kernel.SliceRetainedAction
+public import NonLocalLib.Kernel.SliceRetainedLower
 public import NonLocalLib.Kernel.SliceReversal
 public import NonLocalLib.Kernel.SliceSelect
 public import NonLocalLib.Kernel.SliceSequence
@@ -395,6 +414,7 @@ public import NonLocalLib.Kernel.SliceUpperRegular
 public import NonLocalLib.Kernel.SliceUpperSupport
 public import NonLocalLib.Kernel.SliceWeak
 public import NonLocalLib.Kernel.SliceWindow
+public import NonLocalLib.Kernel.SliceWindowLimit
 public import NonLocalLib.Kernel.SmallStrain
 public import NonLocalLib.Kernel.SmoothSeries
 public import NonLocalLib.Kernel.Smoothing
@@ -427,6 +447,7 @@ public import NonLocalLib.Kernel.SpectralEigen
 public import NonLocalLib.Kernel.SpectralFrame
 public import NonLocalLib.Kernel.SpectralMinMax
 public import NonLocalLib.Kernel.SpectralMode
+public import NonLocalLib.Kernel.SpectralMoment
 public import NonLocalLib.Kernel.SpectralOrdered
 public import NonLocalLib.Kernel.SpectralResidual
 public import NonLocalLib.Kernel.SpectralScale
@@ -465,6 +486,7 @@ public import NonLocalLib.Kernel.TransformScale
 public import NonLocalLib.Kernel.Translation
 public import NonLocalLib.Kernel.Transport
 public import NonLocalLib.Kernel.Truncation
+public import NonLocalLib.Kernel.UniformBox
 public import NonLocalLib.Kernel.UniformExcess
 public import NonLocalLib.Kernel.UnitFactors
 public import NonLocalLib.Kernel.Variational
@@ -481,5 +503,7 @@ public import NonLocalLib.Kernel.WeakTimeOrder
 public import NonLocalLib.Kernel.WeightedCalculus
 public import NonLocalLib.Kernel.WeightedLaplacian
 public import NonLocalLib.Kernel.Wiener
+public import NonLocalLib.Kernel.WorkFromPrices
+public import NonLocalLib.Kernel.WorkWithLimit
 
 /-! Reusable nonlocal analysis. Import a single submodule for a smaller dependency closure. -/
