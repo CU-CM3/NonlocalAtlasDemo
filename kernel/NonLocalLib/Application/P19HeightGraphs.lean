@@ -66,6 +66,7 @@ theorem BD.jump_graphs (h : BD U w) (ho : IsOpen U) (he : ‖e‖ = 1)
   exact hg _ _ (hy t ht.1) ((hf.1.detect heq ht.1).mpr ht)
 
 #print axioms BD.heights
-#print axioms BD.jump_graphs
+open BD in
+#print axioms jump_graphs
 
 end NonLocalLib.Application.P19.BoundedDeformation
