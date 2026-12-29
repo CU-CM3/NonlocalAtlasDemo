@@ -3817,7 +3817,7 @@
       "P18-t2-1@2",
       "P18-t2-2@1",
       "P18-t2-3@2",
-      "P18-t3-1@1",
+      "P18-t3-1@2",
       "P18-t3-2@1",
       "P18-t3-3@1",
       "P18-t3-4@1",
@@ -3879,9 +3879,17 @@
         "name": "NonLocalLib.Application.P18.Sections.fracture_integrals",
         "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
         "target": "89b5549c7197fce926afff3bccccd2886e51fb7440c1fefd79be33c92e9c3e8e",
-        "revision": "c3b06d7d772ff655d74678a2e46f204742563810",
-        "proof": "314562c0974ee21f47b0d4a2eaec46e55d6784b8a9d44c6080cccd5a2e1cb183",
+        "revision": "ecb8d359f0a05a544841fcaa3d4d080ea296fee7",
+        "proof": "7924c2e3054a27d32a9b63c5909444413d1b52efd488eb69a34e7d9de598729c",
         "correspondence": "Theorem 3.3, (3.8)–(3.9), printed p. 33. Starts with the limit motion of Theorem 3.1 and its uniform bound (3.2), and the spatial SBV properties (2.2)–(2.4). Proves time measurability of the actual Hausdorff jump length and approximate-gradient cost from continuous L² motion, then finiteness of both integrals for every initial interval. For the surface term the sign follows from (1.2), (2.8) and the whole-neighborhood normalization stated below (2.23) on p. 30. Does not use Theorem 3.2 or establish existence of the limit in Theorem 3.1."
+      },
+      "P18-t3-1@2": {
+        "name": "NonLocalLib.Application.P18.ScalarSections.normalized_limit",
+        "revision": "ecb8d359f0a05a544841fcaa3d4d080ea296fee7",
+        "correspondence": "Revised Theorem 3.1, printed p. 32, (3.1)–(3.2). The trajectory satisfies the variational equation (2.9) for the zero-extended energy (1.5), with the normalization following (2.23) on p. 30. The initial SBV data enter through the weak derivative decomposition and finite (2.7). The proof selects a single subsequence in continuous L² time, then constructs the spatial structure at every time using the pointwise-in-time bound (3.1). It proves the mean condition (2.4), covers the actual jump set (2.3) by countably many rectifiable arcs, and gives one energy bound with (2.8). It does not identify a pointwise force formula at the boundary.",
+        "source": "8d8b14cf5342991a80bb183d6a2675a0ac07a844a677845dcd83e7594480dee7",
+        "proof": "21befa31d4cf661cf8f5910b415030f48b4a2ed5fffcfa730737f21f125c664c",
+        "target": "636233a09043514d93c82693687f2e55d44e70c090573fa5388f6256855af991"
       }
     }
   },
@@ -3906,7 +3914,7 @@
       "P19-t6-1@2",
       "P19-t6-2@2",
       "P19-t6-3@1",
-      "P19-t6-4@1",
+      "P19-t6-4@2",
       "P19-t6-5@1",
       "P19-t6-6@2",
       "P19-t6-7@1",
@@ -4019,6 +4027,22 @@
         "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
         "proof": "efb589e9e1ac6463ae8adae7a56a118b90d04a3fb80d329eecc77a4b2e21c639",
         "target": "23a2c39328b07ac24661a7112c9e3f47d2e0bef83326926733c1835e9104cb79"
+      },
+      "P19-t6-4@2": {
+        "name": "NonLocalLib.Application.P19.BoundedDeformation.finite_subsequence_lower",
+        "revision": "ecb8d359f0a05a544841fcaa3d4d080ea296fee7",
+        "correspondence": "Revised Theorem 6.4, printed p. 166, (6.31). The influence mass used for normalization in (4.2)–(4.3) is positive. The lower limit is taken on the same strictly increasing subsequence as the strong displacement limit, with horizon reciprocal to the index. Starting from (6.12), the proof obtains the essential bound, reconstructs SBD by Theorem 6.8 and bounds the full finite energy (5.6)–(5.8) by the real lower limit of the peridynamic energies (1.3). It gives no comparison with an unrelated subsequence.",
+        "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
+        "proof": "57cbb243f91d40146223cad9ac43751866d5a90f3955a1ab03d9eaa56e7ccd14",
+        "target": "daaa5f18157abed19362bfc78eb07a2a2b9d435be82981bdce7e801611c01204"
+      },
+      "P19-t6-8@1": {
+        "name": "NonLocalLib.Application.P19.BoundedDeformation.one_dimensional_restrictions",
+        "revision": "ecb8d359f0a05a544841fcaa3d4d080ea296fee7",
+        "correspondence": "Theorem 6.8, printed p. 179 (PDF p. 37). On an open body in dimension two or three, the two directions of the equivalence start with L¹, with no essential bound on the displacement. For the sums of arbitrary basis vectors, the one-dimensional SBV derivative is given locally by an integrable density and summable atoms with an integrable variation bound. The proof constructs the measure, identifies its jumps by two-sided traces, and eliminates residual singular strain. For every nonzero ray it also identifies the derivative and the visible jumps. Almost every direction detects the jump set up to surface measure zero.",
+        "source": "4d4e7f055e069368d60d3e13d290b03b9629c0e4761ae37a3247fd1fd0c9f09c",
+        "proof": "d1f63605e6d74a3bcd65c186aa88a2e210e7227b1307a1f9e257ab77086430a0",
+        "target": "aee86cadbf975a39ecb55218a20bae69b05f2e176b377f117aac4f1338029c3d"
       }
     }
   },

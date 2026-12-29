@@ -374,6 +374,43 @@ test( 'The two abstract summaries carry explicit theorem statements in the relea
     }
 } );
 
+test( 'Fracture bounds keep the source text and attach the proof to its exact revision', () => {
+    for ( const [ stem, leaf, note ] of [
+        [ 'P19-t6-4', 'finite_subsequence_lower', 'same subsequence' ],
+        [ 'P18-t3-1', 'normalized_limit', 'whole-neighborhood normalization' ],
+    ] ) {
+        const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
+        const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
+        assert.equal( old.extractionStatus, 'full_text_statement' );
+        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        const [ item ] = current;
+        assert.equal( item.number, old.number );
+        assert.equal( item.sourceVersion, old.sourceVersion );
+        assert.equal( item.sourceUrl, old.sourceUrl );
+        assert.equal( item.extractionStatus, 'repaired_statement' );
+        assert( item.scope.includes( note ) );
+        assert( archived.edges.some( ( e ) =>
+            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
+        ) );
+        assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
+        const link = site.kernel.byClaim[ item.id ];
+        assert.equal( link.kind, 'full' );
+        assert( link.primary.endsWith( '.' + leaf ) );
+        assert.equal( link.names[ 0 ], link.primary );
+    }
+} );
+
+test( 'The full slice characterization stays at its original version', () => {
+    const id = 'P19-t6-8@1';
+    const original = archived.claims.find( ( c ) => c.id === id );
+    const item = site.claims.find( ( c ) => c.id === id );
+    assert.equal( item.extractionStatus, 'full_text_statement' );
+    assert.equal( item.statement, original.statement );
+    assert.deepEqual( item.assumptions, original.assumptions );
+    assert.equal( site.kernel.byClaim[ id ].kind, 'full' );
+    assert( site.kernel.byClaim[ id ].primary.endsWith( '.one_dimensional_restrictions' ) );
+} );
+
 test( 'A documented repair keeps its index entry without restoring the superseded version', () => {
     for ( const paperId of [ 'M5', 'L12' ] ) {
         const id = paperId + '-t3-1';

@@ -21263,6 +21263,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P18-t3-1@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Limit displacement with bounded fracture energy",
+      "statement": "One subsequence converges in $C([0,T];L^2_0(D))$ to $u^0$ with the prescribed initial displacement. At every time the limit has the approximate gradient (2.4) almost everywhere, the jump set (2.3) is covered by countably many rectifiable arcs, and $\\mu\\int_D |\\nabla u^0|^2\\,dx+G_c\\mathcal H^1(S_{u^0})\\le C$ with the constants (2.8) and one bound for the whole interval.",
+      "assumptions": [
+        "Take the bounded open convex planar body and the zero-extended antiplane evolutions of (2.9), with positive density, a common continuously differentiable body force in $L^2(D)$, and common bounded initial data as in Definition 2.1. The initial displacement is in $SBV(D)$ with finite energy (2.7).",
+        "Use the variational form of (2.9) throughout the closed time interval, with one-sided time derivatives at the endpoints. The force term is the negative Fréchet gradient in $L^2(D)$ of the zero-extended energy (1.5) at the actual displacement, plus the prescribed load.",
+        "Use the cohesive profile of (1.1)–(1.5), continuous and concave with positive finite initial slope and finite limiting value. The measurable, nonnegative bounded influence $J$ is supported on the unit neighborhood. Require the normalization below (2.23), equivalently $\\int_0^1 r^2 J(r)\\,dr>0$.",
+        "The positive horizons tend to zero. At each fixed time in $[0,T]$ the essential displacement bounds are uniform over the sequence, as in Hypothesis 3.1. The bound may vary with time."
+      ],
+      "locator": "Theorem 3.1 and Hypothesis 3.1, printed p. 32 (PDF p. 12), (3.1)–(3.2). See (2.3)–(2.9) and the normalization below (2.23), printed p. 30.",
+      "scope": "This version specifies the variational meaning of (2.9) and requires the whole-neighborhood normalization following (2.23), equivalent to a positive radial moment. Every jump is covered by an arc in a countable family. One energy bound works for all times for fixed data, material, loading and time interval.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This version specifies the variational meaning of (2.9) and requires the whole-neighborhood normalization following (2.23), equivalent to a positive radial moment. Every jump is covered by an arc in a countable family. One energy bound works for all times for fixed data, material, loading and time interval."
+      ]
+    },
+    {
       "id": "P18-t3-2@1",
       "visibility": "public",
       "paperId": "P18",
@@ -22019,6 +22047,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t6-4@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Regularity of limits and energy lower bound",
+      "statement": "For every subsequence converging strongly in $L^2$ to $u^0$, the limit lies in $SBD\\cap L^\\infty$ with the same essential bound. Its full fracture energy, including the surface term, satisfies $\\operatorname{LEFM}(u^0,D)\\leq\\liminf_{j\\to\\infty} PD^{1/k_j}(u^{1/k_j})$.",
+      "assumptions": [
+        "Take the bounded open body $D$ of the paper in dimension two or three and the zero-extended displacements of (6.12). At horizons $1/k$ both the peridynamic energies (1.3) and the essential displacement norms are uniformly bounded.",
+        "Use a measurable, nonnegative, bounded radial influence $J$ on the unit ball with $\\int_{B_1}J(|\\xi|)\\,d\\xi>0$. The cohesive profile $f$ is continuous and concave on $[0,\\infty)$, positive at positive arguments, with positive finite initial slope $\\lim_{s\\downarrow 0} f(s)/s$ and finite limiting value at infinity.",
+        "The indices $k_j$ are strictly increasing and the displacements converge strongly in $L^2(D;\\mathbb R^d)$ along these indices."
+      ],
+      "locator": "Theorem 6.4, printed p. 166 (PDF p. 24), (6.31). See (1.3)–(1.6), (4.2)–(4.3), (5.3)–(5.8) and (6.12).",
+      "scope": "This version makes the positive denominator of (4.2)–(4.3) explicit. It takes the energy lower limit along the same subsequence that realizes the displacement limit, with the horizon tending to zero. It makes no comparison with the energy of an unrelated subsequence.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.4",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This version makes the positive denominator of (4.2)–(4.3) explicit. It takes the energy lower limit along the same subsequence that realizes the displacement limit, with the horizon tending to zero. It makes no comparison with the energy of an unrelated subsequence."
+      ]
     },
     {
       "id": "P19-t6-5@1",
@@ -40275,6 +40330,17 @@
       "evidenceIds": []
     },
     {
+      "id": "repair-P18-t3-1-v2",
+      "kind": "repairs",
+      "from": "P18-t3-1@2",
+      "to": "P18-t3-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.1 (printed p. 32, PDF p. 12).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "This version specifies the variational meaning of (2.9) and requires the whole-neighborhood normalization following (2.23), equivalent to a positive radial moment. Every jump is covered by an arc in a countable family. One energy bound works for all times for fixed data, material, loading and time interval.",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-P18-t4-1-v2",
       "kind": "repairs",
       "from": "P18-t4-1@2",
@@ -40393,6 +40459,17 @@
       "locator": "Atlas revision of Theorem 6.2 (Theorem 6.2, PDF p. 21).",
       "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
       "rationale": "Make the nondegenerate influence and the fixed-scale averaging facts explicit. A zero influence supplies no spatial control. The proof bypasses the comparison in (6.26) by working along a divisible subsequence.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t6-4-v2",
+      "kind": "repairs",
+      "from": "P19-t6-4@2",
+      "to": "P19-t6-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.4 (printed p. 166, PDF p. 24).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "This version makes the positive denominator of (4.2)–(4.3) explicit. It takes the energy lower limit along the same subsequence that realizes the displacement limit, with the horizon tending to zero. It makes no comparison with the energy of an unrelated subsequence.",
       "evidenceIds": []
     },
     {
