@@ -19,7 +19,7 @@ namespace NonLocalLib.Application.P18.Antiplane
 variable {D : Set Plane} {ρ T : ℝ} {b db u : ℝ → Field D} {x₀ w₀ : Field D}
     {x w : ℕ → ℝ → Field D} {p : Profile}
 
--- claim: P18-t3-2@1
+-- claim: P18-t3-2@2
 /-- Equations (3.7), (4.22) and (4.41). Derive a weakly continuous velocity
 and the work inequality at every time for the actual bond operators. The
 spatial comparisons at the initial and current states and density of tests

@@ -18,7 +18,7 @@ variable {d : ℕ} {D : Set (Space d)} {σ : Measure (Pair d)}
     {ρ T K : ℝ} {p : Law}
     {b db u : ℝ → Field D} {x w a g : ℕ → ℝ → Field D} {x₀ w₀ : Field D}
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- The time argument for (5.11). Test the actual force of the full energy
 counting both orientations, and construct a weakly continuous representative.
 Both spatial energy comparisons are separate inputs. This does not equate

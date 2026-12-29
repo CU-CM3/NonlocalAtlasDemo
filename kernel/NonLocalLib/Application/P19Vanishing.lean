@@ -24,7 +24,7 @@ variable {x : SliceField U (Body d)} {w : Body d → Body d}
 variable (L : Material J f K a b) (hq : ‖q‖ = 1)
 include L hq
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- A sufficient boundary condition in (6.33). If a squared
 increment to an exterior point is controlled by distance squared
 times an integrable function of the starting point, both conventions
@@ -72,7 +72,7 @@ theorem force_lower
     price hq U J a b w ≤ liminf (fun n => exteriorPrice hq J f (δ n) (y n)) atTop :=
   outer_lower L hq hU hU hb hd hdl hM hw hy
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- Recovery and the unrestricted strong L² lower estimate at an
 individual bounded target with controlled boundary decay. The
 competitors obey no boundary decay assumption. The result is at

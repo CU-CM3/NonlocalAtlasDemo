@@ -27,7 +27,7 @@ def exteriorPrice (hq : ‖q‖ = 1) (J f : ℝ → ℝ) (ε : ℝ)
     (x : SliceField U (Body d)) :=
   (longitudinal hq).potential univ (normalization d) J f ε (zeroOutside x)
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- Start on the whole zero-extended body, or only at points in U.
 The exact finite-horizon identity counts both orientations in the
 first term and only interior pairs in the second term. -/

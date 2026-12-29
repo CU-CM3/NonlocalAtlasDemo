@@ -48,7 +48,7 @@ theorem product_formula (he : 0 < ε)
   rw [Pi.mul_apply,← mul_assoc,← lintegral_const_mul _ hξ']
   exact lintegral_congr fun y => L.density hq he w hξ y
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- Published equations (1.2)–(1.5) and (6.115). This equality
 keeps the volume normalization, the full ball about each starting
 point, and the zero exterior in the original displacement class. -/

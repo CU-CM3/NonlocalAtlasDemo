@@ -40,7 +40,7 @@ theorem half_price {A B : ℝ≥0∞} (h : B ≤ A) (hl : (A+B)/2 ≤ B) : A = B
   rw [ENNReal.div_le_iff_le_mul (.inl (by norm_num)) (.inl (by simp)),mul_two] at hl
   exact le_antisymm ((ENNReal.add_le_add_iff_right hb).mp hl) h
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- A criterion at one target. Under the indicated convexity and
 boundedness conditions, existence of any strong L² recovery at
 the interior slice price is equivalent to equality with the larger
@@ -65,7 +65,7 @@ theorem recovery_iff
   rwa [centerPrice,h,← two_mul,ENNReal.div_eq_inv_mul,← mul_assoc,
     ENNReal.inv_mul_cancel (by norm_num) (by simp),one_mul] at h'
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- The fixed-field version of the price criterion. The two
 integration domains in this equivalence are explicit. The equality
 compares projected section energies, prior to a geometric formula

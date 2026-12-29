@@ -71,7 +71,7 @@ theorem Spatial.upperOn (h : Spatial S R B P G) (x : bounded S R) :
   · rw [energy, ite_eq_right hx]
     exact le_top
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- Theorem 6.5, (6.33)–(6.34), PDF pp. 24–25. For a fixed
 bounded SBD displacement, deduce convergence from the upper
 comparison of Theorem 2.1 and the bounded-sequence spatial theorem
@@ -84,7 +84,7 @@ theorem fixedField (h : Spatial S R B P G) {x : P19.Field D} (hx : x ∈ bounded
 
 #print axioms fixedField
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- Theorem 7.1, (7.1)–(7.3), PDF pp. 42–43. Prove sequential
 Γ-convergence in vector L² on each fixed common L∞ ball with the
 state constraint. Extract a bounded-energy subsequence if a general
@@ -100,7 +100,7 @@ theorem fractureGamma (h : Spatial S R B P G) :
 
 #print axioms fractureGamma
 
--- claim: P19-t5-2@1
+-- claim: P19-t5-2@2
 /-- Theorem 5.2, (5.6) and (6.31)–(6.32), PDF pp. 17 and 24.
 Derive the common energy bound from the mechanical equation and
 initial comparison. Pass the common essential bound and closed

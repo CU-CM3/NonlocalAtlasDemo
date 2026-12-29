@@ -17,7 +17,7 @@ namespace NonLocalLib.Application.P18
 variable {D : Set Plane} {ρ T : ℝ} {b db : ℝ → Field D}
     {P : ℝ → Field D → ℝ} {u v a g : ℕ → ℝ → Field D} {u₀ v₀ : Field D}
 
--- claim: P18-t3-2@1
+-- claim: P18-t3-2@2
 /-- Theorem 3.2, PDF p. 13 and §4.4. This proves the work
 inequality only for almost every time. The all-time version is open here.
 Identify the velocity as a weak derivative and control its energy by

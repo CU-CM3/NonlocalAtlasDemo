@@ -22,7 +22,7 @@ variable {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ}
 
 open NonLocalLib.Kernel.Trajectory
 
--- claim: P19-t5-2@1
+-- claim: P19-t5-2@2
 /-- Theorem 5.2. Use the longitudinal potential of the actual
 zero extension and estimate the initial term by whole-line costs.
 This includes jumps across the boundary. Establishing the initial

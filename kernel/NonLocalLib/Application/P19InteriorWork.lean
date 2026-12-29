@@ -27,7 +27,7 @@ variable {ρ T : ℝ} {load dload u : ℝ → SliceField U (Body d)}
   {X V A B : ℕ → ℝ → SliceField U (Body d)}
   {W : ℝ → Body d → Body d}
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- An implication at the energy level. Assuming classical motion
 for the actual interior-start energy (1.3), the work estimate holds
 with a spatially computed sliced price. Convexity is used on the

@@ -45,7 +45,7 @@ theorem bounded_trajectories (hU : IsOpen U) (hM : 0 ≤ M)
     exact ⟨0,fun h => (ht h).elim⟩
   exact ⟨fun t => (hv t).choose,fun t => (hv t).choose_spec⟩
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- Interior work estimate from classical cohesive solutions and
 the uniform displacement bound. The decay condition concerns only
 the initial field. It removes the initial excess. No trace control

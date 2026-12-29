@@ -30,7 +30,7 @@ variable {ρ T : ℝ} {load dload u : ℝ → SliceField U (Body d)}
   {X V A B : ℕ → ℝ → SliceField U (Body d)}
   {W : ℝ → Body d → Body d}
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- The a.e. work bound of (5.11), here with the larger-window
 sliced energy of the zero extension. The motion is for the explicit
 bond gradient and all its orientations. Common initial data, finite

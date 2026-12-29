@@ -23,7 +23,7 @@ variable {x : SliceField U (Body d)} {w : Body d → Body d}
 variable (L : Material J f K a b) (hq : ‖q‖ = 1)
 include L hq
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- Fixed fields in (6.33). For convex bodies, compute the limit
 as a sum of two section integrals with specified observation sets.
 The larger set contains the closure of the physical body. No equality
@@ -41,7 +41,7 @@ theorem fixed_price
   rw [physical_slice L hq hU hb (hd n)]
   exact hw.cost (longitudinal hq) hU L.meas L.profile.measurable (hd n) _ _
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- The lower inequality with the starting point in the body. Only
 the limit field needs an essential bound. The lower target is the
 average of a larger-window and an interior section integral. This
@@ -60,7 +60,7 @@ theorem lower_price
   simp_rw [physical_slice L hq hU hb (hd _)]
   exact h
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- Equations (7.1) and (7.2) with explicitly specified sliced
 energy on open convex bodies. For every bounded L² target, the
 constant sequence realizes the price and competes with all strongly

@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace ENNReal
 
 namespace NonLocalLib.Application.P19Motion
 
--- claim: P19-t6-7@1
+-- claim: P19-t6-7@2
 /-- Theorem 6.7, the weak-strong argument in (6.61)–(6.63).
 In the weighted bond L² space, assume the strain converges weakly,
 the tested difference quotients converge strongly, and the remainder
@@ -42,7 +42,7 @@ theorem weakStrong {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   simpa only [sub_add_cancel, zero_add] using hf.add (h.const_mul c)
 #print axioms weakStrong
 
--- claim: P19-t5-4@1
+-- claim: P19-t5-4@2
 /-- Theorem 5.4, passage to (6.58) on a fixed tensor test supported
 away from the process zone. The force includes the time test factor
 and the load is independent of the horizon. Given the weak velocity

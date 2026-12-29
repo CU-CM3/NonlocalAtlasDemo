@@ -20,7 +20,7 @@ open scoped ENNReal
 variable {d : ℕ} {U : Set (Body d)} {q : Body d}
 variable {f J : ℝ → ℝ} {a b M K : ℝ} {δ : ℕ → ℝ} {w : Body d → Body d}
 
--- claim: P19-t6-5@1
+-- claim: P19-t6-5@2
 /-- Theorem 6.5, (6.33). For a fixed field supported on a compact
 subset of the body, identify the limit of the original double
 integral with the weighted cost of its one-dimensional sections.
@@ -42,7 +42,7 @@ theorem interior_limit (hq : ‖q‖ = 1)
   (longitudinal hq).fixed_interior hq (normalization_nonneg d) hK hj hJ hc hf ha hr ht hU
     hb hd hdl hw hu hM hwM hS hi hz
 
--- claim: P19-t7-1@1
+-- claim: P19-t7-1@2
 /-- Theorem 7.1. At any target supported on a compact subset of
 the body the constant sequence attains an upper limit no larger
 than the lower limit of any admissible sequence of the same bound

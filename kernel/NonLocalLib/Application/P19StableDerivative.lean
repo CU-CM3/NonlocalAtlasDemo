@@ -15,7 +15,7 @@ variable {X : Type*} [MeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
     {F V W : ℕ → Lp ℝ 2 ν} {v w : Lp ℝ 2 ν} {s : ℕ → X → ℝ}
     {B C M : ℝ} {p : ℝ → ℝ}
 
--- claim: P19-t6-7@1
+-- claim: P19-t6-7@2
 /-- In the stable zone of (5.12), compute the normalized pairing
 corresponding to (6.61) before identifying it with a stress tensor.
 The numerical coefficient produced by the derivative is retained.

@@ -30,7 +30,7 @@ variable {ρ T : ℝ} {load dload u : ℝ → SliceField U (Body d)}
   {X V A B : ℕ → ℝ → SliceField U (Body d)}
   {W : ℝ → Body d → Body d}
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- Reduce the spatial requirement in (5.11) to a single equality
 of section prices at the initial field. The observation window is
 arbitrary subject to containing the closure. The equality is an

@@ -86,7 +86,7 @@ theorem offset_window (L : Material J f K a b) (hq : ‖q‖ = 1) (dim : 2 ≤ d
     ENNReal.ofReal_div_of_pos (mul_pos k.radius (Horizon.omega_pos d)),
     ofReal_integral_eq_lintegral_ofReal hj' hl,ENNReal.div_eq_inv_mul]
 
--- claim: P19-t5-3@1
+-- claim: P19-t5-3@2
 /-- Equations (2.12)–(2.13). The all-center energy used by
 the zero-extended gradient agrees exactly with the longitudinal
 energy on all of space. Its finite-horizon value need not be

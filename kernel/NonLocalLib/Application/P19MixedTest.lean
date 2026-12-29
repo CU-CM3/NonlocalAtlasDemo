@@ -15,7 +15,7 @@ variable {d : ℕ} {D : Set (Space d)} {σ : Measure (Pair d)}
     {ρ T K C κ : ℝ} {p : Law} {l : ℝ≥0}
     {b u ψ dψ d₂ψ : ℝ → Field D} {x w a g : ℕ → ℝ → Field D} {x₀ : Field D}
 
--- claim: P19-t5-4@1
+-- claim: P19-t5-4@2
 /-- (6.54) to (6.58), with a general time-dependent spatial test.
 Control the force using the full directional energy and a uniform
 Lipschitz test bound. Preserve the scalar from the spatial limit. This
