@@ -21313,6 +21313,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P18-t3-2@2",
+      "visibility": "public",
+      "paperId": "P18",
+      "version": 2,
+      "title": "Energy inequality for the limit",
+      "statement": "Set $m=\\int_0^1 r^2J(r)\\,dr$, $\\mu=\\pi f'(0)m$ and $g=4 f_\\infty m$. Use $P(u)=\\mu\\int_D|\\nabla u|^2\\,dx+g\\mathcal H^1(J_u)+\\theta g\\mathcal H^1(J_{\\tilde u}\\cap\\partial D)$ for the zero extension $\\tilde u$. With $F(t)=P(u(t))+\\rho\\|u_t(t)\\|_2^2/2-\\langle b(t),u(t)\\rangle$, every $t\\in[0,T]$ satisfies $F(t)\\le F(0)-\\int_0^t\\langle\\dot b(s),u(s)\\rangle\\,ds$. The weakly continuous velocity starts at $v_0$.",
+      "assumptions": [
+        "Take a bounded open convex planar body, finite initial energy (2.7), bounded initial $SBV$ displacement, initial velocity in $L^2$, positive density and a common $C^1$ body force with values in $L^2(D)$ on $[0,T]$, $T>0$.",
+        "The cohesive profile on $[0,\\infty)$ is concave and $C^1$, with finite positive initial slope $\\lim_{s\\downarrow0} f(s)/s$ and finite plateau $f_\\infty$. The radial influence is measurable, bounded and nonnegative on the unit disk, with $m>0$.",
+        "Use zero exterior displacement in the classical evolutions of (2.9) with common data. Fix one convention throughout. For the full-plane force (1.13) use $\\theta=1$. For the first variation with origins in $D$ as in (1.5) use $\\theta=1/2$.",
+        "Let the positive horizons tend to zero. Impose (3.1) at every time. Take a displacement limit in $C([0,T];L^2(D))$."
+      ],
+      "locator": "Theorem 3.2, printed p. 33 (PDF p. 13), (3.5)–(3.7). Compare (1.5), (1.13), (2.7)–(2.9) and the normalization below (2.23).",
+      "scope": "This revision uses the disk angular integral of the absolute normal projection, equal to four, for the surface density. It also counts actual boundary jumps according to which bond origins enter the force.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This revision uses the disk angular integral of the absolute normal projection, equal to four, for the surface density. It also counts actual boundary jumps according to which bond origins enter the force."
+      ]
+    },
+    {
       "id": "P18-t3-3@1",
       "visibility": "public",
       "paperId": "P18",
@@ -21860,6 +21888,36 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t5-2@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Bounded fracture energy at each time",
+      "statement": "Every time slice of the displacement limit belongs to $SBD(D)$. Its energy $\\int_D(2\\mu|Eu|^2+\\lambda|\\operatorname{div}u|^2)\\,dx+G_c\\mathcal H^{d-1}(J_u)$ is bounded on $[0,T]$ by one constant for the fixed data, body, material, loading and interval.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8).",
+        "For each $r>0$ there is an open core whose closed radius-$r$ balls lie in $D$. The volume omitted from $D$ is at most $Br$ for a fixed $B$.",
+        "Assume $u_0\\in SBD(D)\\cap L^\\infty$ has finite (5.6) and $v_0\\in L^2(D)$.",
+        "Use classical $L^2$ evolutions of (2.12)–(2.13) with zero exterior values, both bond orientations, common initial data, density $\\rho>0$ and a common continuous $L^2$ body force. Assume the uniform displacement bound of Hypothesis 5.1 for positive horizons tending to zero.",
+        "Take any limit obtained by strong $L^2(D)$ convergence at each time."
+      ],
+      "locator": "Theorem 5.2, printed p. 159 (PDF p. 17), (5.6)–(5.8). See (1.3), (2.8), (2.12)–(2.13) and Hypothesis 5.1.",
+      "scope": "This revision states the positive mass and inner layer bound explicitly. The latter controls bonds crossing the boundary at the initial time. The bound is uniform in the horizons, the chosen limit and time.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.2",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This revision states the positive mass and inner layer bound explicitly. The latter controls bonds crossing the boundary at the initial time. The bound is uniform in the horizons, the chosen limit and time."
+      ]
+    },
+    {
       "id": "P19-t5-3@1",
       "visibility": "public",
       "paperId": "P19",
@@ -21880,6 +21938,35 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t5-3@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Griffith energy inequality",
+      "statement": "Let $F(t)=\\rho\\|v(t)\\|_2^2/2+\\operatorname{LEFM}(u(t),D)+B(u(t))-\\langle b(t),u(t)\\rangle$, where $B(u)=G_c\\mathcal H^{d-1}(J_{\\tilde u}\\cap\\partial D)$ counts jumps of the zero extension. There is a weakly continuous distributional velocity $v$ with $v(0)=v_0$ and $F(t)\\le F(0)-\\int_0^t\\langle\\dot b(s),u(s)\\rangle\\,ds$ for every $t\\in[0,T]$.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8). The profile is also $C^1$ on the nonnegative half-line.",
+        "The zero extension of the initial displacement has finite Griffith energy on a bounded open neighborhood of $\\overline D$. Take $v_0\\in L^2(D)$.",
+        "Use classical $L^2$ evolutions of (2.12)–(2.13) with zero exterior values, both bond orientations, common initial data, density $\\rho>0$ and a common continuous $L^2$ body force. Assume the uniform displacement bound of Hypothesis 5.1 for positive horizons tending to zero.",
+        "Take $T>0$, a continuously differentiable load in $L^2$ and strong $L^2(D)$ displacement convergence at each time."
+      ],
+      "locator": "Theorem 5.3, printed pp. 159–160 (PDF pp. 17–18), (5.9)–(5.11). See the force in (2.13).",
+      "scope": "The force with both orientations gives the full boundary jump term at both ends of the work inequality. This revision assumes finite energy of the initial extension. A vanishing mean norm trace initially suffices to recover the interior inequality under that preparation condition.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.3",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The force with both orientations gives the full boundary jump term at both ends of the work inequality. This revision assumes finite energy of the initial extension. A vanishing mean norm trace initially suffices to recover the interior inequality under that preparation condition."
+      ]
     },
     {
       "id": "P19-t5-4@1",
@@ -21903,6 +21990,35 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t5-4@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Elastodynamics outside the process zone",
+      "statement": "For any open $D'\\subseteq D$, $\\rho u_{tt}=\\operatorname{div}\\sigma+b$ holds in distributions on $(0,T)\\times D'$ with $\\sigma=2\\mu(\\operatorname{tr}(Eu)I+2Eu)$. Here $Eu$ is the density of the symmetric strain. Both initial conditions hold in $L^2(D)$.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8). The profile is also $C^1$ on the nonnegative half-line.",
+        "The zero extension of the initial displacement has finite Griffith energy on a bounded open neighborhood of $\\overline D$. Take $v_0\\in L^2(D)$.",
+        "Use classical $L^2$ evolutions of (2.12)–(2.13) with zero exterior values, both bond orientations, common initial data, density $\\rho>0$ and a common continuous $L^2$ body force. Assume the uniform displacement bound of Hypothesis 5.1 for positive horizons tending to zero.",
+        "Take a displacement limit in $C([0,T];L^2(D))$ on a positive time interval."
+      ],
+      "locator": "Theorem 5.4, printed p. 160 (PDF p. 18), (5.12)–(5.14). Compare (5.7), (6.49)–(6.56) and (6.61)–(6.64).",
+      "scope": "This revision keeps the factor two from the derivative in (6.51) with the moduli of (5.7). It uses finite energy of the initial extension and proves the distributional identity without the restriction (5.12).",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.4",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This revision keeps the factor two from the derivative in (6.51) with the moduli of (5.7). It uses finite energy of the initial extension and proves the distributional identity without the restriction (5.12)."
+      ]
     },
     {
       "id": "P19-t6-1@1",
@@ -22098,6 +22214,36 @@
       "claimKind": "theorem"
     },
     {
+      "id": "P19-t6-5@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Energy convergence for a fixed field",
+      "statement": "The limit of $PD^{\\epsilon_n}(u)$ is $\\operatorname{LEFM}(u,D)+B(u)/2$ in $[0,\\infty]$, where $B(u)=G_c\\mathcal H^{d-1}(J_{\\tilde u}\\cap\\partial D)$ and $\\tilde u$ is the zero extension.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8).",
+        "Extend displacements by zero. Use (1.3) with first endpoint in $D$ and second endpoint anywhere in its horizon. The positive horizons tend to zero.",
+        "For each $r>0$ there is an open core whose closed radius-$r$ balls lie in $D$. The volume omitted from $D$ is at most $Br$ for a fixed $B$.",
+        "On almost every line in almost every direction, sufficiently close points of $D$ are joined by a segment in $D$. The threshold may depend on the line.",
+        "Take $u\\in L^2(D;\\mathbb R^d)\\cap L^\\infty$. The interior functional is infinite outside $SBD(D)$."
+      ],
+      "locator": "Theorem 6.5, printed p. 166 (PDF p. 24), (6.32)–(6.33). Use (1.3) and (5.6)–(5.8).",
+      "scope": "Only one orientation starts inside the body for a crossing bond. The revision adds half the cost of actual boundary jumps and gives explicit geometric hypotheses. The interior value follows for finite-energy targets with zero boundary cost. For finite interior energy the convergence is also real.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.5",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "Only one orientation starts inside the body for a crossing bond. The revision adds half the cost of actual boundary jumps and gives explicit geometric hypotheses. The interior value follows for finite-energy targets with zero boundary cost. For finite interior energy the convergence is also real."
+      ]
+    },
+    {
       "id": "P19-t6-6@1",
       "visibility": "public",
       "paperId": "P19",
@@ -22171,6 +22317,36 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t6-7@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Limit of the bond force on a test field",
+      "statement": "For each time, the force pairing of (6.55) over $D'$ converges to $2\\mu\\int_{D'}(\\operatorname{tr}(Eu)\\operatorname{div}\\phi+2Eu:E\\phi)\\,dx$. Use $1/\\omega_d$ times the reference-ball integral with weight $|\\xi|J(|\\xi|)$ and bond derivative $2r f'(sr^2)$ at longitudinal strain $r$ and length $s=\\epsilon|\\xi|$.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8). The profile is also $C^1$ on the nonnegative half-line.",
+        "For each $r>0$ there is an open core whose closed radius-$r$ balls lie in $D$. The volume omitted from $D$ is at most $Br$ for a fixed $B$.",
+        "Assume $u_0\\in SBD(D)\\cap L^\\infty$ has finite (5.6) and $v_0\\in L^2(D)$.",
+        "Use classical $L^2$ evolutions of (2.12)–(2.13) with zero exterior values, both bond orientations, common initial data, density $\\rho>0$ and a common continuous $L^2$ body force. Assume the uniform displacement bound of Hypothesis 5.1 for positive horizons tending to zero.",
+        "Take a continuous $L^2(D)$ displacement limit obtained strongly at every time. Take any open $D'\\subseteq D$ and any $C^1$ test field compactly supported in $D'$."
+      ],
+      "locator": "Theorem 6.7, printed p. 170 (PDF p. 28), (6.55). Compare (5.7), (6.49)–(6.51) and (6.61)–(6.64).",
+      "scope": "The revised normalization retains the factor two in (6.51). Both test increments, at the horizon and at the bond length, have the same limit. The proof uses the inner layer bound and does not require stable bonds on the test region.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.7",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "The revised normalization retains the factor two in (6.51). Both test increments, at the horizon and at the bond length, have the same limit. The proof uses the inner layer bound and does not require stable bonds on the test region."
+      ]
     },
     {
       "id": "P19-t6-8@1",
@@ -22307,6 +22483,36 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "P19-t7-1@2",
+      "visibility": "public",
+      "paperId": "P19",
+      "version": 2,
+      "title": "Gamma limit of cohesive energy",
+      "statement": "In strong $L^2(D;\\mathbb R^d)$, at each bounded target the $\\Gamma$-limit is $\\operatorname{LEFM}(u,D)+B(u)/2$, where $B(u)=G_c\\mathcal H^{d-1}(J_{\\tilde u}\\cap\\partial D)$ counts jumps of the zero extension. The value is infinite outside $SBD(D)$. Every strongly converging sequence satisfies the lower bound. The constant sequence attains the limit.",
+      "assumptions": [
+        "Take a bounded open body $D\\subset\\mathbb R^d$ in dimension two or three. The radial influence $J$ is measurable, bounded and nonnegative on the unit ball, with $m=\\int_0^1 r^d J(r)\\,dr>0$.",
+        "The continuous concave profile $f$ on $[0,\\infty)$ is positive for positive inputs. Assume $a=\\lim_{s\\downarrow0} f(s)/s>0$ and $\\beta=f(\\infty)$ are finite. Use $\\lambda=\\mu=am/(d+2)$ and $G_c=2\\omega_{d-1}\\beta m/\\omega_d$ as in (5.7)–(5.8).",
+        "Extend displacements by zero. Use (1.3) with first endpoint in $D$ and second endpoint anywhere in its horizon. The positive horizons tend to zero.",
+        "For each $r>0$ there is an open core whose closed radius-$r$ balls lie in $D$. The volume omitted from $D$ is at most $Br$ for a fixed $B$.",
+        "On almost every line in almost every direction, sufficiently close points of $D$ are joined by a segment in $D$. The threshold may depend on the line.",
+        "Assume $u\\in L^2(D;\\mathbb R^d)\\cap L^\\infty$. Competing sequences only need to converge strongly in $L^2$."
+      ],
+      "locator": "Theorem 7.1, printed pp. 184–185 (PDF pp. 42–43), (7.1)–(7.3). See (1.3) and Theorem 6.5.",
+      "scope": "This version states both inequalities for the same one-sided choice of bond origins. It includes half the boundary jump cost, the inner layer bound and the line condition. No bound on the amplitudes of the competing sequence is imposed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 7.1",
+      "sourceUrl": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "sourceVersion": "Published version (2016)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This version states both inequalities for the same one-sided choice of bond origins. It includes half the boundary jump cost, the inner layer bound and the line condition. No bound on the amplitudes of the competing sequence is imposed."
+      ]
     },
     {
       "id": "P19-t7-2@1",
@@ -40341,6 +40547,17 @@
       "evidenceIds": []
     },
     {
+      "id": "repair-P18-t3-2-v2",
+      "kind": "repairs",
+      "from": "P18-t3-2@2",
+      "to": "P18-t3-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 3.2, printed p. 33 (PDF p. 13), (3.5)–(3.7). Compare (1.5), (1.13), (2.7)–(2.9) and the normalization below (2.23).",
+      "source": "https://www.math.lsu.edu/~lipton/DynamicBrittleFractureAsASmall.pdf",
+      "rationale": "This revision uses the disk angular integral of the absolute normal projection, equal to four, for the surface density. It also counts actual boundary jumps according to which bond origins enter the force.",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-P18-t4-1-v2",
       "kind": "repairs",
       "from": "P18-t4-1@2",
@@ -40440,6 +40657,39 @@
       "evidenceIds": []
     },
     {
+      "id": "repair-P19-t5-2-v2",
+      "kind": "repairs",
+      "from": "P19-t5-2@2",
+      "to": "P19-t5-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.2, printed p. 159 (PDF p. 17), (5.6)–(5.8). See (1.3), (2.8), (2.12)–(2.13) and Hypothesis 5.1.",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "This revision states the positive mass and inner layer bound explicitly. The latter controls bonds crossing the boundary at the initial time. The bound is uniform in the horizons, the chosen limit and time.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t5-3-v2",
+      "kind": "repairs",
+      "from": "P19-t5-3@2",
+      "to": "P19-t5-3@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.3, printed pp. 159–160 (PDF pp. 17–18), (5.9)–(5.11). See the force in (2.13).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "The force with both orientations gives the full boundary jump term at both ends of the work inequality. This revision assumes finite energy of the initial extension. A vanishing mean norm trace initially suffices to recover the interior inequality under that preparation condition.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t5-4-v2",
+      "kind": "repairs",
+      "from": "P19-t5-4@2",
+      "to": "P19-t5-4@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 5.4, printed p. 160 (PDF p. 18), (5.12)–(5.14). Compare (5.7), (6.49)–(6.56) and (6.61)–(6.64).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "This revision keeps the factor two from the derivative in (6.51) with the moduli of (5.7). It uses finite energy of the initial extension and proves the distributional identity without the restriction (5.12).",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-P19-t6-1-v2",
       "kind": "repairs",
       "from": "P19-t6-1@2",
@@ -40473,6 +40723,17 @@
       "evidenceIds": []
     },
     {
+      "id": "repair-P19-t6-5-v2",
+      "kind": "repairs",
+      "from": "P19-t6-5@2",
+      "to": "P19-t6-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.5, printed p. 166 (PDF p. 24), (6.32)–(6.33). Use (1.3) and (5.6)–(5.8).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "Only one orientation starts inside the body for a crossing bond. The revision adds half the cost of actual boundary jumps and gives explicit geometric hypotheses. The interior value follows for finite-energy targets with zero boundary cost. For finite interior energy the convergence is also real.",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-P19-t6-6-v2",
       "kind": "repairs",
       "from": "P19-t6-6@2",
@@ -40484,6 +40745,17 @@
       "evidenceIds": []
     },
     {
+      "id": "repair-P19-t6-7-v2",
+      "kind": "repairs",
+      "from": "P19-t6-7@2",
+      "to": "P19-t6-7@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 6.7, printed p. 170 (PDF p. 28), (6.55). Compare (5.7), (6.49)–(6.51) and (6.61)–(6.64).",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "The revised normalization retains the factor two in (6.51). Both test increments, at the horizon and at the bond length, have the same limit. The proof uses the inner layer bound and does not require stable bonds on the test region.",
+      "evidenceIds": []
+    },
+    {
       "id": "repair-P19-t6-9-v2",
       "kind": "repairs",
       "from": "P19-t6-9@2",
@@ -40492,6 +40764,17 @@
       "locator": "Atlas revision of Theorem 6.9 (Theorem 6.9, PDF p. 38).",
       "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
       "rationale": "A forward segment may cross an endpoint of the section without meeting an interior jump. The corrected bound charges the jump set of the entire zero extension, including those endpoints.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-P19-t7-1-v2",
+      "kind": "repairs",
+      "from": "P19-t7-1@2",
+      "to": "P19-t7-1@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 7.1, printed pp. 184–185 (PDF pp. 42–43), (7.1)–(7.3). See (1.3) and Theorem 6.5.",
+      "source": "https://www.math.lsu.edu/~lipton/CohesiveDynamicsAndBrittleFrac.pdf",
+      "rationale": "This version states both inequalities for the same one-sided choice of bond origins. It includes half the boundary jump cost, the inner layer bound and the line condition. No bound on the amplitudes of the competing sequence is imposed.",
       "evidenceIds": []
     },
     {

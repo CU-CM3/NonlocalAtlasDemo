@@ -411,6 +411,53 @@ test( 'The full slice characterization stays at its original version', () => {
     assert( site.kernel.byClaim[ id ].primary.endsWith( '.one_dimensional_restrictions' ) );
 } );
 
+test( 'Boundary costs and force conventions belong to their own numbered revisions', () => {
+    for ( const [ stem, leaf, note ] of [
+        [ 'P19-t5-2', 'dynamic_fracture', 'inner layer bound' ],
+        [ 'P19-t5-3', 'pointwise_work', 'full boundary jump term' ],
+        [ 'P19-t5-4', 'extension_dynamics', 'factor two' ],
+        [ 'P19-t6-5', 'body_limit', 'half the cost' ],
+        [ 'P19-t6-7', 'cohesive_work', 'factor two' ],
+        [ 'P19-t7-1', 'body_gamma', 'half the boundary jump cost' ],
+        [ 'P18-t3-2', 'antiplane_work', 'angular integral' ],
+    ] ) {
+        const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
+        const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
+        assert.equal( old.extractionStatus, 'full_text_statement' );
+        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        const [ item ] = current;
+        assert.equal( item.number, old.number );
+        assert.equal( item.sourceVersion, old.sourceVersion );
+        assert.equal( item.sourceUrl, old.sourceUrl );
+        assert.equal( item.extractionStatus, 'repaired_statement' );
+        assert( item.scope.includes( note ) );
+        assert( archived.edges.some( ( e ) =>
+            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
+        ) );
+        assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
+        const link = site.kernel.byClaim[ item.id ];
+        assert.equal( link.kind, 'full' );
+        assert( link.primary.endsWith( '.' + leaf ) );
+        assert.equal( link.names[ 0 ], link.primary );
+    }
+} );
+
+test( 'Phase field compactness and the antiplane force limit keep the original statements', () => {
+    for ( const [ id, name ] of [
+        [ 'P19-t7-2@1', 'phase_sobolev' ],
+        [ 'P18-t3-4@1', 'wave_integrals' ],
+        [ 'P18-t4-4@1', 'disk_pairing' ],
+    ] ) {
+        const original = archived.claims.find( ( c ) => c.id === id );
+        const item = site.claims.find( ( c ) => c.id === id );
+        assert.equal( item.extractionStatus, 'full_text_statement' );
+        assert.equal( item.statement, original.statement );
+        assert.deepEqual( item.assumptions, original.assumptions );
+        assert.equal( site.kernel.byClaim[ id ].kind, 'full' );
+        assert( site.kernel.byClaim[ id ].primary.endsWith( '.' + name ) );
+    }
+} );
+
 test( 'A documented repair keeps its index entry without restoring the superseded version', () => {
     for ( const paperId of [ 'M5', 'L12' ] ) {
         const id = paperId + '-t3-1';
