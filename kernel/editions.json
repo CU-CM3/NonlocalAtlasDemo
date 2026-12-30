@@ -1681,6 +1681,14 @@
         "revision": "c260c06c032bbc6cde73a77a769cc17999adb48d",
         "proof": "257f0010b0abee2e837193748034e529e11102f6a86f719e25f9a9bb60db1678",
         "correspondence": "Uses precisely one sequence of dilations tending to infinity whose indicator functions converge in local L¹ to the indicator of an oriented half-space through the origin. Choosing a Borel representative preserves the local L¹ limit and the two-sided measure boundary. The two-phase density estimates imply uniform flatness at some large dilation, Theorem 6.1 gives a graph, and the derivative and its Hölder estimate are transferred to an open neighborhood in the original coordinates."
+      },
+      "F5-t10-3@1": {
+        "name": "NonLocalLib.Application.F5.Reduction.theorem103",
+        "revision": "732ffd3bce212ffcc55234b41d309733f683d1a4",
+        "correspondence": "arXiv:0905.1183v1 (2009), p. 30, Theorem 10.3, with §§2, 4 and Definition 9.5. For 0 < s < 1, a minimizing measurable cone and a unit boundary point, every sequence of scales tending to infinity admits a subsequence converging in local L¹ to a cylinder over a minimizing cone of one lower dimension. Use the two-phase measure boundary and any orthogonal frame with the given last axis. If the point is singular, the vertex of the base is singular. Radial homogeneity of the limit follows from a comparison for the extension, with minimality quantified over Lebesgue measurable competitors.",
+        "source": "1ae5695752b82e7bae23831533d5807e777666ebf9661a0e894f7496806ee608",
+        "proof": "b419e787678df8b84d327c70da5bce5fb814434666c6076150b56cd50cdc69a2",
+        "target": "5a00073e4892fa2a5454cd173fcef37e753a5a511435682daccbe5763c8a4977"
       }
     },
     "checkedSteps": {}
@@ -1952,8 +1960,22 @@
     "atlasSha256": "9bfed49e8fae6b323e7a6fa5982775b7558230af7bcfedd6e6f277af7eccac5e",
     "steps": [
       "G5-t1-1@1",
-      "G5-t1-2@1"
-    ]
+      "G5-t1-2@1",
+      "G5-t2-5@1"
+    ],
+    "full": {
+      "G5-t2-5@1": {
+        "name": "NonLocalLib.Application.G5.Matching.theorem25_all",
+        "revision": "732ffd3bce212ffcc55234b41d309733f683d1a4",
+        "correspondence": "Author manuscript (2014), p. 12, Theorem 2.5, (25)–(26). On a bounded connected Lipschitz domain, the independent samples have one probability law with a density between two strictly positive constants. A single probability-one event gives Borel transports for all positive sample sizes, with multiplicity in the empirical measure. The eventual displacement bound holds throughout the domain. The deterministic limsup bounds use (log n)^(3/4) / √n in the plane and (log n / n)^(1/d) for d ≥ 3. There is no asserted one-dimensional rate.",
+        "source": "9bfed49e8fae6b323e7a6fa5982775b7558230af7bcfedd6e6f277af7eccac5e",
+        "proof": "fae9379aaecd51d20f0f73c89fd000f8001f6f9095a372c9bc0780eb32fed432",
+        "target": "b80d4d18c8786c5595538b5715b89fc893ec2f264c5bb291350b322a99cf201b",
+        "models": [
+          "NonLocalLib.Application.G5Local.from_cells"
+        ]
+      }
+    }
   },
   "G6": {
     "year": 2015,
@@ -2077,6 +2099,7 @@
         "NonLocalLib.Application.H5Path.predictions_of_additive",
         "NonLocalLib.Application.H5Path.predictions_of_continuous_clock",
         "NonLocalLib.Application.H5Path.predictions_of_equation",
+        "NonLocalLib.Application.H5Path.predictions_of_euclidean_sde",
         "NonLocalLib.Application.H5Path.predictions_of_isometry",
         "NonLocalLib.Application.H5Path.predictions_of_marks",
         "NonLocalLib.Application.H5Path.predictions_of_offset",
@@ -5150,12 +5173,20 @@
         "models": [
           "NonLocalLib.Application.G8Trace.sign_near_label"
         ]
+      },
+      "G8-ta-3@1": {
+        "name": "NonLocalLib.Application.G8.Matching.theoremA3_density",
+        "revision": "732ffd3bce212ffcc55234b41d309733f683d1a4",
+        "correspondence": "arXiv:1810.04351v2 (2019), pp. 34–35, Theorem A.3, (83). With the stated bounded connected Lipschitz domain, density bounds and independent samples in dimension d ≥ 2, one sequence pushes the law forward to all empirical measures. Its displacement is measured in the essential supremum for volume on the domain. For the same maps, the normalized liminf and limsup lie between C and 11C with C strictly positive and independent of the sample. The lower bound is for the constructed maps. No lower bound on the optimal cost is claimed.",
+        "source": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+        "proof": "69bad555250cde60cc35428f2788e65a111ccce8335250f636ca6d4967423d47",
+        "target": "1db4ad12adc5f3be66830f484dc30db543ecd4e67f4180bed5cb13db6886851d",
+        "models": [
+          "NonLocalLib.Application.G8Energy.almost_sure"
+        ]
       }
     },
     "checkedSteps": {
-      "G8-ta-3@1": [
-        "NonLocalLib.Application.G8.Voids.transport_lower"
-      ],
       "G8-t3-1@1": [
         "NonLocalLib.Application.G8.Voids.graph_labels"
       ],
