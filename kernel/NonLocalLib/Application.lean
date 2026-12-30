@@ -4380,7 +4380,17 @@ public import NonLocalLib.Application.P3Sobolev
 public import NonLocalLib.Application.P3Static
 public import NonLocalLib.Application.P3Transfer
 public import NonLocalLib.Application.P4
+public import NonLocalLib.Application.P4BodyData
+public import NonLocalLib.Application.P4Connected
+public import NonLocalLib.Application.P4Density
+public import NonLocalLib.Application.P4Directions
 public import NonLocalLib.Application.P4Elastic
+public import NonLocalLib.Application.P4JumpBounds
+public import NonLocalLib.Application.P4Korn
+public import NonLocalLib.Application.P4Moments
+public import NonLocalLib.Application.P4Patch
+public import NonLocalLib.Application.P4Rigid
+public import NonLocalLib.Application.P4Tensor
 public import NonLocalLib.Application.P5
 public import NonLocalLib.Application.P5Compact
 public import NonLocalLib.Application.P5Criterion
