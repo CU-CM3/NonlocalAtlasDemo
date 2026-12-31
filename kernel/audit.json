@@ -4,7 +4,7 @@
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
   "version": "0.3.0",
   "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
-  "constants": 73216,
+  "constants": 73288,
   "mathlibModulesUsed": [
     "Mathlib.Algebra.Algebra.Basic",
     "Mathlib.Algebra.Algebra.Defs",
@@ -3157,6 +3157,7 @@
       "NonLocalLib.Application.G5CouplingLimit",
       "NonLocalLib.Application.G5Detours",
       "NonLocalLib.Application.G5Divergence",
+      "NonLocalLib.Application.G5Domain",
       "NonLocalLib.Application.G5EmpiricalMaps",
       "NonLocalLib.Application.G5FirstDifferences",
       "NonLocalLib.Application.G5GraphLimit",
@@ -3166,6 +3167,7 @@
       "NonLocalLib.Application.G5Transport",
       "NonLocalLib.Application.G5VectorMeasure",
       "NonLocalLib.Application.G5WeightDual",
+      "NonLocalLib.Application.G5WeightedLimit",
       "NonLocalLib.Application.G6",
       "NonLocalLib.Application.G6BlockProjection",
       "NonLocalLib.Application.G6BoundaryPaths",
@@ -4922,6 +4924,7 @@
       "NonLocalLib.Application.N11PhysicalFaces",
       "NonLocalLib.Application.N11Quadrature",
       "NonLocalLib.Application.N11QuadratureCounts",
+      "NonLocalLib.Application.N11Ratio",
       "NonLocalLib.Application.N11ShiftBridge",
       "NonLocalLib.Application.N11ShiftProfile",
       "NonLocalLib.Application.N11SpectralIntervals",
@@ -5789,6 +5792,7 @@
       "NonLocalLib.Application.P2SolidResponse",
       "NonLocalLib.Application.P2SolidStrain",
       "NonLocalLib.Application.P2SolidVariation",
+      "NonLocalLib.Application.P2StateExamples",
       "NonLocalLib.Application.P2Work",
       "NonLocalLib.Application.P3",
       "NonLocalLib.Application.P3Duhamel",
@@ -20230,7 +20234,8 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.G5Averages",
-      "NonLocalLib.Application.G5Detours"
+      "NonLocalLib.Application.G5Detours",
+      "NonLocalLib.Application.G5Domain"
     ],
     "NonLocalLib.Application.G5Compact": [
       "Mathlib.Tactic.FieldSimp",
@@ -20285,6 +20290,15 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.G5CloudBound",
       "NonLocalLib.Application.G5WeightDual",
+      "NonLocalLib.Application.G6DirectionalSlices"
+    ],
+    "NonLocalLib.Application.G5Domain": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G6CloudSampling",
       "NonLocalLib.Application.G6DirectionalSlices"
     ],
     "NonLocalLib.Application.G5EmpiricalMaps": [
@@ -20372,6 +20386,11 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.G5VectorMeasure"
+    ],
+    "NonLocalLib.Application.G5WeightedLimit": [
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.G5GraphLimit",
+      "NonLocalLib.Kernel.CompactFurther"
     ],
     "NonLocalLib.Application.G6": [
       "NonLocalLib.Kernel.Transport"
@@ -33502,6 +33521,14 @@
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.N11ElementSum"
     ],
+    "NonLocalLib.Application.N11Ratio": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.N11UniformSpectrum",
+      "NonLocalLib.Kernel.PlaneMesh"
+    ],
     "NonLocalLib.Application.N11ShiftBridge": [
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
@@ -40212,6 +40239,11 @@
       "Mathlib.Tactic.Positivity",
       "Mathlib.Tactic.Ring",
       "NonLocalLib.Application.P2SolidRadial"
+    ],
+    "NonLocalLib.Application.P2StateExamples": [
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "NonLocalLib.Application.P2Isotropy"
     ],
     "NonLocalLib.Application.P2Work": [
       "Mathlib.Tactic.Linarith",
@@ -281369,6 +281401,276 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "inductive",
+      "start": 69,
+      "end": 79,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [BorelSpace E] → Set E → MeasureTheory.Measure E → (E → ℝ) → ℝ → ℝ → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.MassAssignment.graphBoundary"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.average",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 103,
+      "end": 107,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (u : E → ℝ), ∫ (x : E), u x ∂μ = ∫ (x : E), D.indicator ρ x * u x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.concentrated",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 93,
+      "end": 98,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b → ∀ᵐ (x : E) ∂μ, x ∈ D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 89,
+      "end": 91,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    Measurable (D.indicator ρ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 100,
+      "end": 101,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (x : E), 0 ≤ D.indicator ρ x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.finite",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 146,
+      "end": 157,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.IsFiniteMeasure μ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.joint_law",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 121,
+      "end": 127,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    Measurable (NonLocalLib.Application.G6.Physical.joint D ρ) ∧\n      (∀ (z : E × E), 0 ≤ NonLocalLib.Application.G6.Physical.joint D ρ z) ∧\n        μ.prod μ =\n          (MeasureTheory.volume.prod MeasureTheory.volume).withDensity fun z =>\n            ENNReal.ofReal (NonLocalLib.Application.G6.Physical.joint D ρ z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+        "NonLocalLib.Application.G6.Physical.joint"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 132,
+      "end": 136,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (k x : E),\n      0 ≤ NonLocalLib.Application.G6.Physical.lens D ρ k x ∧\n        NonLocalLib.Application.G6.Physical.lens D ρ k x ≤ b ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.pos",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.upper",
+        "NonLocalLib.Application.G6.Physical.lens"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.lens_int",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 138,
+      "end": 144,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {f : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.Integrable f MeasureTheory.volume →\n      ∀ (k : E),\n        MeasureTheory.Integrable\n          (fun x => NonLocalLib.Application.G6.Physical.lens D ρ k x * f x)\n          MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_meas",
+        "NonLocalLib.Application.G6.Physical.lens"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.lens_meas",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 129,
+      "end": 130,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (k : E), Measurable (NonLocalLib.Application.G6.Physical.lens D ρ k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+        "NonLocalLib.Application.G6.Physical.lens"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.on_domain",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 33,
+      "end": 36,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {D : Set E} {μ : MeasureTheory.Measure E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (g : E → ℝ), ∫ (x : E), g x ∂μ = ∫ (x : E) in D, ρ x * g x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.average"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.pos",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 85,
+      "end": 87,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b → 0 < b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.regular",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 159,
+      "end": 185,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∃ κ, NonLocalLib.Kernel.BondScale.Regular D D κ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.finite_chart_mass",
+        "NonLocalLib.Kernel.BondScale.Regular",
+        "NonLocalLib.Kernel.MassAssignment.Grid",
+        "NonLocalLib.Kernel.MassAssignment.Windows",
+        "NonLocalLib.Kernel.MassAssignment.charts_windows",
+        "NonLocalLib.Kernel.MassAssignment.densityBounds",
+        "NonLocalLib.Kernel.MassAssignment.graphBoundary",
+        "NonLocalLib.Kernel.MassAssignment.graphBoundary.finite_cover",
+        "NonLocalLib.Kernel.MassAssignment.patch",
+        "NonLocalLib.Kernel.MassAssignment.twoWay"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.upper",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 114,
+      "end": 119,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (x : E), D.indicator ρ x ≤ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.pos"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.DensityDomain.weighted",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 109,
+      "end": 112,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ {f : E → ℝ},\n      MeasureTheory.Integrable f μ ↔\n        MeasureTheory.Integrable (fun x => D.indicator ρ x * f x) MeasureTheory.volume",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+        "NonLocalLib.Application.G6.Physical.weighted_int"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G5.Variation.Gamma",
       "module": "NonLocalLib.Application.G5AmbientGamma",
       "kind": "inductive",
@@ -281724,8 +282026,8 @@
       "name": "NonLocalLib.Application.G5.Variation.SummableField.sub",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 37,
-      "end": 39,
+      "start": 38,
+      "end": 40,
       "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {u v : E → ℝ},\n  NonLocalLib.Application.G5.Variation.SummableField u →\n    NonLocalLib.Application.G5.Variation.SummableField v →\n      NonLocalLib.Application.G5.Variation.SummableField fun x => u x - v x",
       "axioms": [
         "Classical.choice",
@@ -281979,13 +282281,14 @@
       "kind": "theorem",
       "start": 250,
       "end": 266,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E} {e : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          MeasureTheory.Integrable g ν →\n            ∀ [MeasureTheory.IsFiniteMeasure ν],\n              MeasureTheory.Integrable\n                  (fun z =>\n                    η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z)\n                  MeasureTheory.volume ∧\n                ∫ (z : E),\n                    η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z =\n                  NonLocalLib.Application.G5.Variation.tension η e *\n                    NonLocalLib.Application.G5.Variation.mass D ρ ν g",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E} {e : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          MeasureTheory.Integrable g ν →\n            ∀ [MeasureTheory.IsFiniteMeasure ν],\n              MeasureTheory.Integrable\n                  (fun z =>\n                    η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z)\n                  MeasureTheory.volume ∧\n                ∫ (z : E),\n                    η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z =\n                  NonLocalLib.Application.G5.Variation.tension η e *\n                    NonLocalLib.Application.G5.Variation.mass D ρ ν g",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.angular_one_joint",
         "NonLocalLib.Application.G5.Variation.directionMass",
         "NonLocalLib.Application.G5.Variation.firstMoment",
@@ -281993,7 +282296,6 @@
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.tension",
         "NonLocalLib.Application.G5.Variation.tension_scale",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Kernel.RadialGraph.Profile"
       ]
     },
@@ -282003,20 +282305,19 @@
       "kind": "theorem",
       "start": 228,
       "end": 247,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        MeasureTheory.Integrable g ν →\n          ∀ [MeasureTheory.IsFiniteMeasure ν],\n            MeasureTheory.Integrable\n              (Function.uncurry fun z x =>\n                η ‖z‖ *\n                  (NonLocalLib.Application.G5.Variation.sqWeight D ρ x *\n                    |inner ℝ z (g x)|))\n              (MeasureTheory.volume.prod ν)",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        MeasureTheory.Integrable g ν →\n          ∀ [MeasureTheory.IsFiniteMeasure ν],\n            MeasureTheory.Integrable\n              (Function.uncurry fun z x =>\n                η ‖z‖ *\n                  (NonLocalLib.Application.G5.Variation.sqWeight D ρ x *\n                    |inner ℝ z (g x)|))\n              (MeasureTheory.volume.prod ν)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
         "NonLocalLib.Application.G5.Variation.firstMoment",
         "NonLocalLib.Application.G5.Variation.moment_int",
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.weight_integrable",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.cut",
-        "NonLocalLib.Application.G6.Physical.Region.nontrivial",
         "NonLocalLib.Kernel.RadialGraph.Profile"
       ]
     },
@@ -282085,7 +282386,7 @@
       "kind": "theorem",
       "start": 79,
       "end": 87,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        NonLocalLib.Application.G5.Variation.lowerOne μ η w ε ≠ ⊤ →\n          ∃ ν g, NonLocalLib.Application.G5.Variation.BVData D u ν g",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        NonLocalLib.Application.G5.Variation.lowerOne μ η w ε ≠ ⊤ →\n          ∃ ν g, NonLocalLib.Application.G5.Variation.BVData D u ν g",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282093,6 +282394,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.Good",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.SummableField",
@@ -282103,7 +282405,6 @@
         "NonLocalLib.Application.G5.Variation.lowOne",
         "NonLocalLib.Application.G5.Variation.low_tests",
         "NonLocalLib.Application.G5.Variation.lowerOne",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.positive_core",
         "NonLocalLib.Kernel.RadialGraph.Profile"
       ]
@@ -282138,7 +282439,7 @@
       "kind": "theorem",
       "start": 182,
       "end": 195,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.variation D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) u ≠\n          ⊤ →\n        ∃ ν g, NonLocalLib.Application.G5.Variation.BVData D u ν g",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.variation D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) u ≠\n          ⊤ →\n        ∃ ν g, NonLocalLib.Application.G5.Variation.BVData D u ν g",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282146,6 +282447,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.action",
         "NonLocalLib.Application.G5.Variation.action_scale",
@@ -282158,7 +282460,6 @@
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.variation",
         "NonLocalLib.Application.G5.Variation.weight_props",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.Test"
       ]
     },
@@ -282209,15 +282510,17 @@
       "name": "NonLocalLib.Application.G5.Variation.coarse",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 278,
-      "end": 300,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {B : ℝ}\n  (h : NonLocalLib.Application.G6.Physical.Region D μ ρ a b),\n  NonLocalLib.Kernel.RadialGraph.Profile η →\n    (∀ (n : ℕ), 0 < ε n) →\n      Filter.Tendsto ε Filter.atTop (nhds 0) →\n        ∀ {w : ℕ → E → ℝ} (hw : ∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ),\n          0 ≤ B →\n            (∀ (n : ℕ),\n                ∫ (x : E), ‖w n x‖ ^ 1 ∂μ ≤ B ∧\n                  NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 (ε n)\n                      (w n) ≤\n                    B) →\n              IsCompact (closure (Set.range fun n => ⋯.asLp))",
+      "start": 279,
+      "end": 301,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {B : ℝ}\n  (h : NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b),\n  NonLocalLib.Kernel.RadialGraph.Profile η →\n    (∀ (n : ℕ), 0 < ε n) →\n      Filter.Tendsto ε Filter.atTop (nhds 0) →\n        ∀ {w : ℕ → E → ℝ} (hw : ∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ),\n          0 ≤ B →\n            (∀ (n : ℕ),\n                ∫ (x : E), ‖w n x‖ ^ 1 ∂μ ≤ B ∧\n                  NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 (ε n)\n                      (w n) ≤\n                    B) →\n              IsCompact (closure (Set.range fun n => ⋯.asLp))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.regular",
         "NonLocalLib.Application.G5.Variation.SummableField.asLp",
         "NonLocalLib.Application.G5.Variation.all_resolutions",
         "NonLocalLib.Application.G5.Variation.local_scatter",
@@ -282226,8 +282529,6 @@
         "NonLocalLib.Application.G5.Variation.scatter",
         "NonLocalLib.Application.G5.Variation.vol_bound",
         "NonLocalLib.Application.G6.Physical.Detours",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.regular",
         "NonLocalLib.Application.G6.Physical.detours",
         "NonLocalLib.Application.G6.Physical.positive_core",
         "NonLocalLib.Application.G6.Physical.rep",
@@ -282242,24 +282543,51 @@
       "name": "NonLocalLib.Application.G5.Variation.compact",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 302,
-      "end": 313,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Kernel.RadialGraph.LocalCompact μ η (Module.finrank ℝ E) 1",
+      "start": 303,
+      "end": 314,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Kernel.RadialGraph.LocalCompact μ η (Module.finrank ℝ E) 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField.asLp",
         "NonLocalLib.Application.G5.Variation.coarse",
         "NonLocalLib.Application.G5.Variation.extract_limit",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.CellAverage.error",
         "NonLocalLib.Kernel.RadialGraph.LocalCompact",
         "NonLocalLib.Kernel.RadialGraph.Profile",
+        "NonLocalLib.Kernel.RadialGraph.energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.compact_one",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 104,
+      "end": 127,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {D : Set E} {μ : MeasureTheory.Measure E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.Assumptions η (Module.finrank ℝ E) →\n      (∀ (n : ℕ), 0 < ε n) →\n        Filter.Tendsto ε Filter.atTop (nhds 0) →\n          ∀ (j : ℕ → ℕ),\n            StrictMono j →\n              ∀ (v : ℕ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n                Bornology.IsBounded (Set.range v) →\n                  BddAbove\n                      (Set.range fun n =>\n                        NonLocalLib.Application.G5.Variation.nonlocalTV D ρ η (ε (j n))\n                          ↑↑(v n)) →\n                    IsCompact (closure (Set.range v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.Assumptions",
+        "NonLocalLib.Application.G5.Variation.Assumptions.profile",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.finite",
+        "NonLocalLib.Application.G5.Variation.compact",
+        "NonLocalLib.Application.G5.Variation.formula_nine",
+        "NonLocalLib.Application.G5.Variation.l1_distance",
+        "NonLocalLib.Application.G5.Variation.nonlocalTV",
+        "NonLocalLib.Application.G6.Physical.extendProfile",
+        "NonLocalLib.Kernel.CellAverage.error",
+        "NonLocalLib.Kernel.Observation.compact_of_further",
         "NonLocalLib.Kernel.RadialGraph.energy"
       ]
     },
@@ -282269,7 +282597,7 @@
       "kind": "theorem",
       "start": 182,
       "end": 212,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c : ℝ} {f : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.Admissible D\n        (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n      1 < c →\n        ∀ᶠ (k : E) in nhds 0,\n          ∀ (x : E), |f x| ≤ c * NonLocalLib.Application.G6.Physical.lens D ρ k x",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c : ℝ} {f : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.Admissible D\n        (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n      1 < c →\n        ∀ᶠ (k : E) in nhds 0,\n          ∀ (x : E), |f x| ≤ c * NonLocalLib.Application.G6.Physical.lens D ρ k x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282277,10 +282605,10 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
         "NonLocalLib.Application.G5.Variation.cut_at",
         "NonLocalLib.Application.G5.Variation.sqWeight",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
         "NonLocalLib.Application.G6.Physical.lens"
       ]
     },
@@ -282307,7 +282635,7 @@
       "kind": "theorem",
       "start": 289,
       "end": 311,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {e : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          NonLocalLib.Kernel.RadialGraph.LocalLimit μ η (Module.finrank ℝ E) 1\n            (NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n              (NonLocalLib.Application.G5.Variation.tension η e))",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {e : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          NonLocalLib.Kernel.RadialGraph.LocalLimit μ η (Module.finrank ℝ E) 1\n            (NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n              (NonLocalLib.Application.G5.Variation.tension η e))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282315,6 +282643,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.bv_of_finite",
         "NonLocalLib.Application.G5.Variation.firstMoment",
@@ -282328,8 +282657,6 @@
         "NonLocalLib.Application.G5.Variation.tension_pos",
         "NonLocalLib.Application.G5.Variation.variation",
         "NonLocalLib.Application.G5.Variation.variation_formula",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.nontrivial",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.CellAverage.error",
         "NonLocalLib.Kernel.RadialGraph.LocalLimit",
@@ -282375,14 +282702,14 @@
       "kind": "theorem",
       "start": 175,
       "end": 179,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {x : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    x ∈ D → ContinuousAt (D.indicator ρ) x",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {x : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    x ∈ D → ContinuousAt (D.indicator ρ) x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
-        "NonLocalLib.Application.G6.Physical.Region"
+        "NonLocalLib.Application.G5.Variation.DensityDomain"
       ]
     },
     {
@@ -282441,7 +282768,7 @@
       "kind": "theorem",
       "start": 90,
       "end": 101,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {u : E → ℝ} {ν : MeasureTheory.Measure E} {g : E → E} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        NonLocalLib.Application.G5.Variation.BVData D u ν g →\n          ∀ (z : E),\n            ENNReal.ofReal\n                (η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z) ≤\n              NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {u : E → ℝ} {ν : MeasureTheory.Measure E} {g : E → E} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        NonLocalLib.Application.G5.Variation.BVData D u ν g →\n          ∀ (z : E),\n            ENNReal.ofReal\n                (η ‖z‖ * NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z) ≤\n              NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282449,12 +282776,12 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.directionMass",
         "NonLocalLib.Application.G5.Variation.dual_bound",
         "NonLocalLib.Application.G5.Variation.lowOne",
         "NonLocalLib.Application.G5.Variation.low_tests",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Kernel.RadialGraph.Profile"
       ]
     },
@@ -282499,7 +282826,7 @@
       "kind": "theorem",
       "start": 316,
       "end": 325,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b M : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {z : E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      (∀ (f : E → ℝ),\n          NonLocalLib.Application.G5.Variation.Admissible D\n              (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n            |NonLocalLib.Application.G5.Variation.action u z f| ≤ M) →\n        NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z ≤ M",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b M : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {z : E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      (∀ (f : E → ℝ),\n          NonLocalLib.Application.G5.Variation.Admissible D\n              (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n            |NonLocalLib.Application.G5.Variation.action u z f| ≤ M) →\n        NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z ≤ M",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282508,13 +282835,13 @@
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.action",
         "NonLocalLib.Application.G5.Variation.directionMass",
         "NonLocalLib.Application.G5.Variation.scalar_dual",
         "NonLocalLib.Application.G5.Variation.scalar_test",
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.weight_props",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.Test"
       ]
     },
@@ -282538,21 +282865,21 @@
       "name": "NonLocalLib.Application.G5.Variation.error_back",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 92,
-      "end": 100,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u v : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      MeasureTheory.MemLp v 1 μ →\n        ∫ (x : E),\n            |NonLocalLib.Application.G6.Physical.rep D μ u x -\n                NonLocalLib.Application.G6.Physical.rep D μ v x| ≤\n          a⁻¹ * NonLocalLib.Kernel.CellAverage.error μ 1 u v",
+      "start": 93,
+      "end": 101,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u v : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      MeasureTheory.MemLp v 1 μ →\n        ∫ (x : E),\n            |NonLocalLib.Application.G6.Physical.rep D μ u x -\n                NonLocalLib.Application.G6.Physical.rep D μ v x| ≤\n          a⁻¹ * NonLocalLib.Kernel.CellAverage.error μ 1 u v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField.sub",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
         "NonLocalLib.Application.G5.Variation.same",
         "NonLocalLib.Application.G5.Variation.to_volume",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Application.G6.Physical.rep_off",
         "NonLocalLib.Kernel.CellAverage.error"
@@ -282562,15 +282889,16 @@
       "name": "NonLocalLib.Application.G5.Variation.error_forward",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 103,
-      "end": 109,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u v : E → ℝ}\n  (h : NonLocalLib.Application.G6.Physical.Region D μ ρ a b)\n  (hu : MeasureTheory.MemLp u 1 μ)\n  (hv : NonLocalLib.Application.G5.Variation.SummableField v),\n  NonLocalLib.Kernel.CellAverage.error μ 1 u v ≤ b * dist ⋯.asLp hv.asLp",
+      "start": 104,
+      "end": 110,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u v : E → ℝ}\n  (h : NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b)\n  (hu : MeasureTheory.MemLp u 1 μ)\n  (hv : NonLocalLib.Application.G5.Variation.SummableField v),\n  NonLocalLib.Kernel.CellAverage.error μ 1 u v ≤ b * dist ⋯.asLp hv.asLp",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.asLp",
         "NonLocalLib.Application.G5.Variation.SummableField.sub",
@@ -282579,7 +282907,6 @@
         "NonLocalLib.Application.G5.Variation.rep_integrable",
         "NonLocalLib.Application.G5.Variation.same",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.CellAverage.error"
       ]
@@ -282620,15 +282947,16 @@
       "name": "NonLocalLib.Application.G5.Variation.extract_limit",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 235,
-      "end": 253,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ}\n  (h : NonLocalLib.Application.G6.Physical.Region D μ ρ a b) {w : ℕ → E → ℝ}\n  (hw : ∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ),\n  IsCompact (closure (Set.range fun n => ⋯.asLp)) →\n    ∃ φ u,\n      StrictMono φ ∧\n        MeasureTheory.MemLp u 1 μ ∧\n          Filter.Tendsto (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w (φ n)) u)\n            Filter.atTop (nhds 0)",
+      "start": 236,
+      "end": 254,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ}\n  (h : NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b) {w : ℕ → E → ℝ}\n  (hw : ∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ),\n  IsCompact (closure (Set.range fun n => ⋯.asLp)) →\n    ∃ φ u,\n      StrictMono φ ∧\n        MeasureTheory.MemLp u 1 μ ∧\n          Filter.Tendsto (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w (φ n)) u)\n            Filter.atTop (nhds 0)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.asLp",
         "NonLocalLib.Application.G5.Variation.SummableField.coe_asLp",
@@ -282636,7 +282964,6 @@
         "NonLocalLib.Application.G5.Variation.from_volume",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.CellAverage.error",
         "NonLocalLib.Kernel.CellAverage.error_pos"
@@ -282648,13 +282975,14 @@
       "kind": "theorem",
       "start": 51,
       "end": 62,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        AEMeasurable (NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε)\n            MeasureTheory.volume ∧\n          ∫⁻ (z : E), NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z ≤\n            NonLocalLib.Application.G5.Variation.lowerOne μ η w ε",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n        AEMeasurable (NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε)\n            MeasureTheory.volume ∧\n          ∫⁻ (z : E), NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z ≤\n            NonLocalLib.Application.G5.Variation.lowerOne μ η w ε",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.from_volume",
@@ -282665,9 +282993,66 @@
         "NonLocalLib.Application.G5.Variation.slice_nn",
         "NonLocalLib.Application.G5.Variation.slices_one",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Kernel.RadialGraph.Profile",
         "NonLocalLib.Kernel.RadialGraph.energy"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.finite_chart_mass",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 34,
+      "end": 57,
+      "signature": "∀ {d : ℕ} {E : Type u_1} {ι : Type u_2} [inst : MetricSpace E]\n  [inst_1 : MeasurableSpace E] {μ : MeasureTheory.Measure E}\n  [MeasureTheory.IsFiniteMeasure μ] {D : Set E}\n  {e : ι → NonLocalLib.Kernel.MassAssignment.Grid d ≃ₜ E} {a b L : ℝ},\n  NonLocalLib.Kernel.MassAssignment.Windows μ D e a b L →\n    ∀ {x : E},\n      x ∈ D →\n        ∀ {t : ℝ}, 0 < t → t ≤ L → a / (2 * L) ^ d * t ^ d ≤ μ.real (Metric.ball x t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G6.Physical.box_near",
+        "NonLocalLib.Kernel.MassAssignment.Grid",
+        "NonLocalLib.Kernel.MassAssignment.Windows",
+        "NonLocalLib.Kernel.MassAssignment.block",
+        "NonLocalLib.Kernel.MassAssignment.block_distance",
+        "NonLocalLib.Kernel.MassAssignment.core",
+        "NonLocalLib.Kernel.MassAssignment.measurable_block",
+        "NonLocalLib.Kernel.MassAssignment.patch",
+        "NonLocalLib.Kernel.MassAssignment.volume_block"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.finite_energy_congr",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 206,
+      "end": 213,
+      "signature": "∀ {X : Type u_2} [inst : MetricSpace X] [inst_1 : MeasurableSpace X]\n  {m : MeasureTheory.Measure X} (η : ℝ → ℝ) (d p : ℕ) (r : ℝ) (u v : X → ℝ),\n  u =ᵐ[m] v →\n    NonLocalLib.Kernel.RadialGraph.energy η m d p r u =\n      NonLocalLib.Kernel.RadialGraph.energy η m d p r v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialGraph.energy",
+        "NonLocalLib.Kernel.RadialGraph.pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.finite_pair_integrable",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 217,
+      "end": 226,
+      "signature": "∀ {η : ℝ → ℝ} {X : Type u_2} [inst : MetricSpace X] [inst_1 : MeasurableSpace X]\n  {m : MeasureTheory.Measure X} {u : X → ℝ} {p : ℕ} {ε : ℝ} [OpensMeasurableSpace X]\n  [SecondCountableTopology X] [MeasureTheory.IsFiniteMeasure m],\n  NonLocalLib.Kernel.RadialGraph.Profile η →\n    0 < ε →\n      MeasureTheory.MemLp u (↑p) m →\n        MeasureTheory.Integrable (NonLocalLib.Kernel.RadialGraph.pair η ε p u) (m.prod m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.RadialGraph.Profile",
+        "NonLocalLib.Kernel.RadialGraph.pair"
       ]
     },
     {
@@ -282702,26 +283087,83 @@
       "requires": []
     },
     {
-      "name": "NonLocalLib.Application.G5.Variation.from_volume",
-      "module": "NonLocalLib.Application.G5CloudBound",
+      "name": "NonLocalLib.Application.G5.Variation.formula_nine",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
       "kind": "theorem",
-      "start": 64,
-      "end": 77,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      MeasureTheory.MemLp u 1 μ ∧\n        ∫ (x : E), |u x| ∂μ ≤ b * NonLocalLib.Application.G5.Variation.total u",
+      "start": 38,
+      "end": 54,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {D : Set E} {μ : MeasureTheory.Measure E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {r : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.Assumptions η (Module.finrank ℝ E) →\n      0 < r →\n        ∀ {u : E → ℝ},\n          MeasureTheory.MemLp u 1 μ →\n            NonLocalLib.Kernel.RadialGraph.energy\n                (NonLocalLib.Application.G6.Physical.extendProfile η) μ\n                (Module.finrank ℝ E) 1 r u =\n              NonLocalLib.Application.G5.Variation.nonlocalTV D ρ η r u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.Assumptions",
+        "NonLocalLib.Application.G5.Variation.Assumptions.profile",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.finite",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.on_domain",
+        "NonLocalLib.Application.G5.Variation.finite_pair_integrable",
+        "NonLocalLib.Application.G5.Variation.nonlocalTV",
+        "NonLocalLib.Application.G6.Physical.extendProfile",
+        "NonLocalLib.Kernel.RadialGraph.energy",
+        "NonLocalLib.Kernel.RadialGraph.pair"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.from_volume",
+      "module": "NonLocalLib.Application.G5CloudBound",
+      "kind": "theorem",
+      "start": 65,
+      "end": 78,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      MeasureTheory.MemLp u 1 μ ∧\n        ∫ (x : E), |u x| ∂μ ≤ b * NonLocalLib.Application.G5.Variation.total u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.average",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.upper",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.weighted",
         "NonLocalLib.Application.G5.Variation.SummableField",
-        "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.average",
-        "NonLocalLib.Application.G6.Physical.Region.cut",
-        "NonLocalLib.Application.G6.Physical.Region.density_nn",
-        "NonLocalLib.Application.G6.Physical.Region.upper",
-        "NonLocalLib.Application.G6.Physical.Region.weighted"
+        "NonLocalLib.Application.G5.Variation.total"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.gamma_one",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 71,
+      "end": 102,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {D : Set E} {μ : MeasureTheory.Measure E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {e : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.Assumptions η (Module.finrank ℝ E) →\n      ‖e‖ = 1 →\n        (∀ (n : ℕ), 0 < ε n) →\n          Filter.Tendsto ε Filter.atTop (nhds 0) →\n            (∀ (u : ↥(MeasureTheory.Lp ℝ 1 μ)) (v : ℕ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n                Filter.Tendsto v Filter.atTop (nhds u) →\n                  NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                      (NonLocalLib.Application.G5.Variation.tension η e) ↑↑u ≤\n                    Filter.liminf\n                      (fun n =>\n                        ENNReal.ofReal\n                          (NonLocalLib.Application.G5.Variation.nonlocalTV D ρ η (ε n)\n                            ↑↑(v n)))\n                      Filter.atTop) ∧\n              ∀ (u : ↥(MeasureTheory.Lp ℝ 1 μ)),\n                ∃ v,\n                  Filter.Tendsto v Filter.atTop (nhds u) ∧\n                    Filter.limsup\n                        (fun n =>\n                          ENNReal.ofReal\n                            (NonLocalLib.Application.G5.Variation.nonlocalTV D ρ η (ε n)\n                              ↑↑(v n)))\n                        Filter.atTop ≤\n                      NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                        (NonLocalLib.Application.G5.Variation.tension η e) ↑↑u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.Assumptions",
+        "NonLocalLib.Application.G5.Variation.Assumptions.moment",
+        "NonLocalLib.Application.G5.Variation.Assumptions.profile",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.finite",
+        "NonLocalLib.Application.G5.Variation.continuum",
+        "NonLocalLib.Application.G5.Variation.finite_energy_congr",
+        "NonLocalLib.Application.G5.Variation.formula_nine",
+        "NonLocalLib.Application.G5.Variation.l1_metric",
+        "NonLocalLib.Application.G5.Variation.limitTV",
+        "NonLocalLib.Application.G5.Variation.nonlocalTV",
+        "NonLocalLib.Application.G5.Variation.tension",
+        "NonLocalLib.Application.G5.Variation.tension_original",
+        "NonLocalLib.Application.G6.Physical.extendProfile",
+        "NonLocalLib.Kernel.CellAverage.error",
+        "NonLocalLib.Kernel.RadialGraph.LocalLimit",
+        "NonLocalLib.Kernel.RadialGraph.energy"
       ]
     },
     {
@@ -282747,7 +283189,7 @@
       "kind": "theorem",
       "start": 303,
       "end": 313,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b M : ℝ} {u : E → ℝ} {z : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    (∀ (f : E → ℝ),\n        NonLocalLib.Application.G5.Variation.Admissible D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n          |NonLocalLib.Application.G5.Variation.action u z f| ≤ M) →\n      NonLocalLib.Application.G5.Variation.Good D u z",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b M : ℝ} {u : E → ℝ} {z : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    (∀ (f : E → ℝ),\n        NonLocalLib.Application.G5.Variation.Admissible D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n          |NonLocalLib.Application.G5.Variation.action u z f| ≤ M) →\n      NonLocalLib.Application.G5.Variation.Good D u z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -282755,13 +283197,13 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.Good",
         "NonLocalLib.Application.G5.Variation.action",
         "NonLocalLib.Application.G5.Variation.action_scale",
         "NonLocalLib.Application.G5.Variation.scale_test",
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.weight_props",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.Test"
       ]
     },
@@ -282834,6 +283276,7 @@
         "NonLocalLib.Application.G5.Variation.limitTV",
         "NonLocalLib.Application.G5.Variation.tension",
         "NonLocalLib.Application.G5.Variation.tension_original",
+        "NonLocalLib.Application.G5.Variation.toDomain",
         "NonLocalLib.Application.G5.Variation.to_limit_one",
         "NonLocalLib.Application.G6.Physical.Bandwidth",
         "NonLocalLib.Application.G6.Physical.Region",
@@ -282923,6 +283366,38 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G5.Variation.l1_distance",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 57,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] {μ : MeasureTheory.Measure E}\n  (u : ↥(MeasureTheory.Lp ℝ 1 μ)) {v : E → ℝ} (hv : MeasureTheory.MemLp v 1 μ),\n  dist u (MeasureTheory.MemLp.toLp v hv) =\n    NonLocalLib.Kernel.CellAverage.error μ 1 (↑↑u) v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.CellAverage.error"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.l1_metric",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 65,
+      "end": 69,
+      "signature": "∀ {E : Type u_1} [inst : MeasurableSpace E] {μ : MeasureTheory.Measure E}\n  (u v : ↥(MeasureTheory.Lp ℝ 1 μ)),\n  dist u v = NonLocalLib.Kernel.CellAverage.error μ 1 ↑↑u ↑↑v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.CellAverage.error"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G5.Variation.limitTV",
       "module": "NonLocalLib.Application.G5ContinuumFloor",
       "kind": "definition",
@@ -282959,6 +283434,7 @@
         "NonLocalLib.Application.G5.Variation.pairing",
         "NonLocalLib.Application.G5.Variation.same",
         "NonLocalLib.Application.G5.Variation.sqWeight",
+        "NonLocalLib.Application.G5.Variation.toDomain",
         "NonLocalLib.Application.G5.Variation.variation",
         "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.Region.inside_ae",
@@ -283008,24 +283484,24 @@
       "name": "NonLocalLib.Application.G5.Variation.local_scatter",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 266,
-      "end": 276,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b c : ℝ} {η : ℝ → ℝ} {B r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        0 < c →\n          0 < η c →\n            MeasureTheory.MemLp u 1 μ →\n              NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u ≤ B →\n                NonLocalLib.Application.G5.Variation.scatter D\n                    (NonLocalLib.Application.G6.Physical.rep D μ u) (c * r) ≤\n                  B / (η c * a ^ 2 * c ^ (Module.finrank ℝ E + 1)) *\n                    (c * r) ^ (Module.finrank ℝ E + 1)",
+      "start": 267,
+      "end": 277,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b c : ℝ} {η : ℝ → ℝ} {B r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        0 < c →\n          0 < η c →\n            MeasureTheory.MemLp u 1 μ →\n              NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u ≤ B →\n                NonLocalLib.Application.G5.Variation.scatter D\n                    (NonLocalLib.Application.G6.Physical.rep D μ u) (c * r) ≤\n                  B / (η c * a ^ 2 * c ^ (Module.finrank ℝ E + 1)) *\n                    (c * r) ^ (Module.finrank ℝ E + 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.finite_energy_congr",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
         "NonLocalLib.Application.G5.Variation.same",
         "NonLocalLib.Application.G5.Variation.scatter",
         "NonLocalLib.Application.G5.Variation.scatter_est",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.RadialGraph.Profile",
-        "NonLocalLib.Kernel.RadialGraph.energy",
-        "NonLocalLib.Kernel.RadialGraph.energy_respects"
+        "NonLocalLib.Kernel.RadialGraph.energy"
       ]
     },
     {
@@ -283135,7 +283611,7 @@
       "kind": "theorem",
       "start": 65,
       "end": 77,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {u : E → ℝ} {z : E} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n      0 < η ‖z‖ →\n        NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z ≠ ⊤ →\n          ∀ (f : E → ℝ),\n            NonLocalLib.Application.G5.Variation.Admissible D\n                (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n              |NonLocalLib.Application.G5.Variation.action u z f| ≤\n                (NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z).toReal / η ‖z‖",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {u : E → ℝ} {z : E} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n      0 < η ‖z‖ →\n        NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z ≠ ⊤ →\n          ∀ (f : E → ℝ),\n            NonLocalLib.Application.G5.Variation.Admissible D\n                (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n              |NonLocalLib.Application.G5.Variation.action u z f| ≤\n                (NonLocalLib.Application.G5.Variation.lowOne D ρ η w ε z).toReal / η ‖z‖",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -283143,6 +283619,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.OneSequence.pick",
         "NonLocalLib.Application.G5.Variation.action",
@@ -283151,8 +283628,7 @@
         "NonLocalLib.Application.G5.Variation.sliceOne",
         "NonLocalLib.Application.G5.Variation.slice_nn",
         "NonLocalLib.Application.G5.Variation.sqWeight",
-        "NonLocalLib.Application.G5.Variation.test_limit",
-        "NonLocalLib.Application.G6.Physical.Region"
+        "NonLocalLib.Application.G5.Variation.test_limit"
       ]
     },
     {
@@ -283177,7 +283653,7 @@
       "kind": "theorem",
       "start": 273,
       "end": 299,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ} {e : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              MeasureTheory.MemLp u 1 μ →\n                (∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ) →\n                  Filter.Tendsto\n                      (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w n) u)\n                      Filter.atTop (nhds 0) →\n                    NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                        (NonLocalLib.Application.G5.Variation.tension η e) u ≤\n                      NonLocalLib.Application.G5.Variation.lowerOne μ η w ε",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {w : ℕ → E → ℝ} {e : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              MeasureTheory.MemLp u 1 μ →\n                (∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ) →\n                  Filter.Tendsto\n                      (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w n) u)\n                      Filter.atTop (nhds 0) →\n                    NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                        (NonLocalLib.Application.G5.Variation.tension η e) u ≤\n                      NonLocalLib.Application.G5.Variation.lowerOne μ η w ε",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -283185,6 +283661,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.angular_one",
@@ -283192,6 +283669,7 @@
         "NonLocalLib.Application.G5.Variation.directionMass",
         "NonLocalLib.Application.G5.Variation.directional_floor_one",
         "NonLocalLib.Application.G5.Variation.fatou_one",
+        "NonLocalLib.Application.G5.Variation.finite_energy_congr",
         "NonLocalLib.Application.G5.Variation.firstMoment",
         "NonLocalLib.Application.G5.Variation.limitTV",
         "NonLocalLib.Application.G5.Variation.lowOne",
@@ -283204,13 +283682,10 @@
         "NonLocalLib.Application.G5.Variation.tension_pos",
         "NonLocalLib.Application.G5.Variation.variation",
         "NonLocalLib.Application.G5.Variation.variation_formula",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.nontrivial",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Kernel.CellAverage.error",
         "NonLocalLib.Kernel.RadialGraph.Profile",
-        "NonLocalLib.Kernel.RadialGraph.energy",
-        "NonLocalLib.Kernel.RadialGraph.energy_respects"
+        "NonLocalLib.Kernel.RadialGraph.energy"
       ]
     },
     {
@@ -283299,6 +283774,20 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G5.Variation.nonlocalTV",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "definition",
+      "start": 29,
+      "end": 31,
+      "signature": "{E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace ℝ E] →\n      [FiniteDimensional ℝ E] →\n        [inst_3 : MeasurableSpace E] →\n          [BorelSpace E] → Set E → (E → ℝ) → (ℝ → ℝ) → ℝ → (E → ℝ) → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
+    },
+    {
       "name": "NonLocalLib.Application.G5.Variation.nonnegative",
       "module": "NonLocalLib.Application.G5Transport",
       "kind": "theorem",
@@ -283373,18 +283862,18 @@
       "kind": "theorem",
       "start": 259,
       "end": 269,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {u : E → ℝ}\n  {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    (∀ (n : ℕ), 0 < ε n) →\n      Filter.Tendsto ε Filter.atTop (nhds 0) →\n        MeasureTheory.MemLp u 1 μ →\n          (∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ) →\n            Filter.Tendsto (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w n) u)\n                Filter.atTop (nhds 0) →\n              NonLocalLib.Application.G5.Variation.OneSequence D\n                (NonLocalLib.Application.G6.Physical.rep D μ u)\n                (fun n => NonLocalLib.Application.G6.Physical.rep D μ (w n)) ε",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {u : E → ℝ}\n  {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    (∀ (n : ℕ), 0 < ε n) →\n      Filter.Tendsto ε Filter.atTop (nhds 0) →\n        MeasureTheory.MemLp u 1 μ →\n          (∀ (n : ℕ), MeasureTheory.MemLp (w n) 1 μ) →\n            Filter.Tendsto (fun n => NonLocalLib.Kernel.CellAverage.error μ 1 (w n) u)\n                Filter.atTop (nhds 0) →\n              NonLocalLib.Application.G5.Variation.OneSequence D\n                (NonLocalLib.Application.G6.Physical.rep D μ u)\n                (fun n => NonLocalLib.Application.G6.Physical.rep D μ (w n)) ε",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.error_back",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Application.G6.Physical.rep_off",
         "NonLocalLib.Kernel.CellAverage.error"
@@ -283958,8 +284447,8 @@
       "name": "NonLocalLib.Application.G5.Variation.rawOne",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "definition",
-      "start": 137,
-      "end": 139,
+      "start": 138,
+      "end": 140,
       "signature": "{E : Type u_1} →\n  [NormedAddCommGroup E] → Set E → (E → ℝ) → (ℝ → ℝ) → (E → ℝ) → ℝ → E × E → ℝ",
       "axioms": [
         "Classical.choice",
@@ -283972,23 +284461,23 @@
       "name": "NonLocalLib.Application.G5.Variation.rawOne_formula",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 141,
-      "end": 162,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        MeasureTheory.MemLp u 1 μ →\n          MeasureTheory.Integrable (NonLocalLib.Application.G5.Variation.rawOne D ρ η u r)\n              (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n            NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u =\n              (∫ (p : E × E),\n                  NonLocalLib.Application.G5.Variation.rawOne D ρ η u r\n                    p ∂MeasureTheory.volume.prod MeasureTheory.volume) /\n                r ^ (Module.finrank ℝ E + 1)",
+      "start": 142,
+      "end": 163,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        MeasureTheory.MemLp u 1 μ →\n          MeasureTheory.Integrable (NonLocalLib.Application.G5.Variation.rawOne D ρ η u r)\n              (MeasureTheory.volume.prod MeasureTheory.volume) ∧\n            NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u =\n              (∫ (p : E × E),\n                  NonLocalLib.Application.G5.Variation.rawOne D ρ η u r\n                    p ∂MeasureTheory.volume.prod MeasureTheory.volume) /\n                r ^ (Module.finrank ℝ E + 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.joint_law",
+        "NonLocalLib.Application.G5.Variation.finite_pair_integrable",
         "NonLocalLib.Application.G5.Variation.rawOne",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.joint_law",
         "NonLocalLib.Application.G6.Physical.joint",
         "NonLocalLib.Application.G6.Physical.shear_integral",
         "NonLocalLib.Application.G6.Physical.weighted_int",
         "NonLocalLib.Kernel.RadialGraph.Profile",
-        "NonLocalLib.Kernel.RadialGraph.Profile.integrable",
         "NonLocalLib.Kernel.RadialGraph.energy",
         "NonLocalLib.Kernel.RadialGraph.pair"
       ]
@@ -283997,21 +284486,21 @@
       "name": "NonLocalLib.Application.G5.Variation.rawOne_shift",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 165,
-      "end": 192,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c : ℝ} {η : ℝ → ℝ} {r : ℝ}\n  {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.SummableField u →\n        0 < r →\n          ∀ (z : E),\n            MeasureTheory.Integrable\n                (fun x => NonLocalLib.Application.G5.Variation.rawOne D ρ η u r (z, x))\n                MeasureTheory.volume →\n              (η c * a ^ 2 *\n                  if ‖z‖ ≤ c * r then NonLocalLib.Application.G5.Variation.shift D u z\n                  else 0) ≤\n                ∫ (x : E), NonLocalLib.Application.G5.Variation.rawOne D ρ η u r (z, x)",
+      "start": 166,
+      "end": 193,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c : ℝ} {η : ℝ → ℝ} {r : ℝ}\n  {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.SummableField u →\n        0 < r →\n          ∀ (z : E),\n            MeasureTheory.Integrable\n                (fun x => NonLocalLib.Application.G5.Variation.rawOne D ρ η u r (z, x))\n                MeasureTheory.volume →\n              (η c * a ^ 2 *\n                  if ‖z‖ ≤ c * r then NonLocalLib.Application.G5.Variation.shift D u z\n                  else 0) ≤\n                ∫ (x : E), NonLocalLib.Application.G5.Variation.rawOne D ρ η u r (z, x)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.integrable",
         "NonLocalLib.Application.G5.Variation.rawOne",
         "NonLocalLib.Application.G5.Variation.shift",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.density_nn",
         "NonLocalLib.Kernel.BondScale.increment",
         "NonLocalLib.Kernel.RadialGraph.Profile"
       ]
@@ -284041,7 +284530,7 @@
       "kind": "theorem",
       "start": 265,
       "end": 287,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {ν : MeasureTheory.Measure E}\n  {g : E → E} {e : E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              MeasureTheory.MemLp u 1 μ →\n                NonLocalLib.Application.G5.Variation.BVData D\n                    (NonLocalLib.Application.G6.Physical.rep D μ u) ν g →\n                  Filter.Tendsto\n                    (fun n =>\n                      NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1\n                        (ε n) u)\n                    Filter.atTop\n                    (nhds\n                      (NonLocalLib.Application.G5.Variation.tension η e *\n                        NonLocalLib.Application.G5.Variation.mass D ρ ν g))",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ} {u : E → ℝ} {ν : MeasureTheory.Measure E} {g : E → E}\n  {e : E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.firstMoment η (Module.finrank ℝ E) →\n        ‖e‖ = 1 →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              MeasureTheory.MemLp u 1 μ →\n                NonLocalLib.Application.G5.Variation.BVData D\n                    (NonLocalLib.Application.G6.Physical.rep D μ u) ν g →\n                  Filter.Tendsto\n                    (fun n =>\n                      NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1\n                        (ε n) u)\n                    Filter.atTop\n                    (nhds\n                      (NonLocalLib.Application.G5.Variation.tension η e *\n                        NonLocalLib.Application.G5.Variation.mass D ρ ν g))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284049,9 +284538,11 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.angular_one",
         "NonLocalLib.Application.G5.Variation.directionMass",
+        "NonLocalLib.Application.G5.Variation.finite_energy_congr",
         "NonLocalLib.Application.G5.Variation.firstMoment",
         "NonLocalLib.Application.G5.Variation.from_volume",
         "NonLocalLib.Application.G5.Variation.mass",
@@ -284065,32 +284556,29 @@
         "NonLocalLib.Application.G5.Variation.slices_one",
         "NonLocalLib.Application.G5.Variation.tension",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.nontrivial",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Application.G6.Physical.rep_off",
         "NonLocalLib.Kernel.RadialGraph.Profile",
-        "NonLocalLib.Kernel.RadialGraph.energy",
-        "NonLocalLib.Kernel.RadialGraph.energy_respects"
+        "NonLocalLib.Kernel.RadialGraph.energy"
       ]
     },
     {
       "name": "NonLocalLib.Application.G5.Variation.rep_integrable",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 49,
-      "end": 61,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      NonLocalLib.Application.G5.Variation.SummableField\n        (NonLocalLib.Application.G6.Physical.rep D μ u)",
+      "start": 50,
+      "end": 62,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      NonLocalLib.Application.G5.Variation.SummableField\n        (NonLocalLib.Application.G6.Physical.rep D μ u)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.weighted",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.same",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.weighted",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Application.G6.Physical.rep_off"
       ]
@@ -284139,17 +284627,17 @@
       "name": "NonLocalLib.Application.G5.Variation.same",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 42,
-      "end": 46,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ → NonLocalLib.Application.G6.Physical.rep D μ u =ᵐ[μ] u",
+      "start": 43,
+      "end": 47,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ → NonLocalLib.Application.G6.Physical.rep D μ u =ᵐ[μ] u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.concentrated",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.concentrated",
         "NonLocalLib.Application.G6.Physical.rep"
       ]
     },
@@ -284345,15 +284833,16 @@
       "name": "NonLocalLib.Application.G5.Variation.scatter_est",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 194,
-      "end": 209,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b c : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.SummableField u →\n        0 < r →\n          0 < η c →\n            η c * a ^ 2 * NonLocalLib.Application.G5.Variation.scatter D u (c * r) ≤\n              NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u *\n                r ^ (Module.finrank ℝ E + 1)",
+      "start": 195,
+      "end": 210,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b c : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      NonLocalLib.Application.G5.Variation.SummableField u →\n        0 < r →\n          0 < η c →\n            η c * a ^ 2 * NonLocalLib.Application.G5.Variation.scatter D u (c * r) ≤\n              NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u *\n                r ^ (Module.finrank ℝ E + 1)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.meas_shift",
         "NonLocalLib.Application.G5.Variation.from_volume",
@@ -284364,7 +284853,6 @@
         "NonLocalLib.Application.G5.Variation.shift",
         "NonLocalLib.Application.G5.Variation.shift_nonneg",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Kernel.RadialGraph.Profile",
         "NonLocalLib.Kernel.RadialGraph.energy"
       ]
@@ -284577,7 +285065,7 @@
       "kind": "theorem",
       "start": 168,
       "end": 182,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        ∃ C > 0,\n          ∀ r > 0,\n            ∀ (z : E), NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z ≤ C * ‖z‖",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        ∃ C > 0,\n          ∀ r > 0,\n            ∀ (z : E), NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z ≤ C * ‖z‖",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284585,6 +285073,10 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_int",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.pos",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.integrable",
         "NonLocalLib.Application.G5.Variation.shift",
@@ -284592,10 +285084,6 @@
         "NonLocalLib.Application.G5.Variation.slice_div",
         "NonLocalLib.Application.G5.Variation.uniform_shift",
         "NonLocalLib.Application.G6.Physical.Detours",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
-        "NonLocalLib.Application.G6.Physical.Region.lens_int",
-        "NonLocalLib.Application.G6.Physical.Region.pos",
         "NonLocalLib.Application.G6.Physical.detours",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Kernel.BondScale.increment",
@@ -284608,7 +285096,7 @@
       "kind": "theorem",
       "start": 237,
       "end": 263,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      (∀ x ∉ D, u x = 0) →\n        NonLocalLib.Application.G5.Variation.BVData D u ν g →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              ∀ (z : E),\n                Filter.Tendsto\n                  (fun n => NonLocalLib.Application.G5.Variation.sliceOne D ρ u (ε n) z)\n                  Filter.atTop\n                  (nhds (NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z))",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      (∀ x ∉ D, u x = 0) →\n        NonLocalLib.Application.G5.Variation.BVData D u ν g →\n          (∀ (n : ℕ), 0 < ε n) →\n            Filter.Tendsto ε Filter.atTop (nhds 0) →\n              ∀ (z : E),\n                Filter.Tendsto\n                  (fun n => NonLocalLib.Application.G5.Variation.sliceOne D ρ u (ε n) z)\n                  Filter.atTop\n                  (nhds (NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284617,6 +285105,7 @@
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.OneSequence.pick",
         "NonLocalLib.Application.G5.Variation.SummableField",
@@ -284633,7 +285122,6 @@
         "NonLocalLib.Application.G5.Variation.transported",
         "NonLocalLib.Application.G5.Variation.transported_limit",
         "NonLocalLib.Application.G6.Physical.Detours",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.detours",
         "NonLocalLib.Application.G6.Physical.unitTime",
         "NonLocalLib.Kernel.MassAssignment.graphBoundary"
@@ -284645,16 +285133,16 @@
       "kind": "theorem",
       "start": 134,
       "end": 136,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    ∀ (u : E → ℝ) (r : ℝ) (z : E),\n      0 ≤ NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ∀ (u : E → ℝ) (r : ℝ) (z : E),\n      0 ≤ NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
         "NonLocalLib.Application.G5.Variation.sliceOne",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.quotient"
       ]
@@ -284665,18 +285153,18 @@
       "kind": "theorem",
       "start": 159,
       "end": 172,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsProbabilityMeasure μ] {D : Set E}\n  {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        MeasureTheory.MemLp u 1 μ →\n          MeasureTheory.Integrable\n              (fun z => η ‖z‖ * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z)\n              MeasureTheory.volume ∧\n            NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u =\n              ∫ (z : E), η ‖z‖ * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} [MeasureTheory.IsFiniteMeasure μ] {D : Set E} {ρ : E → ℝ}\n  {a b : ℝ} {η : ℝ → ℝ} {r : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Kernel.RadialGraph.Profile η →\n      0 < r →\n        MeasureTheory.MemLp u 1 μ →\n          MeasureTheory.Integrable\n              (fun z => η ‖z‖ * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z)\n              MeasureTheory.volume ∧\n            NonLocalLib.Kernel.RadialGraph.energy η μ (Module.finrank ℝ E) 1 r u =\n              ∫ (z : E), η ‖z‖ * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.rawOne",
         "NonLocalLib.Application.G5.Variation.rawOne_formula",
         "NonLocalLib.Application.G5.Variation.raw_to_slice_one",
         "NonLocalLib.Application.G5.Variation.sliceOne",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Kernel.RadialGraph.Profile",
         "NonLocalLib.Kernel.RadialGraph.energy"
       ]
@@ -284719,7 +285207,7 @@
       "kind": "theorem",
       "start": 185,
       "end": 205,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b r : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        0 < r →\n          ∀ (z : E),\n            NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z ≤\n              ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (r • z) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν +\n                b ^ 2 * (NonLocalLib.Application.G5.Variation.outside D u (r • z) / r)",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b r : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        0 < r →\n          ∀ (z : E),\n            NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z ≤\n              ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (r • z) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν +\n                b ^ 2 * (NonLocalLib.Application.G5.Variation.outside D u (r • z) / r)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284727,6 +285215,9 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_int",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.SummableField.integrable",
         "NonLocalLib.Application.G5.Variation.ends",
@@ -284736,9 +285227,6 @@
         "NonLocalLib.Application.G5.Variation.slice_div",
         "NonLocalLib.Application.G5.Variation.strip_weight",
         "NonLocalLib.Application.G5.Variation.transported",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
-        "NonLocalLib.Application.G6.Physical.Region.lens_int",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.open_strip",
         "NonLocalLib.Application.G6.Physical.strip",
@@ -284766,7 +285254,7 @@
       "kind": "theorem",
       "start": 56,
       "end": 79,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b r : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        0 < r →\n          ∀ (z : E),\n            ∫ (x : E) in NonLocalLib.Application.G6.Physical.strip D (r • z),\n                NonLocalLib.Application.G6.Physical.lens D ρ (r • z) x *\n                  NonLocalLib.Application.G5.Variation.rawJump u (r • z) x ≤\n              r *\n                ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (r • z) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b r : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        0 < r →\n          ∀ (z : E),\n            ∫ (x : E) in NonLocalLib.Application.G6.Physical.strip D (r • z),\n                NonLocalLib.Application.G6.Physical.lens D ρ (r • z) x *\n                  NonLocalLib.Application.G5.Variation.rawJump u (r • z) x ≤\n              r *\n                ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (r • z) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284774,6 +285262,8 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.cut_at",
         "NonLocalLib.Application.G5.Variation.ends",
@@ -284781,8 +285271,6 @@
         "NonLocalLib.Application.G5.Variation.segment_bound",
         "NonLocalLib.Application.G5.Variation.transported",
         "NonLocalLib.Application.G5.Variation.transported_int",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.open_strip",
         "NonLocalLib.Application.G6.Physical.strip",
@@ -284942,19 +285430,19 @@
       "kind": "theorem",
       "start": 272,
       "end": 284,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c r : ℝ} {u : E → ℝ} {z : E}\n  {f : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G6.Physical.Test D f →\n        (∀ (x : E), |f x| ≤ c * NonLocalLib.Application.G6.Physical.lens D ρ (r • z) x) →\n          |∫ (x : E), NonLocalLib.Application.G6.Physical.quotient D u r z x * f x| ≤\n            c * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b c r : ℝ} {u : E → ℝ} {z : E}\n  {f : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G6.Physical.Test D f →\n        (∀ (x : E), |f x| ≤ c * NonLocalLib.Application.G6.Physical.lens D ρ (r • z) x) →\n          |∫ (x : E), NonLocalLib.Application.G6.Physical.quotient D u r z x * f x| ≤\n            c * NonLocalLib.Application.G5.Variation.sliceOne D ρ u r z",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_int",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.quotient_integrable",
         "NonLocalLib.Application.G5.Variation.sliceOne",
         "NonLocalLib.Application.G5.Variation.smooth_mul",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_int",
         "NonLocalLib.Application.G6.Physical.Test",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.quotient"
@@ -284966,7 +285454,7 @@
       "kind": "theorem",
       "start": 287,
       "end": 300,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {M : ℝ}\n  {u : E → ℝ} {z : E} {f : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n      Filter.Tendsto\n          (fun n => NonLocalLib.Application.G5.Variation.sliceOne D ρ (w n) (ε n) z)\n          Filter.atTop (nhds M) →\n        NonLocalLib.Application.G5.Variation.Admissible D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n          |NonLocalLib.Application.G5.Variation.action u z f| ≤ M",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {ε : ℕ → ℝ} {M : ℝ}\n  {u : E → ℝ} {z : E} {f : E → ℝ} {w : ℕ → E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.OneSequence D u w ε →\n      Filter.Tendsto\n          (fun n => NonLocalLib.Application.G5.Variation.sliceOne D ρ (w n) (ε n) z)\n          Filter.atTop (nhds M) →\n        NonLocalLib.Application.G5.Variation.Admissible D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) f →\n          |NonLocalLib.Application.G5.Variation.action u z f| ≤ M",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -284974,6 +285462,7 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.OneSequence",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.action",
@@ -284983,7 +285472,6 @@
         "NonLocalLib.Application.G5.Variation.sliceOne",
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.test_estimate",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.quotient"
       ]
@@ -285072,6 +285560,7 @@
         "NonLocalLib.Application.G5.Variation.compact",
         "NonLocalLib.Application.G5.Variation.graphTV",
         "NonLocalLib.Application.G5.Variation.graph_formula",
+        "NonLocalLib.Application.G5.Variation.toDomain",
         "NonLocalLib.Application.G5.Variation.to_compact",
         "NonLocalLib.Application.G6.Physical.Bandwidth",
         "NonLocalLib.Application.G6.Physical.Region",
@@ -285086,6 +285575,30 @@
         "NonLocalLib.Kernel.RadialGraph.energy"
       ],
       "claim": "G5-t1-2@1"
+    },
+    {
+      "name": "NonLocalLib.Application.G5.Variation.theorem41",
+      "module": "NonLocalLib.Application.G5WeightedLimit",
+      "kind": "theorem",
+      "start": 130,
+      "end": 152,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {D : Set E} {μ : MeasureTheory.Measure E} {ρ : E → ℝ} {a b : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}\n  {e : E},\n  IsOpen D →\n    D.Nonempty →\n      Bornology.IsBounded D →\n        NonLocalLib.Kernel.MassAssignment.graphBoundary D (Module.finrank ℝ E) →\n          ContinuousOn ρ D →\n            0 < a →\n              (∀ x ∈ D, a ≤ ρ x ∧ ρ x ≤ b) →\n                (μ =\n                    MeasureTheory.volume.withDensity fun x =>\n                      ENNReal.ofReal (D.indicator ρ x)) →\n                  NonLocalLib.Application.G5.Variation.Assumptions η\n                      (Module.finrank ℝ E) →\n                    ‖e‖ = 1 →\n                      (∀ (n : ℕ), 0 < ε n) →\n                        Filter.Tendsto ε Filter.atTop (nhds 0) →\n                          (∀ (u : ↥(MeasureTheory.Lp ℝ 1 μ))\n                              (v : ℕ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n                              Filter.Tendsto v Filter.atTop (nhds u) →\n                                NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                                    (NonLocalLib.Application.G5.Variation.tension η e)\n                                    ↑↑u ≤\n                                  Filter.liminf\n                                    (fun n =>\n                                      ENNReal.ofReal\n                                        (NonLocalLib.Application.G5.Variation.nonlocalTV D\n                                          ρ η (ε n) ↑↑(v n)))\n                                    Filter.atTop) ∧\n                            (∀ (u : ↥(MeasureTheory.Lp ℝ 1 μ)),\n                                ∃ v,\n                                  Filter.Tendsto v Filter.atTop (nhds u) ∧\n                                    Filter.limsup\n                                        (fun n =>\n                                          ENNReal.ofReal\n                                            (NonLocalLib.Application.G5.Variation.nonlocalTV\n                                              D ρ η (ε n) ↑↑(v n)))\n                                        Filter.atTop ≤\n                                      NonLocalLib.Application.G5.Variation.limitTV D μ ρ\n                                        (NonLocalLib.Application.G5.Variation.tension η e)\n                                        ↑↑u) ∧\n                              ∀ (j : ℕ → ℕ),\n                                StrictMono j →\n                                  ∀ (v : ℕ → ↥(MeasureTheory.Lp ℝ 1 μ)),\n                                    Bornology.IsBounded (Set.range v) →\n                                      BddAbove\n                                          (Set.range fun n =>\n                                            NonLocalLib.Application.G5.Variation.nonlocalTV\n                                              D ρ η (ε (j n)) ↑↑(v n)) →\n                                        IsCompact (closure (Set.range v))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.Assumptions",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.compact_one",
+        "NonLocalLib.Application.G5.Variation.gamma_one",
+        "NonLocalLib.Application.G5.Variation.limitTV",
+        "NonLocalLib.Application.G5.Variation.nonlocalTV",
+        "NonLocalLib.Application.G5.Variation.tension",
+        "NonLocalLib.Kernel.MassAssignment.graphBoundary"
+      ],
+      "claim": "G5-t4-1@1"
     },
     {
       "name": "NonLocalLib.Application.G5.Variation.tlOne",
@@ -285211,6 +285724,25 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.G5.Variation.toDomain",
+      "module": "NonLocalLib.Application.G5Domain",
+      "kind": "theorem",
+      "start": 81,
+      "end": 83,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G6.Physical.Region",
+        "NonLocalLib.Application.G6.Physical.Region.nontrivial",
+        "NonLocalLib.Kernel.MassAssignment.graphBoundary"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.G5.Variation.to_compact",
       "module": "NonLocalLib.Application.G5Transport",
       "kind": "theorem",
@@ -285259,21 +285791,21 @@
       "name": "NonLocalLib.Application.G5.Variation.to_volume",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 80,
-      "end": 89,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      (∀ x ∉ D, u x = 0) →\n        NonLocalLib.Application.G5.Variation.total u ≤ a⁻¹ * ∫ (x : E), |u x| ∂μ",
+      "start": 81,
+      "end": 90,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      (∀ x ∉ D, u x = 0) →\n        NonLocalLib.Application.G5.Variation.total u ≤ a⁻¹ * ∫ (x : E), |u x| ∂μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.average",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.weighted",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.from_volume",
-        "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.average",
-        "NonLocalLib.Application.G6.Physical.Region.weighted"
+        "NonLocalLib.Application.G5.Variation.total"
       ]
     },
     {
@@ -285312,7 +285844,7 @@
       "kind": "theorem",
       "start": 44,
       "end": 53,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      ∀ (k z : E),\n        MeasureTheory.Integrable\n          (NonLocalLib.Application.G5.Variation.transported D ρ g k z)\n          (NonLocalLib.Application.G6.Physical.unitTime.prod ν)",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      ∀ (k z : E),\n        MeasureTheory.Integrable\n          (NonLocalLib.Application.G5.Variation.transported D ρ g k z)\n          (NonLocalLib.Application.G6.Physical.unitTime.prod ν)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -285320,10 +285852,10 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_meas",
         "NonLocalLib.Application.G5.Variation.transported",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
-        "NonLocalLib.Application.G6.Physical.Region.lens_meas",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.time_prob",
         "NonLocalLib.Application.G6.Physical.unitTime"
@@ -285335,7 +285867,7 @@
       "kind": "theorem",
       "start": 82,
       "end": 110,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      ∀ {d : ℕ → E},\n        Filter.Tendsto d Filter.atTop (nhds 0) →\n          ∀ (z : E),\n            Filter.Tendsto\n              (fun n =>\n                ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (d n) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν)\n              Filter.atTop\n              (nhds (NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z))",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.BVData D u ν g →\n      ∀ {d : ℕ → E},\n        Filter.Tendsto d Filter.atTop (nhds 0) →\n          ∀ (z : E),\n            Filter.Tendsto\n              (fun n =>\n                ∫ (p : ℝ × E),\n                  NonLocalLib.Application.G5.Variation.transported D ρ g (d n) z\n                    p ∂NonLocalLib.Application.G6.Physical.unitTime.prod ν)\n              Filter.atTop\n              (nhds (NonLocalLib.Application.G5.Variation.directionMass D ρ ν g z))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -285343,14 +285875,14 @@
       ],
       "requires": [
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.lens_bounds",
         "NonLocalLib.Application.G5.Variation.cut_at",
         "NonLocalLib.Application.G5.Variation.directionMass",
         "NonLocalLib.Application.G5.Variation.sqWeight",
         "NonLocalLib.Application.G5.Variation.transported",
         "NonLocalLib.Application.G5.Variation.transported_int",
         "NonLocalLib.Application.G5.Variation.weight_integrable",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.lens_bounds",
         "NonLocalLib.Application.G6.Physical.lens",
         "NonLocalLib.Application.G6.Physical.time_prob",
         "NonLocalLib.Application.G6.Physical.unitTime"
@@ -285467,7 +285999,7 @@
       "kind": "theorem",
       "start": 198,
       "end": 221,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        NonLocalLib.Application.G5.Variation.variation D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) u =\n          ENNReal.ofReal (NonLocalLib.Application.G5.Variation.mass D ρ ν g)",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ} {u : E → ℝ}\n  {ν : MeasureTheory.Measure E} {g : E → E},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    NonLocalLib.Application.G5.Variation.SummableField u →\n      NonLocalLib.Application.G5.Variation.BVData D u ν g →\n        NonLocalLib.Application.G5.Variation.variation D\n            (NonLocalLib.Application.G5.Variation.sqWeight D ρ) u =\n          ENNReal.ofReal (NonLocalLib.Application.G5.Variation.mass D ρ ν g)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -285476,6 +286008,7 @@
       "requires": [
         "NonLocalLib.Application.G5.Variation.Admissible",
         "NonLocalLib.Application.G5.Variation.BVData",
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.SummableField",
         "NonLocalLib.Application.G5.Variation.mass",
         "NonLocalLib.Application.G5.Variation.pairing",
@@ -285485,28 +286018,27 @@
         "NonLocalLib.Application.G5.Variation.variation",
         "NonLocalLib.Application.G5.Variation.weight_dual",
         "NonLocalLib.Application.G5.Variation.weight_integrable",
-        "NonLocalLib.Application.G5.Variation.weight_props",
-        "NonLocalLib.Application.G6.Physical.Region"
+        "NonLocalLib.Application.G5.Variation.weight_props"
       ]
     },
     {
       "name": "NonLocalLib.Application.G5.Variation.vol_bound",
       "module": "NonLocalLib.Application.G5CloudBound",
       "kind": "theorem",
-      "start": 256,
-      "end": 264,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b B : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      ∫ (x : E), ‖u x‖ ^ 1 ∂μ ≤ B →\n        NonLocalLib.Application.G5.Variation.total\n            (NonLocalLib.Application.G6.Physical.rep D μ u) ≤\n          a⁻¹ * B",
+      "start": 257,
+      "end": 265,
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b B : ℝ} {u : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.MemLp u 1 μ →\n      ∫ (x : E), ‖u x‖ ^ 1 ∂μ ≤ B →\n        NonLocalLib.Application.G5.Variation.total\n            (NonLocalLib.Application.G6.Physical.rep D μ u) ≤\n          a⁻¹ * B",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
         "NonLocalLib.Application.G5.Variation.rep_integrable",
         "NonLocalLib.Application.G5.Variation.same",
         "NonLocalLib.Application.G5.Variation.to_volume",
         "NonLocalLib.Application.G5.Variation.total",
-        "NonLocalLib.Application.G6.Physical.Region",
         "NonLocalLib.Application.G6.Physical.rep",
         "NonLocalLib.Application.G6.Physical.rep_off"
       ]
@@ -285575,17 +286107,17 @@
       "kind": "theorem",
       "start": 157,
       "end": 162,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ}\n  {ν : MeasureTheory.Measure E} {f : E → ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    MeasureTheory.Integrable f ν →\n      MeasureTheory.Integrable\n        (fun x => NonLocalLib.Application.G5.Variation.sqWeight D ρ x * f x) ν",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ}\n  {ν : MeasureTheory.Measure E} {f : E → ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    MeasureTheory.Integrable f ν →\n      MeasureTheory.Integrable\n        (fun x => NonLocalLib.Application.G5.Variation.sqWeight D ρ x * f x) ν",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.cut",
         "NonLocalLib.Application.G5.Variation.sqWeight",
-        "NonLocalLib.Application.G5.Variation.weight_props",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.cut"
+        "NonLocalLib.Application.G5.Variation.weight_props"
       ]
     },
     {
@@ -285594,17 +286126,17 @@
       "kind": "theorem",
       "start": 147,
       "end": 154,
-      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G6.Physical.Region D μ ρ a b →\n    ContinuousOn (NonLocalLib.Application.G5.Variation.sqWeight D ρ) D ∧\n      (∀ x ∈ D, a ^ 2 ≤ NonLocalLib.Application.G5.Variation.sqWeight D ρ x) ∧\n        ∀ (x : E), NonLocalLib.Application.G5.Variation.sqWeight D ρ x ≤ b ^ 2",
+      "signature": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]\n  [inst_2 : FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E]\n  {μ : MeasureTheory.Measure E} {D : Set E} {ρ : E → ℝ} {a b : ℝ},\n  NonLocalLib.Application.G5.Variation.DensityDomain D μ ρ a b →\n    ContinuousOn (NonLocalLib.Application.G5.Variation.sqWeight D ρ) D ∧\n      (∀ x ∈ D, a ^ 2 ≤ NonLocalLib.Application.G5.Variation.sqWeight D ρ x) ∧\n        ∀ (x : E), NonLocalLib.Application.G5.Variation.sqWeight D ρ x ≤ b ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "requires": [
-        "NonLocalLib.Application.G5.Variation.sqWeight",
-        "NonLocalLib.Application.G6.Physical.Region",
-        "NonLocalLib.Application.G6.Physical.Region.density_nn",
-        "NonLocalLib.Application.G6.Physical.Region.upper"
+        "NonLocalLib.Application.G5.Variation.DensityDomain",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.density_nn",
+        "NonLocalLib.Application.G5.Variation.DensityDomain.upper",
+        "NonLocalLib.Application.G5.Variation.sqWeight"
       ]
     },
     {
@@ -484502,6 +485034,22 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.bound_ratio",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "theorem",
+      "start": 68,
+      "end": 78,
+      "signature": "∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] (A : Module.End ℝ V)\n  {a b : ℝ},\n  0 < a →\n    0 < b →\n      spectrum ℝ A ⊆ Set.Icc a b →\n        NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio A ≤ b / a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.N11.Critical.Triangulation.boundary_flux",
       "module": "NonLocalLib.Application.N11Boundary",
       "kind": "theorem",
@@ -485447,6 +485995,89 @@
       ]
     },
     {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.rowScaled",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "definition",
+      "start": 30,
+      "end": 32,
+      "signature": "{d : ℕ} →\n  {s C : ℝ} →\n    {ι : Type u_1} →\n      {σ : Type u_2} →\n        [Fintype ι] →\n          [Fintype σ] →\n            {hmin h : ℝ} →\n              {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ} →\n                (m :\n                    NonLocalLib.Application.N11.Critical.Triangulation φ (2 * s) C hmin\n                      h) →\n                  {P : (i : Fin m.count) → NonLocalLib.Kernel.Slicing.Faces (m.T i) σ} →\n                    NonLocalLib.Kernel.Slicing.Interfaces P →\n                      Module.End ℝ (NonLocalLib.Application.N11.Critical.Coeff ι)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperMatrix",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperRoot",
+        "NonLocalLib.Kernel.Slicing.Faces",
+        "NonLocalLib.Kernel.Slicing.Interfaces"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.row_formula",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "theorem",
+      "start": 34,
+      "end": 39,
+      "signature": "∀ {d : ℕ} [NeZero d] {s C : ℝ} {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι]\n  [Nonempty ι] [inst_2 : Fintype σ] {hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ (2 * s) C hmin h)\n  {P : (i : Fin m.count) → NonLocalLib.Kernel.Slicing.Faces (m.T i) σ}\n  (M : NonLocalLib.Kernel.Slicing.Interfaces P),\n  0 < s →\n    2 * s < ↑d →\n      s < 1 →\n        ∀ (v : NonLocalLib.Application.N11.Critical.Coeff ι) (i : ι),\n          ((m.rowScaled M) v).ofLp i =\n            (∑ j, m.paperEntry M i j * v.ofLp j) / m.paperEntry M i i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.normalizer",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperEntry",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperMatrix",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperScaled",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paper_spectra",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rowScaled",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.supportFactor",
+        "NonLocalLib.Application.N11.Critical.volumeFactor",
+        "NonLocalLib.Kernel.Slicing.Faces",
+        "NonLocalLib.Kernel.Slicing.Interfaces"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.row_spectrum",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "theorem",
+      "start": 41,
+      "end": 59,
+      "signature": "∀ {d : ℕ} [NeZero d] {s C : ℝ} {ι : Type u_1} {σ : Type u_2} [inst : Fintype ι]\n  [Nonempty ι] [inst_2 : Fintype σ] {hmin h : ℝ}\n  {φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ}\n  (m : NonLocalLib.Application.N11.Critical.Triangulation φ (2 * s) C hmin h)\n  {P : (i : Fin m.count) → NonLocalLib.Kernel.Slicing.Faces (m.T i) σ}\n  (M : NonLocalLib.Kernel.Slicing.Interfaces P),\n  0 < s → 2 * s < ↑d → s < 1 → spectrum ℝ (m.rowScaled M) = spectrum ℝ (m.paperScaled M)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.normalizer",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperEntry",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperMatrix",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperRoot",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperScaled",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paper_spectra",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rowScaled",
+        "NonLocalLib.Application.N11.Critical.capCost",
+        "NonLocalLib.Application.N11.Critical.meshCost",
+        "NonLocalLib.Application.N11.Critical.supportFactor",
+        "NonLocalLib.Application.N11.Critical.volumeFactor",
+        "NonLocalLib.Kernel.Slicing.Faces",
+        "NonLocalLib.Kernel.Slicing.Interfaces"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.N11.Critical.Triangulation.separated",
       "module": "NonLocalLib.Application.N11Triangulation",
       "kind": "theorem",
@@ -485488,6 +486119,20 @@
         "NonLocalLib.Application.N11.Critical.affine_slope",
         "NonLocalLib.Application.N11.Critical.global_slope"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "definition",
+      "start": 63,
+      "end": 66,
+      "signature": "{V : Type u_1} →\n  [inst : AddCommGroup V] → [inst_1 : _root_.Module ℝ V] → Module.End ℝ V → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": []
     },
     {
       "name": "NonLocalLib.Application.N11.Critical.Triangulation.split",
@@ -485583,6 +486228,36 @@
         "NonLocalLib.Application.N11.Critical.meshCost_pos",
         "NonLocalLib.Application.N11.Critical.supportFactor",
         "NonLocalLib.Application.N11.Critical.volumeFactor",
+        "NonLocalLib.Kernel.Slicing.Walls",
+        "NonLocalLib.Kernel.Slicing.Walls.Matching",
+        "NonLocalLib.Kernel.Slicing.Walls.Matching.interfaces",
+        "NonLocalLib.Kernel.Slicing.Walls.faces"
+      ],
+      "claim": "N11-t5@1"
+    },
+    {
+      "name": "NonLocalLib.Application.N11.Critical.Triangulation.uniform_ratio_upper",
+      "module": "NonLocalLib.Application.N11Ratio",
+      "kind": "theorem",
+      "start": 81,
+      "end": 111,
+      "signature": "∀ {d : ℕ} [NeZero d] {s C : ℝ},\n  0 < s →\n    2 * s < ↑d →\n      s < 1 →\n        1 ≤ C →\n          ∃ B > 0,\n            ∀ (ι σ : Type) [inst : Fintype ι] [Nonempty ι] [inst_2 : Fintype σ]\n              [inst_3 : LinearOrder σ] (hmin h : ℝ)\n              (φ : ι → NonLocalLib.Application.N11.Critical.Space d → ℝ)\n              (m : NonLocalLib.Application.N11.Critical.Triangulation φ (2 * s) C hmin h)\n              (W : (i : Fin m.count) → NonLocalLib.Kernel.Slicing.Walls (m.T i) σ)\n              (em : NonLocalLib.Kernel.Slicing.Walls.Matching W),\n              have N := ↑(Fintype.card ι) ^ (2 * s / ↑d);\n              NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio\n                    (m.paperMatrix em.interfaces) ≤\n                  B * (h / hmin) ^ (↑d - 2 * s) * N ∧\n                NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio\n                    (m.rowScaled em.interfaces) ≤\n                  B * N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.N11.Critical.Coeff",
+        "NonLocalLib.Application.N11.Critical.Space",
+        "NonLocalLib.Application.N11.Critical.Triangulation",
+        "NonLocalLib.Application.N11.Critical.Triangulation.bound_ratio",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperMatrix",
+        "NonLocalLib.Application.N11.Critical.Triangulation.paperScaled",
+        "NonLocalLib.Application.N11.Critical.Triangulation.rowScaled",
+        "NonLocalLib.Application.N11.Critical.Triangulation.row_spectrum",
+        "NonLocalLib.Application.N11.Critical.Triangulation.spectralRatio",
+        "NonLocalLib.Application.N11.Critical.Triangulation.uniform_intervals",
         "NonLocalLib.Kernel.Slicing.Walls",
         "NonLocalLib.Kernel.Slicing.Walls.Matching",
         "NonLocalLib.Kernel.Slicing.Walls.Matching.interfaces",
@@ -584679,6 +585354,39 @@
       "claim": "P20-t2@2"
     },
     {
+      "name": "NonLocalLib.Application.P2Isotropy.angleLaw",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "definition",
+      "start": 67,
+      "end": 68,
+      "signature": "NonLocalLib.Kernel.EdgeKernel.Vec3 →\n  NonLocalLib.Kernel.EdgeKernel.Vec3 →\n    (NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n      Unit → NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.angle_rigid",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 70,
+      "end": 73,
+      "signature": "∀ (a b : NonLocalLib.Kernel.EdgeKernel.Vec3)\n  (Y : NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3)\n  (Q : NonLocalLib.Kernel.EdgeKernel.Vec3 ≃ₗᵢ[ℝ] NonLocalLib.Kernel.EdgeKernel.Vec3),\n  NonLocalLib.Application.P2Isotropy.angleLaw a b (⇑Q ∘ Y) () =\n    ⇑Q ∘ NonLocalLib.Application.P2Isotropy.angleLaw a b Y ()",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.angleLaw",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
       "name": "NonLocalLib.Application.P2Isotropy.bonds",
       "module": "NonLocalLib.Application.P2Isotropy",
       "kind": "definition",
@@ -584732,6 +585440,39 @@
         "NonLocalLib.Kernel.EdgeKernel.Vec3"
       ],
       "claim": "P2-result-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.configuration",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "definition",
+      "start": 21,
+      "end": 21,
+      "signature": "(NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n  NonLocalLib.Kernel.EdgeKernel.Vec3 →\n    NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.configuration_zero_iff",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 27,
+      "end": 30,
+      "signature": "∀ {y : NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3},\n  Function.Injective y →\n    ∀ (x ξ : NonLocalLib.Kernel.EdgeKernel.Vec3),\n      NonLocalLib.Application.P2Isotropy.configuration y x ξ = 0 ↔ ξ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.configuration",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
     },
     {
       "name": "NonLocalLib.Application.P2Isotropy.contribution",
@@ -584803,6 +585544,31 @@
         "NonLocalLib.Application.P2Isotropy.dilation",
         "NonLocalLib.Kernel.EdgeKernel.Vec3"
       ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.fluid_vector",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 41,
+      "end": 58,
+      "signature": "∀ {δ k : ℝ} {w : ℝ → ℝ}\n  {y z : NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3}\n  {x ξ : NonLocalLib.Kernel.EdgeKernel.Vec3},\n  0 < k →\n    0 < NonLocalLib.Application.P2Isotropy.mass δ w →\n      0 < w ‖ξ‖ * ‖ξ‖ →\n        NonLocalLib.Application.P2Isotropy.configuration y x ξ =\n            NonLocalLib.Application.P2Isotropy.configuration z x ξ →\n          Function.Injective y →\n            MeasureTheory.Integrable\n                (NonLocalLib.Application.P2Isotropy.contribution w\n                  (NonLocalLib.Application.P2Isotropy.configuration y x))\n                (NonLocalLib.Application.P2Isotropy.bonds δ) →\n              MeasureTheory.Integrable\n                  (NonLocalLib.Application.P2Isotropy.contribution w\n                    (NonLocalLib.Application.P2Isotropy.configuration z x))\n                  (NonLocalLib.Application.P2Isotropy.bonds δ) →\n                (∀ᵐ (u :\n                    NonLocalLib.Kernel.EdgeKernel.Vec3) ∂NonLocalLib.Application.P2Isotropy.bonds\n                      δ,\n                    NonLocalLib.Application.P2Isotropy.contribution w\n                        (NonLocalLib.Application.P2Isotropy.configuration y x) u ≤\n                      NonLocalLib.Application.P2Isotropy.contribution w\n                        (NonLocalLib.Application.P2Isotropy.configuration z x) u) →\n                  0 <\n                      (NonLocalLib.Application.P2Isotropy.bonds δ)\n                        (Function.support\n                          (NonLocalLib.Application.P2Isotropy.contribution w\n                              (NonLocalLib.Application.P2Isotropy.configuration z x) -\n                            NonLocalLib.Application.P2Isotropy.contribution w\n                              (NonLocalLib.Application.P2Isotropy.configuration y x))) →\n                    NonLocalLib.Application.P2Isotropy.force δ k 0 w\n                        (NonLocalLib.Application.P2Isotropy.configuration y x) ξ ≠\n                      NonLocalLib.Application.P2Isotropy.force δ k 0 w\n                        (NonLocalLib.Application.P2Isotropy.configuration z x) ξ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.bonds",
+        "NonLocalLib.Application.P2Isotropy.collective",
+        "NonLocalLib.Application.P2Isotropy.configuration",
+        "NonLocalLib.Application.P2Isotropy.configuration_zero_iff",
+        "NonLocalLib.Application.P2Isotropy.contribution",
+        "NonLocalLib.Application.P2Isotropy.force",
+        "NonLocalLib.Application.P2Isotropy.intensity",
+        "NonLocalLib.Application.P2Isotropy.mass",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ],
+      "claim": "P2-result-1@1"
     },
     {
       "name": "NonLocalLib.Application.P2Isotropy.force",
@@ -584880,6 +585646,97 @@
       ],
       "requires": [
         "NonLocalLib.Application.P2Isotropy.bonds",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.response",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "definition",
+      "start": 23,
+      "end": 25,
+      "signature": "{A : Type u_1} →\n  ((NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n      A → NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n    A →\n      (NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n        NonLocalLib.Kernel.EdgeKernel.Vec3 →\n          NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.configuration",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.shear",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "definition",
+      "start": 60,
+      "end": 60,
+      "signature": "NonLocalLib.Kernel.EdgeKernel.Vec3 →\n  NonLocalLib.Kernel.EdgeKernel.Vec3 →\n    NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.shear_inverse",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 62,
+      "end": 65,
+      "signature": "∀ {a b : NonLocalLib.Kernel.EdgeKernel.Vec3},\n  inner ℝ a b = 0 →\n    Function.LeftInverse (fun z => z - inner ℝ z b • a)\n      (NonLocalLib.Application.P2Isotropy.shear a b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.shear",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ]
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.shear_vector",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 76,
+      "end": 94,
+      "signature": "∀ {a b : NonLocalLib.Kernel.EdgeKernel.Vec3},\n  a ≠ 0 →\n    b ≠ 0 →\n      inner ℝ a b = 0 →\n        Function.Injective (NonLocalLib.Application.P2Isotropy.shear a b) ∧\n          NonLocalLib.Application.P2Isotropy.configuration id 0 a =\n              NonLocalLib.Application.P2Isotropy.configuration\n                (NonLocalLib.Application.P2Isotropy.shear a b) 0 a ∧\n            NonLocalLib.Application.P2Isotropy.response\n                (NonLocalLib.Application.P2Isotropy.angleLaw a b) () id 0 a ≠\n              NonLocalLib.Application.P2Isotropy.response\n                (NonLocalLib.Application.P2Isotropy.angleLaw a b) ()\n                (NonLocalLib.Application.P2Isotropy.shear a b) 0 a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.angleLaw",
+        "NonLocalLib.Application.P2Isotropy.configuration",
+        "NonLocalLib.Application.P2Isotropy.configuration_zero_iff",
+        "NonLocalLib.Application.P2Isotropy.response",
+        "NonLocalLib.Application.P2Isotropy.shear",
+        "NonLocalLib.Application.P2Isotropy.shear_inverse",
+        "NonLocalLib.Kernel.EdgeKernel.Vec3"
+      ],
+      "claim": "P2-result-1@1"
+    },
+    {
+      "name": "NonLocalLib.Application.P2Isotropy.translation",
+      "module": "NonLocalLib.Application.P2StateExamples",
+      "kind": "theorem",
+      "start": 32,
+      "end": 38,
+      "signature": "∀ {A : Type u_1}\n  (law :\n    (NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3) →\n      A → NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3)\n  (a : A) (y : NonLocalLib.Kernel.EdgeKernel.Vec3 → NonLocalLib.Kernel.EdgeKernel.Vec3)\n  (x t : NonLocalLib.Kernel.EdgeKernel.Vec3),\n  NonLocalLib.Application.P2Isotropy.response law a (fun z => y z + t) x =\n    NonLocalLib.Application.P2Isotropy.response law a y x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "requires": [
+        "NonLocalLib.Application.P2Isotropy.configuration",
+        "NonLocalLib.Application.P2Isotropy.response",
         "NonLocalLib.Kernel.EdgeKernel.Vec3"
       ]
     },
@@ -737311,14 +738168,14 @@
   "counts": {
     "kernelTheorems": 3733,
     "usedKernelTheorems": 3609,
-    "applicationTheorems": 20532,
-    "mappedTheorems": 1635,
+    "applicationTheorems": 20566,
+    "mappedTheorems": 1639,
     "targets": 625,
     "papers": 97
   },
   "files": {
     "NonLocalLib.lean": "04eb1880027971cb33295827f9766a52afcf51295c64519ddfaaee9c6a04a9c8",
-    "NonLocalLib/Application.lean": "67daa3798a04e25315dc3983612da63681fac99c80d97a79a93daeb1babe1abb",
+    "NonLocalLib/Application.lean": "c7de4606c2ac5d11135f7029605ed3ea3df3d839dfdbd94dc712531034602be7",
     "NonLocalLib/Application/A7.lean": "ac7e2774485a62bbe9f51e9fbddfd71ea6fb97d96c31753490a747bc9e0b0fc0",
     "NonLocalLib/Application/A7Domain.lean": "edecc7130ce06bbd589dbb7f2dc4a2542eb17c39c399933ddad34597a65d587b",
     "NonLocalLib/Application/A7FifthAngular.lean": "752b350b1a8e6e3a1b161fb0c87ff4e94f6a420d32cb0a29cb1c5cb4a21bf46b",
@@ -739207,23 +740064,25 @@
     "NonLocalLib/Application/G5.lean": "167b405f1e84c13fdfe44b699df9065d58134c6710f3f6c424b1d1d1ca1b9b3f",
     "NonLocalLib/Application/G5AmbientGamma.lean": "926226f06e20e07b967d05550c314976f1056fa23466da0ffd0af53fb9bf24d5",
     "NonLocalLib/Application/G5Averages.lean": "0106ed16b6b4f75cb54ebc5a07a991ed84041f5366a743b9ba289ba9ec13fe3e",
-    "NonLocalLib/Application/G5Boundary.lean": "bfc8f46ae4b8b51fb2c1486a209c038939604999d031bb14eff66a5588bf1a88",
-    "NonLocalLib/Application/G5CloudBound.lean": "3b3433429763bb5b10320a5e999b9b4cc3fe622e8b9605d11180f2f80f9e55cd",
-    "NonLocalLib/Application/G5Compact.lean": "cbc9a507a24a17f93210f9b0a90230b67d5d6f5a6594a70697f0f68d75baef48",
-    "NonLocalLib/Application/G5Continuum.lean": "a7d1b79658b5e1d660c4823241d53b42b9daf0426f28e79e343ad61aa1e25bc4",
-    "NonLocalLib/Application/G5ContinuumFloor.lean": "73c8edd1eaec5cf636bfa1230fe8cdc7bf2fa87942bd0c7e8902d7137ff0902e",
+    "NonLocalLib/Application/G5Boundary.lean": "94f50f95b5a0836e4d9575ab85f167acc6394ad9f1e19d8284f3e6af3aec5133",
+    "NonLocalLib/Application/G5CloudBound.lean": "736c851850b959efba679fea36fd487de95b6b8baeaed26d99d31dd94b7cb5e7",
+    "NonLocalLib/Application/G5Compact.lean": "40b2898f05618cdc4c2040652dde72ab33714fbf0337e85a3371d3d0be26009f",
+    "NonLocalLib/Application/G5Continuum.lean": "30cc9c9c9f322adbec5fce42b51924a826c9af3608912c5f9d06857ea375da29",
+    "NonLocalLib/Application/G5ContinuumFloor.lean": "c5322d1195e80233636d5f1fd17d8d39a5f00941ab3dd73f7967d4cad522a2a4",
     "NonLocalLib/Application/G5CouplingLimit.lean": "99d8245b024945cdb7845ab5f401460fc70843c5965759ca8ad1bb807b284a75",
     "NonLocalLib/Application/G5Detours.lean": "86a98037679faf692ce9258228b663bc9cddc6c13eb19ae9d1cab3d17c969e09",
-    "NonLocalLib/Application/G5Divergence.lean": "2639a01d679476030125384a5bdd80041a037bf51ef9ed92736e0aacf2c3a05b",
+    "NonLocalLib/Application/G5Divergence.lean": "cb15f6389580cb0c0547d52b9e755bd674b4c5c9eb1479993f279e07a393fdac",
+    "NonLocalLib/Application/G5Domain.lean": "0a7e8f1f49fe29c13f75909938dbf0cabb49d5a6e1ac32e191c2ac1a990669d8",
     "NonLocalLib/Application/G5EmpiricalMaps.lean": "cd68e1e8c9fc3254bcc15187b7a7ffd74c38618f5985a43636b5337776910c10",
     "NonLocalLib/Application/G5FirstDifferences.lean": "d8e4582ed98e2d79c86f53a1f016c0a228948a8fbc1104147505e19194685a9e",
-    "NonLocalLib/Application/G5GraphLimit.lean": "3a13c9fd68a71a0a6b0df8636d79bb74312529fae3ed402898e08b2474887fce",
+    "NonLocalLib/Application/G5GraphLimit.lean": "59e80ed0d18dbb817fbd63a094831faabdbbb54d0bd6d219f04754c6419be5ee",
     "NonLocalLib/Application/G5Local.lean": "b655b4e061cde526215f5650636c5c507f25aa0771de726c34b3525393a1e611",
     "NonLocalLib/Application/G5SamplingLimit.lean": "0a7818fafc0e332ff144c11d85eadee65c7828831762ba49f9f246706bfc59b5",
-    "NonLocalLib/Application/G5SliceTest.lean": "cc0637eaa4e21121034a7844161c3ce94ad2149eee9de3c6a1f6c2f393c272ed",
+    "NonLocalLib/Application/G5SliceTest.lean": "be0d9a1d12ea776e7c4918e4f9222e7eb5fefc5052180ef4f7ca6be81d94c59b",
     "NonLocalLib/Application/G5Transport.lean": "cd7d427c2411afcd6eba38ba67ff83b4c1f7b34f31b79fdd436d429b92ac8360",
     "NonLocalLib/Application/G5VectorMeasure.lean": "1c7fbb4169dbc0f87ea4b9c14215456714d37dce3051bdd0fa59680472532410",
     "NonLocalLib/Application/G5WeightDual.lean": "1f061f2d394ef8616eac8c750286dfddf891d601f5cb6218bfb779a7d8759f2c",
+    "NonLocalLib/Application/G5WeightedLimit.lean": "0984680e8d735147fa0368012f675c722a9c70aca0468003b875dd008a98d039",
     "NonLocalLib/Application/G6.lean": "c17369cf79e5caf6be0c9b555e125466fd8b73cfbb7bd2c7fb25d3bf89732d98",
     "NonLocalLib/Application/G6BlockProjection.lean": "b367f3a885ac8289a42d767fca2eebbb4c39c2f060dd12175fb4231a569d3577",
     "NonLocalLib/Application/G6BoundaryPaths.lean": "9559d9c3aedde61eefabb533ebe49058dd4ea4b85c8986590ae728b92b4d8828",
@@ -740950,7 +741809,7 @@
     "NonLocalLib/Application/N10Truncation.lean": "4671988e5b3588e3b643b600528d041cd030ca31f20a3c6107bb60842d2575c3",
     "NonLocalLib/Application/N10Weak.lean": "2bec8339ab6c3d2e0b11b8fccb8e0b94f89a20fe7ed0705893ad6b1a5a989d3f",
     "NonLocalLib/Application/N10Weights.lean": "367d919243f49528028e896632d155ec485f4310c239b2374430e2b149880d1a",
-    "NonLocalLib/Application/N11.lean": "9d90e0dbd62813a1efbc101617b06384b5b8e32d870c47781b2c142e822980af",
+    "NonLocalLib/Application/N11.lean": "e943750cc2dac66130c2f273f2a8e233903cbede1587085898a42db0e2506ba8",
     "NonLocalLib/Application/N11AffinePieces.lean": "74a3aaf1f83a1f349c9d733c5b6d16c2c20dc4973bac8abbc462422531f798bd",
     "NonLocalLib/Application/N11Boundary.lean": "75c33ea3953d8b173471892c86715ad4a09b1af15b1ac15278b1dd51156323e5",
     "NonLocalLib/Application/N11BoundaryEntries.lean": "e327a100f5fbaa4076a45e782c29e47283ed3b268f10fd67f60b4351a7c2a3aa",
@@ -740980,6 +741839,7 @@
     "NonLocalLib/Application/N11PhysicalFaces.lean": "1d565d0446c1bb3dbf817da015b03f65f70619dba125add241f7edcbdf99325d",
     "NonLocalLib/Application/N11Quadrature.lean": "55a2ed69183f717c08c9ed89a199a422c057954faecdeb8f709b6805bf5c1ba2",
     "NonLocalLib/Application/N11QuadratureCounts.lean": "5b511771c177b4e1f9a710a5b22c7b17cf8b178c4828036a3c985494f3df9a42",
+    "NonLocalLib/Application/N11Ratio.lean": "1cc268d7488e5892a0de64365a0c178b8ebddb64179f8253440cc5d5b246dcff",
     "NonLocalLib/Application/N11ShiftBridge.lean": "ea5df9daa350b4636132e508487be34d1928544e9e8b91d07cefc4cd8bca6d89",
     "NonLocalLib/Application/N11ShiftProfile.lean": "0097f8de6bca9ce794d9dc78b46e0836c170c2f34ed6183a4e1b9f88b8577a2a",
     "NonLocalLib/Application/N11SpectralIntervals.lean": "7ee42954e79a73d3d41b534a8c5a0b8742a16179f588fea1a22e4d9f7344f725",
@@ -741829,7 +742689,7 @@
     "NonLocalLib/Application/P2BodyPower.lean": "943ac1babc53580e03a7b60a59dac081efa2a5843bde1d23875f618bfa600de1",
     "NonLocalLib/Application/P2BodyTorque.lean": "98d92d7aaac11023cf05ccf47afe70663fed8d3aaac89e02a128e6f2dd6f7e14",
     "NonLocalLib/Application/P2BodyWorkRate.lean": "c32a8b67a1c334b6f846fd550c896943e0c1249db8fff0ffb6fa983d01b54873",
-    "NonLocalLib/Application/P2Isotropy.lean": "cfd669a34d18938df2dddeafc3f83a77f62cae5b4cc2a2a1469b6d713d979a3e",
+    "NonLocalLib/Application/P2Isotropy.lean": "dca602bd9b20e21f7e38e2b93efe15b6221a925cf9ead9ae4bae3e341a3ed6cd",
     "NonLocalLib/Application/P2Lengths.lean": "ab39797b45df8341dd6987a3d2fefc63c5ce61f488e25ad335080032d5f2dccd",
     "NonLocalLib/Application/P2OrdinaryArc.lean": "a37298aea9fa0cc10d39fb4f551c32461b8132c3d226621e09d90a897d6cdc8b",
     "NonLocalLib/Application/P2OrdinaryDerivative.lean": "706b6bdb62b3bcefa90b63b7e32421956fc19a510f991178582b8ed360219ffc",
@@ -741847,6 +742707,7 @@
     "NonLocalLib/Application/P2SolidResponse.lean": "a7d97548ec4c81c2caf75b89325ff22d98bcadbea7e5ac96924cae46aabbfef8",
     "NonLocalLib/Application/P2SolidStrain.lean": "f33bd928cde067001676945885be5ebb9aeac67e8f5912933fa6e28c470f9372",
     "NonLocalLib/Application/P2SolidVariation.lean": "2691703c78f3a3c0e26b52b34d0802be5e3e3fd619c204943ca9be5ffcaa3e98",
+    "NonLocalLib/Application/P2StateExamples.lean": "6c3287fe97f66feb710d4f2edf6287a2f7c652f3a839894bbf0b8eb9c23e8fb4",
     "NonLocalLib/Application/P2Work.lean": "00bcf09e3f0bacec11ed5e2ecceecb0c02c182d919644fe75ea656577fe2c214",
     "NonLocalLib/Application/P3.lean": "009b541f275ef76314317b1b5e9c330e8fa7fefa6c0e91f6513a44aaa1bf11ce",
     "NonLocalLib/Application/P3Duhamel.lean": "4f63697c70a007bf3cc724e4bb176bb50c2055b339d27b81b175a088400f62a2",
@@ -743075,7 +743936,7 @@
     "NonLocalLib/Kernel/WorkFromPrices.lean": "7d2ddc86ad0fad89eaf53fcf3edc7d709d77ae02dcd0166d211bd43e7654a53a",
     "NonLocalLib/Kernel/WorkWithLimit.lean": "78550cf45c564848442b9ffcf506956802c8660ebce06da356fa4274f037aa53",
     "NonLocalLib/Kernel/ZeroDensities.lean": "f25453f0f8eb05d01560d57386b6e0a5e92cd6fa5823a35bd90d175e5487fbba",
-    "editions.json": "932d17585bfae83a0f8f48af2f57df1363bd557f215b0fae97fead62119f39d2",
+    "editions.json": "6b1cf6f7731892a41b1a5dc347482ed37bf117fee564d4c7b531ec5758945e6b",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -743084,7 +743945,7 @@
     "scripts/modules.mjs": "98adf857c6a81730f21b9514ba9768d294088b7739ea553b926e4476bf7f7eb2",
     "scripts/records.mjs": "3373dea969348de6053d71411503b896cc02c7c8a5145477c2e36e98120de00f",
     "scripts/report.mjs": "c67ab6a45c4783ef9572bd4b9844c1e6f040f23d8463caae47a2cd4f3926642f",
-    "targets.json": "c65931198e8c04b7be091d5464fd07344d9930d609387e0321358e0cf113178e"
+    "targets.json": "45bdb03746127478fff2f8550247836f359fc9fe54c026f50205ae4208783df4"
   },
-  "digest": "f0ab619aa31f354bd73664cf6214fe2838700d0288d33bb486fe4413c25b2c25"
+  "digest": "704dbadc473c22e845cc9f4ae9dc657ccc6f3e4db656537a017c0a6f3bb786cd"
 }

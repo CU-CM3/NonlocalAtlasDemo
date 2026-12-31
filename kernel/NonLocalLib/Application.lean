@@ -1896,6 +1896,7 @@ public import NonLocalLib.Application.G5ContinuumFloor
 public import NonLocalLib.Application.G5CouplingLimit
 public import NonLocalLib.Application.G5Detours
 public import NonLocalLib.Application.G5Divergence
+public import NonLocalLib.Application.G5Domain
 public import NonLocalLib.Application.G5EmpiricalMaps
 public import NonLocalLib.Application.G5FirstDifferences
 public import NonLocalLib.Application.G5GraphLimit
@@ -1905,6 +1906,7 @@ public import NonLocalLib.Application.G5SliceTest
 public import NonLocalLib.Application.G5Transport
 public import NonLocalLib.Application.G5VectorMeasure
 public import NonLocalLib.Application.G5WeightDual
+public import NonLocalLib.Application.G5WeightedLimit
 public import NonLocalLib.Application.G6
 public import NonLocalLib.Application.G6BlockProjection
 public import NonLocalLib.Application.G6BoundaryPaths
@@ -3661,6 +3663,7 @@ public import NonLocalLib.Application.N11PatchBound
 public import NonLocalLib.Application.N11PhysicalFaces
 public import NonLocalLib.Application.N11Quadrature
 public import NonLocalLib.Application.N11QuadratureCounts
+public import NonLocalLib.Application.N11Ratio
 public import NonLocalLib.Application.N11ShiftBridge
 public import NonLocalLib.Application.N11ShiftProfile
 public import NonLocalLib.Application.N11SpectralIntervals
@@ -4528,6 +4531,7 @@ public import NonLocalLib.Application.P2SolidRadial
 public import NonLocalLib.Application.P2SolidResponse
 public import NonLocalLib.Application.P2SolidStrain
 public import NonLocalLib.Application.P2SolidVariation
+public import NonLocalLib.Application.P2StateExamples
 public import NonLocalLib.Application.P2Work
 public import NonLocalLib.Application.P3
 public import NonLocalLib.Application.P3Duhamel
