@@ -28,7 +28,7 @@ variable [IsProbabilityMeasure μ] {ν : ℕ → Measure E} [∀ n, IsProbabilit
 variable {S : Sampling μ ν ε} {G : (E → ℝ) → ℝ≥0∞}
 
 omit [IsProbabilityMeasure μ] in
--- claim: G6-t1-5@1
+-- claim: G6-t1-5@2
 /-- Theorem 1.5(1), (1.22), (4.1). The degree uses the raw sum of
 weights, the empirical norm uses equal masses. This gives precisely
 2/ε² in front of the normalized operator. -/

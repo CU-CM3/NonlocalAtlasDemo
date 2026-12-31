@@ -28,7 +28,7 @@ variable [IsProbabilityMeasure μ] {ν : ℕ → Measure E} [∀ n, IsProbabilit
 variable {S : Sampling μ ν ε} {G : (E → ℝ) → ℝ≥0∞}
 variable {σ : ℝ}
 
--- claim: G6-t1-2@1
+-- claim: G6-t1-2@2
 /-- Theorem 1.2 (1)–(3), pp. 8 and 27–32. On a matching outcome
 with distinct labels, start at continuum Γ convergence and compactness.
 At each continuum min-max level this gives the eigenvalue limit, compact
@@ -60,7 +60,7 @@ theorem split_mass (hs : 0 < σ)
   rw [h₁,hq _ (by positivity),inv_pow,Real.sq_sqrt hp.le,← mul_assoc,
     ← ENNReal.ofReal_mul hs.le,div_eq_mul_inv]
 
--- claim: G6-t1-5@1
+-- claim: G6-t1-5@2
 /-- Theorem 1.5 (1)–(3), pp. 10 and 33–36. Transport a quadratic
 continuum input through the empirical degree change. The scaled limit
 has factor σ/β and the energy of u/√ρ. No simple eigenvalue or

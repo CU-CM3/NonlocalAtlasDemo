@@ -37,7 +37,7 @@ def rawScale (ε : ℕ → ℝ) (n : ℕ) : ℝ := 2 / (((n:ℝ)+1) * ε n ^ 2)
 def normScale (ε : ℕ → ℝ) (n : ℕ) : ℝ := 2 / ε n ^ 2
 
 omit [IsProbabilityMeasure μ] in
--- claim: G6-t1-2@1
+-- claim: G6-t1-2@2
 /-- Theorem 1.2(1), (3.7). Compute the entire bilinear normalization
 for the unnormalized graph. Index n corresponds to n+1 points. -/
 theorem original_pair (h : Profile η) (d : ℕ) (C : Cloud S) :

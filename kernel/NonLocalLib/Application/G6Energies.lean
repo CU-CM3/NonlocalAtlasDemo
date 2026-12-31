@@ -23,7 +23,7 @@ open scoped ENNReal RealInnerProductSpace
 
 variable {I : Type*} [Fintype I]
 
--- claim: G6-t1-2@1
+-- claim: G6-t1-2@2
 /-- The exact factor in (3.7) on a finite graph. With an
 empirically normalized eigenvector of the unnormalized Laplacian,
 the ordered-pair quadratic energy equals twice the eigenvalue

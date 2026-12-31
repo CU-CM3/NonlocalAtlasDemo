@@ -42,7 +42,7 @@ theorem row_bound (x y : E) {m : ℝ} (hy : m ≤ ‖y‖) :
       rw [norm_smul, Real.norm_eq_abs, abs_sub_comm]
       linarith [mul_le_of_le_one_right (abs_nonneg (‖x‖-‖y‖)) hn, abs_norm_sub_norm_le x y]
 
--- claim: G6-t1-5@1
+-- claim: G6-t1-5@2
 /-- After transport to a common probability space, L² convergence
 of the spectral rows implies L² convergence of the normalized rows
 under a uniform positive lower bound on the continuum row norm.
