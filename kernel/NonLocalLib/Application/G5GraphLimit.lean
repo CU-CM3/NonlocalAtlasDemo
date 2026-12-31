@@ -55,7 +55,7 @@ theorem limit_respects (h : Region D μ ρ a b) (hu : MemLp u 1 μ)
     (hv : MemLp v 1 μ) (he : u =ᵐ[μ] v) (c : ℝ) :
     limitTV D μ ρ c u = limitTV D μ ρ c v := by
   have hh : rep D μ u =ᵐ[vol] rep D μ v := by
-    filter_upwards [h.inside_ae ((same h hu).trans (he.trans (same h hv).symm))] with x hx
+    filter_upwards [h.inside_ae ((same (toDomain h) hu).trans (he.trans (same (toDomain h) hv).symm))] with x hx
     by_cases hd : x ∈ D
     · exact hx hd
     exact (rep_off _ _ hd).trans (rep_off _ _ hd).symm
@@ -74,7 +74,7 @@ theorem graph_limit (h : Region D μ ρ a b) (hη : Assumptions η (finrank ℝ 
     (hε : Bandwidth (finrank ℝ E) ε) (he : ‖e‖ = 1)
     (S : Sampling μ (pointsLaw y) (stepSize ε)) (hs : ∀ k, MapsTo (S.move k) D D) :
     TLlimitOne μ (pointsLaw y) (graphTV η y ε) (limitTV D μ ρ (tension η e)) := by
-  have H := SamplingLimit.variation hη.profile S (continuum h hη.profile hη.moment he)
+  have H := SamplingLimit.variation hη.profile S (continuum (toDomain h) hη.profile hη.moment he)
   rw [graph_formula hη hε S,tension_original] at H
   exact to_limit_one h.bounded.isCompact_closure
     (h.concentrated.mono fun _ hx => subset_closure hx) (cloud_in h S hs) H

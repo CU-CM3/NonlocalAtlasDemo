@@ -1,5 +1,6 @@
 module
 
+public import NonLocalLib.Application.G5Domain
 public import NonLocalLib.Application.G5Averages
 public import NonLocalLib.Application.G5Detours
 import Mathlib.Tactic.FieldSimp
@@ -26,7 +27,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -38,15 +39,15 @@ theorem SummableField.sub (hu : SummableField u) (hv : SummableField v) :
     SummableField (fun x => u x - v x) :=
   ⟨hu.measurable.sub hv.measurable,hu.finite.sub hv.finite⟩
 
-omit [IsProbabilityMeasure μ] in
-theorem same (h : Region D μ ρ a b) (hu : MemLp u 1 μ) :
+omit [IsFiniteMeasure μ] in
+theorem same (h : DensityDomain D μ ρ a b) (hu : MemLp u 1 μ) :
     rep D μ u =ᵐ[μ] u := by
   rw [rep,dite_eq_left hu.aestronglyMeasurable]
   filter_upwards [h.concentrated,hu.aestronglyMeasurable.ae_eq_mk] with x hx hy
   rw [indicator_of_mem hx,hy]
 
-omit [IsProbabilityMeasure μ] in
-theorem rep_integrable (h : Region D μ ρ a b) (hu : MemLp u 1 μ) :
+omit [IsFiniteMeasure μ] in
+theorem rep_integrable (h : DensityDomain D μ ρ a b) (hu : MemLp u 1 μ) :
     SummableField (rep D μ u) := by
   have hm : Measurable (rep D μ u) := by
     rw [rep,dite_eq_left hu.aestronglyMeasurable]
@@ -60,8 +61,8 @@ theorem rep_integrable (h : Region D μ ρ a b) (hu : MemLp u 1 μ) :
     exact mul_le_mul_of_nonneg_right (h.limits _ hx).1 (norm_nonneg _)
   simp [rep_off μ u hx]
 
-omit [IsProbabilityMeasure μ] in
-theorem from_volume (h : Region D μ ρ a b) (hu : SummableField u) :
+omit [IsFiniteMeasure μ] in
+theorem from_volume (h : DensityDomain D μ ρ a b) (hu : SummableField u) :
     MemLp u 1 μ ∧ (∫ x, |u x| ∂μ) ≤ b*total u := by
   have hi : ∀ᵐ x ∂volume, ‖D.indicator ρ x * |u x|‖ ≤ b*|u x| := by
     filter_upwards with x
@@ -76,8 +77,8 @@ theorem from_volume (h : Region D μ ρ a b) (hu : SummableField u) :
   exact integral_mono hj (hu.finite.abs.const_mul b) (fun x =>
     mul_le_mul_of_nonneg_right (h.upper x) (abs_nonneg _))
 
-omit [IsProbabilityMeasure μ] in
-theorem to_volume (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem to_volume (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (ho : ∀ x ∉ D, u x = 0) :
     total u ≤ a⁻¹ * (∫ x, |u x| ∂μ) := by
   have hi := h.weighted.mp (memLp_one_iff_integrable.mp (from_volume h hu).1).abs
@@ -88,8 +89,8 @@ theorem to_volume (h : Region D μ ρ a b) (hu : SummableField u)
     exact mul_le_mul_of_nonneg_right (h.limits _ hx).1 (abs_nonneg _)
   simp [ho x hx]
 
-omit [IsProbabilityMeasure μ] in
-theorem error_back (h : Region D μ ρ a b) (hu : MemLp u 1 μ) (hv : MemLp v 1 μ) :
+omit [IsFiniteMeasure μ] in
+theorem error_back (h : DensityDomain D μ ρ a b) (hu : MemLp u 1 μ) (hv : MemLp v 1 μ) :
     (∫ x, |rep D μ u x - rep D μ v x|) ≤ a⁻¹ * error μ 1 u v := by
   have ht := to_volume h ((rep_integrable h hu).sub (rep_integrable h hv))
     (fun x hx => by simp [rep_off μ _ hx])
@@ -99,8 +100,8 @@ theorem error_back (h : Region D μ ρ a b) (hu : MemLp u 1 μ) (hv : MemLp v 1 
   filter_upwards [same h hu,same h hv] with x h1 h2
   simp [h1,h2,Real.norm_eq_abs]
 
-omit [IsProbabilityMeasure μ] in
-theorem error_forward (h : Region D μ ρ a b) (hu : MemLp u 1 μ) (hv : SummableField v) :
+omit [IsFiniteMeasure μ] in
+theorem error_forward (h : DensityDomain D μ ρ a b) (hu : MemLp u 1 μ) (hv : SummableField v) :
     error μ 1 u v ≤ b * dist (rep_integrable h hu).asLp hv.asLp := by
   rw [dist_eq_total]
   refine le_trans (le_of_eq ?_) (from_volume h ((rep_integrable h hu).sub hv)).2
@@ -127,7 +128,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -138,13 +139,13 @@ def rawOne (D : Set E) (ρ : E → ℝ) (η : ℝ → ℝ) (u : E → ℝ) (r : 
   η (‖p.1‖/r) * ((D.indicator ρ p.2 * D.indicator ρ (p.2+p.1)) *
     |u (p.2+p.1)-u p.2|)
 
-theorem rawOne_formula (h : Region D μ ρ a b) (hp : Profile η)
+theorem rawOne_formula (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hr : 0 < r) (hu : MemLp u 1 μ) :
     Integrable (rawOne D ρ η u r) ((vol).prod vol) ∧
     eng η μ (finrank ℝ E) 1 r u =
       (∫ p, rawOne D ρ η u r p ∂(vol).prod vol) / r^(finrank ℝ E+1) := by
   obtain ⟨hm,hn,he⟩ := h.joint_law
-  have hi := hp.integrable (p:=1) hr (by simpa using hu : MemLp u (↑(1:ℕ)) μ)
+  have hi := finite_pair_integrable hp (p:=1) hr (by simpa using hu : MemLp u (↑(1:ℕ)) μ)
   rw [he] at hi
   have hj := (weighted_int hm hn).mp hi
   let T : E × E → E × E := fun p => (p.2,p.2+p.1)
@@ -161,8 +162,8 @@ theorem rawOne_formula (h : Region D μ ρ a b) (hp : Profile η)
     (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (hn _),smul_eq_mul,← hx,Function.comp_apply,hg]
 
-omit [IsProbabilityMeasure μ] in
-theorem rawOne_shift (h : Region D μ ρ a b) (hp : Profile η)
+omit [IsFiniteMeasure μ] in
+theorem rawOne_shift (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hu : SummableField u) (hr : 0 < r) (z : E)
     (hi : Integrable (fun x => rawOne D ρ η u r (z,x))) :
     η c * a^2 * (if ‖z‖ ≤ c*r then shift D u z else 0) ≤
@@ -191,7 +192,7 @@ theorem rawOne_shift (h : Region D μ ρ a b) (hp : Profile η)
     rw [mul_zero]
     exact integral_nonneg h0
 
-theorem scatter_est (h : Region D μ ρ a b) (hp : Profile η)
+theorem scatter_est (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hu : SummableField u) (hr : 0 < r) (hc : 0 < η c) :
     η c*a^2 * scatter D u (c*r) ≤ eng η μ (finrank ℝ E) 1 r u * r^(finrank ℝ E + 1) := by
   obtain ⟨hi,he⟩ := rawOne_formula h hp hr (from_volume h hu).1
@@ -223,7 +224,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -231,8 +232,8 @@ local notation "vol" => (volume : Measure E)
 open NonLocalLib.Kernel.CellAverage
 local notation "eng" => NonLocalLib.Kernel.RadialGraph.energy
 
-omit [IsProbabilityMeasure μ] in
-theorem extract_limit (h : Region D μ ρ a b)
+omit [IsFiniteMeasure μ] in
+theorem extract_limit (h : DensityDomain D μ ρ a b)
     {w : ℕ → E → ℝ} (hw : ∀ n, MemLp (w n) 1 μ)
     (hc : IsCompact (closure (range fun n => (rep_integrable h (hw n)).asLp))) :
     ∃ (φ : ℕ → ℕ) (u : E → ℝ), StrictMono φ ∧ MemLp u 1 μ ∧
@@ -252,8 +253,8 @@ theorem extract_limit (h : Region D μ ρ a b)
       rw [he] at h1
       exact h1)
 
-omit [IsProbabilityMeasure μ] in
-theorem vol_bound (h : Region D μ ρ a b) (hu : MemLp u 1 μ)
+omit [IsFiniteMeasure μ] in
+theorem vol_bound (h : DensityDomain D μ ρ a b) (hu : MemLp u 1 μ)
     (hb : (∫ x, ‖u x‖^1 ∂μ) ≤ B) :
     total (rep D μ u) ≤ a⁻¹ * B := by
   refine (to_volume h (rep_integrable h hu) (fun x hx => rep_off μ u hx)).trans ?_
@@ -263,19 +264,19 @@ theorem vol_bound (h : Region D μ ρ a b) (hu : MemLp u 1 μ)
   filter_upwards [same h hu] with x hx
   simp [hx,Real.norm_eq_abs]
 
-theorem local_scatter (h : Region D μ ρ a b) (hp : Profile η)
+theorem local_scatter (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hr : 0 < r) (hc : 0 < c) (hc' : 0 < η c) (hu : MemLp u 1 μ)
     (hb : eng η μ (finrank ℝ E) 1 r u ≤ B) :
     scatter D (rep D μ u) (c*r) ≤ B/(η c*a^2*c^(finrank ℝ E+1))*(c*r)^(finrank ℝ E+1) := by
   have ha := h.lower
   have he := scatter_est h hp (rep_integrable h hu) hr hc'
-  rw [energy_respects η (finrank ℝ E) 1 r _ _ (same h hu)] at he
+  rw [finite_energy_congr η (finrank ℝ E) 1 r _ _ (same h hu)] at he
   apply le_of_mul_le_mul_left _ (mul_pos hc' (sq_pos_of_pos ha))
   refine he.trans ((mul_le_mul_of_nonneg_right hb (pow_nonneg hr.le (finrank ℝ E+1))).trans_eq ?_)
   rw [mul_pow c r]
   field_simp
 
-theorem coarse (h : Region D μ ρ a b) (hp : Profile η)
+theorem coarse (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (he : ∀ n, 0 < ε n) (ht : Tendsto ε atTop (𝓝 0)) {w : ℕ → E → ℝ}
     (hw : ∀ n, MemLp (w n) 1 μ) (hB : 0 ≤ B)
     (hb : ∀ n, (∫ x, ‖w n x‖^1 ∂μ) ≤ B ∧ eng η μ (finrank ℝ E) 1 (ε n) (w n) ≤ B) :
@@ -301,7 +302,7 @@ theorem coarse (h : Region D μ ρ a b) (hp : Profile η)
 
 /-- Compactness for the weighted nonlocal energies on the original
 domain. This step uses the positive core of the radial profile. -/
-theorem compact (h : Region D μ ρ a b) (hp : Profile η) :
+theorem compact (h : DensityDomain D μ ρ a b) (hp : Profile η) :
     LocalCompact μ η (finrank ℝ E) 1 := by
   intro r hr ht w hw M hm
   obtain ⟨N,hN⟩ := eventually_atTop.mp hm

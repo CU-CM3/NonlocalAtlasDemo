@@ -26,7 +26,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -40,8 +40,8 @@ variable {t : ℝ} {w : E → ℝ}
 def transported (D : Set E) (ρ : E → ℝ) (g : E → E) (k z : E) (p : ℝ × E) :=
   lens D ρ k (p.2-p.1 • k) * |⟪z,g p.2⟫|
 
-omit [IsProbabilityMeasure μ] in
-theorem transported_int (h : Region D μ ρ a b) (hv : BVData D u ν g) (k z : E) :
+omit [IsFiniteMeasure μ] in
+theorem transported_int (h : DensityDomain D μ ρ a b) (hv : BVData D u ν g) (k z : E) :
     Integrable (transported D ρ g k z) (unitTime.prod ν) := by
   have := hv.finite
   have hh : Measurable (fun p : ℝ × E => lens D ρ k (p.2-p.1 • k)) :=
@@ -52,8 +52,8 @@ theorem transported_int (h : Region D μ ρ a b) (hv : BVData D u ν g) (k z : E
   rw [Real.norm_of_nonneg (h.lens_bounds _ _).1]
   exact (h.lens_bounds _ _).2
 
-omit [IsProbabilityMeasure μ] in
-theorem strip_weight (h : Region D μ ρ a b) (hu : SummableField u) (hv : BVData D u ν g)
+omit [IsFiniteMeasure μ] in
+theorem strip_weight (h : DensityDomain D μ ρ a b) (hu : SummableField u) (hv : BVData D u ν g)
     (hr : 0 < r) (z : E) :
     (∫ x in strip D (r • z), lens D ρ (r • z) x * rawJump u (r • z) x) ≤
       r * ∫ p, transported D ρ g (r • z) z p ∂unitTime.prod ν := by
@@ -78,8 +78,8 @@ theorem strip_weight (h : Region D μ ρ a b) (hu : SummableField u) (hv : BVDat
   change lens D ρ k (y-t • k) * |⟪r • z,g y⟫| ≤ r * (lens D ρ k (y-t • k) * |⟪z,g y⟫|)
   rw [real_inner_smul_left,abs_mul,abs_of_pos hr,mul_left_comm]
 
-omit [IsProbabilityMeasure μ] in
-theorem transported_limit (h : Region D μ ρ a b) (hv : BVData D u ν g)
+omit [IsFiniteMeasure μ] in
+theorem transported_limit (h : DensityDomain D μ ρ a b) (hv : BVData D u ν g)
     {d : ℕ → E} (hd : Tendsto d atTop (𝓝 0)) (z : E) :
     Tendsto (fun n => ∫ p, transported D ρ g (d n) z p ∂unitTime.prod ν)
       atTop (𝓝 (directionMass D ρ ν g z)) := by
@@ -124,7 +124,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -164,8 +164,8 @@ theorem slice_div (D : Set E) (ρ u : E → ℝ) (hr : 0 < r) (z : E) :
       (∫ x, lens D ρ (r • z) x * |increment D u (r • z) x|) / r := by
   simp only [sliceOne,quotient,abs_div,abs_of_pos hr,← mul_div_assoc,integral_div]
 
-omit [IsProbabilityMeasure μ] in
-theorem slice_dom (h : Region D μ ρ a b) (hu : SummableField u) (hv : BVData D u ν g) :
+omit [IsFiniteMeasure μ] in
+theorem slice_dom (h : DensityDomain D μ ρ a b) (hu : SummableField u) (hv : BVData D u ν g) :
     ∃ C > (0:ℝ), ∀ r > (0:ℝ), ∀ z : E, sliceOne D ρ u r z ≤ C * ‖z‖ := by
   obtain ⟨V,δ,L,J⟩ := detours h.boundary h.domain h.bounded
   obtain ⟨C,hC,hb⟩ := uniform_shift J h.bounded hu hv
@@ -181,8 +181,8 @@ theorem slice_dom (h : Region D μ ρ a b) (hu : SummableField u) (hv : BVData D
     rw [norm_smul,Real.norm_of_nonneg hr.le]
     ring
 
-omit [IsProbabilityMeasure μ] in
-theorem split_slice (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem split_slice (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (hv : BVData D u ν g) (hr : 0 < r) (z : E) :
     sliceOne D ρ u r z ≤ (∫ p, transported D ρ g (r • z) z p ∂unitTime.prod ν) +
       b^2 * (outside D u (r • z) / r) := by
@@ -220,7 +220,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -233,8 +233,8 @@ local notation "eng" => NonLocalLib.Kernel.RadialGraph.energy
 
 open NonLocalLib.Kernel.CellAverage
 
-omit [IsProbabilityMeasure μ] in
-theorem slice_limit (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem slice_limit (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (ho : ∀ x ∉ D, u x = 0) (hv : BVData D u ν g)
     (hp : ∀ n, 0 < ε n) (ht : Tendsto ε atTop (𝓝 0)) (z : E) :
     Tendsto (fun n => sliceOne D ρ u (ε n) z) atTop (𝓝 (directionMass D ρ ν g z)) := by
@@ -262,7 +262,7 @@ theorem slice_limit (h : Region D μ ρ a b) (hu : SummableField u)
     exact (ha.eventually (gt_mem_nhds hc)).mono fun n hn =>
       (split_slice h hu hv (hp n) z).trans_lt hn
 
-theorem recovery (h : Region D μ ρ a b) (hp : Profile η)
+theorem recovery (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hm : firstMoment η (finrank ℝ E)) (he : ‖e‖ = 1)
     (hε : ∀ n, 0 < ε n) (ht : Tendsto ε atTop (𝓝 0))
     (hu : MemLp u 1 μ) (hv : BVData D (rep D μ u) ν g) :
@@ -284,9 +284,9 @@ theorem recovery (h : Region D μ ρ a b) (hp : Profile η)
       exact (mul_le_mul_of_nonneg_left (hC _ (hε n) z) (hp.nonneg _)).trans_eq (by ring)
     exact (slice_limit h hw (fun _ hx => rep_off _ _ hx) hv hε ht z).const_mul _
   exact H.congr fun n => (hs n).2.symm.trans
-    (energy_respects _ _ _ _ _ _ (same h hu))
+    (finite_energy_congr _ _ _ _ _ _ (same h hu))
 
-theorem continuum (h : Region D μ ρ a b) (hp : Profile η)
+theorem continuum (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hm : firstMoment η (finrank ℝ E)) (he : ‖e‖ = 1) :
     LocalLimit μ η (finrank ℝ E) 1 (limitTV D μ ρ (tension η e)) := by
   constructor

@@ -26,7 +26,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -119,7 +119,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -130,8 +130,8 @@ variable {ν : Measure E} {z : E} {g : E → E} {f φ : E → ℝ}
 def sliceOne (D : Set E) (ρ : E → ℝ) (u : E → ℝ) (r : ℝ) (z : E) :=
   ∫ x, lens D ρ (r • z) x * |quotient D u r z x|
 
-omit [IsProbabilityMeasure μ] in
-theorem slice_nn (h : Region D μ ρ a b) (u : E → ℝ) (r : ℝ) (z : E) :
+omit [IsFiniteMeasure μ] in
+theorem slice_nn (h : DensityDomain D μ ρ a b) (u : E → ℝ) (r : ℝ) (z : E) :
     0 ≤ sliceOne D ρ u r z :=
   integral_nonneg fun _ => mul_nonneg (h.lens_bounds _ _).1 (abs_nonneg _)
 
@@ -156,7 +156,7 @@ theorem raw_to_slice_one (hr : 0 < r) (z : E) :
     simp [hy]
   simp [hx]
 
-theorem slices_one (h : Region D μ ρ a b) (hp : Profile η)
+theorem slices_one (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hr : 0 < r) (hu : MemLp u 1 μ) :
     Integrable (fun z => η ‖z‖ * sliceOne D ρ u r z) volume ∧
     NonLocalLib.Kernel.RadialGraph.energy η μ (finrank ℝ E) 1 r u = ∫ z, η ‖z‖ * sliceOne D ρ u r z := by
@@ -171,15 +171,15 @@ theorem slices_one (h : Region D μ ρ a b) (hp : Profile η)
   change (∫ k, F k) / _ = _
   field_simp
 
-omit [IsProbabilityMeasure μ] in
-theorem cut_at (h : Region D μ ρ a b) (hx : x ∈ D) :
+omit [IsFiniteMeasure μ] in
+theorem cut_at (h : DensityDomain D μ ρ a b) (hx : x ∈ D) :
     ContinuousAt (D.indicator ρ) x := by
   apply (h.continuous.continuousAt (h.domain.mem_nhds hx)).congr
   filter_upwards [h.domain.mem_nhds hx] with y hy
   exact (indicator_of_mem hy ρ).symm
 
-omit [IsProbabilityMeasure μ] in
-theorem compare_lens (h : Region D μ ρ a b) (hf : Admissible D (sqWeight D ρ) f)
+omit [IsFiniteMeasure μ] in
+theorem compare_lens (h : DensityDomain D μ ρ a b) (hf : Admissible D (sqWeight D ρ) f)
     (hc : 1 < c) :
     ∀ᶠ k in 𝓝 (0:E), ∀ x, |f x| ≤ c * lens D ρ k x := by
   let T := {p : E × E | |f p.1| < c * lens D ρ p.2 p.1}
@@ -229,7 +229,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -255,8 +255,8 @@ theorem OneSequence.pick (S : OneSequence D u w ε) (hφ : Tendsto ι atTop atTo
   ⟨S.target,S.off,fun n => S.finite (ι n),fun n => S.zero (ι n),
     S.strong.comp hφ,fun n => S.pos (ι n),S.small.comp hφ⟩
 
-omit [IsProbabilityMeasure μ] in
-theorem one_sequence (h : Region D μ ρ a b)
+omit [IsFiniteMeasure μ] in
+theorem one_sequence (h : DensityDomain D μ ρ a b)
     (hp : ∀ n, 0 < ε n) (he : Tendsto ε atTop (𝓝 0))
     (hu : MemLp u 1 μ) (hw : ∀ n, MemLp (w n) 1 μ)
     (ht : Tendsto (fun n => error μ 1 (w n) u) atTop (𝓝 0)) :
@@ -268,8 +268,8 @@ theorem one_sequence (h : Region D μ ρ a b)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hs
     (fun n => integral_nonneg fun _ => abs_nonneg _) (fun n => error_back h (hw n) hu)
 
-omit [IsProbabilityMeasure μ] in
-theorem test_estimate (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem test_estimate (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (ht : Test D f) (hc : ∀ x, |f x| ≤ c * lens D ρ (r • z) x) :
     |∫ x, quotient D u r z x * f x| ≤ c * sliceOne D ρ u r z := by
   have hi := quotient_integrable hu h.domain.measurableSet r z
@@ -283,8 +283,8 @@ theorem test_estimate (h : Region D μ ρ a b) (hu : SummableField u)
   rw [Real.norm_eq_abs,abs_mul,mul_comm,← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hc x) (abs_nonneg _)
 
-omit [IsProbabilityMeasure μ] in
-theorem test_limit (h : Region D μ ρ a b) (T : OneSequence D u w ε)
+omit [IsFiniteMeasure μ] in
+theorem test_limit (h : DensityDomain D μ ρ a b) (T : OneSequence D u w ε)
     (hc : Tendsto (fun n => sliceOne D ρ (w n) (ε n) z) atTop (𝓝 M))
     (ht : Admissible D (sqWeight D ρ) f) : |action u z f| ≤ M := by
   have he := pair_one (scalar_test ht) h.domain T.pos T.small T.target T.finite T.strong z
@@ -299,8 +299,8 @@ theorem test_limit (h : Region D μ ρ a b) (T : OneSequence D u w ε)
     simpa using (tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto id (𝓝[>] (1:ℝ)) (𝓝 1)).mul_const M
   exact ge_of_tendsto h2 (eventually_mem_nhdsWithin.mono fun c hc' => h1 c hc')
 
-omit [IsProbabilityMeasure μ] in
-theorem good_bound (h : Region D μ ρ a b)
+omit [IsFiniteMeasure μ] in
+theorem good_bound (h : DensityDomain D μ ρ a b)
     (ht : ∀ f, Admissible D (sqWeight D ρ) f → |action u z f| ≤ M) :
     Good D u z := by
   have hp := sq_pos_of_pos h.lower
@@ -312,8 +312,8 @@ theorem good_bound (h : Region D μ ρ a b)
   rw [action_scale hf,abs_mul,abs_of_pos hp,mul_comm] at hh
   exact (le_div_iff₀ hp).mpr hh
 
-omit [IsProbabilityMeasure μ] in
-theorem dual_bound (h : Region D μ ρ a b) (hv : BVData D u ν g)
+omit [IsFiniteMeasure μ] in
+theorem dual_bound (h : DensityDomain D μ ρ a b) (hv : BVData D u ν g)
     (ht : ∀ f, Admissible D (sqWeight D ρ) f → |action u z f| ≤ M) :
     directionMass D ρ ν g z ≤ M := by
   obtain ⟨hc,hl,hb⟩ := weight_props h

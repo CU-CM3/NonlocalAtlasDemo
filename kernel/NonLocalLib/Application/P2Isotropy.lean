@@ -76,7 +76,7 @@ theorem isotropy (δ k α : ℝ) (w : ℝ → ℝ) (Y : Vec3 → Vec3) (Q : Vec3
 
 -- claim: P2-result-1@1
 /-- Collective response in the linear fluid (α=0), illustrating the
-abstract using (83) and (103). Increasing the dilation integrand on a
+abstract using (83) and (101). Increasing the dilation integrand on a
 set of positive volume without decreasing it elsewhere changes the
 force intensity even at a bond whose deformation is unchanged.
 This is one material example and does not treat shear-angle effects. -/

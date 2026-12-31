@@ -26,7 +26,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -132,7 +132,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -226,7 +226,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 

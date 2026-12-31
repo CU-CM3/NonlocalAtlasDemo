@@ -27,7 +27,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -127,7 +127,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -143,8 +143,8 @@ def mass (D : Set E) (ρ : E → ℝ) (ν : Measure E) (g : E → E) :=
 def directionMass (D : Set E) (ρ : E → ℝ) (ν : Measure E) (g : E → E) (z : E) :=
   ∫ x, sqWeight D ρ x * |⟪z,g x⟫| ∂ν
 
-omit [IsProbabilityMeasure μ] in
-theorem weight_props (h : Region D μ ρ a b) :
+omit [IsFiniteMeasure μ] in
+theorem weight_props (h : DensityDomain D μ ρ a b) :
     ContinuousOn (sqWeight D ρ) D ∧ (∀ x ∈ D, a^2 ≤ sqWeight D ρ x) ∧
       (∀ x, sqWeight D ρ x ≤ b^2) := by
   refine ⟨(h.continuous.pow 2).congr (fun x hx => by simp [sqWeight,hx]),?_,?_⟩
@@ -153,8 +153,8 @@ theorem weight_props (h : Region D μ ρ a b) :
     exact pow_le_pow_left₀ h.lower.le (h.limits x hx).1 _
   · exact fun x => pow_le_pow_left₀ (h.density_nn x) (h.upper x) _
 
-omit [IsProbabilityMeasure μ] in
-theorem weight_integrable (h : Region D μ ρ a b) (hf : Integrable f ν) :
+omit [IsFiniteMeasure μ] in
+theorem weight_integrable (h : DensityDomain D μ ρ a b) (hf : Integrable f ν) :
     Integrable (fun x => sqWeight D ρ x * f x) ν := by
   apply hf.bdd_mul (c:=b^2) (h.cut.pow_const 2).aestronglyMeasurable
   filter_upwards with x
@@ -178,8 +178,8 @@ theorem rank_test {w : E → ℝ} (ht : Test D φ) (hb : ∀ x, |φ x| ≤ 1)
     _ = a := by rw [mul_one,div_mul_cancel₀ _ (by positivity)]
     _ ≤ _ := hl x hx
 
-omit [IsProbabilityMeasure μ] in
-theorem bv_of_finite (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem bv_of_finite (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (hf : variation D (sqWeight D ρ) u ≠ ⊤) : ∃ ν g, BVData D u ν g := by
   refine bv_from_tests h.domain.measurableSet hu fun z => ?_
   let c := a^2/(‖z‖+1)
@@ -194,8 +194,8 @@ theorem bv_of_finite (h : Region D μ ρ a b) (hu : SummableField u)
   rw [le_div_iff₀ hc,mul_comm,← abs_of_pos hc,← abs_mul]
   exact abs_le.mpr ⟨by linarith only [hneg],hpos⟩
 
-omit [IsProbabilityMeasure μ] in
-theorem variation_formula (h : Region D μ ρ a b) (hu : SummableField u)
+omit [IsFiniteMeasure μ] in
+theorem variation_formula (h : DensityDomain D μ ρ a b) (hu : SummableField u)
     (hv : BVData D u ν g) :
     variation D (sqWeight D ρ) u = ENNReal.ofReal (mass D ρ ν g) := by
   have hs : ∀ᵐ x ∂ν, x ∈ D := ae_iff.mpr hv.inside

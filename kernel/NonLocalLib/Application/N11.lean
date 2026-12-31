@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Two matrix estimates motivated by the archived N11 statements
 
-The current PDF download has a different fingerprint. Both results
+The reference is arXiv 1708.03912v1 (2017). The two estimates below
 are independent models. Mesh-dependent inputs are kept explicit.
 -/
 
@@ -47,7 +47,7 @@ def scaled (A : Module.End ℝ E) (D : E ≃ₗ[ℝ] E) : Module.End ℝ E :=
 inclusions by symmetric inverse scaling and nonzero eigenvector tests.
 Here D is the square root of the diagonal. The relative energy bounds,
 diagonal mesh estimates and their uniform constants are assumptions.
-The original manuscript fingerprint has not been independently matched. -/
+See N11UniformSpectrum and N11Ratio for the assembled operators. -/
 theorem scaling (A : Module.End ℝ E) (D : E ≃ₗ[ℝ] E)
     (symmetric : ∀ v w, ⟪D.symm v, w⟫ = ⟪v, D.symm w⟫)
     (d n : ℕ) (s c C hmin h : ℝ) (hc : 0 ≤ c) (hC : 0 ≤ C)

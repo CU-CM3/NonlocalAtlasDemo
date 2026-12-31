@@ -81,7 +81,7 @@ theorem theorem12 (h : Region D μ ρ a b) (hw : Draws P μ Z) :
   intro ε hε η hη z
   obtain ⟨_,hs⟩ := hω
   obtain ⟨S,_,_⟩ := hs ε hε
-  have hc := SamplingLimit.variation_compact hη.profile S (compact h hη.profile)
+  have hc := SamplingLimit.variation_compact hη.profile S (compact (toDomain h) hη.profile)
   rw [graph_formula hη hε S] at hc
   exact to_compact hc
 

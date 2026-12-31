@@ -27,7 +27,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -48,7 +48,7 @@ def lowOne (D : Set E) (ρ : E → ℝ) (η : ℝ → ℝ) (w : ℕ → E → �
 def lowerOne (μ : Measure E) (η : ℝ → ℝ) (w : ℕ → E → ℝ) (ε : ℕ → ℝ) :=
   liminf (fun n => ENNReal.ofReal (eng η μ (finrank ℝ E) 1 (ε n) (w n))) atTop
 
-theorem fatou_one (h : Region D μ ρ a b) (hp : Profile η) (S : OneSequence D u w ε) :
+theorem fatou_one (h : DensityDomain D μ ρ a b) (hp : Profile η) (S : OneSequence D u w ε) :
     AEMeasurable (lowOne D ρ η w ε) volume ∧
       (∫⁻ z, lowOne D ρ η w ε z) ≤ lowerOne μ η w ε := by
   have hx (n : ℕ) := slices_one h hp (S.pos n) (from_volume h (S.finite n)).1
@@ -61,8 +61,8 @@ theorem fatou_one (h : Region D μ ρ a b) (hp : Profile η) (S : OneSequence D 
   exact (ofReal_integral_eq_lintegral_ofReal (hx n).1 (Eventually.of_forall fun z =>
     mul_nonneg (hp.nonneg _) (slice_nn h _ _ _))).symm
 
-omit [IsProbabilityMeasure μ] in
-theorem low_tests (h : Region D μ ρ a b) (S : OneSequence D u w ε)
+omit [IsFiniteMeasure μ] in
+theorem low_tests (h : DensityDomain D μ ρ a b) (S : OneSequence D u w ε)
     (hz : 0 < η ‖z‖) (hl : lowOne D ρ η w ε z ≠ ⊤) :
     ∀ f, Admissible D (sqWeight D ρ) f →
       |action u z f| ≤ (lowOne D ρ η w ε z).toReal / η ‖z‖ := by
@@ -76,7 +76,7 @@ theorem low_tests (h : Region D μ ρ a b) (S : OneSequence D u w ε)
       (mul_nonneg hz.le (slice_nn h _ _ _)),mul_div_cancel_left₀ _ hz.ne']
   exact fun _ ht => test_limit h (S.pick hφ') he ht
 
-theorem bv_from_liminf (h : Region D μ ρ a b) (hp : Profile η)
+theorem bv_from_liminf (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (S : OneSequence D u w ε) (hl : lowerOne μ η w ε ≠ ⊤) :
     ∃ ν g, BVData D u ν g := by
   obtain ⟨hm,he⟩ := fatou_one h hp S
@@ -86,8 +86,8 @@ theorem bv_from_liminf (h : Region D μ ρ a b) (hp : Profile η)
   intro h1
   exact good_bound h (low_tests h S (hc'.trans_le (hp.decreasing h1)) hz.ne)
 
-omit [IsProbabilityMeasure μ] in
-theorem directional_floor_one (h : Region D μ ρ a b) (hp : Profile η)
+omit [IsFiniteMeasure μ] in
+theorem directional_floor_one (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (S : OneSequence D u w ε) (hg : BVData D u ν g) (z : E) :
     ENNReal.ofReal (η ‖z‖ * directionMass D ρ ν g z) ≤ lowOne D ρ η w ε z := by
   by_cases hz : 0 < η ‖z‖
@@ -116,7 +116,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -212,7 +212,7 @@ open scoped ENNReal NNReal Classical
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [IsProbabilityMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
+    {μ : Measure E} [IsFiniteMeasure μ] {D S K A : Set E} {ρ : E → ℝ}
     {a b c : ℝ} {η : ℝ → ℝ} {ε : ℕ → ℝ}
     {V : Finset E} {R δ L B M r κ : ℝ} {x h k : E} {u v : E → ℝ}
 
@@ -224,8 +224,8 @@ variable {w : ℕ → E → ℝ} {ι : ℕ → ℕ} {e : E}
 local notation "eng" => NonLocalLib.Kernel.RadialGraph.energy
 open NonLocalLib.Kernel.CellAverage
 
-omit [IsProbabilityMeasure μ] in
-theorem angular_one_joint (h : Region D μ ρ a b) (hp : Profile η)
+omit [IsFiniteMeasure μ] in
+theorem angular_one_joint (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hm : firstMoment η (finrank ℝ E)) (hg : Integrable g ν) [IsFiniteMeasure ν] :
     Integrable (Function.uncurry (fun z x : E => η ‖z‖ * (sqWeight D ρ x * |⟪z,g x⟫|)))
       ((vol).prod ν) := by
@@ -246,8 +246,8 @@ theorem angular_one_joint (h : Region D μ ρ a b) (hp : Profile η)
     exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht (sq_nonneg _))
       (hp.nonneg _)).trans_eq (by ring)
 
-omit [IsProbabilityMeasure μ] in
-theorem angular_one (h : Region D μ ρ a b) (hp : Profile η)
+omit [IsFiniteMeasure μ] in
+theorem angular_one (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hm : firstMoment η (finrank ℝ E)) (he : ‖e‖ = 1) (hg : Integrable g ν) [IsFiniteMeasure ν] :
     Integrable (fun z => η ‖z‖ * directionMass D ρ ν g z) volume ∧
       (∫ z, η ‖z‖ * directionMass D ρ ν g z) = tension η e * mass D ρ ν g := by
@@ -270,7 +270,7 @@ zero-extended representative. Only interior tests enter the variation. -/
 def limitTV (D : Set E) (μ : Measure E) (ρ : E → ℝ) (c : ℝ) (u : E → ℝ) :=
   ENNReal.ofReal c * variation D (sqWeight D ρ) (rep D μ u)
 
-theorem lower_bound_one (h : Region D μ ρ a b) (hp : Profile η)
+theorem lower_bound_one (h : DensityDomain D μ ρ a b) (hp : Profile η)
     (hm : firstMoment η (finrank ℝ E)) (he : ‖e‖ = 1)
     (hε : ∀ n, 0 < ε n) (ht : Tendsto ε atTop (𝓝 0))
     (hu : MemLp u 1 μ) (hw : ∀ n, MemLp (w n) 1 μ)
@@ -280,7 +280,7 @@ theorem lower_bound_one (h : Region D μ ρ a b) (hp : Profile η)
   have heq : lowerOne μ η W ε = lowerOne μ η w ε := by
     have eq (n : ℕ) : eng η μ (finrank ℝ E) 1 (ε n) (W n) =
         eng η μ (finrank ℝ E) 1 (ε n) (w n) :=
-      energy_respects _ _ _ _ _ _ (same h (hw n))
+      finite_energy_congr _ _ _ _ _ _ (same h (hw n))
     unfold lowerOne
     simp_rw [eq]
   rw [← heq]
