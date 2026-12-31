@@ -23785,6 +23785,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "G6-t1-2@2",
+      "visibility": "public",
+      "paperId": "G6",
+      "version": 2,
+      "title": "Unnormalized spectrum and clustering with matching ranks",
+      "statement": "Almost surely $2\\lambda_k^{(n)}/(n\\varepsilon_n^2)\\to\\sigma_\\eta\\lambda_k$ for every fixed rank $k$, counting multiplicities. Empirically normalized eigenvectors are precompact in $TL^2$. Every limit is a unit weak eigenfunction at that rank. On any subsequence of $TL^2$-convergent input data, projections onto the entire block of ranks corresponding to each distinct limit eigenvalue converge to the continuum eigenspace projection. The ordered cluster restriction measures are jointly weakly precompact. Every limit is a continuum spectral partition of the sampling law as in §1.3.",
+      "assumptions": [
+        "Use i.i.d. observations from a probability density $\\rho$ continuous on a bounded, connected, open Lipschitz domain in dimension $d\\ge2$, with $0<m\\le\\rho\\le M$. Take a radial profile satisfying (K1)–(K3) and positive bandwidths tending to zero and satisfying (1.16).",
+        "For clustering use the first $k$ orthonormal modes on both sides, including the zero mode, and a global $k$-means minimum. Use the unnormalized feature vectors of Algorithm 1."
+      ],
+      "locator": "Theorem 1.2, PDF p. 8, read with Algorithm 1 on p. 3, §1.3 on p. 5 and §3.3 on p. 32",
+      "scope": "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. This matches the indices in §3.3. The result concerns optimal partitions, without a claim about a local search algorithm.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.2",
+      "sourceUrl": "https://www.math.cmu.edu/users/slepcev/spectral_gamma10.pdf",
+      "sourceVersion": "Author manuscript (2015)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. This matches the indices in §3.3. The result concerns optimal partitions, without a claim about a local search algorithm."
+      ]
+    },
+    {
       "id": "G6-t1-4@1",
       "visibility": "public",
       "paperId": "G6",
@@ -23828,6 +23854,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G6-t1-5@2",
+      "visibility": "public",
+      "paperId": "G6",
+      "version": 2,
+      "title": "Symmetric normalized spectrum and clustering with matching ranks",
+      "statement": "Almost surely $2\\tau_k^{(n)}/\\varepsilon_n^2\\to(\\sigma_\\eta/\\beta_\\eta)\\tau_k$ for every fixed rank $k$, counting multiplicities. Empirically normalized eigenvectors are precompact in $TL^2$. Every limit is a unit weak eigenfunction at that rank. On any subsequence of $TL^2$-convergent input data, projections onto the entire block of ranks corresponding to each distinct limit eigenvalue converge to the continuum eigenspace projection. The ordered cluster restriction measures are jointly weakly precompact. Every limit is a continuum spectral partition of the sampling law as in §1.4.",
+      "assumptions": [
+        "Use i.i.d. observations from a probability density $\\rho$ continuous on a bounded, connected, open Lipschitz domain in dimension $d\\ge2$, with $0<m\\le\\rho\\le M$. Take a radial profile satisfying (K1)–(K3) and positive bandwidths tending to zero and satisfying (1.16).",
+        "For clustering use the first $k$ orthonormal modes on both sides, including the zero mode, and a global $k$-means minimum. Normalize the feature vectors to unit length as in Algorithm 2. Keep the manuscript's $\\rho\\in C^1(D)$ for this clause."
+      ],
+      "locator": "Theorem 1.5, PDF p. 10, read with Algorithm 2 on p. 3 and §1.4 on p. 6",
+      "scope": "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. In part 3 the input and its limit are denoted by $v_n$ and $v$ throughout. The scale uses the kernel mass $\\beta_\\eta$ from (1.21). The result concerns optimal partitions, without a claim about a local search algorithm.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.5",
+      "sourceUrl": "https://www.math.cmu.edu/users/slepcev/spectral_gamma10.pdf",
+      "sourceVersion": "Author manuscript (2015)",
+      "extractionStatus": "repaired_statement",
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem",
+      "reviewNotes": [
+        "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. In part 3 the input and its limit are denoted by $v_n$ and $v$ throughout. The scale uses the kernel mass $\\beta_\\eta$ from (1.21). The result concerns optimal partitions, without a claim about a local search algorithm."
+      ]
     },
     {
       "id": "G6-t1-6@1",
@@ -39499,6 +39551,28 @@
       "locator": "Atlas clarification of Theorem 6.5, Section 6.1, PDF p. 15.",
       "source": "https://arxiv.org/pdf/0905.1183v1",
       "rationale": "The displayed statement refers to the boundary. Make the interior restriction in the local minimization argument explicit. This does not impose regularity on the interface.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G6-t1-2-v2",
+      "kind": "repairs",
+      "from": "G6-t1-2@2",
+      "to": "G6-t1-2@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 1.2, PDF p. 8, read with Algorithm 1 on p. 3, §1.3 on p. 5 and §3.3 on p. 32",
+      "source": "https://www.math.cmu.edu/users/slepcev/spectral_gamma10.pdf",
+      "rationale": "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. This matches the indices in §3.3. The result concerns optimal partitions, without a claim about a local search algorithm.",
+      "evidenceIds": []
+    },
+    {
+      "id": "repair-G6-t1-5-v2",
+      "kind": "repairs",
+      "from": "G6-t1-5@2",
+      "to": "G6-t1-5@1",
+      "visibility": "public",
+      "locator": "Atlas revision of Theorem 1.5, PDF p. 10, read with Algorithm 2 on p. 3 and §1.4 on p. 6",
+      "source": "https://www.math.cmu.edu/users/slepcev/spectral_gamma10.pdf",
+      "rationale": "This revision fixes the rank convention. The parenthetical “nonzero” on p. 3 could exclude the first mode, while the continuum ordering includes it. Here both orderings begin at zero. In part 3 the input and its limit are denoted by $v_n$ and $v$ throughout. The scale uses the kernel mass $\\beta_\\eta$ from (1.21). The result concerns optimal partitions, without a claim about a local search algorithm.",
       "evidenceIds": []
     },
     {

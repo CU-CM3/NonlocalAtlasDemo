@@ -611,3 +611,31 @@ test( 'Library filters count only theoretical proofs and separate links to numer
     assert.equal( missing.missing, counts.missing + 1 );
     assert.equal( libraryScope( draft, null ), null );
 } );
+
+test( 'Graph clustering uses the same ranks on both sides only in the reviewed revisions', () => {
+    for ( const [ stem, proof, model ] of [
+        [ 'G6-t1-2', 'ordered_unnormalized', 'G6Energies.eigenvalue_factor' ],
+        [ 'G6-t1-5', 'ordered_symmetric', 'G6Rows.normalized_limit' ],
+    ] ) {
+        const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
+        const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
+        assert.equal( old.extractionStatus, 'full_text_statement' );
+        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        const [ item ] = current;
+        assert.equal( item.number, old.number );
+        assert.equal( item.sourceUrl, old.sourceUrl );
+        assert.equal( item.sourceVersion, old.sourceVersion );
+        assert.equal( item.extractionStatus, 'repaired_statement' );
+        assert.match( item.scope, /both orderings begin at zero/ );
+        assert( item.assumptions.some( ( a ) => a.includes( 'global $k$-means minimum' ) ) );
+        assert( archived.edges.some( ( e ) =>
+            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
+        ) );
+        assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
+        const link = site.kernel.byClaim[ item.id ];
+        assert.equal( link.kind, 'full' );
+        assert.equal( link.primary, 'NonLocalLib.Application.G6.Physical.' + proof );
+        assert.deepEqual( link.models, [ 'NonLocalLib.Application.' + model ] );
+        assert.equal( link.names.length, 4 );
+    }
+} );

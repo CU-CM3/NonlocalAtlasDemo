@@ -1062,6 +1062,8 @@ export function publicData( source ) {
         'G1-t5-6@1',
         'G1-t5-7@1',
         'G2-t5-1@1',
+        'G6-t1-2@1',
+        'G6-t1-5@1',
         'G7-t5@1',
         'H6-t2-3@1',
         'I1-result-1@1',
