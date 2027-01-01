@@ -1,3 +1,5 @@
+> Nonlocal Atlas is an earlier version of Nonlocal Nexus. See the [Nonlocal Nexus repository](https://github.com/CU-CM3/NonlocalNexus) for the current version.
+
 # Nonlocal Atlas
 
 Nonlocal Atlas is a Vue 3 literature map for exploring papers, citations, and research evidence.
