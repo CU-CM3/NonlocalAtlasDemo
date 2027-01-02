@@ -7,6 +7,7 @@ import { makeZip, packageFiles } from '../scripts/kernel.mjs';
 import { contributions, resultDescription } from '../src/contributions.js';
 import { createPageIndex } from '../src/router/index.js';
 import { indexResults } from '../src/result-search.js';
+import { textMentions } from '../src/galaxy/mentions.js';
 import {
     libraryCoverage,
     libraryScope,
@@ -374,6 +375,54 @@ test( 'The two abstract summaries carry explicit theorem statements in the relea
     }
 } );
 
+test( 'M10 Theorem 2.4 still cites the printed Theorem 2.2 when both versions are visible', () => {
+    const record = ( id ) => rows.find( ( row ) => row.claim.id === id );
+    const from = record( 'M10-t2-4@1' );
+    const printed = record( 'M10-t2-2@1' );
+    const revision = record( 'M10-t2-2@2' );
+    const references = ( sites ) =>
+        textMentions( sites )
+            .filter( ( link ) => link.from === from )
+            .map( ( link ) => link.to.claim.id );
+    assert.deepEqual( references( [ from, printed, revision ] ), [ printed.claim.id ] );
+    assert.deepEqual( references( [ revision, printed, from ] ), [ printed.claim.id ] );
+    for ( const change of [
+        { id: 'M10-other@2' },
+        { sourceVersion: 'Another edition' },
+        { sourceUrl: 'https://example.org/other' },
+        { extractionStatus: 'full_text_statement' },
+    ] ) {
+        const other = { ...revision, claim: { ...revision.claim, ...change } };
+        assert.deepEqual( references( [ from, printed, other ] ), [] );
+    }
+} );
+
+test( 'Evidence bookmarks without a version retain their earlier selection', () => {
+    const pages = createPageIndex( site );
+    const previous = {
+        P4: 'P4-result-3@1',
+        P2: 'P2-result-3@1',
+        E8: 'E8-t2-5@2',
+        A7: 'A7-t2-1@1',
+        G7: 'G7-t3@1',
+    };
+    for ( const paper of [ ...Object.keys( previous ), 'P5', 'N11', 'B8', 'M10', 'M11' ] ) {
+        const page = pages.resolve( '#' + paper + '/2' );
+        assert.equal( page.paper.id, paper );
+        assert.equal( page.claimId, previous[ paper ], paper );
+    }
+    for ( const edge of site.edges.filter( ( e ) => e.kind === 'repairs' ) ) {
+        for ( const id of [ edge.from, edge.to ] ) {
+            const paper = site.claims.find( ( c ) => c.id === id ).paperId;
+            const page = pages.resolve(
+                '#paper/' + paper + '/' + encodeURIComponent( id ) + '?section=theory',
+            );
+            assert.equal( page.claimId, id );
+            assert.equal( page.claimSection, 'theory' );
+        }
+    }
+} );
+
 test( 'Fracture bounds keep the source text and attach the proof to its exact revision', () => {
     for ( const [ stem, leaf, note ] of [
         [ 'P19-t6-4', 'finite_subsequence_lower', 'same subsequence' ],
@@ -382,16 +431,25 @@ test( 'Fracture bounds keep the source text and attach the proof to its exact re
         const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
         const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
         assert.equal( old.extractionStatus, 'full_text_statement' );
-        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        assert.deepEqual(
+            current.map( ( c ) => c.id ),
+            [ stem + '@2' ],
+        );
         const [ item ] = current;
         assert.equal( item.number, old.number );
         assert.equal( item.sourceVersion, old.sourceVersion );
         assert.equal( item.sourceUrl, old.sourceUrl );
         assert.equal( item.extractionStatus, 'repaired_statement' );
         assert( item.scope.includes( note ) );
-        assert( archived.edges.some( ( e ) =>
-            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
-        ) );
+        assert(
+            archived.edges.some(
+                ( e ) =>
+                    e.kind === 'repairs' &&
+                    e.from === item.id &&
+                    e.to === old.id &&
+                    e.rationale.trim(),
+            ),
+        );
         assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
         const link = site.kernel.byClaim[ item.id ];
         assert.equal( link.kind, 'full' );
@@ -424,16 +482,25 @@ test( 'Boundary costs and force conventions belong to their own numbered revisio
         const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
         const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
         assert.equal( old.extractionStatus, 'full_text_statement' );
-        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        assert.deepEqual(
+            current.map( ( c ) => c.id ),
+            [ stem + '@2' ],
+        );
         const [ item ] = current;
         assert.equal( item.number, old.number );
         assert.equal( item.sourceVersion, old.sourceVersion );
         assert.equal( item.sourceUrl, old.sourceUrl );
         assert.equal( item.extractionStatus, 'repaired_statement' );
         assert( item.scope.includes( note ) );
-        assert( archived.edges.some( ( e ) =>
-            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
-        ) );
+        assert(
+            archived.edges.some(
+                ( e ) =>
+                    e.kind === 'repairs' &&
+                    e.from === item.id &&
+                    e.to === old.id &&
+                    e.rationale.trim(),
+            ),
+        );
         assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
         const link = site.kernel.byClaim[ item.id ];
         assert.equal( link.kind, 'full' );
@@ -620,7 +687,10 @@ test( 'Graph clustering uses the same ranks on both sides only in the reviewed r
         const old = archived.claims.find( ( c ) => c.id === stem + '@1' );
         const current = site.claims.filter( ( c ) => c.id.startsWith( stem + '@' ) );
         assert.equal( old.extractionStatus, 'full_text_statement' );
-        assert.deepEqual( current.map( ( c ) => c.id ), [ stem + '@2' ] );
+        assert.deepEqual(
+            current.map( ( c ) => c.id ),
+            [ stem + '@2' ],
+        );
         const [ item ] = current;
         assert.equal( item.number, old.number );
         assert.equal( item.sourceUrl, old.sourceUrl );
@@ -628,9 +698,15 @@ test( 'Graph clustering uses the same ranks on both sides only in the reviewed r
         assert.equal( item.extractionStatus, 'repaired_statement' );
         assert.match( item.scope, /both orderings begin at zero/ );
         assert( item.assumptions.some( ( a ) => a.includes( 'global $k$-means minimum' ) ) );
-        assert( archived.edges.some( ( e ) =>
-            e.kind === 'repairs' && e.from === item.id && e.to === old.id && e.rationale.trim(),
-        ) );
+        assert(
+            archived.edges.some(
+                ( e ) =>
+                    e.kind === 'repairs' &&
+                    e.from === item.id &&
+                    e.to === old.id &&
+                    e.rationale.trim(),
+            ),
+        );
         assert( !Object.hasOwn( site.kernel.byClaim, old.id ) );
         const link = site.kernel.byClaim[ item.id ];
         assert.equal( link.kind, 'full' );

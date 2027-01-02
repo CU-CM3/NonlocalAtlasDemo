@@ -40,11 +40,34 @@ function passages( sites ) {
     return rows.filter( ( row ) => row.key !== 'reviewNotes' || !shared.has( row.text ) );
 }
 
+// A paper can mention its own theorem while the Atlas also displays a revision.
+// Resolve the printed number only if every alternative revises that same entry.
+function citedVersion( from, candidates ) {
+    if ( !candidates || candidates.length === 1 ) return candidates?.[ 0 ];
+    if ( from.claim.extractionStatus !== 'full_text_statement' ) return;
+    const printed = candidates.find(
+        ( { claim } ) => claim.version === 1 && claim.extractionStatus === 'full_text_statement',
+    );
+    if ( !printed?.claim.id?.endsWith( '@1' ) ) return;
+    const prefix = printed.claim.id.slice( 0, -1 );
+    const sameEntry = candidates.every(
+        ( { claim } ) =>
+            claim === printed.claim ||
+            ( claim.extractionStatus === 'repaired_statement' &&
+                claim.version > 1 &&
+                claim.id === prefix + claim.version &&
+                sameSource( printed.claim, claim ) ),
+    );
+    if ( sameEntry ) return printed;
+}
+
 export function textMentions( sites ) {
     const labels = new Map();
     for ( const site of sites ) {
         const number = numberOf( site.claim );
-        if ( number ) labels.set( number, labels.has( number ) ? null : site );
+        if ( !number ) continue;
+        if ( !labels.has( number ) ) labels.set( number, [] );
+        labels.get( number ).push( site );
     }
     const pairs = new Map();
     for ( const { site: from, key, text } of passages( sites ) ) {
@@ -53,7 +76,7 @@ export function textMentions( sites ) {
             if ( /\[\d+,[^\]]*$/.test( text.slice( 0, match.index ) ) ) continue;
             for ( const value of [ match[ 2 ], match[ 3 ] ].filter( Boolean ) ) {
                 const number = match[ 1 ] + ' ' + value;
-                const to = labels.get( number );
+                const to = citedVersion( from, labels.get( number ) );
                 if ( !to || to === from || !sameSource( from.claim, to.claim ) ) continue;
                 const id = from.code + '/' + to.code;
                 if ( !pairs.has( id ) ) pairs.set( id, { id, from, to, number, quotes: [] } );

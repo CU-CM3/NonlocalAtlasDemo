@@ -25862,6 +25862,727 @@
       "reviewNotes": [
         "The Atlas version specifies the reconstruction and the source mass that enter the exponential estimate. It isolates the critical regime and does not infer the supercritical endpoint or an estimate from the homogeneous gradient alone."
       ]
+    },
+    {
+      "id": "P4-result-1@2",
+      "visibility": "public",
+      "paperId": "P4",
+      "version": 2,
+      "title": "Static equilibrium under volume constraints",
+      "statement": "Let $S$ be the body including its interaction region $I$. The energy space is $L^2(S;\\mathbb R^3)$. The strain energy in (9) integrates to $B(u,u)/2$, with $B$ from (18). Its first variation is represented by the bounded, positive semidefinite, self-adjoint operator $-L$ in (12), whose kernel consists exactly of rigid motions. With displacement prescribed on $I$, the potential has a unique minimizer satisfying $-Lu=b$ on $S\\setminus I$. With traction $g$ on $I$, a minimizer exists exactly when the loads have zero total force and moment. All solutions then differ by rigid motions. In each case minimization, the weak equation and the volume equations almost everywhere are equivalent.",
+      "assumptions": [
+        "Take $S\\subset\\mathbb R^3$ bounded, open, nonempty and connected, and $I\\subset S$ measurable. Prescribed displacement uses an $L^2$ lift and requires $I$ to have nonempty interior.",
+        "The measurable moduli $\\kappa,\\eta$ have positive lower and finite upper bounds. The nonnegative symmetric kernel is measurable on the product, uniformly positive on bonds of length at most some $r>0$, with uniformly bounded row $L^2$ norms.",
+        "Require integrable work pairings on the test space and a finite energy-dual norm. For displacement, measure the load work relative to a lift and test on fields vanishing on the constraint. For traction, test integrability on the full space and take the norm on the orthogonal complement of the rigid motions. Square-integrable volume loads satisfy these requirements."
+      ],
+      "locator": "Published pp. 197–206, (9), (11)–(13), (16), (18), (22)–(24), Lemma 1 and Theorems 2–3.",
+      "scope": "The static pure displacement and pure traction problems are separate. The displacement energy norm is bounded by the dual load norm plus the infimum of the lift norms. The unique traction solution orthogonal to rigid motions has energy norm equal to the dual norm. Mixed boundary conditions, evolution and the local limit are outside this statement.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorems 2 and 3",
+      "importance": "The constrained problem fixes the rigid modes. In the free problem those same modes determine the exact solvability conditions.",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "sourceVersion": "Published version (2013)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This version specifies a theorem for the broad abstract contribution. It makes the displacement anchor and the load compatibility explicit. The proof works on the stated bounded connected open body without using a cone condition.",
+        "The two endpoint values of the shear coefficient enter the force. The proof expands the actual squared strain, then localizes virtual work on measurable subregions. No decomposition of an arbitrary prescribed trace into a rigid motion and a zero trace is used."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P4-result-2@2",
+      "visibility": "public",
+      "paperId": "P4",
+      "version": 2,
+      "title": "The whole-space Navier limit in the H⁻¹ norm",
+      "statement": "For $u\\in H^1(\\mathbb R^3)^3$ the operator $L_\\varepsilon$ of (12), defined by the negative elastic form (18), satisfies \\[L_\\varepsilon u\\longrightarrow \\mu\\Delta u+(\\mu+\\lambda)\\nabla\\operatorname{div}u\\quad\\text{strongly in }H^{-1}(\\mathbb R^3)^3,\\qquad \\lambda=\\kappa-2\\mu/3.\\] With the published splitting, the projected bond term tends to $\\mu\\Delta u+2\\mu\\nabla\\operatorname{div}u$ and the dilatation term to $(\\lambda-\\mu)\\nabla\\operatorname{div}u$. The assertion also holds for inputs converging strongly to $u$ in $H^1$.",
+      "assumptions": [
+        "Use constant $\\eta,\\kappa,\\mu>0$ and measurable nonnegative radial influences $\\varpi_\\varepsilon$ vanishing at radii at least $\\varepsilon$. These conditions are needed for all sufficiently small positive $\\varepsilon$. The paper assumes positivity inside the ball.",
+        "With $m_\\varepsilon=\\int_{B_\\varepsilon(0)}|z|^2\\varpi_\\varepsilon(|z|)\\,dz$, assume $\\eta m_\\varepsilon/15\\to\\mu$. Use $\\phi_\\varepsilon=m_\\varepsilon/3$ and $\\sigma_\\varepsilon=\\kappa-\\eta\\phi_\\varepsilon/3$."
+      ],
+      "locator": "Published pp. 195–201 and 210, (4), (6)–(10), (12)–(13), Theorem 1, (18) and (28a).",
+      "scope": "Whole-space operator convergence on H¹ data. The result makes no assertion about convergence of solutions, a uniform operator-norm limit or a rate. The proof works on the complexification with a conjugated test field. It includes real fields.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1",
+      "importance": "The two terms of the nonlocal form identify the two Lamé contributions separately, and the norm controls all unit H¹ tests at once.",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "sourceVersion": "Published version (2013)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The decomposition follows the journal proof. Under asymptotic calibration $\\sigma_\\varepsilon+\\mu\\to\\lambda$. Under exact calibration the equality holds for every radius. The formula for Poisson's ratio is $\\nu=\\lambda/[2(\\lambda+\\mu)]$.",
+        "The previous model assumed Taylor remainders. Here the estimates come from translation symbols and the normalized fourth moment. A normalized tent is given as a strictly positive example inside each open ball."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P2-result-1@2",
+      "visibility": "public",
+      "paperId": "P2",
+      "version": 2,
+      "title": "Forces on unchanged bonds from an elastic state",
+      "statement": "For the deformation state $Y(\\xi)=y(x+\\xi)-y(x)$ on the horizon, the vector derivative of the energy (104) in the state norm is the force in (105) along $\\operatorname{Dir}Y$. Setting $\\alpha=0$ gives the fluid law (100)–(101). These maps send bounded sets of states to bounded sets of forces. A separate elastic example couples opposite bonds by \\[W_*(Y)=\\tfrac14\\int_H\\|Y(\\xi)+Y(-\\xi)\\|^2\\,d\\xi,\\qquad T_*(Y)(\\xi)=Y(\\xi)+Y(-\\xi).\\] Its local moment vanishes. On the same open set of unchanged bonds of positive volume, a one-sided stretch changes the fluid force, while a twist preserving every length from the origin changes the angle between opposite bonds and the paired force.",
+      "assumptions": [
+        "Let $H=B(0,\\delta)\\subset\\mathbb R^3$ with $\\delta>0$. Use the $L^2$ norm in (11)–(13) and the Fréchet derivative (23). For the ordinary law take $k>0$, $\\alpha\\ge0$ and a continuous radial influence that is bounded, nonnegative and positive on a set of positive volume in $H$.",
+        "For the ordinary vector derivative assume $Y\\ne0$ almost everywhere. The paired derivative is valid at all $L^2$ states. For classical force values take continuous deformations, injective in the ordinary case. The stretch and twist use the origin as base point and unit influence."
+      ],
+      "locator": "Published pp. 155–158, 161–164, 170, 172–173. Definitions 8.1–8.2 and (11)–(14), (23), (36)–(44), (81)–(85), (100)–(105).",
+      "scope": "The fluid and linear solid use the paper's potentials. The opposite-bond energy, stretch and twist are additional examples in its framework. For continuous configurations the forces are bounded on the horizon and their tagged sums converge to the volume integral. The vector law is defined on equivalence classes. No global uniform bound over all deformations or uniqueness of the material law is claimed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Definitions 8.1 and 8.2",
+      "importance": "An unchanged bond can change force through the weighted extension of a neighborhood or through its angle with another bond.",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The original record describes the abstract contribution. This version specifies the state space, derivative, weights and two collective effects. It excludes history-dependent material variables.",
+        "The paired energy uses an integral over opposite bonds. A state can therefore change on a null set without changing the resulting force class. The point-evaluation angle law in the earlier model has a separate scope."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P2-result-2@2",
+      "visibility": "public",
+      "paperId": "P2",
+      "version": 2,
+      "title": "Instantaneous force balance, impulse and the momentum derivative",
+      "statement": "Equation (28) gives the instantaneous identity (31), $\\int_B\\rho a=\\int_B b$, independently of the direction of the force state. Under the time hypotheses below, put $P(t)=\\int_B\\rho v(t)$ and $F(t)=\\int_B b(t)$. Then \\[ P(t)=P(0)+\\int_0^t F(r)\\,dr. \\] At any prescribed $t\\in[0,T]$ the derivative of $P$ within this interval equals $F(t)$ if and only if $(h-t)^{-1}\\int_t^h F(r)\\,dr\\to F(t)$ as $h\\to t$ in the punctured interval. Continuity of $F$ at $t$ suffices. Even an absolutely integrable force history need not have the assigned rate at every time.",
+      "assumptions": [
+        "At each time take a bounded three-dimensional body with volume measure, a fixed spherical reference horizon $B(x,\\delta)$ and the local equation (28). Assume integrability of the incident pair force on the body product and of the applied force on the body. Extend the pair force by zero outside the horizon.",
+        "For the time conclusions take $T>0$, time-independent density, integrable initial momentum density and $\\partial_t v=a$ at every time on a common set of full volume. Assume joint measurability of $\\rho a$ up to null sets and absolute space-time integrability of the applied and zero-extended pair forces."
+      ],
+      "locator": "Published pp. 159–160, (28)–(33) and Proposition 7.1. The impulse and pointwise rate criterion supplement the printed assertion.",
+      "scope": "The instantaneous conclusion uses only the spatial assumptions. Time derivatives at the endpoints are one-sided. The example tests these precise hypotheses and retains the printed identity at every instant.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Proposition 7.1",
+      "importance": "A momentum diagnostic can compare accumulated load and momentum even if a sampled instantaneous derivative is unreliable.",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The printed equation (31) integrates acceleration. The earlier catalogue statement differentiates an integral. This version separates their hypotheses and explains the difference at an exceptional time.",
+        "A bounded injective shear with zero elastic energy has an integrable load on every finite cylinder. It satisfies the impulse law and violates the assigned rate at zero."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P2-result-4@2",
+      "visibility": "public",
+      "paperId": "P2",
+      "version": 2,
+      "title": "External work and the initial energy trace",
+      "statement": "Let $E=K+\\Phi$ and $P(s)=\\int_B v(s,x)\\cdot b(s,x)\\,dx$. At every positive time, $E'=P$. For $t>0$ the right trace of $E$ at zero is $E(t)-\\int_0^tP$. When $K(0)=\\Phi(0)=0$, the work formula (63) holds at $t$ if and only if this trace vanishes. For $0<m\\le\\rho\\le M$ and nonnegative total strain energy this is equivalent to $v(s)\\to0$ strongly in $L^2(B)$ and $\\Phi(s)\\to0$ as $s\\downarrow0$. A bounded injective shear satisfies the positive-time hypotheses with zero initial energies and a nonzero trace $4/15$.",
+      "assumptions": [
+        "Use a finite body volume, bounded time-independent density, an $L^2$ position and velocity at every time and integrable stored densities. Represent the bond state at $x$ by $y(\\cdot)-y(x)$ on body volume and extend horizon forces by zero. At positive times assume (28), square-integrable inertial and applied force densities and a square-integrable pair force.",
+        "At almost every point assume the two path derivatives and the Fréchet law (61) at all positive times. Near each positive time the norms of velocity, inertial force density and the $L^2$ norm of the force state at each point are bounded by a common spatial $L^2$ function. This bound may depend on the time neighborhood.",
+        "Assume integrability on $[0,t]$ of the spatially integrated external power and the zero initial energies in (63). A strictly positive lower bound on density and nonnegativity of the total strain energy are needed only for the equivalent velocity test."
+      ],
+      "locator": "Published pp. 159–161 and 166–167, (28)–(30), (36) and (61)–(68), Proposition 10.1.",
+      "scope": "The initial trace criterion and shear are additional results for a specified path class. They identify a time regularity condition when (68) has been proved only at positive times. The example does not satisfy a strong initial velocity trace or absolute space-time integrability of the power density.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Proposition 10.1",
+      "importance": "An external work test can miss energy concentrating near the initial time, even when integrated power is continuous.",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "A single spatial majorant on each positive-time neighborhood proves strong differentiation of the position field. Neither the integrated power identity nor global domination up to zero is assumed.",
+        "The example realizes the same hypotheses as the criterion with actual volume on a three-dimensional unit cube. The constitutive energy and force vanish for all states. Its initial kinetic energy differs from its right trace."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P5-result-1@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "Volume constraints, signed linear resonance and nonlinear minima",
+      "statement": "Write $J$ for displacement on $X=V_0(\\Omega')$, $A=-L$ for the projected bond form and $B=-F$ for the signed form in (4.1). The equation $Au+tJ^*BJu=b$ has a unique solution for every load off resonance, with $\\|u\\|_X\\le C_t\\|b\\|_{X^*}$. In either compactness regime, a nonzero homogeneous solution exists exactly when $t\\ne0$ and $-1/t\\in\\sigma(JA^{-1}J^*B)$ on $L^2$. Small $|t|$ gives a strict energy minimum even without compactness. The nonlinear functional $\\tfrac12 A(u,u)+\\psi(u)-b(u)$ attains its minimum in either nonlinear regime. The convex regime gives uniqueness. A bounded smooth potential in the compact regime can have two distinct minima. At any minimum, $A(u,v)+D_v\\psi(u)=b(v)$ whenever the indicated derivative exists.",
+      "assumptions": [
+        "Use a bounded open body and a measurable interior set with compact closure inside it. Take the graph-norm closure of smooth fields with compact support in the interior set. The measurable radial $\\rho\\ge0$ has locally integrable $|z|^2\\rho(|z|)$ and positive mass at arbitrarily small radii. Use a nonempty open patch and $d\\ge1$ for the examples.",
+        "The signed radial profile $F_0$ is measurable and integrable on $\\mathbb R^d$. For the linear alternative require either (2.5), or a radius $D>0$ with the full $D$-collar inside the body, $F_0=0$ at and beyond $D$, and $\\int_{B_D}F_0(|z|)\\,dz=0$.",
+        "For nonlinear minima take $\\psi\\ge L_0-\\theta A(u,u)$ with $\\theta<1/2$. Use (2.5) and continuity in the displacement $L^2$ norm, or convexity and an upper bound on a neighborhood of zero. The convex argument also works beyond integrable leading kernels."
+      ],
+      "locator": "Journal pp. 164–170, (2.4)–(2.5), pp. 174–179, (3.4), (4.1) and (4.3)–(4.6)",
+      "scope": "The parameter is the coefficient multiplying the perturbation in (4.3). Constants may depend on the interior set and the chosen nonresonant parameter. The nonlinear compactness branch guarantees existence without general uniqueness or continuous dependence. No author-manuscript claims or vanishing-horizon results are changed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorems 4.2–4.6",
+      "importance": "Distinguish conditions giving a unique response from conditions giving existence of an energy minimizer.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "In (4.3) the operator is $I+tK$. The printed exclusion in Theorem 4.3 works with characteristic parameters. With the ordinary operator spectrum of $K$, the reciprocal and the minus sign are essential. For $F_0=0$, the spectrum contains zero although coupling zero gives a unique solution for every load.",
+        "The proof uses the closure in (2.4). It derives confinement from this definition and admits every smooth test by a second-moment estimate. It requires no identification with the space of all confined fields. The two-minimum example concerns the scope of the abstract contribution and is consistent with Theorem 4.6."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "C9-t1-17@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Existence for convex fractional gradient energies and an exterior obstruction",
+      "statement": "The energy $\\int_{\\mathbb R^N} f(x,D^su)\\,dx-\\int_\\Omega gu\\,dx$ has a minimizer in the prescribed Bessel class on each bounded open set under the stated conditions. On $\\Omega=\\{x:|x|>1\\}$ take zero exterior values, $f(x,z)=|z|^p$ and $g(x)=|x|^{-N/p'-s/2}$ in $\\Omega$, where $p'=p/(p-1)$. This open-set problem has energy unbounded below, even along smooth compactly supported competitors.",
+      "assumptions": [
+        "Let $N\\ge1$, $0<s<1$ and $1<p<\\infty$. Use the completed graph of $(u,D^su)$ on $\\mathbb R^N$ from Definition 1.5, identified with the Bessel potential space by Theorem 1.7. Prescribe any Bessel datum $\\varphi$ almost everywhere outside $\\Omega$.",
+        "For existence take $\\Omega$ bounded and open. Take $g\\in L^q(\\Omega)$ with $q\\ge(p^*)'$ for $sp<N$ where $p^*=Np/(N-sp)$, $q>1$ for $sp=N$ and $q\\ge1$ for $sp>N$.",
+        "The real-valued density $f$ is jointly measurable and convex in $z$ for almost every $x$. For constants $c,C>0$ and integrable $\\gamma_1,\\gamma_2$ on $\\mathbb R^N$, require $c|z|^p+\\gamma_1(x)\\le f(x,z)\\le C|z|^p+\\gamma_2(x)$ for all $z$ at almost every $x$."
+      ],
+      "locator": "arXiv v2, Definition 1.16 and Theorem 1.17, pp. 9 and 21–23, with Theorem 3.3 on p. 19",
+      "scope": "The completed graph fixes the derivative and the exterior condition up to null sets. The bounded-domain proof needs no extra pointwise potential hypothesis on $\\varphi$. The exterior example uses zero data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.17",
+      "importance": "Separating the affine boundary constraint from the global embedding makes the domain dependence of the direct method explicit.",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Definition 1.16 says open. The earlier Theorem 1.13 explicitly assumes boundedness. The exterior example tests the reading with no domain restriction beyond openness. It does not contradict a reading that carries boundedness forward.",
+        "The proof uses the full graph, including nonzero exterior values. Control on the affine class follows from an actual translation estimate, without a global homogeneous estimate on all potentials."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "C9-t1-18@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Euler equation for fractional gradient energies and failure on an exterior domain",
+      "statement": "On a bounded open set there is a minimizer $u$ with $\\int_{\\mathbb R^N}Q(x,D^su)\\cdot D^sv\\,dx=\\int_\\Omega gv\\,dx$ for every Bessel variation vanishing almost everywhere outside $\\Omega$, in particular for every $v\\in C_c^\\infty(\\Omega)$. On $\\Omega=\\{x:|x|>1\\}$ take zero exterior values, $f(x,z)=|z|^p$ and $g(x)=|x|^{-N/p'-s/2}$ in $\\Omega$, where $p'=p/(p-1)$. In that exterior example no finite-energy graph state satisfies even the smooth test equations.",
+      "assumptions": [
+        "Let $N\\ge1$, $0<s<1$ and $1<p<\\infty$. Use the completed graph of $(u,D^su)$ on $\\mathbb R^N$ from Definition 1.5, identified with the Bessel potential space by Theorem 1.7. Prescribe any Bessel datum $\\varphi$ almost everywhere outside $\\Omega$.",
+        "For existence take $\\Omega$ bounded and open. Take $g\\in L^q(\\Omega)$ with $q\\ge(p^*)'$ for $sp<N$ where $p^*=Np/(N-sp)$, $q>1$ for $sp=N$ and $q\\ge1$ for $sp>N$.",
+        "The real-valued density $f$ is jointly measurable and convex in $z$ for almost every $x$. For constants $c,C>0$ and integrable $\\gamma_1,\\gamma_2$ on $\\mathbb R^N$, require $c|z|^p+\\gamma_1(x)\\le f(x,z)\\le C|z|^p+\\gamma_2(x)$ for all $z$ at almost every $x$.",
+        "For almost every $x$ assume $f(x,\\cdot)$ is differentiable everywhere with derivative represented by $Q(x,z)$. The power example is $C^1$ with $|Q(x,z)|=p|z|^{p-1}$."
+      ],
+      "locator": "arXiv v2, Theorems 1.17–1.18, pp. 9–10 and 21–24",
+      "scope": "The completed graph fixes the derivative and the exterior condition up to null sets. The bounded-domain proof needs no extra pointwise potential hypothesis on $\\varphi$. The exterior example uses zero data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.18",
+      "importance": "The first variation is valid for the full homogeneous class. On an exterior domain even testing only with compactly supported smooth functions can prevent existence.",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Definition 1.16 says open. The earlier Theorem 1.13 explicitly assumes boundedness. The exterior example tests the reading with no domain restriction beyond openness. It does not contradict a reading that carries boundedness forward.",
+        "The positive proof establishes integrability of each directional pairing by a two-sided convexity estimate. It works in particular under the paper's derivative growth hypothesis."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "E8-t2-2@2",
+      "visibility": "public",
+      "paperId": "E8",
+      "version": 2,
+      "title": "Contractive evolution without compactness for a smooth increasing law",
+      "statement": "The law $\\varphi=\\operatorname{arsinh}$ satisfies the general smoothness and monotonicity conditions of §2.2. The evolution has a unique strongly continuous contraction semigroup on $H^*$ agreeing with the strong trajectories specified below. At each $T>0$, the image of the unit sphere escapes every compact subset of $H^*$. The initial data witnessing this are positive multiples of $\\mathbf{1}_{(0,r)}$, $0<r<1$, and admit actual solutions satisfying the weak time identity.",
+      "assumptions": [
+        "On $(0,1)$ take the restricted fractional Laplacian with zero exterior values, $0<s<1/2$. Use any positive normalization $c$ in the energy pairing $E(p,q)=c\\iint_{\\mathbb R^2}(p(x)-p(y))(q(x)-q(y))|x-y|^{-1-2s}\\,dx\\,dy$. Use its finite-energy space $H$ and the Riesz identification of $H^*$ with $H$.",
+        "Use $U_t+\\mathcal L\\varphi(U)=0$ in the energy dual. A strong trajectory is continuous there with square-integrable velocity. Its density is in $L^2(0,T;L^2)$ and its pressure in $L^2(0,T;H)$. Time tests in the weak identity have square-integrable derivative and vanish at both endpoints."
+      ],
+      "locator": "Published version (2015), pp. 5727–5729, (4)–(13), §2.2 and Theorem 2.2, and p. 5736, direct energy formula for the restricted operator",
+      "scope": "The obstruction concerns compactness for general smooth nonlinearities, on the restricted interval problem. It leaves the porous-medium case with exponent above one and the spectral case open here. The full-space semigroup is defined by continuous extension. The theorem gives strong solutions on a dense class and on the exhibited data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "Smooth strict increase and unbounded range alone do not force a compact solution map. This distinction matters when applying the evolution result beyond power laws.",
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The proof constructs the pressure evolution, verifies its spatial and time tests, and checks compatibility with the extension. It needs no assumed decay rate, spectral packet, or compactness premise.",
+        "Uniqueness on all initial states is uniqueness of the contraction extension agreeing with strong solutions. The argument does not require a new regularity theorem for arbitrary distributional initial data."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "A7-t1@2",
+      "visibility": "public",
+      "paperId": "A7",
+      "version": 2,
+      "title": "Signed heat profile and the exact uniform error in its coefficient",
+      "statement": "Let $U,V$ be the continuous Fourier representatives of the jump solution and the matching fractional heat flow. Put $m=\\int u_0$ and $\\widehat G_A(\\eta)=e^{-A|\\eta|^\\alpha}$. Then $t^{N/\\alpha}\\|U(t)-V(t)\\|_\\infty\\to0$ and $\\|U(t)\\|_\\infty\\le Ct^{-N/\\alpha}$ for all $t>0$. For every real $k$,\n\\[\\lim_{t\\to\\infty}\\sup_y|t^{N/\\alpha}U(t^{1/\\alpha}y,t)-kG_A(y)|=|m-k|\\,|G_A(0)|.\\]\nThe norm coefficient works exactly for nonnegative data. In particular $t^{N/\\alpha}\\|U(t)\\|_\\infty\\to|m|\\,|G_A(0)|$.",
+      "assumptions": [
+        "On $\\mathbb R^N$, $N\\ge1$, the kernel is even, nonnegative, real, of integral one, and $\\widehat J(\\eta)=1-A|\\eta|^\\alpha+o(|\\eta|^\\alpha)$ in angular frequency, $A,\\alpha>0$.",
+        "The real datum and its Fourier transform are integrable. Take the integral solution of $u_t=J*u-u$ and the Fourier solution with the same datum for $v_t=-A(-\\Delta)^{\\alpha/2}v$."
+      ],
+      "locator": "Published pp. 272–273, Theorem 1 and (2), with the heat comparison of pp. 279–280",
+      "scope": "The comparison and decay do not require a sign assumption. The integral coefficient applies to signed data. The statement about the norm concerns only the last profile formula in Theorem 1.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1",
+      "importance": "The mass determines the slowest term. A nonzero datum with zero mass decays strictly faster than the stated upper bound.",
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "sourceVersion": "Published version (2006)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The two integrability assumptions in the theorem impose no sign. On nonnegative data the displayed coefficient in the paper agrees with the signed mass. The expansion used here keeps the angular frequency normalization.",
+        "The error for each candidate coefficient is a limit of uniform norms, not just the error at one point. Its value uses the peak modulus of the inverse multiplier.",
+        "The separately checked theorem residual_two supplies an example. For $J(x)=e^{-\\pi x^2}$ and $u_0=-J$ on the line the norm coefficient leaves uniform error tending to $2$."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "A7-t2@2",
+      "visibility": "public",
+      "paperId": "A7",
+      "version": 2,
+      "title": "Zero-exterior decay and projection onto the full first eigenspace",
+      "statement": "The zero-exterior equation (3) has a unique mild solution in $C([0,\\infty);L^1(\\Omega))$. With $Kf(x)=\\int_\\Omega J(x-y)f(y)\\,dy$, the level $\\lambda_1$ in (4) satisfies $0<\\lambda_1\\le1$. Its first space $E=\\ker(K-(1-\\lambda_1)I)$ contains a nonzero $\\phi\\ge0$. For every $L^2$ datum,\n\\[\n \\|u(t)\\|_2\\le e^{-\\lambda_1t}\\|u_0\\|_2,\\qquad e^{\\lambda_1t}u(t)\\to P_Eu_0\\quad\\text{in }L^2.\n\\]\nFor bounded data the rescaled solution is bounded and converges in $L^\\infty$, uniformly on $\\Omega$ for continuous data. The limit is nonzero for $u_0>0$ almost everywhere. If $E$ is simple the coefficient of $\\phi$ is $\\langle u_0,\\phi\\rangle/\\|\\phi\\|_2^2$, positive for such data. Almost-everywhere strict positivity of $J(x-y)$ on $\\Omega^2$ suffices for simplicity. If $\\lambda_1=1$ the rescaled trajectory equals $u_0$ at every time.",
+      "assumptions": [
+        "Take a nonempty bounded open subset of $\\mathbb R^N$, $N\\ge1$, with zero values on its entire exterior. The kernel is continuous, even, nonnegative and has integral one.",
+        "The uniform convergence claim for continuous data uses bounded continuous initial values. The two test data are strictly positive and continuous."
+      ],
+      "locator": "Published pp. 273–274, Theorem 2 and (3)–(7). The density condition (H) is on p. 272.",
+      "scope": "The fixed profile in (7) follows at a simple first level. At a multiple level the projection is the canonical choice. The example concerns a profile fixed independently of the initial datum.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2",
+      "importance": "The eigenvalue still gives the exact decay rate when the first eigenspace has dimension greater than one.",
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "sourceVersion": "Published version (2006)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The kernel assumptions in (H) do not require positivity near the origin. The example also satisfies the positive quadratic Fourier expansion mentioned after (H).",
+        "The actual mild orbit is lifted to the square space. Continuous representatives give a pointwise uniform statement on the open set, without asserting a continuous extension by zero.",
+        "The separately checked theorem independent supplies an example. On $(-1,1)$ an admissible radial density supported on $2\\le |z|\\le4$ gives this last case and nonproportional limits for $1$ and $2+x$."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "A7-t3@2",
+      "visibility": "public",
+      "paperId": "A7",
+      "version": 2,
+      "title": "Conserved mass and the uniform threshold profile for restricted diffusion",
+      "statement": "Equation (8) has a unique mild solution in $C([0,\\infty);L^1(\\Omega))$, with constant integral. Write $w=u-\\bar u_0$, $b=\\beta_1$ from (9), $Kf(x)=\\int_\\Omega J(x-y)f(y)\\,dy$, $h=K1-b\\ge0$ and $v(t)=e^{bt}w(t)$. For square-integrable data,\n\\[\n \\|w(t)\\|_2\\le e^{-bt}\\|w(0)\\|_2,\\qquad v(t)\\to q\\quad\\text{in }L^2,\n\\]\nwhere $q$ is the orthogonal projection of $w(0)$ onto $\\{z:Kz=hz\\}$. For bounded data $\\|v(t)\\|_\\infty\\le\\|w(0)\\|_\\infty+Ct$ and\n\\[\n \\|v(t)-(1-e^{-th})q\\|_\\infty=o(t),\\qquad\n \\lim_{t\\to\\infty}\\frac{\\|v(t)\\|_\\infty}{t}\n =\\inf_{\\delta>0}\\operatorname*{ess\\,sup}_{h\\le\\delta}|Kq|.\n\\]\nUse zero for the height on a null set. If $h\\ge\\delta>0$ almost everywhere, $v$ stays bounded and converges to $q$ in $L^\\infty$.",
+      "assumptions": [
+        "Use a nonempty bounded open $\\Omega\\subset\\mathbb R^N$, $N\\ge1$, and a continuous even nonnegative kernel. Only its values on the difference set enter (8).",
+        "Take $L^1$ data for well-posedness and conservation. The $L^2$ and uniform conclusions specify their own data classes. All uniform norms are essential suprema."
+      ],
+      "locator": "Published p. 274, Theorem 3 and (8)–(11), with Lemma 4.2 and (27)–(30) on pp. 287–289",
+      "scope": "The variational exponent may vanish. The pure exponential uniform bound is included under a strict gap to the smallest row mass. At equality the formula determines the linear term, including when it is zero.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3",
+      "importance": "This separates the variational exponent, a possible threshold mode and the uniform size of the projected load.",
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "sourceVersion": "Published version (2006)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The proof of (30) uses a convolution of two exponentials. Equal exponents produce a factor of time. The projection formula quantifies the term that can remain after division by time.",
+        "Vanishing of the linear coefficient alone gives sublinear growth of the rescaled uniform norm. It gives no boundedness assertion at the threshold."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "A7-t4-2@2",
+      "visibility": "public",
+      "paperId": "A7",
+      "version": 2,
+      "title": "Linear loss in the uniform rate on a strictly interacting five-ball",
+      "statement": "There is a continuous compactly supported radial probability density $J$ on $\\mathbb R^5$ with a positive quadratic Fourier coefficient and $\\inf_{x,y\\in\\Omega}J(x-y)>0$ on the open unit ball $\\Omega$. For $u_0(x)=|x|^2$ in (8) the mean is $5/7$. The variational constant $b=\\beta_1$ of (27) satisfies $b=\\int_\\Omega J(-y)\\,dy>0$. The $L^2$ bound (29) holds, while\n\\[\n \\lim_{t\\to\\infty}\\frac{e^{bt}}t\\|u(t)-5/7\\|_\\infty=L>0 .\n\\]\nThus for every finite $C\\ge0$ the bound in (30) fails at every sufficiently large time. The factor $1+t$ in the general uniform estimate at this exponent cannot be replaced by $o(t)$.",
+      "assumptions": [
+        "Use Lebesgue measure on the open unit ball in dimension five, $V=|\\Omega|$, $q(x)=|x|^2$. Write $D=q(q+a)$, $I_j=\\int_\\Omega q^j/D$, $m=I_1/I_0$. Choose $0<a\\le1/2$ so that $I_2-m I_1=5V/14$. Existence of this parameter is part of the construction.",
+        "Set $J(z)=c[2-(2-a)|z|^2+|z|^4]\\max(0,\\min(1,3-|z|))$ with $c$ making the total mass one. Use the unique mild solution of the restricted equation."
+      ],
+      "locator": "Published pp. 287–289, Theorem 4.2, (27)–(31), with (8), (9) and (11) on p. 274",
+      "scope": "The counterexample concerns only the uniform estimate at the exact variational exponent in (30) and (11). It leaves (29) intact. It has a strictly positive gap to zero and zero gap to the minimum row mass.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.2",
+      "importance": "The example attains the order of the general threshold bound under full internal interaction, on a smooth connected domain.",
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "sourceVersion": "Published version (2006)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The convolution at the end of the proof on p. 289 gives a time factor when the row mass equals the spectral exponent. Here the minimum is attained at just the origin. The obstruction is an essential supremum on neighborhoods of that point.",
+        "The proof compares the Rayleigh quotient against all centered functions, including nonradial modes. The continuous datum excites an unbounded square-integrable eigenfunction."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "A7-t5-1@2",
+      "visibility": "public",
+      "paperId": "A7",
+      "version": 2,
+      "title": "The logarithmic heat clock and the zero-coefficient boundary",
+      "statement": "Let $c$ be the limit of $(1-\\widehat J(\\eta))/(|\\eta|^2\\log(1/|\\eta|))$. Then $c\\ge0$. With $U$ the jump solution and $V$ the heat solution of diffusivity $c/2$ for the same datum,\n\\[(t\\log t)^{N/2}\\|U(t)-V(t\\log t)\\|_\\infty\\to0\\quad\\Longleftrightarrow\\quad c>0\\ \\text{or}\\ u_0=0.\\]\nFor $c=0$ and $u_0\\ne0$ the scaled discrepancy tends to $+\\infty$.",
+      "assumptions": [
+        "Take $N\\ge1$, a real even nonnegative kernel of unit mass, and a real integrable datum with integrable Fourier transform. Use angular frequency for the finite limit $c$ and the same continuous inverse-transform representatives for both evolutions.",
+        "The quotient expansion is read literally, allowing $c=0$. The non-power example is on $\\mathbb R$, where an even kernel is radial."
+      ],
+      "locator": "Published pp. 289–290, §5 first extension and Theorem 5.1, with (H) on p. 272",
+      "scope": "If the logarithmic term is required to be nonzero, the positive branch gives the asserted heat comparison. The example tests the quotient expansion alone, with a kernel outside the power class. It imposes no specific pointwise tail equivalent.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.1",
+      "importance": "Distinguish a positive logarithmic leading term from a smaller loss that satisfies the same expansion with zero coefficient.",
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "sourceVersion": "Published version (2006)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The discussion on p. 289 describes a departure from the power expansion. The constructed density lies outside that power class. No conclusion about a strictly positive logarithmic coefficient is refuted.",
+        "With zero diffusivity the comparison flow is stationary. Both flows in the formal statement are the prescribed Fourier solutions. The diverging branch holds for every nonzero admissible datum.",
+        "The separately checked theorem nonpower_example supplies an example. The zero logarithmic coefficient occurs even for a continuous strictly positive radial density with no positive-coefficient power expansion of (2)."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "N11-t5@2",
+      "visibility": "public",
+      "paperId": "N11",
+      "version": 2,
+      "title": "When are the spectral bounds sharp?",
+      "statement": "Put $D=\\operatorname{diag}A$, $H=h/h_{\\min}$ and $p=2s/d$. The eigenvalues of $A$ lie in $[cN^{-p}h_{\\min}^{d-2s},Bh^{d-2s}]$. Those of $D^{-1}A$ lie in $[cN^{-p},B]$. For the ratio $\\kappa$ of largest to smallest eigenvalue, \\[\\kappa(A)\\le K H^{d-2s}N^p,\\qquad\\kappa(D^{-1}A)\\le K N^p.\\] Local mesh comparability alone does not give either reverse bound. On the fixed unit right triangle, for every $0<s<1/2$, there is a sequence with $h\\to0$ and $N\\to\\infty$ on which both ratios divided by their displayed scales tend to zero. On uniform refinements of that triangle both ratios have order $N^s$.",
+      "assumptions": [
+        "Use $0<s<1$, $2s<d$ and the zero-extended continuous piecewise affine nodal basis on the body with $N>0$ unknowns. Use the paper's boundary-node convention. The basis on each closed cell is continuous, with zero boundary values required when $2s\\ge1$.",
+        "Use shape-regular meshes with local size comparability at a shared free node, bounded cell overlap, the stated inball and diameter bounds, and matching planar faces for the boundary integral. The constants in the upper estimates depend only on dimension, order and mesh quality.",
+        "Sufficient extra hypotheses for both reverse bounds are $H\\le Q$, a fixed upper bound on body volume, and a fixed $R>0$ such that for $h\\le R$ the hats sum to one on some ball of radius $5R$. Constants in the reverse bounds can also depend on these three bounds."
+      ],
+      "locator": "arXiv:1708.03912v1, pp. 6–7 and 14, Theorem 5 and (25)–(26).",
+      "scope": "The spectral intervals and upper orders hold uniformly. The extra hypotheses give matching lower orders in every admissible dimension and order. The two explicit mesh sequences distinguish local from global comparability. The left-scaled matrix is similar to its symmetric scaling. Its spectral ratio does not measure singular values.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5",
+      "importance": "Diagonal scaling removes the explicit grading factor from the upper estimate. Local comparability still leaves open how many nodes lie at each scale.",
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "sourceVersion": "arXiv:1708.03912v1 (2017)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The revision separates the upper interpretation of (25)–(26) from a uniform two-sided interpretation. The graded example rules out only the reverse inequalities under the local hypotheses. It leaves the spectral intervals and the upper estimates intact.",
+        "The sequences and the sufficient conditions for reverse estimates are additional results. For each fixed order below one half the same sequence defeats every positive lower constant for both formulas. No claim is made about failure for orders at or above one half."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "B8-t4-1@2",
+      "visibility": "public",
+      "paperId": "B8",
+      "version": 2,
+      "title": "Fractional evolution with exterior data and explicit signs",
+      "statement": "With the sign of the generator (4.4), every $u_0\\in V_c$ has a unique energy solution on $[0,T]$. It belongs to $L^\\infty(0,T;V_c)\\cap H^1(0,T;L^2(\\mathbb R))$, with zero exterior values and uniformly bounded energy at every time. With the positive weak sign obtained from the two displayed Marchaud differences on p. 349 and (4.5), there is, for each $0<\\alpha<1$, a datum of energy at most one on $(0,1)$ for which no absolutely continuous solution exists for any $T>0$. For $1/2<\\alpha<1$, the unit pulse is also such a counterexample to existence.",
+      "assumptions": [
+        "Fix $0<\\alpha<1$, $T>0$ and $D=(L,R)$. Use real $L^2(\\mathbb R)$, infinite range and $a=b=1/2$ in (4.2). Put $k(x,y)=\\alpha |x-y|^{-1-\\alpha}/(4\\Gamma(1-\\alpha))$ off the diagonal. Let $E(u,v)$ integrate $(u(x)-u(y))(v(x)-v(y))k(x,y)$ over $\\mathbb R^2$. The space $V_c$ consists of functions with $E(u,u)<\\infty$ that vanish almost everywhere outside $D$.",
+        "Take an absolutely continuous $L^2$ path given by its initial value $u_0$ plus the Bochner integral of its velocity. Require $u(t)\\in V_c$ and $\\langle v,u'(t)\\rangle=\\pm E(u(t),v)$ for every $v\\in V_c$ at almost every time. The generator uses the minus sign. The plus sign corresponds to the average of the Marchaud differences with numerator $u(x)-u(y)$."
+      ],
+      "locator": "2015 published version, pp. 349–352, Marchaud definitions, (4.1)–(4.5), Theorem 4.1 and its proof",
+      "scope": "The statements use the variational realization on the full line with exterior zero values. Direct identification of the Marchaud pair with the form is proved when the tested integral is absolutely integrable. No pointwise regularity or authorial intent is assumed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "importance": "This distinguishes a well-posed volume-constrained diffusion from the reverse evolution under the two sign conventions in the same text.",
+      "sourceUrl": "https://stt.msu.edu/users/mcubed/FCAAnonlocal.pdf",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "For the symmetric intensity, exchanging the two variables contributes a factor of one half to the form. The two displayed Marchaud differences have the opposite order of subtraction from (4.4).",
+        "The assertion concerns this edition and the specified weak formulations. The proof of existence uses the dissipative sign. The positive-sign obstruction is on the interval itself and needs no assumption about the spectrum."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "M10-t2-1@2",
+      "visibility": "public",
+      "paperId": "M10",
+      "version": 2,
+      "title": "Phase uniqueness and the freedom in the chemical potential",
+      "statement": "For fixed data any two solutions in the stated class have the same phase $u$ on $[0,1]$ and the same gradient $\\nabla\\mu$ almost everywhere. At almost every time when $u(t)$ is nonzero as an $L^2$ field the two triples agree. In particular a nonzero initial mean implies uniqueness of the entire triple. For zero initial phase the full solution set, up to null sets, is \\[ (u,\\mu,\\xi)=(0,s(t),s(t)),\\qquad |s(t)|\\le 1, \\] with arbitrary measurable $s$. Both $s=1$ and $s=-1$ solve the same problem at every positive radius. Thus hypotheses (H1)–(H4) and (2.15) alone do not give the printed uniqueness of triples.",
+      "assumptions": [
+        "Use $T=1$ on the unit flat torus of dimension two or three. Take $\\beta=\\Pi=0$ and $\\gamma=\\partial|\\cdot|$. Use the radial kernel in (1.6) with the H2 normalization, support and concentration. The explicit profiles below are integrable. The argument also works for any nonnegative kernel for which both bond representations apply.",
+        "Use Definition 1 with the $L^2$-continuous phase representative, the absolutely continuous time pairings in (2.13) and the pointwise and tested actions of $B_\\varepsilon$ on pp. 631–632. The two solutions being compared have identical initial phase."
+      ],
+      "locator": "Published pp. 630–632 and 634–635, (H1)–(H4), Definition 1, (2.13), (2.15) and Theorem 2.1. See also §3.4, pp. 644–645.",
+      "scope": "This is a uniqueness criterion and a classification of the zero-data solutions in a specified subclass. It leaves general existence, estimates with different drifts and other graphs open.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.1",
+      "importance": "A solver may agree exactly on the phase while reporting different chemical potentials. The classification identifies when those differences can occur.",
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The stability inequality on p. 635 controls the phase. The two stationary triples have identical phases and satisfy that estimate.",
+        "The graph admits a full interval of selections at zero. No condition fixing the spatial mean of the potential appears in Definition 1."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "M10-t2-2@2",
+      "visibility": "public",
+      "paperId": "M10",
+      "version": 2,
+      "title": "A strong phase limit with two different local selections",
+      "statement": "The data below satisfy (2.15)–(2.18). At each positive radius there is a unique nonlocal triple \\[ (u_\\varepsilon,\\mu_\\varepsilon,\\xi_\\varepsilon)=(\\varepsilon s(\\varepsilon),s(\\varepsilon),s(\\varepsilon)). \\] The phase tends to zero strongly in $C([0,1];L^2)\\cap L^2_tH^1_x$ with identically zero time derivative. Neither $\\mu_\\varepsilon$ in $L^2_tH^1_x$ nor $\\xi_\\varepsilon$ in $L^2_tL^2_x$ has a weak limit along all radii. Every sequence approaching zero has a subsequence converging to a local solution. Both $(0,1,1)$ and $(0,-1,-1)$ occur. More generally, for spatially and temporally constant nonzero states near zero radius, a weak limit of the graph selection exists exactly when its sign eventually stabilizes.",
+      "assumptions": [
+        "Use $T=1$ on the unit flat torus of dimension two or three. Take $\\beta=\\Pi=0$ and $\\gamma=\\partial|\\cdot|$. Use the radial kernel in (1.6) with the H2 normalization, support and concentration. The explicit profiles below are integrable. The argument also works for any nonnegative kernel for which both bond representations apply.",
+        "For $n=0,1,\\dots$ set $s(\\varepsilon)=1$ at $\\varepsilon=(2n+2)^{-1}$ and $s(\\varepsilon)=-1$ elsewhere. Let $u_{0,\\varepsilon}=\\varepsilon s(\\varepsilon)$ throughout the domain and $u_0=0$."
+      ],
+      "locator": "Published pp. 634–635, Definitions 1–2, Theorem 2.2 and (2.15)–(2.18). Compare §4, pp. 645–647.",
+      "scope": "Full-family auxiliary convergence under the displayed data assumptions. The phase conclusion holds in the example. The argument does not challenge convergence along subsequences.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "A uniquely determined approximate triple can approach more than one local triple, even when the phase error is uniformly small.",
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This tests a full-family reading under the listed data conditions. If a unique local triple is imposed as a separate additional assumption, the example does not satisfy it. If convergence is understood after extraction, the example satisfies that conclusion.",
+        "The construction is consistent with the subsequences used in the proof. At each positive radius the nonlocal solution is unique, so the effect cannot be removed by changing nonlocal selections."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "M10-t2-4@2",
+      "visibility": "public",
+      "paperId": "M10",
+      "version": 2,
+      "title": "Uniform bounds for every initial selection and failure of full-family weak-star limits",
+      "statement": "The family below satisfies (2.15)–(2.23), including the bound over all admissible initial selections. The phase tends uniformly to zero in spatial $L^2$ with zero derivative and zero spatial gradient. Each chemical potential has zero Hessian. Still, neither $\\mu_\\varepsilon$ in $L^\\infty_tH^1_x$ nor $\\xi_\\varepsilon$ in $L^\\infty_tL^2_x$ admits a weak-star limit along all radii. There is also no full-family weak limit of $\\mu_\\varepsilon$ in $L^2_tH^2_x$. Every null sequence of radii has a subsequence with constant auxiliary fields and a valid local limit.",
+      "assumptions": [
+        "Use $T=1$ on the unit flat torus of dimension two or three. Take $\\beta=\\Pi=0$ and $\\gamma=\\partial|\\cdot|$. Use the radial kernel in (1.6) with the H2 normalization, support and concentration. The explicit profiles below are integrable. The argument also works for any nonnegative kernel for which both bond representations apply.",
+        "For $n=0,1,\\dots$ set $s(\\varepsilon)=1$ at $\\varepsilon=(2n+2)^{-1}$ and $s(\\varepsilon)=-1$ elsewhere. Let $u_{0,\\varepsilon}=\\varepsilon s(\\varepsilon)$ throughout the domain and $u_0=0$."
+      ],
+      "locator": "Published pp. 635–636, Theorem 2.4 and (2.19)–(2.23). Compare §5, p. 649.",
+      "scope": "The counterexample concerns the full-family reading of the auxiliary convergence only. It has all the indicated regularity and the strengthened phase convergence.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.4",
+      "importance": "Bounds on all allowed initial potentials at positive radius do not prescribe a selection for the limiting zero phase.",
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This tests a full-family reading under the listed data conditions. If a unique local triple is imposed as a separate additional assumption, the example does not satisfy it. If convergence is understood after extraction, the example satisfies that conclusion.",
+        "The construction is consistent with the subsequences used in the proof. At each positive radius the nonlocal solution is unique, so the effect cannot be removed by changing nonlocal selections."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "M11-t3-2@2",
+      "visibility": "public",
+      "paperId": "M11",
+      "version": 2,
+      "title": "Which load norm controls the viscous Neumann phase?",
+      "statement": "Write $w=u_1-u_2$, $h=g_1-g_2$, $H=L^2(\\Omega)$ and $V=H^1(\\Omega)$. For equal initial means and any $s,t\\in[0,T]$, \\[ \\|w(s)\\|_{V^*}^2+\\tau\\|w(t)\\|_H^2+\\int_0^T E_\\varepsilon(w)\\le 3 e^{(1+2L)T/\\tau}\\Big((C^2+\\tau)\\|w(0)\\|_H^2+\\|h\\|_{L^2_tH}^2\\Big). \\] Equal data determine the phase uniquely and also the two auxiliary fields when $\\gamma$ is single-valued. With the printed $L^2_tV^*$ load norm, even the terminal $H$ estimate fails for fixed coefficients and zero initial data.",
+      "assumptions": [
+        "Compare solutions of (3.11)–(3.16) with the same positive viscosity $\\tau=\\tau_\\varepsilon$, kernel and potential, using the tested balance, the pointwise and form actions of the bond operator and the absolutely continuous $H$ phase traces. The graph is monotone and $\\Pi(0)=0$ with Lipschitz constant $L$. Use the unnormalized volume on a bounded smooth domain of dimension two or three.",
+        "For the equal-mean estimate let $C$ satisfy $\\|z-\\bar z\\|_H\\le C\\|\\nabla z\\|_H$ on $V$. The identical-data uniqueness conclusion does not require this inequality. The obstruction uses the unit ball, $\\varepsilon=2$, $T=\\tau=1$, $\\gamma(r)=\\{0\\}$ and $\\Pi=0$."
+      ],
+      "locator": "Published pp. 123–125, (2.1) and the operator domains. Theorem 3.2, pp. 130–131, (3.9)–(3.16) and the last display on p. 130. Compare §4.4, p. 139.",
+      "scope": "This version proves stability with a spatial L² load, phase uniqueness, conditional auxiliary uniqueness, and an obstruction to the stated dual-load bound. General existence for prescribed data is separate.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "importance": "This separates the data topology needed for stability from the weaker norm in which a phase may be observed. The corrected estimate allows the two uniform norms to be maximized independently.",
+      "sourceUrl": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "sourceVersion": "Published version (2021)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The last display on p. 130 takes the forcing difference in the dual of the local H¹ space. The right side of the tested identity in §4.4 pairs this load with the nonlocal phase difference. That phase need not have a controlled local H¹ norm.",
+        "The domain, positive kernel, horizon and viscosity are fixed before any proposed stability constant. Only the data and solution depend on that constant. Both comparison solutions start at zero."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "M11-t3-3@2",
+      "visibility": "public",
+      "paperId": "M11",
+      "version": 2,
+      "title": "Two Neumann limits for one phase, including vanishing viscosity",
+      "statement": "For every positive viscosity family $\\tau_\\varepsilon\\to\\tau\\ge0$ the data below have a unique nonlocal triple \\[ (u_\\varepsilon,\\mu_\\varepsilon,\\xi_\\varepsilon)=(\\varepsilon s(\\varepsilon),s(\\varepsilon),s(\\varepsilon)). \\] The phase converges uniformly in time in $H$ to the unique zero phase and all its time derivatives of order one vanish. Every sequence of radii tending to zero admits a subsequence with a local solution as its limit. Both $(0,1,1)$ and $(0,-1,-1)$ occur. There is no full-family weak limit of $\\mu_\\varepsilon$ in $L^2_tV$ or $\\xi_\\varepsilon$ in $L^2_tH$, nor of $\\mu_\\varepsilon$ in $L^2_tW$ for positive limiting viscosity. For nonzero constant states near zero radius the weak limit of the selection exists exactly when its sign eventually stabilizes.",
+      "assumptions": [
+        "Take a smooth bounded domain in dimension two or three and $T=1$. Use the even radial kernels of §2.1 with the prescribed mass and concentration. Put $\\Pi=0$, $\\gamma=\\partial|\\cdot|$ and $g_\\varepsilon=g=0$.",
+        "For $n=0,1,\\dots$ set $s(\\varepsilon)=1$ at $\\varepsilon=(2n+2)^{-1}$ and $s(\\varepsilon)=-1$ elsewhere. Let $u_{0,\\varepsilon}=\\varepsilon s(\\varepsilon)$ throughout the domain and $u_0=0$."
+      ],
+      "locator": "Published pp. 123–125, §2.1–2.2 and pp. 130–131, Theorem 3.3, (3.1)–(3.20). Compare the extractions in §5, pp. 141 and 145.",
+      "scope": "The obstruction is to full-family auxiliary convergence under the listed assumptions. It preserves phase uniqueness, phase convergence and the subsequence conclusions in both viscosity regimes.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.3",
+      "importance": "Vanishing viscosity creates no new ambiguity in this example. The same selection issue is already present at fixed positive viscosity.",
+      "sourceUrl": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "sourceVersion": "Published version (2021)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Theorem 3.3 specifies uniqueness for the phase. Neither auxiliary limit is fixed by the resulting zero phase. Both limiting selections satisfy the local graph relation and the Neumann condition.",
+        "If the auxiliary convergences are read after extraction, this example verifies them. At each positive radius it has a unique triple."
+      ],
+      "priority": "support",
+      "section": "theory",
+      "claimKind": "theorem"
+    },
+    {
+      "id": "G7-t1@2",
+      "visibility": "public",
+      "paperId": "G7",
+      "version": 2,
+      "title": "Uniform collapse on the unlabelled circle at the one-dimensional endpoint",
+      "statement": "Almost surely all sufficiently large graphs have distinct vertices, paths to the labels and a unique solution of (19). On the unlabelled vertices\n\\[\n \\max_{1\\le i\\le n}|u_n(x_i)-1/2|\\longrightarrow0 .\n\\]\nOn that same event, for every function $v$ continuous at $0$ with $v(0)=0$, this maximum with $v(x_i)$ in place of $1/2$ exceeds $1/4$ for all sufficiently large $n$. Thus (21) with the trace in (22) fails at this endpoint.",
+      "assumptions": [
+        "Read arXiv:1711.10144v4, pp. 6–8, literally at $d=1,p=2$. The vertices are the first $n$ of one infinite sequence of independent uniform samples on $\\mathbb R/\\mathbb Z$, together with the points $0,1/2$ labelled $0,1$. Use circle distance, $\\Phi(s)=(2-s)_+^3$, $s_0=\\theta=1/2$, and (13)–(19).",
+        "Take any positive $h_n\\to0$ satisfying $nh_n^5/\\log n\\to\\infty$ as in (20). One example is $n^{-1/6}$ for positive $n$."
+      ],
+      "locator": "arXiv:1711.10144v4, PDF pp. 6–7, (10)–(22), Theorem 1",
+      "scope": "The endpoint lies in the printed range d < p. The argument concerns this edition and dimension one. It makes no assertion about p > 2 or the range p > d ≥ 2 in Theorem 7.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1",
+      "importance": "A quantitative uniform limit for all unlabelled values identifies the obstruction even when the graph is connected to the labels.",
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "sourceVersion": "arXiv:1711.10144v4 (2018)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "At p = 2 the infinity term vanishes. Every label persists on the graph, yet both have vanishing influence on local variation among the free values.",
+        "Lemma 4 later assumes p > 2. If such a restriction is imposed throughout, this example lies outside the restricted theorem."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "G7-t2@2",
+      "visibility": "public",
+      "paperId": "G7",
+      "version": 2,
+      "title": "Vanishing probability of the discrete Hölder estimate at p = 2 on the circle",
+      "statement": "For every fixed $\\alpha>0$, $C>0$, the outer probability that (19) lacks a unique solution or that some solution satisfies\n\\[\n |u_n(x)-u_n(y)|\\le C\\big(d(x,y)^\\alpha+h_n^\\alpha\\big)\n \\quad\\text{for all vertices } x,y\n\\]\nis eventually at most $n^{-2}$. It tends to zero. For every $\\delta>0$ the proposed lower bound $1-\\exp(-\\delta nh_n^5+C\\log n)$ tends to one. For each fixed $\\alpha,C$, almost surely every solution violates the estimate for all sufficiently large $n$.",
+      "assumptions": [
+        "Read arXiv:1711.10144v4, pp. 6–8, literally at $d=1,p=2$. The vertices are the first $n$ of one infinite sequence of independent uniform samples on $\\mathbb R/\\mathbb Z$, together with the points $0,1/2$ labelled $0,1$. Use circle distance, $\\Phi(s)=(2-s)_+^3$, $s_0=\\theta=1/2$, and (13)–(19).",
+        "Take any positive $h_n\\to0$ satisfying $nh_n^5/\\log n\\to\\infty$ as in (20). One example is $n^{-1/6}$ for positive $n$."
+      ],
+      "locator": "arXiv:1711.10144v4, PDF p. 8, Theorem 2, (23), and pp. 6–7, (10)–(20)",
+      "scope": "This is a counterexample under the printed assumptions in the one-dimensional p = 2 case, including the stated range 0 < α < 1. It does not cover d ≥ 2 or p > 2.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2",
+      "importance": "The issue persists for every fixed positive exponent even if arbitrary constants are allowed in the proposed estimate.",
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "sourceVersion": "arXiv:1711.10144v4 (2018)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The probability upper bound allows every sample where unique solvability fails. The comparison with (23) therefore requires no convention for selecting solutions on these samples.",
+        "Lemma 4 assumes p > 2. Restricting the premise accordingly excludes this endpoint."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "G7-t8@2",
+      "visibility": "public",
+      "paperId": "G7",
+      "version": 2,
+      "title": "Mean of the variational graph operator with the sign and weight of (66)",
+      "statement": "Write $S_{\\mathcal O}$ for the exact contribution of fixed vertices to (66) and $m_p=\\int_{\\mathbb R^d}\\Phi(|z|)|z_d|^p\\,dz$. At a fixed test point $x$ there is a single coefficient $R$ independent of $n$ with\n\\[\n \\mathbb E\\Delta_p^G U(x)=S_{\\mathcal O}\n -\\frac{m_p}{2f(x)}\\,\\operatorname{div}(f^2|\\nabla U|^{p-2}\\nabla U)(x)\\,nh^{d+p}\n +R\\,nh^{d+p+1}.\n\\]\nThe bound on $|R|$ below is uniform in $h$ for uniform derivative bounds. The fixed contribution vanishes if each other fixed point is at distance at least $2h$.",
+      "assumptions": [
+        "Let $p\\ge3$ be real, $d\\ge1$, $0<h\\le1/4$. Use the flat chart at $x$ on a compact metric space with the density change of variables of the flat torus up to radius $1/2$. Use continuous bounded nonnegative $\\Phi$ vanishing for $s\\ge2$, with increments $U(x)-U(y)$ and one factor of $\\Phi$.",
+        "Use the first $n$ samples at the prescribed law and the fixed vertex sum. Identical marginals suffice for the indexed sum. Assume a positive density at $x$, with $f,Df,D^2 f$ bounded by $F$ in the chart. The test is continuous with a $C^3$ chart lift. Bound its first and second derivatives at $x$ by $\\beta$, and the derivative of its second directional derivative by $\\beta|z|^2$ in direction $z$ on the $2h$ ball."
+      ],
+      "locator": "arXiv:1711.10144v4, PDF pp. 31–35, Appendix A, (66)–(76), especially (67)–(69)",
+      "scope": "This correction treats the variational graph operator. It covers the expectation at a fixed test point, including zero gradient. The printed proof instead takes the opposite increment and the p-th power of the weight.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 8",
+      "importance": "The sign and the kernel moment persist in the continuum operator. The example makes the sign error detectable without any expansion.",
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "sourceVersion": "arXiv:1711.10144v4 (2018)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Theorem 8 is checked against the displayed (66). The proof on p. 32 and the coefficient on p. 34 correspond to a different convention. The exact term for fixed labels is kept separate from the random sample.",
+        "The cubic error in (69) for the first-order Taylor expansion is already false at p = 3 and expansion point zero. The replacement uses a quadratic estimate.",
+        "The separately checked theorem incompatible supplies an example. The printed positive leading term fails even for a smooth periodic test at $p=4$."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "G8-t4-1@2",
+      "visibility": "public",
+      "paperId": "G8",
+      "version": 2,
+      "title": "Hölder control at a label, including the connected Lipschitz case",
+      "statement": "Fix a label $z$. For some $c,J,C>0$ the outer probability of failure is at most $Jn\\exp(-cnh^{d+2})$. Off this exceptional set, for every finite $\\zeta\\ge1+h^{-\\alpha}$ there is a solution of (15) in $[-M,M]$, and every solution in that range satisfies\n\\[\n |u(x)-u(z)|\\le C\\bigl(|x-z|^\\beta+\\sqrt n\\,h^{1+\\alpha/2}\\bigr)\n\\]\nat all sampled and labeled vertices. The estimate includes any solution unique on the vertices. Under the connected-domain conditions below, existence, uniqueness on the graph and the estimate for every solution hold together with the same form of probability bound.",
+      "assumptions": [
+        "Take $n$ iid points from a Borel probability density $f$ on $\\mathbb R^d$, $d\\ge1$, with a finite upper bound. Fix distinct labels in an open set $\\Omega$ and $M\\ge\\max_j|g_j|$. Take a nonnegative weight $\\gamma$ off the labels, continuous on $\\Omega\\setminus\\Gamma$. Near $z$, assume $f$ is Lipschitz with positive lower bound and $\\gamma(y)=1+(p/|y-z|)^\\alpha$ off the labels, $p>0$.",
+        "Use the finite indexed graph in (15) with weight $\\zeta$ on the labels and $\\min\\{\\gamma,\\zeta\\}$ elsewhere. The bounded measurable radial kernel is nonincreasing on $[0,\\infty)$, at least one through radius one and zero from radius two on. Take $\\alpha\\ge0$, $0<\\beta<\\alpha+2-d$, $0<h\\le1$, $nh^d\\ge1$.",
+        "For the all-solutions conclusion take a bounded connected open $\\Omega$ with Lipschitz graph charts, $f\\in C^1(\\Omega)$ bounded between positive constants and zero outside. Assume $\\gamma>0$ off the labels in $\\Omega$ and (11) in a neighborhood of the label set using its actual distance."
+      ],
+      "locator": "arXiv:1810.04351v2, pp. 4–5, (8)–(16), p. 23, Theorem 4.1, (60), and §4.1, Lemmas 4.6 and 4.8 and Proposition 4.7",
+      "scope": "The range bound specifies which solutions are covered on a possibly disconnected graph. The connected-domain proof establishes uniqueness on the sampled and labeled vertices. Functions away from the graph are immaterial.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "importance": "This proves the estimate at the labels without relying on an unrestricted boundary consistency bound.",
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "sourceVersion": "arXiv:1810.04351v2 (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The version distinguishes the bounded solution on a general graph from uniqueness under the connected-domain hypothesis used in the discussion of Proposition 4.7. The kernel endpoint η(2)=0 is explicit.",
+        "The quantitative event is simultaneous in all finite caps. Its exponent uses a moment tolerance of order h, with no global consistency requirement near the boundary."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "G8-t4-5@2",
+      "visibility": "public",
+      "paperId": "G8",
+      "version": 2,
+      "title": "Interior consistency with the density modulus and failure at the rim of a disk",
+      "statement": "With probability at least $1-2(1+d+d^2)n\\exp(2-nh^d(\\delta h)^2)$ the following bound holds simultaneously at all selected sample centers and for all admissible weights and tests:\n\\[\n \\left|GL_{n,h,\\infty}\\phi-\\tfrac12\\sigma_\\eta f^{-1}\\operatorname{div}(\\gamma f^2\\nabla\\phi)\\right|\n \\le K\\left[d\\,aT\\delta+\\tfrac{d^2}2(aJ+2lT)\\delta h+aUh+lJh+wT\\right].\n\\]\nHere $a=AF$, $l=AF+FL/2$ and $w=AD+FhR/2+(L+hR)(F+D)h/2$.",
+      "assumptions": [
+        "Let $n,d\\ge1$, $h,\\delta>0$, $\\delta h\\le1$. Take iid samples from a Borel probability density $f$ on $\\mathbb R^d$. Select a measurable set of centers whose entire open $2h$ balls have $f\\ge b>0$. The radial profile is measurable, between $0$ and $B$ with $B>0$, and zero from radius $2$ on. Use the sample sum in (65), or the uncapped operator at distance $>2h$ from every label.",
+        "On the ball assume $\\gamma\\in C^2$, $\\phi\\in C^3$ and differentiable $f$. At the center bound $|\\gamma|,2\\|D\\gamma\\|$ by $A,L$ and $|f|,2\\|Df\\|$ by $F$. Bound $2\\|D^2\\gamma\\|$ on the ball by $R$ and twice the variation of $Df$ from the center by $D$. Take $T,J,U$ bounding twice the first and second derivative norms of $\\phi$ and four times its third derivative norm, respectively. All bounds are nonnegative."
+      ],
+      "locator": "arXiv:1810.04351v2, PDF pp. 4–5, (8)–(16), and pp. 24–25, Theorem 4.5, (64)–(68)",
+      "scope": "The positive result selects full kernel balls and keeps the actual gradient modulus. The negative result applies to the unrestricted selection printed in (65). It uses a smooth weight away from the two labels and a constant density in the disk.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.5",
+      "importance": "The result isolates the random error, the deterministic density variation and the geometric loss caused by cutting the kernel ball.",
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "sourceVersion": "arXiv:1810.04351v2 (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "In (10), R measures separation of labels. It gives no lower bound on their distance to the boundary. Page 24 moves to a full ball without imposing the needed interior condition.",
+        "The constant R in the displayed error formula here denotes a Hessian bound. For the label power it scales like distance to the power −α−2 away from the singularity. A Hölder density gradient gives a term of order h^σ.",
+        "The separately checked theorem boundary_failure supplies an example. The full-ball qualification is essential. Under the distance-to-label condition alone, the event in (65) can have outer probability tending to zero, even with uniform sampling on a disk."
+      ],
+      "priority": "support",
+      "section": "theory"
     }
   ],
   "reviews": [
@@ -37067,6 +37788,474 @@
       "evidenceIds": [],
       "scope": "The quasi-uniform coupled limit discussed in Remark 2.",
       "notes": "The counterexample fixes the horizon and varies a three-node geometry. It does not settle this refinement limit. I could not verify a uniform bound on the moment inverses or the discrete stability estimate needed to pass from operator consistency to solution convergence."
+    },
+    {
+      "id": "assessment-A7-t1@2",
+      "visibility": "public",
+      "claimId": "A7-t1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 272–273, Theorem 1 and (2), with the heat comparison of pp. 279–280 The comparison and decay do not require a sign assumption. The integral coefficient applies to signed data. The statement about the norm concerns only the last profile formula in Theorem 1.",
+      "notes": "The signed profile follows from the zero mode. The peak estimate then yields both a quantitative residual and the leading constant in the decay.",
+      "calculation": [
+        "The multiplier of the attractor is nonnegative. The triangle inequality for its inverse transform gives $\\sup_x|G_A(x)|=|G_A(0)|>0$.",
+        "The uniform error relative to the signed profile tends to zero. Apply the triangle inequality with any second coefficient. Evaluation at the origin supplies a matching lower bound.",
+        "Set $k=0$ and use surjectivity of spatial dilation to obtain the height limit. At bounded times the integrable initial Fourier amplitude bounds the inverse transform. Equality $\\int u_0=\\|u_0\\|_1$ characterizes nonnegativity almost everywhere."
+      ],
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-A7-t2@2",
+      "visibility": "public",
+      "claimId": "A7-t2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 273–274, Theorem 2 and (3)–(7). The density condition (H) is on p. 272. The fixed profile in (7) follows at a simple first level. At a multiple level the projection is the canonical choice. The example concerns a profile fixed independently of the initial datum.",
+      "notes": "The proof separates attainment, selection by the initial data and simplicity. It treats the zero internal gain case directly.",
+      "calculation": [
+        "A maximizing sequence for $K$ has a weakly convergent subsequence. Bounded rows and dominated convergence give strong convergence of the gains. Taking the modulus preserves a maximum. For a positivity improving gain the positive and negative parts cannot both be nonzero at a maximum.",
+        "Choose $\\Omega\\subset\\{|x|\\le R\\}$ and use $p(x)=2R^2+1-|x|^2$ on the domain and zero outside. Pairing opposite jumps gives $Kp<p$. Test this against a nonnegative first vector to get $\\lambda_1>0$.",
+        "The limiting projection follows from the midpoint identity. If $\\lambda_1<1$, the constant excess $1-\\lambda_1$ yields uniform convergence. At equality $K=0$. For continuous data the identity $e^tu(t)=u_0+K\\int_0^t e^su(s)\\,ds$ supplies continuous representatives.",
+        "Normalize $(1-||z|-3|)_+$ on the line. Every internal jump has zero weight. Thus the scaled solutions for $1$ and $2+x$ are independent at every time."
+      ],
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-A7-t3@2",
+      "visibility": "public",
+      "claimId": "A7-t3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published p. 274, Theorem 3 and (8)–(11), with Lemma 4.2 and (27)–(30) on pp. 287–289 The variational exponent may vanish. The pure exponential uniform bound is included under a strict gap to the smallest row mass. At equality the formula determines the linear term, including when it is zero.",
+      "notes": "The same mild orbit is used throughout. No discreteness of the spectrum or simplicity of the leading mode is required.",
+      "calculation": [
+        "On the centered trajectory the Rayleigh quotient makes $\\|v\\|_2$ decreasing. Self-adjointness gives $\\langle v(t),v(s)\\rangle=\\|v((t+s)/2)\\|_2^2$. Hence the trajectory is Cauchy. Its limit is stationary and pairs with every stationary vector as the initial datum does.",
+        "Restart at $T$ with $\\sup_{r\\ge T}\\|K(v(r)-q)\\|_\\infty\\le\\varepsilon$. The remainder after subtracting $q+e^{-sh}(v(T)-q)$ at $T+s$ has essential bound $\\varepsilon s$, improved to $\\varepsilon/\\delta$ if $h\\ge\\delta>0$.",
+        "Since $hq=Kq$ is bounded, the restart gives the asserted first-order expansion. Use $a/(1+a)\\le1-e^{-a}\\le\\min(1,a)$ for $a\\ge0$. Estimate separately on $h\\le\\delta$ and $h>\\delta$, and shrink the first set for the matching lower bound."
+      ],
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-A7-t4-2@2",
+      "visibility": "public",
+      "claimId": "A7-t4-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 287–289, Theorem 4.2, (27)–(31), with (8), (9) and (11) on p. 274 The counterexample concerns only the uniform estimate at the exact variational exponent in (30) and (11). It leaves (29) intact. It has a strictly positive gap to zero and zero gap to the minimum row mass.",
+      "notes": "Every normalization is with respect to physical volume. The intermediate value argument, Fourier hypothesis, spectral comparison, excitation of the first mode and late-time violation are verified for the same kernel.",
+      "calculation": [
+        "The ball averages of $q^j$ are $5/(5+2j)$ for $j=-2,-1,1,2$. The continuous weighted variance $I_2-I_1^2/I_0$ starts at $4V/9$. At $a=1/2$ testing the offset $1/3$ gives at most $8V/27$. The target lies strictly between them.",
+        "The row mass is $b+cVD$, $b=cV[2-(2-a)5/7+5/9]$. With $\\psi=(q-m)/D$, one has $\\int\\psi=0$, $\\int q\\psi=5V/14$ and $K\\psi=cV(q-m)$. Thus $\\psi$ is an eigenvector at $b$.",
+        "Subtract a multiple of $\\psi$ so the remainder $z$ has zero integral and zero $q$ moment. The shifted form is unchanged. The even angular part costs at most $(4/5)cV\\int q^2 z_{\\rm even}^2$. The two odd vector moments cost at most $(49/50)cV\\int q^2 z_{\\rm odd}^2$. The remaining loss is $cV\\int Dz^2$. This proves both optimality and simplicity.",
+        "The projection of $q-5/7$ is $A\\psi$, $A=(5V/14)/\\|\\psi\\|_2^2>0$. At the unique row minimum the projected gain has modulus $L=cVAm$. The uniform threshold expansion gives the stated limit and excludes every fixed constant in (30)."
+      ],
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-A7-t5-1@2",
+      "visibility": "public",
+      "claimId": "A7-t5-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 289–290, §5 first extension and Theorem 5.1, with (H) on p. 272 If the logarithmic term is required to be nonzero, the positive branch gives the asserted heat comparison. The example tests the quotient expansion alone, with a kernel outside the power class. It imposes no specific pointwise tail equivalent.",
+      "notes": "The exact criterion follows from uniform decay of the jump orbit, the stationary zero-diffusivity solution and the known positive-coefficient comparison. A Gaussian series supplies a non-power example.",
+      "calculation": [
+        "For every nonzero frequency the jump multiplier tends to zero. The absolute Fourier datum dominates the integral, so the jump solution tends to zero uniformly. If $c=0$, Fourier inversion leaves the initial profile unchanged. A point where it is nonzero gives a positive lower bound on the unscaled discrepancy at large times.",
+        "For $n\\ge1$ put $r_n=e^{n^2}$ and mix the densities $r_n^{-1}\\exp(-\\pi x^2/r_n^2)$ with weights proportional to $r_n^{-2}$. The unnormalized loss terms are $r_n^{-2}(1-\\exp(-r_n^2\\eta^2/(4\\pi)))$. Each fixed finite block forces a lower bound proportional to its length after division by $\\eta^2$.",
+        "Write $L=\\log(1/|\\eta|)$. For $n^2\\le L$ the quadratic bound on a term divided by $\\eta^2L$ is at most $1/(4\\pi n^2)$. For $n^2>L$ the weight bound gives at most $1/n^2$. Dominated summation yields $c=0$. All lower power quotients tend to zero, while the quadratic one diverges. The positive Gaussian datum realizes divergence of the amplified error."
+      ],
+      "sourceUrl": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-B8-t4-1@2",
+      "visibility": "public",
+      "claimId": "B8-t4-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "2015 published version, pp. 349–352, Marchaud definitions, (4.1)–(4.5), Theorem 4.1 and its proof The statements use the variational realization on the full line with exterior zero values. Direct identification of the Marchaud pair with the form is proved when the tested integral is absolutely integrable. No pointwise regularity or authorial intent is assumed.",
+      "notes": "The norm on $V_c$ is represented by the pair consisting of $u$ and its weighted difference. Uniqueness also holds among paths with merely integrable velocity. The explicit pulse need not have energy at most one.",
+      "calculation": [
+        "Symmetrize the tested sum of the two half-line integrals. Its pairing is $E(u,v)$, whereas the row in (4.4) reverses the sign.",
+        "The graph of $u\\mapsto\\sqrt{k(x,y)}(u(x)-u(y))$ with the exterior constraint is closed. Solve an auxiliary evolution on its orthogonal complement and recover the first component by integration. The velocity is square integrable and the graph components are essentially bounded. Closed energy sublevels and continuity extend the bound to all times. Monotonicity gives contraction.",
+        "For the ascending sign the norm of each time increment is nondecreasing. This forces the initial energy to satisfy a finite linear slope bound. A pulse of width $r$ has squared mass $r$ and energy $r^{1-\\alpha}/((1-\\alpha)\\Gamma(1-\\alpha))$. Thus the Rayleigh quotient is unbounded. A Baire argument on a closed energy sublevel rules out the slope bound for some datum. For $\\alpha>1/2$ a midpoint competitor near the left endpoint shows failure for the unit pulse directly."
+      ],
+      "sourceUrl": "https://stt.msu.edu/users/mcubed/FCAAnonlocal.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-C9-t1-17@2",
+      "visibility": "public",
+      "claimId": "C9-t1-17@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv v2, Definition 1.16 and Theorem 1.17, pp. 9 and 21–23, with Theorem 3.3 on p. 19 The completed graph fixes the derivative and the exterior condition up to null sets. The bounded-domain proof needs no extra pointwise potential hypothesis on $\\varphi$. The exterior example uses zero data.",
+      "notes": "For finite convex densities the lower semicontinuity in the second variable follows from continuity there. The exponent $p'$ used for the counterexample also meets the stated subcritical threshold.",
+      "calculation": [
+        "Parametrize the graph by the scalar $L^p$ input of the Bessel potential. The reconstruction identity controls its norm by the sum of the state and gradient norms. The recovery kernel gives an integrable translation majorant, first on smooth tests and then by graph closure. One sufficiently large translation separates the bounded domain from itself. Applied to $u-\\varphi$, this gives control of the full parameter by $M\\|D^su\\|_p+D$.",
+        "Use the Sobolev endpoint below criticality, factor the Bessel multiplier through slightly lower orders at criticality, and use the continuous Morrey representative above it. The resulting linear load is continuous. The growth estimate absorbs that load and bounds all sublevels. Fatou's lemma after subtracting $\\gamma_1$ closes them.",
+        "For the nested convex sublevels approaching the infimum, choose parameters nearly minimizing their $p$-power norms. A scalar midpoint inequality integrated in $L^p$ makes these choices Cauchy. The common limit supplies a minimizer against every competitor in the prescribed graph.",
+        "Choose a nonzero nonnegative smooth bump $\\psi$ compactly supported in the exterior. Set $v_R(x)=R^{s-N/p}\\psi(x/R)$ for $R\\ge1$. The physical gradient scales as $R^{-N/p}D^s\\psi(x/R)$, giving constant $p$-energy. The work scales as $R^{s/2}$ times a strictly positive integral, while $g$ belongs to $L^{p'}$."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-C9-t1-18@2",
+      "visibility": "public",
+      "claimId": "C9-t1-18@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv v2, Theorems 1.17–1.18, pp. 9–10 and 21–24 The completed graph fixes the derivative and the exterior condition up to null sets. The bounded-domain proof needs no extra pointwise potential hypothesis on $\\varphi$. The exterior example uses zero data.",
+      "notes": "The derivative is taken in the gradient variable. In the exterior example, $Q(x,z)=p|z|^{p-2}z$ with value zero at $z=0$.",
+      "calculation": [
+        "Use the bounded-domain minimizer. At $z=D^su$, $h=D^sv$, the quotient $(f(x,z+th)-f(x,z))/t$ for $0<t\\le1$ lies between $f(x,z)-f(x,z-h)$ and $f(x,z+h)-f(x,z)$. The two bounds are integrable by the growth estimates. Dominated convergence identifies the integrated variation.",
+        "Apply the minimum inequality in the directions $v$ and $-v$ to obtain equality. For a smooth compactly supported test the graph gradient agrees almost everywhere with the original physical integral operator.",
+        "Choose a nonzero nonnegative smooth bump $\\psi$ compactly supported in the exterior. Set $v_R(x)=R^{s-N/p}\\psi(x/R)$ for $R\\ge1$. The physical gradient scales as $R^{-N/p}D^s\\psi(x/R)$, giving constant $p$-energy. The work scales as $R^{s/2}$ times a strictly positive integral, while $g$ belongs to $L^{p'}$.",
+        "Any candidate state has $D^su\\in L^p$. Its power flux lies in $L^{p'}$, so Hölder bounds the pairing with $D^sv_R$ uniformly. This contradicts the growth of the work."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E8-t2-2@2",
+      "visibility": "public",
+      "claimId": "E8-t2-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version (2015), pp. 5727–5729, (4)–(13), §2.2 and Theorem 2.2, and p. 5736, direct energy formula for the restricted operator The obstruction concerns compactness for general smooth nonlinearities, on the restricted interval problem. It leaves the porous-medium case with exponent above one and the spectral case open here. The full-space semigroup is defined by continuous extension. The theorem gives strong solutions on a dense class and on the exhibited data.",
+      "notes": "The constant $c$ absorbs the factor of one half from symmetrization of (4). The semigroup agrees with solutions for which the actual initial pressure is bounded and has finite energy.",
+      "calculation": [
+        "Realize $H$ by the closed range of the weighted difference. Exterior interaction controls $L^2$. In these coordinates let $J$ be the inclusion and use $F(p)=J^*\\sinh(Jp)$ with a bounded pressure cutoff. The implicit steps $F(p_{i+1})+h p_{i+1}=F(p_i)$ preserve the cutoff by testing against the discarded part. The integrated defect is at most $h\\|p_0\\|_H$. Weak compactness and monotonicity identify the limit and give the uncut equation.",
+        "The time pairing gives the weak identity. Monotonicity gives contraction. Bounded energy data generate a dense subspace of the dual. Approximation there and restarting at arbitrary times give the continuous semigroup.",
+        "Normalize $A_r\\mathbf{1}_{(0,r)}$ to dual norm one. Testing with the pulse gives $A_r r\\le C r^{(1-2s)/2}$. The pressure norm is bounded by $C(\\log 3-\\log r)r^{(1-2s)/2}$ for small $r$. Displacement at time $T$ is at most $T$ times this norm. Along shrinking widths, every bounded energy test tends to zero on the data. Those tests separate the dual, so a norm-convergent subsequence would have limit zero and norm one."
+      ],
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G7-t1@2",
+      "visibility": "public",
+      "claimId": "G7-t1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1711.10144v4, PDF pp. 6–7, (10)–(22), Theorem 1 The endpoint lies in the printed range d < p. The argument concerns this edition and dimension one. It makes no assertion about p > 2 or the range p > d ≥ 2 in Theorem 7.",
+      "notes": "The proof uses the exact game operator with the induced circle metric. Haar translation makes the two expected conductances equal. Every finite sample is a marginal of the same product probability measure.",
+      "calculation": [
+        "The profile is $C^2$ and satisfies (11)–(12). Take $\\lceil4/h\\rceil$ consecutive grid centers with windows of radius $h/8$. Eventually, except on an event of probability at most $n^{-2}$, each contains at least $nh/8$ samples. Each terminal has total free weight at least $nh/8$ and their weights differ by at most $nh^2/16$.",
+        "The free equations and symmetry give $\\sum_{i,j}w_{ij}(u_i-u_j)^2\\le16n$ over the free vertices. Pairwise summation bounds successive window mean differences by $64/(\\sqrt n h)$. At the extrema the same bound follows from the two terminal currents.",
+        "Summing the free equations fixes the common level up to the oscillation and the normalized terminal imbalance. This gives $\\max_i|u_i-1/2|\\le768/\\sqrt{nh^4}+h$. Borel–Cantelli applies without independence between sample sizes. A free vertex at distance at most $h$ from zero excludes continuous interpolation of the labels."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G7-t2@2",
+      "visibility": "public",
+      "claimId": "G7-t2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1711.10144v4, PDF p. 8, Theorem 2, (23), and pp. 6–7, (10)–(20) This is a counterexample under the printed assumptions in the one-dimensional p = 2 case, including the stated range 0 < α < 1. It does not cover d ≥ 2 or p > 2.",
+      "notes": "The argument compares the same pair of vertices on both sides of (23). The outer measure bound follows by containment in an explicit measurable exceptional set.",
+      "calculation": [
+        "On the good event every free value is within $768/\\sqrt{nh^4}+h$ of $1/2$. For large $n$ a free vertex within $h$ of the label at zero therefore differs from it by more than $1/4$.",
+        "At this pair the right side of (23) is at most $2Ch^\\alpha$, eventually strictly below $1/4$. Simultaneous concentration of the windows and the two label conductances bounds the exceptional probability by $n^{-2}$.",
+        "Since $nh_n^5/\\log n\\to\\infty$, the exponent $-\\delta nh_n^5+C\\log n$ tends to $-\\infty$. The proposed lower bound eventually exceeds the proved upper bound."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G7-t8@2",
+      "visibility": "public",
+      "claimId": "G7-t8@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1711.10144v4, PDF pp. 31–35, Appendix A, (66)–(76), especially (67)–(69) This correction treats the variational graph operator. It covers the expectation at a fixed test point, including zero gradient. The printed proof instead takes the opposite increment and the p-th power of the weight.",
+      "notes": "Set $T=8\\beta$, $D=(p-1)T^{p-2}$ and $L=(p-1)(p-2)T^{p-3}$ using $0^0=1$. With $M=\\int_{\\mathbb R^d}\\Phi(|z|)\\,dz$, the bound is $|R|\\le MF[L(6\\beta)^2+4\\beta D+4\\beta T^{p-2}+4\\beta D]$.",
+      "calculation": [
+        "For $\\Psi(t)=|t|^{p-2}t$ and $|a|,|b|\\le T$, the linearization error is bounded by $L|b-a|^2$. Apply it to the normalized forward quotient. Formula (66) inserts a minus sign.",
+        "Radial invariance and reflection in the gradient line give $\\int\\Phi\\Psi(q\\cdot z)z\\,dz=m_p|q|^{p-2}q$. Differentiate after multiplying by $f^2$ and sum the coordinate derivatives. The odd constant term cancels. This avoids dividing by the gradient at a critical point.",
+        "For the uniform circle, take $\\Phi(s)=(2-s)_+^3$, $p=4$ and $U(t)=\\sin(2\\pi t)+1-\\cos(2\\pi t)$. Pairing $t,-t$ gives nonpositive expectation at zero for every bandwidth. The divergence there is $3(2\\pi)^4>0$. Even using the positive moment from p. 34, the proposed expression is strictly positive for all sufficiently small $h$ and every bounded remainder."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1711.10144v4",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G8-t4-1@2",
+      "visibility": "public",
+      "claimId": "G8-t4-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1810.04351v2, pp. 4–5, (8)–(16), p. 23, Theorem 4.1, (60), and §4.1, Lemmas 4.6 and 4.8 and Proposition 4.7 The range bound specifies which solutions are covered on a possibly disconnected graph. The connected-domain proof establishes uniqueness on the sampled and labeled vertices. Functions away from the graph are immaterial.",
+      "notes": "For $h\\le1$ the exponent $nh^{d+2}$ also implies the stated $nh^{d+4}$ rate in (60). The constants may depend on the chosen label, the fixed data and $M$. For the connected result one can take $M=\\sum_j|g_j|$.",
+      "calculation": [
+        "At radius $r$ normalize the test by $r^\\beta$ and the weight by $(r/p)^\\alpha$. After multiplication by $r^2$ the negative main term has a positive margin $\\alpha-(1+(r/p)^\\alpha)(d+\\beta-2)$. The rescaled error tends to zero as $(r,h/r)\\to(0,0)$. Apply concentration only on full kernel balls inside the label neighborhood.",
+        "The cap is inactive on the resulting annulus, and every labeled contribution there vanishes. A finite net supplies common neighbors all the way through the inner ball. Comparing the two energy rows at each step costs at most a constant times $\\sqrt n\\,h^{1+\\alpha/2}$. Apply the two maximum inequalities outside that ball.",
+        "A monotone averaging map on the interval of admissible values has a fixed point, even with isolated vertices. For connected domains, Lipschitz graph charts and compactness give uniform interior balls. A disjoint packing and a sampling bound give coverage. Overlapping balls force an edge across each proper cut, which yields uniqueness by propagation of maxima."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G8-t4-5@2",
+      "visibility": "public",
+      "claimId": "G8-t4-5@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1810.04351v2, PDF pp. 4–5, (8)–(16), and pp. 24–25, Theorem 4.5, (64)–(68) The positive result selects full kernel balls and keeps the actual gradient modulus. The negative result applies to the unrestricted selection printed in (65). It uses a smooth weight away from the two labels and a constant density in the disk.",
+      "notes": "Write $m=\\int\\eta(|z|)\\,dz$ and $\\sigma_\\eta=\\int\\eta(|z|)z_1^2\\,dz$. The estimate uses $K=m+4(m+B/b)$. For the third derivative it suffices to bound the gradient norm of $D^2\\phi[z,z]$ for $|z|<2$ by $U$.",
+      "calculation": [
+        "Divide the sampling weights by $f(y)$ on the selected rows. The zeroth, first and second moments have no density bias. Their simultaneous errors after scaling are bounded by $4(m+B/b)\\delta h$.",
+        "Apply the moment expansion to $(\\gamma(x)+\\gamma(y))f(y)(\\phi(y)-\\phi(x))/2$. The coefficient error after linearization is at most $wh$, while its value and directional terms are bounded by $a,l$. The trace gives exactly (64).",
+        "On the unit disk with labels $\\pm(15/16,0)$, $\\alpha=2$, $r_0=1$, take the indicator profile on $[0,1]$ and $\\phi(y)=-y_1$. At a rightmost sample all increments have the same sign. With probability tending to one at each sufficiently small fixed $h$, an inward disk supplies at least $nh^2/128$ positive contributions, giving $GL\\ge 1/(512h)$. The continuum term stays bounded and the distance to the nearer label minus $2h$ is at least $1/64$. For $\\delta=h$, no fixed constant works in (65)."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1810.04351v2",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-M10-t2-1@2",
+      "visibility": "public",
+      "claimId": "M10-t2-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 630–632 and 634–635, (H1)–(H4), Definition 1, (2.13), (2.15) and Theorem 2.1. See also §3.4, pp. 644–645. This is a uniqueness criterion and a classification of the zero-data solutions in a specified subclass. It leaves general existence, estimates with different drifts and other graphs open.",
+      "notes": "The periodic Sobolev tests use distributional derivatives specified by their Fourier coefficients. For $R=\\min(\\varepsilon,\\operatorname{diam}\\Omega)$ the chosen profile is proportional to $r^2$ on $(0,R]$ and zero elsewhere. Its radial moment is exactly $2/M_d$.",
+      "calculation": [
+        "Subtract the tested balances. Pair the time primitive of the gradient difference with its derivative. The bond term is nonnegative and the graph is monotone, so the squared norm of the primitive cannot increase from zero. Test again with the phase difference to obtain phase uniqueness.",
+        "All nonzero Fourier modes of the potential difference vanish. The bond law transfers the same spatial constant to the difference of selections. A nonzero difference forces the common phase to vanish almost everywhere. The constant test conserves the mean.",
+        "Starting at zero, the steady zero solution fixes the common phase and gradient. The pointwise bond action is zero. Every measurable selection in $[-1,1]$ is square integrable on the finite cylinder and satisfies every spatial test. The two endpoint selections differ in $L^2$."
+      ],
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-M10-t2-2@2",
+      "visibility": "public",
+      "claimId": "M10-t2-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 634–635, Definitions 1–2, Theorem 2.2 and (2.15)–(2.18). Compare §4, pp. 645–647. Full-family auxiliary convergence under the displayed data assumptions. The phase conclusion holds in the example. The argument does not challenge convergence along subsequences.",
+      "notes": "All spatial gradients and time derivatives vanish. The weak tests are bounded on the ambient products of the Sobolev function and its first derivatives and hence on the associated graphs.",
+      "calculation": [
+        "For $0<\\varepsilon<1$ the initial mean lies in $[-1,1]\\subset\\operatorname{Int}D(\\gamma)$. The bond energy is zero and the sum in (2.16) is $\\varepsilon^2+\\varepsilon\\le2$. The phase error in spatial $L^2$ is exactly $\\varepsilon$ at every time.",
+        "The normalized space-time mean is a continuous linear functional in each weak topology. It returns $s(\\varepsilon)$, equal to $1$ along $(2n+2)^{-1}$ and $-1$ along $(2n+3)^{-1}$. A two-valued converging selection must eventually be constant. One of the signs occurs infinitely often along every sequence.",
+        "For either sign the limiting triple has zero phase, vanishing Laplacian, zero potential gradient and a valid selection in $\\partial|0|$. It satisfies the tested local evolution and the prescribed initial trace."
+      ],
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-M10-t2-4@2",
+      "visibility": "public",
+      "claimId": "M10-t2-4@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 635–636, Theorem 2.4 and (2.19)–(2.23). Compare §5, p. 649. The counterexample concerns the full-family reading of the auxiliary convergence only. It has all the indicated regularity and the strengthened phase convergence.",
+      "notes": "The drift and its derivatives vanish. The $L^1$ predual contains the constant-in-time spatial mean. The Sobolev tests use the bounded projection onto the zeroth component, including in $H^2$.",
+      "calculation": [
+        "At any positive radius the initial phase is nonzero, so every pointwise graph selection equals $s(\\varepsilon)$. The actual bond action is zero. For $\\varepsilon<1$ the $L^6$ phase norm plus the initial $H^1$ chemical norm equals $\\varepsilon+1\\le2$.",
+        "The three fields are constant in space and time. Their first and second spatial derivatives and the time derivative of the phase vanish. In particular the phase converges even in $L^\\infty_tL^2_x$.",
+        "Pair both auxiliary fields against the same spatial mean at each time in the predual. Test the second-order graph by its zeroth component. All three values alternate between $1$ and $-1$ along the even and odd reciprocal sequences, although either sequence separately converges to a local triple."
+      ],
+      "sourceUrl": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-M11-t3-2@2",
+      "visibility": "public",
+      "claimId": "M11-t3-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 123–125, (2.1) and the operator domains. Theorem 3.2, pp. 130–131, (3.9)–(3.16) and the last display on p. 130. Compare §4.4, p. 139. This version proves stability with a spatial L² load, phase uniqueness, conditional auxiliary uniqueness, and an obstruction to the stated dual-load bound. General existence for prescribed data is separate.",
+      "notes": "The energy is one quarter of the double bond integral as on p. 124. The dual norm is the supremum over the unit ball of the weak H¹ graph. Smooth interior probes have zero normal derivative, so the concentrated example uses the Neumann domain itself.",
+      "calculation": [
+        "Represent the mean-zero initial difference by a flux of norm at most $C\\|w(0)\\|_H$ using Poincaré–Wirtinger, Hahn–Banach and Riesz representation. Add the time primitive of the potential gradient difference. The squared flux norm plus $\\tau\\|w\\|_H^2+4\\int_0^tE_\\varepsilon(w)$ satisfies a Gronwall inequality with source $\\|h\\|_H^2$. Use it at $s,t,T$ separately.",
+        "Take an even radial profile proportional to $r^2$ up to the cutoff $\\min(\\varepsilon,2)$ and normalize its positive-side moment. At $\\varepsilon=2$ the kernel is constant off the diagonal and $B_\\varepsilon$ acts by a fixed $b>0$ on zero-mean fields. For a nonzero smooth bump $f$ supported in a ball of radius $r<1$, take $u=t\\Delta f$, $\\mu=f$, $\\xi=0$ and $g=(1+bt)\\Delta f-f$. Verify both the strong equation and all tests, and compare with the zero solution.",
+        "Integration by parts with $x_i f$ gives $\\|f\\|_H\\le2r\\|\\nabla f\\|_H$. Testing by $f$ bounds the gradient by $2r\\|\\Delta f\\|_H$. Thus $\\|g(t)\\|_{V^*}\\le [2(1+b)r+4r^2]\\|\\Delta f\\|_H$. Choosing $r$ after the proposed multiplier contradicts its terminal estimate."
+      ],
+      "sourceUrl": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-M11-t3-3@2",
+      "visibility": "public",
+      "claimId": "M11-t3-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 123–125, §2.1–2.2 and pp. 130–131, Theorem 3.3, (3.1)–(3.20). Compare the extractions in §5, pp. 141 and 145. The obstruction is to full-family auxiliary convergence under the listed assumptions. It preserves phase uniqueness, phase convergence and the subsequence conclusions in both viscosity regimes.",
+      "notes": "The fields are defined using restricted Lebesgue measure on the actual domain. The weak gradient uses compactly supported probes. The extension of each constant field is smooth with zero derivative at every boundary point. Both tests and data bounds retain $|\\Omega|$.",
+      "calculation": [
+        "The profile on the positive axis is proportional to $r^2$ up to a shrinking cutoff. Even reflection preserves the prescribed mass $2/C_d$. The pointwise and form actions on constants vanish. For $\\varepsilon<1$ the sum in (3.17) is $|\\Omega|(\\varepsilon^2+\\varepsilon)\\le 2|\\Omega|$. The mean lies in $[-1,1]$, and the loads vanish even in the required time Sobolev norm.",
+        "Test with the potential difference in the integrated flux equation. The squared flux primitive plus viscosity times the squared phase difference cannot increase. Positive viscosity and nonzero constant data fix the triple at every radius. At zero viscosity the local phase is an admissible spatial test, which still gives phase uniqueness.",
+        "The space-time average extends continuously to the first and second derivative graphs. It gives opposite signs along $(2n+2)^{-1}$ and $(2n+3)^{-1}$. Every sequence admits a subsequence on which the sign is constant."
+      ],
+      "sourceUrl": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-N11-t5@2",
+      "visibility": "public",
+      "claimId": "N11-t5@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1708.03912v1, pp. 6–7 and 14, Theorem 5 and (25)–(26). The spectral intervals and upper orders hold uniformly. The extra hypotheses give matching lower orders in every admissible dimension and order. The two explicit mesh sequences distinguish local from global comparability. The left-scaled matrix is similar to its symmetric scaling. Its spectral ratio does not measure singular values.",
+      "notes": "The real spectral endpoints are positive and attained in both normalizations. The comparison uses the assembled interior and surface integrals, a single fixed triangular domain, and actual extreme element diameters.",
+      "calculation": [
+        "The critical Sobolev estimate and the selected incident cells give the factor $N^{-2s/d}$ in the lower Rayleigh bound. Hat energy and bounded overlap give the upper bound. Conjugation by the diagonal square root identifies the two scaled spectra.",
+        "For fixed outer resolution $m$, add dyadic layers near the origin. A ball of zero extension at each selected cell's scale controls its nodal mass. Thus the two ratios are bounded by $C_m H^{2-2s}$ and $C_m$ independently of the number of layers. Choose enough layers at stage $m$ to make both normalized quantities smaller than $1/m$. The outer diameter is $\\sqrt{2}/m$.",
+        "For bounded global grading, test with a sampled cutoff supported on an interior ball. The plateau gives enough nonzero coefficients, and subtracting the same constant from the nodal values on a cell cancels the inverse diameter in the slope bound. A single hat gives a diagonal lower bound without a factor of $N$. Packing the selected cells and testing both Rayleigh ratios recovers the lower orders. At zero corner depth this gives matching bounds on the uniform family."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P2-result-1@2",
+      "visibility": "public",
+      "claimId": "P2-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 155–158, 161–164, 170, 172–173. Definitions 8.1–8.2 and (11)–(14), (23), (36)–(44), (81)–(85), (100)–(105). The fluid and linear solid use the paper's potentials. The opposite-bond energy, stretch and twist are additional examples in its framework. For continuous configurations the forces are bounded on the horizon and their tagged sums converge to the volume integral. The vector law is defined on equivalence classes. No global uniform bound over all deformations or uniqueness of the material law is claimed.",
+      "notes": "The proof differentiates a weighted scalar integral of current length. It never requires the entire length map from vector to scalar L² to be Fréchet differentiable. Continuity of the weighted unit field suffices even when lengths approach zero.",
+      "calculation": [
+        "Set $I=\\int_H\\omega(\\|\\xi\\|)\\|\\xi\\|\\|Y(\\xi)\\|\\,d\\xi$ and $m=\\int_H\\omega(\\|\\xi\\|)\\|\\xi\\|^2\\,d\\xi$. Then $\\theta=3(I-m)/m$ and the weighted deviatoric square integrates to $\\int_H\\omega\\|Y\\|^2-I^2/m$. Supporting inequalities bound the remainder for $I$ by the increment norm times the change in the weighted unit field. Dominated convergence on subsequences makes the latter tend to zero. Differentiation gives the scalar intensity and the vector force.",
+        "Inversion of the reference bond is an isometric involution $J$ on the state space. Since $(1+J)^2=2(1+J)$, the gradient of the paired energy is $(1+J)Y$. Opposite bonds have opposite moments. An injective rotation of horizontal slices above the origin preserves all lengths but gives strictly positive paired energy. A separate stretch increases the fluid dilation. Both leave the lower half of the horizon fixed."
+      ],
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P2-result-2@2",
+      "visibility": "public",
+      "claimId": "P2-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 159–160, (28)–(33) and Proposition 7.1. The impulse and pointwise rate criterion supplement the printed assertion. The instantaneous conclusion uses only the spatial assumptions. Time derivatives at the endpoints are one-sided. The example tests these precise hypotheses and retains the printed identity at every instant.",
+      "notes": "Forces are Bochner integrable in the stated domains. The measurable acceleration obtains its cylinder estimate from the equation itself. The initial example uses actual volume on a unit cube with its zero faces omitted.",
+      "calculation": [
+        "Swap the two ends of a bond to cancel the internal resultant. The same permutation preserves time times product volume, so integrating the force difference gives a space-time integrable acceleration density. Apply the fundamental theorem on almost every path and then Fubini. The difference quotient of the impulse equals the indicated time average.",
+        "Let $z=x_1$ on $(0,1]^3$ and $y=x+t^4(z+t^2)^{-2}e_2$. Take $\\rho=1$, $W=0$ and $b=\\partial_{tt}y$. The shift is at most one, the motion is injective, and $\\int_B\\|b(t)\\|\\le6$ for $t>0$. The total momentum is $2t(1+t^2)^{-2}e_2$. Its initial derivative is $2e_2$ whereas $b(0)=0$."
+      ],
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P2-result-4@2",
+      "visibility": "public",
+      "claimId": "P2-result-4@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 159–161 and 166–167, (28)–(30), (36) and (61)–(68), Proposition 10.1. The initial trace criterion and shear are additional results for a specified path class. They identify a time regularity condition when (68) has been proved only at positive times. The example does not satisfy a strong initial velocity trace or absolute space-time integrability of the power density.",
+      "notes": "The formula uses iterated work with space integrated first. In the example the exact loss is a boundary trace in time. Pointwise differentiability of the motion and integrability on every individual slice do not supply that trace.",
+      "calculation": [
+        "A pointwise mean value estimate dominates the position difference quotients in $L^2$. Their strong limit is the velocity. Differentiate the kinetic term and apply (61) to the bond state. The local majorants control both rates in $L^1$. Swapping the pair variables gives (66), hence the integrated energy derivative for all positive times. Integrate from $r>0$ to $t$ and let $r\\downarrow0$. When $m>0$, the two bounds on $K$ by multiples of $\\|v\\|_2^2$ and the sign of $\\Phi$ give the strong trace test.",
+        "On $(0,1]^3$ take $z=x_1$, $y=x+t^4(z+t^2)^{-2}e_2$, unit density, $b=\\partial_{tt}y$ and $W=0$. Put $w=(1+t^2)^{-1}$. At $t>0$ the kinetic energy is $8(w^3/3-w^4/2+w^5/5)$ and the integrated power is $-16t^5/(1+t^2)^6$. Direct integration gives $K(t)-\\int_0^tP=4/15$, although $K(0)=0$. The power density cannot be absolutely integrable on the initial cylinder."
+      ],
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P4-result-1@2",
+      "visibility": "public",
+      "claimId": "P4-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 197–206, (9), (11)–(13), (16), (18), (22)–(24), Lemma 1 and Theorems 2–3. The static pure displacement and pure traction problems are separate. The displacement energy norm is bounded by the dual load norm plus the infimum of the lift norms. The unique traction solution orthogonal to rigid motions has energy norm equal to the dual norm. Mixed boundary conditions, evolution and the local limit are outside this statement.",
+      "notes": "The paired force in (12) represents the derivative of the original quadratic energy, including the term whose coefficient may have either sign. Each admissible space has its own coercivity and load estimate.",
+      "calculation": [
+        "Expand the deviatoric square using the normalized second moment. The trace cross term and the trace square combine with the bulk term to give half of (18). Polarization and exchange of the two endpoints give $B(u,v)=\\langle -Lu,v\\rangle$. The integrability bounds on the kernel rows justify both integrals.",
+        "Take an arbitrary lift $d$ and solve on fields vanishing in $I$ by coercivity. The solution satisfies $B(u,u-d)\\le\\|F\\|_*\\sqrt{B(u-d,u-d)}$. Cauchy–Schwarz for the positive form gives $\\sqrt{B(u,u)}\\le\\|F\\|_*+\\sqrt{B(d,d)}$. Take the infimum over lifts. The shifted potential changes only by a constant under another lift.",
+        "On the whole space, translations and infinitesimal rotations have zero work against the operator. Testing the load on these generators gives exactly force and moment balance. Solve on the orthogonal complement, then extend to every test by balance. Testing the solution itself gives the dual norm equality. Coordinate indicators localize the two volume equations."
+      ],
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P4-result-2@2",
+      "visibility": "public",
+      "claimId": "P4-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published pp. 195–201 and 210, (4), (6)–(10), (12)–(13), Theorem 1, (18) and (28a). Whole-space operator convergence on H¹ data. The result makes no assertion about convergence of solutions, a uniform operator-norm limit or a rate. The proof works on the complexification with a conjugated test field. It includes real fields.",
+      "notes": "The finite-dimensional vector of order-minus-one Bessel potentials converges in L². This gives a norm statement for actual Sobolev distributions. The representation is identified by its physical weak action and by testing against conjugated Schwartz functions.",
+      "calculation": [
+        "Set $k_\\varepsilon=\\varpi_\\varepsilon/\\phi_\\varepsilon$. The second moment of $k_\\varepsilon$ is three. The projection on $z/|z|$ produces the factor $k_\\varepsilon(|z|)z_i z_j/|z|^2$ times a squared translation difference. In the Fourier chart, with $q=\\sqrt{1+|\\xi|^2}$ and $p=2\\pi\\xi/q$, its squared increment factor is $(p\\cdot z)^2\\operatorname{sinc}^2(\\pi\\xi\\cdot z)$. The sinc factor tends uniformly to one on the shrinking ball for fixed frequency. The normalized fourth moment gives $(\\delta_{ij}|p|^2+2p_i p_j)/5$. The coefficient of the signed matrix is $-5\\eta m_\\varepsilon/15$.",
+        "The scalar dilatation is the trace of the normalized, integrated bond differences. Its signed adjoint contribution is a composition of two first-order multipliers with coefficient $\\sigma_\\varepsilon\\to\\lambda-\\mu$. The uniform normalized bounds give strong convergence of both terms on the Sobolev coordinates. Recover the classical derivatives by the Fourier derivative identity and use the Bessel potential at order $-1$ to measure the error."
+      ],
+      "sourceUrl": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-1@2",
+      "visibility": "public",
+      "claimId": "P5-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal pp. 164–170, (2.4)–(2.5), pp. 174–179, (3.4), (4.1) and (4.3)–(4.6) The parameter is the coefficient multiplying the perturbation in (4.3). Constants may depend on the interior set and the chosen nonresonant parameter. The nonlinear compactness branch guarantees existence without general uniqueness or continuous dependence. No author-manuscript claims or vanishing-horizon results are changed.",
+      "notes": "A fixed collar supplies coercivity. For the signed part, compactness comes either from the displacement embedding or from cancellation of the diagonal term. A separate direct argument treats nonlinear perturbations.",
+      "calculation": [
+        "The graph norm splits into $\\|Ju\\|_2^2+\\|Su\\|_2^2$, where $S$ is the weighted projected jump and $A(u,v)=\\langle Su,Sv\\rangle$. Poincaré control gives coercivity. The signed form is $-2\\iint F_0(|y-x|)v(x)\\cdot(u(y)-u(x))\\,dy\\,dx$. Swapping endpoints gives symmetry and two endpoint bounds give continuity.",
+        "Set $T=A^{-1}J^*B$. The homogeneous equation reads $u+tTJu=0$. Compactness of $TJ$ gives the Fredholm alternative. An explicit resolvent transfer identifies the nonzero spectra of $TJ$ and $JT$. The open mapping estimate controls all loads off resonance. For small coupling absorb $|t|\\,\\|J^*BJ\\|$ into the coercivity constant and expand the energy difference.",
+        "The coefficient $1/2-\\theta$ bounds minimizing sequences in $X$. Extract weakly on their closed span. Use either strong displacement convergence or separation of closed convex sublevels. A one-dimensional derivative gives the Euler equation. With zero load the even well $-K m^2/(1+m^2)$, $m=\\langle Ju,Jv\\rangle$, makes the energy at a nonzero test $v$ negative for sufficiently large $K$. Reflection produces a second minimum."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
     }
   ],
   "corrections": [
@@ -46485,6 +47674,292 @@
       "locator": "Atlas revision of Theorem 2.2. Theorem 2.2, PDF p. 5",
       "source": "https://www.numdam.org/item/10.1016/j.anihpc.2020.02.006.pdf",
       "rationale": "The Atlas version specifies the reconstruction and the source mass that enter the exponential estimate. It isolates the critical regime and does not infer the supercritical endpoint or an estimate from the homogeneous gradient alone.",
+      "evidenceIds": []
+    },
+    {
+      "id": "A7-t1@2-repairs-A7-t1@1",
+      "visibility": "public",
+      "from": "A7-t1@2",
+      "to": "A7-t1@1",
+      "kind": "repairs",
+      "source": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "locator": "Published pp. 272–273, Theorem 1 and (2), with the heat comparison of pp. 279–280",
+      "rationale": "Resolve the sign convention by computing the exact residual and include the full decay estimate.",
+      "evidenceIds": []
+    },
+    {
+      "id": "A7-t2@2-repairs-A7-t2@1",
+      "visibility": "public",
+      "from": "A7-t2@2",
+      "to": "A7-t2@1",
+      "kind": "repairs",
+      "source": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "locator": "Published pp. 273–274, Theorem 2 and (3)–(7). The density condition (H) is on p. 272.",
+      "rationale": "Remove an implicit simplicity requirement by identifying the whole first space, proving a sufficient condition for simplicity and exhibiting two independent limiting shapes under (H).",
+      "evidenceIds": []
+    },
+    {
+      "id": "A7-t3@2-repairs-A7-t3@1",
+      "visibility": "public",
+      "from": "A7-t3@2",
+      "to": "A7-t3@1",
+      "kind": "repairs",
+      "source": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "locator": "Published p. 274, Theorem 3 and (8)–(11), with Lemma 4.2 and (27)–(30) on pp. 287–289",
+      "rationale": "Keep mass conservation and the variational estimate. Resolve the uniform part at the threshold by determining its leading coefficient and state the pure bound with the needed strict gap.",
+      "evidenceIds": []
+    },
+    {
+      "id": "A7-t4-2@2-repairs-A7-t4-2@1",
+      "visibility": "public",
+      "from": "A7-t4-2@2",
+      "to": "A7-t4-2@1",
+      "kind": "repairs",
+      "source": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "locator": "Published pp. 287–289, Theorem 4.2, (27)–(31), with (8), (9) and (11) on p. 274",
+      "rationale": "Resolve the endpoint in (30) with an explicit admissible counterexample whose rescaled essential supremum grows exactly linearly.",
+      "evidenceIds": []
+    },
+    {
+      "id": "A7-t5-1@2-repairs-A7-t5-1@1",
+      "visibility": "public",
+      "from": "A7-t5-1@2",
+      "to": "A7-t5-1@1",
+      "kind": "repairs",
+      "source": "https://bibliotecadigital.exactas.uba.ar/download/paper/paper_00217824_v86_n3_p271_Chasseigne.pdf",
+      "locator": "Published pp. 289–290, §5 first extension and Theorem 5.1, with (H) on p. 272",
+      "rationale": "Specify the leading coefficient and test the degenerate case even after excluding kernels with a power expansion.",
+      "evidenceIds": []
+    },
+    {
+      "id": "B8-t4-1@2-repairs-B8-t4-1@1",
+      "visibility": "public",
+      "from": "B8-t4-1@2",
+      "to": "B8-t4-1@1",
+      "kind": "repairs",
+      "source": "https://stt.msu.edu/users/mcubed/FCAAnonlocal.pdf",
+      "locator": "2015 published version, pp. 349–352, Marchaud definitions, (4.1)–(4.5), Theorem 4.1 and its proof",
+      "rationale": "Disambiguate the two sign conventions, normalize the pair integral and settle both weak evolutions on the actual domain.",
+      "evidenceIds": []
+    },
+    {
+      "id": "C9-t1-17@2-repairs-C9-t1-17@1",
+      "visibility": "public",
+      "from": "C9-t1-17@2",
+      "to": "C9-t1-17@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "locator": "arXiv v2, Definition 1.16 and Theorem 1.17, pp. 9 and 21–23, with Theorem 3.3 on p. 19",
+      "rationale": "Specify the domain and the critical load exponents and test the open-set interpretation inside the very same fractional gradient graph.",
+      "evidenceIds": []
+    },
+    {
+      "id": "C9-t1-18@2-repairs-C9-t1-18@1",
+      "visibility": "public",
+      "from": "C9-t1-18@2",
+      "to": "C9-t1-18@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "locator": "arXiv v2, Theorems 1.17–1.18, pp. 9–10 and 21–24",
+      "rationale": "Identify the load and exterior hypotheses for the Euler equation and separate the bounded-domain result from the failure on an open exterior domain.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E8-t2-2@2-repairs-E8-t2-2@1",
+      "visibility": "public",
+      "from": "E8-t2-2@2",
+      "to": "E8-t2-2@1",
+      "kind": "repairs",
+      "source": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "locator": "Published version (2015), pp. 5727–5729, (4)–(13), §2.2 and Theorem 2.2, and p. 5736, direct energy formula for the restricted operator",
+      "rationale": "Separate the valid contraction mechanism from the compactness claim by constructing an admissible smooth law and actual noncompact orbits.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G7-t1@2-repairs-G7-t1@1",
+      "visibility": "public",
+      "from": "G7-t1@2",
+      "to": "G7-t1@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1711.10144v4",
+      "locator": "arXiv:1711.10144v4, PDF pp. 6–7, (10)–(22), Theorem 1",
+      "rationale": "Replace the unqualified uniform limit at d = 1 and p = 2 by the actual almost sure limit on free vertices and a quantitative incompatibility with the prescribed trace.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G7-t2@2-repairs-G7-t2@1",
+      "visibility": "public",
+      "from": "G7-t2@2",
+      "to": "G7-t2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1711.10144v4",
+      "locator": "arXiv:1711.10144v4, PDF p. 8, Theorem 2, (23), and pp. 6–7, (10)–(20)",
+      "rationale": "Quantify the failure of (23) for the same literal endpoint as the corrected Theorem 1.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G7-t8@2-repairs-G7-t8@1",
+      "visibility": "public",
+      "from": "G7-t8@2",
+      "to": "G7-t8@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1711.10144v4",
+      "locator": "arXiv:1711.10144v4, PDF pp. 31–35, Appendix A, (66)–(76), especially (67)–(69)",
+      "rationale": "Recompute (67)–(68) for the operator as displayed and verify the sign obstruction independently. Replace the first-order cubic error with a valid quadratic bound.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G8-t4-1@2-repairs-G8-t4-1@1",
+      "visibility": "public",
+      "from": "G8-t4-1@2",
+      "to": "G8-t4-1@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1810.04351v2",
+      "locator": "arXiv:1810.04351v2, pp. 4–5, (8)–(16), p. 23, Theorem 4.1, (60), and §4.1, Lemmas 4.6 and 4.8 and Proposition 4.7",
+      "rationale": "Specify the solution convention, establish connectivity when it is needed, and prove the original modulus with an improved tail using only interior moment estimates.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G8-t4-5@2-repairs-G8-t4-5@1",
+      "visibility": "public",
+      "from": "G8-t4-5@2",
+      "to": "G8-t4-5@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1810.04351v2",
+      "locator": "arXiv:1810.04351v2, PDF pp. 4–5, (8)–(16), and pp. 24–25, Theorem 4.5, (64)–(68)",
+      "rationale": "Supply an interior theorem retaining the modulus of the density gradient and verify a boundary example invalidating the unrestricted event.",
+      "evidenceIds": []
+    },
+    {
+      "id": "M10-t2-1@2-repairs-M10-t2-1@1",
+      "visibility": "public",
+      "from": "M10-t2-1@2",
+      "to": "M10-t2-1@1",
+      "kind": "repairs",
+      "source": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "locator": "Published pp. 630–632 and 634–635, (H1)–(H4), Definition 1, (2.13), (2.15) and Theorem 2.1. See also §3.4, pp. 644–645.",
+      "rationale": "Resolve the ambiguity between phase uniqueness and uniqueness of the whole triple by classifying the allowed differences and constructing actual solutions.",
+      "evidenceIds": []
+    },
+    {
+      "id": "M10-t2-2@2-repairs-M10-t2-2@1",
+      "visibility": "public",
+      "from": "M10-t2-2@2",
+      "to": "M10-t2-2@1",
+      "kind": "repairs",
+      "source": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "locator": "Published pp. 634–635, Definitions 1–2, Theorem 2.2 and (2.15)–(2.18). Compare §4, pp. 645–647.",
+      "rationale": "Distinguish the whole-family auxiliary conclusion from the extracted convergence proved in §4 and provide a necessary and sufficient condition in the constant-state class.",
+      "evidenceIds": []
+    },
+    {
+      "id": "M10-t2-4@2-repairs-M10-t2-4@1",
+      "visibility": "public",
+      "from": "M10-t2-4@2",
+      "to": "M10-t2-4@1",
+      "kind": "repairs",
+      "source": "https://www.numdam.org/item/10.1016/j.anihpc.2019.10.002.pdf",
+      "locator": "Published pp. 635–636, Theorem 2.4 and (2.19)–(2.23). Compare §5, p. 649.",
+      "rationale": "Test the stronger conclusion with nonzero phases at every radius, closing the universal initial-selection condition that a zero-data example alone does not meet.",
+      "evidenceIds": []
+    },
+    {
+      "id": "M11-t3-2@2-repairs-M11-t3-2@1",
+      "visibility": "public",
+      "from": "M11-t3-2@2",
+      "to": "M11-t3-2@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "locator": "Published pp. 123–125, (2.1) and the operator domains. Theorem 3.2, pp. 130–131, (3.9)–(3.16) and the last display on p. 130. Compare §4.4, p. 139.",
+      "rationale": "Read the load norm exactly as printed, isolate the failure at a fixed positive viscosity and prove the spatial L² alternative directly from the tested equations.",
+      "evidenceIds": []
+    },
+    {
+      "id": "M11-t3-3@2-repairs-M11-t3-3@1",
+      "visibility": "public",
+      "from": "M11-t3-3@2",
+      "to": "M11-t3-3@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/content/pdf/10.1007/s00205-020-01573-9.pdf",
+      "locator": "Published pp. 123–125, §2.1–2.2 and pp. 130–131, Theorem 3.3, (3.1)–(3.20). Compare the extractions in §5, pp. 141 and 145.",
+      "rationale": "Check the weak auxiliary conclusions without inferring uniqueness of the selection from uniqueness of the phase. Treat positive and vanishing viscosity in the same spatial model.",
+      "evidenceIds": []
+    },
+    {
+      "id": "N11-t5@2-repairs-N11-t5@1",
+      "visibility": "public",
+      "from": "N11-t5@2",
+      "to": "N11-t5@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1708.03912v1",
+      "locator": "arXiv:1708.03912v1, pp. 6–7 and 14, Theorem 5 and (25)–(26).",
+      "rationale": "Give (25)–(26) separate upper and lower interpretations. The additional examples and sufficient hypotheses resolve the scope of the earlier check without changing its spectral intervals.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P2-result-1@2-repairs-P2-result-1@1",
+      "visibility": "public",
+      "from": "P2-result-1@2",
+      "to": "P2-result-1@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "locator": "Published pp. 155–158, 161–164, 170, 172–173. Definitions 8.1–8.2 and (11)–(14), (23), (36)–(44), (81)–(85), (100)–(105).",
+      "rationale": "Give a state-space version of the abstract claim, with precise integrability, material derivatives and two collective responses on sets of positive volume.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P2-result-2@2-repairs-P2-result-2@1",
+      "visibility": "public",
+      "from": "P2-result-2@2",
+      "to": "P2-result-2@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "locator": "Published pp. 159–160, (28)–(33) and Proposition 7.1. The impulse and pointwise rate criterion supplement the printed assertion.",
+      "rationale": "Separate the printed integral equality from time differentiation, prove an exact condition for the latter, and check sharpness inside a three-dimensional motion.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P2-result-4@2-repairs-P2-result-4@1",
+      "visibility": "public",
+      "from": "P2-result-4@2",
+      "to": "P2-result-4@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/article/10.1007/s10659-007-9125-1",
+      "locator": "Published pp. 159–161 and 166–167, (28)–(30), (36) and (61)–(68), Proposition 10.1.",
+      "rationale": "Derive the integrated energy derivative from local positive-time regularity, characterize the missing initial trace, and test the weaker interpretation in a bounded three-dimensional body.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P4-result-1@2-repairs-P4-result-1@1",
+      "visibility": "public",
+      "from": "P4-result-1@2",
+      "to": "P4-result-1@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "locator": "Published pp. 197–206, (9), (11)–(13), (16), (18), (22)–(24), Lemma 1 and Theorems 2–3.",
+      "rationale": "Replace the broad abstract description with two static equilibrium problems, their exact load conditions and the corresponding solution spaces.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P4-result-2@2-repairs-P4-result-2@1",
+      "visibility": "public",
+      "from": "P4-result-2@2",
+      "to": "P4-result-2@1",
+      "kind": "repairs",
+      "source": "https://link.springer.com/article/10.1007/s10659-012-9418-x",
+      "locator": "Published pp. 195–201 and 210, (4), (6)–(10), (12)–(13), Theorem 1, (18) and (28a).",
+      "rationale": "Replace the abstract model with the precise published whole-space theorem, derive the bond and dilatation limits without assuming remainders, and track the horizon-dependent normalization.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-1@2-repairs-P5-result-1@1",
+      "visibility": "public",
+      "from": "P5-result-1@2",
+      "to": "P5-result-1@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Journal pp. 164–170, (2.4)–(2.5), pp. 174–179, (3.4), (4.1) and (4.3)–(4.6)",
+      "rationale": "Make the abstract contribution precise, distinguish characteristic parameters from the ordinary spectrum and separate nonlinear existence from uniqueness.",
       "evidenceIds": []
     }
   ],

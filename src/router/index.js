@@ -272,8 +272,15 @@ export function createPageIndex( data ) {
         if ( kind === 'paper' && result?.kind === 'claim' && result.paperId === paper.id )
             claimId = target;
         if ( !claimId && ( id === '2' || kind.endsWith( '-evidence' ) ) ) {
+            // Old evidence tabs had no version selector. A co-listed revision can sort
+            // before the previous evidence, but opening it requires an explicit choice.
+            const revisions = new Set(
+                ( data.edges || [] )
+                    .filter( ( edge ) => edge.kind === 'repairs' && items.has( edge.to ) )
+                    .map( ( edge ) => edge.from ),
+            );
             claimId = data.evidence.find(
-                ( e ) => items.get( e.claimId )?.paperId === paper.id,
+                ( e ) => items.get( e.claimId )?.paperId === paper.id && !revisions.has( e.claimId ),
             )?.claimId;
         }
         const page = paperPage( paper, claimId );
