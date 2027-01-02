@@ -397,6 +397,68 @@ test( 'M10 Theorem 2.4 still cites the printed Theorem 2.2 when both versions ar
     }
 } );
 
+test( 'A full proof of a co-listed revision leaves the earlier model or step intact', () => {
+    const versions = [
+        [ 'A7-t1', 'step', 'A7.Fifth.coefficient_test' ],
+        [ 'A7-t2', 'step', 'A7.Fifth.exterior_law' ],
+        [ 'A7-t3', 'step', 'A7.Fifth.neumann_law' ],
+        [ 'A7-t4-2', 'step', 'A7.Threshold.sharp_threshold' ],
+        [ 'A7-t5-1', 'step', 'A7.Fifth.clock_criterion' ],
+        [ 'B8-t4-1', 'step', 'B8.Jump.sign_alternative' ],
+        [ 'C9-t1-17', 'step', 'C9.Direct.minimum_and_exterior' ],
+        [ 'C9-t1-18', 'step', 'C9.Direct.equation_and_exterior' ],
+        [ 'E8-t2-2', 'step', 'E8.Pulse.noncompact' ],
+        [ 'G7-t1', 'step', 'G7.Endpoint.endpoint_limit' ],
+        [ 'G7-t2', 'step', 'G7.Endpoint.endpoint_holder' ],
+        [ 'G7-t8', 'step', 'G7.Flux.graph_expansion' ],
+        [ 'G8-t4-1', 'step', 'G8.PowerBarrier.label_estimates' ],
+        [ 'G8-t4-5', 'step', 'G8.Debias.interior_consistency' ],
+        [ 'M10-t2-1', 'step', 'M10.Flow.phase_and_triple' ],
+        [ 'M10-t2-2', 'step', 'M10.Flow.local_branches' ],
+        [ 'M10-t2-4', 'step', 'M10.Flow.regular_branches' ],
+        [ 'M11-t3-2', 'step', 'M11.Stability.load_spaces' ],
+        [ 'M11-t3-3', 'step', 'M11.Limit.neumann_branches' ],
+        [ 'N11-t5', 'step', 'N11.Critical.order_comparison' ],
+        [ 'P2-result-1', 'model', 'P2.Constitutive.neighborhood_laws' ],
+        [ 'P2-result-2', 'step', 'P2.Body.momentum_law' ],
+        [ 'P2-result-4', 'step', 'P2.Energy.external_work' ],
+        [ 'P4-result-1', 'model', 'P4.Body.volume_equilibrium' ],
+        [ 'P4-result-2', 'model', 'P4.Navier.navier_limit' ],
+        [ 'P5-result-1', 'model', 'P5.equilibrium' ],
+    ];
+    const formal = ( id ) => site.evidence.filter( ( e ) => e.claimId === id && e.kind === 'formal' );
+    const records = new Map( rows.map( ( row ) => [ row.claim.id, row ] ) );
+    for ( const [ name, earlier, theorem ] of versions ) {
+        const old = records.get( name + '@1' );
+        const next = records.get( name + '@2' );
+        assert.equal( old.lean.kind, earlier );
+        assert.deepEqual( resultMarks( old ), [ earlier ] );
+        assert.equal( formal( old.claim.id ).length, 0 );
+        assert.equal( next.claim.extractionStatus, 'repaired_statement' );
+        assert.equal( next.claim.sourceVersion, old.claim.sourceVersion );
+        assert.equal( next.claim.sourceUrl, old.claim.sourceUrl );
+        assert( next.claim.reviewNotes.length && next.claim.scope );
+        assert(
+            site.edges.some(
+                ( edge ) =>
+                    edge.kind === 'repairs' &&
+                    edge.from === next.claim.id &&
+                    edge.to === old.claim.id,
+            ),
+        );
+        assert.equal( next.lean.primary, 'NonLocalLib.Application.' + theorem );
+        assert.deepEqual( resultMarks( next ), [ 'full' ] );
+        const [ primary, ...steps ] = next.lean.declarations;
+        assert.equal( primary.name, next.lean.primary );
+        assert.equal( primary.kind, 'full' );
+        assert( steps.every( ( d ) => d.kind === 'step' ) );
+        const evidence = formal( next.claim.id );
+        assert.equal( evidence.length, 1 );
+        assert( evidence[ 0 ].summary.includes( primary.name ) );
+        assert( evidence[ 0 ].summary.includes( 'Atlas revision' ) );
+    }
+} );
+
 test( 'Evidence bookmarks without a version retain their earlier selection', () => {
     const pages = createPageIndex( site );
     const previous = {
